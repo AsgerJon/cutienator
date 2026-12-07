@@ -28,6 +28,9 @@
     ],
     "ritual_set_23QScxmlExecutableContent19InstructionSequence10entryCount": [
       "nothing", "address", "int"
+    ],
+    "ritual_meta_type_QScxmlExecutableContent_InstructionSequence": [
+      "address"
     ]
   }
 }

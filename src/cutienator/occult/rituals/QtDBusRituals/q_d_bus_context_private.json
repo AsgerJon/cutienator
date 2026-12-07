@@ -17,6 +17,7 @@
     "ritual_set_19QDBusContextPrivate10connection": [
       "nothing", "address", "address"
     ],
-    "ritual_get_19QDBusContextPrivate7message": ["address", "address"]
+    "ritual_get_19QDBusContextPrivate7message": ["address", "address"],
+    "ritual_meta_type_QDBusContextPrivate": ["address"]
   }
 }

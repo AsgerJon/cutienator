@@ -19,6 +19,7 @@
       "nothing", "address", "address"
     ],
     "ritual_ZNK15QHelpFilterData10componentsEv": ["address", "address"],
-    "ritual_ZNK15QHelpFilterData8versionsEv": ["address", "address"]
+    "ritual_ZNK15QHelpFilterData8versionsEv": ["address", "address"],
+    "ritual_meta_type_QHelpFilterData": ["address"]
   }
 }

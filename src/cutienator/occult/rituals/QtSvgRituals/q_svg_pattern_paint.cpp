@@ -163,3 +163,15 @@ QBrush *ritual_own_ZN16QSvgPatternPaint5brushEP8QPainterPK8QSvgNodeR15QSvgExtraS
     QSvgExtraStates *a2) {
   return new QBrush(self->QSvgPatternPaint::brush(a0, a1, *a2));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QSvgPatternPaint, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSvgPatternPaint() {
+  return new QMetaType(QMetaType::fromType<QSvgPatternPaint>());
+}

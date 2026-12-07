@@ -54,6 +54,13 @@
     ],
     "ritual_list_drop_QtGraphicsAnchorLayout__AnchorVertex_ptr": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QtGraphicsAnchorLayout_AnchorVertex": ["address"],
+    "ritual_list_meta_type_QtGraphicsAnchorLayout__AnchorVertex_ptr": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QtGraphicsAnchorLayout__AnchorVertex_ptr": [
+      "address"
     ]
   }
 }

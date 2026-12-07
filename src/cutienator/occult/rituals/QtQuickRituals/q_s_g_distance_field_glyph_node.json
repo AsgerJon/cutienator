@@ -179,6 +179,7 @@
     ],
     "ritual_set_25QSGDistanceFieldGlyphNode23m_allGlyphIndexesLookup": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSGDistanceFieldGlyphNode": ["address"]
   }
 }

@@ -11,6 +11,7 @@
     ],
     "ritual_take_QScxmlCompiler_Loader": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_meta_type_QScxmlCompiler_Loader": ["address"]
   }
 }

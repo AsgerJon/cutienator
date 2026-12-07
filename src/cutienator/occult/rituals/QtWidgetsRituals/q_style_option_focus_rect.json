@@ -16,6 +16,7 @@
     ],
     "ritual_set_21QStyleOptionFocusRect15backgroundColor": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QStyleOptionFocusRect": ["address"]
   }
 }

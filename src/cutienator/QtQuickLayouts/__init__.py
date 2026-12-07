@@ -92,6 +92,14 @@ else:
       'QQuickColumnLayout': '_q_quick_column_layout',
       'QQuickRowLayout': '_q_quick_row_layout',
   }
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_q_quick_stack_layout',
+       'QQuickStackLayout.SizeHints'):
+          'QQuickStackLayout.SizeHints',
+  }
 
 
   def __getattr__(name: str) -> Any:

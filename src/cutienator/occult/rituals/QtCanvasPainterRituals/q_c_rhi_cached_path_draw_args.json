@@ -22,6 +22,7 @@
     ],
     "ritual_get_23QCRhiCachedPathDrawArgs10updateData": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QCRhiCachedPathDrawArgs": ["address"]
   }
 }

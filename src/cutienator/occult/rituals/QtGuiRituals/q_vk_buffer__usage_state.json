@@ -15,6 +15,7 @@
     "ritual_get_9QVkBuffer10UsageState5stage": ["unsigned int", "address"],
     "ritual_set_9QVkBuffer10UsageState5stage": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QVkBuffer_UsageState": ["address"]
   }
 }

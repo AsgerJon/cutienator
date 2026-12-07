@@ -29,6 +29,7 @@
     ],
     "ritual_own_ZN9QtWayland23ServerBufferIntegration26createServerBufferFromDataE14QByteArrayViewRK5QSizej": [
       "address", "address", "address", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QtWayland_ServerBufferIntegration": ["address"]
   }
 }

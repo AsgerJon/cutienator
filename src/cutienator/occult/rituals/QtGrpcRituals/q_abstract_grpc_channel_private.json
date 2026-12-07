@@ -22,6 +22,7 @@
     ],
     "ritual_set_27QAbstractGrpcChannelPrivate14channelOptions": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QAbstractGrpcChannelPrivate": ["address"]
   }
 }

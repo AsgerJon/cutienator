@@ -43,6 +43,7 @@
     ],
     "ritual_ZN26QQuickImageProviderOptions17setSourceClipRectERK6QRectF": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickImageProviderOptions": ["address"]
   }
 }

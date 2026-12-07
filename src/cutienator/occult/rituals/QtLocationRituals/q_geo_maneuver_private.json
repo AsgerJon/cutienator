@@ -90,6 +90,7 @@
     "ritual_get_19QGeoManeuverPrivate7m_valid": ["bool", "address"],
     "ritual_set_19QGeoManeuverPrivate7m_valid": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QGeoManeuverPrivate": ["address"]
   }
 }

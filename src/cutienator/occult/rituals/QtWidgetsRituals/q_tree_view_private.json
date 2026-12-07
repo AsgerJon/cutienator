@@ -313,6 +313,7 @@
     "ritual_get_16QTreeViewPrivate15spanningIndexes": ["address", "address"],
     "ritual_set_16QTreeViewPrivate15spanningIndexes": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QTreeViewPrivate": ["address"]
   }
 }

@@ -18,10 +18,11 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from . import QMetaObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QObject
 else:
@@ -45,21 +46,14 @@ class QDynamicMetaObjectData(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QDynamicMetaObjectData that has a ritual and that
   Python can call so far, 3 names in all: 'objectDestroyed',
-  'toDynamicMetaObject', 'metaCall'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  'toDynamicMetaObject', 'metaCall'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QDynamicMetaObjectData::~QDynamicMetaObjectData()': the destructor:
     Python never removes a C++ QDynamicMetaObjectData.
-
-  What has no ritual
-  ------------------
-
-  1 of the 5 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the Cute++ class does not fill in every function it leaves
-  open.
 
   What to expect
   --------------
@@ -72,9 +66,12 @@ class QDynamicMetaObjectData(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QDynamicMetaObjectData.
-  - Each name of Qt's QDynamicMetaObjectData that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - A class of a program built on QDynamicMetaObjectData writes a function of
+    '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -95,17 +92,6 @@ class QDynamicMetaObjectData(CuteMixin, metaclass=MetaCute):
   __take_ritual__ = 'ritual_take_QDynamicMetaObjectData'
 
   #  The functions Qt calls itself that QDynamicMetaObjectData is the first
-  #  to declare and that cannot be handed to Python yet, each as Qt declares
-  #  it. A class of a program that writes one of them anew is refused, since
-  #  Qt would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'metaCall': (
-          'int QDynamicMetaObjectData::metaCall(QObject *, '
-          'QMetaObject::Call, int, void **)',
-      ),
-  }
-
-  #  The functions Qt calls itself that QDynamicMetaObjectData is the first
   #  to declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
@@ -122,6 +108,17 @@ class QDynamicMetaObjectData(CuteMixin, metaclass=MetaCute):
            ('address', 'address', 'QtCore:QMetaObject'),
            (
                ('address', 'address', 'QtCore:QObject'),
+           )),
+      ),
+      'metaCall': (
+          ('_ZN22QDynamicMetaObjectData8metaCallEP7QObjectN11QMetaObject4Ca'
+           'llEiPPv',
+           ('int', 'number', ''),
+           (
+               ('address', 'address', 'QtCore:QObject'),
+               ('int', 'enum', 'QtCore:QMetaObject.Call'),
+               ('int', 'number', ''),
+               ('address', 'memory', ''),
            )),
       ),
   }
@@ -154,18 +151,20 @@ class QDynamicMetaObjectData(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QDynamicMetaObjectData::QDynamicMetaObjectData()': the class is
-    abstract, so C++ cannot make one, and the Cute++ class does not fill in
-    every function it leaves open.
+    Notes what was given, for Qt's
+    'QDynamicMetaObjectData::QDynamicMetaObjectData()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdynamicmetaobjectdata.html#QDynamicMetaObjectData
     """
-    raise NotImplementedError(
-        "'QDynamicMetaObjectData.__init__' has no cute function yet. Qt's "
-        "'QDynamicMetaObjectData::QDynamicMetaObjectData()': the class is "
-        "abstract, so C++ cannot make one, and the Cute++ class does not "
-        "fill in every function it leaves open.")
+    #  QDynamicMetaObjectData::QDynamicMetaObjectData()
+    self._noteCreation(QDynamicMetaObjectData, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN22QDynamicMetaObjectDataC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -259,6 +258,18 @@ class QDynamicMetaObjectData(CuteMixin, metaclass=MetaCute):
     Qt's own words:
     https://doc.qt.io/qt-6/qdynamicmetaobjectdata.html#metaCall
 
+    In Qt it is an abstract method: a class built on QDynamicMetaObjectData
+    writes it, and Qt calls what it wrote, in the shape of this function. It
+    is no worktoy '@abstract': 'QAbstractDynamicMetaObject',
+    'QQmlInterceptorMetaObject', 'QQmlProxyMetaObject', 'QQmlValueType',
+    'QQmlDMObjectDataMetaObject', 'QQmlDelegateModelAttachedMetaObject',
+    'QQmlOpenMetaObject', 'QQmlVMEMetaObject',
+    'VDMAbstractItemModelDataType', 'VDMListDelegateDataType' and
+    'QQmlDesignerMetaObject', built on QDynamicMetaObjectData, write it anew
+    taking other signatures, or none, which that would leave abstract. So a
+    class of a program leaving it unwritten is made, and its C++ object
+    answers Qt with what the type of the answer is made of from nothing.
+
     Parameters
     ----------
 
@@ -278,9 +289,22 @@ class QDynamicMetaObjectData(CuteMixin, metaclass=MetaCute):
       needs: Python cannot know how much Qt writes there. Qt is handed where
       it begins. An int is taken as an address and passed on as it is, and
       None as no address.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QDynamicMetaObjectData, as 'super().metaCall(a0, a1, _id, a3)': Qt has
+      no 'metaCall' of its own to run.
     """
     #  int QDynamicMetaObjectData::metaCall(QObject *a0, QMetaObject::Call
     #      a1, int _id, void **a3)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QDynamicMetaObjectData has no 'metaCall' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
     a3 = self._memoryOf(a3, ctypes.c_void_p, True)
     return self._callAs(
         'QDynamicMetaObjectData',

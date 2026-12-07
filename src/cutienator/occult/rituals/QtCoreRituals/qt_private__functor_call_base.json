@@ -6,6 +6,7 @@
   "sigils": {
     "ritual_ZN9QtPrivate15FunctorCallBaseD1Ev": ["nothing", "address"],
     "ritual_ZN9QtPrivate15FunctorCallBaseC1Ev": ["address"],
-    "ritual_ZN9QtPrivate15FunctorCallBaseC1ERKS0_": ["address", "address"]
+    "ritual_ZN9QtPrivate15FunctorCallBaseC1ERKS0_": ["address", "address"],
+    "ritual_meta_type_QtPrivate_FunctorCallBase": ["address"]
   }
 }

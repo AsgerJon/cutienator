@@ -21,6 +21,7 @@
     ],
     "ritual_set_3QV417HugeItemAllocator9HugeChunk4size": [
       "nothing", "address", "size_t"
-    ]
+    ],
+    "ritual_meta_type_QV4_HugeItemAllocator_HugeChunk": ["address"]
   }
 }

@@ -161,3 +161,32 @@ void ritual_list_drop_QFontDatabasePrivate__ApplicationFont__Properties(
     QList<QFontDatabasePrivate::ApplicationFont::Properties> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QFontDatabasePrivate::ApplicationFont::Properties, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QFontDatabasePrivate_ApplicationFont_Properties() {
+  return new QMetaType(QMetaType::fromType<QFontDatabasePrivate::ApplicationFont::Properties>());
+}
+
+//  the QMetaType of
+//      QList<QFontDatabasePrivate::ApplicationFont::Properties>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QFontDatabasePrivate__ApplicationFont__Properties() {
+  return new QMetaType(QMetaType::fromType<QList<QFontDatabasePrivate::ApplicationFont::Properties>>());
+}
+
+//  the QMetaSequence of
+//      QList<QFontDatabasePrivate::ApplicationFont::Properties>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QFontDatabasePrivate__ApplicationFont__Properties() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QFontDatabasePrivate::ApplicationFont::Properties>>());
+}

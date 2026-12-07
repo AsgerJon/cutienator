@@ -17,6 +17,8 @@
     "ritual_ZNK16QWebViewSettings15doTestAttributeENS_12WebAttributeE": [
       "bool", "address", "unsigned int"
     ],
-    "ritual_ZN16QWebViewSettingsD1Ev": ["nothing", "address"]
+    "ritual_ZN16QWebViewSettingsD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QWebViewSettings": ["address"],
+    "ritual_method_list_QWebViewSettings": ["address"]
   }
 }

@@ -52,6 +52,7 @@
     "ritual_get_20QStyleOptionMenuItem4font": ["address", "address"],
     "ritual_set_20QStyleOptionMenuItem4font": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QStyleOptionMenuItem": ["address"]
   }
 }

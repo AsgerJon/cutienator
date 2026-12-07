@@ -102,6 +102,7 @@
     ],
     "ritual_set_28QSGDistanceFieldTextMaterial11m_sgTexture": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSGDistanceFieldTextMaterial": ["address"]
   }
 }

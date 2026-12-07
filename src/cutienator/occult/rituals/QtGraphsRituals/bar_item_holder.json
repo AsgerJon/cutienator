@@ -31,6 +31,9 @@
     "ritual_get_13BarItemHolder11selectedBar": ["bool", "address"],
     "ritual_set_13BarItemHolder11selectedBar": ["nothing", "address", "bool"],
     "ritual_get_13BarItemHolder5color": ["address", "address"],
-    "ritual_set_13BarItemHolder5color": ["nothing", "address", "address"]
+    "ritual_set_13BarItemHolder5color": ["nothing", "address", "address"],
+    "ritual_meta_type_BarItemHolder": ["address"],
+    "ritual_list_meta_type_BarItemHolder_ptr": ["address"],
+    "ritual_list_meta_sequence_BarItemHolder_ptr": ["address"]
   }
 }

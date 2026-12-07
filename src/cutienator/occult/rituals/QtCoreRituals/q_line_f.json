@@ -69,6 +69,9 @@
     "ritual_get_6QLineF3pt1": ["address", "address"],
     "ritual_set_6QLineF3pt1": ["nothing", "address", "address"],
     "ritual_get_6QLineF3pt2": ["address", "address"],
-    "ritual_set_6QLineF3pt2": ["nothing", "address", "address"]
+    "ritual_set_6QLineF3pt2": ["nothing", "address", "address"],
+    "ritual_meta_type_QLineF": ["address"],
+    "ritual_list_meta_type_QLineF": ["address"],
+    "ritual_list_meta_sequence_QLineF": ["address"]
   }
 }

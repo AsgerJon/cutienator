@@ -26,6 +26,7 @@
       "nothing", "address", "unsigned int"
     ],
     "ritual_get_5Http211FrameReader5frame": ["address", "address"],
-    "ritual_set_5Http211FrameReader5frame": ["nothing", "address", "address"]
+    "ritual_set_5Http211FrameReader5frame": ["nothing", "address", "address"],
+    "ritual_meta_type_Http2_FrameReader": ["address"]
   }
 }

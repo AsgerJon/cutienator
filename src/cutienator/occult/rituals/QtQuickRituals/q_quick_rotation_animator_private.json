@@ -14,6 +14,7 @@
     ],
     "ritual_set_29QQuickRotationAnimatorPrivate9direction": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QQuickRotationAnimatorPrivate": ["address"]
   }
 }

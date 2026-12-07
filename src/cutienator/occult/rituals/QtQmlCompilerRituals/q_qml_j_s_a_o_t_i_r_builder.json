@@ -40,6 +40,7 @@
       "nothing", "address", "address", "address", "address"
     ],
     "ritual_ZN18QQmlJSAOTIRBuilderC1Ev": ["address"],
-    "ritual_ZN18QQmlJSAOTIRBuilderC1ERKS_": ["address", "address"]
+    "ritual_ZN18QQmlJSAOTIRBuilderC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QQmlJSAOTIRBuilder": ["address"]
   }
 }

@@ -53,6 +53,7 @@
     ],
     "ritual_drop_QSSGRenderContextInterface__ssp_QSSGShaderLibraryManager": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGRenderContextInterface": ["address"]
   }
 }

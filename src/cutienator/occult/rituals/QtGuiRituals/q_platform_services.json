@@ -37,6 +37,7 @@
     ],
     "ritual_own_ZN17QPlatformServices11colorPickerEP7QWindow": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QPlatformServices": ["address"]
   }
 }

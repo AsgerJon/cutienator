@@ -20,6 +20,7 @@
     "ritual_get_22QIconLoaderEngineEntry3dir": ["address", "address"],
     "ritual_set_22QIconLoaderEngineEntry3dir": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QIconLoaderEngineEntry": ["address"]
   }
 }

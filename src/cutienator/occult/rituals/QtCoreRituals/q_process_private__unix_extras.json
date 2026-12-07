@@ -13,6 +13,7 @@
     ],
     "ritual_set_15QProcessPrivate10UnixExtras17processParameters": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QProcessPrivate_UnixExtras": ["address"]
   }
 }

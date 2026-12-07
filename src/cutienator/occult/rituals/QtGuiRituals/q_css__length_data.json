@@ -9,6 +9,7 @@
     "ritual_ZN4QCss10LengthDataC1Ev": ["address"],
     "ritual_ZN4QCss10LengthDataC1ERKS0_": ["address", "address"],
     "ritual_get_4QCss10LengthData6number": ["double", "address"],
-    "ritual_set_4QCss10LengthData6number": ["nothing", "address", "double"]
+    "ritual_set_4QCss10LengthData6number": ["nothing", "address", "double"],
+    "ritual_meta_type_QCss_LengthData": ["address"]
   }
 }

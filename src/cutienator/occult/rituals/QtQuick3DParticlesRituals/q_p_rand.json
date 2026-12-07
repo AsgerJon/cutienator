@@ -26,6 +26,7 @@
     "ritual_get_6QPRand15m_deterministic": ["bool", "address"],
     "ritual_set_6QPRand15m_deterministic": ["nothing", "address", "bool"],
     "ritual_get_6QPRand12m_randomList": ["address", "address"],
-    "ritual_set_6QPRand12m_randomList": ["nothing", "address", "address"]
+    "ritual_set_6QPRand12m_randomList": ["nothing", "address", "address"],
+    "ritual_meta_type_QPRand": ["address"]
   }
 }

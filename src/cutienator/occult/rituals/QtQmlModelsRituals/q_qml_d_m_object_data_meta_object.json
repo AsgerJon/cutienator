@@ -25,6 +25,9 @@
     "ritual_get_26QQmlDMObjectDataMetaObject6m_type": ["address", "address"],
     "ritual_set_26QQmlDMObjectDataMetaObject6m_type": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN26QQmlDMObjectDataMetaObject8metaCallEP7QObjectN11QMetaObject4CallEiPPv": [
+      "int", "address", "address", "int", "int", "address"
     ]
   }
 }

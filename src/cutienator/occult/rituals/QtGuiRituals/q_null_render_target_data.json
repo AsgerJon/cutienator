@@ -19,6 +19,7 @@
       "nothing", "address", "address"
     ],
     "ritual_get_21QNullRenderTargetData3dpr": ["float", "address"],
-    "ritual_set_21QNullRenderTargetData3dpr": ["nothing", "address", "float"]
+    "ritual_set_21QNullRenderTargetData3dpr": ["nothing", "address", "float"],
+    "ritual_meta_type_QNullRenderTargetData": ["address"]
   }
 }

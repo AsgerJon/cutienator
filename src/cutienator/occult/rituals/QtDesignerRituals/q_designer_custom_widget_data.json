@@ -38,6 +38,7 @@
     ],
     "ritual_ZNK25QDesignerCustomWidgetData15propertyToolTipERK7QString": [
       "text", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_QDesignerCustomWidgetData": ["address"]
   }
 }

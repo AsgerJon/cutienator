@@ -24,6 +24,7 @@
     "ritual_get_14QBindingStatus15groupUpdateData": ["address", "address"],
     "ritual_set_14QBindingStatus15groupUpdateData": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QBindingStatus": ["address"]
   }
 }

@@ -34,6 +34,10 @@
       "bool", "address", "chars", "address"
     ],
     "ritual_method_list_QQuickShaderEffectMesh": ["address"],
-    "ritual_own_ZNK22QQuickShaderEffectMesh3logEv": ["text", "address"]
+    "ritual_own_ZNK22QQuickShaderEffectMesh3logEv": ["text", "address"],
+    "ritual_ZN22QQuickShaderEffectMeshC1EP7QObject": ["address", "address"],
+    "ritual_ZN22QQuickShaderEffectMeshC1ER14QObjectPrivateP7QObject": [
+      "address", "address", "address"
+    ]
   }
 }

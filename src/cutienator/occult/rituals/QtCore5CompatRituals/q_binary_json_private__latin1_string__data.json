@@ -11,6 +11,7 @@
     "ritual_ZN18QBinaryJsonPrivate12Latin1String4DataC1Ev": ["address"],
     "ritual_ZN18QBinaryJsonPrivate12Latin1String4DataC1ERKS1_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QBinaryJsonPrivate_Latin1String_Data": ["address"]
   }
 }

@@ -69,6 +69,7 @@
     "ritual_get_18QScxmlEventBuilder8namelist": ["address", "address"],
     "ritual_set_18QScxmlEventBuilder8namelist": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QScxmlEventBuilder": ["address"]
   }
 }

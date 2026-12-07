@@ -49,6 +49,8 @@
     ],
     "ritual_ZN14QQmlSorterBase24qt_qmlMarker_uncreatableEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_list_meta_type_QQmlSorterBase_ptr": ["address"],
+    "ritual_list_meta_sequence_QQmlSorterBase_ptr": ["address"]
   }
 }

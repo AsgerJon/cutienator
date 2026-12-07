@@ -128,6 +128,9 @@ class QQmlEnginePrivate(QJSEnginePrivate):
     'createBareContext', 'createComponentRootContext', 'incubate',
     'setInternalContext', 'singletonInstance', holds a function that raises
     'NotImplementedError', and its docstring says why.
+  - Qt's QQmlEnginePrivate has static functions beside functions of the
+    object at 'warning'. Through an object, as in C++, a call only a static
+    function takes is handed to it, through the class.
   """
 
   #  The classes Qt writes inside QQmlEnginePrivate, each a class in here as
@@ -1554,6 +1557,28 @@ class QQmlEnginePrivate(QJSEnginePrivate):
         'ritual_ZN17QQmlEnginePrivate7warningEPS_RK5QListI9QQmlErrorE',
         CuteMixin._addressOf(engine), CuteMixin._valueOf(error),
     )
+
+  @overload(QQmlEngine, QQmlError)
+  @overload(NoneType, QQmlError)
+  @overload(QQmlEngine, QList[QQmlError])
+  @overload(NoneType, QList[QQmlError])
+  @overload(THIS, QQmlError)
+  @overload(THIS, QList[QQmlError])
+  def warning(self, *args: object, **kwargs: object) -> None:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QQmlEnginePrivate.warning(...)',
+    which calls one of:
+    - Qt's 'static void QQmlEnginePrivate::warning(QQmlEngine *a0, const
+      QQmlError &a1)'
+    - Qt's 'static void QQmlEnginePrivate::warning(QQmlEngine *a0, const
+      QList<QQmlError> &a1)'
+    - Qt's 'static void QQmlEnginePrivate::warning(QQmlEnginePrivate *a0,
+      const QQmlError &a1)'
+    - Qt's 'static void QQmlEnginePrivate::warning(QQmlEnginePrivate *a0,
+      const QList<QQmlError> &a1)'
+    """
+    return QQmlEnginePrivate.warning(*args, **kwargs)
 
   @overload(QMetaType)
   def valueTypeInstance(

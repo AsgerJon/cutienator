@@ -26,6 +26,7 @@
     ],
     "ritual_set_28QNetworkReplyFileImplPrivate8realFile": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QNetworkReplyFileImplPrivate": ["address"]
   }
 }

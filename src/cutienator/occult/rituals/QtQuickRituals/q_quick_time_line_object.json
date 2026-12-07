@@ -9,6 +9,7 @@
     "ritual_ZN20QQuickTimeLineObjectD1Ev": ["nothing", "address"],
     "ritual_ZN20QQuickTimeLineObjectC1ERKS_": ["address", "address"],
     "ritual_get_20QQuickTimeLineObject2_t": ["address", "address"],
-    "ritual_set_20QQuickTimeLineObject2_t": ["nothing", "address", "address"]
+    "ritual_set_20QQuickTimeLineObject2_t": ["nothing", "address", "address"],
+    "ritual_meta_type_QQuickTimeLineObject": ["address"]
   }
 }

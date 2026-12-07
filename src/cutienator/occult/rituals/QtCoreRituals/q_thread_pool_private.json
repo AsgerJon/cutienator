@@ -77,6 +77,8 @@
     "ritual_get_18QThreadPoolPrivate12serviceLevel": ["int", "address"],
     "ritual_set_18QThreadPoolPrivate12serviceLevel": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_take_QThreadPoolPrivate": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QThreadPoolPrivate": ["address"]
   }
 }

@@ -51,6 +51,7 @@
     ],
     "ritual_ZN6QQmlSA14SourceLocation18operatorEqualsImplERKS0_S2_": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlSA_SourceLocation": ["address"]
   }
 }

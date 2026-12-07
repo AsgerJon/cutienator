@@ -76,6 +76,11 @@
     ],
     "ritual_list_drop_QWindowSystemInterface__TouchPoint": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QWindowSystemInterface_TouchPoint": ["address"],
+    "ritual_list_meta_type_QWindowSystemInterface__TouchPoint": ["address"],
+    "ritual_list_meta_sequence_QWindowSystemInterface__TouchPoint": [
+      "address"
     ]
   }
 }

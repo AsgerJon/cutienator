@@ -773,3 +773,23 @@ Qt3DCore::QAspectJobPtr *ritual_cute_aspect_job_vector_at(
     qsizetype index) {
   return new Qt3DCore::QAspectJobPtr(jobs->at(std::size_t(index)));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QList<Qt3DCore::QAbstractAspect *>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_Qt3DCore__QAbstractAspect_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<Qt3DCore::QAbstractAspect *>>());
+}
+
+//  the QMetaSequence of QList<Qt3DCore::QAbstractAspect *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_Qt3DCore__QAbstractAspect_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<Qt3DCore::QAbstractAspect *>>());
+}

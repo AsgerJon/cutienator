@@ -70,6 +70,7 @@
     ],
     "ritual_set_25QCDistanceFieldGlyphCache13GlyphCacheKey11wordSpacing": [
       "nothing", "address", "float"
-    ]
+    ],
+    "ritual_meta_type_QCDistanceFieldGlyphCache_GlyphCacheKey": ["address"]
   }
 }

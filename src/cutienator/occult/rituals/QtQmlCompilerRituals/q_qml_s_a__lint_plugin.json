@@ -9,6 +9,7 @@
     "ritual_ZN6QQmlSA10LintPlugin14registerPassesEPNS_11PassManagerERKNS_7ElementE": [
       "nothing", "address", "address", "address"
     ],
-    "ritual_take_QQmlSA_LintPlugin": ["bool", "address", "chars", "address"]
+    "ritual_take_QQmlSA_LintPlugin": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QQmlSA_LintPlugin": ["address"]
   }
 }

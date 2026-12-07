@@ -30,6 +30,9 @@
       "address", "address", "long long"
     ],
     "ritual_list_drop_QQuickShortcut__Shortcut": ["nothing", "address"],
-    "ritual_ZN14QQuickShortcut8ShortcutD1Ev": ["nothing", "address"]
+    "ritual_ZN14QQuickShortcut8ShortcutD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QQuickShortcut_Shortcut": ["address"],
+    "ritual_list_meta_type_QQuickShortcut__Shortcut": ["address"],
+    "ritual_list_meta_sequence_QQuickShortcut__Shortcut": ["address"]
   }
 }

@@ -13,6 +13,16 @@
       "nothing", "address", "address", "address", "address"
     ],
     "ritual_ZN26QQuickDesignerCustomParserD1Ev": ["nothing", "address"],
-    "ritual_ZN26QQuickDesignerCustomParserC1ERKS_": ["address", "address"]
+    "ritual_ZN26QQuickDesignerCustomParserC1ERKS_": ["address", "address"],
+    "ritual_own_ZN26QQuickDesignerCustomParser14verifyBindingsERK14QQmlRefPointerIN3QV412CompiledData15CompilationUnitEERK5QListIPKNS2_7BindingEE": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_own_ZN26QQuickDesignerCustomParser13applyBindingsEP7QObjectRK14QQmlRefPointerIN3QV425ExecutableCompilationUnitEERK5QListIPKNS3_12CompiledData7BindingEE": [
+      "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_take_QQuickDesignerCustomParser": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QQuickDesignerCustomParser": ["address"]
   }
 }

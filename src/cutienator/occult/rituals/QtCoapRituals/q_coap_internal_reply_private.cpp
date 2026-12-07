@@ -11,6 +11,7 @@
 #include <QtCoap/private/qcoaprequest_p.h>
 #include <QtCoap/qcoaprequest.h>
 #include <QtCore/qloggingcategory.h>
+#include <cstring>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -27,10 +28,45 @@ inline QCoapInternalMessagePrivate::~QCoapInternalMessagePrivate()
 }
 //  -----------------------------------------------------------------------
 
+//  A QCoapInternalReplyPrivate that Python can take functions over in. Every QCoapInternalReplyPrivate
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQCoapInternalReplyPrivateCall0)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+class CuteQCoapInternalReplyPrivate : public QCoapInternalReplyPrivate {
+public:
+  using QCoapInternalReplyPrivate::QCoapInternalReplyPrivate;
+  void *taken[1] = {};
+
+  bool take(const char *key, void *call) {
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[0] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+    return false;
+  }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQCoapInternalReplyPrivateCall0 cuteCall = reinterpret_cast<CuteQCoapInternalReplyPrivateCall0>(taken[0]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+};
+
 //  QCoapInternalReplyPrivate::QCoapInternalReplyPrivate()
 extern "C" Q_DECL_EXPORT
 QCoapInternalReplyPrivate *ritual_ZN25QCoapInternalReplyPrivateC1Ev() {
-  return new QCoapInternalReplyPrivate();
+  return new CuteQCoapInternalReplyPrivate();
 }
 
 //  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
@@ -71,4 +107,27 @@ void ritual_set_25QCoapInternalReplyPrivate13senderAddress(
     QCoapInternalReplyPrivate *self,
     const QHostAddress *value) {
   self->senderAddress = *value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  a Python function taken by a CuteQCoapInternalReplyPrivate, for the
+//      function named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QCoapInternalReplyPrivate(
+    QCoapInternalReplyPrivate *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQCoapInternalReplyPrivate *>(self)->take(key, call);
+}
+
+//  the QMetaType of QCoapInternalReplyPrivate, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QCoapInternalReplyPrivate() {
+  return new QMetaType(QMetaType::fromType<QCoapInternalReplyPrivate>());
 }

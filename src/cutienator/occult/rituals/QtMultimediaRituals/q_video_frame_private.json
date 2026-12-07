@@ -73,6 +73,7 @@
     ],
     "ritual_set_18QVideoFramePrivate26presentationTransformation": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QVideoFramePrivate": ["address"]
   }
 }

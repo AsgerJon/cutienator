@@ -81,3 +81,26 @@ QWebEngineQuotaRequest *ritual_ZN22QWebEngineQuotaRequestC1ERKS_(
 }
 
 #endif  // QT_DEPRECATED_SINCE(6, 5)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_DEPRECATED_SINCE(6, 5)
+
+//  the QMetaType of QWebEngineQuotaRequest, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QWebEngineQuotaRequest() {
+  return new QMetaType(QMetaType::fromType<QWebEngineQuotaRequest>());
+}
+
+//  the meta-object moc wrote for QWebEngineQuotaRequest, which Qt marks
+//      Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QWebEngineQuotaRequest() {
+  return &QWebEngineQuotaRequest::staticMetaObject;
+}
+
+#endif  // QT_DEPRECATED_SINCE(6, 5)

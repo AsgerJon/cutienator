@@ -169,6 +169,15 @@
     ],
     "ritual_map_drop_QMultiHash_QString_QDomNodePrivate_ptr": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QDomNodePrivate": ["address"],
+    "ritual_list_meta_type_QDomNodePrivate_ptr": ["address"],
+    "ritual_list_meta_sequence_QDomNodePrivate_ptr": ["address"],
+    "ritual_map_meta_type_QMultiHash_QString_QDomNodePrivate_ptr": [
+      "address"
+    ],
+    "ritual_map_meta_association_QMultiHash_QString_QDomNodePrivate_ptr": [
+      "address"
     ]
   }
 }

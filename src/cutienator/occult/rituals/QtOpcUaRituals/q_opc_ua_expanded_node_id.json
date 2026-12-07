@@ -32,6 +32,7 @@
     "ritual_ZNK20QOpcUaExpandedNodeId6nodeIdEv": ["text", "address"],
     "ritual_ZN20QOpcUaExpandedNodeId9setNodeIdERK7QString": [
       "nothing", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_QOpcUaExpandedNodeId": ["address"]
   }
 }

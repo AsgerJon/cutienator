@@ -54,6 +54,7 @@
     ],
     "ritual_drop_QBarDataProxyPrivate__QPair_float_float": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QBarDataProxyPrivate": ["address"]
   }
 }

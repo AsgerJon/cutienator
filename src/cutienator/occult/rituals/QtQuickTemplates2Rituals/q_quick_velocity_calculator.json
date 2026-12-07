@@ -37,6 +37,7 @@
     ],
     "ritual_set_24QQuickVelocityCalculator17m_point2Timestamp": [
       "nothing", "address", "long long"
-    ]
+    ],
+    "ritual_meta_type_QQuickVelocityCalculator": ["address"]
   }
 }

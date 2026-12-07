@@ -25,6 +25,7 @@
     "ritual_get_22QPropertyChangeTrigger6target": ["address", "address"],
     "ritual_set_22QPropertyChangeTrigger6target": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QPropertyChangeTrigger": ["address"]
   }
 }

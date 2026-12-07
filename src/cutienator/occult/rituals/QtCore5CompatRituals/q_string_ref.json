@@ -246,6 +246,9 @@
     "ritual_get_10QStringRef6m_size": ["int", "address"],
     "ritual_set_10QStringRef6m_size": ["nothing", "address", "int"],
     "ritual_cute_string_ref_string_view": ["address", "address"],
-    "ritual_cute_string_ref_any_string_view": ["address", "address"]
+    "ritual_cute_string_ref_any_string_view": ["address", "address"],
+    "ritual_meta_type_QStringRef": ["address"],
+    "ritual_list_meta_type_QStringRef": ["address"],
+    "ritual_list_meta_sequence_QStringRef": ["address"]
   }
 }

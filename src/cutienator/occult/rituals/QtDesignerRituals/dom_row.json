@@ -25,6 +25,9 @@
     "ritual_get_6DomRow10m_children": ["unsigned int", "address"],
     "ritual_set_6DomRow10m_children": ["nothing", "address", "unsigned int"],
     "ritual_get_6DomRow10m_property": ["address", "address"],
-    "ritual_set_6DomRow10m_property": ["nothing", "address", "address"]
+    "ritual_set_6DomRow10m_property": ["nothing", "address", "address"],
+    "ritual_meta_type_DomRow": ["address"],
+    "ritual_list_meta_type_DomRow_ptr": ["address"],
+    "ritual_list_meta_sequence_DomRow_ptr": ["address"]
   }
 }

@@ -13,6 +13,7 @@
     "ritual_get_7QHolder10holderName": ["text", "address"],
     "ritual_set_7QHolder10holderName": ["nothing", "address", "text"],
     "ritual_get_7QHolder9holderPos": ["long long", "address"],
-    "ritual_set_7QHolder9holderPos": ["nothing", "address", "long long"]
+    "ritual_set_7QHolder9holderPos": ["nothing", "address", "long long"],
+    "ritual_meta_type_QHolder": ["address"]
   }
 }

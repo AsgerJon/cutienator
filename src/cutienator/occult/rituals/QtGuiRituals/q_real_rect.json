@@ -15,6 +15,7 @@
     "ritual_get_9QRealRect2x2": ["double", "address"],
     "ritual_set_9QRealRect2x2": ["nothing", "address", "double"],
     "ritual_get_9QRealRect2y2": ["double", "address"],
-    "ritual_set_9QRealRect2y2": ["nothing", "address", "double"]
+    "ritual_set_9QRealRect2y2": ["nothing", "address", "double"],
+    "ritual_meta_type_QRealRect": ["address"]
   }
 }

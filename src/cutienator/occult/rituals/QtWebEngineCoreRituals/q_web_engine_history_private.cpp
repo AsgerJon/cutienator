@@ -89,3 +89,16 @@ void ritual_set_24QWebEngineHistoryPrivate5items(
     const QList<QWebEngineHistoryItem> *value) {
   self->items = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QWebEngineHistoryPrivate, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QWebEngineHistoryPrivate() {
+  return new QMetaType(QMetaType::fromType<QWebEngineHistoryPrivate>());
+}

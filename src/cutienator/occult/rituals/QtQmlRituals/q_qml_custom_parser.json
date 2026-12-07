@@ -62,6 +62,12 @@
       "nothing", "address", "address"
     ],
     "ritual_get_16QQmlCustomParser7m_flags": ["int", "address"],
-    "ritual_set_16QQmlCustomParser7m_flags": ["nothing", "address", "int"]
+    "ritual_set_16QQmlCustomParser7m_flags": ["nothing", "address", "int"],
+    "ritual_ZN16QQmlCustomParserC1Ev": ["address"],
+    "ritual_ZN16QQmlCustomParserC1E6QFlagsINS_4FlagEE": ["address", "int"],
+    "ritual_take_QQmlCustomParser": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QQmlCustomParser": ["address"],
+    "ritual_map_meta_type_QHash_int_QQmlCustomParser_ptr": ["address"],
+    "ritual_map_meta_association_QHash_int_QQmlCustomParser_ptr": ["address"]
   }
 }

@@ -59,6 +59,7 @@
     ],
     "ritual_ZN20QTemporaryFileEngine10initializeERK7QStringjb": [
       "nothing", "address", "text", "unsigned int", "bool"
-    ]
+    ],
+    "ritual_meta_type_QTemporaryFileEngine": ["address"]
   }
 }

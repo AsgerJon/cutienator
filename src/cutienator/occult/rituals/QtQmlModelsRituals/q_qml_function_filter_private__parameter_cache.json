@@ -17,6 +17,7 @@
     ],
     "ritual_set_25QQmlFunctionFilterPrivate14ParameterCache10paramsInfo": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlFunctionFilterPrivate_ParameterCache": ["address"]
   }
 }

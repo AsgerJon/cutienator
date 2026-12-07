@@ -681,3 +681,16 @@ void ritual_set_27QQuickShapeSoftwareRenderer4m_sp(
     const QList<QQuickShapeSoftwareRenderer::ShapePathGuiData> *value) {
   self->m_sp = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QQuickShapeSoftwareRenderer, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQuickShapeSoftwareRenderer() {
+  return new QMetaType(QMetaType::fromType<QQuickShapeSoftwareRenderer>());
+}

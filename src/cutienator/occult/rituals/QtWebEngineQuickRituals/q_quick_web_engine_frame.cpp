@@ -144,3 +144,14 @@ QQuickWebEngineFrame *ritual_ZN20QQuickWebEngineFrameC1ERKS_(
     const QQuickWebEngineFrame *other) {
   return new QQuickWebEngineFrame(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  the meta-object moc wrote for QQuickWebEngineFrame, which Qt marks
+//      Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QQuickWebEngineFrame() {
+  return &QQuickWebEngineFrame::staticMetaObject;
+}

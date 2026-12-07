@@ -48,6 +48,8 @@
     ],
     "ritual_own_ZN23QWaylandQtWindowManager10initializeEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QWaylandQtWindowManager": ["address"],
+    "ritual_method_list_QWaylandQtWindowManager": ["address"]
   }
 }

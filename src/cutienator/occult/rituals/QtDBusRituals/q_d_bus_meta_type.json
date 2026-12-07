@@ -24,6 +24,7 @@
     ],
     "ritual_ZN13QDBusMetaTypeD1Ev": ["nothing", "address"],
     "ritual_ZN13QDBusMetaTypeC1Ev": ["address"],
-    "ritual_ZN13QDBusMetaTypeC1ERKS_": ["address", "address"]
+    "ritual_ZN13QDBusMetaTypeC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QDBusMetaType": ["address"]
   }
 }

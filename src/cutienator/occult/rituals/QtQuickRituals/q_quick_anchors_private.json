@@ -292,6 +292,7 @@
     "ritual_ZN20QQuickAnchorsPrivate11fillChangedEv": ["nothing", "address"],
     "ritual_ZN20QQuickAnchorsPrivate15centerInChangedEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickAnchorsPrivate": ["address"]
   }
 }

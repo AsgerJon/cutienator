@@ -98,3 +98,16 @@ void ritual_set_10QtTaskTree9GroupItem9GroupData14m_groupHandler(
     const QtTaskTree::GroupItem::GroupHandler *value) {
   self->m_groupHandler = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QtTaskTree::GroupItem::GroupData, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QtTaskTree_GroupItem_GroupData() {
+  return new QMetaType(QMetaType::fromType<QtTaskTree::GroupItem::GroupData>());
+}

@@ -43,6 +43,8 @@
     "ritual_ZNK19QQmlEasingValueType11bezierCurveEv": ["address", "address"],
     "ritual_ZN19QQmlEasingValueTypeD1Ev": ["nothing", "address"],
     "ritual_drop_QQmlEasingValueType__QList_qreal": ["nothing", "address"],
-    "ritual_ZN19QQmlEasingValueTypeC1ERKS_": ["address", "address"]
+    "ritual_ZN19QQmlEasingValueTypeC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QQmlEasingValueType": ["address"],
+    "ritual_method_list_QQmlEasingValueType": ["address"]
   }
 }

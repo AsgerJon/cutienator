@@ -140,3 +140,36 @@ void ritual_set_23QXmlStreamReaderPrivate17BufferAndEncoding8encoding(
 
 #endif  // QT_CONFIG(xmlstreamreader)
 #endif  // QT_CONFIG(xmlstream)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+
+//  the QMetaType of QXmlStreamReaderPrivate::BufferAndEncoding, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QXmlStreamReaderPrivate_BufferAndEncoding() {
+  return new QMetaType(QMetaType::fromType<QXmlStreamReaderPrivate::BufferAndEncoding>());
+}
+
+//  the QMetaType of QList<QXmlStreamReaderPrivate::BufferAndEncoding>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QXmlStreamReaderPrivate__BufferAndEncoding() {
+  return new QMetaType(QMetaType::fromType<QList<QXmlStreamReaderPrivate::BufferAndEncoding>>());
+}
+
+//  the QMetaSequence of QList<QXmlStreamReaderPrivate::BufferAndEncoding>,
+//      as QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QXmlStreamReaderPrivate__BufferAndEncoding() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QXmlStreamReaderPrivate::BufferAndEncoding>>());
+}
+
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)

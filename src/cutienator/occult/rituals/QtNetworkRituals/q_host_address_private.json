@@ -36,6 +36,7 @@
     "ritual_get_19QHostAddressPrivate8protocol": ["signed char", "address"],
     "ritual_set_19QHostAddressPrivate8protocol": [
       "nothing", "address", "signed char"
-    ]
+    ],
+    "ritual_meta_type_QHostAddressPrivate": ["address"]
   }
 }

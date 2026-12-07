@@ -139,3 +139,34 @@ void ritual_ZN25QQmlTreeModelToTableModel8TreeItemD1Ev(
 }
 
 #endif  // QT_CONFIG(qml_table_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(qml_table_model)
+
+//  the QMetaType of QQmlTreeModelToTableModel::TreeItem, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlTreeModelToTableModel_TreeItem() {
+  return new QMetaType(QMetaType::fromType<QQmlTreeModelToTableModel::TreeItem>());
+}
+
+//  the QMetaType of QList<QQmlTreeModelToTableModel::TreeItem>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QQmlTreeModelToTableModel__TreeItem() {
+  return new QMetaType(QMetaType::fromType<QList<QQmlTreeModelToTableModel::TreeItem>>());
+}
+
+//  the QMetaSequence of QList<QQmlTreeModelToTableModel::TreeItem>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QQmlTreeModelToTableModel__TreeItem() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QQmlTreeModelToTableModel::TreeItem>>());
+}
+
+#endif  // QT_CONFIG(qml_table_model)

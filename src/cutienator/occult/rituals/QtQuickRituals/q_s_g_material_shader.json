@@ -39,6 +39,17 @@
     ],
     "ritual_ZN17QSGMaterialShader9setShaderENS_5StageERK7QShader": [
       "nothing", "address", "int", "address"
-    ]
+    ],
+    "ritual_own_ZN17QSGMaterialShader17updateUniformDataERNS_11RenderStateEP11QSGMaterialS3_": [
+      "bool", "address", "address", "address", "address"
+    ],
+    "ritual_own_ZN17QSGMaterialShader18updateSampledImageERNS_11RenderStateEiPP10QSGTextureP11QSGMaterialS6_": [
+      "nothing", "address", "address", "int", "address", "address", "address"
+    ],
+    "ritual_own_ZN17QSGMaterialShader27updateGraphicsPipelineStateERNS_11RenderStateEPNS_21GraphicsPipelineStateEP11QSGMaterialS5_": [
+      "bool", "address", "address", "address", "address", "address"
+    ],
+    "ritual_take_QSGMaterialShader": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QSGMaterialShader": ["address"]
   }
 }

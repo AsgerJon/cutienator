@@ -22,6 +22,7 @@
 #include <QtCore/qloggingcategory.h>
 #include <QtCore/qstringlist.h>
 #include <QtCore/private/qobject_p.h>
+#include <cstring>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -65,6 +66,62 @@ inline void QQmlConnectionsParser::verifyBindings(
 }
 //  -----------------------------------------------------------------------
 
+//  A QQmlConnectionsParser that Python can take functions over in. Every QQmlConnectionsParser
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+typedef void (*CuteQQmlConnectionsParserCall0)(const void *, const QQmlRefPointer<QV4::CompiledData::CompilationUnit> *, const QList<const QV4::CompiledData::Binding *> *, int *);
+typedef void (*CuteQQmlConnectionsParserCall1)(const void *, QObject *, const QQmlRefPointer<QV4::ExecutableCompilationUnit> *, const QList<const QV4::CompiledData::Binding *> *, int *);
+class CuteQQmlConnectionsParser : public QQmlConnectionsParser {
+public:
+  using QQmlConnectionsParser::QQmlConnectionsParser;
+  CuteQQmlConnectionsParser(const QQmlConnectionsParser & other) : QQmlConnectionsParser(other) {}
+  void *taken[2] = {};
+
+  bool take(const char *key, void *call) {
+    if (!std::strcmp(key, "_ZN16QQmlCustomParser14verifyBindingsERK14QQmlRefPointerIN3QV412CompiledData15CompilationUnitEERK5QListIPKNS2_7BindingEE")) {
+      taken[0] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN16QQmlCustomParser13applyBindingsEP7QObjectRK14QQmlRefPointerIN3QV425ExecutableCompilationUnitEERK5QListIPKNS3_12CompiledData7BindingEE")) {
+      taken[1] = call;
+      return true;
+    }
+    return false;
+  }
+
+  //  void QQmlConnectionsParser::verifyBindings(const
+  //      QQmlRefPointer<QV4::CompiledData::CompilationUnit>
+  //      &compilationUnit, const QList<const QV4::CompiledData::Binding *>
+  //      &props)
+  void verifyBindings(
+      const QQmlRefPointer<QV4::CompiledData::CompilationUnit> &compilationUnit,
+      const QList<const QV4::CompiledData::Binding *> &props) override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQQmlConnectionsParserCall0 cuteCall = reinterpret_cast<CuteQQmlConnectionsParserCall0>(taken[0]);
+      cuteCall(this, &compilationUnit, &props, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QQmlConnectionsParser::verifyBindings(compilationUnit, props);
+  }
+
+  //  void QQmlConnectionsParser::applyBindings(QObject *object, const
+  //      QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit,
+  //      const QList<const QV4::CompiledData::Binding *> &bindings)
+  void applyBindings(
+      QObject *object,
+      const QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit,
+      const QList<const QV4::CompiledData::Binding *> &bindings) override {
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQQmlConnectionsParserCall1 cuteCall = reinterpret_cast<CuteQQmlConnectionsParserCall1>(taken[1]);
+      cuteCall(this, object, &compilationUnit, &bindings, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QQmlConnectionsParser::applyBindings(object, compilationUnit, bindings);
+  }
+};
+
 //  void QQmlConnectionsParser::verifyBindings(const
 //      QQmlRefPointer<QV4::CompiledData::CompilationUnit> &compilationUnit,
 //      const QList<const QV4::CompiledData::Binding *> &props)
@@ -92,4 +149,29 @@ void ritual_ZN21QQmlConnectionsParser13applyBindingsEP7QObjectRK14QQmlRefPointer
 extern "C" Q_DECL_EXPORT
 void ritual_ZN21QQmlConnectionsParserD1Ev(QQmlConnectionsParser *self) {
   delete self;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QQmlConnectionsParser::verifyBindings(const
+//      QQmlRefPointer<QV4::CompiledData::CompilationUnit> &compilationUnit,
+//      const QList<const QV4::CompiledData::Binding *> &props)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN21QQmlConnectionsParser14verifyBindingsERK14QQmlRefPointerIN3QV412CompiledData15CompilationUnitEERK5QListIPKNS2_7BindingEE(
+    QQmlConnectionsParser *self,
+    const QQmlRefPointer<QV4::CompiledData::CompilationUnit> *compilationUnit,
+    const QList<const QV4::CompiledData::Binding *> *props) {
+  self->QQmlConnectionsParser::verifyBindings(*compilationUnit, *props);
+}
+
+//  a Python function taken by a CuteQQmlConnectionsParser, for the function
+//      named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QQmlConnectionsParser(
+    QQmlConnectionsParser *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQQmlConnectionsParser *>(self)->take(key, call);
 }

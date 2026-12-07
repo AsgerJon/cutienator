@@ -32,6 +32,7 @@
     "ritual_get_16QSGGradientCache12GradientDesc2v1": ["double", "address"],
     "ritual_set_16QSGGradientCache12GradientDesc2v1": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_meta_type_QSGGradientCache_GradientDesc": ["address"]
   }
 }

@@ -27,6 +27,7 @@
     ],
     "ritual_set_3QV413MemoryManager10Statistics14maxUsedAfterGC": [
       "nothing", "address", "size_t"
-    ]
+    ],
+    "ritual_meta_type_QV4_MemoryManager_Statistics": ["address"]
   }
 }

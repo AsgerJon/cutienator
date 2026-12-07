@@ -31,6 +31,7 @@
     "ritual_ZNK19QOpcUaEUInformation11descriptionEv": ["address", "address"],
     "ritual_ZN19QOpcUaEUInformation14setDescriptionERK19QOpcUaLocalizedText": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpcUaEUInformation": ["address"]
   }
 }

@@ -112,6 +112,7 @@
       "address", "address", "address"
     ],
     "ritual_ZN20QTextTableCellFormatD1Ev": ["nothing", "address"],
-    "ritual_ZN20QTextTableCellFormatC1ERKS_": ["address", "address"]
+    "ritual_ZN20QTextTableCellFormatC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QTextTableCellFormat": ["address"]
   }
 }

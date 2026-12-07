@@ -13,6 +13,7 @@
     "ritual_ZN33QSqlDatabaseDefaultConnectionNameC1Ev": ["address"],
     "ritual_ZN33QSqlDatabaseDefaultConnectionNameC1ERKS_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSqlDatabaseDefaultConnectionName": ["address"]
   }
 }

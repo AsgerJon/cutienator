@@ -12,6 +12,7 @@
     "ritual_ZN22QGeoCameraTilesPrivate7TileMapD1Ev": ["nothing", "address"],
     "ritual_ZN22QGeoCameraTilesPrivate7TileMapC1ERKS0_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QGeoCameraTilesPrivate_TileMap": ["address"]
   }
 }

@@ -41,6 +41,7 @@
     ],
     "ritual_set_9Qt3DInput5Input13MovingAverage7m_total": [
       "nothing", "address", "float"
-    ]
+    ],
+    "ritual_meta_type_Qt3DInput_Input_MovingAverage": ["address"]
   }
 }

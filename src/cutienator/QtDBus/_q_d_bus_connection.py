@@ -210,7 +210,8 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtDBus',
         'ritual_ZN15QDBusConnection12connectToBusENS_7BusTypeERK7QString',
-        type.value, name)
+        type.value, name,
+    )
     return QDBusConnection._cuteOwning(address)
 
   @staticmethod
@@ -242,7 +243,8 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
     #      const QString &name)
     address = Rituals.callFrom(
         'QtDBus', 'ritual_ZN15QDBusConnection12connectToBusERK7QStringS2_',
-        address, name)
+        address, name,
+    )
     return QDBusConnection._cuteOwning(address)
 
   @staticmethod
@@ -274,7 +276,8 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
     #      const QString &name)
     address = Rituals.callFrom(
         'QtDBus', 'ritual_ZN15QDBusConnection13connectToPeerERK7QStringS2_',
-        address, name)
+        address, name,
+    )
     return QDBusConnection._cuteOwning(address)
 
   @staticmethod
@@ -296,7 +299,8 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
     #  void QDBusConnection::disconnectFromBus(const QString &name)
     Rituals.callFrom(
         'QtDBus', 'ritual_ZN15QDBusConnection17disconnectFromBusERK7QString',
-        name)
+        name,
+    )
 
   @staticmethod
   @overload(str)
@@ -317,7 +321,9 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
     #  void QDBusConnection::disconnectFromPeer(const QString &name)
     Rituals.callFrom(
         'QtDBus',
-        'ritual_ZN15QDBusConnection18disconnectFromPeerERK7QString', name)
+        'ritual_ZN15QDBusConnection18disconnectFromPeerERK7QString',
+        name,
+    )
 
   @staticmethod
   def localMachineId() -> QByteArray:
@@ -335,7 +341,8 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
     """
     #  QByteArray QDBusConnection::localMachineId()
     address = Rituals.callFrom(
-        'QtDBus', 'ritual_ZN15QDBusConnection14localMachineIdEv')
+        'QtDBus', 'ritual_ZN15QDBusConnection14localMachineIdEv',
+    )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -355,7 +362,8 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusConnection QDBusConnection::sessionBus()
     address = Rituals.callFrom(
-        'QtDBus', 'ritual_ZN15QDBusConnection10sessionBusEv')
+        'QtDBus', 'ritual_ZN15QDBusConnection10sessionBusEv',
+    )
     return QDBusConnection._cuteOwning(address)
 
   @staticmethod
@@ -374,7 +382,8 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusConnection QDBusConnection::systemBus()
     address = Rituals.callFrom(
-        'QtDBus', 'ritual_ZN15QDBusConnection9systemBusEv')
+        'QtDBus', 'ritual_ZN15QDBusConnection9systemBusEv',
+    )
     return QDBusConnection._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -847,7 +856,8 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusConnection::QDBusConnection(const QString &name)
     self._noteCreation(QDBusConnection, lambda: Rituals.callFrom(
-        'QtDBus', 'ritual_ZN15QDBusConnectionC1ERK7QString', name))
+        'QtDBus', 'ritual_ZN15QDBusConnectionC1ERK7QString', name,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDBusConnection) -> None:
@@ -867,7 +877,8 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusConnection::QDBusConnection(const QDBusConnection &other)
     self._noteCreation(QDBusConnection, lambda: Rituals.callFrom(
-        'QtDBus', 'ritual_ZN15QDBusConnectionC1ERKS_', self._valueOf(other)))
+        'QtDBus', 'ritual_ZN15QDBusConnectionC1ERKS_', self._valueOf(other),
+    ))
 
   @overload(QDBusConnectionPrivate)
   @overload(NoneType)
@@ -890,7 +901,8 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
     #  QDBusConnection::QDBusConnection(QDBusConnectionPrivate *dd)
     self._noteCreation(QDBusConnection, lambda: Rituals.callFrom(
         'QtDBus', 'ritual_ZN15QDBusConnectionC1EP22QDBusConnectionPrivate',
-        self._addressOf(dd)))
+        self._addressOf(dd),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

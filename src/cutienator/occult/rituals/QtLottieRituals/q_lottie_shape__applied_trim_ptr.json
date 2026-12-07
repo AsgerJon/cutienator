@@ -13,6 +13,7 @@
     "ritual_ZNK12QLottieShape14AppliedTrimPtr4dataEv": [
       "address", "address"
     ],
-    "ritual_ZNK12QLottieShape14AppliedTrimPtr4ownsEv": ["bool", "address"]
+    "ritual_ZNK12QLottieShape14AppliedTrimPtr4ownsEv": ["bool", "address"],
+    "ritual_meta_type_QLottieShape_AppliedTrimPtr": ["address"]
   }
 }

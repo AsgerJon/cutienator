@@ -36,6 +36,7 @@
     "ritual_get_23QSSGEffectSceneCacheKey10m_hashCode": ["size_t", "address"],
     "ritual_set_23QSSGEffectSceneCacheKey10m_hashCode": [
       "nothing", "address", "size_t"
-    ]
+    ],
+    "ritual_meta_type_QSSGEffectSceneCacheKey": ["address"]
   }
 }

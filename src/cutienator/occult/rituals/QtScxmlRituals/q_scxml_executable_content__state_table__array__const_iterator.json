@@ -34,6 +34,9 @@
     ],
     "ritual_set_23QScxmlExecutableContent10StateTable5Array14const_iterator3pos": [
       "nothing", "address", "int"
+    ],
+    "ritual_meta_type_QScxmlExecutableContent_StateTable_Array_const_iterator": [
+      "address"
     ]
   }
 }

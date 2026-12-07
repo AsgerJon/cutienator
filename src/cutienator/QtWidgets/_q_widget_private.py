@@ -189,6 +189,9 @@ class QWidgetPrivate(QObjectPrivate):
   - Each name of Qt's QWidgetPrivate that has no cute function yet,
     'adjustFlags', 'invalidateBackingStore', 'repaint', 'update', holds a
     function that raises 'NotImplementedError', and its docstring says why.
+  - Qt's QWidgetPrivate has static functions beside functions of the object
+    at 'insertIntoFocusChain'. Through an object, as in C++, a call only a
+    static function takes is handed to it, through the class.
   """
 
   #  The enums Qt writes inside QWidgetPrivate, each a class in here as in
@@ -6133,6 +6136,18 @@ class QWidgetPrivate(QObjectPrivate):
         CuteMixin._valueOf(toBeInserted), direction.value,
         CuteMixin._addressOf(position),
     )
+
+  @overload(QList[QWidget], FocusDirection, QWidget)
+  @overload(QList[QWidget], FocusDirection, NoneType)
+  def insertIntoFocusChain(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'QWidgetPrivate.insertIntoFocusChain(...)', which calls Qt's 'static bool
+    QWidgetPrivate::insertIntoFocusChain(const QWidgetList &toBeInserted,
+    FocusDirection direction, QWidget *position)'.
+    """
+    return QWidgetPrivate.insertIntoFocusChain(*args, **kwargs)
 
   @overload(QWidget)
   @overload(NoneType)

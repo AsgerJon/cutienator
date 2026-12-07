@@ -75,6 +75,9 @@
     "ritual_list_add_QPen": ["nothing", "address", "address"],
     "ritual_list_size_QPen": ["long long", "address"],
     "ritual_list_at_QPen": ["address", "address", "long long"],
-    "ritual_list_drop_QPen": ["nothing", "address"]
+    "ritual_list_drop_QPen": ["nothing", "address"],
+    "ritual_meta_type_QPen": ["address"],
+    "ritual_list_meta_type_QPen": ["address"],
+    "ritual_list_meta_sequence_QPen": ["address"]
   }
 }

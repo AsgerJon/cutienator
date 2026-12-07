@@ -19,6 +19,7 @@
     "ritual_get_23QScxmlExecutableContent10JavaScript2go": ["int", "address"],
     "ritual_set_23QScxmlExecutableContent10JavaScript2go": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QScxmlExecutableContent_JavaScript": ["address"]
   }
 }

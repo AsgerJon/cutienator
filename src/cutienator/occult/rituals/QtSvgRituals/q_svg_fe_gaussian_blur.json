@@ -40,6 +40,7 @@
     ],
     "ritual_own_ZNK18QSvgFeGaussianBlur5applyERK4QMapI7QString6QImageEP8QPainterRK6QRectFSA_N5QtSvg9UnitTypesESC_": [
       "address", "address", "address", "address", "address", "address", "unsigned int", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QSvgFeGaussianBlur": ["address"]
   }
 }

@@ -52,6 +52,9 @@
     "ritual_list_at_QQuickContext2DTile_ptr": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QQuickContext2DTile_ptr": ["nothing", "address"]
+    "ritual_list_drop_QQuickContext2DTile_ptr": ["nothing", "address"],
+    "ritual_meta_type_QQuickContext2DTile": ["address"],
+    "ritual_list_meta_type_QQuickContext2DTile_ptr": ["address"],
+    "ritual_list_meta_sequence_QQuickContext2DTile_ptr": ["address"]
   }
 }

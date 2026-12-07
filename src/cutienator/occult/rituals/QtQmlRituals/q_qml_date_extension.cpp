@@ -42,3 +42,21 @@ QQmlDateExtension *ritual_ZN17QQmlDateExtensionC1ERKS_(
 
 #endif  // QT_CONFIG(qml_locale)
 #endif  // QT_CONFIG(qml_locale)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(qml_locale)
+#if QT_CONFIG(qml_locale)
+
+//  the QMetaType of QQmlDateExtension, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlDateExtension() {
+  return new QMetaType(QMetaType::fromType<QQmlDateExtension>());
+}
+
+#endif  // QT_CONFIG(qml_locale)
+#endif  // QT_CONFIG(qml_locale)

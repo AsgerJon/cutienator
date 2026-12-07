@@ -23,6 +23,9 @@
     ],
     "ritual_set_20QQuick3DSceneManager21LightmapSourceTracker7isDirty": [
       "nothing", "address", "bool"
+    ],
+    "ritual_meta_type_QQuick3DSceneManager_LightmapSourceTracker": [
+      "address"
     ]
   }
 }

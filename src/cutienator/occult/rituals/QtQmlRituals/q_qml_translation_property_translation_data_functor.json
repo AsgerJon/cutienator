@@ -19,6 +19,9 @@
     ],
     "ritual_get_45QQmlTranslationPropertyTranslationDataFunctor15translationData": [
       "address", "address"
+    ],
+    "ritual_meta_type_QQmlTranslationPropertyTranslationDataFunctor": [
+      "address"
     ]
   }
 }

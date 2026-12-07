@@ -45,6 +45,7 @@
     "ritual_own_ZNK26QAccessibleActionInterface26localizedActionDescriptionERK7QString": [
       "text", "address", "text"
     ],
-    "ritual_ZN26QAccessibleActionInterfaceC1Ev": ["address"]
+    "ritual_ZN26QAccessibleActionInterfaceC1Ev": ["address"],
+    "ritual_meta_type_QAccessibleActionInterface": ["address"]
   }
 }

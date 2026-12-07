@@ -17,6 +17,7 @@
     "ritual_get_23QScxmlExecutableContent3Log4expr": ["int", "address"],
     "ritual_set_23QScxmlExecutableContent3Log4expr": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QScxmlExecutableContent_Log": ["address"]
   }
 }

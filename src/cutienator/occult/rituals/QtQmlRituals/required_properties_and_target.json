@@ -20,6 +20,7 @@
     "ritual_get_27RequiredPropertiesAndTarget6target": ["address", "address"],
     "ritual_set_27RequiredPropertiesAndTarget6target": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_RequiredPropertiesAndTarget": ["address"]
   }
 }

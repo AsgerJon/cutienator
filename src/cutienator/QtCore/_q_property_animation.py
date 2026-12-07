@@ -18,11 +18,10 @@ from ..occult import Rituals
 from . import QAbstractAnimation, QObject, QVariantAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from . import QByteArray, QEvent, QMetaObject, QPropertyAnimationPrivate
-  from . import QVariant
-  from . import QBindable
+  from . import QBindable, QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -135,7 +134,8 @@ class QPropertyAnimation(QVariantAnimation):
     #  QString QPropertyAnimation::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN18QPropertyAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -311,7 +311,8 @@ class QPropertyAnimation(QVariantAnimation):
     #  QPropertyAnimation::QPropertyAnimation(QObject *parent)
     self._noteCreation(QPropertyAnimation, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN18QPropertyAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QObject, QByteArray)
   @overload(NoneType, QByteArray)
@@ -354,7 +355,8 @@ class QPropertyAnimation(QVariantAnimation):
         'QtCore',
         'ritual_ZN18QPropertyAnimationC1EP7QObjectRK10QByteArrayS1_',
         self._addressOf(target, 'QObject'), self._valueOf(propertyName),
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

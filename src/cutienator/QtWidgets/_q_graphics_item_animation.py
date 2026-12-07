@@ -665,14 +665,6 @@ class QGraphicsItemAnimation(QObject):
     #  void QGraphicsItemAnimation::setStep(qreal x)
     self.uglySide.call('ritual_ZN22QGraphicsItemAnimation7setStepEd', x)
 
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
   def _cuteStepPairs(self, ritual: str, points: bool) -> List[Tuple]:
     """Gives the pairs of the QList<std::pair<qreal, ...>> the ritual
     named 'ritual' gives, as a list of Python of tuples: each step, a
@@ -705,6 +697,14 @@ class QGraphicsItemAnimation(QObject):
     return [
         (flat[index], QPointF(flat[index + 1], flat[index + 2]))
         for index in range(0, len(flat), 3)]
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

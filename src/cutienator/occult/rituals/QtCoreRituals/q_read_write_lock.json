@@ -19,6 +19,7 @@
     "ritual_ZN14QReadWriteLock19initRecursiveInlineEv": ["address"],
     "ritual_ZN14QReadWriteLock22destroyRecursiveInlineEP21QReadWriteLockPrivate": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QReadWriteLock": ["address"]
   }
 }

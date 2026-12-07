@@ -80,6 +80,7 @@
     ],
     "ritual_own_ZNK13Qt3DAnimation9Animation14ClipBlendValue7doBlendERK5QListIS2_IfEE": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DAnimation_Animation_ClipBlendValue": ["address"]
   }
 }

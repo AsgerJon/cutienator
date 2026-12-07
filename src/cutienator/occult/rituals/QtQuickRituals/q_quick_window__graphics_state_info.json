@@ -20,6 +20,7 @@
     ],
     "ritual_set_12QQuickWindow17GraphicsStateInfo14framesInFlight": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QQuickWindow_GraphicsStateInfo": ["address"]
   }
 }

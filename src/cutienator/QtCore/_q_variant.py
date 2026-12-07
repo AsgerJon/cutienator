@@ -1408,6 +1408,7 @@ class QVariant(CuteMixin, metaclass=MetaCute):
       bool: 'bool', int: 'qlonglong', float: 'double', str: 'QString',
       bytes: 'QByteArray', list: 'QVariantList', dict: 'QVariantMap',
   }
+
   __qobject_star__ = 39
 
   #  What C++ makes a QVariant of, unasked, where a QVariant is taken: the

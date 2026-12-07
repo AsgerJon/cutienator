@@ -22,6 +22,7 @@
     "ritual_get_19QTextureFileHandler9m_logName": ["address", "address"],
     "ritual_set_19QTextureFileHandler9m_logName": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QTextureFileHandler": ["address"]
   }
 }

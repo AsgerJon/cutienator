@@ -33,6 +33,13 @@
     ],
     "ritual_ZN19QQmlJSImportVisitor19PendingPropertyTypeD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QQmlJSImportVisitor_PendingPropertyType": ["address"],
+    "ritual_list_meta_type_QQmlJSImportVisitor__PendingPropertyType": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QQmlJSImportVisitor__PendingPropertyType": [
+      "address"
     ]
   }
 }

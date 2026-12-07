@@ -25,6 +25,7 @@
       "nothing", "address", "address"
     ],
     "ritual_get_11QScreenData11refreshRate": ["double", "address"],
-    "ritual_set_11QScreenData11refreshRate": ["nothing", "address", "double"]
+    "ritual_set_11QScreenData11refreshRate": ["nothing", "address", "double"],
+    "ritual_meta_type_QScreenData": ["address"]
   }
 }

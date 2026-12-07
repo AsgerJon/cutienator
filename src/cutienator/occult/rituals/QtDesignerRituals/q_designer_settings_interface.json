@@ -27,6 +27,7 @@
     ],
     "ritual_take_QDesignerSettingsInterface": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_meta_type_QDesignerSettingsInterface": ["address"]
   }
 }

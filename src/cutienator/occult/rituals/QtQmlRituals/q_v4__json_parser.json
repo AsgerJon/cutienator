@@ -25,6 +25,7 @@
     ],
     "ritual_get_3QV410JsonParser9lastError": ["int", "address"],
     "ritual_set_3QV410JsonParser9lastError": ["nothing", "address", "int"],
-    "ritual_ZN3QV410JsonParser8eatSpaceEv": ["bool", "address"]
+    "ritual_ZN3QV410JsonParser8eatSpaceEv": ["bool", "address"],
+    "ritual_meta_type_QV4_JsonParser": ["address"]
   }
 }

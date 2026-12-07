@@ -108,6 +108,9 @@ class QQmlXmlListModel(QAbstractListModel, QQmlParserStatus):
   - Each name of Qt's QQmlXmlListModel that has no cute function yet,
     'roleObjects', holds a function that raises 'NotImplementedError', and
     its docstring says why.
+  - Qt's QQmlXmlListModel has static functions beside functions of the object
+    at 'appendRole', 'clearRole'. Through an object, as in C++, a call only a
+    static function takes is handed to it, through the class.
   """
 
   #  The enums Qt writes inside QQmlXmlListModel, each a class in here as in
@@ -929,6 +932,20 @@ class QQmlXmlListModel(QAbstractListModel, QQmlParserStatus):
         list, CuteMixin._addressOf(role),
     )
 
+  @overload(int, QQmlXmlListModelRole)
+  @overload(int, NoneType)
+  @overload(NoneType, QQmlXmlListModelRole)
+  @overload(NoneType, NoneType)
+  def appendRole(self, *args: object, **kwargs: object) -> None:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QQmlXmlListModel.appendRole(...)',
+    which calls Qt's 'static void
+    QQmlXmlListModel::appendRole(QQmlListProperty<QQmlXmlListModelRole> *a0,
+    QQmlXmlListModelRole *a1)'.
+    """
+    return QQmlXmlListModel.appendRole(*args, **kwargs)
+
   @overload()
   def clearRole(self) -> None:
     """
@@ -966,6 +983,17 @@ class QQmlXmlListModel(QAbstractListModel, QQmlParserStatus):
         'lListModelRoleE',
         list,
     )
+
+  @overload(int)
+  @overload(NoneType)
+  def clearRole(self, *args: object, **kwargs: object) -> None:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QQmlXmlListModel.clearRole(...)',
+    which calls Qt's 'static void
+    QQmlXmlListModel::clearRole(QQmlListProperty<QQmlXmlListModelRole> *a0)'.
+    """
+    return QQmlXmlListModel.clearRole(*args, **kwargs)
 
   def classBegin(self) -> None:
     """

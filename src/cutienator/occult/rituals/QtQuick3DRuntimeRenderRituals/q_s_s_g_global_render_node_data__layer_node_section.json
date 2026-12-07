@@ -23,6 +23,7 @@
     ],
     "ritual_set_24QSSGGlobalRenderNodeData16LayerNodeSection4size": [
       "nothing", "address", "size_t"
-    ]
+    ],
+    "ritual_meta_type_QSSGGlobalRenderNodeData_LayerNodeSection": ["address"]
   }
 }

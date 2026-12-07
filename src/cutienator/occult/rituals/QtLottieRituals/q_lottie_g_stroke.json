@@ -30,6 +30,7 @@
     "ritual_own_ZNK14QLottieGStroke3penEv": ["address", "address"],
     "ritual_own_ZNK14QLottieGStroke6renderER15QLottieRenderer": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QLottieGStroke": ["address"]
   }
 }

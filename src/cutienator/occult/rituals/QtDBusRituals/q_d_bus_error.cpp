@@ -181,3 +181,25 @@ void ritual_set_10QDBusError6unused(QDBusError *self, void *value) {
 #endif  // QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
 
 #endif  // !defined(QT_NO_DBUS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if !defined(QT_NO_DBUS)
+
+//  the QMetaType of QDBusError, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QDBusError() {
+  return new QMetaType(QMetaType::fromType<QDBusError>());
+}
+
+//  the meta-object moc wrote for QDBusError, which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QDBusError() {
+  return &QDBusError::staticMetaObject;
+}
+
+#endif  // !defined(QT_NO_DBUS)

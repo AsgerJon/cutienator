@@ -189,6 +189,7 @@
     "ritual_get_24QQmlDelegateModelPrivate9m_context": ["address", "address"],
     "ritual_set_24QQmlDelegateModelPrivate9m_context": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlDelegateModelPrivate": ["address"]
   }
 }

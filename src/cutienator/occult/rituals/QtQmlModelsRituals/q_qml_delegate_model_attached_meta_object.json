@@ -22,6 +22,7 @@
     ],
     "ritual_get_35QQmlDelegateModelAttachedMetaObject19indexPropertyOffset": [
       "int", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlDelegateModelAttachedMetaObject": ["address"]
   }
 }

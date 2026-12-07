@@ -5,6 +5,7 @@
     "made here are lost."
   ],
   "sigils": {
-    "ritual_take_QTestFontEngine": ["bool", "address", "chars", "address"]
+    "ritual_take_QTestFontEngine": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QTestFontEngine": ["address"]
   }
 }

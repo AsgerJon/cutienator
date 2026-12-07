@@ -110,6 +110,7 @@
     ],
     "ritual_set_12QtConcurrent16ThreadEngineBase14exceptionStore": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QtConcurrent_ThreadEngineBase": ["address"]
   }
 }

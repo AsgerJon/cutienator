@@ -45,6 +45,11 @@
     ],
     "ritual_list_drop_QPlatformMediaFormatInfo__CodecMap": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QPlatformMediaFormatInfo_CodecMap": ["address"],
+    "ritual_list_meta_type_QPlatformMediaFormatInfo__CodecMap": ["address"],
+    "ritual_list_meta_sequence_QPlatformMediaFormatInfo__CodecMap": [
+      "address"
     ]
   }
 }

@@ -15,6 +15,7 @@
       "nothing", "address", "address"
     ],
     "ritual_get_16Q3DObjectPrivate9m_isDirty": ["bool", "address"],
-    "ritual_set_16Q3DObjectPrivate9m_isDirty": ["nothing", "address", "bool"]
+    "ritual_set_16Q3DObjectPrivate9m_isDirty": ["nothing", "address", "bool"],
+    "ritual_meta_type_Q3DObjectPrivate": ["address"]
   }
 }

@@ -958,58 +958,59 @@ typedef void * (*CuteQRhiVulkanCall11)(const void *, int *);
 typedef void * (*CuteQRhiVulkanCall12)(const void *, int *);
 typedef int (*CuteQRhiVulkanCall13)(const void *, QRhiSwapChain *, int, int *);
 typedef int (*CuteQRhiVulkanCall14)(const void *, QRhiSwapChain *, int, int *);
-typedef int (*CuteQRhiVulkanCall15)(const void *, int, int *);
-typedef int (*CuteQRhiVulkanCall16)(const void *, int *);
-typedef void (*CuteQRhiVulkanCall17)(const void *, QRhiCommandBuffer *, QRhiResourceUpdateBatch *, int *);
-typedef void (*CuteQRhiVulkanCall18)(const void *, QRhiCommandBuffer *, QRhiRenderTarget *, const QColor *, const QRhiDepthStencilClearValue *, QRhiResourceUpdateBatch *, int, int *);
-typedef void (*CuteQRhiVulkanCall19)(const void *, QRhiCommandBuffer *, QRhiResourceUpdateBatch *, int *);
-typedef void (*CuteQRhiVulkanCall20)(const void *, QRhiCommandBuffer *, QRhiGraphicsPipeline *, int *);
-typedef void (*CuteQRhiVulkanCall21)(const void *, QRhiCommandBuffer *, QRhiShaderResourceBindings *, int, const QRhiCommandBuffer::DynamicOffset *, int *);
-typedef void (*CuteQRhiVulkanCall22)(const void *, QRhiCommandBuffer *, int, int, const QRhiCommandBuffer::VertexInput *, QRhiBuffer *, quint32, int, int *);
-typedef void (*CuteQRhiVulkanCall23)(const void *, QRhiCommandBuffer *, const QRhiViewport *, int *);
-typedef void (*CuteQRhiVulkanCall24)(const void *, QRhiCommandBuffer *, const QRhiScissor *, int *);
-typedef void (*CuteQRhiVulkanCall25)(const void *, QRhiCommandBuffer *, const QColor *, int *);
-typedef void (*CuteQRhiVulkanCall26)(const void *, QRhiCommandBuffer *, quint32, int *);
-typedef void (*CuteQRhiVulkanCall27)(const void *, QRhiCommandBuffer *, const QSize *, int *);
-typedef void (*CuteQRhiVulkanCall28)(const void *, QRhiCommandBuffer *, quint32, quint32, quint32, quint32, int *);
-typedef void (*CuteQRhiVulkanCall29)(const void *, QRhiCommandBuffer *, quint32, quint32, quint32, qint32, quint32, int *);
-typedef void (*CuteQRhiVulkanCall30)(const void *, QRhiCommandBuffer *, QRhiBuffer *, quint32, quint32, quint32, int *);
+typedef int (*CuteQRhiVulkanCall15)(const void *, QRhiCommandBuffer **, int, int *);
+typedef int (*CuteQRhiVulkanCall16)(const void *, int, int *);
+typedef int (*CuteQRhiVulkanCall17)(const void *, int *);
+typedef void (*CuteQRhiVulkanCall18)(const void *, QRhiCommandBuffer *, QRhiResourceUpdateBatch *, int *);
+typedef void (*CuteQRhiVulkanCall19)(const void *, QRhiCommandBuffer *, QRhiRenderTarget *, const QColor *, const QRhiDepthStencilClearValue *, QRhiResourceUpdateBatch *, int, int *);
+typedef void (*CuteQRhiVulkanCall20)(const void *, QRhiCommandBuffer *, QRhiResourceUpdateBatch *, int *);
+typedef void (*CuteQRhiVulkanCall21)(const void *, QRhiCommandBuffer *, QRhiGraphicsPipeline *, int *);
+typedef void (*CuteQRhiVulkanCall22)(const void *, QRhiCommandBuffer *, QRhiShaderResourceBindings *, int, const QRhiCommandBuffer::DynamicOffset *, int *);
+typedef void (*CuteQRhiVulkanCall23)(const void *, QRhiCommandBuffer *, int, int, const QRhiCommandBuffer::VertexInput *, QRhiBuffer *, quint32, int, int *);
+typedef void (*CuteQRhiVulkanCall24)(const void *, QRhiCommandBuffer *, const QRhiViewport *, int *);
+typedef void (*CuteQRhiVulkanCall25)(const void *, QRhiCommandBuffer *, const QRhiScissor *, int *);
+typedef void (*CuteQRhiVulkanCall26)(const void *, QRhiCommandBuffer *, const QColor *, int *);
+typedef void (*CuteQRhiVulkanCall27)(const void *, QRhiCommandBuffer *, quint32, int *);
+typedef void (*CuteQRhiVulkanCall28)(const void *, QRhiCommandBuffer *, const QSize *, int *);
+typedef void (*CuteQRhiVulkanCall29)(const void *, QRhiCommandBuffer *, quint32, quint32, quint32, quint32, int *);
+typedef void (*CuteQRhiVulkanCall30)(const void *, QRhiCommandBuffer *, quint32, quint32, quint32, qint32, quint32, int *);
 typedef void (*CuteQRhiVulkanCall31)(const void *, QRhiCommandBuffer *, QRhiBuffer *, quint32, quint32, quint32, int *);
-typedef void (*CuteQRhiVulkanCall32)(const void *, QRhiCommandBuffer *, const QByteArray *, int *);
-typedef void (*CuteQRhiVulkanCall33)(const void *, QRhiCommandBuffer *, int *);
-typedef void (*CuteQRhiVulkanCall34)(const void *, QRhiCommandBuffer *, const QByteArray *, int *);
-typedef void (*CuteQRhiVulkanCall35)(const void *, QRhiCommandBuffer *, QRhiResourceUpdateBatch *, int, int *);
-typedef void (*CuteQRhiVulkanCall36)(const void *, QRhiCommandBuffer *, QRhiResourceUpdateBatch *, int *);
-typedef void (*CuteQRhiVulkanCall37)(const void *, QRhiCommandBuffer *, QRhiComputePipeline *, int *);
-typedef void (*CuteQRhiVulkanCall38)(const void *, QRhiCommandBuffer *, int, int, int, int *);
-typedef void * (*CuteQRhiVulkanCall39)(const void *, QRhiCommandBuffer *, int *);
-typedef void (*CuteQRhiVulkanCall40)(const void *, QRhiCommandBuffer *, int *);
+typedef void (*CuteQRhiVulkanCall32)(const void *, QRhiCommandBuffer *, QRhiBuffer *, quint32, quint32, quint32, int *);
+typedef void (*CuteQRhiVulkanCall33)(const void *, QRhiCommandBuffer *, const QByteArray *, int *);
+typedef void (*CuteQRhiVulkanCall34)(const void *, QRhiCommandBuffer *, int *);
+typedef void (*CuteQRhiVulkanCall35)(const void *, QRhiCommandBuffer *, const QByteArray *, int *);
+typedef void (*CuteQRhiVulkanCall36)(const void *, QRhiCommandBuffer *, QRhiResourceUpdateBatch *, int, int *);
+typedef void (*CuteQRhiVulkanCall37)(const void *, QRhiCommandBuffer *, QRhiResourceUpdateBatch *, int *);
+typedef void (*CuteQRhiVulkanCall38)(const void *, QRhiCommandBuffer *, QRhiComputePipeline *, int *);
+typedef void (*CuteQRhiVulkanCall39)(const void *, QRhiCommandBuffer *, int, int, int, int *);
+typedef void * (*CuteQRhiVulkanCall40)(const void *, QRhiCommandBuffer *, int *);
 typedef void (*CuteQRhiVulkanCall41)(const void *, QRhiCommandBuffer *, int *);
-typedef double (*CuteQRhiVulkanCall42)(const void *, QRhiCommandBuffer *, int *);
-typedef const QList<int> * (*CuteQRhiVulkanCall43)(const void *, int *);
-typedef const QList<QSize> * (*CuteQRhiVulkanCall44)(const void *, int, int *);
-typedef int (*CuteQRhiVulkanCall45)(const void *, int *);
-typedef bool (*CuteQRhiVulkanCall46)(const void *, int *);
+typedef void (*CuteQRhiVulkanCall42)(const void *, QRhiCommandBuffer *, int *);
+typedef double (*CuteQRhiVulkanCall43)(const void *, QRhiCommandBuffer *, int *);
+typedef const QList<int> * (*CuteQRhiVulkanCall44)(const void *, int *);
+typedef const QList<QSize> * (*CuteQRhiVulkanCall45)(const void *, int, int *);
+typedef int (*CuteQRhiVulkanCall46)(const void *, int *);
 typedef bool (*CuteQRhiVulkanCall47)(const void *, int *);
 typedef bool (*CuteQRhiVulkanCall48)(const void *, int *);
-typedef const QMatrix4x4 * (*CuteQRhiVulkanCall49)(const void *, int *);
-typedef bool (*CuteQRhiVulkanCall50)(const void *, int, int, int *);
-typedef bool (*CuteQRhiVulkanCall51)(const void *, int, int *);
-typedef int (*CuteQRhiVulkanCall52)(const void *, int, int *);
-typedef void * (*CuteQRhiVulkanCall53)(const void *, int *);
-typedef const QRhiDriverInfo * (*CuteQRhiVulkanCall54)(const void *, int *);
-typedef const QRhiStats * (*CuteQRhiVulkanCall55)(const void *, int *);
-typedef bool (*CuteQRhiVulkanCall56)(const void *, int *);
-typedef void (*CuteQRhiVulkanCall57)(const void *, QRhiNativeHandles *, int *);
-typedef void (*CuteQRhiVulkanCall58)(const void *, int *);
-typedef bool (*CuteQRhiVulkanCall59)(const void *, int *);
-typedef const QByteArray * (*CuteQRhiVulkanCall60)(const void *, int *);
-typedef void (*CuteQRhiVulkanCall61)(const void *, const QByteArray *, int *);
+typedef bool (*CuteQRhiVulkanCall49)(const void *, int *);
+typedef const QMatrix4x4 * (*CuteQRhiVulkanCall50)(const void *, int *);
+typedef bool (*CuteQRhiVulkanCall51)(const void *, int, int, int *);
+typedef bool (*CuteQRhiVulkanCall52)(const void *, int, int *);
+typedef int (*CuteQRhiVulkanCall53)(const void *, int, int *);
+typedef void * (*CuteQRhiVulkanCall54)(const void *, int *);
+typedef const QRhiDriverInfo * (*CuteQRhiVulkanCall55)(const void *, int *);
+typedef const QRhiStats * (*CuteQRhiVulkanCall56)(const void *, int *);
+typedef bool (*CuteQRhiVulkanCall57)(const void *, int *);
+typedef void (*CuteQRhiVulkanCall58)(const void *, QRhiNativeHandles *, int *);
+typedef void (*CuteQRhiVulkanCall59)(const void *, int *);
+typedef bool (*CuteQRhiVulkanCall60)(const void *, int *);
+typedef const QByteArray * (*CuteQRhiVulkanCall61)(const void *, int *);
+typedef void (*CuteQRhiVulkanCall62)(const void *, const QByteArray *, int *);
 class CuteQRhiVulkan : public QRhiVulkan {
 public:
   using QRhiVulkan::QRhiVulkan;
   CuteQRhiVulkan(const QRhiVulkan & other) : QRhiVulkan(other) {}
-  void *taken[62] = {};
+  void *taken[63] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN18QRhiImplementation6createE6QFlagsIN4QRhi4FlagEE")) {
@@ -1072,192 +1073,196 @@ public:
       taken[14] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18QRhiImplementation17endOffscreenFrameE6QFlagsIN4QRhi12EndFrameFlagEE")) {
+    if (!std::strcmp(key, "_ZN18QRhiImplementation19beginOffscreenFrameEPP17QRhiCommandBuffer6QFlagsIN4QRhi14BeginFrameFlagEE")) {
       taken[15] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18QRhiImplementation6finishEv")) {
+    if (!std::strcmp(key, "_ZN18QRhiImplementation17endOffscreenFrameE6QFlagsIN4QRhi12EndFrameFlagEE")) {
       taken[16] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18QRhiImplementation14resourceUpdateEP17QRhiCommandBufferP23QRhiResourceUpdateBatch")) {
+    if (!std::strcmp(key, "_ZN18QRhiImplementation6finishEv")) {
       taken[17] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18QRhiImplementation9beginPassEP17QRhiCommandBufferP16QRhiRenderTargetRK6QColorRK26QRhiDepthStencilClearValueP23QRhiResourceUpdateBatch6QFlagsINS0_13BeginPassFlagEE")) {
+    if (!std::strcmp(key, "_ZN18QRhiImplementation14resourceUpdateEP17QRhiCommandBufferP23QRhiResourceUpdateBatch")) {
       taken[18] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18QRhiImplementation7endPassEP17QRhiCommandBufferP23QRhiResourceUpdateBatch")) {
+    if (!std::strcmp(key, "_ZN18QRhiImplementation9beginPassEP17QRhiCommandBufferP16QRhiRenderTargetRK6QColorRK26QRhiDepthStencilClearValueP23QRhiResourceUpdateBatch6QFlagsINS0_13BeginPassFlagEE")) {
       taken[19] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18QRhiImplementation19setGraphicsPipelineEP17QRhiCommandBufferP20QRhiGraphicsPipeline")) {
+    if (!std::strcmp(key, "_ZN18QRhiImplementation7endPassEP17QRhiCommandBufferP23QRhiResourceUpdateBatch")) {
       taken[20] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18QRhiImplementation18setShaderResourcesEP17QRhiCommandBufferP26QRhiShaderResourceBindingsiPKSt4pairIijE")) {
+    if (!std::strcmp(key, "_ZN18QRhiImplementation19setGraphicsPipelineEP17QRhiCommandBufferP20QRhiGraphicsPipeline")) {
       taken[21] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18QRhiImplementation14setVertexInputEP17QRhiCommandBufferiiPKSt4pairIP10QRhiBufferjES4_jNS0_11IndexFormatE")) {
+    if (!std::strcmp(key, "_ZN18QRhiImplementation18setShaderResourcesEP17QRhiCommandBufferP26QRhiShaderResourceBindingsiPKSt4pairIijE")) {
       taken[22] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18QRhiImplementation11setViewportEP17QRhiCommandBufferRK12QRhiViewport")) {
+    if (!std::strcmp(key, "_ZN18QRhiImplementation14setVertexInputEP17QRhiCommandBufferiiPKSt4pairIP10QRhiBufferjES4_jNS0_11IndexFormatE")) {
       taken[23] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18QRhiImplementation10setScissorEP17QRhiCommandBufferRK11QRhiScissor")) {
+    if (!std::strcmp(key, "_ZN18QRhiImplementation11setViewportEP17QRhiCommandBufferRK12QRhiViewport")) {
       taken[24] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18QRhiImplementation17setBlendConstantsEP17QRhiCommandBufferRK6QColor")) {
+    if (!std::strcmp(key, "_ZN18QRhiImplementation10setScissorEP17QRhiCommandBufferRK11QRhiScissor")) {
       taken[25] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18QRhiImplementation13setStencilRefEP17QRhiCommandBufferj")) {
+    if (!std::strcmp(key, "_ZN18QRhiImplementation17setBlendConstantsEP17QRhiCommandBufferRK6QColor")) {
       taken[26] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18QRhiImplementation14setShadingRateEP17QRhiCommandBufferRK5QSize")) {
+    if (!std::strcmp(key, "_ZN18QRhiImplementation13setStencilRefEP17QRhiCommandBufferj")) {
       taken[27] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18QRhiImplementation4drawEP17QRhiCommandBufferjjjj")) {
+    if (!std::strcmp(key, "_ZN18QRhiImplementation14setShadingRateEP17QRhiCommandBufferRK5QSize")) {
       taken[28] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18QRhiImplementation11drawIndexedEP17QRhiCommandBufferjjjij")) {
+    if (!std::strcmp(key, "_ZN18QRhiImplementation4drawEP17QRhiCommandBufferjjjj")) {
       taken[29] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18QRhiImplementation12drawIndirectEP17QRhiCommandBufferP10QRhiBufferjjj")) {
+    if (!std::strcmp(key, "_ZN18QRhiImplementation11drawIndexedEP17QRhiCommandBufferjjjij")) {
       taken[30] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18QRhiImplementation19drawIndexedIndirectEP17QRhiCommandBufferP10QRhiBufferjjj")) {
+    if (!std::strcmp(key, "_ZN18QRhiImplementation12drawIndirectEP17QRhiCommandBufferP10QRhiBufferjjj")) {
       taken[31] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18QRhiImplementation14debugMarkBeginEP17QRhiCommandBufferRK10QByteArray")) {
+    if (!std::strcmp(key, "_ZN18QRhiImplementation19drawIndexedIndirectEP17QRhiCommandBufferP10QRhiBufferjjj")) {
       taken[32] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18QRhiImplementation12debugMarkEndEP17QRhiCommandBuffer")) {
+    if (!std::strcmp(key, "_ZN18QRhiImplementation14debugMarkBeginEP17QRhiCommandBufferRK10QByteArray")) {
       taken[33] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18QRhiImplementation12debugMarkMsgEP17QRhiCommandBufferRK10QByteArray")) {
+    if (!std::strcmp(key, "_ZN18QRhiImplementation12debugMarkEndEP17QRhiCommandBuffer")) {
       taken[34] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18QRhiImplementation16beginComputePassEP17QRhiCommandBufferP23QRhiResourceUpdateBatch6QFlagsINS0_13BeginPassFlagEE")) {
+    if (!std::strcmp(key, "_ZN18QRhiImplementation12debugMarkMsgEP17QRhiCommandBufferRK10QByteArray")) {
       taken[35] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18QRhiImplementation14endComputePassEP17QRhiCommandBufferP23QRhiResourceUpdateBatch")) {
+    if (!std::strcmp(key, "_ZN18QRhiImplementation16beginComputePassEP17QRhiCommandBufferP23QRhiResourceUpdateBatch6QFlagsINS0_13BeginPassFlagEE")) {
       taken[36] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18QRhiImplementation18setComputePipelineEP17QRhiCommandBufferP19QRhiComputePipeline")) {
+    if (!std::strcmp(key, "_ZN18QRhiImplementation14endComputePassEP17QRhiCommandBufferP23QRhiResourceUpdateBatch")) {
       taken[37] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18QRhiImplementation8dispatchEP17QRhiCommandBufferiii")) {
+    if (!std::strcmp(key, "_ZN18QRhiImplementation18setComputePipelineEP17QRhiCommandBufferP19QRhiComputePipeline")) {
       taken[38] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18QRhiImplementation13nativeHandlesEP17QRhiCommandBuffer")) {
+    if (!std::strcmp(key, "_ZN18QRhiImplementation8dispatchEP17QRhiCommandBufferiii")) {
       taken[39] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18QRhiImplementation13beginExternalEP17QRhiCommandBuffer")) {
+    if (!std::strcmp(key, "_ZN18QRhiImplementation13nativeHandlesEP17QRhiCommandBuffer")) {
       taken[40] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18QRhiImplementation11endExternalEP17QRhiCommandBuffer")) {
+    if (!std::strcmp(key, "_ZN18QRhiImplementation13beginExternalEP17QRhiCommandBuffer")) {
       taken[41] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18QRhiImplementation20lastCompletedGpuTimeEP17QRhiCommandBuffer")) {
+    if (!std::strcmp(key, "_ZN18QRhiImplementation11endExternalEP17QRhiCommandBuffer")) {
       taken[42] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK18QRhiImplementation21supportedSampleCountsEv")) {
+    if (!std::strcmp(key, "_ZN18QRhiImplementation20lastCompletedGpuTimeEP17QRhiCommandBuffer")) {
       taken[43] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK18QRhiImplementation21supportedShadingRatesEi")) {
+    if (!std::strcmp(key, "_ZNK18QRhiImplementation21supportedSampleCountsEv")) {
       taken[44] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK18QRhiImplementation13ubufAlignmentEv")) {
+    if (!std::strcmp(key, "_ZNK18QRhiImplementation21supportedShadingRatesEi")) {
       taken[45] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK18QRhiImplementation18isYUpInFramebufferEv")) {
+    if (!std::strcmp(key, "_ZNK18QRhiImplementation13ubufAlignmentEv")) {
       taken[46] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK18QRhiImplementation10isYUpInNDCEv")) {
+    if (!std::strcmp(key, "_ZNK18QRhiImplementation18isYUpInFramebufferEv")) {
       taken[47] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK18QRhiImplementation20isClipDepthZeroToOneEv")) {
+    if (!std::strcmp(key, "_ZNK18QRhiImplementation10isYUpInNDCEv")) {
       taken[48] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK18QRhiImplementation19clipSpaceCorrMatrixEv")) {
+    if (!std::strcmp(key, "_ZNK18QRhiImplementation20isClipDepthZeroToOneEv")) {
       taken[49] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK18QRhiImplementation24isTextureFormatSupportedEN11QRhiTexture6FormatE6QFlagsINS0_4FlagEE")) {
+    if (!std::strcmp(key, "_ZNK18QRhiImplementation19clipSpaceCorrMatrixEv")) {
       taken[50] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK18QRhiImplementation18isFeatureSupportedEN4QRhi7FeatureE")) {
+    if (!std::strcmp(key, "_ZNK18QRhiImplementation24isTextureFormatSupportedEN11QRhiTexture6FormatE6QFlagsINS0_4FlagEE")) {
       taken[51] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK18QRhiImplementation13resourceLimitEN4QRhi13ResourceLimitE")) {
+    if (!std::strcmp(key, "_ZNK18QRhiImplementation18isFeatureSupportedEN4QRhi7FeatureE")) {
       taken[52] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18QRhiImplementation13nativeHandlesEv")) {
+    if (!std::strcmp(key, "_ZNK18QRhiImplementation13resourceLimitEN4QRhi13ResourceLimitE")) {
       taken[53] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK18QRhiImplementation10driverInfoEv")) {
+    if (!std::strcmp(key, "_ZN18QRhiImplementation13nativeHandlesEv")) {
       taken[54] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18QRhiImplementation10statisticsEv")) {
+    if (!std::strcmp(key, "_ZNK18QRhiImplementation10driverInfoEv")) {
       taken[55] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18QRhiImplementation35makeThreadLocalNativeContextCurrentEv")) {
+    if (!std::strcmp(key, "_ZN18QRhiImplementation10statisticsEv")) {
       taken[56] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18QRhiImplementation20setQueueSubmitParamsEP17QRhiNativeHandles")) {
+    if (!std::strcmp(key, "_ZN18QRhiImplementation35makeThreadLocalNativeContextCurrentEv")) {
       taken[57] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18QRhiImplementation22releaseCachedResourcesEv")) {
+    if (!std::strcmp(key, "_ZN18QRhiImplementation20setQueueSubmitParamsEP17QRhiNativeHandles")) {
       taken[58] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK18QRhiImplementation12isDeviceLostEv")) {
+    if (!std::strcmp(key, "_ZN18QRhiImplementation22releaseCachedResourcesEv")) {
       taken[59] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18QRhiImplementation17pipelineCacheDataEv")) {
+    if (!std::strcmp(key, "_ZNK18QRhiImplementation12isDeviceLostEv")) {
       taken[60] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18QRhiImplementation20setPipelineCacheDataERK10QByteArray")) {
+    if (!std::strcmp(key, "_ZN18QRhiImplementation17pipelineCacheDataEv")) {
       taken[61] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN18QRhiImplementation20setPipelineCacheDataERK10QByteArray")) {
+      taken[62] = call;
       return true;
     }
     return false;
@@ -1471,12 +1476,26 @@ public:
     return QRhiVulkan::endFrame(swapChain, flags);
   }
 
-  //  QRhi::FrameOpResult QRhiVulkan::endOffscreenFrame(QRhi::EndFrameFlags
-  //      flags)
-  QRhi::FrameOpResult endOffscreenFrame(QRhi::EndFrameFlags flags) override {
+  //  QRhi::FrameOpResult QRhiVulkan::beginOffscreenFrame(QRhiCommandBuffer
+  //      **cb, QRhi::BeginFrameFlags flags)
+  QRhi::FrameOpResult beginOffscreenFrame(
+      QRhiCommandBuffer **cb,
+      QRhi::BeginFrameFlags flags) override {
     if (taken[15]) {
       int cuteHandled = 0;
       CuteQRhiVulkanCall15 cuteCall = reinterpret_cast<CuteQRhiVulkanCall15>(taken[15]);
+      int cuteGiven = cuteCall(this, cb, static_cast<int>(flags.toInt()), &cuteHandled);
+      if (cuteHandled) return static_cast<QRhi::FrameOpResult>(cuteGiven);
+    }
+    return QRhiVulkan::beginOffscreenFrame(cb, flags);
+  }
+
+  //  QRhi::FrameOpResult QRhiVulkan::endOffscreenFrame(QRhi::EndFrameFlags
+  //      flags)
+  QRhi::FrameOpResult endOffscreenFrame(QRhi::EndFrameFlags flags) override {
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQRhiVulkanCall16 cuteCall = reinterpret_cast<CuteQRhiVulkanCall16>(taken[16]);
       int cuteGiven = cuteCall(this, static_cast<int>(flags.toInt()), &cuteHandled);
       if (cuteHandled) return static_cast<QRhi::FrameOpResult>(cuteGiven);
     }
@@ -1485,9 +1504,9 @@ public:
 
   //  QRhi::FrameOpResult QRhiVulkan::finish()
   QRhi::FrameOpResult finish() override {
-    if (taken[16]) {
+    if (taken[17]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall16 cuteCall = reinterpret_cast<CuteQRhiVulkanCall16>(taken[16]);
+      CuteQRhiVulkanCall17 cuteCall = reinterpret_cast<CuteQRhiVulkanCall17>(taken[17]);
       int cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return static_cast<QRhi::FrameOpResult>(cuteGiven);
     }
@@ -1499,9 +1518,9 @@ public:
   void resourceUpdate(
       QRhiCommandBuffer *cb,
       QRhiResourceUpdateBatch *resourceUpdates) override {
-    if (taken[17]) {
+    if (taken[18]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall17 cuteCall = reinterpret_cast<CuteQRhiVulkanCall17>(taken[17]);
+      CuteQRhiVulkanCall18 cuteCall = reinterpret_cast<CuteQRhiVulkanCall18>(taken[18]);
       cuteCall(this, cb, resourceUpdates, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1520,9 +1539,9 @@ public:
       const QRhiDepthStencilClearValue &depthStencilClearValue,
       QRhiResourceUpdateBatch *resourceUpdates,
       QRhiCommandBuffer::BeginPassFlags flags) override {
-    if (taken[18]) {
+    if (taken[19]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall18 cuteCall = reinterpret_cast<CuteQRhiVulkanCall18>(taken[18]);
+      CuteQRhiVulkanCall19 cuteCall = reinterpret_cast<CuteQRhiVulkanCall19>(taken[19]);
       cuteCall(this, cb, rt, &colorClearValue, &depthStencilClearValue, resourceUpdates, static_cast<int>(flags.toInt()), &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1534,9 +1553,9 @@ public:
   void endPass(
       QRhiCommandBuffer *cb,
       QRhiResourceUpdateBatch *resourceUpdates) override {
-    if (taken[19]) {
+    if (taken[20]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall19 cuteCall = reinterpret_cast<CuteQRhiVulkanCall19>(taken[19]);
+      CuteQRhiVulkanCall20 cuteCall = reinterpret_cast<CuteQRhiVulkanCall20>(taken[20]);
       cuteCall(this, cb, resourceUpdates, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1548,9 +1567,9 @@ public:
   void setGraphicsPipeline(
       QRhiCommandBuffer *cb,
       QRhiGraphicsPipeline *ps) override {
-    if (taken[20]) {
+    if (taken[21]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall20 cuteCall = reinterpret_cast<CuteQRhiVulkanCall20>(taken[20]);
+      CuteQRhiVulkanCall21 cuteCall = reinterpret_cast<CuteQRhiVulkanCall21>(taken[21]);
       cuteCall(this, cb, ps, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1565,9 +1584,9 @@ public:
       QRhiShaderResourceBindings *srb,
       int dynamicOffsetCount,
       const QRhiCommandBuffer::DynamicOffset *dynamicOffsets) override {
-    if (taken[21]) {
+    if (taken[22]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall21 cuteCall = reinterpret_cast<CuteQRhiVulkanCall21>(taken[21]);
+      CuteQRhiVulkanCall22 cuteCall = reinterpret_cast<CuteQRhiVulkanCall22>(taken[22]);
       cuteCall(this, cb, srb, dynamicOffsetCount, dynamicOffsets, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1586,9 +1605,9 @@ public:
       QRhiBuffer *indexBuf,
       quint32 indexOffset,
       QRhiCommandBuffer::IndexFormat indexFormat) override {
-    if (taken[22]) {
+    if (taken[23]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall22 cuteCall = reinterpret_cast<CuteQRhiVulkanCall22>(taken[22]);
+      CuteQRhiVulkanCall23 cuteCall = reinterpret_cast<CuteQRhiVulkanCall23>(taken[23]);
       cuteCall(this, cb, startBinding, bindingCount, bindings, indexBuf, indexOffset, static_cast<int>(indexFormat), &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1600,9 +1619,9 @@ public:
   void setViewport(
       QRhiCommandBuffer *cb,
       const QRhiViewport &viewport) override {
-    if (taken[23]) {
+    if (taken[24]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall23 cuteCall = reinterpret_cast<CuteQRhiVulkanCall23>(taken[23]);
+      CuteQRhiVulkanCall24 cuteCall = reinterpret_cast<CuteQRhiVulkanCall24>(taken[24]);
       cuteCall(this, cb, &viewport, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1614,9 +1633,9 @@ public:
   void setScissor(
       QRhiCommandBuffer *cb,
       const QRhiScissor &scissor) override {
-    if (taken[24]) {
+    if (taken[25]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall24 cuteCall = reinterpret_cast<CuteQRhiVulkanCall24>(taken[24]);
+      CuteQRhiVulkanCall25 cuteCall = reinterpret_cast<CuteQRhiVulkanCall25>(taken[25]);
       cuteCall(this, cb, &scissor, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1626,9 +1645,9 @@ public:
   //  void QRhiVulkan::setBlendConstants(QRhiCommandBuffer *cb, const
   //      QColor &c)
   void setBlendConstants(QRhiCommandBuffer *cb, const QColor &c) override {
-    if (taken[25]) {
+    if (taken[26]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall25 cuteCall = reinterpret_cast<CuteQRhiVulkanCall25>(taken[25]);
+      CuteQRhiVulkanCall26 cuteCall = reinterpret_cast<CuteQRhiVulkanCall26>(taken[26]);
       cuteCall(this, cb, &c, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1638,9 +1657,9 @@ public:
   //  void QRhiVulkan::setStencilRef(QRhiCommandBuffer *cb, quint32
   //      refValue)
   void setStencilRef(QRhiCommandBuffer *cb, quint32 refValue) override {
-    if (taken[26]) {
+    if (taken[27]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall26 cuteCall = reinterpret_cast<CuteQRhiVulkanCall26>(taken[26]);
+      CuteQRhiVulkanCall27 cuteCall = reinterpret_cast<CuteQRhiVulkanCall27>(taken[27]);
       cuteCall(this, cb, refValue, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1652,9 +1671,9 @@ public:
   void setShadingRate(
       QRhiCommandBuffer *cb,
       const QSize &coarsePixelSize) override {
-    if (taken[27]) {
+    if (taken[28]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall27 cuteCall = reinterpret_cast<CuteQRhiVulkanCall27>(taken[27]);
+      CuteQRhiVulkanCall28 cuteCall = reinterpret_cast<CuteQRhiVulkanCall28>(taken[28]);
       cuteCall(this, cb, &coarsePixelSize, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1670,9 +1689,9 @@ public:
       quint32 instanceCount,
       quint32 firstVertex,
       quint32 firstInstance) override {
-    if (taken[28]) {
+    if (taken[29]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall28 cuteCall = reinterpret_cast<CuteQRhiVulkanCall28>(taken[28]);
+      CuteQRhiVulkanCall29 cuteCall = reinterpret_cast<CuteQRhiVulkanCall29>(taken[29]);
       cuteCall(this, cb, vertexCount, instanceCount, firstVertex, firstInstance, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1689,9 +1708,9 @@ public:
       quint32 firstIndex,
       qint32 vertexOffset,
       quint32 firstInstance) override {
-    if (taken[29]) {
+    if (taken[30]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall29 cuteCall = reinterpret_cast<CuteQRhiVulkanCall29>(taken[29]);
+      CuteQRhiVulkanCall30 cuteCall = reinterpret_cast<CuteQRhiVulkanCall30>(taken[30]);
       cuteCall(this, cb, indexCount, instanceCount, firstIndex, vertexOffset, firstInstance, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1707,9 +1726,9 @@ public:
       quint32 indirectBufferOffset,
       quint32 drawCount,
       quint32 stride) override {
-    if (taken[30]) {
+    if (taken[31]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall30 cuteCall = reinterpret_cast<CuteQRhiVulkanCall30>(taken[30]);
+      CuteQRhiVulkanCall31 cuteCall = reinterpret_cast<CuteQRhiVulkanCall31>(taken[31]);
       cuteCall(this, cb, indirectBuffer, indirectBufferOffset, drawCount, stride, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1725,9 +1744,9 @@ public:
       quint32 indirectBufferOffset,
       quint32 drawCount,
       quint32 stride) override {
-    if (taken[31]) {
+    if (taken[32]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall31 cuteCall = reinterpret_cast<CuteQRhiVulkanCall31>(taken[31]);
+      CuteQRhiVulkanCall32 cuteCall = reinterpret_cast<CuteQRhiVulkanCall32>(taken[32]);
       cuteCall(this, cb, indirectBuffer, indirectBufferOffset, drawCount, stride, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1739,9 +1758,9 @@ public:
   void debugMarkBegin(
       QRhiCommandBuffer *cb,
       const QByteArray &name) override {
-    if (taken[32]) {
+    if (taken[33]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall32 cuteCall = reinterpret_cast<CuteQRhiVulkanCall32>(taken[32]);
+      CuteQRhiVulkanCall33 cuteCall = reinterpret_cast<CuteQRhiVulkanCall33>(taken[33]);
       cuteCall(this, cb, &name, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1750,9 +1769,9 @@ public:
 
   //  void QRhiVulkan::debugMarkEnd(QRhiCommandBuffer *cb)
   void debugMarkEnd(QRhiCommandBuffer *cb) override {
-    if (taken[33]) {
+    if (taken[34]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall33 cuteCall = reinterpret_cast<CuteQRhiVulkanCall33>(taken[33]);
+      CuteQRhiVulkanCall34 cuteCall = reinterpret_cast<CuteQRhiVulkanCall34>(taken[34]);
       cuteCall(this, cb, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1762,9 +1781,9 @@ public:
   //  void QRhiVulkan::debugMarkMsg(QRhiCommandBuffer *cb, const QByteArray
   //      &msg)
   void debugMarkMsg(QRhiCommandBuffer *cb, const QByteArray &msg) override {
-    if (taken[34]) {
+    if (taken[35]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall34 cuteCall = reinterpret_cast<CuteQRhiVulkanCall34>(taken[34]);
+      CuteQRhiVulkanCall35 cuteCall = reinterpret_cast<CuteQRhiVulkanCall35>(taken[35]);
       cuteCall(this, cb, &msg, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1778,9 +1797,9 @@ public:
       QRhiCommandBuffer *cb,
       QRhiResourceUpdateBatch *resourceUpdates,
       QRhiCommandBuffer::BeginPassFlags flags) override {
-    if (taken[35]) {
+    if (taken[36]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall35 cuteCall = reinterpret_cast<CuteQRhiVulkanCall35>(taken[35]);
+      CuteQRhiVulkanCall36 cuteCall = reinterpret_cast<CuteQRhiVulkanCall36>(taken[36]);
       cuteCall(this, cb, resourceUpdates, static_cast<int>(flags.toInt()), &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1792,9 +1811,9 @@ public:
   void endComputePass(
       QRhiCommandBuffer *cb,
       QRhiResourceUpdateBatch *resourceUpdates) override {
-    if (taken[36]) {
+    if (taken[37]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall36 cuteCall = reinterpret_cast<CuteQRhiVulkanCall36>(taken[36]);
+      CuteQRhiVulkanCall37 cuteCall = reinterpret_cast<CuteQRhiVulkanCall37>(taken[37]);
       cuteCall(this, cb, resourceUpdates, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1806,9 +1825,9 @@ public:
   void setComputePipeline(
       QRhiCommandBuffer *cb,
       QRhiComputePipeline *ps) override {
-    if (taken[37]) {
+    if (taken[38]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall37 cuteCall = reinterpret_cast<CuteQRhiVulkanCall37>(taken[37]);
+      CuteQRhiVulkanCall38 cuteCall = reinterpret_cast<CuteQRhiVulkanCall38>(taken[38]);
       cuteCall(this, cb, ps, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1817,9 +1836,9 @@ public:
 
   //  void QRhiVulkan::dispatch(QRhiCommandBuffer *cb, int x, int y, int z)
   void dispatch(QRhiCommandBuffer *cb, int x, int y, int z) override {
-    if (taken[38]) {
+    if (taken[39]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall38 cuteCall = reinterpret_cast<CuteQRhiVulkanCall38>(taken[38]);
+      CuteQRhiVulkanCall39 cuteCall = reinterpret_cast<CuteQRhiVulkanCall39>(taken[39]);
       cuteCall(this, cb, x, y, z, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1829,9 +1848,9 @@ public:
   //  const QRhiNativeHandles *QRhiVulkan::nativeHandles(QRhiCommandBuffer
   //      *cb)
   const QRhiNativeHandles *nativeHandles(QRhiCommandBuffer *cb) override {
-    if (taken[39]) {
+    if (taken[40]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall39 cuteCall = reinterpret_cast<CuteQRhiVulkanCall39>(taken[39]);
+      CuteQRhiVulkanCall40 cuteCall = reinterpret_cast<CuteQRhiVulkanCall40>(taken[40]);
       void * cuteGiven = cuteCall(this, cb, &cuteHandled);
       if (cuteHandled) return static_cast<const QRhiNativeHandles *>(cuteGiven);
     }
@@ -1840,9 +1859,9 @@ public:
 
   //  void QRhiVulkan::beginExternal(QRhiCommandBuffer *cb)
   void beginExternal(QRhiCommandBuffer *cb) override {
-    if (taken[40]) {
+    if (taken[41]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall40 cuteCall = reinterpret_cast<CuteQRhiVulkanCall40>(taken[40]);
+      CuteQRhiVulkanCall41 cuteCall = reinterpret_cast<CuteQRhiVulkanCall41>(taken[41]);
       cuteCall(this, cb, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1851,9 +1870,9 @@ public:
 
   //  void QRhiVulkan::endExternal(QRhiCommandBuffer *cb)
   void endExternal(QRhiCommandBuffer *cb) override {
-    if (taken[41]) {
+    if (taken[42]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall41 cuteCall = reinterpret_cast<CuteQRhiVulkanCall41>(taken[41]);
+      CuteQRhiVulkanCall42 cuteCall = reinterpret_cast<CuteQRhiVulkanCall42>(taken[42]);
       cuteCall(this, cb, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1862,9 +1881,9 @@ public:
 
   //  double QRhiVulkan::lastCompletedGpuTime(QRhiCommandBuffer *cb)
   double lastCompletedGpuTime(QRhiCommandBuffer *cb) override {
-    if (taken[42]) {
+    if (taken[43]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall42 cuteCall = reinterpret_cast<CuteQRhiVulkanCall42>(taken[42]);
+      CuteQRhiVulkanCall43 cuteCall = reinterpret_cast<CuteQRhiVulkanCall43>(taken[43]);
       double cuteGiven = cuteCall(this, cb, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1873,9 +1892,9 @@ public:
 
   //  QList<int> QRhiVulkan::supportedSampleCounts() const
   QList<int> supportedSampleCounts() const override {
-    if (taken[43]) {
+    if (taken[44]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall43 cuteCall = reinterpret_cast<CuteQRhiVulkanCall43>(taken[43]);
+      CuteQRhiVulkanCall44 cuteCall = reinterpret_cast<CuteQRhiVulkanCall44>(taken[44]);
       const QList<int> * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -1884,9 +1903,9 @@ public:
 
   //  QList<QSize> QRhiVulkan::supportedShadingRates(int sampleCount) const
   QList<QSize> supportedShadingRates(int sampleCount) const override {
-    if (taken[44]) {
+    if (taken[45]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall44 cuteCall = reinterpret_cast<CuteQRhiVulkanCall44>(taken[44]);
+      CuteQRhiVulkanCall45 cuteCall = reinterpret_cast<CuteQRhiVulkanCall45>(taken[45]);
       const QList<QSize> * cuteGiven = cuteCall(this, sampleCount, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -1895,9 +1914,9 @@ public:
 
   //  int QRhiVulkan::ubufAlignment() const
   int ubufAlignment() const override {
-    if (taken[45]) {
+    if (taken[46]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall45 cuteCall = reinterpret_cast<CuteQRhiVulkanCall45>(taken[45]);
+      CuteQRhiVulkanCall46 cuteCall = reinterpret_cast<CuteQRhiVulkanCall46>(taken[46]);
       int cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1906,9 +1925,9 @@ public:
 
   //  bool QRhiVulkan::isYUpInFramebuffer() const
   bool isYUpInFramebuffer() const override {
-    if (taken[46]) {
+    if (taken[47]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall46 cuteCall = reinterpret_cast<CuteQRhiVulkanCall46>(taken[46]);
+      CuteQRhiVulkanCall47 cuteCall = reinterpret_cast<CuteQRhiVulkanCall47>(taken[47]);
       bool cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1917,9 +1936,9 @@ public:
 
   //  bool QRhiVulkan::isYUpInNDC() const
   bool isYUpInNDC() const override {
-    if (taken[47]) {
+    if (taken[48]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall47 cuteCall = reinterpret_cast<CuteQRhiVulkanCall47>(taken[47]);
+      CuteQRhiVulkanCall48 cuteCall = reinterpret_cast<CuteQRhiVulkanCall48>(taken[48]);
       bool cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1928,9 +1947,9 @@ public:
 
   //  bool QRhiVulkan::isClipDepthZeroToOne() const
   bool isClipDepthZeroToOne() const override {
-    if (taken[48]) {
+    if (taken[49]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall48 cuteCall = reinterpret_cast<CuteQRhiVulkanCall48>(taken[48]);
+      CuteQRhiVulkanCall49 cuteCall = reinterpret_cast<CuteQRhiVulkanCall49>(taken[49]);
       bool cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1939,9 +1958,9 @@ public:
 
   //  QMatrix4x4 QRhiVulkan::clipSpaceCorrMatrix() const
   QMatrix4x4 clipSpaceCorrMatrix() const override {
-    if (taken[49]) {
+    if (taken[50]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall49 cuteCall = reinterpret_cast<CuteQRhiVulkanCall49>(taken[49]);
+      CuteQRhiVulkanCall50 cuteCall = reinterpret_cast<CuteQRhiVulkanCall50>(taken[50]);
       const QMatrix4x4 * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -1953,9 +1972,9 @@ public:
   bool isTextureFormatSupported(
       QRhiTexture::Format format,
       QRhiTexture::Flags flags) const override {
-    if (taken[50]) {
+    if (taken[51]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall50 cuteCall = reinterpret_cast<CuteQRhiVulkanCall50>(taken[50]);
+      CuteQRhiVulkanCall51 cuteCall = reinterpret_cast<CuteQRhiVulkanCall51>(taken[51]);
       bool cuteGiven = cuteCall(this, static_cast<int>(format), static_cast<int>(flags.toInt()), &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1964,9 +1983,9 @@ public:
 
   //  bool QRhiVulkan::isFeatureSupported(QRhi::Feature feature) const
   bool isFeatureSupported(QRhi::Feature feature) const override {
-    if (taken[51]) {
+    if (taken[52]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall51 cuteCall = reinterpret_cast<CuteQRhiVulkanCall51>(taken[51]);
+      CuteQRhiVulkanCall52 cuteCall = reinterpret_cast<CuteQRhiVulkanCall52>(taken[52]);
       bool cuteGiven = cuteCall(this, static_cast<int>(feature), &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1975,9 +1994,9 @@ public:
 
   //  int QRhiVulkan::resourceLimit(QRhi::ResourceLimit limit) const
   int resourceLimit(QRhi::ResourceLimit limit) const override {
-    if (taken[52]) {
+    if (taken[53]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall52 cuteCall = reinterpret_cast<CuteQRhiVulkanCall52>(taken[52]);
+      CuteQRhiVulkanCall53 cuteCall = reinterpret_cast<CuteQRhiVulkanCall53>(taken[53]);
       int cuteGiven = cuteCall(this, static_cast<int>(limit), &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1986,9 +2005,9 @@ public:
 
   //  const QRhiNativeHandles *QRhiVulkan::nativeHandles()
   const QRhiNativeHandles *nativeHandles() override {
-    if (taken[53]) {
+    if (taken[54]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall53 cuteCall = reinterpret_cast<CuteQRhiVulkanCall53>(taken[53]);
+      CuteQRhiVulkanCall54 cuteCall = reinterpret_cast<CuteQRhiVulkanCall54>(taken[54]);
       void * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return static_cast<const QRhiNativeHandles *>(cuteGiven);
     }
@@ -1997,9 +2016,9 @@ public:
 
   //  QRhiDriverInfo QRhiVulkan::driverInfo() const
   QRhiDriverInfo driverInfo() const override {
-    if (taken[54]) {
+    if (taken[55]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall54 cuteCall = reinterpret_cast<CuteQRhiVulkanCall54>(taken[54]);
+      CuteQRhiVulkanCall55 cuteCall = reinterpret_cast<CuteQRhiVulkanCall55>(taken[55]);
       const QRhiDriverInfo * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -2008,9 +2027,9 @@ public:
 
   //  QRhiStats QRhiVulkan::statistics()
   QRhiStats statistics() override {
-    if (taken[55]) {
+    if (taken[56]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall55 cuteCall = reinterpret_cast<CuteQRhiVulkanCall55>(taken[55]);
+      CuteQRhiVulkanCall56 cuteCall = reinterpret_cast<CuteQRhiVulkanCall56>(taken[56]);
       const QRhiStats * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -2019,9 +2038,9 @@ public:
 
   //  bool QRhiVulkan::makeThreadLocalNativeContextCurrent()
   bool makeThreadLocalNativeContextCurrent() override {
-    if (taken[56]) {
+    if (taken[57]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall56 cuteCall = reinterpret_cast<CuteQRhiVulkanCall56>(taken[56]);
+      CuteQRhiVulkanCall57 cuteCall = reinterpret_cast<CuteQRhiVulkanCall57>(taken[57]);
       bool cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -2030,9 +2049,9 @@ public:
 
   //  void QRhiVulkan::setQueueSubmitParams(QRhiNativeHandles *params)
   void setQueueSubmitParams(QRhiNativeHandles *params) override {
-    if (taken[57]) {
+    if (taken[58]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall57 cuteCall = reinterpret_cast<CuteQRhiVulkanCall57>(taken[57]);
+      CuteQRhiVulkanCall58 cuteCall = reinterpret_cast<CuteQRhiVulkanCall58>(taken[58]);
       cuteCall(this, params, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -2041,9 +2060,9 @@ public:
 
   //  void QRhiVulkan::releaseCachedResources()
   void releaseCachedResources() override {
-    if (taken[58]) {
+    if (taken[59]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall58 cuteCall = reinterpret_cast<CuteQRhiVulkanCall58>(taken[58]);
+      CuteQRhiVulkanCall59 cuteCall = reinterpret_cast<CuteQRhiVulkanCall59>(taken[59]);
       cuteCall(this, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -2052,9 +2071,9 @@ public:
 
   //  bool QRhiVulkan::isDeviceLost() const
   bool isDeviceLost() const override {
-    if (taken[59]) {
+    if (taken[60]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall59 cuteCall = reinterpret_cast<CuteQRhiVulkanCall59>(taken[59]);
+      CuteQRhiVulkanCall60 cuteCall = reinterpret_cast<CuteQRhiVulkanCall60>(taken[60]);
       bool cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -2063,9 +2082,9 @@ public:
 
   //  QByteArray QRhiVulkan::pipelineCacheData()
   QByteArray pipelineCacheData() override {
-    if (taken[60]) {
+    if (taken[61]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall60 cuteCall = reinterpret_cast<CuteQRhiVulkanCall60>(taken[60]);
+      CuteQRhiVulkanCall61 cuteCall = reinterpret_cast<CuteQRhiVulkanCall61>(taken[61]);
       const QByteArray * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -2074,9 +2093,9 @@ public:
 
   //  void QRhiVulkan::setPipelineCacheData(const QByteArray &data)
   void setPipelineCacheData(const QByteArray &data) override {
-    if (taken[61]) {
+    if (taken[62]) {
       int cuteHandled = 0;
-      CuteQRhiVulkanCall61 cuteCall = reinterpret_cast<CuteQRhiVulkanCall61>(taken[61]);
+      CuteQRhiVulkanCall62 cuteCall = reinterpret_cast<CuteQRhiVulkanCall62>(taken[62]);
       cuteCall(this, &data, &cuteHandled);
       if (cuteHandled) return;
     }

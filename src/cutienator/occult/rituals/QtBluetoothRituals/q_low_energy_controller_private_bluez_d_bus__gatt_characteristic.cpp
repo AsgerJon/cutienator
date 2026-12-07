@@ -188,3 +188,37 @@ void ritual_drop_QLowEnergyControllerPrivateBluezDBus_GattCharacteristic__qsp_Qt
 }
 
 #endif  // (QT_CONFIG(bluez)) && (QT_CONFIG(bluez_le))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if (QT_CONFIG(bluez)) && (QT_CONFIG(bluez_le))
+
+//  the QMetaType of
+//      QLowEnergyControllerPrivateBluezDBus::GattCharacteristic, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QLowEnergyControllerPrivateBluezDBus_GattCharacteristic() {
+  return new QMetaType(QMetaType::fromType<QLowEnergyControllerPrivateBluezDBus::GattCharacteristic>());
+}
+
+//  the QMetaType of
+//      QList<QLowEnergyControllerPrivateBluezDBus::GattCharacteristic>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QLowEnergyControllerPrivateBluezDBus__GattCharacteristic() {
+  return new QMetaType(QMetaType::fromType<QList<QLowEnergyControllerPrivateBluezDBus::GattCharacteristic>>());
+}
+
+//  the QMetaSequence of
+//      QList<QLowEnergyControllerPrivateBluezDBus::GattCharacteristic>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QLowEnergyControllerPrivateBluezDBus__GattCharacteristic() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QLowEnergyControllerPrivateBluezDBus::GattCharacteristic>>());
+}
+
+#endif  // (QT_CONFIG(bluez)) && (QT_CONFIG(bluez_le))

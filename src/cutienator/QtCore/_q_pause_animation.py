@@ -18,10 +18,9 @@ from ..occult import Rituals
 from . import QAbstractAnimation, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
-  from . import QEvent, QMetaObject
-  from . import QBindable
+  from . import QBindable, QEvent, QMetaObject
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -130,7 +129,8 @@ class QPauseAnimation(QAbstractAnimation):
     #  QString QPauseAnimation::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN15QPauseAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -246,7 +246,8 @@ class QPauseAnimation(QAbstractAnimation):
     #  QPauseAnimation::QPauseAnimation(QObject *parent)
     self._noteCreation(QPauseAnimation, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN15QPauseAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(int)
   @overload(int, QObject)
@@ -271,8 +272,9 @@ class QPauseAnimation(QAbstractAnimation):
     """
     #  QPauseAnimation::QPauseAnimation(int msecs, QObject *parent)
     self._noteCreation(QPauseAnimation, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN15QPauseAnimationC1EiP7QObject', msecs,
-        self._addressOf(parent, 'QObject')))
+        'QtCore', 'ritual_ZN15QPauseAnimationC1EiP7QObject',
+        msecs, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

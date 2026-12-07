@@ -5,6 +5,7 @@
     "6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN9Qt3DInput27QAbstractActionInputPrivateC1Ev": ["address"]
+    "ritual_ZN9Qt3DInput27QAbstractActionInputPrivateC1Ev": ["address"],
+    "ritual_meta_type_Qt3DInput_QAbstractActionInputPrivate": ["address"]
   }
 }

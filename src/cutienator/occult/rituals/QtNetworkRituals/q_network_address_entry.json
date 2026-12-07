@@ -70,6 +70,9 @@
     "ritual_list_at_QNetworkAddressEntry": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QNetworkAddressEntry": ["nothing", "address"]
+    "ritual_list_drop_QNetworkAddressEntry": ["nothing", "address"],
+    "ritual_meta_type_QNetworkAddressEntry": ["address"],
+    "ritual_list_meta_type_QNetworkAddressEntry": ["address"],
+    "ritual_list_meta_sequence_QNetworkAddressEntry": ["address"]
   }
 }

@@ -49,6 +49,7 @@
     "ritual_own_ZN14QSGPainterNode6acceptEP16QSGNodeVisitorEx": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN14QSGPainterNodeC1Ev": ["address"]
+    "ritual_ZN14QSGPainterNodeC1Ev": ["address"],
+    "ritual_meta_type_QSGPainterNode": ["address"]
   }
 }

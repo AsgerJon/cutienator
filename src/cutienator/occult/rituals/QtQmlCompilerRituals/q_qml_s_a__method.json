@@ -19,6 +19,7 @@
     "ritual_ZN6QQmlSAneERKNS_6MethodES2_": ["bool", "address", "address"],
     "ritual_ZN6QQmlSA6Method18operatorEqualsImplERKS0_S2_": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlSA_Method": ["address"]
   }
 }

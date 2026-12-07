@@ -44,6 +44,10 @@
     ],
     "ritual_set_40QWaylandTextInputManagerV3QuickExtension9m_objects": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QWaylandTextInputManagerV3QuickExtension": ["address"],
+    "ritual_method_list_QWaylandTextInputManagerV3QuickExtension": [
+      "address"
     ]
   }
 }

@@ -74,6 +74,7 @@
     ],
     "ritual_set_6QQmlJS3AST15ClassExpression11rbraceToken": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlJS_AST_ClassExpression": ["address"]
   }
 }

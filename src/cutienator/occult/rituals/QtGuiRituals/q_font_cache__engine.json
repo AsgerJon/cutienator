@@ -18,6 +18,7 @@
     "ritual_get_10QFontCache6Engine4hits": ["unsigned int", "address"],
     "ritual_set_10QFontCache6Engine4hits": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QFontCache_Engine": ["address"]
   }
 }

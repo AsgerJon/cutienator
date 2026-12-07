@@ -34,6 +34,9 @@
     ],
     "ritual_ZN19QtMultimediaPrivate26QRtAudioEngineVoiceCompareC1ERKS0_": [
       "address", "address"
+    ],
+    "ritual_meta_type_QtMultimediaPrivate_QRtAudioEngineVoiceCompare": [
+      "address"
     ]
   }
 }

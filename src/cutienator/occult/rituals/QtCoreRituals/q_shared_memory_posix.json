@@ -28,6 +28,7 @@
     "ritual_ZN18QSharedMemoryPosixC1Ev": ["address"],
     "ritual_ZN18QSharedMemoryPosixC1ERKS_": ["address", "address"],
     "ritual_get_18QSharedMemoryPosix4hand": ["int", "address"],
-    "ritual_set_18QSharedMemoryPosix4hand": ["nothing", "address", "int"]
+    "ritual_set_18QSharedMemoryPosix4hand": ["nothing", "address", "int"],
+    "ritual_meta_type_QSharedMemoryPosix": ["address"]
   }
 }

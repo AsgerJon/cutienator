@@ -45,6 +45,7 @@
     "ritual_ZNK19QPainterPathStroker12createStrokeERK12QPainterPath": [
       "address", "address", "address"
     ],
-    "ritual_drop_QPainterPathStroker__QList_qreal": ["nothing", "address"]
+    "ritual_drop_QPainterPathStroker__QList_qreal": ["nothing", "address"],
+    "ritual_meta_type_QPainterPathStroker": ["address"]
   }
 }

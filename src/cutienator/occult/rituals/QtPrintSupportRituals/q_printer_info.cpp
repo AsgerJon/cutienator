@@ -277,3 +277,32 @@ void ritual_drop_QPrinterInfo__QList_QPrinter_ColorMode(
 }
 
 #endif  // !defined(QT_NO_PRINTER)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if !defined(QT_NO_PRINTER)
+
+//  the QMetaType of QPrinterInfo, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QPrinterInfo() {
+  return new QMetaType(QMetaType::fromType<QPrinterInfo>());
+}
+
+//  the QMetaType of QList<QPrinterInfo>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QPrinterInfo() {
+  return new QMetaType(QMetaType::fromType<QList<QPrinterInfo>>());
+}
+
+//  the QMetaSequence of QList<QPrinterInfo>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QPrinterInfo() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QPrinterInfo>>());
+}
+
+#endif  // !defined(QT_NO_PRINTER)

@@ -23,6 +23,7 @@
     "ritual_get_24QWebEngineHistoryPrivate5items": ["address", "address"],
     "ritual_set_24QWebEngineHistoryPrivate5items": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QWebEngineHistoryPrivate": ["address"]
   }
 }

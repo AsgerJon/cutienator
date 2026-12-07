@@ -23,6 +23,9 @@
     "ritual_list_add_QStandardItemData": ["nothing", "address", "address"],
     "ritual_list_size_QStandardItemData": ["long long", "address"],
     "ritual_list_at_QStandardItemData": ["address", "address", "long long"],
-    "ritual_list_drop_QStandardItemData": ["nothing", "address"]
+    "ritual_list_drop_QStandardItemData": ["nothing", "address"],
+    "ritual_meta_type_QStandardItemData": ["address"],
+    "ritual_list_meta_type_QStandardItemData": ["address"],
+    "ritual_list_meta_sequence_QStandardItemData": ["address"]
   }
 }

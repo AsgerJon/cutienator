@@ -23,6 +23,10 @@ from typing import TYPE_CHECKING
 
 __all__ = (
     'QDBusReply',
+    'DBusFault',
+    'DBusTyped',
+    'DBusTranslator',
+    'DBusTranslators',
     'QDBusErrorInternal',
     'QDBusSlotCache',
     'QDBusUnixFileDescriptor',
@@ -68,22 +72,21 @@ __all__ = (
     'QDBusWriteLocker',
     'QDBusMarshaller',
     'QDBusPendingCallWatcherHelper',
+    'ManufacturerDataList',
     'ServiceDataList',
     'ThreadAction',
     'QDBus',
     'QDBusUtil',
-    #  Written by hand, kept by hand (bin/dev_tooling/by_hand.txt): the
-    #  classes of cutienator's own a program of D-Bus uses.
-    'DBusFault',
-    'DBusTyped',
-    'DBusTranslator',
-    'DBusTranslators',
 )
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, List
 
   from ._q_d_bus_reply import QDBusReply
+  from ._d_bus_fault import DBusFault
+  from ._d_bus_typed import DBusTyped
+  from ._d_bus_translator import DBusTranslator
+  from ._d_bus_translators import DBusTranslators
   from ._q_d_bus_error_internal import QDBusErrorInternal
   from ._q_d_bus_slot_cache import QDBusSlotCache
   from ._q_d_bus_unix_file_descriptor import QDBusUnixFileDescriptor
@@ -129,19 +132,20 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_d_bus_write_locker import QDBusWriteLocker
   from ._q_d_bus_marshaller import QDBusMarshaller
   from ._q_d_bus_pending_call_watcher_helper import QDBusPendingCallWatcherHelper
+  from ._q_d_bus_variant import ManufacturerDataList
   from ._q_d_bus_variant import ServiceDataList
   from ._top_enums import ThreadAction
   from . import QDBus
   from . import QDBusUtil
-  from ._d_bus_fault import DBusFault
-  from ._d_bus_typed import DBusTyped
-  from ._d_bus_translator import DBusTranslator
-  from ._d_bus_translators import DBusTranslators
 else:
   #  Where each class is: the file that is brought in the first
   #  time the class is asked for.
   __class_files__ = {
       'QDBusReply': '_q_d_bus_reply',
+      'DBusFault': '_d_bus_fault',
+      'DBusTyped': '_d_bus_typed',
+      'DBusTranslator': '_d_bus_translator',
+      'DBusTranslators': '_d_bus_translators',
       'QDBusErrorInternal': '_q_d_bus_error_internal',
       'QDBusSlotCache': '_q_d_bus_slot_cache',
       'QDBusUnixFileDescriptor': '_q_d_bus_unix_file_descriptor',
@@ -187,16 +191,64 @@ else:
       'QDBusWriteLocker': '_q_d_bus_write_locker',
       'QDBusMarshaller': '_q_d_bus_marshaller',
       'QDBusPendingCallWatcherHelper': '_q_d_bus_pending_call_watcher_helper',
+      'ManufacturerDataList': '_q_d_bus_variant',
       'ServiceDataList': '_q_d_bus_variant',
       'ThreadAction': '_top_enums',
-      #  Written by hand, kept by hand; see '__all__'.
-      'DBusFault': '_d_bus_fault',
-      'DBusTyped': '_d_bus_typed',
-      'DBusTranslator': '_d_bus_translator',
-      'DBusTranslators': '_d_bus_translators',
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QDBus', 'QDBusUtil',)
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_q_d_bus_adaptor_connector',
+       'QDBusAdaptorConnector.AdaptorData'):
+          'QDBusAdaptorConnector.AdaptorData',
+      ('_q_d_bus_connection_private',
+       'QDBusConnectionPrivate.ArgMatchRules'):
+          'QDBusConnectionPrivate.ArgMatchRules',
+      ('_q_d_bus_connection_private',
+       'QDBusConnectionPrivate.ObjectTreeNode'):
+          'QDBusConnectionPrivate.ObjectTreeNode',
+      ('_q_d_bus_connection_private',
+       'QDBusConnectionPrivate.SignalHook'):
+          'QDBusConnectionPrivate.SignalHook',
+      ('_q_d_bus_connection_private',
+       'QDBusConnectionPrivate.WatchedServiceData'):
+          'QDBusConnectionPrivate.WatchedServiceData',
+      ('_q_d_bus_connection_private',
+       'QDBusConnectionPrivate.Watcher'):
+          'QDBusConnectionPrivate.Watcher',
+      ('_q_d_bus_introspection',
+       'QDBusIntrospection.Annotation'):
+          'QDBusIntrospection.Annotation',
+      ('_q_d_bus_introspection',
+       'QDBusIntrospection.Argument'):
+          'QDBusIntrospection.Argument',
+      ('_q_d_bus_introspection',
+       'QDBusIntrospection.DiagnosticsReporter'):
+          'QDBusIntrospection.DiagnosticsReporter',
+      ('_q_d_bus_introspection',
+       'QDBusIntrospection.Interface'):
+          'QDBusIntrospection.Interface',
+      ('_q_d_bus_introspection',
+       'QDBusIntrospection.Method'):
+          'QDBusIntrospection.Method',
+      ('_q_d_bus_introspection',
+       'QDBusIntrospection.Object'):
+          'QDBusIntrospection.Object',
+      ('_q_d_bus_introspection',
+       'QDBusIntrospection.Property'):
+          'QDBusIntrospection.Property',
+      ('_q_d_bus_introspection',
+       'QDBusIntrospection.Signal'):
+          'QDBusIntrospection.Signal',
+      ('_q_d_bus_introspection',
+       'QDBusIntrospection.SourceLocation'):
+          'QDBusIntrospection.SourceLocation',
+      ('_q_d_bus_slot_cache', 'QDBusSlotCache.Data'): 'QDBusSlotCache.Data',
+      ('_q_d_bus_slot_cache', 'QDBusSlotCache.Key'): 'QDBusSlotCache.Key',
+  }
 
 
   def __getattr__(name: str) -> Any:

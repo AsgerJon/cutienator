@@ -58,6 +58,9 @@
     "ritual_list_at_QPainter__PixmapFragment": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QPainter__PixmapFragment": ["nothing", "address"]
+    "ritual_list_drop_QPainter__PixmapFragment": ["nothing", "address"],
+    "ritual_meta_type_QPainter_PixmapFragment": ["address"],
+    "ritual_list_meta_type_QPainter__PixmapFragment": ["address"],
+    "ritual_list_meta_sequence_QPainter__PixmapFragment": ["address"]
   }
 }

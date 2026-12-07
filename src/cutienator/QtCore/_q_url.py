@@ -20,7 +20,7 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT, CuteJoin
 from ..occult import Rituals
-from . import QList, QSet, QStringList
+from . import QHash, QList, QMultiMap, QSet, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -224,7 +224,8 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN4QUrl11fromEncodedE14QByteArrayViewNS_11ParsingModeE',
-        CuteMixin._valueOf(input), mode.value)
+        CuteMixin._valueOf(input), mode.value,
+    )
     return QUrl._cuteOwning(address)
 
   @staticmethod
@@ -268,7 +269,9 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN4QUrl13fromUserInputERK7QStringS2_6QFlagsINS_25UserInputR'
-        'esolutionOptionEE', userInput, workingDirectory, options.value)
+        'esolutionOptionEE',
+        userInput, workingDirectory, options.value,
+    )
     return QUrl._cuteOwning(address)
 
   @staticmethod
@@ -293,7 +296,8 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     """
     #  QUrl QUrl::fromLocalFile(const QString &localfile)
     address = Rituals.callFrom(
-        'QtCore', 'ritual_ZN4QUrl13fromLocalFileERK7QString', localfile)
+        'QtCore', 'ritual_ZN4QUrl13fromLocalFileERK7QString', localfile,
+    )
     return QUrl._cuteOwning(address)
 
   @staticmethod
@@ -320,7 +324,8 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     #  QString QUrl::fromPercentEncoding(const QByteArray &a0)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN4QUrl19fromPercentEncodingERK10QByteArray',
-        CuteMixin._valueOf(input))
+        CuteMixin._valueOf(input),
+    )
 
   @staticmethod
   @overload(str)
@@ -368,7 +373,8 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN4QUrl17toPercentEncodingERK7QStringRK10QByteArrayS5_',
-        input, CuteMixin._valueOf(exclude), CuteMixin._valueOf(include))
+        input, CuteMixin._valueOf(exclude), CuteMixin._valueOf(include),
+    )
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -407,7 +413,9 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN4QUrl7fromAceERK10QByteArray6QFlagsINS_19AceProcessingOpt'
-        'ionEE', CuteMixin._valueOf(domain), options.value)
+        'ionEE',
+        CuteMixin._valueOf(domain), options.value,
+    )
 
   @staticmethod
   @overload(str)
@@ -443,7 +451,8 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN4QUrl5toAceERK7QString6QFlagsINS_19AceProcessingOptionEE',
-        domain, options.value)
+        domain, options.value,
+    )
     from . import QByteArray
     return QByteArray._cuteOwning(address)
 
@@ -500,7 +509,8 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN4QUrl14fromStringListERK5QListI7QStringENS_11ParsingModeE',
-        CuteMixin._valueOf(uris), mode.value)
+        CuteMixin._valueOf(uris), mode.value,
+    )
     return QList[QUrl]._cuteOwning(address)
 
   @staticmethod
@@ -522,7 +532,8 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     #  void QUrl::setIdnWhitelist(const QStringList &a0)
     Rituals.callFrom(
         'QtCore', 'ritual_ZN4QUrl15setIdnWhitelistERK5QListI7QStringE',
-        CuteMixin._valueOf(list))
+        CuteMixin._valueOf(list),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1332,14 +1343,6 @@ class QUrl(CuteMixin, metaclass=MetaCute):
         fragment, mode.value,
     )
 
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
   @staticmethod
   def _formattingOf(options: Any) -> ctypes.c_uint:
     """
@@ -1368,6 +1371,14 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     members of them joined by '|', not %r."""
     raise TypeError(' '.join((infoSpec % (options,)).split()))
 
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
   def __copy__(self) -> QUrl:
     """
     Gives a new QUrl made by Qt's copy constructor: a C++ QUrl of its own,
@@ -1394,8 +1405,9 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QUrl &lhs, const QUrl &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZeqRK4QUrlS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZeqRK4QUrlS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -1421,8 +1433,9 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QUrl &lhs, const QUrl &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZneRK4QUrlS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZneRK4QUrlS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -1448,8 +1461,9 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator<(const QUrl &lhs, const QUrl &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZltRK4QUrlS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZltRK4QUrlS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __lt__(self, *args: object) -> object:
@@ -1475,8 +1489,9 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator>(const QUrl &lhs, const QUrl &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZgtRK4QUrlS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZgtRK4QUrlS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __gt__(self, *args: object) -> object:
@@ -1502,8 +1517,9 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator<=(const QUrl &lhs, const QUrl &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZleRK4QUrlS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZleRK4QUrlS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __le__(self, *args: object) -> object:
@@ -1529,8 +1545,9 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator>=(const QUrl &lhs, const QUrl &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZgeRK4QUrlS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZgeRK4QUrlS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ge__(self, *args: object) -> object:
@@ -1555,7 +1572,8 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     """
     #  QUrl::QUrl()
     self._noteCreation(QUrl, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN4QUrlC1Ev'))
+        'QtCore', 'ritual_ZN4QUrlC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, copy: QUrl) -> None:
@@ -1573,7 +1591,8 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     """
     #  QUrl::QUrl(const QUrl &copy)
     self._noteCreation(QUrl, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN4QUrlC1ERKS_', self._valueOf(copy)))
+        'QtCore', 'ritual_ZN4QUrlC1ERKS_', self._valueOf(copy),
+    ))
 
   @overload(str)
   @overload(str, ParsingMode)
@@ -1600,8 +1619,9 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     """
     #  QUrl::QUrl(const QString &url, ParsingMode mode)
     self._noteCreation(QUrl, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN4QUrlC1ERK7QStringNS_11ParsingModeE', url,
-        mode.value))
+        'QtCore', 'ritual_ZN4QUrlC1ERK7QStringNS_11ParsingModeE',
+        url, mode.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1917,4 +1937,35 @@ QSet.createSpecialization(
     size='ritual_qset_size_QUrl',
     at='ritual_qset_at_QUrl',
     drop='ritual_qset_drop_QUrl',
+)
+
+
+#  Qt's 'QMultiMap<QString, QUrl>', which 'QMultiMap[str, QUrl]' gives. It is
+#  completed here, in the file of the class whose rituals it has.
+QMultiMap.createSpecialization(
+    str, QUrl, 'value',
+    make='ritual_map_make_QMultiMap_QString_QUrl',
+    put='ritual_map_put_QMultiMap_QString_QUrl',
+    size='ritual_map_size_QMultiMap_QString_QUrl',
+    key='ritual_map_key_QMultiMap_QString_QUrl',
+    value='ritual_map_value_QMultiMap_QString_QUrl',
+    has='ritual_map_has_QMultiMap_QString_QUrl',
+    get='ritual_map_get_QMultiMap_QString_QUrl',
+    drop='ritual_map_drop_QMultiMap_QString_QUrl',
+)
+
+
+#  Qt's 'QHash<QUrl, quint32>', which 'QHash[QUrl, 'quint32']' gives. It is
+#  completed here, in the file of the class whose rituals it has.
+QHash.createSpecialization(
+    QUrl, 'quint32', 'number',
+    keyCrossing='value',
+    make='ritual_map_make_QHash_QUrl_quint32',
+    put='ritual_map_put_QHash_QUrl_quint32',
+    size='ritual_map_size_QHash_QUrl_quint32',
+    key='ritual_map_key_QHash_QUrl_quint32',
+    value='ritual_map_value_QHash_QUrl_quint32',
+    has='ritual_map_has_QHash_QUrl_quint32',
+    get='ritual_map_get_QHash_QUrl_quint32',
+    drop='ritual_map_drop_QHash_QUrl_quint32',
 )

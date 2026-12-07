@@ -129,6 +129,7 @@
     "ritual_get_16QIODevicePrivate10accessMode": ["unsigned char", "address"],
     "ritual_set_16QIODevicePrivate10accessMode": [
       "nothing", "address", "unsigned char"
-    ]
+    ],
+    "ritual_meta_type_QIODevicePrivate": ["address"]
   }
 }

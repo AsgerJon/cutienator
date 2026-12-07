@@ -55,6 +55,7 @@
     "ritual_get_9QClipData13hasRegionClip": ["unsigned int", "address"],
     "ritual_set_9QClipData13hasRegionClip": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QClipData": ["address"]
   }
 }

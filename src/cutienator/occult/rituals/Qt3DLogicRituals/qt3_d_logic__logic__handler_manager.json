@@ -5,6 +5,7 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN9Qt3DLogic5Logic14HandlerManagerC1Ev": ["address"]
+    "ritual_ZN9Qt3DLogic5Logic14HandlerManagerC1Ev": ["address"],
+    "ritual_meta_type_Qt3DLogic_Logic_HandlerManager": ["address"]
   }
 }

@@ -16,6 +16,7 @@
     "ritual_get_19QCtfTracePointEvent4size": ["int", "address"],
     "ritual_get_19QCtfTracePointEvent12variableSize": ["bool", "address"],
     "ritual_get_19QCtfTracePointEvent1d": ["address", "address"],
-    "ritual_set_19QCtfTracePointEvent1d": ["nothing", "address", "address"]
+    "ritual_set_19QCtfTracePointEvent1d": ["nothing", "address", "address"],
+    "ritual_meta_type_QCtfTracePointEvent": ["address"]
   }
 }

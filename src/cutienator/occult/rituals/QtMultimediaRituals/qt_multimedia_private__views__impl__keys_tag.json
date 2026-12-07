@@ -11,6 +11,7 @@
     "ritual_ZN19QtMultimediaPrivate5views4impl8keys_tagC1Ev": ["address"],
     "ritual_ZN19QtMultimediaPrivate5views4impl8keys_tagC1ERKS2_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QtMultimediaPrivate_views_impl_keys_tag": ["address"]
   }
 }

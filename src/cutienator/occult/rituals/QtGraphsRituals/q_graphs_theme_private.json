@@ -283,6 +283,10 @@
     "ritual_get_19QGraphsThemePrivate12m_customBits": ["address", "address"],
     "ritual_set_19QGraphsThemePrivate12m_customBits": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QGraphsThemePrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QGraphsThemePrivate": ["address"]
   }
 }

@@ -9,6 +9,7 @@
       "address", "address"
     ],
     "ritual_ZNK3QV417SyntaxErrorObject1dEv": ["address", "address"],
-    "ritual_ZN3QV417SyntaxErrorObject1dEv": ["address", "address"]
+    "ritual_ZN3QV417SyntaxErrorObject1dEv": ["address", "address"],
+    "ritual_meta_type_QV4_SyntaxErrorObject": ["address"]
   }
 }

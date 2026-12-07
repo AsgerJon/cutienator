@@ -10,6 +10,7 @@
     ],
     "ritual_ZN11QSSGFrustumD1Ev": ["nothing", "address"],
     "ritual_ZN11QSSGFrustumC1Ev": ["address"],
-    "ritual_ZN11QSSGFrustumC1ERKS_": ["address", "address"]
+    "ritual_ZN11QSSGFrustumC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QSSGFrustum": ["address"]
   }
 }

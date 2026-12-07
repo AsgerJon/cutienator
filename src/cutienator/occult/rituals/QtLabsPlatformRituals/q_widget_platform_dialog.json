@@ -10,6 +10,7 @@
     ],
     "ritual_ZN21QWidgetPlatformDialogD1Ev": ["nothing", "address"],
     "ritual_ZN21QWidgetPlatformDialogC1Ev": ["address"],
-    "ritual_ZN21QWidgetPlatformDialogC1ERKS_": ["address", "address"]
+    "ritual_ZN21QWidgetPlatformDialogC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QWidgetPlatformDialog": ["address"]
   }
 }

@@ -45,6 +45,34 @@
     ],
     "ritual_set_16QQmlAdaptorModel9Accessors13propertyCache": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_own_ZNK16QQmlAdaptorModel9Accessors8rowCountERKS_": [
+      "int", "address", "address"
+    ],
+    "ritual_own_ZNK16QQmlAdaptorModel9Accessors11columnCountERKS_": [
+      "int", "address", "address"
+    ],
+    "ritual_own_ZNK16QQmlAdaptorModel9Accessors7cleanupERS_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_own_ZNK16QQmlAdaptorModel9Accessors5valueERKS_iRK7QString": [
+      "address", "address", "address", "int", "text"
+    ],
+    "ritual_own_ZNK16QQmlAdaptorModel9Accessors16parentModelIndexERKS_": [
+      "address", "address", "address"
+    ],
+    "ritual_own_ZNK16QQmlAdaptorModel9Accessors10modelIndexERKS_i": [
+      "address", "address", "address", "int"
+    ],
+    "ritual_own_ZNK16QQmlAdaptorModel9Accessors12canFetchMoreERKS_": [
+      "bool", "address", "address"
+    ],
+    "ritual_own_ZNK16QQmlAdaptorModel9Accessors9fetchMoreERS_": [
+      "nothing", "address", "address"
+    ],
+    "ritual_take_QQmlAdaptorModel_Accessors": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QQmlAdaptorModel_Accessors": ["address"]
   }
 }

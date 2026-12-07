@@ -11,6 +11,7 @@
     "ritual_get_3QV44Moth5Instr10instr_Jump6offset": ["int", "address"],
     "ritual_set_3QV44Moth5Instr10instr_Jump6offset": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QV4_Moth_Instr_instr_Jump": ["address"]
   }
 }

@@ -21,6 +21,7 @@
       "nothing", "address", "address"
     ],
     "ritual_get_13QSSGSceneDesc8Property4type": ["int", "address"],
-    "ritual_set_13QSSGSceneDesc8Property4type": ["nothing", "address", "int"]
+    "ritual_set_13QSSGSceneDesc8Property4type": ["nothing", "address", "int"],
+    "ritual_meta_type_QSSGSceneDesc_Property": ["address"]
   }
 }

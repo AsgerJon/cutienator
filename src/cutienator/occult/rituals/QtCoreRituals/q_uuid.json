@@ -83,6 +83,9 @@
       "address", "address", "int"
     ],
     "ritual_drop_QUuid__quint128": ["nothing", "address"],
-    "ritual_cute_uuid_id128_bytes_byte_array_view": ["address", "address"]
+    "ritual_cute_uuid_id128_bytes_byte_array_view": ["address", "address"],
+    "ritual_meta_type_QUuid": ["address"],
+    "ritual_qset_meta_type_QUuid": ["address"],
+    "ritual_qset_meta_sequence_QUuid": ["address"]
   }
 }

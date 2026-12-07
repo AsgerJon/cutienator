@@ -43,6 +43,7 @@
     ],
     "ritual_set_19QNetworkAccessCache15CacheableObject20expiryTimeoutSeconds": [
       "nothing", "address", "long long"
-    ]
+    ],
+    "ritual_meta_type_QNetworkAccessCache_CacheableObject": ["address"]
   }
 }

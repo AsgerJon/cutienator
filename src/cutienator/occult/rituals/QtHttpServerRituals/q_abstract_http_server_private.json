@@ -42,6 +42,10 @@
     ],
     "ritual_ZN26QAbstractHttpServerPrivate18socketDisconnectedEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_take_QAbstractHttpServerPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QAbstractHttpServerPrivate": ["address"]
   }
 }

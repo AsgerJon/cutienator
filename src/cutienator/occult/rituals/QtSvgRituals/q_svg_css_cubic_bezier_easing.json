@@ -33,6 +33,7 @@
     "ritual_get_24QSvgCssCubicBezierEasing4m_c2": ["address", "address"],
     "ritual_set_24QSvgCssCubicBezierEasing4m_c2": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSvgCssCubicBezierEasing": ["address"]
   }
 }

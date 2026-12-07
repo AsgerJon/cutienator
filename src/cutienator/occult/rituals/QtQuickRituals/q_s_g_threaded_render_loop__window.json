@@ -71,6 +71,9 @@
       "address", "address", "long long"
     ],
     "ritual_list_drop_QSGThreadedRenderLoop__Window": ["nothing", "address"],
-    "ritual_ZN21QSGThreadedRenderLoop6WindowD1Ev": ["nothing", "address"]
+    "ritual_ZN21QSGThreadedRenderLoop6WindowD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QSGThreadedRenderLoop_Window": ["address"],
+    "ritual_list_meta_type_QSGThreadedRenderLoop__Window": ["address"],
+    "ritual_list_meta_sequence_QSGThreadedRenderLoop__Window": ["address"]
   }
 }

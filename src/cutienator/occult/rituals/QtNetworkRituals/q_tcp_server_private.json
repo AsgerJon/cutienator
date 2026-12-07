@@ -107,6 +107,7 @@
       "nothing", "address", "int"
     ],
     "ritual_get_17QTcpServerPrivate5proxy": ["address", "address"],
-    "ritual_set_17QTcpServerPrivate5proxy": ["nothing", "address", "address"]
+    "ritual_set_17QTcpServerPrivate5proxy": ["nothing", "address", "address"],
+    "ritual_meta_type_QTcpServerPrivate": ["address"]
   }
 }

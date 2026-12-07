@@ -32,6 +32,7 @@
     "ritual_get_25ScatterObjectBufferHelper8m_scaleY": ["float", "address"],
     "ritual_set_25ScatterObjectBufferHelper8m_scaleY": [
       "nothing", "address", "float"
-    ]
+    ],
+    "ritual_meta_type_ScatterObjectBufferHelper": ["address"]
   }
 }

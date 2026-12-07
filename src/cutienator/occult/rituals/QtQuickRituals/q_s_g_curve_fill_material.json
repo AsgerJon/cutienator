@@ -42,6 +42,7 @@
     ],
     "ritual_set_20QSGCurveFillMaterial14m_dummyTexture": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSGCurveFillMaterial": ["address"]
   }
 }

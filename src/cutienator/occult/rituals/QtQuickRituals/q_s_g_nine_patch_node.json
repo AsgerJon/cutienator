@@ -22,6 +22,7 @@
       "nothing", "address", "address", "address", "address", "double"
     ],
     "ritual_take_QSGNinePatchNode": ["bool", "address", "chars", "address"],
-    "ritual_ZN16QSGNinePatchNodeC1Ev": ["address"]
+    "ritual_ZN16QSGNinePatchNodeC1Ev": ["address"],
+    "ritual_meta_type_QSGNinePatchNode": ["address"]
   }
 }

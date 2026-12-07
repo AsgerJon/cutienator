@@ -23,6 +23,7 @@
     "ritual_get_12QCanBusFrame9TimeStamp5usecs": ["long long", "address"],
     "ritual_set_12QCanBusFrame9TimeStamp5usecs": [
       "nothing", "address", "long long"
-    ]
+    ],
+    "ritual_meta_type_QCanBusFrame_TimeStamp": ["address"]
   }
 }

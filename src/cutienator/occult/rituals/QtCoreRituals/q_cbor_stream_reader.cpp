@@ -740,3 +740,25 @@ bool ritual_cute_cbor_preparse(QCborStreamReader *self) {
 }
 
 #endif  // QT_CONFIG(cborstreamreader)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(cborstreamreader)
+#if QT_CONFIG(cborstreamreader)
+
+//  the QMetaType of QCborStreamReader, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QCborStreamReader() {
+  return new QMetaType(QMetaType::fromType<QCborStreamReader>());
+}
+
+//  the meta-object moc wrote for QCborStreamReader, which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QCborStreamReader() {
+  return &QCborStreamReader::staticMetaObject;
+}
+
+#endif  // QT_CONFIG(cborstreamreader)
+#endif  // QT_CONFIG(cborstreamreader)

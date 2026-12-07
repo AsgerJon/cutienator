@@ -31,3 +31,16 @@ QV4::Moth::Instr::instr_CheckException *ritual_ZN3QV44Moth5Instr20instr_CheckExc
     const QV4::Moth::Instr::instr_CheckException *other) {
   return new QV4::Moth::Instr::instr_CheckException(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QV4::Moth::Instr::instr_CheckException, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QV4_Moth_Instr_instr_CheckException() {
+  return new QMetaType(QMetaType::fromType<QV4::Moth::Instr::instr_CheckException>());
+}

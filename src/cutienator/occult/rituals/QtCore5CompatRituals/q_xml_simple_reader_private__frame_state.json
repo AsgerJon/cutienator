@@ -20,6 +20,7 @@
     ],
     "ritual_ZN23QXmlSimpleReaderPrivate10FrameStateD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QXmlSimpleReaderPrivate_FrameState": ["address"]
   }
 }

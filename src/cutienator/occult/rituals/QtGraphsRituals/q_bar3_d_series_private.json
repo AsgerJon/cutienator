@@ -132,6 +132,7 @@
     "ritual_get_19QBar3DSeriesPrivate11m_dataArray": ["address", "address"],
     "ritual_set_19QBar3DSeriesPrivate11m_dataArray": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QBar3DSeriesPrivate": ["address"]
   }
 }

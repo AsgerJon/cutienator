@@ -29,6 +29,7 @@
     "ritual_get_13QSSGClipPlane1d": ["float", "address"],
     "ritual_set_13QSSGClipPlane1d": ["nothing", "address", "float"],
     "ritual_get_13QSSGClipPlane6mEdges": ["address", "address"],
-    "ritual_set_13QSSGClipPlane6mEdges": ["nothing", "address", "address"]
+    "ritual_set_13QSSGClipPlane6mEdges": ["nothing", "address", "address"],
+    "ritual_meta_type_QSSGClipPlane": ["address"]
   }
 }

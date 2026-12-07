@@ -36,6 +36,7 @@
     ],
     "ritual_own_ZNK18QPlatformClipboard8ownsModeEN10QClipboard4ModeE": [
       "bool", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QPlatformClipboard": ["address"]
   }
 }

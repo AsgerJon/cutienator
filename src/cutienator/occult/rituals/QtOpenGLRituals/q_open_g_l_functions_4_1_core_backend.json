@@ -10,6 +10,7 @@
     "ritual_ZN32QOpenGLFunctions_4_1_CoreBackendC1ERKS_": [
       "address", "address"
     ],
-    "ritual_cute_functions_4_1_core_backend_init": ["bool", "address"]
+    "ritual_cute_functions_4_1_core_backend_init": ["bool", "address"],
+    "ritual_meta_type_QOpenGLFunctions_4_1_CoreBackend": ["address"]
   }
 }

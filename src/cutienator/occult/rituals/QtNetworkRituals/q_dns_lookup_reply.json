@@ -75,6 +75,7 @@
     "ritual_get_15QDnsLookupReply16sslConfiguration": ["address", "address"],
     "ritual_set_15QDnsLookupReply16sslConfiguration": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QDnsLookupReply": ["address"]
   }
 }

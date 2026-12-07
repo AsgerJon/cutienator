@@ -11,6 +11,7 @@
     "ritual_ZN13DocumentModel11InstructionD1Ev": ["nothing", "address"],
     "ritual_take_DocumentModel_Instruction": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_meta_type_DocumentModel_Instruction": ["address"]
   }
 }

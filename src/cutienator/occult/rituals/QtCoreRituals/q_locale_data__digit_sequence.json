@@ -59,6 +59,7 @@
     "ritual_get_11QLocaleData13DigitSequence4sign": ["char", "address"],
     "ritual_set_11QLocaleData13DigitSequence4sign": [
       "nothing", "address", "char"
-    ]
+    ],
+    "ritual_meta_type_QLocaleData_DigitSequence": ["address"]
   }
 }

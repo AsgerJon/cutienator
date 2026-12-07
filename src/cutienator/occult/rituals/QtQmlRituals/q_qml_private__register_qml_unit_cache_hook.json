@@ -22,6 +22,7 @@
     ],
     "ritual_set_11QQmlPrivate24RegisterQmlUnitCacheHook19lookupCachedQmlUnit": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlPrivate_RegisterQmlUnitCacheHook": ["address"]
   }
 }

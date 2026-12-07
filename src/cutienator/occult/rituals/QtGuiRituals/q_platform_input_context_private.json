@@ -6,6 +6,10 @@
   ],
   "sigils": {
     "ritual_ZN28QPlatformInputContextPrivateC1Ev": ["address"],
-    "ritual_ZN28QPlatformInputContextPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN28QPlatformInputContextPrivateD1Ev": ["nothing", "address"],
+    "ritual_take_QPlatformInputContextPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QPlatformInputContextPrivate": ["address"]
   }
 }

@@ -539,6 +539,9 @@
     ],
     "ritual_set_32QOpenGLFunctions_4_1_CoreBackend9Functions21ReleaseShaderCompiler": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QOpenGLFunctions_4_1_CoreBackend_Functions": [
+      "address"
     ]
   }
 }

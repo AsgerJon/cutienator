@@ -29,6 +29,7 @@
     "ritual_get_19QVideoFrameTextures13m_sourceFrame": ["address", "address"],
     "ritual_set_19QVideoFrameTextures13m_sourceFrame": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QVideoFrameTextures": ["address"]
   }
 }

@@ -37,6 +37,10 @@
     "ritual_get_21QGrpcOperationPrivate5state": ["unsigned char", "address"],
     "ritual_set_21QGrpcOperationPrivate5state": [
       "nothing", "address", "unsigned char"
-    ]
+    ],
+    "ritual_take_QGrpcOperationPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QGrpcOperationPrivate": ["address"]
   }
 }

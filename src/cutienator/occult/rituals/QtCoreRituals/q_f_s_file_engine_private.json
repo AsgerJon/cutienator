@@ -83,6 +83,7 @@
     "ritual_get_20QFSFileEnginePrivate7is_link": ["unsigned int", "address"],
     "ritual_set_20QFSFileEnginePrivate7is_link": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QFSFileEnginePrivate": ["address"]
   }
 }

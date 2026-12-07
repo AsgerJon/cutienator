@@ -24,22 +24,27 @@
 typedef void (*CuteQtWidgetsActionPrivateCall0)(const void *, int *);
 #endif  // QT_CONFIG(action)
 #if QT_CONFIG(action)
-#if QT_CONFIG(menu)
+#if QT_CONFIG(shortcut)
 typedef void * (*CuteQtWidgetsActionPrivateCall1)(const void *, int *);
+#endif  // QT_CONFIG(shortcut)
+#endif  // QT_CONFIG(action)
+#if QT_CONFIG(action)
+#if QT_CONFIG(menu)
+typedef void * (*CuteQtWidgetsActionPrivateCall2)(const void *, int *);
 #endif  // QT_CONFIG(menu)
 #endif  // QT_CONFIG(action)
 #if QT_CONFIG(action)
 #if QT_CONFIG(menu)
-typedef void (*CuteQtWidgetsActionPrivateCall2)(const void *, QObject *, int *);
+typedef void (*CuteQtWidgetsActionPrivateCall3)(const void *, QObject *, int *);
 #endif  // QT_CONFIG(menu)
 #endif  // QT_CONFIG(action)
 #if !defined(QT_NO_DEBUG_STREAM)
-typedef void (*CuteQtWidgetsActionPrivateCall3)(const void *, QDebug *, int *);
+typedef void (*CuteQtWidgetsActionPrivateCall4)(const void *, QDebug *, int *);
 #endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQtWidgetsActionPrivate : public QtWidgetsActionPrivate {
 public:
   using QtWidgetsActionPrivate::QtWidgetsActionPrivate;
-  void *taken[4] = {};
+  void *taken[5] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(action)
@@ -49,9 +54,17 @@ public:
     }
 #endif  // QT_CONFIG(action)
 #if QT_CONFIG(action)
+#if QT_CONFIG(shortcut)
+    if (!std::strcmp(key, "_ZNK14QActionPrivate14contextMatcherEv")) {
+      taken[1] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(shortcut)
+#endif  // QT_CONFIG(action)
+#if QT_CONFIG(action)
 #if QT_CONFIG(menu)
     if (!std::strcmp(key, "_ZNK14QActionPrivate4menuEv")) {
-      taken[1] = call;
+      taken[2] = call;
       return true;
     }
 #endif  // QT_CONFIG(menu)
@@ -59,14 +72,14 @@ public:
 #if QT_CONFIG(action)
 #if QT_CONFIG(menu)
     if (!std::strcmp(key, "_ZN14QActionPrivate7setMenuEP7QObject")) {
-      taken[2] = call;
+      taken[3] = call;
       return true;
     }
 #endif  // QT_CONFIG(menu)
 #endif  // QT_CONFIG(action)
 #if !defined(QT_NO_DEBUG_STREAM)
     if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
-      taken[3] = call;
+      taken[4] = call;
       return true;
     }
 #endif  // !defined(QT_NO_DEBUG_STREAM)
@@ -77,24 +90,40 @@ public:
   //  void QtWidgetsActionPrivate::destroy()
   void destroy() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQtWidgetsActionPrivateCall0 call = reinterpret_cast<CuteQtWidgetsActionPrivateCall0>(taken[0]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQtWidgetsActionPrivateCall0 cuteCall = reinterpret_cast<CuteQtWidgetsActionPrivateCall0>(taken[0]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QtWidgetsActionPrivate::destroy();
   }
 #endif  // QT_CONFIG(action)
 
 #if QT_CONFIG(action)
+#if QT_CONFIG(shortcut)
+  //  QShortcutMap::ContextMatcher QtWidgetsActionPrivate::contextMatcher()
+  //      const
+  QShortcutMap::ContextMatcher contextMatcher() const override {
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQtWidgetsActionPrivateCall1 cuteCall = reinterpret_cast<CuteQtWidgetsActionPrivateCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return reinterpret_cast<QShortcutMap::ContextMatcher>(cuteGiven);
+    }
+    return QtWidgetsActionPrivate::contextMatcher();
+  }
+#endif  // QT_CONFIG(shortcut)
+#endif  // QT_CONFIG(action)
+
+#if QT_CONFIG(action)
 #if QT_CONFIG(menu)
   //  QObject *QtWidgetsActionPrivate::menu() const
   QObject *menu() const override {
-    if (taken[1]) {
-      int handled = 0;
-      CuteQtWidgetsActionPrivateCall1 call = reinterpret_cast<CuteQtWidgetsActionPrivateCall1>(taken[1]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QObject *>(given);
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQtWidgetsActionPrivateCall2 cuteCall = reinterpret_cast<CuteQtWidgetsActionPrivateCall2>(taken[2]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QObject *>(cuteGiven);
     }
     return QtWidgetsActionPrivate::menu();
   }
@@ -105,11 +134,11 @@ public:
 #if QT_CONFIG(menu)
   //  void QtWidgetsActionPrivate::setMenu(QObject *menu)
   void setMenu(QObject *menu) override {
-    if (taken[2]) {
-      int handled = 0;
-      CuteQtWidgetsActionPrivateCall2 call = reinterpret_cast<CuteQtWidgetsActionPrivateCall2>(taken[2]);
-      call(this, menu, &handled);
-      if (handled) return;
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQtWidgetsActionPrivateCall3 cuteCall = reinterpret_cast<CuteQtWidgetsActionPrivateCall3>(taken[3]);
+      cuteCall(this, menu, &cuteHandled);
+      if (cuteHandled) return;
     }
     QtWidgetsActionPrivate::setMenu(menu);
   }
@@ -119,11 +148,11 @@ public:
 #if !defined(QT_NO_DEBUG_STREAM)
   //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
   void writeToDebugStream(QDebug &a0) const override {
-    if (taken[3]) {
-      int handled = 0;
-      CuteQtWidgetsActionPrivateCall3 call = reinterpret_cast<CuteQtWidgetsActionPrivateCall3>(taken[3]);
-      call(this, &a0, &handled);
-      if (handled) return;
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQtWidgetsActionPrivateCall4 cuteCall = reinterpret_cast<CuteQtWidgetsActionPrivateCall4>(taken[4]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObjectPrivate::writeToDebugStream(a0);
   }
@@ -256,6 +285,35 @@ void ritual_set_22QtWidgetsActionPrivate6m_menu(
   self->m_menu = QPointer<QMenu>(value);
 }
 #endif  // QT_CONFIG(menu)
+
+#endif  // QT_CONFIG(action)
+#endif  // QT_CONFIG(action)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(action)
+#if QT_CONFIG(action)
+
+#if QT_CONFIG(shortcut)
+//  QShortcutMap::ContextMatcher QtWidgetsActionPrivate::contextMatcher()
+//      const
+extern "C" Q_DECL_EXPORT
+void *ritual_own_ZNK22QtWidgetsActionPrivate14contextMatcherEv(
+    const QtWidgetsActionPrivate *self) {
+  return reinterpret_cast<void *>(
+      self->QtWidgetsActionPrivate::contextMatcher());
+}
+#endif  // QT_CONFIG(shortcut)
+
+//  the QMetaType of QtWidgetsActionPrivate, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QtWidgetsActionPrivate() {
+  return new QMetaType(QMetaType::fromType<QtWidgetsActionPrivate>());
+}
 
 #endif  // QT_CONFIG(action)
 #endif  // QT_CONFIG(action)

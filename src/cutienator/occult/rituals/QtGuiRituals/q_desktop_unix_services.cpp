@@ -856,3 +856,19 @@ void ritual_set_20QDesktopUnixServices9m_watcher(
 #endif  // QT_CONFIG(dbus)
 
 #endif  // defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))
+
+//  the QMetaType of QDesktopUnixServices, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QDesktopUnixServices() {
+  return new QMetaType(QMetaType::fromType<QDesktopUnixServices>());
+}
+
+#endif  // defined(Q_OS_UNIX) && (QT_CONFIG(xcb) || !(defined(Q_OS_IOS) || defined(Q_OS_TVOS) || defined(Q_OS_VISIONOS)))

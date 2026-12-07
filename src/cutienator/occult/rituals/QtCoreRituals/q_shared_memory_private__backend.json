@@ -18,6 +18,7 @@
     "ritual_get_20QSharedMemoryPrivate7Backend5win32": ["address", "address"],
     "ritual_set_20QSharedMemoryPrivate7Backend5win32": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSharedMemoryPrivate_Backend": ["address"]
   }
 }

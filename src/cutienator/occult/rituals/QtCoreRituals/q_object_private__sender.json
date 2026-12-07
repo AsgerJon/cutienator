@@ -28,6 +28,7 @@
     "ritual_get_14QObjectPrivate6Sender6signal": ["int", "address"],
     "ritual_set_14QObjectPrivate6Sender6signal": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QObjectPrivate_Sender": ["address"]
   }
 }

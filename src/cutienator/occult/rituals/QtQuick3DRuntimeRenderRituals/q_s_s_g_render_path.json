@@ -26,6 +26,9 @@
     "ritual_list_add_QSSGRenderPath": ["nothing", "address", "address"],
     "ritual_list_size_QSSGRenderPath": ["long long", "address"],
     "ritual_list_at_QSSGRenderPath": ["address", "address", "long long"],
-    "ritual_list_drop_QSSGRenderPath": ["nothing", "address"]
+    "ritual_list_drop_QSSGRenderPath": ["nothing", "address"],
+    "ritual_meta_type_QSSGRenderPath": ["address"],
+    "ritual_list_meta_type_QSSGRenderPath": ["address"],
+    "ritual_list_meta_sequence_QSSGRenderPath": ["address"]
   }
 }

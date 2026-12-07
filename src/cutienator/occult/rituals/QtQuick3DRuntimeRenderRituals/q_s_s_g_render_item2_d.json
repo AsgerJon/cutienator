@@ -14,6 +14,7 @@
     "ritual_get_16QSSGRenderItem2D16m_frontEndObject": ["address", "address"],
     "ritual_set_16QSSGRenderItem2D16m_frontEndObject": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGRenderItem2D": ["address"]
   }
 }

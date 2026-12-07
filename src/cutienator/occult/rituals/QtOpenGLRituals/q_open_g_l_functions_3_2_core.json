@@ -923,6 +923,7 @@
     ],
     "ritual_set_25QOpenGLFunctions_3_2_Core10d_3_2_Core": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpenGLFunctions_3_2_Core": ["address"]
   }
 }

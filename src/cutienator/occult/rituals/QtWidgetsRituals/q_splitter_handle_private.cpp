@@ -484,3 +484,21 @@ void ritual_set_22QSplitterHandlePrivate7pressed(
 
 #endif  // QT_CONFIG(splitter)
 #endif  // QT_CONFIG(splitter)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(splitter)
+#if QT_CONFIG(splitter)
+
+//  the QMetaType of QSplitterHandlePrivate, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSplitterHandlePrivate() {
+  return new QMetaType(QMetaType::fromType<QSplitterHandlePrivate>());
+}
+
+#endif  // QT_CONFIG(splitter)
+#endif  // QT_CONFIG(splitter)

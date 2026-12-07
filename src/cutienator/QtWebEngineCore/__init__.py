@@ -194,6 +194,23 @@ else:
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QWebEngineGlobalSettings', 'QtWebEngineCore',)
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_q_web_engine_cookie_store',
+       'QWebEngineCookieStore.FilterRequest'):
+          'QWebEngineCookieStore.FilterRequest',
+      ('_q_web_engine_cookie_store_private',
+       'QWebEngineCookieStorePrivate.CookieData'):
+          'QWebEngineCookieStorePrivate.CookieData',
+      ('_q_web_engine_extension_info_private',
+       'QWebEngineExtensionInfoPrivate.ExtensionData'):
+          'QWebEngineExtensionInfoPrivate.ExtensionData',
+      ('_q_web_engine_global_settings__dns_mode',
+       'DnsMode'):
+          'QWebEngineGlobalSettings.DnsMode',
+  }
 
 
   def __getattr__(name: str) -> Any:

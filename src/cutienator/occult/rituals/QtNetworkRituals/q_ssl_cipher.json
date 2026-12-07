@@ -29,6 +29,9 @@
     "ritual_list_add_QSslCipher": ["nothing", "address", "address"],
     "ritual_list_size_QSslCipher": ["long long", "address"],
     "ritual_list_at_QSslCipher": ["address", "address", "long long"],
-    "ritual_list_drop_QSslCipher": ["nothing", "address"]
+    "ritual_list_drop_QSslCipher": ["nothing", "address"],
+    "ritual_meta_type_QSslCipher": ["address"],
+    "ritual_list_meta_type_QSslCipher": ["address"],
+    "ritual_list_meta_sequence_QSslCipher": ["address"]
   }
 }

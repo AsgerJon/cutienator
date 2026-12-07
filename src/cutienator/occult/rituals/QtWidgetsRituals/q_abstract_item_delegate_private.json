@@ -23,6 +23,10 @@
     ],
     "ritual_ZN28QAbstractItemDelegatePrivate27_q_commitDataAndCloseEditorEP7QWidget": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QAbstractItemDelegatePrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QAbstractItemDelegatePrivate": ["address"]
   }
 }

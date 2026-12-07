@@ -19,6 +19,7 @@
     "ritual_ZN13QSSGInputUtilC1ERKS_": ["address", "address"],
     "ritual_get_QSSGInputUtil__qsp_QIODevice": ["address", "address"],
     "ritual_share_QSSGInputUtil__qsp_QIODevice": ["address", "address"],
-    "ritual_drop_QSSGInputUtil__qsp_QIODevice": ["nothing", "address"]
+    "ritual_drop_QSSGInputUtil__qsp_QIODevice": ["nothing", "address"],
+    "ritual_meta_type_QSSGInputUtil": ["address"]
   }
 }

@@ -101,6 +101,10 @@
     ],
     "ritual_set_22QPieModelMapperPrivate19m_modelSignalsBlock": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_take_QPieModelMapperPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QPieModelMapperPrivate": ["address"]
   }
 }

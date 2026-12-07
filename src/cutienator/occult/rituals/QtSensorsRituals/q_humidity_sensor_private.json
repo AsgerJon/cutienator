@@ -5,6 +5,10 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN22QHumiditySensorPrivateC1Ev": ["address"]
+    "ritual_ZN22QHumiditySensorPrivateC1Ev": ["address"],
+    "ritual_take_QHumiditySensorPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QHumiditySensorPrivate": ["address"]
   }
 }

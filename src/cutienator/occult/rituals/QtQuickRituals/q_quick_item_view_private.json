@@ -592,6 +592,7 @@
     "ritual_get_21QQuickItemViewPrivate5model": ["address", "address"],
     "ritual_set_21QQuickItemViewPrivate5model": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickItemViewPrivate": ["address"]
   }
 }

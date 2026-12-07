@@ -13,6 +13,7 @@
     "ritual_get_11bt_security8key_size": ["unsigned char", "address"],
     "ritual_set_11bt_security8key_size": [
       "nothing", "address", "unsigned char"
-    ]
+    ],
+    "ritual_meta_type_bt_security": ["address"]
   }
 }

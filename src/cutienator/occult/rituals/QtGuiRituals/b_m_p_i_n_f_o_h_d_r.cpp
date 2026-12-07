@@ -331,3 +331,19 @@ void ritual_set_11BMP_INFOHDR10biReserved(BMP_INFOHDR *self, qint32 value) {
 }
 
 #endif  // !defined(QT_NO_IMAGEFORMAT_BMP)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if !defined(QT_NO_IMAGEFORMAT_BMP)
+
+//  the QMetaType of BMP_INFOHDR, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_BMP_INFOHDR() {
+  return new QMetaType(QMetaType::fromType<BMP_INFOHDR>());
+}
+
+#endif  // !defined(QT_NO_IMAGEFORMAT_BMP)

@@ -29,6 +29,7 @@
     "ritual_get_16QSSGLineParticle6length": ["float", "address"],
     "ritual_set_16QSSGLineParticle6length": ["nothing", "address", "float"],
     "ritual_get_16QSSGLineParticle4fill": ["address", "address"],
-    "ritual_set_16QSSGLineParticle4fill": ["nothing", "address", "address"]
+    "ritual_set_16QSSGLineParticle4fill": ["nothing", "address", "address"],
+    "ritual_meta_type_QSSGLineParticle": ["address"]
   }
 }

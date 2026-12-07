@@ -34,6 +34,7 @@
     ],
     "ritual_own_ZNK33QQuickShapeRadialGradientMaterial12createShaderEN20QSGRendererInterface10RenderModeE": [
       "address", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QQuickShapeRadialGradientMaterial": ["address"]
   }
 }

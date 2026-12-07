@@ -158,6 +158,8 @@
     "ritual_get_12QQuickSprite18m_devicePixelRatio": ["double", "address"],
     "ritual_set_12QQuickSprite18m_devicePixelRatio": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_list_meta_type_QQuickSprite_ptr": ["address"],
+    "ritual_list_meta_sequence_QQuickSprite_ptr": ["address"]
   }
 }

@@ -10,6 +10,7 @@
     "ritual_get_25QGeoMappingManagerPrivate6engine": ["address", "address"],
     "ritual_set_25QGeoMappingManagerPrivate6engine": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QGeoMappingManagerPrivate": ["address"]
   }
 }

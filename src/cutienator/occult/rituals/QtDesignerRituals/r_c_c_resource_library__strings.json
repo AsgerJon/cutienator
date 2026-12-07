@@ -32,6 +32,7 @@
     "ritual_get_18RCCResourceLibrary7Strings22ATTRIBUTE_COMPRESSALGO": [
       "text", "address"
     ],
-    "ritual_ZN18RCCResourceLibrary7StringsD1Ev": ["nothing", "address"]
+    "ritual_ZN18RCCResourceLibrary7StringsD1Ev": ["nothing", "address"],
+    "ritual_meta_type_RCCResourceLibrary_Strings": ["address"]
   }
 }

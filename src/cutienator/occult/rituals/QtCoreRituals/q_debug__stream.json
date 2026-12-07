@@ -23,6 +23,7 @@
       "nothing", "address", "bool"
     ],
     "ritual_get_6QDebug6Stream9verbosity": ["int", "address"],
-    "ritual_set_6QDebug6Stream9verbosity": ["nothing", "address", "int"]
+    "ritual_set_6QDebug6Stream9verbosity": ["nothing", "address", "int"],
+    "ritual_meta_type_QDebug_Stream": ["address"]
   }
 }

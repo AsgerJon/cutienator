@@ -72,6 +72,7 @@
     ],
     "ritual_set_21QSSGRenderTextureData17m_hasTransparency": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QSSGRenderTextureData": ["address"]
   }
 }

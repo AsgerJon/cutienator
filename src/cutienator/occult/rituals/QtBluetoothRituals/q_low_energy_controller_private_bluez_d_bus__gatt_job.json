@@ -64,6 +64,15 @@
     ],
     "ritual_drop_QLowEnergyControllerPrivateBluezDBus_GattJob__qsp_QLowEnergyServicePrivate": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QLowEnergyControllerPrivateBluezDBus_GattJob": [
+      "address"
+    ],
+    "ritual_list_meta_type_QLowEnergyControllerPrivateBluezDBus__GattJob": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QLowEnergyControllerPrivateBluezDBus__GattJob": [
+      "address"
     ]
   }
 }

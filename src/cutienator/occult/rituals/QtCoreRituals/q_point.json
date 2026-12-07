@@ -45,6 +45,9 @@
     "ritual_list_drop_QPoint": ["nothing", "address"],
     "ritual_ZN6QPoint2rxEv": ["address", "address"],
     "ritual_ZN6QPoint2ryEv": ["address", "address"],
-    "ritual_ZN6QPointC1ERKS_": ["address", "address"]
+    "ritual_ZN6QPointC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QPoint": ["address"],
+    "ritual_list_meta_type_QPoint": ["address"],
+    "ritual_list_meta_sequence_QPoint": ["address"]
   }
 }

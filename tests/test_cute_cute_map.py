@@ -14,7 +14,7 @@ from unittest import mock
 
 from worktoy.work_test import BaseTest
 
-from cutienator.cute import CuteMap, CuteMixin, MetaCute, WAIT
+from cutienator.cute import CuteMap, CuteMixin, MetaCute
 from cutienator.occult import Rituals, Ugly
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -40,10 +40,13 @@ class TestCuteCuteMap(BaseTest):
   What to know before adding a test
   ---------------------------------
 
-  - Each test has a fresh record of the classes 'MetaCute' made, and a
-    root, 'self.root', with no kinds yet. 'self.Item' is a made-up
-    value class, crossing as a copy, and 'self.Thing' a made-up class
-    crossing by its address.
+  - Each test has a fresh record of the waiting fields of 'MetaCute',
+    a metaclass of its own based on it, 'self.Meta', and a root,
+    'self.root', with no kinds yet. 'self.Item' is a made-up value
+    class, crossing as a copy, and 'self.Thing' a made-up class crossing
+    by its address, both made by 'self.Meta'. A late class is waited for
+    through 'self.Meta.WAIT': worktoy keeps one late name for one class
+    of a metaclass and those based on it, for the whole program.
   - No ritual is run. 'Rituals.callFrom' runs the rituals of the map on a
     dict of Python per made-up address, in 'self.maps'. The value Qt
     makes from nothing, for a key a map does not have, is at
@@ -57,22 +60,27 @@ class TestCuteCuteMap(BaseTest):
   __count__ = 0
 
   def setUp(self) -> None:
-    """A fresh record of the classes made, a root, two value classes,
-    the rituals of the map, and the made-up parts."""
+    """A fresh record of the waiting fields, a metaclass of the test's
+    own, a root, two value classes, the rituals of the map, and the
+    made-up parts."""
     super().setUp()
-    for name in ('__made_classes__', '__waiting_fields__'):
-      patcher = mock.patch.object(MetaCute, name, dict())
-      patcher.start()
-      self.addCleanup(patcher.stop)
+    patcher = mock.patch.object(MetaCute, '__waiting_fields__', dict())
+    patcher.start()
+    self.addCleanup(patcher.stop)
+
+    class Meta(MetaCute):
+      """The metaclass of the classes of one test."""
+
+    self.Meta = Meta
 
     class FakeMap(CuteMap):
       __map_pattern__ = 'QFakeMap'
 
-    class Item(CuteMixin, metaclass=MetaCute):
+    class Item(CuteMixin, metaclass=Meta):
       __qt_class__ = 'Item'
       __delete_ritual__ = 'item_drop'
 
-    class Thing(CuteMixin, metaclass=MetaCute):
+    class Thing(CuteMixin, metaclass=Meta):
       __qt_class__ = 'Thing'
 
     #  The made-up classes of Qt lie in the made-up part 'QtFake', so their
@@ -146,7 +154,7 @@ class TestCuteCuteMap(BaseTest):
       if name not in part.__class_files__:
         raise AttributeError(name)
 
-      class Brought(CuteMixin, metaclass=MetaCute):
+      class Brought(CuteMixin, metaclass=test.Meta):
         __qt_class__ = name
 
       Brought.__name__ = name
@@ -250,31 +258,64 @@ class TestCuteCuteMap(BaseTest):
     self.assertIs(self.root[str, self.Item], kind)
 
   def test_a_kind_named_before_its_class(self) -> None:
-    """A 'WAIT' for the class of the values gives the class of the kind
-    by the name alone, the same each time; 'createSpecialization' completes
-    that class."""
-    named = self.root[int, WAIT['Item']]
-    self.assertIs(self.root[int, WAIT['Item']], named)
+    """The placeholder 'WAIT' gives for the class of the values gives the
+    class of the kind by the name alone, the same each time;
+    'createSpecialization' completes that class."""
+    named = self.root[int, self.Meta.WAIT['Early']]
+    self.assertIs(self.root[int, self.Meta.WAIT['Early']], named)
     self.assertIsNone(named.__value_class__)
-    self.assertEqual(named.__value_name__, 'Item')
-    self.assertIs(self._items(), named)
-    self.assertIs(named.__value_class__, self.Item)
-    self.assertIs(self.root[int, self.Item], named)
+    self.assertEqual(named.__value_name__, 'Early')
+
+    class Early(CuteMixin, metaclass=self.Meta):
+      __qt_class__ = 'Early'
+
+    kind = self.root.createSpecialization(int, Early, 'value', **_RITUALS)
+    self.assertIs(kind, named)
+    self.assertIs(named.__value_class__, Early)
+    self.assertIs(self.root[int, Early], named)
+    self.assertIs(self.root[int, self.Meta.WAIT['Early']], named)
+
+  def test_a_side_completed_while_its_class_waited(self) -> None:
+    """A kind completed while the class of its keys was still waited
+    for holds the placeholder 'WAIT' gave, until the class is made; then
+    the class takes its place, and the kind is the one of both."""
+    early = self.Meta.WAIT['EarlyKey']
+    kind = self.root.createSpecialization(
+        early, self.Item, 'value', keyCrossing='address', **_RITUALS)
+    self.assertIs(kind.__key_class__, early)
+
+    class EarlyKey(CuteMixin, metaclass=self.Meta):
+      __qt_class__ = 'EarlyKey'
+
+    self.assertIs(self.root[EarlyKey, self.Item], kind)
+    self.assertIs(kind._getMadeSpecialization(), kind)
+    self.assertIs(kind.__key_class__, EarlyKey)
 
   def test_what_qt_has_no_map_of(self) -> None:
-    """No pair, a key of no kind, a value with no name or of no class,
-    a class no kind holds, or one of the same name, are refused; and a
-    kind is no root."""
+    """No pair, a value with no name, or a class of the name of the one
+    a kind holds, are refused on the line; a kind no file completes, of
+    sides that have names, is named there and refused where it is first
+    used; and a kind is no root."""
     kind = self._items()
 
     class Item(CuteMixin, metaclass=MetaCute):
       __qt_class__ = 'Other'
 
-    for asked in (int, (int, self.Item, str), (float, self.Item),
-                  (int, 5), (int, len), (int, self.Thing), (int, Item)):
+    class Twin(CuteMixin, metaclass=MetaCute):
+      __qt_class__ = 'Item'
+
+    for asked in (int, (int, self.Item, str), (int, 5), (int, len),
+                  (int, Twin)):
       with self.subTest(asked=asked):
         with self.assertRaises(TypeError) as caught:
           self.root[asked]
+        self.assertIn("Qt has no 'FakeMap[", str(caught.exception))
+    for asked in ((float, self.Item), (int, self.Thing), (int, Item)):
+      with self.subTest(asked=asked):
+        named = self.root[asked]
+        self.assertIs(self.root[asked], named)
+        with self.assertRaises(TypeError) as caught:
+          named()
         self.assertIn("Qt has no 'FakeMap[", str(caught.exception))
     with self.assertRaises(TypeError) as caught:
       kind[int, self.Item]
@@ -284,7 +325,7 @@ class TestCuteCuteMap(BaseTest):
   def test_a_kind_is_completed_by_bringing_in_its_class(self) -> None:
     """A kind named by its class's name alone brings that class in from
     the first part that has it, which completes it."""
-    named = self.root[int, WAIT['Later']]
+    named = self.root[int, self.Meta.WAIT['Later']]
     self.assertIs(named._getMadeSpecialization(), named)
     self.assertEqual(named.__value_class__.__name__, 'Later')
     self.assertIs(named._getMadeSpecialization(), named)
@@ -294,7 +335,7 @@ class TestCuteCuteMap(BaseTest):
     no kind, is refused when it is used."""
     for name in ('Nowhere', 'Hollow'):
       with self.subTest(name=name):
-        named = self.root[int, WAIT[name]]
+        named = self.root[int, self.Meta.WAIT[name]]
         with self.assertRaises(TypeError) as caught:
           named._getMadeSpecialization()
         self.assertIn("Qt has no 'FakeMap[int, %s]'" % name,
@@ -405,7 +446,7 @@ class TestCuteCuteMap(BaseTest):
   def test_a_map_a_ritual_made_for_python(self) -> None:
     """A map around a C++ map a ritual made is Python's, and its kind is
     completed first."""
-    named = self.root[int, WAIT['Later']]
+    named = self.root[int, self.Meta.WAIT['Later']]
     address = self._address()
     self.maps[address] = dict()
     owned = named._cuteOwning(address)

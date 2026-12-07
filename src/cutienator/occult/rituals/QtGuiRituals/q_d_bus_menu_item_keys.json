@@ -18,6 +18,9 @@
     "ritual_get_17QDBusMenuItemKeys10properties": ["address", "address"],
     "ritual_set_17QDBusMenuItemKeys10properties": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QDBusMenuItemKeys": ["address"],
+    "ritual_list_meta_type_QDBusMenuItemKeys": ["address"],
+    "ritual_list_meta_sequence_QDBusMenuItemKeys": ["address"]
   }
 }

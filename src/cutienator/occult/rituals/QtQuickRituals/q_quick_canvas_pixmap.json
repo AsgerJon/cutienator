@@ -22,6 +22,7 @@
     "ritual_get_18QQuickCanvasPixmap7m_image": ["address", "address"],
     "ritual_set_18QQuickCanvasPixmap7m_image": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickCanvasPixmap": ["address"]
   }
 }

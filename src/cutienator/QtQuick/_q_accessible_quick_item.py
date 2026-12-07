@@ -698,9 +698,15 @@ class QAccessibleQuickItem(QAccessibleObject, QAccessibleActionInterface, QAcces
     #      *endOffset) const
     startOffset = ctypes.c_int()
     endOffset = ctypes.c_int()
-    given = self.uglySide.call(
+    ritual = (
         'ritual_ZNK20QAccessibleQuickItem16textBeforeOffsetEiN11QAccessible'
-        '16TextBoundaryTypeEPiS2_',
+        '16TextBoundaryTypeEPiS2_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK20QAccessibleQuickItem16textBeforeOffsetEiN11QAcce'
+          'ssible16TextBoundaryTypeEPiS2_')
+    given = self.uglySide.call(
+        ritual,
         offset, boundaryType.value, ctypes.addressof(startOffset),
         ctypes.addressof(endOffset),
     )
@@ -741,9 +747,15 @@ class QAccessibleQuickItem(QAccessibleObject, QAccessibleActionInterface, QAcces
     #      *endOffset) const
     startOffset = ctypes.c_int()
     endOffset = ctypes.c_int()
-    given = self.uglySide.call(
+    ritual = (
         'ritual_ZNK20QAccessibleQuickItem15textAfterOffsetEiN11QAccessible1'
-        '6TextBoundaryTypeEPiS2_',
+        '6TextBoundaryTypeEPiS2_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK20QAccessibleQuickItem15textAfterOffsetEiN11QAcces'
+          'sible16TextBoundaryTypeEPiS2_')
+    given = self.uglySide.call(
+        ritual,
         offset, boundaryType.value, ctypes.addressof(startOffset),
         ctypes.addressof(endOffset),
     )
@@ -784,9 +796,15 @@ class QAccessibleQuickItem(QAccessibleObject, QAccessibleActionInterface, QAcces
     #      *endOffset) const
     startOffset = ctypes.c_int()
     endOffset = ctypes.c_int()
-    given = self.uglySide.call(
+    ritual = (
         'ritual_ZNK20QAccessibleQuickItem12textAtOffsetEiN11QAccessible16Te'
-        'xtBoundaryTypeEPiS2_',
+        'xtBoundaryTypeEPiS2_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK20QAccessibleQuickItem12textAtOffsetEiN11QAccessib'
+          'le16TextBoundaryTypeEPiS2_')
+    given = self.uglySide.call(
+        ritual,
         offset, boundaryType.value, ctypes.addressof(startOffset),
         ctypes.addressof(endOffset),
     )
@@ -882,8 +900,11 @@ class QAccessibleQuickItem(QAccessibleObject, QAccessibleActionInterface, QAcces
     #      *endOffset) const
     startOffset = ctypes.c_int()
     endOffset = ctypes.c_int()
+    ritual = 'ritual_ZNK20QAccessibleQuickItem10attributesEiPiS0_'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK20QAccessibleQuickItem10attributesEiPiS0_'
     given = self.uglySide.call(
-        'ritual_ZNK20QAccessibleQuickItem10attributesEiPiS0_',
+        ritual,
         a0, ctypes.addressof(startOffset), ctypes.addressof(endOffset),
     )
     return given, startOffset.value, endOffset.value
@@ -1206,8 +1227,11 @@ class QAccessibleQuickItem(QAccessibleObject, QAccessibleActionInterface, QAcces
     #      *startOffset, int *endOffset) const
     startOffset = ctypes.c_int()
     endOffset = ctypes.c_int()
+    ritual = 'ritual_ZNK20QAccessibleQuickItem9selectionEiPiS0_'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK20QAccessibleQuickItem9selectionEiPiS0_'
     self.uglySide.call(
-        'ritual_ZNK20QAccessibleQuickItem9selectionEiPiS0_',
+        ritual,
         selectionIndex, ctypes.addressof(startOffset),
         ctypes.addressof(endOffset),
     )

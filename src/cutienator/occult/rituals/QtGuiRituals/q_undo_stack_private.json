@@ -42,6 +42,8 @@
     "ritual_get_17QUndoStackPrivate15redoActionState": ["address", "address"],
     "ritual_set_17QUndoStackPrivate15redoActionState": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QUndoStackPrivate": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QUndoStackPrivate": ["address"]
   }
 }

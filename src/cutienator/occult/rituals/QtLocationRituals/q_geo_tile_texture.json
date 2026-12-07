@@ -15,6 +15,7 @@
     "ritual_get_15QGeoTileTexture12textureBound": ["bool", "address"],
     "ritual_set_15QGeoTileTexture12textureBound": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QGeoTileTexture": ["address"]
   }
 }

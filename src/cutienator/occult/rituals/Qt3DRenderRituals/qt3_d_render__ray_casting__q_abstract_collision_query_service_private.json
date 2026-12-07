@@ -7,6 +7,12 @@
   "sigils": {
     "ritual_ZN10Qt3DRender10RayCasting37QAbstractCollisionQueryServicePrivateC1ERK7QString": [
       "address", "text"
+    ],
+    "ritual_take_Qt3DRender_RayCasting_QAbstractCollisionQueryServicePrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_Qt3DRender_RayCasting_QAbstractCollisionQueryServicePrivate": [
+      "address"
     ]
   }
 }

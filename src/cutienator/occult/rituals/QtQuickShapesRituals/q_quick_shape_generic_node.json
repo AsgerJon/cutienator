@@ -22,6 +22,7 @@
     "ritual_get_22QQuickShapeGenericNode6m_next": ["address", "address"],
     "ritual_set_22QQuickShapeGenericNode6m_next": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickShapeGenericNode": ["address"]
   }
 }

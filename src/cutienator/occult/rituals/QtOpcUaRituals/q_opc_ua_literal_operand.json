@@ -24,6 +24,7 @@
       "nothing", "address", "int"
     ],
     "ritual_ZeqRK20QOpcUaLiteralOperandS1_": ["bool", "address", "address"],
-    "ritual_ZneRK20QOpcUaLiteralOperandS1_": ["bool", "address", "address"]
+    "ritual_ZneRK20QOpcUaLiteralOperandS1_": ["bool", "address", "address"],
+    "ritual_meta_type_QOpcUaLiteralOperand": ["address"]
   }
 }

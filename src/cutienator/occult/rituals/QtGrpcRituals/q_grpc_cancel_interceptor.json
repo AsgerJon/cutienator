@@ -7,6 +7,11 @@
     "ritual_ZN22QGrpcCancelInterceptorD1Ev": ["nothing", "address"],
     "ritual_ZN22QGrpcCancelInterceptor8onCancelER24QGrpcInterceptionContext": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN22QGrpcCancelInterceptorC1Ev": ["address"],
+    "ritual_take_QGrpcCancelInterceptor": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QGrpcCancelInterceptor": ["address"]
   }
 }

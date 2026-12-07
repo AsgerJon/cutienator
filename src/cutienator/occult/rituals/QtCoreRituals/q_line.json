@@ -44,6 +44,9 @@
     "ritual_get_5QLine3pt1": ["address", "address"],
     "ritual_set_5QLine3pt1": ["nothing", "address", "address"],
     "ritual_get_5QLine3pt2": ["address", "address"],
-    "ritual_set_5QLine3pt2": ["nothing", "address", "address"]
+    "ritual_set_5QLine3pt2": ["nothing", "address", "address"],
+    "ritual_meta_type_QLine": ["address"],
+    "ritual_list_meta_type_QLine": ["address"],
+    "ritual_list_meta_sequence_QLine": ["address"]
   }
 }

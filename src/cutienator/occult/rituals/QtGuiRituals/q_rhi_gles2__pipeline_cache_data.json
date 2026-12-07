@@ -17,6 +17,7 @@
     "ritual_get_9QRhiGles217PipelineCacheData4data": ["address", "address"],
     "ritual_set_9QRhiGles217PipelineCacheData4data": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QRhiGles2_PipelineCacheData": ["address"]
   }
 }

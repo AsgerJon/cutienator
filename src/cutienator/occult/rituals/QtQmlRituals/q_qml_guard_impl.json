@@ -24,6 +24,7 @@
     "ritual_get_13QQmlGuardImpl15objectDestroyed": ["address", "address"],
     "ritual_set_13QQmlGuardImpl15objectDestroyed": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlGuardImpl": ["address"]
   }
 }

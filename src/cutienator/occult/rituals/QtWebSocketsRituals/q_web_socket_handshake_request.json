@@ -92,6 +92,7 @@
     ],
     "ritual_ZN26QWebSocketHandshakeRequest13readHandshakeE14QByteArrayViewi": [
       "nothing", "address", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QWebSocketHandshakeRequest": ["address"]
   }
 }

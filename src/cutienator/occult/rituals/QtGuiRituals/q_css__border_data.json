@@ -13,6 +13,7 @@
     "ritual_get_4QCss10BorderData5style": ["int", "address"],
     "ritual_set_4QCss10BorderData5style": ["nothing", "address", "int"],
     "ritual_get_4QCss10BorderData5color": ["address", "address"],
-    "ritual_set_4QCss10BorderData5color": ["nothing", "address", "address"]
+    "ritual_set_4QCss10BorderData5color": ["nothing", "address", "address"],
+    "ritual_meta_type_QCss_BorderData": ["address"]
   }
 }

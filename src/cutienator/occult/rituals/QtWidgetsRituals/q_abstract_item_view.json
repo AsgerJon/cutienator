@@ -538,6 +538,8 @@
     ],
     "ritual_own_ZNK17QAbstractItemView15selectedIndexesEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_list_meta_type_QAbstractItemView_ptr": ["address"],
+    "ritual_list_meta_sequence_QAbstractItemView_ptr": ["address"]
   }
 }

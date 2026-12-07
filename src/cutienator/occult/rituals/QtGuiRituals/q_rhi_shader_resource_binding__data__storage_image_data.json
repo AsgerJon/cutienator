@@ -25,6 +25,9 @@
     ],
     "ritual_set_25QRhiShaderResourceBinding4Data16StorageImageData5level": [
       "nothing", "address", "int"
+    ],
+    "ritual_meta_type_QRhiShaderResourceBinding_Data_StorageImageData": [
+      "address"
     ]
   }
 }

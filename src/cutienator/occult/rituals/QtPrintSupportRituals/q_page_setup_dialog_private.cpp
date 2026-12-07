@@ -639,3 +639,21 @@ void ritual_set_23QPageSetupDialogPrivate27receiverToDisconnectOnClose(
 
 #endif  // QT_CONFIG(printdialog)
 #endif  // QT_CONFIG(printdialog)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(printdialog)
+#if QT_CONFIG(printdialog)
+
+//  the QMetaType of QPageSetupDialogPrivate, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QPageSetupDialogPrivate() {
+  return new QMetaType(QMetaType::fromType<QPageSetupDialogPrivate>());
+}
+
+#endif  // QT_CONFIG(printdialog)
+#endif  // QT_CONFIG(printdialog)

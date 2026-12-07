@@ -19,7 +19,7 @@ from ..QtCore import QList, QObject
 from . import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, List, Optional
+  from typing import Any, List, Never, Optional
 
   from ..QtCore import QMetaObject
 

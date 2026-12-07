@@ -32,6 +32,9 @@
     "ritual_list_add_QFont__Tag": ["nothing", "address", "address"],
     "ritual_list_size_QFont__Tag": ["long long", "address"],
     "ritual_list_at_QFont__Tag": ["address", "address", "long long"],
-    "ritual_list_drop_QFont__Tag": ["nothing", "address"]
+    "ritual_list_drop_QFont__Tag": ["nothing", "address"],
+    "ritual_meta_type_QFont_Tag": ["address"],
+    "ritual_list_meta_type_QFont__Tag": ["address"],
+    "ritual_list_meta_sequence_QFont__Tag": ["address"]
   }
 }

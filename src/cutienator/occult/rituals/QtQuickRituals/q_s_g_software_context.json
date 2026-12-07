@@ -107,6 +107,9 @@
     ],
     "ritual_own_ZNK18QSGSoftwareContext11getResourceEP12QQuickWindowN20QSGRendererInterface8ResourceE": [
       "address", "address", "address", "int"
+    ],
+    "ritual_own_ZN18QSGSoftwareContext27createInternalRectangleNodeEv": [
+      "address", "address"
     ]
   }
 }

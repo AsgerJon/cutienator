@@ -20,6 +20,7 @@
     "ritual_get_16QBinaryJsonArray1d": ["address", "address"],
     "ritual_set_16QBinaryJsonArray1d": ["nothing", "address", "address"],
     "ritual_get_16QBinaryJsonArray1a": ["address", "address"],
-    "ritual_set_16QBinaryJsonArray1a": ["nothing", "address", "address"]
+    "ritual_set_16QBinaryJsonArray1a": ["nothing", "address", "address"],
+    "ritual_meta_type_QBinaryJsonArray": ["address"]
   }
 }

@@ -41,6 +41,7 @@
     ],
     "ritual_set_3QV48Compiler7Codegen19ObjectPropertyValue10keyAsIndex": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QV4_Compiler_Codegen_ObjectPropertyValue": ["address"]
   }
 }

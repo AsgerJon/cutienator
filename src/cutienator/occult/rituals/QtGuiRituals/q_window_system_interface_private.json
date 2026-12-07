@@ -37,6 +37,7 @@
     ],
     "ritual_ZN29QWindowSystemInterfacePrivateD1Ev": ["nothing", "address"],
     "ritual_ZN29QWindowSystemInterfacePrivateC1Ev": ["address"],
-    "ritual_ZN29QWindowSystemInterfacePrivateC1ERKS_": ["address", "address"]
+    "ritual_ZN29QWindowSystemInterfacePrivateC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QWindowSystemInterfacePrivate": ["address"]
   }
 }

@@ -142,6 +142,7 @@
     ],
     "ritual_ZN18QTextStreamPrivate14fillReadBufferEx": [
       "bool", "address", "long long"
-    ]
+    ],
+    "ritual_meta_type_QTextStreamPrivate": ["address"]
   }
 }

@@ -80,6 +80,7 @@
     ],
     "ritual_drop_QQmlSA_PassManagerPrivate__ssp_QQmlSA_PropertyPass": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlSA_PassManagerPrivate": ["address"]
   }
 }

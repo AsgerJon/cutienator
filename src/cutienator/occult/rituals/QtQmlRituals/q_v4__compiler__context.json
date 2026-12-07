@@ -240,6 +240,9 @@
     "ritual_get_3QV48Compiler7Context13usedVariables": ["address", "address"],
     "ritual_set_3QV48Compiler7Context13usedVariables": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_Compiler_Context": ["address"],
+    "ritual_list_meta_type_QV4__Compiler__Context_ptr": ["address"],
+    "ritual_list_meta_sequence_QV4__Compiler__Context_ptr": ["address"]
   }
 }

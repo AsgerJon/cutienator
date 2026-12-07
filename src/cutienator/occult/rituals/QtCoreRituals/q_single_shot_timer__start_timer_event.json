@@ -16,6 +16,7 @@
     ],
     "ritual_take_QSingleShotTimer_StartTimerEvent": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_meta_type_QSingleShotTimer_StartTimerEvent": ["address"]
   }
 }

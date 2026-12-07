@@ -10,6 +10,15 @@
     ],
     "ritual_ZN10Qt3DRender6Render29RenderBackendResourceAccessor14accessResourceENS1_12ResourceTypeEN8Qt3DCore7QNodeIdEPPvPP6QMutex": [
       "bool", "address", "int", "address", "address", "address"
+    ],
+    "ritual_ZN10Qt3DRender6Render29RenderBackendResourceAccessorC1Ev": [
+      "address"
+    ],
+    "ritual_take_Qt3DRender_Render_RenderBackendResourceAccessor": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_Qt3DRender_Render_RenderBackendResourceAccessor": [
+      "address"
     ]
   }
 }

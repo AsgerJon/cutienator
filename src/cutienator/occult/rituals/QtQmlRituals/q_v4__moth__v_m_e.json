@@ -7,6 +7,7 @@
   "sigils": {
     "ritual_ZN3QV44Moth3VMED1Ev": ["nothing", "address"],
     "ritual_ZN3QV44Moth3VMEC1Ev": ["address"],
-    "ritual_ZN3QV44Moth3VMEC1ERKS1_": ["address", "address"]
+    "ritual_ZN3QV44Moth3VMEC1ERKS1_": ["address", "address"],
+    "ritual_meta_type_QV4_Moth_VME": ["address"]
   }
 }

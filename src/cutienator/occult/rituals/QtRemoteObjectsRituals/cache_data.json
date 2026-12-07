@@ -33,6 +33,7 @@
     "ritual_get_9CacheData11columnCount": ["int", "address"],
     "ritual_set_9CacheData11columnCount": ["nothing", "address", "int"],
     "ritual_get_9CacheData8rowCount": ["int", "address"],
-    "ritual_set_9CacheData8rowCount": ["nothing", "address", "int"]
+    "ritual_set_9CacheData8rowCount": ["nothing", "address", "int"],
+    "ritual_meta_type_CacheData": ["address"]
   }
 }

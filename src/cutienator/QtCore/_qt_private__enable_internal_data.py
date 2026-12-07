@@ -18,9 +18,8 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Optional
-
   from . import QObject
+  from typing import Any, Never, Optional
 
 
 class EnableInternalData(CuteMixin, metaclass=MetaCute):

@@ -587,3 +587,28 @@ void ritual_set_9DomWidget8m_zOrder(
     const QList<QString> *value) {
   self->m_zOrder = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of DomWidget, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_DomWidget() {
+  return new QMetaType(QMetaType::fromType<DomWidget>());
+}
+
+//  the QMetaType of QList<DomWidget *>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_DomWidget_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<DomWidget *>>());
+}
+
+//  the QMetaSequence of QList<DomWidget *>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_DomWidget_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<DomWidget *>>());
+}

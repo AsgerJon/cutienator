@@ -71,6 +71,9 @@
     ],
     "ritual_set_22QHttpMultiPartIODevice10deviceSize": [
       "nothing", "address", "long long"
+    ],
+    "ritual_own_ZN22QHttpMultiPartIODevice9writeDataEPKcx": [
+      "long long", "address", "chars", "long long"
     ]
   }
 }

@@ -58,6 +58,15 @@
     ],
     "ritual_list_drop_QSGGuiThreadShaderEffectManager__ShaderInfo__Variable": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QSGGuiThreadShaderEffectManager_ShaderInfo_Variable": [
+      "address"
+    ],
+    "ritual_list_meta_type_QSGGuiThreadShaderEffectManager__ShaderInfo__Variable": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QSGGuiThreadShaderEffectManager__ShaderInfo__Variable": [
+      "address"
     ]
   }
 }

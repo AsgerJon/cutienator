@@ -54,6 +54,13 @@
     ],
     "ritual_own_ZNK21QLottiePrecomposition6renderER15QLottieRenderer": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QLottiePrecomposition": ["address"],
+    "ritual_map_meta_type_QMap_QString_QLottiePrecomposition_ptr": [
+      "address"
+    ],
+    "ritual_map_meta_association_QMap_QString_QLottiePrecomposition_ptr": [
+      "address"
     ]
   }
 }

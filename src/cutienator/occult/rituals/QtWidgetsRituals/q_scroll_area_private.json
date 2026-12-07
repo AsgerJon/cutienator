@@ -30,6 +30,7 @@
     "ritual_get_18QScrollAreaPrivate6widget": ["address", "address"],
     "ritual_set_18QScrollAreaPrivate6widget": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QScrollAreaPrivate": ["address"]
   }
 }

@@ -86,6 +86,9 @@ class Object(QV4.Managed):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::Object.
+  - Qt's QV4::Object has static functions beside functions of the object at
+    'getValue'. Through an object, as in C++, a call only a static function
+    takes is handed to it, through the class.
   """
 
   #  The enums Qt writes inside QV4::Object, each a class in here as in C++,
@@ -257,6 +260,17 @@ class Object(QV4.Managed):
         'E',
         self._valueOf(v), self._valueOf(attrs),
     )
+
+  @overload(QV4.Value, QV4.Value, WAIT['QV4.PropertyAttributes'])
+  @overload(NoneType, QV4.Value, WAIT['QV4.PropertyAttributes'])
+  def getValue(self, *args: object, **kwargs: object) -> int:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QV4.Object.getValue(...)', which
+    calls Qt's 'static ReturnedValue QV4::Object::getValue(const Value
+    *thisObject, const Value &v, PropertyAttributes attrs)'.
+    """
+    return QV4.Object.getValue(*args, **kwargs)
 
   @staticmethod
   @overload(QV4.Value, QV4.Value, WAIT['QV4.PropertyAttributes'])

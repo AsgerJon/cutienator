@@ -232,6 +232,7 @@
     ],
     "ritual_set_11QQmlPrivate18AOTCompiledContext6engine": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlPrivate_AOTCompiledContext": ["address"]
   }
 }

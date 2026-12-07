@@ -20,6 +20,7 @@
     ],
     "ritual_own_ZNK20QAccessibleQuickPage12indexOfChildEPK20QAccessibleInterface": [
       "int", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QAccessibleQuickPage": ["address"]
   }
 }

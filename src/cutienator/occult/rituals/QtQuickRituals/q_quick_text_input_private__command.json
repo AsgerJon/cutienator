@@ -49,6 +49,9 @@
     ],
     "ritual_list_drop_QQuickTextInputPrivate__Command": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickTextInputPrivate_Command": ["address"],
+    "ritual_list_meta_type_QQuickTextInputPrivate__Command": ["address"],
+    "ritual_list_meta_sequence_QQuickTextInputPrivate__Command": ["address"]
   }
 }

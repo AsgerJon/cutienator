@@ -383,3 +383,23 @@ void ritual_map_drop_QMultiHash_QString_QOpcUaPlugin_ptr(
     QMultiHash<QString, QOpcUaPlugin *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QMultiHash<QString, QOpcUaPlugin *>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QMultiHash_QString_QOpcUaPlugin_ptr() {
+  return new QMetaType(QMetaType::fromType<QMultiHash<QString, QOpcUaPlugin *>>());
+}
+
+//  the QMetaAssociation of QMultiHash<QString, QOpcUaPlugin *>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QMultiHash_QString_QOpcUaPlugin_ptr() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QMultiHash<QString, QOpcUaPlugin *>>());
+}

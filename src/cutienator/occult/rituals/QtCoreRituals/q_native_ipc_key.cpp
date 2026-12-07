@@ -265,3 +265,25 @@ void ritual_set_13QNativeIpcKey12typeAndFlags(
 }
 
 #endif  // QT_CONFIG(sharedmemory) || QT_CONFIG(systemsemaphore)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(sharedmemory) || QT_CONFIG(systemsemaphore)
+
+//  the QMetaType of QNativeIpcKey, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QNativeIpcKey() {
+  return new QMetaType(QMetaType::fromType<QNativeIpcKey>());
+}
+
+//  the meta-object moc wrote for QNativeIpcKey, which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QNativeIpcKey() {
+  return &QNativeIpcKey::staticMetaObject;
+}
+
+#endif  // QT_CONFIG(sharedmemory) || QT_CONFIG(systemsemaphore)

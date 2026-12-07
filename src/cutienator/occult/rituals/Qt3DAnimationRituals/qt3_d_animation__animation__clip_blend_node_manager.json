@@ -25,6 +25,9 @@
     ],
     "ritual_ZN13Qt3DAnimation9Animation20ClipBlendNodeManagerC1ERKS1_": [
       "address", "address"
+    ],
+    "ritual_meta_type_Qt3DAnimation_Animation_ClipBlendNodeManager": [
+      "address"
     ]
   }
 }

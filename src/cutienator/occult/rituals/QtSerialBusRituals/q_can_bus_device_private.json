@@ -41,6 +41,10 @@
     ],
     "ritual_set_20QCanBusDevicePrivate21waitForWrittenEntered": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_take_QCanBusDevicePrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QCanBusDevicePrivate": ["address"]
   }
 }

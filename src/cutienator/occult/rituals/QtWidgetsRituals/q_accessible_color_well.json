@@ -24,6 +24,7 @@
     "ritual_own_ZNK20QAccessibleColorWell12indexOfChildEPK20QAccessibleInterface": [
       "int", "address", "address"
     ],
-    "ritual_own_ZNK20QAccessibleColorWell10childCountEv": ["int", "address"]
+    "ritual_own_ZNK20QAccessibleColorWell10childCountEv": ["int", "address"],
+    "ritual_meta_type_QAccessibleColorWell": ["address"]
   }
 }

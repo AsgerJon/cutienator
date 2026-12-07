@@ -12,6 +12,7 @@
     "ritual_ZNK9QTextItem4fontEv": ["address", "address"],
     "ritual_ZN9QTextItemD1Ev": ["nothing", "address"],
     "ritual_ZN9QTextItemC1Ev": ["address"],
-    "ritual_ZN9QTextItemC1ERKS_": ["address", "address"]
+    "ritual_ZN9QTextItemC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QTextItem": ["address"]
   }
 }

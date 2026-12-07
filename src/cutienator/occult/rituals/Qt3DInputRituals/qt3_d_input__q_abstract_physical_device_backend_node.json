@@ -46,6 +46,9 @@
     ],
     "ritual_own_ZN9Qt3DInput34QAbstractPhysicalDeviceBackendNode16syncFromFrontEndEPKN8Qt3DCore5QNodeEb": [
       "nothing", "address", "address", "bool"
+    ],
+    "ritual_meta_type_Qt3DInput_QAbstractPhysicalDeviceBackendNode": [
+      "address"
     ]
   }
 }

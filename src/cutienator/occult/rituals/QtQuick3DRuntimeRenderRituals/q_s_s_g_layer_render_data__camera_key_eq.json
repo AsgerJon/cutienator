@@ -9,6 +9,7 @@
       "bool", "address", "address", "address"
     ],
     "ritual_ZN19QSSGLayerRenderData11CameraKeyEqC1Ev": ["address"],
-    "ritual_ZN19QSSGLayerRenderData11CameraKeyEqD1Ev": ["nothing", "address"]
+    "ritual_ZN19QSSGLayerRenderData11CameraKeyEqD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QSSGLayerRenderData_CameraKeyEq": ["address"]
   }
 }

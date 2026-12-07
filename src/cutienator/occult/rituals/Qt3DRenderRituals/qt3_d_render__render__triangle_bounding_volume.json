@@ -71,6 +71,7 @@
     ],
     "ritual_ZNK10Qt3DRender6Render22TriangleBoundingVolume10intersectsERKNS_10RayCasting6QRay3DEP9QVector3DS7_": [
       "bool", "address", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_Render_TriangleBoundingVolume": ["address"]
   }
 }

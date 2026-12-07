@@ -97,15 +97,18 @@ typedef const QByteArray * (*CuteQUtf8CodecCall0)(const void *, int *);
 typedef int (*CuteQUtf8CodecCall1)(const void *, int *);
 #endif  // QT_CONFIG(textcodec)
 #if QT_CONFIG(textcodec)
-typedef const QByteArray * (*CuteQUtf8CodecCall2)(const void *, const QChar *, int, QTextCodec::ConverterState *, int *);
+typedef QString * (*CuteQUtf8CodecCall2)(const void *, const char *, int, QTextCodec::ConverterState *, int *);
 #endif  // QT_CONFIG(textcodec)
 #if QT_CONFIG(textcodec)
-typedef const QList<QByteArray> * (*CuteQUtf8CodecCall3)(const void *, int *);
+typedef const QByteArray * (*CuteQUtf8CodecCall3)(const void *, const QChar *, int, QTextCodec::ConverterState *, int *);
+#endif  // QT_CONFIG(textcodec)
+#if QT_CONFIG(textcodec)
+typedef const QList<QByteArray> * (*CuteQUtf8CodecCall4)(const void *, int *);
 #endif  // QT_CONFIG(textcodec)
 class CuteQUtf8Codec : public QUtf8Codec {
 public:
   using QUtf8Codec::QUtf8Codec;
-  void *taken[4] = {};
+  void *taken[5] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(textcodec)
@@ -121,14 +124,20 @@ public:
     }
 #endif  // QT_CONFIG(textcodec)
 #if QT_CONFIG(textcodec)
-    if (!std::strcmp(key, "_ZNK10QTextCodec18convertFromUnicodeEPK5QChariPN20QStringConverterBase5StateE")) {
+    if (!std::strcmp(key, "_ZNK10QTextCodec16convertToUnicodeEPKciPN20QStringConverterBase5StateE")) {
       taken[2] = call;
       return true;
     }
 #endif  // QT_CONFIG(textcodec)
 #if QT_CONFIG(textcodec)
-    if (!std::strcmp(key, "_ZNK10QTextCodec7aliasesEv")) {
+    if (!std::strcmp(key, "_ZNK10QTextCodec18convertFromUnicodeEPK5QChariPN20QStringConverterBase5StateE")) {
       taken[3] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(textcodec)
+#if QT_CONFIG(textcodec)
+    if (!std::strcmp(key, "_ZNK10QTextCodec7aliasesEv")) {
+      taken[4] = call;
       return true;
     }
 #endif  // QT_CONFIG(textcodec)
@@ -162,15 +171,36 @@ public:
 #endif  // QT_CONFIG(textcodec)
 
 #if QT_CONFIG(textcodec)
+  //  QString QUtf8Codec::convertToUnicode(const char *a0, int a1,
+  //      ConverterState *a2) const
+  QString convertToUnicode(
+      const char *a0,
+      int a1,
+      QTextCodec::ConverterState *a2) const override {
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQUtf8CodecCall2 cuteCall = reinterpret_cast<CuteQUtf8CodecCall2>(taken[2]);
+      QString * cuteGiven = cuteCall(this, a0, a1, a2, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
+      }
+    }
+    return QUtf8Codec::convertToUnicode(a0, a1, a2);
+  }
+#endif  // QT_CONFIG(textcodec)
+
+#if QT_CONFIG(textcodec)
   //  QByteArray QUtf8Codec::convertFromUnicode(const QChar *a0, int a1,
   //      ConverterState *a2) const
   QByteArray convertFromUnicode(
       const QChar *a0,
       int a1,
       QTextCodec::ConverterState *a2) const override {
-    if (taken[2]) {
+    if (taken[3]) {
       int cuteHandled = 0;
-      CuteQUtf8CodecCall2 cuteCall = reinterpret_cast<CuteQUtf8CodecCall2>(taken[2]);
+      CuteQUtf8CodecCall3 cuteCall = reinterpret_cast<CuteQUtf8CodecCall3>(taken[3]);
       const QByteArray * cuteGiven = cuteCall(this, a0, a1, a2, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -181,9 +211,9 @@ public:
 #if QT_CONFIG(textcodec)
   //  QList<QByteArray> QTextCodec::aliases() const
   QList<QByteArray> aliases() const override {
-    if (taken[3]) {
+    if (taken[4]) {
       int cuteHandled = 0;
-      CuteQUtf8CodecCall3 cuteCall = reinterpret_cast<CuteQUtf8CodecCall3>(taken[3]);
+      CuteQUtf8CodecCall4 cuteCall = reinterpret_cast<CuteQUtf8CodecCall4>(taken[4]);
       const QList<QByteArray> * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -297,5 +327,34 @@ QUtf8Codec *ritual_ZN10QUtf8CodecC1Ev() {
   return new CuteQUtf8Codec();
 }
 #endif  // QT_CONFIG(textcodec)
+
+#endif  // QT_CONFIG(textcodec)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(textcodec)
+
+#if QT_CONFIG(textcodec)
+//  QString QUtf8Codec::convertToUnicode(const char *a0, int a1,
+//      ConverterState *a2) const
+extern "C" Q_DECL_EXPORT
+QString *ritual_own_ZNK10QUtf8Codec16convertToUnicodeEPKciPN20QStringConverterBase5StateE(
+    const QUtf8Codec *self,
+    const char *a0,
+    int a1,
+    QTextCodec::ConverterState *a2) {
+  return new QString(self->QUtf8Codec::convertToUnicode(a0, a1, a2));
+}
+#endif  // QT_CONFIG(textcodec)
+
+//  the QMetaType of QUtf8Codec, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QUtf8Codec() {
+  return new QMetaType(QMetaType::fromType<QUtf8Codec>());
+}
 
 #endif  // QT_CONFIG(textcodec)

@@ -728,6 +728,7 @@
     "ritual_cute_string_std_u32string_data": ["chars", "address"],
     "ritual_cute_string_std_u32string_size": ["long long", "address"],
     "ritual_cute_string_std_u16string_view_data": ["chars", "address"],
-    "ritual_cute_string_std_u16string_view_size": ["long long", "address"]
+    "ritual_cute_string_std_u16string_view_size": ["long long", "address"],
+    "ritual_meta_type_QString": ["address"]
   }
 }

@@ -121,3 +121,30 @@ void ritual_list_drop_QSGShaderEffectNode__VariableData(
     QList<QSGShaderEffectNode::VariableData> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QSGShaderEffectNode::VariableData, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSGShaderEffectNode_VariableData() {
+  return new QMetaType(QMetaType::fromType<QSGShaderEffectNode::VariableData>());
+}
+
+//  the QMetaType of QList<QSGShaderEffectNode::VariableData>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QSGShaderEffectNode__VariableData() {
+  return new QMetaType(QMetaType::fromType<QList<QSGShaderEffectNode::VariableData>>());
+}
+
+//  the QMetaSequence of QList<QSGShaderEffectNode::VariableData>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QSGShaderEffectNode__VariableData() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QSGShaderEffectNode::VariableData>>());
+}

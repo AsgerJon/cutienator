@@ -4444,3 +4444,22 @@ void ritual_set_38QOpenGLFunctions_1_0_DeprecatedBackend9Functions7NewList(
 
 #endif  // !QT_CONFIG(opengles2)
 #endif  // !defined(QT_NO_OPENGL)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if !defined(QT_NO_OPENGL)
+#if !QT_CONFIG(opengles2)
+
+//  the QMetaType of QOpenGLFunctions_1_0_DeprecatedBackend::Functions, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QOpenGLFunctions_1_0_DeprecatedBackend_Functions() {
+  return new QMetaType(QMetaType::fromType<QOpenGLFunctions_1_0_DeprecatedBackend::Functions>());
+}
+
+#endif  // !QT_CONFIG(opengles2)
+#endif  // !defined(QT_NO_OPENGL)

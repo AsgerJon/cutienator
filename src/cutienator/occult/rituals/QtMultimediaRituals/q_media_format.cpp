@@ -394,3 +394,63 @@ void ritual_list_drop_QMediaFormat__AudioCodec(
     QList<QMediaFormat::AudioCodec> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QMediaFormat, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QMediaFormat() {
+  return new QMetaType(QMetaType::fromType<QMediaFormat>());
+}
+
+//  the meta-object moc wrote for QMediaFormat, which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QMediaFormat() {
+  return &QMediaFormat::staticMetaObject;
+}
+
+//  the QMetaType of QList<QMediaFormat::FileFormat>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QMediaFormat__FileFormat() {
+  return new QMetaType(QMetaType::fromType<QList<QMediaFormat::FileFormat>>());
+}
+
+//  the QMetaSequence of QList<QMediaFormat::FileFormat>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QMediaFormat__FileFormat() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QMediaFormat::FileFormat>>());
+}
+
+//  the QMetaType of QList<QMediaFormat::VideoCodec>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QMediaFormat__VideoCodec() {
+  return new QMetaType(QMetaType::fromType<QList<QMediaFormat::VideoCodec>>());
+}
+
+//  the QMetaSequence of QList<QMediaFormat::VideoCodec>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QMediaFormat__VideoCodec() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QMediaFormat::VideoCodec>>());
+}
+
+//  the QMetaType of QList<QMediaFormat::AudioCodec>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QMediaFormat__AudioCodec() {
+  return new QMetaType(QMetaType::fromType<QList<QMediaFormat::AudioCodec>>());
+}
+
+//  the QMetaSequence of QList<QMediaFormat::AudioCodec>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QMediaFormat__AudioCodec() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QMediaFormat::AudioCodec>>());
+}

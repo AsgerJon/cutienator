@@ -22,7 +22,7 @@ from ..occult import Rituals
 from ..QtCore import QHash, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import List, Optional, Tuple
+  from typing import List, Never, Optional, Tuple
 
   from ..QtCore import QDebug, QMetaType, QVariant
 else:

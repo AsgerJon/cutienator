@@ -87,3 +87,20 @@ void ritual_set_9QRhiGles27Scratch15SeparateTexture4elem(
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(opengl)
+
+//  the QMetaType of QRhiGles2::Scratch::SeparateTexture, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QRhiGles2_Scratch_SeparateTexture() {
+  return new QMetaType(QMetaType::fromType<QRhiGles2::Scratch::SeparateTexture>());
+}
+
+#endif  // QT_CONFIG(opengl)

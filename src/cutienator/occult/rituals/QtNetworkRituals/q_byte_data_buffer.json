@@ -60,6 +60,7 @@
     "ritual_get_15QByteDataBuffer8firstPos": ["long long", "address"],
     "ritual_set_15QByteDataBuffer8firstPos": [
       "nothing", "address", "long long"
-    ]
+    ],
+    "ritual_meta_type_QByteDataBuffer": ["address"]
   }
 }

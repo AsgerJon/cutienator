@@ -53,6 +53,7 @@
     ],
     "ritual_set_23QBackingStoreRhiSupport23m_openGLFallbackSurface": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QBackingStoreRhiSupport": ["address"]
   }
 }

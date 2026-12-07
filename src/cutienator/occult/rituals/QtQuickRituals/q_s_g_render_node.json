@@ -32,6 +32,7 @@
     "ritual_own_ZNK13QSGRenderNode5flagsEv": ["int", "address"],
     "ritual_own_ZNK13QSGRenderNode4rectEv": ["address", "address"],
     "ritual_get_13QSGRenderNode1d": ["address", "address"],
-    "ritual_set_13QSGRenderNode1d": ["nothing", "address", "address"]
+    "ritual_set_13QSGRenderNode1d": ["nothing", "address", "address"],
+    "ritual_meta_type_QSGRenderNode": ["address"]
   }
 }

@@ -133,3 +133,24 @@ void *ritual_cute_exception_store_exception(
 
 #endif  // !defined(QT_NO_EXCEPTIONS) || defined(Q_QDOC)
 #endif  // QT_CONFIG(future)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(future)
+#if QT_CONFIG(future)
+#if !defined(QT_NO_EXCEPTIONS) || defined(Q_QDOC)
+
+//  the QMetaType of QtPrivate::ExceptionStore, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QtPrivate_ExceptionStore() {
+  return new QMetaType(QMetaType::fromType<QtPrivate::ExceptionStore>());
+}
+
+#endif  // !defined(QT_NO_EXCEPTIONS) || defined(Q_QDOC)
+#endif  // QT_CONFIG(future)
+#endif  // QT_CONFIG(future)

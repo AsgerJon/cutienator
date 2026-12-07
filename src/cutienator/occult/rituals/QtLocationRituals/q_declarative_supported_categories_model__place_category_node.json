@@ -37,6 +37,9 @@
     ],
     "ritual_drop_QDeclarativeSupportedCategoriesModel_PlaceCategoryNode__qsp_QDeclarativeCategory": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QDeclarativeSupportedCategoriesModel_PlaceCategoryNode": [
+      "address"
     ]
   }
 }

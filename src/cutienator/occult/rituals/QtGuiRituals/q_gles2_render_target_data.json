@@ -46,6 +46,7 @@
     ],
     "ritual_set_22QGles2RenderTargetData12stereoTarget": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QGles2RenderTargetData": ["address"]
   }
 }

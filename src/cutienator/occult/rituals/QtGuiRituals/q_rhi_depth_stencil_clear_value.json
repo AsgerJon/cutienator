@@ -38,6 +38,7 @@
     ],
     "ritual_set_26QRhiDepthStencilClearValue3m_s": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QRhiDepthStencilClearValue": ["address"]
   }
 }

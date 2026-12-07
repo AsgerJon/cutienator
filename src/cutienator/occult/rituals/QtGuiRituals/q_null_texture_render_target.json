@@ -45,6 +45,7 @@
     ],
     "ritual_own_ZN24QNullTextureRenderTarget33newCompatibleRenderPassDescriptorEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QNullTextureRenderTarget": ["address"]
   }
 }

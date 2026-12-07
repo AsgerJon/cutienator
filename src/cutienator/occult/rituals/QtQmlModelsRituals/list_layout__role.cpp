@@ -247,3 +247,35 @@ void ritual_list_drop_ListLayout__Role_ptr(QList<ListLayout::Role *> *self) {
 
 #endif  // QT_CONFIG(qml_list_model)
 #endif  // QT_CONFIG(qml_list_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(qml_list_model)
+#if QT_CONFIG(qml_list_model)
+
+//  the QMetaType of ListLayout::Role, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_ListLayout_Role() {
+  return new QMetaType(QMetaType::fromType<ListLayout::Role>());
+}
+
+//  the QMetaType of QList<ListLayout::Role *>, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_ListLayout__Role_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<ListLayout::Role *>>());
+}
+
+//  the QMetaSequence of QList<ListLayout::Role *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_ListLayout__Role_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<ListLayout::Role *>>());
+}
+
+#endif  // QT_CONFIG(qml_list_model)
+#endif  // QT_CONFIG(qml_list_model)

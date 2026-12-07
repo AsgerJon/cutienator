@@ -20,19 +20,22 @@ struct OwnQPicture : QPicture {
 typedef int (*CuteQPictureCall0)(const void *, int *);
 #endif  // !defined(QT_NO_PICTURE)
 #if !defined(QT_NO_PICTURE)
-typedef void * (*CuteQPictureCall1)(const void *, int *);
+typedef void (*CuteQPictureCall1)(const void *, const char *, uint, int *);
 #endif  // !defined(QT_NO_PICTURE)
 #if !defined(QT_NO_PICTURE)
-typedef int (*CuteQPictureCall2)(const void *, int, int *);
+typedef void * (*CuteQPictureCall2)(const void *, int *);
 #endif  // !defined(QT_NO_PICTURE)
-typedef void (*CuteQPictureCall3)(const void *, QPainter *, int *);
-typedef void * (*CuteQPictureCall4)(const void *, QPoint *, int *);
-typedef void * (*CuteQPictureCall5)(const void *, int *);
+#if !defined(QT_NO_PICTURE)
+typedef int (*CuteQPictureCall3)(const void *, int, int *);
+#endif  // !defined(QT_NO_PICTURE)
+typedef void (*CuteQPictureCall4)(const void *, QPainter *, int *);
+typedef void * (*CuteQPictureCall5)(const void *, QPoint *, int *);
+typedef void * (*CuteQPictureCall6)(const void *, int *);
 class CuteQPicture : public QPicture {
 public:
   using QPicture::QPicture;
   CuteQPicture(const QPicture & other) : QPicture(other) {}
-  void *taken[6] = {};
+  void *taken[7] = {};
 
   bool take(const char *key, void *call) {
 #if !defined(QT_NO_PICTURE)
@@ -42,27 +45,33 @@ public:
     }
 #endif  // !defined(QT_NO_PICTURE)
 #if !defined(QT_NO_PICTURE)
-    if (!std::strcmp(key, "_ZNK12QPaintDevice11paintEngineEv")) {
+    if (!std::strcmp(key, "_ZN8QPicture7setDataEPKcj")) {
       taken[1] = call;
       return true;
     }
 #endif  // !defined(QT_NO_PICTURE)
 #if !defined(QT_NO_PICTURE)
-    if (!std::strcmp(key, "_ZNK12QPaintDevice6metricENS_17PaintDeviceMetricE")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice11paintEngineEv")) {
       taken[2] = call;
       return true;
     }
 #endif  // !defined(QT_NO_PICTURE)
-    if (!std::strcmp(key, "_ZNK12QPaintDevice11initPainterEP8QPainter")) {
+#if !defined(QT_NO_PICTURE)
+    if (!std::strcmp(key, "_ZNK12QPaintDevice6metricENS_17PaintDeviceMetricE")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice10redirectedEP6QPoint")) {
+#endif  // !defined(QT_NO_PICTURE)
+    if (!std::strcmp(key, "_ZNK12QPaintDevice11initPainterEP8QPainter")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice13sharedPainterEv")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice10redirectedEP6QPoint")) {
       taken[5] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK12QPaintDevice13sharedPainterEv")) {
+      taken[6] = call;
       return true;
     }
     return false;
@@ -72,23 +81,36 @@ public:
   //  int QPicture::devType() const
   int devType() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQPictureCall0 call = reinterpret_cast<CuteQPictureCall0>(taken[0]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPictureCall0 cuteCall = reinterpret_cast<CuteQPictureCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPicture::devType();
   }
 #endif  // !defined(QT_NO_PICTURE)
 
 #if !defined(QT_NO_PICTURE)
+  //  void QPicture::setData(const char *data, uint size)
+  void setData(const char *data, uint size) override {
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQPictureCall1 cuteCall = reinterpret_cast<CuteQPictureCall1>(taken[1]);
+      cuteCall(this, data, size, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QPicture::setData(data, size);
+  }
+#endif  // !defined(QT_NO_PICTURE)
+
+#if !defined(QT_NO_PICTURE)
   //  QPaintEngine *QPicture::paintEngine() const
   QPaintEngine *paintEngine() const override {
-    if (taken[1]) {
-      int handled = 0;
-      CuteQPictureCall1 call = reinterpret_cast<CuteQPictureCall1>(taken[1]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPaintEngine *>(given);
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQPictureCall2 cuteCall = reinterpret_cast<CuteQPictureCall2>(taken[2]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPaintEngine *>(cuteGiven);
     }
     return QPicture::paintEngine();
   }
@@ -97,11 +119,11 @@ public:
 #if !defined(QT_NO_PICTURE)
   //  int QPicture::metric(PaintDeviceMetric m) const
   int metric(QPaintDevice::PaintDeviceMetric m) const override {
-    if (taken[2]) {
-      int handled = 0;
-      CuteQPictureCall2 call = reinterpret_cast<CuteQPictureCall2>(taken[2]);
-      int given = call(this, static_cast<int>(m), &handled);
-      if (handled) return given;
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQPictureCall3 cuteCall = reinterpret_cast<CuteQPictureCall3>(taken[3]);
+      int cuteGiven = cuteCall(this, static_cast<int>(m), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPicture::metric(m);
   }
@@ -109,33 +131,33 @@ public:
 
   //  void QPaintDevice::initPainter(QPainter *painter) const
   void initPainter(QPainter *painter) const override {
-    if (taken[3]) {
-      int handled = 0;
-      CuteQPictureCall3 call = reinterpret_cast<CuteQPictureCall3>(taken[3]);
-      call(this, painter, &handled);
-      if (handled) return;
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQPictureCall4 cuteCall = reinterpret_cast<CuteQPictureCall4>(taken[4]);
+      cuteCall(this, painter, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPaintDevice::initPainter(painter);
   }
 
   //  QPaintDevice *QPaintDevice::redirected(QPoint *offset) const
   QPaintDevice *redirected(QPoint *offset) const override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQPictureCall4 call = reinterpret_cast<CuteQPictureCall4>(taken[4]);
-      void * given = call(this, offset, &handled);
-      if (handled) return static_cast<QPaintDevice *>(given);
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQPictureCall5 cuteCall = reinterpret_cast<CuteQPictureCall5>(taken[5]);
+      void * cuteGiven = cuteCall(this, offset, &cuteHandled);
+      if (cuteHandled) return static_cast<QPaintDevice *>(cuteGiven);
     }
     return QPaintDevice::redirected(offset);
   }
 
   //  QPainter *QPaintDevice::sharedPainter() const
   QPainter *sharedPainter() const override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQPictureCall5 call = reinterpret_cast<CuteQPictureCall5>(taken[5]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPainter *>(given);
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQPictureCall6 cuteCall = reinterpret_cast<CuteQPictureCall6>(taken[6]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPainter *>(cuteGiven);
     }
     return QPaintDevice::sharedPainter();
   }
@@ -359,6 +381,31 @@ int ritual_own_ZNK8QPicture6metricEN12QPaintDevice17PaintDeviceMetricE(
     const QPicture *self,
     QPaintDevice::PaintDeviceMetric m) {
   return static_cast<const OwnQPicture *>(self)->OwnQPicture::metric(m);
+}
+
+#endif  // !defined(QT_NO_PICTURE)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if !defined(QT_NO_PICTURE)
+
+//  void QPicture::setData(const char *data, uint size)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN8QPicture7setDataEPKcj(
+    QPicture *self,
+    const char *data,
+    uint size) {
+  self->QPicture::setData(data, size);
+}
+
+//  the QMetaType of QPicture, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QPicture() {
+  return new QMetaType(QMetaType::fromType<QPicture>());
 }
 
 #endif  // !defined(QT_NO_PICTURE)

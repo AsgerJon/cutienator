@@ -21,6 +21,7 @@
     "ritual_get_20QSGCurveAbstractNode11isDebugNode": ["bool", "address"],
     "ritual_set_20QSGCurveAbstractNode11isDebugNode": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QSGCurveAbstractNode": ["address"]
   }
 }

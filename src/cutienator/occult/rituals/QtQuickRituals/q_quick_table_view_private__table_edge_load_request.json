@@ -97,6 +97,9 @@
     ],
     "ritual_set_22QQuickTableViewPrivate20TableEdgeLoadRequest10m_startPos": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QQuickTableViewPrivate_TableEdgeLoadRequest": [
+      "address"
     ]
   }
 }

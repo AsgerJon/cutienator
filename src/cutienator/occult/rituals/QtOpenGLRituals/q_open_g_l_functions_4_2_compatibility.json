@@ -3013,6 +3013,7 @@
     ],
     "ritual_set_34QOpenGLFunctions_4_2_Compatibility16d_3_3_Deprecated": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpenGLFunctions_4_2_Compatibility": ["address"]
   }
 }

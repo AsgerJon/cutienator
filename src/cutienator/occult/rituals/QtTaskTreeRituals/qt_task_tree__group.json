@@ -19,6 +19,7 @@
     "ritual_cute_on_group_done": [
       "address", "address", "address", "address", "int"
     ],
-    "ritual_cute_group_item_drop": ["nothing", "address"]
+    "ritual_cute_group_item_drop": ["nothing", "address"],
+    "ritual_meta_type_QtTaskTree_Group": ["address"]
   }
 }

@@ -45,6 +45,7 @@
     "ritual_get_11QInputEvent10m_reserved": ["unsigned int", "address"],
     "ritual_set_11QInputEvent10m_reserved": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QInputEvent": ["address"]
   }
 }

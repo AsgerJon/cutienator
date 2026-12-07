@@ -54,6 +54,9 @@
     "ritual_list_at_QMimeMagicRuleMatcher": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QMimeMagicRuleMatcher": ["nothing", "address"]
+    "ritual_list_drop_QMimeMagicRuleMatcher": ["nothing", "address"],
+    "ritual_meta_type_QMimeMagicRuleMatcher": ["address"],
+    "ritual_list_meta_type_QMimeMagicRuleMatcher": ["address"],
+    "ritual_list_meta_sequence_QMimeMagicRuleMatcher": ["address"]
   }
 }

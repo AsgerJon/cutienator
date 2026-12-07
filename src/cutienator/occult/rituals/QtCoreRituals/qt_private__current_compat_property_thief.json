@@ -7,6 +7,7 @@
   "sigils": {
     "ritual_ZN9QtPrivate26CurrentCompatPropertyThiefC1EP14QBindingStatus": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QtPrivate_CurrentCompatPropertyThief": ["address"]
   }
 }

@@ -23,6 +23,7 @@
     ],
     "ritual_set_23QPlatformDropQtResponse17m_accepted_action": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QPlatformDropQtResponse": ["address"]
   }
 }

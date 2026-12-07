@@ -767,3 +767,47 @@ void ritual_list_drop_QPrinter__ColorMode(QList<QPrinter::ColorMode> *self) {
 }
 
 #endif  // !defined(QT_NO_PRINTER)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if !defined(QT_NO_PRINTER)
+
+//  the QMetaType of QPrinter, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QPrinter() {
+  return new QMetaType(QMetaType::fromType<QPrinter>());
+}
+
+//  the QMetaType of QList<QPrinter::DuplexMode>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QPrinter__DuplexMode() {
+  return new QMetaType(QMetaType::fromType<QList<QPrinter::DuplexMode>>());
+}
+
+//  the QMetaSequence of QList<QPrinter::DuplexMode>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QPrinter__DuplexMode() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QPrinter::DuplexMode>>());
+}
+
+//  the QMetaType of QList<QPrinter::ColorMode>, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QPrinter__ColorMode() {
+  return new QMetaType(QMetaType::fromType<QList<QPrinter::ColorMode>>());
+}
+
+//  the QMetaSequence of QList<QPrinter::ColorMode>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QPrinter__ColorMode() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QPrinter::ColorMode>>());
+}
+
+#endif  // !defined(QT_NO_PRINTER)

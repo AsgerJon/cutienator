@@ -22,6 +22,7 @@
     "ritual_get_26QAbstractFileEnginePrivate9fileError": ["int", "address"],
     "ritual_set_26QAbstractFileEnginePrivate9fileError": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QAbstractFileEnginePrivate": ["address"]
   }
 }

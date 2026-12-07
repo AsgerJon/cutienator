@@ -60,6 +60,11 @@
     ],
     "ritual_list_drop_QRemoteObjectInternalTypes__EnumData": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QRemoteObjectInternalTypes_EnumData": ["address"],
+    "ritual_list_meta_type_QRemoteObjectInternalTypes__EnumData": ["address"],
+    "ritual_list_meta_sequence_QRemoteObjectInternalTypes__EnumData": [
+      "address"
     ]
   }
 }

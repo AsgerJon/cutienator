@@ -24,6 +24,7 @@
 #include <QtWidgets/private/qgraphicssceneindex_p.h>
 #include <QtWidgets/private/qgraphicsscenebsptreeindex_p.h>
 #include <QtGui/qpainterpath.h>
+#include <cstring>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -164,6 +165,41 @@ inline void QGraphicsSceneIndexPrivate::recursive_items_helper(QGraphicsItem *it
 }
 //  -----------------------------------------------------------------------
 
+//  A QGraphicsSceneIndexPrivate that Python can take functions over in. Every QGraphicsSceneIndexPrivate
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQGraphicsSceneIndexPrivateCall0)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+class CuteQGraphicsSceneIndexPrivate : public QGraphicsSceneIndexPrivate {
+public:
+  using QGraphicsSceneIndexPrivate::QGraphicsSceneIndexPrivate;
+  void *taken[1] = {};
+
+  bool take(const char *key, void *call) {
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[0] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+    return false;
+  }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQGraphicsSceneIndexPrivateCall0 cuteCall = reinterpret_cast<CuteQGraphicsSceneIndexPrivateCall0>(taken[0]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+};
+
 //  QGraphicsSceneIndex *QGraphicsSceneIndexPrivate::q_func()
 extern "C" Q_DECL_EXPORT
 QGraphicsSceneIndex *ritual_ZN26QGraphicsSceneIndexPrivate6q_funcEv(
@@ -183,7 +219,7 @@ const QGraphicsSceneIndex *ritual_ZNK26QGraphicsSceneIndexPrivate6q_funcEv(
 extern "C" Q_DECL_EXPORT
 QGraphicsSceneIndexPrivate *ritual_ZN26QGraphicsSceneIndexPrivateC1EP14QGraphicsScene(
     QGraphicsScene *scene) {
-  return new QGraphicsSceneIndexPrivate(scene);
+  return new CuteQGraphicsSceneIndexPrivate(scene);
 }
 
 //  QGraphicsSceneIndexPrivate::~QGraphicsSceneIndexPrivate()
@@ -284,6 +320,35 @@ void ritual_set_26QGraphicsSceneIndexPrivate5scene(
     QGraphicsSceneIndexPrivate *self,
     QGraphicsScene *value) {
   self->scene = value;
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+
+//  a Python function taken by a CuteQGraphicsSceneIndexPrivate, for the
+//      function named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QGraphicsSceneIndexPrivate(
+    QGraphicsSceneIndexPrivate *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQGraphicsSceneIndexPrivate *>(self)->take(key, call);
+}
+
+//  the QMetaType of QGraphicsSceneIndexPrivate, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QGraphicsSceneIndexPrivate() {
+  return new QMetaType(QMetaType::fromType<QGraphicsSceneIndexPrivate>());
 }
 
 #endif  // QT_CONFIG(graphicsview)

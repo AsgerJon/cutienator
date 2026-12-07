@@ -11,6 +11,7 @@
     "ritual_get_12QSpirvShader13MultiViewInfo9viewCount": ["int", "address"],
     "ritual_set_12QSpirvShader13MultiViewInfo9viewCount": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QSpirvShader_MultiViewInfo": ["address"]
   }
 }

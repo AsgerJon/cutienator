@@ -386,8 +386,11 @@ class QAspectJobManager(Qt3DCore.QAbstractAspectJobManager):
     #  void Qt3DCore::QAspectJobManager::waitForPerThreadFunction(JobFunction
     #      func, void *arg)
     arg = self._memoryOf(arg, None, True)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN8Qt3DCore17QAspectJobManager24waitForPerThreadFunctionEPF'
-        'vPvES1_',
-        func, arg[0],
-    )
+        'vPvES1_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN8Qt3DCore17QAspectJobManager24waitForPerThreadFunct'
+          'ionEPFvPvES1_')
+    self.uglySide.call(ritual, func, arg[0])

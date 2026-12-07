@@ -370,3 +370,44 @@ void ritual_map_drop_QMap_QGeoRouteRequest__FeatureType_QGeoRouteRequest__Featur
     QMap<QGeoRouteRequest::FeatureType, QGeoRouteRequest::FeatureWeight> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QGeoRouteRequest, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QGeoRouteRequest() {
+  return new QMetaType(QMetaType::fromType<QGeoRouteRequest>());
+}
+
+//  the QMetaType of QList<QGeoRouteRequest::FeatureType>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QGeoRouteRequest__FeatureType() {
+  return new QMetaType(QMetaType::fromType<QList<QGeoRouteRequest::FeatureType>>());
+}
+
+//  the QMetaSequence of QList<QGeoRouteRequest::FeatureType>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QGeoRouteRequest__FeatureType() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QGeoRouteRequest::FeatureType>>());
+}
+
+//  the QMetaType of QMap<QGeoRouteRequest::FeatureType,
+//      QGeoRouteRequest::FeatureWeight>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QMap_QGeoRouteRequest__FeatureType_QGeoRouteRequest__FeatureWeight() {
+  return new QMetaType(QMetaType::fromType<QMap<QGeoRouteRequest::FeatureType, QGeoRouteRequest::FeatureWeight>>());
+}
+
+//  the QMetaAssociation of QMap<QGeoRouteRequest::FeatureType,
+//      QGeoRouteRequest::FeatureWeight>, as QMetaAssociation::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QMap_QGeoRouteRequest__FeatureType_QGeoRouteRequest__FeatureWeight() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QMap<QGeoRouteRequest::FeatureType, QGeoRouteRequest::FeatureWeight>>());
+}

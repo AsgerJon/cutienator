@@ -82,6 +82,7 @@
     ],
     "ritual_drop_QTextureFileData__QMap_QByteArray_QByteArray": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QTextureFileData": ["address"]
   }
 }

@@ -25,6 +25,7 @@
     "ritual_get_23QSGDefaultRectangleNode7m_color": ["address", "address"],
     "ritual_set_23QSGDefaultRectangleNode7m_color": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSGDefaultRectangleNode": ["address"]
   }
 }

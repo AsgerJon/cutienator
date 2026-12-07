@@ -36,6 +36,7 @@
     ],
     "ritual_set_13DocumentModel14StateContainer6parent": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_DocumentModel_StateContainer": ["address"]
   }
 }

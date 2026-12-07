@@ -84,6 +84,7 @@
       "nothing", "address", "unsigned int"
     ],
     "ritual_get_13DomStringList8m_string": ["address", "address"],
-    "ritual_set_13DomStringList8m_string": ["nothing", "address", "address"]
+    "ritual_set_13DomStringList8m_string": ["nothing", "address", "address"],
+    "ritual_meta_type_DomStringList": ["address"]
   }
 }

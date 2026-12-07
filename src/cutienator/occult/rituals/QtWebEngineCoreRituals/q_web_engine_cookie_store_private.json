@@ -76,6 +76,7 @@
     ],
     "ritual_set_28QWebEngineCookieStorePrivate20m_pendingUserCookies": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QWebEngineCookieStorePrivate": ["address"]
   }
 }

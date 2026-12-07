@@ -46,6 +46,7 @@
     ],
     "ritual_set_15QtSharedPointer20ExternalRefCountData9destroyer": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QtSharedPointer_ExternalRefCountData": ["address"]
   }
 }

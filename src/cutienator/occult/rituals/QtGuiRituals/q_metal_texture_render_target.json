@@ -25,6 +25,7 @@
     "ritual_get_25QMetalTextureRenderTarget1d": ["address", "address"],
     "ritual_set_25QMetalTextureRenderTarget1d": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QMetalTextureRenderTarget": ["address"]
   }
 }

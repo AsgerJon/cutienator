@@ -43,6 +43,8 @@
     ],
     "ritual_own_ZNK14QRomanCalendar15localeMonthDataEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_ZN14QRomanCalendarC1Ev": ["address"],
+    "ritual_meta_type_QRomanCalendar": ["address"]
   }
 }

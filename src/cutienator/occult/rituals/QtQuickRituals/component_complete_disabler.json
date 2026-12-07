@@ -7,6 +7,7 @@
   "sigils": {
     "ritual_ZN25ComponentCompleteDisablerC1Ev": ["address"],
     "ritual_ZN25ComponentCompleteDisablerD1Ev": ["nothing", "address"],
-    "ritual_ZN25ComponentCompleteDisablerC1ERKS_": ["address", "address"]
+    "ritual_ZN25ComponentCompleteDisablerC1ERKS_": ["address", "address"],
+    "ritual_meta_type_ComponentCompleteDisabler": ["address"]
   }
 }

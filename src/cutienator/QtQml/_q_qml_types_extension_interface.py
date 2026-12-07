@@ -9,12 +9,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -30,22 +31,14 @@ class QQmlTypesExtensionInterface(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlTypesExtensionInterface that has a ritual and
-  that Python can call so far, 1 name in all: 'registerTypes'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  that Python can call so far, 1 name in all: 'registerTypes'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QQmlTypesExtensionInterface::~QQmlTypesExtensionInterface()': the
     destructor: Python never removes a C++ QQmlTypesExtensionInterface.
-
-  What has no ritual
-  ------------------
-
-  1 of the 3 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the Cute++ class does not fill in every function it leaves
-  open.
 
   What to expect
   --------------
@@ -58,9 +51,13 @@ class QQmlTypesExtensionInterface(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQmlTypesExtensionInterface.
-  - Each name of Qt's QQmlTypesExtensionInterface that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+  - A class of a program built on QQmlTypesExtensionInterface writes a
+    function of '__virtual_functions__' in the shape of the cute function of
+    its name. Where Qt hands text as C has it, it is handed a 'str'; where Qt
+    hands memory, an address as a whole number, bytes as 'bytes', or memory
+    to fill as a memoryview for the call alone; a number Qt takes back
+    through its address it gives back after its result. See
+    'CuteMixin._turnHanded'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -75,14 +72,22 @@ class QQmlTypesExtensionInterface(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlTypesExtensionInterface'
 
+  #  A C++ QQmlTypesExtensionInterface Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QQmlTypesExtensionInterface'
+
   #  The functions Qt calls itself that QQmlTypesExtensionInterface is the
-  #  first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  first to declare. A class of a program built on it can write one anew,
+  #  and Qt then calls that. For each name: the key C++ knows the function
+  #  by, what it gives, and what it takes.
+  __virtual_functions__ = {
       'registerTypes': (
-          'void QQmlTypesExtensionInterface::registerTypes(const char *)',
+          ('_ZN27QQmlTypesExtensionInterface13registerTypesEPKc',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'chars', ''),
+           )),
       ),
   }
 
@@ -114,18 +119,20 @@ class QQmlTypesExtensionInterface(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QQmlTypesExtensionInterface::QQmlTypesExtensionInterface()': the
-    class is abstract, so C++ cannot make one, and the Cute++ class does not
-    fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'QQmlTypesExtensionInterface::QQmlTypesExtensionInterface()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmltypesextensioninterface.html
     """
-    raise NotImplementedError(
-        "'QQmlTypesExtensionInterface.__init__' has no cute function yet. "
-        "Qt's 'QQmlTypesExtensionInterface::QQmlTypesExtensionInterface()': "
-        "the class is abstract, so C++ cannot make one, and the Cute++ "
-        "class does not fill in every function it leaves open.")
+    #  QQmlTypesExtensionInterface::QQmlTypesExtensionInterface()
+    self._noteCreation(QQmlTypesExtensionInterface, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN27QQmlTypesExtensionInterfaceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -149,10 +156,13 @@ class QQmlTypesExtensionInterface(CuteMixin, metaclass=MetaCute):
 
   @overload(str)
   @overload(NoneType)
+  @abstract
   def registerTypes(self, uri: Optional[str]) -> None:
     """
-    Calls Qt's 'void QQmlTypesExtensionInterface::registerTypes(const char
-    *uri)'.
+    Qt's 'void QQmlTypesExtensionInterface::registerTypes(const char *uri)',
+    an abstract method: a class built on QQmlTypesExtensionInterface writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmltypesextensioninterface.html#registerTypes
@@ -161,11 +171,6 @@ class QQmlTypesExtensionInterface(CuteMixin, metaclass=MetaCute):
     ----------
 
     uri : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
+      The text Qt hands as C has it, up to its zero byte, read as UTF-8. None
+      where Qt hands no text.
     """
-    #  void QQmlTypesExtensionInterface::registerTypes(const char *uri)
-    self._callAs(
-        'QQmlTypesExtensionInterface',
-        'ritual_ZN27QQmlTypesExtensionInterface13registerTypesEPKc',
-        self._bytesOf(uri),
-    )

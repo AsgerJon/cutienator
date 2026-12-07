@@ -18,6 +18,7 @@
     "ritual_ZNK18QQmlObjectOrGadget6isNullEv": ["bool", "address"],
     "ritual_ZNK18QQmlObjectOrGadget7qObjectEv": ["address", "address"],
     "ritual_ZN18QQmlObjectOrGadgetD1Ev": ["nothing", "address"],
-    "ritual_ZN18QQmlObjectOrGadgetC1ERKS_": ["address", "address"]
+    "ritual_ZN18QQmlObjectOrGadgetC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QQmlObjectOrGadget": ["address"]
   }
 }

@@ -17,6 +17,7 @@
     ],
     "ritual_own_ZN24QXmlStreamEntityResolver23resolveUndeclaredEntityERK7QString": [
       "text", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_QXmlStreamEntityResolver": ["address"]
   }
 }

@@ -7,6 +7,7 @@
   "sigils": {
     "ritual_ZN12QJsonPrivate6WriterD1Ev": ["nothing", "address"],
     "ritual_ZN12QJsonPrivate6WriterC1Ev": ["address"],
-    "ritual_ZN12QJsonPrivate6WriterC1ERKS0_": ["address", "address"]
+    "ritual_ZN12QJsonPrivate6WriterC1ERKS0_": ["address", "address"],
+    "ritual_meta_type_QJsonPrivate_Writer": ["address"]
   }
 }

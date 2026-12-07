@@ -47,6 +47,8 @@
     ],
     "ritual_set_30QPlatformBackingStoreRhiConfig12m_debugLayer": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QPlatformBackingStoreRhiConfig": ["address"],
+    "ritual_method_list_QPlatformBackingStoreRhiConfig": ["address"]
   }
 }

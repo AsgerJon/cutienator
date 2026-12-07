@@ -146,6 +146,7 @@
     ],
     "ritual_set_23QCoreApplicationPrivate21qmljs_debug_arguments": [
       "nothing", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_QCoreApplicationPrivate": ["address"]
   }
 }

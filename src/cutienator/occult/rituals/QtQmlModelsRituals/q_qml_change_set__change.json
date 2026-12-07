@@ -25,6 +25,9 @@
     "ritual_list_at_QQmlChangeSet__Change": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QQmlChangeSet__Change": ["nothing", "address"]
+    "ritual_list_drop_QQmlChangeSet__Change": ["nothing", "address"],
+    "ritual_meta_type_QQmlChangeSet_Change": ["address"],
+    "ritual_list_meta_type_QQmlChangeSet__Change": ["address"],
+    "ritual_list_meta_sequence_QQmlChangeSet__Change": ["address"]
   }
 }

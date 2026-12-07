@@ -27,6 +27,7 @@
     ],
     "ritual_set_10Qt3DRender16QMaterialPrivate8m_effect": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_QMaterialPrivate": ["address"]
   }
 }

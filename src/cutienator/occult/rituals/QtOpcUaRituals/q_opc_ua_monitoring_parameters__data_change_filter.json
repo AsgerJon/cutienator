@@ -43,6 +43,9 @@
     ],
     "ritual_ZN26QOpcUaMonitoringParameters16DataChangeFilter16setDeadbandValueEd": [
       "nothing", "address", "double"
+    ],
+    "ritual_meta_type_QOpcUaMonitoringParameters_DataChangeFilter": [
+      "address"
     ]
   }
 }

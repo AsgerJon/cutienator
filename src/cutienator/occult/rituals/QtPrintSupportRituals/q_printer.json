@@ -112,6 +112,11 @@
     "ritual_list_add_QPrinter__ColorMode": ["nothing", "address", "int"],
     "ritual_list_size_QPrinter__ColorMode": ["long long", "address"],
     "ritual_list_at_QPrinter__ColorMode": ["int", "address", "long long"],
-    "ritual_list_drop_QPrinter__ColorMode": ["nothing", "address"]
+    "ritual_list_drop_QPrinter__ColorMode": ["nothing", "address"],
+    "ritual_meta_type_QPrinter": ["address"],
+    "ritual_list_meta_type_QPrinter__DuplexMode": ["address"],
+    "ritual_list_meta_sequence_QPrinter__DuplexMode": ["address"],
+    "ritual_list_meta_type_QPrinter__ColorMode": ["address"],
+    "ritual_list_meta_sequence_QPrinter__ColorMode": ["address"]
   }
 }

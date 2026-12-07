@@ -40,6 +40,7 @@
     "ritual_ZNK11QTlsPrivate6TlsKey9pemHeaderEv": ["address", "address"],
     "ritual_ZNK11QTlsPrivate6TlsKey9pemFooterEv": ["address", "address"],
     "ritual_take_QTlsPrivate_TlsKey": ["bool", "address", "chars", "address"],
-    "ritual_ZN11QTlsPrivate6TlsKeyC1Ev": ["address"]
+    "ritual_ZN11QTlsPrivate6TlsKeyC1Ev": ["address"],
+    "ritual_meta_type_QTlsPrivate_TlsKey": ["address"]
   }
 }

@@ -11,6 +11,7 @@
     "ritual_get_7QShader16NativeShaderInfo5flags": ["int", "address"],
     "ritual_set_7QShader16NativeShaderInfo5flags": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QShader_NativeShaderInfo": ["address"]
   }
 }

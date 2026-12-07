@@ -21,6 +21,7 @@
     "ritual_get_10Qt3DExtras13AreaAllocator6m_size": ["address", "address"],
     "ritual_set_10Qt3DExtras13AreaAllocator6m_size": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DExtras_AreaAllocator": ["address"]
   }
 }

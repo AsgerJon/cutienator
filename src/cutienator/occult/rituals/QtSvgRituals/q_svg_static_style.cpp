@@ -68,3 +68,15 @@ void ritual_ZN15QSvgStaticStyle14appendPropertyESt10unique_ptrI17QSvgStyleProper
     QSvgStyleProperty *prop) {
   self->appendProperty(std::unique_ptr<QSvgStyleProperty>(prop));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QSvgStaticStyle, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSvgStaticStyle() {
+  return new QMetaType(QMetaType::fromType<QSvgStaticStyle>());
+}

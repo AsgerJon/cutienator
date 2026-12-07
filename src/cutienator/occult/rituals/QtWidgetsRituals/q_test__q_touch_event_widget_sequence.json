@@ -41,6 +41,7 @@
     ],
     "ritual_set_5QTest25QTouchEventWidgetSequence12targetWidget": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QTest_QTouchEventWidgetSequence": ["address"]
   }
 }

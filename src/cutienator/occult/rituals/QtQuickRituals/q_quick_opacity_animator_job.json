@@ -33,6 +33,7 @@
     ],
     "ritual_set_24QQuickOpacityAnimatorJob13m_opacityNode": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickOpacityAnimatorJob": ["address"]
   }
 }

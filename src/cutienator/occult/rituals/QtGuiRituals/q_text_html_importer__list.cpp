@@ -133,3 +133,33 @@ void ritual_set_17QTextHtmlImporter4List4list(
 }
 
 #endif  // !defined(QT_NO_TEXTHTMLPARSER)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if !defined(QT_NO_TEXTHTMLPARSER)
+
+//  the QMetaType of QTextHtmlImporter::List, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QTextHtmlImporter_List() {
+  return new QMetaType(QMetaType::fromType<QTextHtmlImporter::List>());
+}
+
+//  the QMetaType of QList<QTextHtmlImporter::List>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QTextHtmlImporter__List() {
+  return new QMetaType(QMetaType::fromType<QList<QTextHtmlImporter::List>>());
+}
+
+//  the QMetaSequence of QList<QTextHtmlImporter::List>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QTextHtmlImporter__List() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QTextHtmlImporter::List>>());
+}
+
+#endif  // !defined(QT_NO_TEXTHTMLPARSER)

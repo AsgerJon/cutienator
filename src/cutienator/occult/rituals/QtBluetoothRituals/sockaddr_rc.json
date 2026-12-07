@@ -15,6 +15,7 @@
     "ritual_get_11sockaddr_rc10rc_channel": ["unsigned char", "address"],
     "ritual_set_11sockaddr_rc10rc_channel": [
       "nothing", "address", "unsigned char"
-    ]
+    ],
+    "ritual_meta_type_sockaddr_rc": ["address"]
   }
 }

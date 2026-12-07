@@ -188,3 +188,36 @@ void ritual_list_drop_QWebEnginePermission(
     QList<QWebEnginePermission> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QWebEnginePermission, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QWebEnginePermission() {
+  return new QMetaType(QMetaType::fromType<QWebEnginePermission>());
+}
+
+//  the meta-object moc wrote for QWebEnginePermission, which Qt marks
+//      Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QWebEnginePermission() {
+  return &QWebEnginePermission::staticMetaObject;
+}
+
+//  the QMetaType of QList<QWebEnginePermission>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QWebEnginePermission() {
+  return new QMetaType(QMetaType::fromType<QList<QWebEnginePermission>>());
+}
+
+//  the QMetaSequence of QList<QWebEnginePermission>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QWebEnginePermission() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QWebEnginePermission>>());
+}

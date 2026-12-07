@@ -22,6 +22,7 @@
     "ritual_get_10QHelpEvent5m_pos": ["address", "address"],
     "ritual_set_10QHelpEvent5m_pos": ["nothing", "address", "address"],
     "ritual_get_10QHelpEvent11m_globalPos": ["address", "address"],
-    "ritual_set_10QHelpEvent11m_globalPos": ["nothing", "address", "address"]
+    "ritual_set_10QHelpEvent11m_globalPos": ["nothing", "address", "address"],
+    "ritual_meta_type_QHelpEvent": ["address"]
   }
 }

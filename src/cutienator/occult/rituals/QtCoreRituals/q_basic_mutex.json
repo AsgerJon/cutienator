@@ -25,6 +25,7 @@
     "ritual_ZN11QBasicMutex15destroyInternalEPv": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN11QBasicMutex11dummyLockedEv": ["address"]
+    "ritual_ZN11QBasicMutex11dummyLockedEv": ["address"],
+    "ritual_meta_type_QBasicMutex": ["address"]
   }
 }

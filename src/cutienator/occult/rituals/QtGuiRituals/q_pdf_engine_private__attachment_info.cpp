@@ -131,3 +131,34 @@ void ritual_ZN17QPdfEnginePrivate14AttachmentInfoD1Ev(
 }
 
 #endif  // !defined(QT_NO_PDF)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if !defined(QT_NO_PDF)
+
+//  the QMetaType of QPdfEnginePrivate::AttachmentInfo, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QPdfEnginePrivate_AttachmentInfo() {
+  return new QMetaType(QMetaType::fromType<QPdfEnginePrivate::AttachmentInfo>());
+}
+
+//  the QMetaType of QList<QPdfEnginePrivate::AttachmentInfo>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QPdfEnginePrivate__AttachmentInfo() {
+  return new QMetaType(QMetaType::fromType<QList<QPdfEnginePrivate::AttachmentInfo>>());
+}
+
+//  the QMetaSequence of QList<QPdfEnginePrivate::AttachmentInfo>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QPdfEnginePrivate__AttachmentInfo() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QPdfEnginePrivate::AttachmentInfo>>());
+}
+
+#endif  // !defined(QT_NO_PDF)

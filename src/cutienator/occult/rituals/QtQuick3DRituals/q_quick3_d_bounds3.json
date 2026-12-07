@@ -11,6 +11,8 @@
     "ritual_ZN15QQuick3DBounds3C1Ev": ["address"],
     "ritual_ZN15QQuick3DBounds3C1ERKS_": ["address", "address"],
     "ritual_get_15QQuick3DBounds36bounds": ["address", "address"],
-    "ritual_set_15QQuick3DBounds36bounds": ["nothing", "address", "address"]
+    "ritual_set_15QQuick3DBounds36bounds": ["nothing", "address", "address"],
+    "ritual_meta_type_QQuick3DBounds3": ["address"],
+    "ritual_method_list_QQuick3DBounds3": ["address"]
   }
 }

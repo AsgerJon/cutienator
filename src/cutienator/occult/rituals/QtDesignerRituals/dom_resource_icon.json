@@ -200,6 +200,7 @@
     "ritual_get_15DomResourceIcon12m_selectedOn": ["address", "address"],
     "ritual_set_15DomResourceIcon12m_selectedOn": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_DomResourceIcon": ["address"]
   }
 }

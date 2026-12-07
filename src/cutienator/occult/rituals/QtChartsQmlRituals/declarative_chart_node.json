@@ -31,6 +31,7 @@
     "ritual_get_20DeclarativeChartNode11m_imageNode": ["address", "address"],
     "ritual_set_20DeclarativeChartNode11m_imageNode": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_DeclarativeChartNode": ["address"]
   }
 }

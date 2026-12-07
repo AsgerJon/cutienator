@@ -31,6 +31,9 @@
     ],
     "ritual_own_ZN18qdesigner_internal27AddStackedWidgetPageCommand4undoEv": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_qdesigner_internal_AddStackedWidgetPageCommand": [
+      "address"
     ]
   }
 }

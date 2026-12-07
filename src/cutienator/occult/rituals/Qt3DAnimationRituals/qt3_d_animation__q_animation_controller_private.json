@@ -80,6 +80,10 @@
     ],
     "ritual_set_13Qt3DAnimation27QAnimationControllerPrivate11m_recursive": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_take_Qt3DAnimation_QAnimationControllerPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_Qt3DAnimation_QAnimationControllerPrivate": ["address"]
   }
 }

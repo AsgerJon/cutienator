@@ -24,6 +24,7 @@
     "ritual_get_13VertexIndexer12PackedVertex6normal": ["address", "address"],
     "ritual_set_13VertexIndexer12PackedVertex6normal": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_VertexIndexer_PackedVertex": ["address"]
   }
 }

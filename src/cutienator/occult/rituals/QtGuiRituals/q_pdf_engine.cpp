@@ -970,3 +970,19 @@ void ritual_listed_ZN10QPdfEngine11drawPolygonEPK7QPointFiN12QPaintEngine15Polyg
 }
 
 #endif  // !defined(QT_NO_PDF)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if !defined(QT_NO_PDF)
+
+//  the QMetaType of QPdfEngine, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QPdfEngine() {
+  return new QMetaType(QMetaType::fromType<QPdfEngine>());
+}
+
+#endif  // !defined(QT_NO_PDF)

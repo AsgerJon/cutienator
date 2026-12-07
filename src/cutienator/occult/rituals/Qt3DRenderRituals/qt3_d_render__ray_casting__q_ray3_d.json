@@ -79,6 +79,7 @@
     ],
     "ritual_ZNK10Qt3DRender10RayCasting6QRay3D8distanceERK9QVector3D": [
       "float", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_RayCasting_QRay3D": ["address"]
   }
 }

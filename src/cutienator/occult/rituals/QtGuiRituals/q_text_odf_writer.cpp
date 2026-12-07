@@ -1609,3 +1609,21 @@ void ritual_set_14QTextOdfWriter37m_tableFormatsWithColWidthConstraints(
 
 #endif  // !defined(QT_NO_TEXTODFWRITER)
 #endif  // QT_CONFIG(textodfwriter)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(textodfwriter)
+#if !defined(QT_NO_TEXTODFWRITER)
+
+//  the QMetaType of QTextOdfWriter, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QTextOdfWriter() {
+  return new QMetaType(QMetaType::fromType<QTextOdfWriter>());
+}
+
+#endif  // !defined(QT_NO_TEXTODFWRITER)
+#endif  // QT_CONFIG(textodfwriter)

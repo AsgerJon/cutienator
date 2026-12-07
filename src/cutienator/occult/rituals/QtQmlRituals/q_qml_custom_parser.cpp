@@ -15,6 +15,59 @@
 #include <QtCore/qmap.h>
 #include <QtCore/qhash.h>
 #include <iterator>
+#include <cstring>
+
+//  A QQmlCustomParser that Python can take functions over in. Every QQmlCustomParser
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+typedef void (*CuteQQmlCustomParserCall0)(const void *, const QQmlRefPointer<QV4::CompiledData::CompilationUnit> *, const QList<const QV4::CompiledData::Binding *> *, int *);
+typedef void (*CuteQQmlCustomParserCall1)(const void *, QObject *, const QQmlRefPointer<QV4::ExecutableCompilationUnit> *, const QList<const QV4::CompiledData::Binding *> *, int *);
+class CuteQQmlCustomParser : public QQmlCustomParser {
+public:
+  using QQmlCustomParser::QQmlCustomParser;
+  void *taken[2] = {};
+
+  bool take(const char *key, void *call) {
+    if (!std::strcmp(key, "_ZN16QQmlCustomParser14verifyBindingsERK14QQmlRefPointerIN3QV412CompiledData15CompilationUnitEERK5QListIPKNS2_7BindingEE")) {
+      taken[0] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN16QQmlCustomParser13applyBindingsEP7QObjectRK14QQmlRefPointerIN3QV425ExecutableCompilationUnitEERK5QListIPKNS3_12CompiledData7BindingEE")) {
+      taken[1] = call;
+      return true;
+    }
+    return false;
+  }
+
+  //  void QQmlCustomParser::verifyBindings(const
+  //      QQmlRefPointer<QV4::CompiledData::CompilationUnit> &a0, const
+  //      QList<const QV4::CompiledData::Binding *> &a1)
+  void verifyBindings(
+      const QQmlRefPointer<QV4::CompiledData::CompilationUnit> &a0,
+      const QList<const QV4::CompiledData::Binding *> &a1) override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQQmlCustomParserCall0 cuteCall = reinterpret_cast<CuteQQmlCustomParserCall0>(taken[0]);
+      cuteCall(this, &a0, &a1, &cuteHandled);
+      if (cuteHandled) return;
+    }
+  }
+
+  //  void QQmlCustomParser::applyBindings(QObject *a0, const
+  //      QQmlRefPointer<QV4::ExecutableCompilationUnit> &a1, const
+  //      QList<const QV4::CompiledData::Binding *> &a2)
+  void applyBindings(
+      QObject *a0,
+      const QQmlRefPointer<QV4::ExecutableCompilationUnit> &a1,
+      const QList<const QV4::CompiledData::Binding *> &a2) override {
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQQmlCustomParserCall1 cuteCall = reinterpret_cast<CuteQQmlCustomParserCall1>(taken[1]);
+      cuteCall(this, a0, &a1, &a2, &cuteHandled);
+      if (cuteHandled) return;
+    }
+  }
+};
 
 //  QQmlCustomParser::~QQmlCustomParser()
 extern "C" Q_DECL_EXPORT
@@ -242,4 +295,53 @@ void ritual_set_16QQmlCustomParser7m_flags(
     QQmlCustomParser *self,
     int value) {
   self->m_flags = QFlags<QQmlCustomParser::Flag>::fromInt(value);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  QQmlCustomParser::QQmlCustomParser()
+extern "C" Q_DECL_EXPORT
+QQmlCustomParser *ritual_ZN16QQmlCustomParserC1Ev() {
+  return new CuteQQmlCustomParser();
+}
+
+//  QQmlCustomParser::QQmlCustomParser(Flags f)
+extern "C" Q_DECL_EXPORT
+QQmlCustomParser *ritual_ZN16QQmlCustomParserC1E6QFlagsINS_4FlagEE(int f) {
+  return new CuteQQmlCustomParser(
+      QFlags<QQmlCustomParser::Flag>::fromInt(f));
+}
+
+//  a Python function taken by a CuteQQmlCustomParser, for the function named
+//      by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QQmlCustomParser(
+    QQmlCustomParser *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQQmlCustomParser *>(self)->take(key, call);
+}
+
+//  the QMetaType of QQmlCustomParser, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlCustomParser() {
+  return new QMetaType(QMetaType::fromType<QQmlCustomParser>());
+}
+
+//  the QMetaType of QHash<int, QQmlCustomParser *>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_int_QQmlCustomParser_ptr() {
+  return new QMetaType(QMetaType::fromType<QHash<int, QQmlCustomParser *>>());
+}
+
+//  the QMetaAssociation of QHash<int, QQmlCustomParser *>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_int_QQmlCustomParser_ptr() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<int, QQmlCustomParser *>>());
 }

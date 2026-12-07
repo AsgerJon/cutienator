@@ -43,6 +43,14 @@ else:
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QQuickVectorImageGenerator',)
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_q_quick_vector_image_generator__utils__view_box_item',
+       'ViewBoxItem'):
+          'QQuickVectorImageGenerator.Utils.ViewBoxItem',
+  }
 
 
   def __getattr__(name: str) -> Any:

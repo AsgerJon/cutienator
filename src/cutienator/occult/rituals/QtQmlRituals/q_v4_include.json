@@ -39,6 +39,7 @@
     "ritual_get_10QV4Include12m_qmlContext": ["address", "address"],
     "ritual_set_10QV4Include12m_qmlContext": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4Include": ["address"]
   }
 }

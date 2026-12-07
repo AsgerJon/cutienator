@@ -57,6 +57,7 @@
     ],
     "ritual_drop_Qt3DCore_QCoreAspectPrivate__qsp_Qt3DCore_CalculateBoundingVolumeJob": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DCore_QCoreAspectPrivate": ["address"]
   }
 }

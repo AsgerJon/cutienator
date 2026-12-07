@@ -128,3 +128,23 @@ void ritual_own_ZN26QWaylandXdgOutputManagerV110initializeEv(
     QWaylandXdgOutputManagerV1 *self) {
   self->QWaylandXdgOutputManagerV1::initialize();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QWaylandXdgOutputManagerV1, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QWaylandXdgOutputManagerV1() {
+  return new QMetaType(QMetaType::fromType<QWaylandXdgOutputManagerV1>());
+}
+
+//  the meta-object moc wrote for QWaylandXdgOutputManagerV1, which Qt marks
+//      Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QWaylandXdgOutputManagerV1() {
+  return &QWaylandXdgOutputManagerV1::staticMetaObject;
+}

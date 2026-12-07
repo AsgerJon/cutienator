@@ -44,6 +44,20 @@ else:
       'QWebChannelPropertyChangeNotifier': '_q_web_channel_property_change_notifier',
       'MessageType': '_top_enums',
   }
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_q_meta_object_publisher',
+       'QMetaObjectPublisher.ObjectInfo'):
+          'QMetaObjectPublisher.ObjectInfo',
+      ('_q_meta_object_publisher',
+       'QMetaObjectPublisher.PropertyUpdate'):
+          'QMetaObjectPublisher.PropertyUpdate',
+      ('_q_meta_object_publisher',
+       'QMetaObjectPublisher.TransportState'):
+          'QMetaObjectPublisher.TransportState',
+  }
 
 
   def __getattr__(name: str) -> Any:

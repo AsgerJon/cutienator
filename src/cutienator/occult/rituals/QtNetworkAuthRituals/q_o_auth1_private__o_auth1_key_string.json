@@ -9,6 +9,7 @@
     "ritual_ZN14QOAuth1Private15OAuth1KeyStringC1Ev": ["address"],
     "ritual_ZN14QOAuth1Private15OAuth1KeyStringC1ERKS0_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QOAuth1Private_OAuth1KeyString": ["address"]
   }
 }

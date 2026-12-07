@@ -67,6 +67,7 @@
     ],
     "ritual_own_ZNK13QLottieStroke6renderER15QLottieRenderer": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QLottieStroke": ["address"]
   }
 }

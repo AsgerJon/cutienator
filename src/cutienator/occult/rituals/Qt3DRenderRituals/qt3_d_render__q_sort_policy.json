@@ -63,6 +63,10 @@
     ],
     "ritual_list_drop_Qt3DRender__QSortPolicy__SortType": [
       "nothing", "address"
+    ],
+    "ritual_list_meta_type_Qt3DRender__QSortPolicy__SortType": ["address"],
+    "ritual_list_meta_sequence_Qt3DRender__QSortPolicy__SortType": [
+      "address"
     ]
   }
 }

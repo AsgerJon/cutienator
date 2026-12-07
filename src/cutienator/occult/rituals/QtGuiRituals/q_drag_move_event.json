@@ -26,6 +26,7 @@
     "ritual_take_QDragMoveEvent": ["bool", "address", "chars", "address"],
     "ritual_own_ZNK14QDragMoveEvent5cloneEv": ["address", "address"],
     "ritual_get_14QDragMoveEvent6m_rect": ["address", "address"],
-    "ritual_set_14QDragMoveEvent6m_rect": ["nothing", "address", "address"]
+    "ritual_set_14QDragMoveEvent6m_rect": ["nothing", "address", "address"],
+    "ritual_meta_type_QDragMoveEvent": ["address"]
   }
 }

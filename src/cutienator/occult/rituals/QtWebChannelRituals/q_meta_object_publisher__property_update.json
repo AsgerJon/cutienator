@@ -20,6 +20,7 @@
     ],
     "ritual_set_20QMetaObjectPublisher14PropertyUpdate15plainProperties": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QMetaObjectPublisher_PropertyUpdate": ["address"]
   }
 }

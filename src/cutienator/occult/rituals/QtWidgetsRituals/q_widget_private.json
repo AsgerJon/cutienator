@@ -764,6 +764,8 @@
     ],
     "ritual_set_14QWidgetPrivate26inheritStyleRecursionGuard": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QWidgetPrivate": ["address"],
+    "ritual_method_list_QWidgetPrivate": ["address"]
   }
 }

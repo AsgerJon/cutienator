@@ -25,6 +25,7 @@
     ],
     "ritual_ZN25QGraphicsGridLayoutEngineD1Ev": ["nothing", "address"],
     "ritual_ZN25QGraphicsGridLayoutEngineC1Ev": ["address"],
-    "ritual_ZN25QGraphicsGridLayoutEngineC1ERKS_": ["address", "address"]
+    "ritual_ZN25QGraphicsGridLayoutEngineC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QGraphicsGridLayoutEngine": ["address"]
   }
 }

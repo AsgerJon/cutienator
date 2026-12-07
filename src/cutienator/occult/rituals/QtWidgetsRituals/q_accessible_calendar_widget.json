@@ -34,6 +34,7 @@
     ],
     "ritual_own_ZNK25QAccessibleCalendarWidget5childEi": [
       "address", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QAccessibleCalendarWidget": ["address"]
   }
 }

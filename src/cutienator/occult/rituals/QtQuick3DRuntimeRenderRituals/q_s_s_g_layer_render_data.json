@@ -575,6 +575,7 @@
     ],
     "ritual_set_19QSSGLayerRenderData16savedRenderState": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGLayerRenderData": ["address"]
   }
 }

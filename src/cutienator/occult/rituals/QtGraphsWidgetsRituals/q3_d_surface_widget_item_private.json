@@ -15,6 +15,10 @@
     "ritual_ZNK27Q3DSurfaceWidgetItemPrivate6q_funcEv": [
       "address", "address"
     ],
-    "ritual_ZN27Q3DSurfaceWidgetItemPrivateC1Ev": ["address"]
+    "ritual_ZN27Q3DSurfaceWidgetItemPrivateC1Ev": ["address"],
+    "ritual_take_Q3DSurfaceWidgetItemPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_Q3DSurfaceWidgetItemPrivate": ["address"]
   }
 }

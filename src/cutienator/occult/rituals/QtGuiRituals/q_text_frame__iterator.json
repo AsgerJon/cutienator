@@ -37,6 +37,7 @@
     "ritual_get_10QTextFrame8iterator2cf": ["address", "address"],
     "ritual_set_10QTextFrame8iterator2cf": ["nothing", "address", "address"],
     "ritual_get_10QTextFrame8iterator2cb": ["int", "address"],
-    "ritual_set_10QTextFrame8iterator2cb": ["nothing", "address", "int"]
+    "ritual_set_10QTextFrame8iterator2cb": ["nothing", "address", "int"],
+    "ritual_meta_type_QTextFrame_iterator": ["address"]
   }
 }

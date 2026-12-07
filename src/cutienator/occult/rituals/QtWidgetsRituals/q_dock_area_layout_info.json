@@ -134,6 +134,7 @@
     ],
     "ritual_ZN19QDockAreaLayoutInfo7moveTabEii": [
       "nothing", "address", "int", "int"
-    ]
+    ],
+    "ritual_meta_type_QDockAreaLayoutInfo": ["address"]
   }
 }

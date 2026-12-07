@@ -40,6 +40,7 @@
     "ritual_ZNK23QCanUniqueIdDescription6endianEv": ["int", "address"],
     "ritual_ZN23QCanUniqueIdDescription9setEndianEN8QSysInfo6EndianE": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QCanUniqueIdDescription": ["address"]
   }
 }

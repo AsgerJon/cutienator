@@ -123,6 +123,7 @@
     ],
     "ritual_set_19QGeoMapItemGeometry14screenIndices_": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QGeoMapItemGeometry": ["address"]
   }
 }

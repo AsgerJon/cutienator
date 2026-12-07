@@ -47,6 +47,7 @@
     "ritual_set_11QLottieRect10m_position": ["nothing", "address", "address"],
     "ritual_own_ZNK11QLottieRect6renderER15QLottieRenderer": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QLottieRect": ["address"]
   }
 }

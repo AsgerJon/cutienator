@@ -681,10 +681,15 @@ class QQmlProxyMetaObject(QDynamicMetaObjectData):
     #  int QQmlProxyMetaObject::metaCall(QObject *o, QMetaObject::Call _c,
     #      int _id, void **_a)
     _a = self._memoryOf(_a, ctypes.c_void_p, True)
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZN19QQmlProxyMetaObject8metaCallEP7QObjectN11QMetaObject4Ca'
-        'llEiPPv',
-        self._addressOf(o, 'QObject'), _c.value, _id, _a[0],
+        'llEiPPv')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN19QQmlProxyMetaObject8metaCallEP7QObjectN11QMetaObj'
+          'ect4CallEiPPv')
+    return self.uglySide.call(
+        ritual, self._addressOf(o, 'QObject'), _c.value, _id, _a[0],
     )
 
   @overload(QObject)

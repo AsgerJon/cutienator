@@ -59,6 +59,8 @@
     "ritual_get_18QQuickStatePrivate5group": ["address", "address"],
     "ritual_set_18QQuickStatePrivate5group": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QQuickStatePrivate": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QQuickStatePrivate": ["address"]
   }
 }

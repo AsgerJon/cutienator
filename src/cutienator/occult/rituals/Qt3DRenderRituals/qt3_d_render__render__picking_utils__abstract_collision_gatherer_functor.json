@@ -53,6 +53,9 @@
     ],
     "ritual_cute_collision_hit_list_sorted": [
       "address", "address", "long long"
+    ],
+    "ritual_meta_type_Qt3DRender_Render_PickingUtils_AbstractCollisionGathererFunctor": [
+      "address"
     ]
   }
 }

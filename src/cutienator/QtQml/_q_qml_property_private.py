@@ -132,6 +132,9 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
   - Each name of Qt's QQmlPropertyPrivate that has no cute function yet,
     'create', 'effectiveContext', 'resetValueProperty', 'restore', holds a
     function that raises 'NotImplementedError', and its docstring says why.
+  - Qt's QQmlPropertyPrivate has static functions beside functions of the
+    object at 'encodedIndex'. Through an object, as in C++, a call only a
+    static function takes is handed to it, through the class.
   """
 
   #  The enums Qt writes inside QQmlPropertyPrivate, each a class in here as
@@ -1561,6 +1564,21 @@ class QQmlPropertyPrivate(CuteMixin, metaclass=MetaCute):
     )
     from . import QQmlPropertyIndex
     return QQmlPropertyIndex._cuteOwning(address)
+
+  @overload(QQmlPropertyData, QQmlPropertyData)
+  def encodedIndex(
+      self,
+      *args: object,
+      **kwargs: object,
+  ) -> QQmlPropertyIndex:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'QQmlPropertyPrivate.encodedIndex(...)', which calls Qt's 'static
+    QQmlPropertyIndex QQmlPropertyPrivate::encodedIndex(const
+    QQmlPropertyData &core, const QQmlPropertyData &valueTypeData)'.
+    """
+    return QQmlPropertyPrivate.encodedIndex(*args, **kwargs)
 
   def isValueType(self) -> bool:
     """

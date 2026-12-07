@@ -26,6 +26,7 @@
     "ritual_get_16QSGBatchRenderer9ClipState10stencilRef": ["int", "address"],
     "ritual_set_16QSGBatchRenderer9ClipState10stencilRef": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QSGBatchRenderer_ClipState": ["address"]
   }
 }

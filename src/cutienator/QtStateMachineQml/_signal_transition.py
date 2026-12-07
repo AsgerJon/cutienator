@@ -25,12 +25,11 @@ from ..QtQml import QQmlParserStatus
 from ..QtStateMachine import QSignalTransition
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
-  from ..QtCore import QEvent, QMetaObject
+  from ..QtCore import QBindable, QEvent, QMetaObject
   from ..QtQml import QJSValue, QQmlScriptString
   from ..QtStateMachine import QState
-  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -147,7 +146,8 @@ class SignalTransition(QSignalTransition, QQmlParserStatus):
     #  QString SignalTransition::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtStateMachineQml', 'ritual_ZN16SignalTransition2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def _qt_property_m_signal_offset() -> int:
@@ -160,7 +160,8 @@ class SignalTransition(QSignalTransition, QQmlParserStatus):
     #  size_t SignalTransition::_qt_property_m_signal_offset()
     return Rituals.callFrom(
         'QtStateMachineQml',
-        'ritual_ZN16SignalTransition28_qt_property_m_signal_offsetEv')
+        'ritual_ZN16SignalTransition28_qt_property_m_signal_offsetEv',
+    )
 
   @staticmethod
   def _qt_property_m_guard_offset() -> int:
@@ -173,7 +174,8 @@ class SignalTransition(QSignalTransition, QQmlParserStatus):
     #  size_t SignalTransition::_qt_property_m_guard_offset()
     return Rituals.callFrom(
         'QtStateMachineQml',
-        'ritual_ZN16SignalTransition27_qt_property_m_guard_offsetEv')
+        'ritual_ZN16SignalTransition27_qt_property_m_guard_offsetEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -347,7 +349,8 @@ class SignalTransition(QSignalTransition, QQmlParserStatus):
     #  SignalTransition::SignalTransition(QState *parent)
     self._noteCreation(SignalTransition, lambda: Rituals.callFrom(
         'QtStateMachineQml', 'ritual_ZN16SignalTransitionC1EP6QState',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

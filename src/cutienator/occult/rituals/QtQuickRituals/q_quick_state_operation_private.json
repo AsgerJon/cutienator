@@ -17,6 +17,10 @@
     ],
     "ritual_set_27QQuickStateOperationPrivate7m_state": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QQuickStateOperationPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QQuickStateOperationPrivate": ["address"]
   }
 }

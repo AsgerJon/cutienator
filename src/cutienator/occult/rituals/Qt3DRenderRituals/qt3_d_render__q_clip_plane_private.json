@@ -26,6 +26,7 @@
     ],
     "ritual_set_10Qt3DRender17QClipPlanePrivate10m_distance": [
       "nothing", "address", "float"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_QClipPlanePrivate": ["address"]
   }
 }

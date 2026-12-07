@@ -737,3 +737,39 @@ void ritual_list_drop_QVirtualKeyboardInputEngine__PatternRecognitionMode(
     QList<QVirtualKeyboardInputEngine::PatternRecognitionMode> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QList<QVirtualKeyboardInputEngine::InputMode>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QVirtualKeyboardInputEngine__InputMode() {
+  return new QMetaType(QMetaType::fromType<QList<QVirtualKeyboardInputEngine::InputMode>>());
+}
+
+//  the QMetaSequence of QList<QVirtualKeyboardInputEngine::InputMode>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QVirtualKeyboardInputEngine__InputMode() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QVirtualKeyboardInputEngine::InputMode>>());
+}
+
+//  the QMetaType of
+//      QList<QVirtualKeyboardInputEngine::PatternRecognitionMode>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QVirtualKeyboardInputEngine__PatternRecognitionMode() {
+  return new QMetaType(QMetaType::fromType<QList<QVirtualKeyboardInputEngine::PatternRecognitionMode>>());
+}
+
+//  the QMetaSequence of
+//      QList<QVirtualKeyboardInputEngine::PatternRecognitionMode>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QVirtualKeyboardInputEngine__PatternRecognitionMode() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QVirtualKeyboardInputEngine::PatternRecognitionMode>>());
+}

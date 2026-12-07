@@ -242,3 +242,19 @@ QUtiMimeConverter *ritual_ZN17QUtiMimeConverterC1E6QFlagsINS_16HandlerScopeFlagE
 }
 
 #endif  // defined(Q_OS_DARWIN)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if defined(Q_OS_DARWIN)
+
+//  the QMetaType of QUtiMimeConverter, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QUtiMimeConverter() {
+  return new QMetaType(QMetaType::fromType<QUtiMimeConverter>());
+}
+
+#endif  // defined(Q_OS_DARWIN)

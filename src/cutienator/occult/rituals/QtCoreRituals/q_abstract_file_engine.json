@@ -197,6 +197,10 @@
     ],
     "ritual_own_ZNK19QAbstractFileEngine8fileTimeEN11QFileDevice8FileTimeE": [
       "address", "address", "int"
-    ]
+    ],
+    "ritual_own_ZN19QAbstractFileEngine5writeEPKcx": [
+      "long long", "address", "chars", "long long"
+    ],
+    "ritual_meta_type_QAbstractFileEngine": ["address"]
   }
 }

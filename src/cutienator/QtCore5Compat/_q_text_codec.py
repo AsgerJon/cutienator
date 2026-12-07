@@ -17,7 +17,7 @@ from ..occult import Rituals
 from ..QtCore import QHash, QList, QStringConverterBase
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QByteArray, QChar
   from . import QTextDecoder, QTextEncoder
@@ -49,8 +49,8 @@ class QTextCodec(QStringConverterBase):
   'availableCodecs', 'availableMibs', 'codecForLocale', 'setCodecForLocale',
   'codecForTr', 'codecForHtml', 'codecForUtfText', 'canEncode', 'toUnicode',
   'fromUnicode', 'makeDecoder', 'makeEncoder', 'name', 'aliases', 'mibEnum',
-  'convertToUnicode', 'convertFromUnicode'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'convertToUnicode', 'convertFromUnicode'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,9 +66,7 @@ class QTextCodec(QStringConverterBase):
   What has no ritual
   ------------------
 
-  3 of the 32 functions Qt declares: 2 forbidden; 1 the class is abstract, so
-  C++ cannot make one, and the Cute++ class does not fill in every function
-  it leaves open.
+  2 of the 32 functions Qt declares: 2 forbidden.
 
   What to expect
   --------------
@@ -80,9 +78,12 @@ class QTextCodec(QStringConverterBase):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QTextCodec.
-  - Each name of Qt's QTextCodec that has no cute function yet, '__init__',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+  - A class of a program built on QTextCodec writes a function of
+    '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -431,21 +432,6 @@ class QTextCodec(QStringConverterBase):
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QTextCodec'
 
-  #  The functions Qt calls itself that QTextCodec is the first to declare
-  #  and that cannot be handed to Python yet, each as Qt declares it. A class
-  #  of a program that writes one of them anew is refused, since Qt would
-  #  never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'convertToUnicode': (
-          'QString QTextCodec::convertToUnicode(const char *, int, '
-          'ConverterState *) const',
-      ),
-      'convertFromUnicode': (
-          'QByteArray QTextCodec::convertFromUnicode(const QChar *, int, '
-          'ConverterState *) const',
-      ),
-  }
-
   #  The functions Qt calls itself that QTextCodec is the first to declare. A
   #  class of a program built on it can write one anew, and Qt then calls
   #  that. For each name: the key C++ knows the function by, what it gives,
@@ -465,6 +451,26 @@ class QTextCodec(QStringConverterBase):
           ('_ZNK10QTextCodec7mibEnumEv',
            ('int', 'number', ''),
            ()),
+      ),
+      'convertToUnicode': (
+          ('_ZNK10QTextCodec16convertToUnicodeEPKciPN20QStringConverterBase'
+           '5StateE',
+           ('address', 'text', ''),
+           (
+               ('address', 'bytes', '1'),
+               ('int', 'length', ''),
+               ('address', 'memory', ''),
+           )),
+      ),
+      'convertFromUnicode': (
+          ('_ZNK10QTextCodec18convertFromUnicodeEPK5QChariPN20QStringConver'
+           'terBase5StateE',
+           ('address', 'value', 'QtCore:QByteArray'),
+           (
+               ('address', 'address', 'QtCore:QChar'),
+               ('int', 'number', ''),
+               ('address', 'memory', ''),
+           )),
       ),
   }
 
@@ -791,10 +797,13 @@ class QTextCodec(QStringConverterBase):
 
   @overload(bytes, int)
   @overload(bytes, NoneType)
+  @abstract
   def convertToUnicode(self, in_: bytes, state: Optional[int]) -> str:
     """
-    Calls Qt's 'QString QTextCodec::convertToUnicode(const char *in, int
-    length, ConverterState *state) const'.
+    Qt's 'QString QTextCodec::convertToUnicode(const char *in, int length,
+    ConverterState *state) const', an abstract method: a class built on
+    QTextCodec writes it, and Qt calls what it wrote. worktoy's '@abstract'
+    makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextcodec.html#convertToUnicode
 
@@ -802,13 +811,11 @@ class QTextCodec(QStringConverterBase):
     ----------
 
     in_ : bytes
-      Passed on as Qt takes them: where the bytes begin, and how many there
-      are.
+      The bytes Qt hands, a copy of all of them.
 
     state : Optional[int]
-      The address of a 'QTextCodec::ConverterState', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
+      The address Qt hands, a whole number, as a 'c_void_p' of ctypes holds
+      it. None where Qt hands no address.
 
     Returns
     -------
@@ -816,19 +823,11 @@ class QTextCodec(QStringConverterBase):
     str
       The text Qt gave back.
     """
-    #  QString QTextCodec::convertToUnicode(const char *in, int length,
-    #      ConverterState *state) const
-    return self.uglySide.call(
-        'ritual_ZNK10QTextCodec16convertToUnicodeEPKciPN20QStringConverterB'
-        'ase5StateE',
-        in_, len(in_), state,
-    )
 
   @overload(QChar, int, int)
   @overload(QChar, int, NoneType)
   @overload(NoneType, int, int)
   @overload(NoneType, int, NoneType)
-  @abstract
   def convertFromUnicode(
       self,
       in_: Optional[QChar],
@@ -836,12 +835,22 @@ class QTextCodec(QStringConverterBase):
       state: Optional[int],
   ) -> QByteArray:
     """
-    Qt's 'QByteArray QTextCodec::convertFromUnicode(const QChar *in, int
-    length, ConverterState *state) const', an abstract method: a class built
-    on QTextCodec writes it, and Qt calls what it wrote. worktoy's
-    '@abstract' makes no object of a class that leaves it unwritten.
+    Calls Qt's 'QByteArray QTextCodec::convertFromUnicode(const QChar *in,
+    int length, ConverterState *state) const'.
 
     Qt's own words: https://doc.qt.io/qt-6/qtextcodec.html#convertFromUnicode
+
+    In Qt it is an abstract method: a class built on QTextCodec writes it,
+    and Qt calls what it wrote, in the shape of this function. It is no
+    worktoy '@abstract': 'QBig5Codec', 'QBig5hkscsCodec', 'QCP949Codec',
+    'QEucJpCodec', 'QEucKrCodec', 'QGb18030Codec', 'QIconvCodec',
+    'QIcuCodec', 'QIsciiCodec', 'QJisCodec', 'QLatin15Codec', 'QLatin1Codec',
+    'QSimpleTextCodec', 'QSjisCodec', 'QTsciiCodec', 'QUtf16Codec',
+    'QUtf32Codec', 'QUtf8Codec', 'QWindowsLocalCodec', 'QGb2312Codec' and
+    'QGbkCodec', built on QTextCodec, write it anew taking other signatures,
+    or none, which that would leave abstract. So a class of a program leaving
+    it unwritten is made, and its C++ object answers Qt with what the type of
+    the answer is made of from nothing.
 
     Parameters
     ----------
@@ -863,7 +872,29 @@ class QTextCodec(QStringConverterBase):
 
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QTextCodec, as
+      'super().convertFromUnicode(in_, length, state)': Qt has no
+      'convertFromUnicode' of its own to run.
     """
+    #  QByteArray QTextCodec::convertFromUnicode(const QChar *in, int length,
+    #      ConverterState *state) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QTextCodec has no 'convertFromUnicode' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    address = self.uglySide.call(
+        'ritual_ZNK10QTextCodec18convertFromUnicodeEPK5QChariPN20QStringCon'
+        'verterBase5StateE',
+        self._addressOf(in_), length, state,
+    )
+    from ..QtCore import QByteArray
+    return QByteArray._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -881,18 +912,18 @@ class QTextCodec(QStringConverterBase):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QTextCodec::QTextCodec()': the class is abstract, so C++ cannot
-    make one, and the Cute++ class does not fill in every function it leaves
-    open.
+    Notes what was given, for Qt's 'QTextCodec::QTextCodec()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qtextcodec.html#QTextCodec
     """
-    raise NotImplementedError(
-        "'QTextCodec.__init__' has no cute function yet. Qt's "
-        "'QTextCodec::QTextCodec()': the class is abstract, so C++ cannot "
-        "make one, and the Cute++ class does not fill in every function it "
-        "leaves open.")
+    #  QTextCodec::QTextCodec()
+    self._noteCreation(QTextCodec, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN10QTextCodecC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

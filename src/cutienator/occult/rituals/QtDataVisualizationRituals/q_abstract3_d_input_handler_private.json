@@ -53,6 +53,7 @@
     ],
     "ritual_set_30QAbstract3DInputHandlerPrivate18m_isDefaultHandler": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QAbstract3DInputHandlerPrivate": ["address"]
   }
 }

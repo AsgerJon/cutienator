@@ -17,6 +17,7 @@
     ],
     "ritual_set_22QColumnViewGripPrivate17originalXLocation": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QColumnViewGripPrivate": ["address"]
   }
 }

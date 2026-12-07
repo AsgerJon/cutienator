@@ -82,3 +82,16 @@ void ritual_set_19QSSGRhiContextStats17InstancedDrawInfo13instanceCount(
     quint64 value) {
   self->instanceCount = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QSSGRhiContextStats::InstancedDrawInfo, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSSGRhiContextStats_InstancedDrawInfo() {
+  return new QMetaType(QMetaType::fromType<QSSGRhiContextStats::InstancedDrawInfo>());
+}

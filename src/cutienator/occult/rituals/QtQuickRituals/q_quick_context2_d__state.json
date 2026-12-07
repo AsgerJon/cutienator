@@ -125,6 +125,7 @@
     "ritual_get_15QQuickContext2D5State12textBaseline": ["int", "address"],
     "ritual_set_15QQuickContext2D5State12textBaseline": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QQuickContext2D_State": ["address"]
   }
 }

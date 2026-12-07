@@ -38,6 +38,9 @@
     "ritual_list_at_QQmlTypeModuleVersion": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QQmlTypeModuleVersion": ["nothing", "address"]
+    "ritual_list_drop_QQmlTypeModuleVersion": ["nothing", "address"],
+    "ritual_meta_type_QQmlTypeModuleVersion": ["address"],
+    "ritual_list_meta_type_QQmlTypeModuleVersion": ["address"],
+    "ritual_list_meta_sequence_QQmlTypeModuleVersion": ["address"]
   }
 }

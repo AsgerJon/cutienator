@@ -11,6 +11,7 @@
     "ritual_get_12QPolylineSet8vertices": ["address", "address"],
     "ritual_set_12QPolylineSet8vertices": ["nothing", "address", "address"],
     "ritual_get_12QPolylineSet7indices": ["address", "address"],
-    "ritual_set_12QPolylineSet7indices": ["nothing", "address", "address"]
+    "ritual_set_12QPolylineSet7indices": ["nothing", "address", "address"],
+    "ritual_meta_type_QPolylineSet": ["address"]
   }
 }

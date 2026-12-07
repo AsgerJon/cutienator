@@ -39,6 +39,7 @@
     "ritual_set_11QTextEngine15FontEngineCache10prevLength": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN11QTextEngine15FontEngineCacheD1Ev": ["nothing", "address"]
+    "ritual_ZN11QTextEngine15FontEngineCacheD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QTextEngine_FontEngineCache": ["address"]
   }
 }

@@ -8,6 +8,7 @@
     "ritual_ZN18QQuickThemePrivate3getEP11QQuickTheme": [
       "address", "address"
     ],
-    "ritual_ZN18QQuickThemePrivateC1Ev": ["address"]
+    "ritual_ZN18QQuickThemePrivateC1Ev": ["address"],
+    "ritual_meta_type_QQuickThemePrivate": ["address"]
   }
 }

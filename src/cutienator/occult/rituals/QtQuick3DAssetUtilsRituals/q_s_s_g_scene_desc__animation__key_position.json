@@ -41,6 +41,7 @@
     ],
     "ritual_set_13QSSGSceneDesc9Animation11KeyPosition4flag": [
       "nothing", "address", "unsigned short"
-    ]
+    ],
+    "ritual_meta_type_QSSGSceneDesc_Animation_KeyPosition": ["address"]
   }
 }

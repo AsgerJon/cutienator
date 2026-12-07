@@ -31,6 +31,9 @@
     "ritual_list_at_QPainterPath__Element": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QPainterPath__Element": ["nothing", "address"]
+    "ritual_list_drop_QPainterPath__Element": ["nothing", "address"],
+    "ritual_meta_type_QPainterPath_Element": ["address"],
+    "ritual_list_meta_type_QPainterPath__Element": ["address"],
+    "ritual_list_meta_sequence_QPainterPath__Element": ["address"]
   }
 }

@@ -26,6 +26,7 @@
     "ritual_get_15SymbolsResolver16m_libLoggingName": ["chars", "address"],
     "ritual_set_15SymbolsResolver16m_libLoggingName": [
       "nothing", "address", "chars"
-    ]
+    ],
+    "ritual_meta_type_SymbolsResolver": ["address"]
   }
 }

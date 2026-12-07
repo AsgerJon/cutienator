@@ -21,6 +21,8 @@
     ],
     "ritual_take_QQmlDebugStatesDelegate": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_ZN23QQmlDebugStatesDelegateC1Ev": ["address"],
+    "ritual_meta_type_QQmlDebugStatesDelegate": ["address"]
   }
 }

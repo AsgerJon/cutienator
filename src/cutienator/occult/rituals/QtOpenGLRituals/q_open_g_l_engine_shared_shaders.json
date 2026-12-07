@@ -42,6 +42,8 @@
     ],
     "ritual_ZN26QOpenGLEngineSharedShaders14snippetNameStrENS_11SnippetNameE": [
       "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QOpenGLEngineSharedShaders": ["address"],
+    "ritual_method_list_QOpenGLEngineSharedShaders": ["address"]
   }
 }

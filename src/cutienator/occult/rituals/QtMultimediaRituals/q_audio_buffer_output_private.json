@@ -20,6 +20,10 @@
     ],
     "ritual_set_25QAudioBufferOutputPrivate11mediaPlayer": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QAudioBufferOutputPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QAudioBufferOutputPrivate": ["address"]
   }
 }

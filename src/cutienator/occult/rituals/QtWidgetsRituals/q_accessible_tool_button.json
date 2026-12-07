@@ -40,6 +40,7 @@
     ],
     "ritual_own_ZNK21QAccessibleToolButton11actionNamesEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QAccessibleToolButton": ["address"]
   }
 }

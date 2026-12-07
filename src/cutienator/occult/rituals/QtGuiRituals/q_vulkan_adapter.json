@@ -16,6 +16,7 @@
     "ritual_get_14QVulkanAdapter11adapterInfo": ["address", "address"],
     "ritual_set_14QVulkanAdapter11adapterInfo": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QVulkanAdapter": ["address"]
   }
 }

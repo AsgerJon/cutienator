@@ -16,6 +16,9 @@
     ],
     "ritual_own_ZN18qdesigner_internal24NewFormWidgetFormBuilder19createCustomWidgetsEP16DomCustomWidgets": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_qdesigner_internal_NewFormWidgetFormBuilder": [
+      "address"
     ]
   }
 }

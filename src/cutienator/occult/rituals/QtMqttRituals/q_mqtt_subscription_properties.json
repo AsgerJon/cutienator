@@ -26,6 +26,7 @@
     "ritual_ZNK27QMqttSubscriptionProperties7noLocalEv": ["bool", "address"],
     "ritual_ZN27QMqttSubscriptionProperties10setNoLocalEb": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QMqttSubscriptionProperties": ["address"]
   }
 }

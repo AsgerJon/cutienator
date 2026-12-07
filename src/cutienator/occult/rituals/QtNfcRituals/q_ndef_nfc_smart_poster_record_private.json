@@ -50,6 +50,7 @@
     ],
     "ritual_set_32QNdefNfcSmartPosterRecordPrivate6m_type": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QNdefNfcSmartPosterRecordPrivate": ["address"]
   }
 }

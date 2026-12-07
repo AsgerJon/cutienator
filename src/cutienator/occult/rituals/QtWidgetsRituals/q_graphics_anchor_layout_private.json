@@ -128,6 +128,7 @@
     ],
     "ritual_ZN28QGraphicsAnchorLayoutPrivate14solvePreferredERK5QListIP18QSimplexConstraintERKS0_IPN22QtGraphicsAnchorLayout10AnchorDataEE": [
       "bool", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QGraphicsAnchorLayoutPrivate": ["address"]
   }
 }

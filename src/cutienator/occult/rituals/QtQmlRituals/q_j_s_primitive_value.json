@@ -144,6 +144,7 @@
     ],
     "ritual_cute_operate_on_integers_DivOperators_bool_bool": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QJSPrimitiveValue": ["address"]
   }
 }

@@ -711,3 +711,35 @@ QHttpHeaders *ritual_cute_http_headers_from_pairs(
         flat->at(index), flat->at(index + 1)));
   return new QHttpHeaders(QHttpHeaders::fromListOfPairs(pairs));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QHttpHeaders, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QHttpHeaders() {
+  return new QMetaType(QMetaType::fromType<QHttpHeaders>());
+}
+
+//  the meta-object moc wrote for QHttpHeaders, which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QHttpHeaders() {
+  return &QHttpHeaders::staticMetaObject;
+}
+
+//  the QMetaType of QList<QHttpHeaders::WellKnownHeader>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QHttpHeaders__WellKnownHeader() {
+  return new QMetaType(QMetaType::fromType<QList<QHttpHeaders::WellKnownHeader>>());
+}
+
+//  the QMetaSequence of QList<QHttpHeaders::WellKnownHeader>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QHttpHeaders__WellKnownHeader() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QHttpHeaders::WellKnownHeader>>());
+}

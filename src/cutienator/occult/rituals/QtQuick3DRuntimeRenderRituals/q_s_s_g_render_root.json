@@ -49,6 +49,7 @@
     ],
     "ritual_drop_QSSGRenderRoot__ssp_QSSGGlobalRenderNodeData": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGRenderRoot": ["address"]
   }
 }

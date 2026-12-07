@@ -24,7 +24,7 @@ from ..QtCore import QList
 from . import QRhiResource
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from . import QRhiImplementation, QRhiShaderResourceBinding
 else:

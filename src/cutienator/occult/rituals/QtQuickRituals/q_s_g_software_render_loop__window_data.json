@@ -23,6 +23,7 @@
     ],
     "ritual_set_21QSGSoftwareRenderLoop10WindowData8grabOnly": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QSGSoftwareRenderLoop_WindowData": ["address"]
   }
 }

@@ -32,6 +32,7 @@
     ],
     "ritual_set_22QGeoCameraTilesPrivate16ClippedFootprint5right": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QGeoCameraTilesPrivate_ClippedFootprint": ["address"]
   }
 }

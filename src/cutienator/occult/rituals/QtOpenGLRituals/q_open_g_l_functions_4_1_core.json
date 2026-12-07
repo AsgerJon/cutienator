@@ -1472,6 +1472,7 @@
     ],
     "ritual_set_25QOpenGLFunctions_4_1_Core10d_4_1_Core": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpenGLFunctions_4_1_Core": ["address"]
   }
 }

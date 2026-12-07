@@ -182,6 +182,7 @@
     "ritual_get_16QComboBoxPrivate11hidingPopup": ["bool", "address"],
     "ritual_set_16QComboBoxPrivate11hidingPopup": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QComboBoxPrivate": ["address"]
   }
 }

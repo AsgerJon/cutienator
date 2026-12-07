@@ -21,6 +21,7 @@
     "ritual_set_14QXmlAttributes9Attribute5value": [
       "nothing", "address", "text"
     ],
-    "ritual_ZN14QXmlAttributes9AttributeD1Ev": ["nothing", "address"]
+    "ritual_ZN14QXmlAttributes9AttributeD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QXmlAttributes_Attribute": ["address"]
   }
 }

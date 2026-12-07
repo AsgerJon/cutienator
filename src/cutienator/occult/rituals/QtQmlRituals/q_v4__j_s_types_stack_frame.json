@@ -72,6 +72,7 @@
     ],
     "ritual_ZN3QV417JSTypesStackFrameD1Ev": ["nothing", "address"],
     "ritual_ZN3QV417JSTypesStackFrameC1Ev": ["address"],
-    "ritual_ZN3QV417JSTypesStackFrameC1ERKS0_": ["address", "address"]
+    "ritual_ZN3QV417JSTypesStackFrameC1ERKS0_": ["address", "address"],
+    "ritual_meta_type_QV4_JSTypesStackFrame": ["address"]
   }
 }

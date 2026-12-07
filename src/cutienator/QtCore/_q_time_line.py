@@ -21,10 +21,9 @@ from ..occult import Rituals
 from . import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
-  from . import QEasingCurve, QMetaObject, QTimerEvent
-  from . import QBindable
+  from . import QBindable, QEasingCurve, QMetaObject, QTimerEvent
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -158,8 +157,9 @@ class QTimeLine(QObject):
     """
     #  QString QTimeLine::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QTimeLine2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtCore', 'ritual_ZN9QTimeLine2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -597,8 +597,9 @@ class QTimeLine(QObject):
     """
     #  QTimeLine::QTimeLine(int duration, QObject *parent)
     self._noteCreation(QTimeLine, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN9QTimeLineC1EiP7QObject', duration,
-        self._addressOf(parent, 'QObject')))
+        'QtCore', 'ritual_ZN9QTimeLineC1EiP7QObject',
+        duration, self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

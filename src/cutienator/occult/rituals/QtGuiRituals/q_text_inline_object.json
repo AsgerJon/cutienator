@@ -32,6 +32,7 @@
     "ritual_get_17QTextInlineObject3itm": ["int", "address"],
     "ritual_set_17QTextInlineObject3itm": ["nothing", "address", "int"],
     "ritual_get_17QTextInlineObject3eng": ["address", "address"],
-    "ritual_set_17QTextInlineObject3eng": ["nothing", "address", "address"]
+    "ritual_set_17QTextInlineObject3eng": ["nothing", "address", "address"],
+    "ritual_meta_type_QTextInlineObject": ["address"]
   }
 }

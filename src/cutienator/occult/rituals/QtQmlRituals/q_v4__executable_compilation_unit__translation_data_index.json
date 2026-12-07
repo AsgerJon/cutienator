@@ -25,6 +25,9 @@
     ],
     "ritual_set_3QV425ExecutableCompilationUnit20TranslationDataIndex4byId": [
       "nothing", "address", "bool"
+    ],
+    "ritual_meta_type_QV4_ExecutableCompilationUnit_TranslationDataIndex": [
+      "address"
     ]
   }
 }

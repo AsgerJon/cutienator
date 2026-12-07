@@ -11,6 +11,11 @@
     ],
     "ritual_ZNK30QGeoRouteParserOsrmV5Extension13updateSegmentER16QGeoRouteSegmentRK11QJsonObjectS4_": [
       "nothing", "address", "address", "address", "address"
-    ]
+    ],
+    "ritual_ZN30QGeoRouteParserOsrmV5ExtensionC1Ev": ["address"],
+    "ritual_take_QGeoRouteParserOsrmV5Extension": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QGeoRouteParserOsrmV5Extension": ["address"]
   }
 }

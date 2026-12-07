@@ -68,3 +68,17 @@ void ritual_set_10Qt3DRender10RayCasting25QRayCastingServicePrivate5Query3ray(
     const Qt3DRender::RayCasting::QRay3D *value) {
   self->ray = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of
+//      Qt3DRender::RayCasting::QRayCastingServicePrivate::Query, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_Qt3DRender_RayCasting_QRayCastingServicePrivate_Query() {
+  return new QMetaType(QMetaType::fromType<Qt3DRender::RayCasting::QRayCastingServicePrivate::Query>());
+}

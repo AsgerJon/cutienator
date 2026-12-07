@@ -25,11 +25,10 @@ from ..occult import Rituals
 from . import QmlSensorReading
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QBindable, QMetaObject
   from ..QtSensors import QProximitySensor, QSensorReading
-  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -154,7 +153,8 @@ class QmlProximitySensorReading(QmlSensorReading):
     #      int n)
     return Rituals.callFrom(
         'QtSensorsQuick', 'ritual_ZN25QmlProximitySensorReading2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def _qt_property_m_near_offset() -> int:
@@ -168,7 +168,8 @@ class QmlProximitySensorReading(QmlSensorReading):
     #  size_t QmlProximitySensorReading::_qt_property_m_near_offset()
     return Rituals.callFrom(
         'QtSensorsQuick',
-        'ritual_ZN25QmlProximitySensorReading26_qt_property_m_near_offsetEv')
+        'ritual_ZN25QmlProximitySensorReading26_qt_property_m_near_offsetEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -328,7 +329,8 @@ class QmlProximitySensorReading(QmlSensorReading):
     self._noteCreation(QmlProximitySensorReading, lambda: Rituals.callFrom(
         'QtSensorsQuick',
         'ritual_ZN25QmlProximitySensorReadingC1EP16QProximitySensor',
-        self._addressOf(sensor)))
+        self._addressOf(sensor),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

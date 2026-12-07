@@ -19,6 +19,9 @@
     "ritual_list_add_QPageRanges__Range": ["nothing", "address", "address"],
     "ritual_list_size_QPageRanges__Range": ["long long", "address"],
     "ritual_list_at_QPageRanges__Range": ["address", "address", "long long"],
-    "ritual_list_drop_QPageRanges__Range": ["nothing", "address"]
+    "ritual_list_drop_QPageRanges__Range": ["nothing", "address"],
+    "ritual_meta_type_QPageRanges_Range": ["address"],
+    "ritual_list_meta_type_QPageRanges__Range": ["address"],
+    "ritual_list_meta_sequence_QPageRanges__Range": ["address"]
   }
 }

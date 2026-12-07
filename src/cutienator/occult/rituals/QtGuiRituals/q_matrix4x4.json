@@ -195,6 +195,9 @@
     "ritual_ZN10QMatrix4x44dataEv": ["address", "address"],
     "ritual_ZN10QMatrix4x4C1ERKS_": ["address", "address"],
     "ritual_get_10QMatrix4x48flagBits": ["int", "address"],
-    "ritual_set_10QMatrix4x48flagBits": ["nothing", "address", "int"]
+    "ritual_set_10QMatrix4x48flagBits": ["nothing", "address", "int"],
+    "ritual_meta_type_QMatrix4x4": ["address"],
+    "ritual_list_meta_type_QMatrix4x4": ["address"],
+    "ritual_list_meta_sequence_QMatrix4x4": ["address"]
   }
 }

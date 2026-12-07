@@ -77,6 +77,8 @@
     "ritual_list_add_QQmlFilterBase_ptr": ["nothing", "address", "address"],
     "ritual_list_size_QQmlFilterBase_ptr": ["long long", "address"],
     "ritual_list_at_QQmlFilterBase_ptr": ["address", "address", "long long"],
-    "ritual_list_drop_QQmlFilterBase_ptr": ["nothing", "address"]
+    "ritual_list_drop_QQmlFilterBase_ptr": ["nothing", "address"],
+    "ritual_list_meta_type_QQmlFilterBase_ptr": ["address"],
+    "ritual_list_meta_sequence_QQmlFilterBase_ptr": ["address"]
   }
 }

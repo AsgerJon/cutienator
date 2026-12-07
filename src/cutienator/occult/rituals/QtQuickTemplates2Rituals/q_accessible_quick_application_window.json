@@ -31,6 +31,7 @@
     ],
     "ritual_drop_QAccessibleQuickApplicationWindow__QList_QAccessible_Attribute": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QAccessibleQuickApplicationWindow": ["address"]
   }
 }

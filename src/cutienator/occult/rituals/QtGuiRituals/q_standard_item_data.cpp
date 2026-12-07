@@ -131,3 +131,35 @@ void ritual_list_drop_QStandardItemData(QList<QStandardItemData> *self) {
 
 #endif  // QT_CONFIG(standarditemmodel)
 #endif  // QT_CONFIG(standarditemmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(standarditemmodel)
+#if QT_CONFIG(standarditemmodel)
+
+//  the QMetaType of QStandardItemData, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QStandardItemData() {
+  return new QMetaType(QMetaType::fromType<QStandardItemData>());
+}
+
+//  the QMetaType of QList<QStandardItemData>, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QStandardItemData() {
+  return new QMetaType(QMetaType::fromType<QList<QStandardItemData>>());
+}
+
+//  the QMetaSequence of QList<QStandardItemData>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QStandardItemData() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QStandardItemData>>());
+}
+
+#endif  // QT_CONFIG(standarditemmodel)
+#endif  // QT_CONFIG(standarditemmodel)

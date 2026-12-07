@@ -13,6 +13,7 @@
     ],
     "ritual_ZN6QQmlJS3AST10BoundNamesD1Ev": ["nothing", "address"],
     "ritual_ZN6QQmlJS3AST10BoundNamesC1Ev": ["address"],
-    "ritual_ZN6QQmlJS3AST10BoundNamesC1ERKS1_": ["address", "address"]
+    "ritual_ZN6QQmlJS3AST10BoundNamesC1ERKS1_": ["address", "address"],
+    "ritual_meta_type_QQmlJS_AST_BoundNames": ["address"]
   }
 }

@@ -94,3 +94,16 @@ QV4::Heap::InternalClass *ritual_ZN3QV423MemberGeneratorFunction20defaultInterna
     QV4::EngineBase *e) {
   return QV4::MemberGeneratorFunction::defaultInternalClass(e);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QV4::MemberGeneratorFunction, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QV4_MemberGeneratorFunction() {
+  return new QMetaType(QMetaType::fromType<QV4::MemberGeneratorFunction>());
+}

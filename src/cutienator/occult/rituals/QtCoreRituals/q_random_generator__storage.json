@@ -13,6 +13,7 @@
     "ritual_set_16QRandomGenerator7Storage5dummy": [
       "nothing", "address", "unsigned int"
     ],
-    "ritual_ZN16QRandomGenerator7StorageD1Ev": ["nothing", "address"]
+    "ritual_ZN16QRandomGenerator7StorageD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QRandomGenerator_Storage": ["address"]
   }
 }

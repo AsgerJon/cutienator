@@ -74,3 +74,22 @@ void ritual_set_21QReadWriteLockPrivate6Reader14recursionLevel(
 
 #endif  // QT_CONFIG(thread)
 #endif  // QT_CONFIG(thread)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(thread)
+#if QT_CONFIG(thread)
+
+//  the QMetaType of QReadWriteLockPrivate::Reader, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QReadWriteLockPrivate_Reader() {
+  return new QMetaType(QMetaType::fromType<QReadWriteLockPrivate::Reader>());
+}
+
+#endif  // QT_CONFIG(thread)
+#endif  // QT_CONFIG(thread)

@@ -63,8 +63,6 @@ class QEventPoint(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QEventPoint &QEventPoint::operator=(const QEventPoint &other)':
     assignment: Python binds a name and has no operator for it.
-  - Qt's 'QEventPoint::QEventPoint(QEventPoint &&other)': takes a type Python
-    has no way to hand over yet.
   - Qt's 'QEventPoint &QEventPoint::operator=(QEventPoint &&other)':
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QEventPoint::~QEventPoint()': the destructor: Python removes its
@@ -73,7 +71,9 @@ class QEventPoint(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 52 functions Qt declares: 3 not a gap.
+  4 of the 52 functions Qt declares: 3 not a gap; 1 the compiler refuses code
+  it writes itself for the class, where the file stands, and names no line of
+  the ritual.
 
   What to expect
   --------------

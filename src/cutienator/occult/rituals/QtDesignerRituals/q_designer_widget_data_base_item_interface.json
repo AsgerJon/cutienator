@@ -102,6 +102,13 @@
     "ritual_list_drop_QDesignerWidgetDataBaseItemInterface_ptr": [
       "nothing", "address"
     ],
-    "ritual_ZN36QDesignerWidgetDataBaseItemInterfaceC1Ev": ["address"]
+    "ritual_ZN36QDesignerWidgetDataBaseItemInterfaceC1Ev": ["address"],
+    "ritual_meta_type_QDesignerWidgetDataBaseItemInterface": ["address"],
+    "ritual_list_meta_type_QDesignerWidgetDataBaseItemInterface_ptr": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QDesignerWidgetDataBaseItemInterface_ptr": [
+      "address"
+    ]
   }
 }

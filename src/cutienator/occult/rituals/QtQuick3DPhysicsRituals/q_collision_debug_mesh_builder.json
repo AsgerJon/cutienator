@@ -26,6 +26,7 @@
     ],
     "ritual_set_26QCollisionDebugMeshBuilder9m_normals": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QCollisionDebugMeshBuilder": ["address"]
   }
 }

@@ -38,6 +38,13 @@
     ],
     "ritual_ZN11QQmlJSScope29QmlIRCompatibilityBindingDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QQmlJSScope_QmlIRCompatibilityBindingData": ["address"],
+    "ritual_list_meta_type_QQmlJSScope__QmlIRCompatibilityBindingData": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QQmlJSScope__QmlIRCompatibilityBindingData": [
+      "address"
     ]
   }
 }

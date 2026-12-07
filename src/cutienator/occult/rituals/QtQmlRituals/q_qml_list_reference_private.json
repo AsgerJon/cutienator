@@ -38,6 +38,7 @@
     "ritual_get_24QQmlListReferencePrivate6object": ["address", "address"],
     "ritual_set_24QQmlListReferencePrivate6object": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlListReferencePrivate": ["address"]
   }
 }

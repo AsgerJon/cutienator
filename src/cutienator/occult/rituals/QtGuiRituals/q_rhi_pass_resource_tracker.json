@@ -32,6 +32,9 @@
     "ritual_list_at_QRhiPassResourceTracker": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QRhiPassResourceTracker": ["nothing", "address"]
+    "ritual_list_drop_QRhiPassResourceTracker": ["nothing", "address"],
+    "ritual_meta_type_QRhiPassResourceTracker": ["address"],
+    "ritual_list_meta_type_QRhiPassResourceTracker": ["address"],
+    "ritual_list_meta_sequence_QRhiPassResourceTracker": ["address"]
   }
 }

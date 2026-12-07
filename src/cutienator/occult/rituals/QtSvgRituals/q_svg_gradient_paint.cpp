@@ -256,3 +256,15 @@ QSvgGradientPaint *ritual_ZN17QSvgGradientPaintC1ESt10unique_ptrI9QGradientSt14d
     QGradient *grad) {
   return new CuteQSvgGradientPaint(std::unique_ptr<QGradient>(grad));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QSvgGradientPaint, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSvgGradientPaint() {
+  return new QMetaType(QMetaType::fromType<QSvgGradientPaint>());
+}

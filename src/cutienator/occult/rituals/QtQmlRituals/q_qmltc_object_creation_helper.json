@@ -31,6 +31,7 @@
     ],
     "ritual_get_26QQmltcObjectCreationHelper8m_offset": [
       "long long", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmltcObjectCreationHelper": ["address"]
   }
 }

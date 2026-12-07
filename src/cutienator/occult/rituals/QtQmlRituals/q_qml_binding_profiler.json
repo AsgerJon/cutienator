@@ -9,6 +9,7 @@
       "address", "address", "address"
     ],
     "ritual_ZN19QQmlBindingProfilerD1Ev": ["nothing", "address"],
-    "ritual_ZN19QQmlBindingProfilerC1ERKS_": ["address", "address"]
+    "ritual_ZN19QQmlBindingProfilerC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QQmlBindingProfiler": ["address"]
   }
 }

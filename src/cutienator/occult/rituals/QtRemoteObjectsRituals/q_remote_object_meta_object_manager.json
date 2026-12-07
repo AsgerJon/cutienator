@@ -21,6 +21,7 @@
     ],
     "ritual_set_30QRemoteObjectMetaObjectManager12dynamicTypes": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QRemoteObjectMetaObjectManager": ["address"]
   }
 }

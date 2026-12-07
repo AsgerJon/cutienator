@@ -33,6 +33,7 @@
     ],
     "ritual_drop_QSSGColorAttachment__ssp_QSSGAllocateTexture": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGColorAttachment": ["address"]
   }
 }

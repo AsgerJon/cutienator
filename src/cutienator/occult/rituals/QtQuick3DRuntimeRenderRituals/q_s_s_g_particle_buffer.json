@@ -64,6 +64,7 @@
     "ritual_get_18QSSGParticleBuffer8m_bounds": ["address", "address"],
     "ritual_set_18QSSGParticleBuffer8m_bounds": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGParticleBuffer": ["address"]
   }
 }

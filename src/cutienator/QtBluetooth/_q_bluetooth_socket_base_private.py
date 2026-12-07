@@ -80,9 +80,8 @@ class QBluetoothSocketBasePrivate(QObject):
   What has no ritual
   ------------------
 
-  4 of the 29 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the Cute++ class does not fill in every function
-  it leaves open; 1 leans on 'QBluetoothSocketBasePrivate.
+  4 of the 29 functions Qt declares: 2 not a gap; 2 leans on
+  'QBluetoothSocketBasePrivate.
 
   What to expect
   --------------
@@ -101,6 +100,13 @@ class QBluetoothSocketBasePrivate(QObject):
   - Each name of Qt's QBluetoothSocketBasePrivate that has no cute function
     yet, '__init__', holds a function that raises 'NotImplementedError', and
     its docstring says why.
+  - A class of a program built on QBluetoothSocketBasePrivate writes a
+    function of '__virtual_functions__' in the shape of the cute function of
+    its name. Where Qt hands text as C has it, it is handed a 'str'; where Qt
+    hands memory, an address as a whole number, bytes as 'bytes', or memory
+    to fill as a memoryview for the call alone; a number Qt takes back
+    through its address it gives back after its result. See
+    'CuteMixin._turnHanded'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -119,21 +125,6 @@ class QBluetoothSocketBasePrivate(QObject):
   #  which Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QBluetoothSocketBasePrivate'
-
-  #  The functions Qt calls itself that QBluetoothSocketBasePrivate is the
-  #  first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'writeData': (
-          'qint64 QBluetoothSocketBasePrivate::writeData(const char *, '
-          'qint64)',
-      ),
-      'readData': (
-          'qint64 QBluetoothSocketBasePrivate::readData(char *, qint64)',
-      ),
-  }
 
   #  The functions Qt calls itself that QBluetoothSocketBasePrivate is the
   #  first to declare. A class of a program built on it can write one anew,
@@ -187,6 +178,22 @@ class QBluetoothSocketBasePrivate(QObject):
           ('_ZN27QBluetoothSocketBasePrivate5closeEv',
            ('nothing', 'nothing', ''),
            ()),
+      ),
+      'writeData': (
+          ('_ZN27QBluetoothSocketBasePrivate9writeDataEPKcx',
+           ('long long', 'number', ''),
+           (
+               ('address', 'bytes', '1'),
+               ('long long', 'length', ''),
+           )),
+      ),
+      'readData': (
+          ('_ZN27QBluetoothSocketBasePrivate8readDataEPcx',
+           ('long long', 'number', ''),
+           (
+               ('address', 'buffer', '1'),
+               ('long long', 'number', ''),
+           )),
       ),
       'bytesAvailable': (
           ('_ZNK27QBluetoothSocketBasePrivate14bytesAvailableEv',
@@ -862,15 +869,19 @@ class QBluetoothSocketBasePrivate(QObject):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QBluetoothSocketBasePrivate::QBluetoothSocketBasePrivate(QObject
-    *parent)': the class is abstract, so C++ cannot make one, and the Cute++
-    class does not fill in every function it leaves open.
+    *parent)': leans on
+    'QBluetoothSocketBasePrivate::qt_metacall(QMetaObject::Call, int,
+    void**)', which Qt's source does not mark for use from outside Qt and has
+    no code for that could be taken.
     """
     raise NotImplementedError(
         "'QBluetoothSocketBasePrivate.__init__' has no cute function yet. "
         "Qt's "
         "'QBluetoothSocketBasePrivate::QBluetoothSocketBasePrivate(QObject "
-        "*parent)': the class is abstract, so C++ cannot make one, and the "
-        "Cute++ class does not fill in every function it leaves open.")
+        "*parent)': leans on "
+        "'QBluetoothSocketBasePrivate::qt_metacall(QMetaObject::Call, int, "
+        "void**)', which Qt's source does not mark for use from outside Qt "
+        "and has no code for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -938,10 +949,14 @@ class QBluetoothSocketBasePrivate(QObject):
     """
 
   @overload(bytes)
+  @abstract
   def writeData(self, data: bytes) -> int:
     """
-    Calls Qt's 'qint64 QBluetoothSocketBasePrivate::writeData(const char
-    *data, qint64 maxSize)'.
+    Qt's 'qint64 QBluetoothSocketBasePrivate::writeData(const char *data,
+    qint64 maxSize)', an abstract method: a class built on
+    QBluetoothSocketBasePrivate writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qbluetoothsocketbaseprivate.html#writeData
@@ -950,19 +965,12 @@ class QBluetoothSocketBasePrivate(QObject):
     ----------
 
     data : bytes
-      Passed on as Qt takes them: where the bytes begin, and how many there
-      are.
+      The bytes Qt hands, a copy of all of them.
     """
-    #  qint64 QBluetoothSocketBasePrivate::writeData(const char *data, qint64
-    #      maxSize)
-    return self.uglySide.call(
-        'ritual_ZN27QBluetoothSocketBasePrivate9writeDataEPKcx',
-        data, len(data),
-    )
 
   @overload(object, int)
   @abstract
-  def readData(self, data: object, maxSize: int) -> int:
+  def readData(self, data: Optional[memoryview], maxSize: int) -> int:
     """
     Qt's 'qint64 QBluetoothSocketBasePrivate::readData(char *data, qint64
     maxSize)', an abstract method: a class built on
@@ -976,15 +984,16 @@ class QBluetoothSocketBasePrivate(QObject):
     Parameters
     ----------
 
-    data : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+    data : Optional[memoryview]
+      The memory Qt lends to be filled: a writable memoryview of as many
+      bytes as 'maxSize' says, as 'data[:3] = b"abc"' fills it. What it holds
+      is written into Qt's memory as the method returns, and the view is
+      released: kept after the call it raises 'ValueError', and a view made
+      of it and kept, as 'data[2:]', has the call refused with 'BufferError'.
+      None where Qt hands no memory.
 
     maxSize : int
-      Passed on as it is.
+      How many bytes 'data' holds.
     """
 
   @overload(QBluetoothAddress, int, QIODeviceBase.OpenMode)

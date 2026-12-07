@@ -108,6 +108,9 @@ class QMenu(QWidget):
   - Qt tells when it has removed the C++ QMenu. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
+  - Qt's QMenu has static functions beside functions of the object at 'exec'.
+    Through an object, as in C++, a call only a static function takes is
+    handed to it, through the class.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1376,6 +1379,22 @@ class QMenu(QWidget):
     )
     from ..QtGui import QAction
     return QAction._cuteAt(address)
+
+  @overload(QList[QAction], QPoint)
+  @overload(QList[QAction], QPoint, QAction)
+  @overload(QList[QAction], QPoint, NoneType)
+  @overload(QList[QAction], QPoint, QAction, QWidget)
+  @overload(QList[QAction], QPoint, QAction, NoneType)
+  @overload(QList[QAction], QPoint, NoneType, QWidget)
+  @overload(QList[QAction], QPoint, NoneType, NoneType)
+  def exec(self, *args: object, **kwargs: object) -> Optional[QAction]:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QMenu.exec(...)', which calls Qt's
+    'static QAction *QMenu::exec(const QList<QAction *> &actions, const
+    QPoint &pos, QAction *at, QWidget *parent)'.
+    """
+    return QMenu.exec(*args, **kwargs)
 
   def platformMenu(self) -> Optional[QPlatformMenu]:
     """

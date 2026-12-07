@@ -95,6 +95,7 @@
     "ritual_cute_texture_image_data_list_size": ["long long", "address"],
     "ritual_cute_texture_image_data_list_at": [
       "address", "address", "long long"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_QTextureData": ["address"]
   }
 }

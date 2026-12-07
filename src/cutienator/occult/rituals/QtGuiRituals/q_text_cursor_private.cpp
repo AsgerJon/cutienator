@@ -385,3 +385,29 @@ void ritual_qset_drop_QTextCursorPrivate_ptr(
     QSet<QTextCursorPrivate *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QTextCursorPrivate, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QTextCursorPrivate() {
+  return new QMetaType(QMetaType::fromType<QTextCursorPrivate>());
+}
+
+//  the QMetaType of QSet<QTextCursorPrivate *>, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_qset_meta_type_QTextCursorPrivate_ptr() {
+  return new QMetaType(QMetaType::fromType<QSet<QTextCursorPrivate *>>());
+}
+
+//  the QMetaSequence of QSet<QTextCursorPrivate *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_qset_meta_sequence_QTextCursorPrivate_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QSet<QTextCursorPrivate *>>());
+}

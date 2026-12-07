@@ -22,6 +22,7 @@
     "ritual_get_18QQmlSourceLocation6column": ["unsigned short", "address"],
     "ritual_set_18QQmlSourceLocation6column": [
       "nothing", "address", "unsigned short"
-    ]
+    ],
+    "ritual_meta_type_QQmlSourceLocation": ["address"]
   }
 }

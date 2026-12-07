@@ -1,9 +1,12 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtCore/qiodevice.h, Qt 6.12.0. Changes made here are lost."
+    "QtCore/qiodevice.h, Qt 6.12.0. Changes made here are lost, save the",
+    "two constructors, added by hand on 2026-12-07."
   ],
   "sigils": {
+    "ritual_ZN9QIODeviceC1Ev": ["address"],
+    "ritual_ZN9QIODeviceC1EP7QObject": ["address", "address"],
     "ritual_ZNK9QIODevice10metaObjectEv": ["address", "address"],
     "ritual_ZN9QIODevice11qt_metacastEPKc": ["address", "address", "chars"],
     "ritual_ZN9QIODevice11qt_metacallEN11QMetaObject4CallEiPPv": [
@@ -158,6 +161,8 @@
     "ritual_map_get_QHash_QIODevice_ptr_quint32": [
       "unsigned int", "address", "address"
     ],
-    "ritual_map_drop_QHash_QIODevice_ptr_quint32": ["nothing", "address"]
+    "ritual_map_drop_QHash_QIODevice_ptr_quint32": ["nothing", "address"],
+    "ritual_map_meta_type_QHash_QIODevice_ptr_quint32": ["address"],
+    "ritual_map_meta_association_QHash_QIODevice_ptr_quint32": ["address"]
   }
 }

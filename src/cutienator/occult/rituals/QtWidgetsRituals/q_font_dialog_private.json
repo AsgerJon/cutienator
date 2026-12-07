@@ -209,6 +209,7 @@
     ],
     "ritual_drop_QFontDialogPrivate__qsp_QFontDialogOptions": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QFontDialogPrivate": ["address"]
   }
 }

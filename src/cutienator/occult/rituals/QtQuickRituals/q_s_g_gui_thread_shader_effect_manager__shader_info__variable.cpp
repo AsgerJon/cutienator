@@ -160,3 +160,32 @@ void ritual_list_drop_QSGGuiThreadShaderEffectManager__ShaderInfo__Variable(
     QList<QSGGuiThreadShaderEffectManager::ShaderInfo::Variable> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QSGGuiThreadShaderEffectManager::ShaderInfo::Variable,
+//      as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSGGuiThreadShaderEffectManager_ShaderInfo_Variable() {
+  return new QMetaType(QMetaType::fromType<QSGGuiThreadShaderEffectManager::ShaderInfo::Variable>());
+}
+
+//  the QMetaType of
+//      QList<QSGGuiThreadShaderEffectManager::ShaderInfo::Variable>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QSGGuiThreadShaderEffectManager__ShaderInfo__Variable() {
+  return new QMetaType(QMetaType::fromType<QList<QSGGuiThreadShaderEffectManager::ShaderInfo::Variable>>());
+}
+
+//  the QMetaSequence of
+//      QList<QSGGuiThreadShaderEffectManager::ShaderInfo::Variable>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QSGGuiThreadShaderEffectManager__ShaderInfo__Variable() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QSGGuiThreadShaderEffectManager::ShaderInfo::Variable>>());
+}

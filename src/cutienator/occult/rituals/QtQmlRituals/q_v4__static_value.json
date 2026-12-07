@@ -109,6 +109,7 @@
     "ritual_get_3QV411StaticValue4_val": ["unsigned long long", "address"],
     "ritual_set_3QV411StaticValue4_val": [
       "nothing", "address", "unsigned long long"
-    ]
+    ],
+    "ritual_meta_type_QV4_StaticValue": ["address"]
   }
 }

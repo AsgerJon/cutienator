@@ -46,6 +46,7 @@
     ],
     "ritual_get_QSSGLightmapLoader__qsp_QIODevice": ["address", "address"],
     "ritual_share_QSSGLightmapLoader__qsp_QIODevice": ["address", "address"],
-    "ritual_drop_QSSGLightmapLoader__qsp_QIODevice": ["nothing", "address"]
+    "ritual_drop_QSSGLightmapLoader__qsp_QIODevice": ["nothing", "address"],
+    "ritual_meta_type_QSSGLightmapLoader": ["address"]
   }
 }

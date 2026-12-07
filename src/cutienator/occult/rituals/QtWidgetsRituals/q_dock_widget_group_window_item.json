@@ -32,6 +32,7 @@
     ],
     "ritual_own_ZNK26QDockWidgetGroupWindowItem6widgetEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QDockWidgetGroupWindowItem": ["address"]
   }
 }

@@ -848,3 +848,37 @@ void ritual_map_drop_QMap_QQuick3DParticleAffector_ptr_QMetaObject__Connection(
     QMap<QQuick3DParticleAffector *, QMetaObject::Connection> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QList<QQuick3DParticleAffector *>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QQuick3DParticleAffector_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QQuick3DParticleAffector *>>());
+}
+
+//  the QMetaSequence of QList<QQuick3DParticleAffector *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QQuick3DParticleAffector_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QQuick3DParticleAffector *>>());
+}
+
+//  the QMetaType of QMap<QQuick3DParticleAffector *,
+//      QMetaObject::Connection>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QMap_QQuick3DParticleAffector_ptr_QMetaObject__Connection() {
+  return new QMetaType(QMetaType::fromType<QMap<QQuick3DParticleAffector *, QMetaObject::Connection>>());
+}
+
+//  the QMetaAssociation of QMap<QQuick3DParticleAffector *,
+//      QMetaObject::Connection>, as QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QMap_QQuick3DParticleAffector_ptr_QMetaObject__Connection() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QMap<QQuick3DParticleAffector *, QMetaObject::Connection>>());
+}

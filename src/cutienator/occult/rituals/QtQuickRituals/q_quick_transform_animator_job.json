@@ -32,6 +32,7 @@
     ],
     "ritual_set_26QQuickTransformAnimatorJob8m_helper": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickTransformAnimatorJob": ["address"]
   }
 }

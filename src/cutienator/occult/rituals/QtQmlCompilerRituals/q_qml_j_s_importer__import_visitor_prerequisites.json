@@ -31,6 +31,7 @@
     ],
     "ritual_set_14QQmlJSImporter26ImportVisitorPrerequisites13m_qmldirFiles": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlJSImporter_ImportVisitorPrerequisites": ["address"]
   }
 }

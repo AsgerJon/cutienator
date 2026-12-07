@@ -11,6 +11,7 @@
     ],
     "ritual_ZN3q236detail23default_constructor_tagC1ERKS1_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_q23_detail_default_constructor_tag": ["address"]
   }
 }

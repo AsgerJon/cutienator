@@ -22,8 +22,7 @@ from . import Qt, QObject, QtPrivate
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Never, Optional
 
-  from . import QMetaObject, QTimerEvent, QTimerPrivate
-  from . import QBindable
+  from . import QBindable, QMetaObject, QTimerEvent, QTimerPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -152,8 +151,9 @@ class QTimer(QObject):
     """
     #  QString QTimer::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN6QTimer2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtCore', 'ritual_ZN6QTimer2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int, QObject, str)
@@ -321,7 +321,9 @@ class QTimer(QObject):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN6QTimer10from_msecsENSt6chrono8durationIlSt5ratioILl1ELl1'
-        '000EEEE', ms)
+        '000EEEE',
+        ms,
+    )
 
   @staticmethod
   @overload(int)
@@ -346,7 +348,8 @@ class QTimer(QObject):
     """
     #  std::chrono::nanoseconds QTimer::toDuration(int msecs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN6QTimer10toDurationEi', msecs)
+        'QtCore', 'ritual_ZN6QTimer10toDurationEi', msecs,
+    )
 
   @staticmethod
   @overload(int)
@@ -372,7 +375,8 @@ class QTimer(QObject):
     """
     #  Qt::TimerType QTimer::defaultTypeFor(int msecs)
     return Qt.TimerType(Rituals.callFrom(
-        'QtCore', 'ritual_ZN6QTimer14defaultTypeForEi', msecs))
+        'QtCore', 'ritual_ZN6QTimer14defaultTypeForEi', msecs,
+    ))
 
   @staticmethod
   @overload(int, Qt.TimerType, QObject, WAIT['QtPrivate.QSlotObjectBase'])
@@ -417,9 +421,10 @@ class QTimer(QObject):
         'QtCore',
         'ritual_ZN6QTimer14singleShotImplENSt6chrono8durationIlSt5ratioILl1'
         'ELl1000000000EEEEN2Qt9TimerTypeEPK7QObjectPN9QtPrivate15QSlotObjec'
-        'tBaseE', interval, timerType.value,
-        CuteMixin._addressOf(receiver, 'QObject'),
-        CuteMixin._addressOf(slotObj, 'QtPrivate::QSlotObjectBase'))
+        'tBaseE',
+        interval, timerType.value, CuteMixin._addressOf(receiver, 'QObject'),
+        CuteMixin._addressOf(slotObj, 'QtPrivate::QSlotObjectBase'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -666,7 +671,8 @@ class QTimer(QObject):
     #  QTimer::QTimer(QObject *parent)
     self._noteCreation(QTimer, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN6QTimerC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

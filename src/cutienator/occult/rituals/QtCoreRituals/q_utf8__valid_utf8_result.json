@@ -15,6 +15,7 @@
     "ritual_get_5QUtf815ValidUtf8Result12isValidAscii": ["bool", "address"],
     "ritual_set_5QUtf815ValidUtf8Result12isValidAscii": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QUtf8_ValidUtf8Result": ["address"]
   }
 }

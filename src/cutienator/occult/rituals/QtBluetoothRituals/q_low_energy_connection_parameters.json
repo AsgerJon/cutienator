@@ -45,6 +45,7 @@
     ],
     "ritual_ZN30QLowEnergyConnectionParameters6equalsERKS_S1_": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QLowEnergyConnectionParameters": ["address"]
   }
 }

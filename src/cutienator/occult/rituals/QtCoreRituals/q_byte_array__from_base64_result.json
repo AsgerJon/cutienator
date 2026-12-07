@@ -30,6 +30,7 @@
     ],
     "ritual_set_10QByteArray16FromBase64Result14decodingStatus": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QByteArray_FromBase64Result": ["address"]
   }
 }

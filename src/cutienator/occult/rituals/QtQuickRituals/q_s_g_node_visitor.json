@@ -67,6 +67,7 @@
       "nothing", "address", "address"
     ],
     "ritual_ZN14QSGNodeVisitorC1Ev": ["address"],
-    "ritual_ZN14QSGNodeVisitorC1ERKS_": ["address", "address"]
+    "ritual_ZN14QSGNodeVisitorC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QSGNodeVisitor": ["address"]
   }
 }

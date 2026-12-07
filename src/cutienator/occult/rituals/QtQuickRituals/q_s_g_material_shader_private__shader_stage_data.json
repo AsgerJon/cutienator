@@ -38,6 +38,7 @@
     ],
     "ritual_set_24QSGMaterialShaderPrivate15ShaderStageData24qt_order_attrib_location": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QSGMaterialShaderPrivate_ShaderStageData": ["address"]
   }
 }

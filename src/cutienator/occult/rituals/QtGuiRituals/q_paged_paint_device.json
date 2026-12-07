@@ -44,6 +44,7 @@
       "nothing", "address", "address"
     ],
     "ritual_get_17QPagedPaintDevice1d": ["address", "address"],
-    "ritual_set_17QPagedPaintDevice1d": ["nothing", "address", "address"]
+    "ritual_set_17QPagedPaintDevice1d": ["nothing", "address", "address"],
+    "ritual_meta_type_QPagedPaintDevice": ["address"]
   }
 }

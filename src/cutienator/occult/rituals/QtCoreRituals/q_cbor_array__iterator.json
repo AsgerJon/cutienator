@@ -95,6 +95,7 @@
     "ritual_get_10QCborArray8Iterator4item": ["address", "address"],
     "ritual_set_10QCborArray8Iterator4item": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QCborArray_Iterator": ["address"]
   }
 }

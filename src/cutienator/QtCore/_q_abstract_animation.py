@@ -17,14 +17,13 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteNum, WAIT
 from ..occult import Rituals
-from . import QList, QObject
+from . import QHash, QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from . import QAbstractAnimationPrivate, QAnimationGroup, QEvent
-  from . import QMetaObject
-  from . import QBindable
+  from . import QBindable, QMetaObject
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -172,7 +171,8 @@ class QAbstractAnimation(QObject):
     #  QString QAbstractAnimation::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN18QAbstractAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -498,7 +498,8 @@ class QAbstractAnimation(QObject):
     #  QAbstractAnimation::QAbstractAnimation(QObject *parent)
     self._noteCreation(QAbstractAnimation, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN18QAbstractAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QAbstractAnimationPrivate)
   @overload(QAbstractAnimationPrivate, QObject)
@@ -532,7 +533,9 @@ class QAbstractAnimation(QObject):
     self._noteCreation(QAbstractAnimation, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN18QAbstractAnimationC1ER25QAbstractAnimationPrivateP7QObj'
-        'ect', self._addressOf(dd), self._addressOf(parent, 'QObject')))
+        'ect',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -847,4 +850,21 @@ QList.createSpecialization(
     size='ritual_list_size_QAbstractAnimation_ptr',
     at='ritual_list_at_QAbstractAnimation_ptr',
     drop='ritual_list_drop_QAbstractAnimation_ptr',
+)
+
+
+#  Qt's 'QHash<QAbstractAnimation *, int>', which 'QHash[QAbstractAnimation,
+#  int]' gives. It is completed here, in the file of the class whose rituals
+#  it has.
+QHash.createSpecialization(
+    QAbstractAnimation, int, 'number',
+    keyCrossing='address',
+    make='ritual_map_make_QHash_QAbstractAnimation_ptr_int',
+    put='ritual_map_put_QHash_QAbstractAnimation_ptr_int',
+    size='ritual_map_size_QHash_QAbstractAnimation_ptr_int',
+    key='ritual_map_key_QHash_QAbstractAnimation_ptr_int',
+    value='ritual_map_value_QHash_QAbstractAnimation_ptr_int',
+    has='ritual_map_has_QHash_QAbstractAnimation_ptr_int',
+    get='ritual_map_get_QHash_QAbstractAnimation_ptr_int',
+    drop='ritual_map_drop_QHash_QAbstractAnimation_ptr_int',
 )

@@ -15,10 +15,11 @@ typedef void (*CuteQDynamicMetaObjectDataCall0)(const void *, QObject *, int *);
 #if !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0))
 typedef void * (*CuteQDynamicMetaObjectDataCall1)(const void *, QObject *, int *);
 #endif  // !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0))
+typedef int (*CuteQDynamicMetaObjectDataCall2)(const void *, QObject *, int, int, void **, int *);
 class CuteQDynamicMetaObjectData : public QDynamicMetaObjectData {
 public:
   using QDynamicMetaObjectData::QDynamicMetaObjectData;
-  void *taken[2] = {};
+  void *taken[3] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN22QDynamicMetaObjectData15objectDestroyedEP7QObject")) {
@@ -31,16 +32,20 @@ public:
       return true;
     }
 #endif  // !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0))
+    if (!std::strcmp(key, "_ZN22QDynamicMetaObjectData8metaCallEP7QObjectN11QMetaObject4CallEiPPv")) {
+      taken[2] = call;
+      return true;
+    }
     return false;
   }
 
   //  void QDynamicMetaObjectData::objectDestroyed(QObject *a0)
   void objectDestroyed(QObject *a0) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQDynamicMetaObjectDataCall0 call = reinterpret_cast<CuteQDynamicMetaObjectDataCall0>(taken[0]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQDynamicMetaObjectDataCall0 cuteCall = reinterpret_cast<CuteQDynamicMetaObjectDataCall0>(taken[0]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QDynamicMetaObjectData::objectDestroyed(a0);
   }
@@ -49,14 +54,30 @@ public:
   //  QMetaObject *QDynamicMetaObjectData::toDynamicMetaObject(QObject *a0)
   QMetaObject *toDynamicMetaObject(QObject *a0) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQDynamicMetaObjectDataCall1 call = reinterpret_cast<CuteQDynamicMetaObjectDataCall1>(taken[1]);
-      void * given = call(this, a0, &handled);
-      if (handled) return static_cast<QMetaObject *>(given);
+      int cuteHandled = 0;
+      CuteQDynamicMetaObjectDataCall1 cuteCall = reinterpret_cast<CuteQDynamicMetaObjectDataCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return static_cast<QMetaObject *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 #endif  // !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0))
+
+  //  int QDynamicMetaObjectData::metaCall(QObject *a0, QMetaObject::Call
+  //      a1, int _id, void **a3)
+  int metaCall(
+      QObject *a0,
+      QMetaObject::Call a1,
+      int _id,
+      void **a3) override {
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQDynamicMetaObjectDataCall2 cuteCall = reinterpret_cast<CuteQDynamicMetaObjectDataCall2>(taken[2]);
+      int cuteGiven = cuteCall(this, a0, static_cast<int>(a1), _id, a3, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return int();
+  }
 };
 
 //  QDynamicMetaObjectData::~QDynamicMetaObjectData()
@@ -111,4 +132,22 @@ void ritual_own_ZN22QDynamicMetaObjectData15objectDestroyedEP7QObject(
     QDynamicMetaObjectData *self,
     QObject *a0) {
   self->QDynamicMetaObjectData::objectDestroyed(a0);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  QDynamicMetaObjectData::QDynamicMetaObjectData()
+extern "C" Q_DECL_EXPORT
+QDynamicMetaObjectData *ritual_ZN22QDynamicMetaObjectDataC1Ev() {
+  return new CuteQDynamicMetaObjectData();
+}
+
+//  the QMetaType of QDynamicMetaObjectData, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QDynamicMetaObjectData() {
+  return new QMetaType(QMetaType::fromType<QDynamicMetaObjectData>());
 }

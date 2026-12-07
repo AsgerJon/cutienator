@@ -38,6 +38,7 @@
     "ritual_get_16QQmlDelayedError9prevError": ["address", "address"],
     "ritual_set_16QQmlDelayedError9prevError": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlDelayedError": ["address"]
   }
 }

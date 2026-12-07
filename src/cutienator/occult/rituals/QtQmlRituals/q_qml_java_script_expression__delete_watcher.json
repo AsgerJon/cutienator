@@ -34,6 +34,7 @@
     ],
     "ritual_set_24QQmlJavaScriptExpression13DeleteWatcher2_s": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlJavaScriptExpression_DeleteWatcher": ["address"]
   }
 }

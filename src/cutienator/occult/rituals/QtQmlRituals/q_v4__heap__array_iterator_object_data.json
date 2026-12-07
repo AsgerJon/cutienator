@@ -21,6 +21,7 @@
     ],
     "ritual_set_3QV44Heap23ArrayIteratorObjectData9nextIndex": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QV4_Heap_ArrayIteratorObjectData": ["address"]
   }
 }

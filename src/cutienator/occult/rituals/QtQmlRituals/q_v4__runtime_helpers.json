@@ -43,6 +43,7 @@
     ],
     "ritual_ZN3QV414RuntimeHelpersD1Ev": ["nothing", "address"],
     "ritual_ZN3QV414RuntimeHelpersC1Ev": ["address"],
-    "ritual_ZN3QV414RuntimeHelpersC1ERKS0_": ["address", "address"]
+    "ritual_ZN3QV414RuntimeHelpersC1ERKS0_": ["address", "address"],
+    "ritual_meta_type_QV4_RuntimeHelpers": ["address"]
   }
 }

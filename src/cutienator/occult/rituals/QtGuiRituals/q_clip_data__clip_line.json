@@ -11,6 +11,7 @@
     "ritual_get_9QClipData8ClipLine5count": ["int", "address"],
     "ritual_set_9QClipData8ClipLine5count": ["nothing", "address", "int"],
     "ritual_get_9QClipData8ClipLine5spans": ["address", "address"],
-    "ritual_set_9QClipData8ClipLine5spans": ["nothing", "address", "address"]
+    "ritual_set_9QClipData8ClipLine5spans": ["nothing", "address", "address"],
+    "ritual_meta_type_QClipData_ClipLine": ["address"]
   }
 }

@@ -44,6 +44,9 @@
     "ritual_list_at_QSSGShadowMapEntry__AtlasEntry": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QSSGShadowMapEntry__AtlasEntry": ["nothing", "address"]
+    "ritual_list_drop_QSSGShadowMapEntry__AtlasEntry": ["nothing", "address"],
+    "ritual_meta_type_QSSGShadowMapEntry_AtlasEntry": ["address"],
+    "ritual_list_meta_type_QSSGShadowMapEntry__AtlasEntry": ["address"],
+    "ritual_list_meta_sequence_QSSGShadowMapEntry__AtlasEntry": ["address"]
   }
 }

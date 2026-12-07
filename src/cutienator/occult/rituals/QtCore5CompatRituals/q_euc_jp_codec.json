@@ -27,6 +27,10 @@
     ],
     "ritual_get_11QEucJpCodec4conv": ["address", "address"],
     "ritual_set_11QEucJpCodec4conv": ["nothing", "address", "address"],
-    "ritual_own_ZNK11QEucJpCodec7aliasesEv": ["address", "address"]
+    "ritual_own_ZNK11QEucJpCodec7aliasesEv": ["address", "address"],
+    "ritual_own_ZNK11QEucJpCodec16convertToUnicodeEPKciPN20QStringConverterBase5StateE": [
+      "text", "address", "chars", "int", "address"
+    ],
+    "ritual_meta_type_QEucJpCodec": ["address"]
   }
 }

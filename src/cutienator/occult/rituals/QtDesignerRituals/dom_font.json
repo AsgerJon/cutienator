@@ -106,6 +106,7 @@
       "nothing", "address", "text"
     ],
     "ritual_get_7DomFont12m_fontWeight": ["text", "address"],
-    "ritual_set_7DomFont12m_fontWeight": ["nothing", "address", "text"]
+    "ritual_set_7DomFont12m_fontWeight": ["nothing", "address", "text"],
+    "ritual_meta_type_DomFont": ["address"]
   }
 }

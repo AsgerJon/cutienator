@@ -69,3 +69,16 @@ void ritual_set_24QSSGRuntimeObjectNameKey4path(
     const QString *value) {
   self->path = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QSSGRuntimeObjectNameKey, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSSGRuntimeObjectNameKey() {
+  return new QMetaType(QMetaType::fromType<QSSGRuntimeObjectNameKey>());
+}

@@ -19,11 +19,10 @@ from ..occult import Rituals
 from . import QAbstractAnimation, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Iterable, List, Optional, Sequence, Tuple
+  from typing import Any, Iterable, List, Never, Optional, Sequence, Tuple
 
   from . import QEasingCurve, QEvent, QMetaObject, QVariant
-  from . import QVariantAnimationPrivate
-  from . import QBindable
+  from . import QBindable, QVariantAnimationPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -143,7 +142,8 @@ class QVariantAnimation(QAbstractAnimation):
     #  QString QVariantAnimation::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN17QVariantAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int, int)
@@ -175,7 +175,9 @@ class QVariantAnimation(QAbstractAnimation):
     Rituals.callFrom(
         'QtCore',
         'ritual_ZN17QVariantAnimation20registerInterpolatorEPF8QVariantPKvS'
-        '2_dEi', func, interpolationType)
+        '2_dEi',
+        func, interpolationType,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -557,7 +559,8 @@ class QVariantAnimation(QAbstractAnimation):
     #  QVariantAnimation::QVariantAnimation(QObject *parent)
     self._noteCreation(QVariantAnimation, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN17QVariantAnimationC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QVariantAnimationPrivate)
   @overload(QVariantAnimationPrivate, QObject)
@@ -591,7 +594,9 @@ class QVariantAnimation(QAbstractAnimation):
     self._noteCreation(QVariantAnimation, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN17QVariantAnimationC1ER24QVariantAnimationPrivateP7QObjec'
-        't', self._addressOf(dd), self._addressOf(parent, 'QObject')))
+        't',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

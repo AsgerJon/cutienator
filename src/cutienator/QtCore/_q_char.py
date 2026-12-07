@@ -856,6 +856,15 @@ class QChar(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN5QChar8categoryEDi', ucs4,
     ))
 
+  @overload(int)
+  def category(self, *args: object, **kwargs: object) -> Category:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QChar.category(...)', which calls
+    Qt's 'static Category QChar::category(char32_t ucs4)'.
+    """
+    return QChar.category(*args, **kwargs)
+
   @overload()
   def direction(self) -> Direction:
     """
@@ -900,6 +909,15 @@ class QChar(CuteMixin, metaclass=MetaCute):
     return QChar.Direction(Rituals.callFrom(
         'QtCore', 'ritual_ZN5QChar9directionEDi', ucs4,
     ))
+
+  @overload(int)
+  def direction(self, *args: object, **kwargs: object) -> Direction:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QChar.direction(...)', which calls
+    Qt's 'static Direction QChar::direction(char32_t ucs4)'.
+    """
+    return QChar.direction(*args, **kwargs)
 
   @overload()
   def joiningType(self) -> JoiningType:
@@ -948,6 +966,15 @@ class QChar(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN5QChar11joiningTypeEDi', ucs4,
     ))
 
+  @overload(int)
+  def joiningType(self, *args: object, **kwargs: object) -> JoiningType:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QChar.joiningType(...)', which calls
+    Qt's 'static JoiningType QChar::joiningType(char32_t ucs4)'.
+    """
+    return QChar.joiningType(*args, **kwargs)
+
   @overload()
   def combiningClass(self) -> int:
     """
@@ -976,6 +1003,15 @@ class QChar(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN5QChar14combiningClassEDi', ucs4,
     )
+
+  @overload(int)
+  def combiningClass(self, *args: object, **kwargs: object) -> int:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QChar.combiningClass(...)', which
+    calls Qt's 'static unsigned char QChar::combiningClass(char32_t ucs4)'.
+    """
+    return QChar.combiningClass(*args, **kwargs)
 
   @overload()
   def mirroredChar(self) -> QChar:
@@ -1013,6 +1049,15 @@ class QChar(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN5QChar12mirroredCharEDi', ucs4,
     )
 
+  @overload(int)
+  def mirroredChar(self, *args: object, **kwargs: object) -> int:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QChar.mirroredChar(...)', which
+    calls Qt's 'static char32_t QChar::mirroredChar(char32_t ucs4)'.
+    """
+    return QChar.mirroredChar(*args, **kwargs)
+
   @overload()
   def hasMirrored(self) -> bool:
     """
@@ -1041,6 +1086,15 @@ class QChar(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN5QChar11hasMirroredEDi', ucs4,
     )
+
+  @overload(int)
+  def hasMirrored(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QChar.hasMirrored(...)', which calls
+    Qt's 'static bool QChar::hasMirrored(char32_t ucs4)'.
+    """
+    return QChar.hasMirrored(*args, **kwargs)
 
   @overload()
   def decomposition(self) -> str:
@@ -1082,6 +1136,15 @@ class QChar(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN5QChar13decompositionEDi', ucs4,
     )
+
+  @overload(int)
+  def decomposition(self, *args: object, **kwargs: object) -> str:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QChar.decomposition(...)', which
+    calls Qt's 'static QString QChar::decomposition(char32_t ucs4)'.
+    """
+    return QChar.decomposition(*args, **kwargs)
 
   @overload()
   def decompositionTag(self) -> Decomposition:
@@ -1130,6 +1193,19 @@ class QChar(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN5QChar16decompositionTagEDi', ucs4,
     ))
 
+  @overload(int)
+  def decompositionTag(
+      self,
+      *args: object,
+      **kwargs: object,
+  ) -> Decomposition:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QChar.decompositionTag(...)', which
+    calls Qt's 'static Decomposition QChar::decompositionTag(char32_t ucs4)'.
+    """
+    return QChar.decompositionTag(*args, **kwargs)
+
   @overload()
   def digitValue(self) -> int:
     """
@@ -1156,6 +1232,15 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  int QChar::digitValue(char32_t ucs4)
     return Rituals.callFrom('QtCore', 'ritual_ZN5QChar10digitValueEDi', ucs4)
+
+  @overload(int)
+  def digitValue(self, *args: object, **kwargs: object) -> int:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QChar.digitValue(...)', which calls
+    Qt's 'static int QChar::digitValue(char32_t ucs4)'.
+    """
+    return QChar.digitValue(*args, **kwargs)
 
   @overload()
   def toLower(self) -> QChar:
@@ -1191,6 +1276,15 @@ class QChar(CuteMixin, metaclass=MetaCute):
     #  char32_t QChar::toLower(char32_t ucs4)
     return Rituals.callFrom('QtCore', 'ritual_ZN5QChar7toLowerEDi', ucs4)
 
+  @overload(int)
+  def toLower(self, *args: object, **kwargs: object) -> int:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QChar.toLower(...)', which calls
+    Qt's 'static char32_t QChar::toLower(char32_t ucs4)'.
+    """
+    return QChar.toLower(*args, **kwargs)
+
   @overload()
   def toUpper(self) -> QChar:
     """
@@ -1224,6 +1318,15 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  char32_t QChar::toUpper(char32_t ucs4)
     return Rituals.callFrom('QtCore', 'ritual_ZN5QChar7toUpperEDi', ucs4)
+
+  @overload(int)
+  def toUpper(self, *args: object, **kwargs: object) -> int:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QChar.toUpper(...)', which calls
+    Qt's 'static char32_t QChar::toUpper(char32_t ucs4)'.
+    """
+    return QChar.toUpper(*args, **kwargs)
 
   @overload()
   def toTitleCase(self) -> QChar:
@@ -1261,6 +1364,15 @@ class QChar(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN5QChar11toTitleCaseEDi', ucs4,
     )
 
+  @overload(int)
+  def toTitleCase(self, *args: object, **kwargs: object) -> int:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QChar.toTitleCase(...)', which calls
+    Qt's 'static char32_t QChar::toTitleCase(char32_t ucs4)'.
+    """
+    return QChar.toTitleCase(*args, **kwargs)
+
   @overload()
   def toCaseFolded(self) -> QChar:
     """
@@ -1296,6 +1408,15 @@ class QChar(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN5QChar12toCaseFoldedEDi', ucs4,
     )
+
+  @overload(int)
+  def toCaseFolded(self, *args: object, **kwargs: object) -> int:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QChar.toCaseFolded(...)', which
+    calls Qt's 'static char32_t QChar::toCaseFolded(char32_t ucs4)'.
+    """
+    return QChar.toCaseFolded(*args, **kwargs)
 
   @overload()
   def script(self) -> Script:
@@ -1339,6 +1460,15 @@ class QChar(CuteMixin, metaclass=MetaCute):
     return QChar.Script(Rituals.callFrom(
         'QtCore', 'ritual_ZN5QChar6scriptEDi', ucs4,
     ))
+
+  @overload(int)
+  def script(self, *args: object, **kwargs: object) -> Script:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QChar.script(...)', which calls Qt's
+    'static Script QChar::script(char32_t ucs4)'.
+    """
+    return QChar.script(*args, **kwargs)
 
   @overload()
   def unicodeVersion(self) -> UnicodeVersion:
@@ -1386,6 +1516,19 @@ class QChar(CuteMixin, metaclass=MetaCute):
     return QChar.UnicodeVersion(Rituals.callFrom(
         'QtCore', 'ritual_ZN5QChar14unicodeVersionEDi', ucs4,
     ))
+
+  @overload(int)
+  def unicodeVersion(
+      self,
+      *args: object,
+      **kwargs: object,
+  ) -> UnicodeVersion:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QChar.unicodeVersion(...)', which
+    calls Qt's 'static UnicodeVersion QChar::unicodeVersion(char32_t ucs4)'.
+    """
+    return QChar.unicodeVersion(*args, **kwargs)
 
   def toLatin1(self) -> str:
     """
@@ -1448,6 +1591,15 @@ class QChar(CuteMixin, metaclass=MetaCute):
     #  bool QChar::isPrint(char32_t ucs4)
     return Rituals.callFrom('QtCore', 'ritual_ZN5QChar7isPrintEDi', ucs4)
 
+  @overload(int)
+  def isPrint(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QChar.isPrint(...)', which calls
+    Qt's 'static bool QChar::isPrint(char32_t ucs4)'.
+    """
+    return QChar.isPrint(*args, **kwargs)
+
   @overload()
   def isSpace(self) -> bool:
     """
@@ -1474,6 +1626,15 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  bool QChar::isSpace(char32_t ucs4)
     return Rituals.callFrom('QtCore', 'ritual_ZN5QChar7isSpaceEDi', ucs4)
+
+  @overload(int)
+  def isSpace(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QChar.isSpace(...)', which calls
+    Qt's 'static bool QChar::isSpace(char32_t ucs4)'.
+    """
+    return QChar.isSpace(*args, **kwargs)
 
   @overload()
   def isMark(self) -> bool:
@@ -1502,6 +1663,15 @@ class QChar(CuteMixin, metaclass=MetaCute):
     #  bool QChar::isMark(char32_t ucs4)
     return Rituals.callFrom('QtCore', 'ritual_ZN5QChar6isMarkEDi', ucs4)
 
+  @overload(int)
+  def isMark(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QChar.isMark(...)', which calls Qt's
+    'static bool QChar::isMark(char32_t ucs4)'.
+    """
+    return QChar.isMark(*args, **kwargs)
+
   @overload()
   def isPunct(self) -> bool:
     """
@@ -1528,6 +1698,15 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  bool QChar::isPunct(char32_t ucs4)
     return Rituals.callFrom('QtCore', 'ritual_ZN5QChar7isPunctEDi', ucs4)
+
+  @overload(int)
+  def isPunct(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QChar.isPunct(...)', which calls
+    Qt's 'static bool QChar::isPunct(char32_t ucs4)'.
+    """
+    return QChar.isPunct(*args, **kwargs)
 
   @overload()
   def isSymbol(self) -> bool:
@@ -1556,6 +1735,15 @@ class QChar(CuteMixin, metaclass=MetaCute):
     #  bool QChar::isSymbol(char32_t ucs4)
     return Rituals.callFrom('QtCore', 'ritual_ZN5QChar8isSymbolEDi', ucs4)
 
+  @overload(int)
+  def isSymbol(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QChar.isSymbol(...)', which calls
+    Qt's 'static bool QChar::isSymbol(char32_t ucs4)'.
+    """
+    return QChar.isSymbol(*args, **kwargs)
+
   @overload()
   def isLetter(self) -> bool:
     """
@@ -1583,6 +1771,15 @@ class QChar(CuteMixin, metaclass=MetaCute):
     #  bool QChar::isLetter(char32_t ucs4)
     return Rituals.callFrom('QtCore', 'ritual_ZN5QChar8isLetterEDi', ucs4)
 
+  @overload(int)
+  def isLetter(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QChar.isLetter(...)', which calls
+    Qt's 'static bool QChar::isLetter(char32_t ucs4)'.
+    """
+    return QChar.isLetter(*args, **kwargs)
+
   @overload()
   def isNumber(self) -> bool:
     """
@@ -1609,6 +1806,15 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  bool QChar::isNumber(char32_t ucs4)
     return Rituals.callFrom('QtCore', 'ritual_ZN5QChar8isNumberEDi', ucs4)
+
+  @overload(int)
+  def isNumber(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QChar.isNumber(...)', which calls
+    Qt's 'static bool QChar::isNumber(char32_t ucs4)'.
+    """
+    return QChar.isNumber(*args, **kwargs)
 
   @overload()
   def isLetterOrNumber(self) -> bool:
@@ -1639,6 +1845,15 @@ class QChar(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN5QChar16isLetterOrNumberEDi', ucs4,
     )
 
+  @overload(int)
+  def isLetterOrNumber(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QChar.isLetterOrNumber(...)', which
+    calls Qt's 'static bool QChar::isLetterOrNumber(char32_t ucs4)'.
+    """
+    return QChar.isLetterOrNumber(*args, **kwargs)
+
   @overload()
   def isDigit(self) -> bool:
     """
@@ -1665,6 +1880,15 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  bool QChar::isDigit(char32_t ucs4)
     return Rituals.callFrom('QtCore', 'ritual_ZN5QChar7isDigitEDi', ucs4)
+
+  @overload(int)
+  def isDigit(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QChar.isDigit(...)', which calls
+    Qt's 'static bool QChar::isDigit(char32_t ucs4)'.
+    """
+    return QChar.isDigit(*args, **kwargs)
 
   @overload()
   def isLower(self) -> bool:
@@ -1693,6 +1917,15 @@ class QChar(CuteMixin, metaclass=MetaCute):
     #  bool QChar::isLower(char32_t ucs4)
     return Rituals.callFrom('QtCore', 'ritual_ZN5QChar7isLowerEDi', ucs4)
 
+  @overload(int)
+  def isLower(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QChar.isLower(...)', which calls
+    Qt's 'static bool QChar::isLower(char32_t ucs4)'.
+    """
+    return QChar.isLower(*args, **kwargs)
+
   @overload()
   def isUpper(self) -> bool:
     """
@@ -1719,6 +1952,15 @@ class QChar(CuteMixin, metaclass=MetaCute):
     """
     #  bool QChar::isUpper(char32_t ucs4)
     return Rituals.callFrom('QtCore', 'ritual_ZN5QChar7isUpperEDi', ucs4)
+
+  @overload(int)
+  def isUpper(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QChar.isUpper(...)', which calls
+    Qt's 'static bool QChar::isUpper(char32_t ucs4)'.
+    """
+    return QChar.isUpper(*args, **kwargs)
 
   @overload()
   def isTitleCase(self) -> bool:
@@ -1749,6 +1991,15 @@ class QChar(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN5QChar11isTitleCaseEDi', ucs4,
     )
 
+  @overload(int)
+  def isTitleCase(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QChar.isTitleCase(...)', which calls
+    Qt's 'static bool QChar::isTitleCase(char32_t ucs4)'.
+    """
+    return QChar.isTitleCase(*args, **kwargs)
+
   @overload()
   def isNonCharacter(self) -> bool:
     """
@@ -1777,6 +2028,15 @@ class QChar(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN5QChar14isNonCharacterEDi', ucs4,
     )
+
+  @overload(int)
+  def isNonCharacter(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QChar.isNonCharacter(...)', which
+    calls Qt's 'static bool QChar::isNonCharacter(char32_t ucs4)'.
+    """
+    return QChar.isNonCharacter(*args, **kwargs)
 
   @overload()
   def isHighSurrogate(self) -> bool:
@@ -1807,6 +2067,15 @@ class QChar(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN5QChar15isHighSurrogateEDi', ucs4,
     )
 
+  @overload(int)
+  def isHighSurrogate(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QChar.isHighSurrogate(...)', which
+    calls Qt's 'static bool QChar::isHighSurrogate(char32_t ucs4)'.
+    """
+    return QChar.isHighSurrogate(*args, **kwargs)
+
   @overload()
   def isLowSurrogate(self) -> bool:
     """
@@ -1836,6 +2105,15 @@ class QChar(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN5QChar14isLowSurrogateEDi', ucs4,
     )
 
+  @overload(int)
+  def isLowSurrogate(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QChar.isLowSurrogate(...)', which
+    calls Qt's 'static bool QChar::isLowSurrogate(char32_t ucs4)'.
+    """
+    return QChar.isLowSurrogate(*args, **kwargs)
+
   @overload()
   def isSurrogate(self) -> bool:
     """
@@ -1864,6 +2142,15 @@ class QChar(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN5QChar11isSurrogateEDi', ucs4,
     )
+
+  @overload(int)
+  def isSurrogate(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QChar.isSurrogate(...)', which calls
+    Qt's 'static bool QChar::isSurrogate(char32_t ucs4)'.
+    """
+    return QChar.isSurrogate(*args, **kwargs)
 
   def cell(self) -> int:
     """

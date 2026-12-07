@@ -28,6 +28,10 @@
     "ritual_list_add_QPlaceIcon": ["nothing", "address", "address"],
     "ritual_list_size_QPlaceIcon": ["long long", "address"],
     "ritual_list_at_QPlaceIcon": ["address", "address", "long long"],
-    "ritual_list_drop_QPlaceIcon": ["nothing", "address"]
+    "ritual_list_drop_QPlaceIcon": ["nothing", "address"],
+    "ritual_meta_type_QPlaceIcon": ["address"],
+    "ritual_method_list_QPlaceIcon": ["address"],
+    "ritual_list_meta_type_QPlaceIcon": ["address"],
+    "ritual_list_meta_sequence_QPlaceIcon": ["address"]
   }
 }

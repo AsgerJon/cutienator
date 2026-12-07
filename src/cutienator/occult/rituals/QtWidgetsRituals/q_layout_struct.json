@@ -37,6 +37,9 @@
     "ritual_list_add_QLayoutStruct": ["nothing", "address", "address"],
     "ritual_list_size_QLayoutStruct": ["long long", "address"],
     "ritual_list_at_QLayoutStruct": ["address", "address", "long long"],
-    "ritual_list_drop_QLayoutStruct": ["nothing", "address"]
+    "ritual_list_drop_QLayoutStruct": ["nothing", "address"],
+    "ritual_meta_type_QLayoutStruct": ["address"],
+    "ritual_list_meta_type_QLayoutStruct": ["address"],
+    "ritual_list_meta_sequence_QLayoutStruct": ["address"]
   }
 }

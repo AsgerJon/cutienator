@@ -108,6 +108,10 @@
     "ritual_get_18QQuickStackElement14originalParent": ["address", "address"],
     "ritual_set_18QQuickStackElement14originalParent": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_list_meta_type_QQuickStackElement_ptr": ["address"],
+    "ritual_list_meta_sequence_QQuickStackElement_ptr": ["address"],
+    "ritual_qset_meta_type_QQuickStackElement_ptr": ["address"],
+    "ritual_qset_meta_sequence_QQuickStackElement_ptr": ["address"]
   }
 }

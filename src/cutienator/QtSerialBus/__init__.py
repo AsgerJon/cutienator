@@ -166,6 +166,24 @@ else:
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('Diagnostics', 'EncapsulatedInterfaceTransport', 'QtCanBus',)
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_q_can_bus_device', 'QCanBusDevice.Filter'): 'QCanBusDevice.Filter',
+      ('_q_can_bus_frame',
+       'QCanBusFrame.TimeStamp'):
+          'QCanBusFrame.TimeStamp',
+      ('_q_can_frame_processor',
+       'QCanFrameProcessor.ParseResult'):
+          'QCanFrameProcessor.ParseResult',
+      ('_q_can_signal_description',
+       'QCanSignalDescription.MultiplexValueRange'):
+          'QCanSignalDescription.MultiplexValueRange',
+      ('_q_modbus_client_private',
+       'QModbusClientPrivate.QueueElement'):
+          'QModbusClientPrivate.QueueElement',
+  }
 
 
   def __getattr__(name: str) -> Any:

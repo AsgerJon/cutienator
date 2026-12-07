@@ -1,6 +1,13 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtDBus/6.12.0/QtDBus/private/qdbusintrospection_p.h, Qt 6.12.0. Changes
 //  made here are lost.
+//  Edited by hand on 2026-12-07: 'ritual_meta_type_QDBusIntrospection' taken
+//  out, which the finishing class run of 2026-12-07 added (MetaTypeExpert):
+//  the linker refuses the QMetaType Qt's template 'QMetaType::fromType'
+//  makes of QDBusIntrospection, as it needs
+//  'QDBusIntrospection::QDBusIntrospection()', which no library of Qt
+//  offers, and refuses it at no ritual alone, so Summon left the whole file
+//  out. A retake adds it again; take it out again by hand.
 #include <QtDBus/qtdbusglobal.h>
 #include <QtDBus/private/qtdbusglobal_p.h>
 #if !defined(QT_NO_DBUS)
@@ -79,5 +86,15 @@ QDBusIntrospection *ritual_ZN18QDBusIntrospectionC1ERKS_(
     const QDBusIntrospection *other) {
   return new QDBusIntrospection(*other);
 }
+
+#endif  // !defined(QT_NO_DBUS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if !defined(QT_NO_DBUS)
 
 #endif  // !defined(QT_NO_DBUS)

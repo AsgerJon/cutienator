@@ -19,6 +19,7 @@
     "ritual_cute_associative_const_iterator_of": ["address", "address"],
     "ritual_cute_associative_const_iterator_of_meta": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QAssociativeConstIterator": ["address"]
   }
 }

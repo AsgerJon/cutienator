@@ -86,6 +86,7 @@
     ],
     "ritual_set_8Qt3DCore22QBoundingVolumePrivate17m_primaryProvider": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_Qt3DCore_QBoundingVolumePrivate": ["address"]
   }
 }

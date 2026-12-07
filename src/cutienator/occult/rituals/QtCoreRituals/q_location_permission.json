@@ -28,6 +28,8 @@
     ],
     "ritual_ZN19QLocationPermission4swapERS_": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QLocationPermission": ["address"],
+    "ritual_method_list_QLocationPermission": ["address"]
   }
 }

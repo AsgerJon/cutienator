@@ -29,6 +29,7 @@
     "ritual_get_10QQuickItem14ItemChangeData9boolValue": ["bool", "address"],
     "ritual_set_10QQuickItem14ItemChangeData9boolValue": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QQuickItem_ItemChangeData": ["address"]
   }
 }

@@ -94,6 +94,7 @@
     "ritual_get_20QQuickItemViewFxItem4item": ["address", "address"],
     "ritual_set_20QQuickItemViewFxItem4item": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickItemViewFxItem": ["address"]
   }
 }

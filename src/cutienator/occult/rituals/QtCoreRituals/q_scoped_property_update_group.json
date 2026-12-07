@@ -5,6 +5,7 @@
   ],
   "sigils": {
     "ritual_ZN26QScopedPropertyUpdateGroupC1Ev": ["address"],
-    "ritual_ZN26QScopedPropertyUpdateGroupD1Ev": ["nothing", "address"]
+    "ritual_ZN26QScopedPropertyUpdateGroupD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QScopedPropertyUpdateGroup": ["address"]
   }
 }

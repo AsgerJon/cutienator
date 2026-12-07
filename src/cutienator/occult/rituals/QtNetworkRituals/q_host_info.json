@@ -43,6 +43,8 @@
       "int", "text", "address", "address", "chars"
     ],
     "ritual_get_9QHostInfo5d_ptr": ["address", "address"],
-    "ritual_set_9QHostInfo5d_ptr": ["nothing", "address", "address"]
+    "ritual_set_9QHostInfo5d_ptr": ["nothing", "address", "address"],
+    "ritual_meta_type_QHostInfo": ["address"],
+    "ritual_method_list_QHostInfo": ["address"]
   }
 }

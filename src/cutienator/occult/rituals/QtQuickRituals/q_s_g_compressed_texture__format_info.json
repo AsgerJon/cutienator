@@ -21,6 +21,7 @@
     ],
     "ritual_set_20QSGCompressedTexture10FormatInfo6isSRGB": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QSGCompressedTexture_FormatInfo": ["address"]
   }
 }

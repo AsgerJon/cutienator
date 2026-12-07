@@ -9,6 +9,7 @@
     "ritual_ZN10Qt3DRender6Render13AlphaCoverageC1Ev": ["address"],
     "ritual_ZN10Qt3DRender6Render13AlphaCoverageC1ERKS1_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_Render_AlphaCoverage": ["address"]
   }
 }

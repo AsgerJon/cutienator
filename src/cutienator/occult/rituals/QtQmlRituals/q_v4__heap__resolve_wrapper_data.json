@@ -7,6 +7,7 @@
   "sigils": {
     "ritual_ZN3QV44Heap18ResolveWrapperDataD1Ev": ["nothing", "address"],
     "ritual_ZN3QV44Heap18ResolveWrapperDataC1Ev": ["address"],
-    "ritual_ZN3QV44Heap18ResolveWrapperDataC1ERKS1_": ["address", "address"]
+    "ritual_ZN3QV44Heap18ResolveWrapperDataC1ERKS1_": ["address", "address"],
+    "ritual_meta_type_QV4_Heap_ResolveWrapperData": ["address"]
   }
 }

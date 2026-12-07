@@ -68,6 +68,7 @@
     ],
     "ritual_ZN14QVersionNumber14SegmentStorage9setVectorEiiii": [
       "nothing", "address", "int", "int", "int", "int"
-    ]
+    ],
+    "ritual_meta_type_QVersionNumber_SegmentStorage": ["address"]
   }
 }

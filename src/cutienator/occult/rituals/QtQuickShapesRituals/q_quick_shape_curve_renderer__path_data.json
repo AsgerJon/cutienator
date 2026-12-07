@@ -135,6 +135,11 @@
     ],
     "ritual_ZN24QQuickShapeCurveRenderer8PathDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QQuickShapeCurveRenderer_PathData": ["address"],
+    "ritual_list_meta_type_QQuickShapeCurveRenderer__PathData": ["address"],
+    "ritual_list_meta_sequence_QQuickShapeCurveRenderer__PathData": [
+      "address"
     ]
   }
 }

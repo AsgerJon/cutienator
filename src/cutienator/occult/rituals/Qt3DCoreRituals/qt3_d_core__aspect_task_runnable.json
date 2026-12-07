@@ -107,6 +107,9 @@
     ],
     "ritual_drop_Qt3DCore_AspectTaskRunnable__qsp_Qt3DCore_QAspectJob": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DCore_AspectTaskRunnable": ["address"],
+    "ritual_list_meta_type_Qt3DCore__AspectTaskRunnable_ptr": ["address"],
+    "ritual_list_meta_sequence_Qt3DCore__AspectTaskRunnable_ptr": ["address"]
   }
 }

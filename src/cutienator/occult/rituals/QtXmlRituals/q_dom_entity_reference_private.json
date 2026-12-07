@@ -31,6 +31,7 @@
     ],
     "ritual_own_ZNK26QDomEntityReferencePrivate4saveER11QTextStreamii": [
       "nothing", "address", "address", "int", "int"
-    ]
+    ],
+    "ritual_meta_type_QDomEntityReferencePrivate": ["address"]
   }
 }

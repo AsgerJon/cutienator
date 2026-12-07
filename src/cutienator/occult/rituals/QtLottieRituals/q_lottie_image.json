@@ -28,6 +28,7 @@
     "ritual_set_12QLottieImage7m_image": ["nothing", "address", "address"],
     "ritual_own_ZNK12QLottieImage6renderER15QLottieRenderer": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QLottieImage": ["address"]
   }
 }

@@ -27,6 +27,7 @@
     "ritual_get_5HPack11PrefixTable6offset": ["unsigned int", "address"],
     "ritual_set_5HPack11PrefixTable6offset": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_HPack_PrefixTable": ["address"]
   }
 }

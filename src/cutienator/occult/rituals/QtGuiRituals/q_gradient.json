@@ -54,6 +54,10 @@
     ],
     "ritual_cute_gradient_set_stops": [
       "nothing", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QGradient": ["address"],
+    "ritual_method_list_QGradient": ["address"],
+    "ritual_list_meta_type_QGradient": ["address"],
+    "ritual_list_meta_sequence_QGradient": ["address"]
   }
 }

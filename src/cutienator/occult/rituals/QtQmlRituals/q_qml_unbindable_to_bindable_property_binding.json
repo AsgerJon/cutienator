@@ -13,6 +13,7 @@
     ],
     "ritual_cast_QQmlUnbindableToBindablePropertyBinding_QQmlNotifierEndpoint": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlUnbindableToBindablePropertyBinding": ["address"]
   }
 }

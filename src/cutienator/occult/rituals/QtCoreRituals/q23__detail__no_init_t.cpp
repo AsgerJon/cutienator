@@ -29,3 +29,15 @@ q23::detail::no_init_t *ritual_ZN3q236detail9no_init_tC1ERKS1_(
     const q23::detail::no_init_t *other) {
   return new q23::detail::no_init_t(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of q23::detail::no_init_t, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_q23_detail_no_init_t() {
+  return new QMetaType(QMetaType::fromType<q23::detail::no_init_t>());
+}

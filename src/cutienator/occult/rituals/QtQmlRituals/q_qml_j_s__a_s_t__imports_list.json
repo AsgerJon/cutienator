@@ -48,6 +48,7 @@
     "ritual_get_6QQmlJS3AST11ImportsList4next": ["address", "address"],
     "ritual_set_6QQmlJS3AST11ImportsList4next": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlJS_AST_ImportsList": ["address"]
   }
 }

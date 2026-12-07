@@ -58,6 +58,7 @@
     "ritual_ZN24QWebEngineUrlRequestInfoD1Ev": ["nothing", "address"],
     "ritual_drop_QWebEngineUrlRequestInfo__QHash_QByteArray_QByteArray": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QWebEngineUrlRequestInfo": ["address"]
   }
 }

@@ -50,6 +50,7 @@
     "ritual_get_9Qt3DLogic5Logic7Manager4m_dt": ["float", "address"],
     "ritual_set_9Qt3DLogic5Logic7Manager4m_dt": [
       "nothing", "address", "float"
-    ]
+    ],
+    "ritual_meta_type_Qt3DLogic_Logic_Manager": ["address"]
   }
 }

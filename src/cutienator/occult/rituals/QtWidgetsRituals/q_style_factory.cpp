@@ -37,3 +37,15 @@ extern "C" Q_DECL_EXPORT
 QStyleFactory *ritual_ZN13QStyleFactoryC1ERKS_(const QStyleFactory *other) {
   return new QStyleFactory(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QStyleFactory, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QStyleFactory() {
+  return new QMetaType(QMetaType::fromType<QStyleFactory>());
+}

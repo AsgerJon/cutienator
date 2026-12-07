@@ -45,6 +45,9 @@
     "ritual_list_at_QMediaTimeRange__Interval": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QMediaTimeRange__Interval": ["nothing", "address"]
+    "ritual_list_drop_QMediaTimeRange__Interval": ["nothing", "address"],
+    "ritual_meta_type_QMediaTimeRange_Interval": ["address"],
+    "ritual_list_meta_type_QMediaTimeRange__Interval": ["address"],
+    "ritual_list_meta_sequence_QMediaTimeRange__Interval": ["address"]
   }
 }

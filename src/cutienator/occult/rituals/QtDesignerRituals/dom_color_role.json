@@ -42,6 +42,9 @@
       "nothing", "address", "unsigned int"
     ],
     "ritual_get_12DomColorRole7m_brush": ["address", "address"],
-    "ritual_set_12DomColorRole7m_brush": ["nothing", "address", "address"]
+    "ritual_set_12DomColorRole7m_brush": ["nothing", "address", "address"],
+    "ritual_meta_type_DomColorRole": ["address"],
+    "ritual_list_meta_type_DomColorRole_ptr": ["address"],
+    "ritual_list_meta_sequence_DomColorRole_ptr": ["address"]
   }
 }

@@ -20,6 +20,7 @@
     ],
     "ritual_ZN14QHostInfoCache21QHostInfoCacheElementD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QHostInfoCache_QHostInfoCacheElement": ["address"]
   }
 }

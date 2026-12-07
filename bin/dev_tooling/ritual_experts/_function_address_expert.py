@@ -15,6 +15,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   Record = Dict[str, Any]
   Taken = Tuple[str, str, Tuple[str, ...]]
   Given = Tuple[str, str, str, Tuple[str, ...]]
+  Handed = Tuple[str, str, Tuple[str, str, str]]
+  HandedBack = Tuple[str, Tuple[str, str, str], str]
 
 
 class FunctionAddressExpert(TypeExpert):
@@ -29,6 +31,9 @@ class FunctionAddressExpert(TypeExpert):
   no plain address: C++ keeps more in it, and it cannot be handed over
   as one. This expert claims it, so no other does, and does not pass
   it.
+
+  A function Python takes over hands the address of a function to
+  Python, and takes one back, as 'memory'; see 'handOver'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -76,3 +81,28 @@ class FunctionAddressExpert(TypeExpert):
   def writeGiven(self, given: str, giving: Record) -> Given:
     """The address of the function Qt gives goes back as an address."""
     return 'void *', 'return reinterpret_cast<void *>(', '));', ()
+
+  def handOver(
+      self,
+      name: str,
+      written: str,
+      passing: Record,
+  ) -> Optional[Handed]:
+    """
+    Says how a function Python takes over in a cute class hands Python
+    the address of a function: as an address, 'memory', which Python is
+    given as a whole number, or None for none; see
+    'CuteMixin._cuteOfHanded'.
+    """
+    return 'void *', 'reinterpret_cast<void *>(%s)' % name, (
+        'address', 'memory', '')
+
+  def handBack(self, written: str, giving: Record) -> Optional[HandedBack]:
+    """
+    Says how a function Python takes over in a cute class takes the
+    address of a function back: Python gives a whole number, or None,
+    which C++ makes the function's type again.
+    """
+    own = CppText.stripReadOnly(written)
+    given = 'reinterpret_cast<%s>(cuteGiven)' % own
+    return 'void *', ('address', 'memory', ''), given

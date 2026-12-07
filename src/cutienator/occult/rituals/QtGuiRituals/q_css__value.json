@@ -17,6 +17,9 @@
     "ritual_list_add_QCss__Value": ["nothing", "address", "address"],
     "ritual_list_size_QCss__Value": ["long long", "address"],
     "ritual_list_at_QCss__Value": ["address", "address", "long long"],
-    "ritual_list_drop_QCss__Value": ["nothing", "address"]
+    "ritual_list_drop_QCss__Value": ["nothing", "address"],
+    "ritual_meta_type_QCss_Value": ["address"],
+    "ritual_list_meta_type_QCss__Value": ["address"],
+    "ritual_list_meta_sequence_QCss__Value": ["address"]
   }
 }

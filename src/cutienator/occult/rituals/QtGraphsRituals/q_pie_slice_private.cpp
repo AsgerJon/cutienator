@@ -16,6 +16,7 @@
 #include <QtGraphs/private/qpieslice_p.h>
 #if QT_CONFIG(graphs_2d_high_quality_backend)
 #include <QtQuickShapes/private/qquickshape_p.h>
+#include <cstring>
 #endif
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
@@ -233,6 +234,41 @@ inline void QPieSlicePrivate::setLabelPosition(QPieSlice::LabelPosition position
 }
 //  -----------------------------------------------------------------------
 
+//  A QPieSlicePrivate that Python can take functions over in. Every QPieSlicePrivate
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQPieSlicePrivateCall0)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+class CuteQPieSlicePrivate : public QPieSlicePrivate {
+public:
+  using QPieSlicePrivate::QPieSlicePrivate;
+  void *taken[1] = {};
+
+  bool take(const char *key, void *call) {
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[0] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+    return false;
+  }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQPieSlicePrivateCall0 cuteCall = reinterpret_cast<CuteQPieSlicePrivateCall0>(taken[0]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+};
+
 //  QPieSlicePrivate *QPieSlicePrivate::get(QPieSlice *item)
 extern "C" Q_DECL_EXPORT
 QPieSlicePrivate *ritual_ZN16QPieSlicePrivate3getEP9QPieSlice(
@@ -250,7 +286,7 @@ const QPieSlicePrivate *ritual_ZN16QPieSlicePrivate3getEPK9QPieSlice(
 //  QPieSlicePrivate::QPieSlicePrivate()
 extern "C" Q_DECL_EXPORT
 QPieSlicePrivate *ritual_ZN16QPieSlicePrivateC1Ev() {
-  return new QPieSlicePrivate();
+  return new CuteQPieSlicePrivate();
 }
 
 //  QPieSlicePrivate::~QPieSlicePrivate()
@@ -800,6 +836,32 @@ void ritual_set_16QPieSlicePrivate16m_subSlicesRatio(
     QPieSlicePrivate *self,
     qreal value) {
   self->m_subSlicesRatio = value;
+}
+
+#endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_donut_pie))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_donut_pie))
+
+//  a Python function taken by a CuteQPieSlicePrivate, for the function named
+//      by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QPieSlicePrivate(
+    QPieSlicePrivate *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQPieSlicePrivate *>(self)->take(key, call);
+}
+
+//  the QMetaType of QPieSlicePrivate, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QPieSlicePrivate() {
+  return new QMetaType(QMetaType::fromType<QPieSlicePrivate>());
 }
 
 #endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_donut_pie))

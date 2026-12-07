@@ -91,6 +91,7 @@
     ],
     "ritual_set_26QSGRhiShaderEffectMaterial14m_dummyTexture": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSGRhiShaderEffectMaterial": ["address"]
   }
 }

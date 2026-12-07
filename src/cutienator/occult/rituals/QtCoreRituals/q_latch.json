@@ -16,6 +16,7 @@
     "ritual_ZNK6QLatch8try_waitEv": ["bool", "address"],
     "ritual_ZN6QLatch15arrive_and_waitEi": ["nothing", "address", "int"],
     "ritual_ZN6QLatch12waitInternalEi": ["nothing", "address", "int"],
-    "ritual_ZN6QLatch6wakeUpEv": ["nothing", "address"]
+    "ritual_ZN6QLatch6wakeUpEv": ["nothing", "address"],
+    "ritual_meta_type_QLatch": ["address"]
   }
 }

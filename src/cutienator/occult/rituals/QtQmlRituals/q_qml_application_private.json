@@ -15,6 +15,10 @@
     "ritual_get_22QQmlApplicationPrivate4args": ["address", "address"],
     "ritual_set_22QQmlApplicationPrivate4args": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QQmlApplicationPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QQmlApplicationPrivate": ["address"]
   }
 }

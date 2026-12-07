@@ -9,6 +9,7 @@
     "ritual_ZN3QV410ObjectItemD1Ev": ["nothing", "address"],
     "ritual_ZN3QV410ObjectItemC1ERKS0_": ["address", "address"],
     "ritual_get_3QV410ObjectItem1o": ["address", "address"],
-    "ritual_set_3QV410ObjectItem1o": ["nothing", "address", "address"]
+    "ritual_set_3QV410ObjectItem1o": ["nothing", "address", "address"],
+    "ritual_meta_type_QV4_ObjectItem": ["address"]
   }
 }

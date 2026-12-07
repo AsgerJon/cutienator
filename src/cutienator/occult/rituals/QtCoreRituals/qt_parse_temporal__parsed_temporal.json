@@ -53,6 +53,7 @@
     ],
     "ritual_set_15QtParseTemporal14ParsedTemporal4year": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QtParseTemporal_ParsedTemporal": ["address"]
   }
 }

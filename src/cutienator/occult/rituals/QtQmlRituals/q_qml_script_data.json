@@ -22,6 +22,7 @@
     ],
     "ritual_drop_QQmlScriptData__QQmlRefPointer_QQmlContextData": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlScriptData": ["address"]
   }
 }

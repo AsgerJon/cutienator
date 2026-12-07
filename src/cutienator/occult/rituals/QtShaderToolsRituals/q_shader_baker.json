@@ -58,6 +58,7 @@
     "ritual_set_12QShaderBaker1d": ["nothing", "address", "address"],
     "ritual_cute_shader_baker_set_generated_shaders": [
       "nothing", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QShaderBaker": ["address"]
   }
 }

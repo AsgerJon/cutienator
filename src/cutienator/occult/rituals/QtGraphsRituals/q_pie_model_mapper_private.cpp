@@ -18,6 +18,7 @@
 #include <QtGraphs/qpiemodelmapper.h>
 #include <QtGraphs/qpieseries.h>
 #include <QtGraphs/private/qpiemodelmapper_p.h>
+#include <cstring>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -233,6 +234,41 @@ inline void QPieModelMapperPrivate::blockSeriesSignals(bool block) {
 }
 //  -----------------------------------------------------------------------
 
+//  A QPieModelMapperPrivate that Python can take functions over in. Every QPieModelMapperPrivate
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQPieModelMapperPrivateCall0)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+class CuteQPieModelMapperPrivate : public QPieModelMapperPrivate {
+public:
+  using QPieModelMapperPrivate::QPieModelMapperPrivate;
+  void *taken[1] = {};
+
+  bool take(const char *key, void *call) {
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[0] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+    return false;
+  }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQPieModelMapperPrivateCall0 cuteCall = reinterpret_cast<CuteQPieModelMapperPrivateCall0>(taken[0]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+};
+
 //  QPieModelMapper *QPieModelMapperPrivate::q_func()
 extern "C" Q_DECL_EXPORT
 QPieModelMapper *ritual_ZN22QPieModelMapperPrivate6q_funcEv(
@@ -250,7 +286,7 @@ const QPieModelMapper *ritual_ZNK22QPieModelMapperPrivate6q_funcEv(
 //  QPieModelMapperPrivate::QPieModelMapperPrivate()
 extern "C" Q_DECL_EXPORT
 QPieModelMapperPrivate *ritual_ZN22QPieModelMapperPrivateC1Ev() {
-  return new QPieModelMapperPrivate();
+  return new CuteQPieModelMapperPrivate();
 }
 
 //  QPieModelMapperPrivate::~QPieModelMapperPrivate()
@@ -534,6 +570,32 @@ void ritual_set_22QPieModelMapperPrivate19m_modelSignalsBlock(
     QPieModelMapperPrivate *self,
     bool value) {
   self->m_modelSignalsBlock = value;
+}
+
+#endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_donut_pie))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_donut_pie))
+
+//  a Python function taken by a CuteQPieModelMapperPrivate, for the function
+//      named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QPieModelMapperPrivate(
+    QPieModelMapperPrivate *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQPieModelMapperPrivate *>(self)->take(key, call);
+}
+
+//  the QMetaType of QPieModelMapperPrivate, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QPieModelMapperPrivate() {
+  return new QMetaType(QMetaType::fromType<QPieModelMapperPrivate>());
 }
 
 #endif  // (QT_CONFIG(graphs_2d)) && (!(!QT_CONFIG(graphs_2d_area) && !QT_CONFIG(graphs_2d_bar) && !QT_CONFIG(graphs_2d_donut_pie) && !QT_CONFIG(graphs_2d_line) && !QT_CONFIG(graphs_2d_scatter) && !QT_CONFIG(graphs_2d_spline) && !QT_CONFIG(graphs_2d_custom))) && (QT_CONFIG(graphs_2d_donut_pie))

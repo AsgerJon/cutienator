@@ -54,6 +54,7 @@
     "ritual_get_19QQuickItemKeyFilter6m_next": ["address", "address"],
     "ritual_set_19QQuickItemKeyFilter6m_next": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickItemKeyFilter": ["address"]
   }
 }

@@ -37,6 +37,9 @@
     ],
     "ritual_get_20QSpatialAudioPrivate26QSpatialAudioPlaybackState8m_buffer": [
       "address", "address"
+    ],
+    "ritual_meta_type_QSpatialAudioPrivate_QSpatialAudioPlaybackState": [
+      "address"
     ]
   }
 }

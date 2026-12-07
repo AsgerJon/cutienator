@@ -37,6 +37,7 @@
     "ritual_get_17QChartViewPrivate17m_rubberBandFlags": ["int", "address"],
     "ritual_set_17QChartViewPrivate17m_rubberBandFlags": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QChartViewPrivate": ["address"]
   }
 }

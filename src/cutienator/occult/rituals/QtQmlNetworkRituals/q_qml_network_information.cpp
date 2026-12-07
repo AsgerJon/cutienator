@@ -53,3 +53,22 @@ QQmlNetworkInformation *ritual_ZN22QQmlNetworkInformationC1ERKS_(
     const QQmlNetworkInformation *other) {
   return new QQmlNetworkInformation(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QQmlNetworkInformation, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlNetworkInformation() {
+  return new QMetaType(QMetaType::fromType<QQmlNetworkInformation>());
+}
+
+//  the meta-object moc wrote for QQmlNetworkInformation, which Qt marks
+//      Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QQmlNetworkInformation() {
+  return &QQmlNetworkInformation::staticMetaObject;
+}

@@ -1,5 +1,12 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qstandardpaths.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-07: 'ritual_meta_type_QStandardPaths' taken
+//  out, which the finishing class run of 2026-12-07 added (MetaTypeExpert):
+//  the linker refuses the QMetaType Qt's template 'QMetaType::fromType'
+//  makes of QStandardPaths, as it needs 'QStandardPaths::QStandardPaths()',
+//  which no library of Qt offers, and refuses it at no ritual alone, so
+//  Summon left the whole file out. A retake adds it again; take it out again
+//  by hand.
 #include <QtCore/qglobal.h>
 #if !defined(QT_NO_STANDARDPATHS)
 #include <QtCore/qstandardpaths.h>
@@ -125,6 +132,36 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QStandardPaths__StandardLocation(
     QList<QStandardPaths::StandardLocation> *self) {
   delete self;
+}
+
+#endif  // !defined(QT_NO_STANDARDPATHS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if !defined(QT_NO_STANDARDPATHS)
+
+//  the meta-object moc wrote for QStandardPaths, which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QStandardPaths() {
+  return &QStandardPaths::staticMetaObject;
+}
+
+//  the QMetaType of QList<QStandardPaths::StandardLocation>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QStandardPaths__StandardLocation() {
+  return new QMetaType(QMetaType::fromType<QList<QStandardPaths::StandardLocation>>());
+}
+
+//  the QMetaSequence of QList<QStandardPaths::StandardLocation>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QStandardPaths__StandardLocation() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QStandardPaths::StandardLocation>>());
 }
 
 #endif  // !defined(QT_NO_STANDARDPATHS)

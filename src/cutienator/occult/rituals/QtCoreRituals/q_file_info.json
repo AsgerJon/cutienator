@@ -139,6 +139,9 @@
     ],
     "ritual_ZN9QFileInfo7setFileINSt10filesystem7__cxx114pathELi0EEEvRKT_": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QFileInfo": ["address"],
+    "ritual_list_meta_type_QFileInfo": ["address"],
+    "ritual_list_meta_sequence_QFileInfo": ["address"]
   }
 }

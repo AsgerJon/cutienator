@@ -25,6 +25,9 @@
     ],
     "ritual_set_16QVkCommandBuffer16ComputePassState19AccessFlagsAndIsNew5isNew": [
       "nothing", "address", "bool"
+    ],
+    "ritual_meta_type_QVkCommandBuffer_ComputePassState_AccessFlagsAndIsNew": [
+      "address"
     ]
   }
 }

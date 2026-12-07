@@ -49,6 +49,7 @@
     ],
     "ritual_set_28QLottieGradientHolderContent10m_endPoint": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QLottieGradientHolderContent": ["address"]
   }
 }

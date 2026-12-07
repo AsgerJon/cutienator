@@ -28,6 +28,7 @@
       "nothing", "address"
     ],
     "ritual_get_10QZipReader1d": ["address", "address"],
-    "ritual_set_10QZipReader1d": ["nothing", "address", "address"]
+    "ritual_set_10QZipReader1d": ["nothing", "address", "address"],
+    "ritual_meta_type_QZipReader": ["address"]
   }
 }

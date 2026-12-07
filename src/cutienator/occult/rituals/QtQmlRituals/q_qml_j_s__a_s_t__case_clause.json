@@ -44,6 +44,7 @@
     "ritual_get_6QQmlJS3AST10CaseClause10colonToken": ["address", "address"],
     "ritual_set_6QQmlJS3AST10CaseClause10colonToken": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlJS_AST_CaseClause": ["address"]
   }
 }

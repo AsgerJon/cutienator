@@ -135,6 +135,13 @@
     ],
     "ritual_ZN26QQuickShapeGenericRenderer13ShapePathDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QQuickShapeGenericRenderer_ShapePathData": ["address"],
+    "ritual_list_meta_type_QQuickShapeGenericRenderer__ShapePathData": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QQuickShapeGenericRenderer__ShapePathData": [
+      "address"
     ]
   }
 }

@@ -10,6 +10,7 @@
     ],
     "ritual_ZN3QV47Runtime3ShrD1Ev": ["nothing", "address"],
     "ritual_ZN3QV47Runtime3ShrC1Ev": ["address"],
-    "ritual_ZN3QV47Runtime3ShrC1ERKS1_": ["address", "address"]
+    "ritual_ZN3QV47Runtime3ShrC1ERKS1_": ["address", "address"],
+    "ritual_meta_type_QV4_Runtime_Shr": ["address"]
   }
 }

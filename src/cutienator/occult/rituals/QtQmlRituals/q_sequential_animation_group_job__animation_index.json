@@ -28,6 +28,9 @@
     ],
     "ritual_ZN28QSequentialAnimationGroupJob14AnimationIndexD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QSequentialAnimationGroupJob_AnimationIndex": [
+      "address"
     ]
   }
 }

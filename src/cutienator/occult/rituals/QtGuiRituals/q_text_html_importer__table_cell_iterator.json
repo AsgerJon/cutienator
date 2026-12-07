@@ -37,6 +37,7 @@
     ],
     "ritual_ZN17QTextHtmlImporter17TableCellIteratorD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QTextHtmlImporter_TableCellIterator": ["address"]
   }
 }

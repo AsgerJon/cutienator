@@ -14,6 +14,7 @@
     "ritual_ZN17QQmlEnginePrivate18SingletonInstancesC1Ev": ["address"],
     "ritual_ZN17QQmlEnginePrivate18SingletonInstancesD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlEnginePrivate_SingletonInstances": ["address"]
   }
 }

@@ -23,6 +23,9 @@
     "ritual_get_7Message22customLineForDisabling": ["address", "address"],
     "ritual_set_7Message22customLineForDisabling": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Message": ["address"],
+    "ritual_list_meta_type_Message": ["address"],
+    "ritual_list_meta_sequence_Message": ["address"]
   }
 }

@@ -12,6 +12,42 @@
 #include <QtOpcUa/qopcuaapplicationidentity.h>
 #include <QtOpcUa/qopcuapkiconfiguration.h>
 #include <QtCore/qlist.h>
+#include <cstring>
+
+//  A QOpcUaClientPrivate that Python can take functions over in. Every QOpcUaClientPrivate
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQOpcUaClientPrivateCall0)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+class CuteQOpcUaClientPrivate : public QOpcUaClientPrivate {
+public:
+  using QOpcUaClientPrivate::QOpcUaClientPrivate;
+  void *taken[1] = {};
+
+  bool take(const char *key, void *call) {
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[0] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+    return false;
+  }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQOpcUaClientPrivateCall0 cuteCall = reinterpret_cast<CuteQOpcUaClientPrivateCall0>(taken[0]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+};
 
 //  QOpcUaClient *QOpcUaClientPrivate::q_func()
 extern "C" Q_DECL_EXPORT
@@ -31,7 +67,7 @@ const QOpcUaClient *ritual_ZNK19QOpcUaClientPrivate6q_funcEv(
 extern "C" Q_DECL_EXPORT
 QOpcUaClientPrivate *ritual_ZN19QOpcUaClientPrivateC1EP16QOpcUaClientImpl(
     QOpcUaClientImpl *impl) {
-  return new QOpcUaClientPrivate(impl);
+  return new CuteQOpcUaClientPrivate(impl);
 }
 
 //  QOpcUaClientPrivate::~QOpcUaClientPrivate()
@@ -319,4 +355,26 @@ void ritual_set_19QOpcUaClientPrivate30m_namespaceArrayUpdateInterval(
     QOpcUaClientPrivate *self,
     unsigned int value) {
   self->m_namespaceArrayUpdateInterval = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  a Python function taken by a CuteQOpcUaClientPrivate, for the function
+//      named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QOpcUaClientPrivate(
+    QOpcUaClientPrivate *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQOpcUaClientPrivate *>(self)->take(key, call);
+}
+
+//  the QMetaType of QOpcUaClientPrivate, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QOpcUaClientPrivate() {
+  return new QMetaType(QMetaType::fromType<QOpcUaClientPrivate>());
 }

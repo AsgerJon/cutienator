@@ -23,6 +23,7 @@
     "ritual_get_11QVectorPath10CacheEntry4next": ["address", "address"],
     "ritual_set_11QVectorPath10CacheEntry4next": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QVectorPath_CacheEntry": ["address"]
   }
 }

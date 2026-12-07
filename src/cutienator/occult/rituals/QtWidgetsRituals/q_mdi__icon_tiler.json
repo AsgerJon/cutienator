@@ -12,6 +12,7 @@
     "ritual_ZN4QMdi9IconTilerD1Ev": ["nothing", "address"],
     "ritual_own_ZNK4QMdi9IconTiler4typeEv": ["int", "address"],
     "ritual_ZN4QMdi9IconTilerC1Ev": ["address"],
-    "ritual_ZN4QMdi9IconTilerC1ERKS0_": ["address", "address"]
+    "ritual_ZN4QMdi9IconTilerC1ERKS0_": ["address", "address"],
+    "ritual_meta_type_QMdi_IconTiler": ["address"]
   }
 }

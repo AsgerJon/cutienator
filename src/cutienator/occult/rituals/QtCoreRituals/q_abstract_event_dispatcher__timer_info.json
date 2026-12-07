@@ -45,6 +45,11 @@
     ],
     "ritual_list_drop_QAbstractEventDispatcher__TimerInfo": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QAbstractEventDispatcher_TimerInfo": ["address"],
+    "ritual_list_meta_type_QAbstractEventDispatcher__TimerInfo": ["address"],
+    "ritual_list_meta_sequence_QAbstractEventDispatcher__TimerInfo": [
+      "address"
     ]
   }
 }

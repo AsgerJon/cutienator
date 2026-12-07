@@ -46,6 +46,7 @@
     "ritual_ZN17QSqlQueryModelSql5whereERK7QString": ["text", "text"],
     "ritual_ZN17QSqlQueryModelSqlD1Ev": ["nothing", "address"],
     "ritual_ZN17QSqlQueryModelSqlC1Ev": ["address"],
-    "ritual_ZN17QSqlQueryModelSqlC1ERKS_": ["address", "address"]
+    "ritual_ZN17QSqlQueryModelSqlC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QSqlQueryModelSql": ["address"]
   }
 }

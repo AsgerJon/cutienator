@@ -82,6 +82,11 @@
     ],
     "ritual_list_drop_QShaderDescription__InOutVariable": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QShaderDescription_InOutVariable": ["address"],
+    "ritual_list_meta_type_QShaderDescription__InOutVariable": ["address"],
+    "ritual_list_meta_sequence_QShaderDescription__InOutVariable": [
+      "address"
     ]
   }
 }

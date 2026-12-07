@@ -22,6 +22,9 @@
     "ritual_list_at_QSensorFilter_ptr": ["address", "address", "long long"],
     "ritual_list_drop_QSensorFilter_ptr": ["nothing", "address"],
     "ritual_get_13QSensorFilter8m_sensor": ["address", "address"],
-    "ritual_set_13QSensorFilter8m_sensor": ["nothing", "address", "address"]
+    "ritual_set_13QSensorFilter8m_sensor": ["nothing", "address", "address"],
+    "ritual_meta_type_QSensorFilter": ["address"],
+    "ritual_list_meta_type_QSensorFilter_ptr": ["address"],
+    "ritual_list_meta_sequence_QSensorFilter_ptr": ["address"]
   }
 }

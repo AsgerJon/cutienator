@@ -37,6 +37,9 @@
     ],
     "ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader10BufferViewD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_Qt3DRender_Render_GLTFSkeletonLoader_BufferView": [
+      "address"
     ]
   }
 }

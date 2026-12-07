@@ -32,6 +32,7 @@
     ],
     "ritual_ZN25QQmlJSMetaPropertyBinding7Content6ScriptD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlJSMetaPropertyBinding_Content_Script": ["address"]
   }
 }

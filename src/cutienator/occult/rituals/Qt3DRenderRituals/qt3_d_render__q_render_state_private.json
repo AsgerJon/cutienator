@@ -24,6 +24,7 @@
     "ritual_take_Qt3DRender_QRenderStatePrivate": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_get_10Qt3DRender19QRenderStatePrivate6m_type": ["int", "address"]
+    "ritual_get_10Qt3DRender19QRenderStatePrivate6m_type": ["int", "address"],
+    "ritual_meta_type_Qt3DRender_QRenderStatePrivate": ["address"]
   }
 }

@@ -33,6 +33,7 @@
     "ritual_get_27QQuick3DParticleDataCurrent5color": ["address", "address"],
     "ritual_set_27QQuick3DParticleDataCurrent5color": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuick3DParticleDataCurrent": ["address"]
   }
 }

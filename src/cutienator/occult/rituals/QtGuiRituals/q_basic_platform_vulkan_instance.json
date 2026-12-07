@@ -192,6 +192,7 @@
     ],
     "ritual_drop_QBasicPlatformVulkanInstance__QList_QVulkanInstance_DebugUtilsFilter": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QBasicPlatformVulkanInstance": ["address"]
   }
 }

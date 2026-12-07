@@ -47,6 +47,9 @@
     "ritual_list_at_qdesigner_internal__ItemData": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_qdesigner_internal__ItemData": ["nothing", "address"]
+    "ritual_list_drop_qdesigner_internal__ItemData": ["nothing", "address"],
+    "ritual_meta_type_qdesigner_internal_ItemData": ["address"],
+    "ritual_list_meta_type_qdesigner_internal__ItemData": ["address"],
+    "ritual_list_meta_sequence_qdesigner_internal__ItemData": ["address"]
   }
 }

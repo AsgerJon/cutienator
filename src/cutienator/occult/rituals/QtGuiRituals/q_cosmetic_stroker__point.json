@@ -11,6 +11,7 @@
     "ritual_get_16QCosmeticStroker5Point1x": ["int", "address"],
     "ritual_set_16QCosmeticStroker5Point1x": ["nothing", "address", "int"],
     "ritual_get_16QCosmeticStroker5Point1y": ["int", "address"],
-    "ritual_set_16QCosmeticStroker5Point1y": ["nothing", "address", "int"]
+    "ritual_set_16QCosmeticStroker5Point1y": ["nothing", "address", "int"],
+    "ritual_meta_type_QCosmeticStroker_Point": ["address"]
   }
 }

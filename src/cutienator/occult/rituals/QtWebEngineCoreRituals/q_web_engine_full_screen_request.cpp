@@ -93,3 +93,23 @@ QWebEngineFullScreenRequest *ritual_ZN27QWebEngineFullScreenRequestC1ERK4QUrlbRK
       toggleOn,
       *setFullScreenCallback);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QWebEngineFullScreenRequest, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QWebEngineFullScreenRequest() {
+  return new QMetaType(QMetaType::fromType<QWebEngineFullScreenRequest>());
+}
+
+//  the meta-object moc wrote for QWebEngineFullScreenRequest, which Qt marks
+//      Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QWebEngineFullScreenRequest() {
+  return &QWebEngineFullScreenRequest::staticMetaObject;
+}

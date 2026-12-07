@@ -35,6 +35,7 @@
     ],
     "ritual_set_9Qt3DInput5Input13LogicalDevice9m_actions": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DInput_Input_LogicalDevice": ["address"]
   }
 }

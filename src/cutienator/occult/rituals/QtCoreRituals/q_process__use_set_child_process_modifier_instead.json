@@ -9,6 +9,9 @@
     ],
     "ritual_ZN8QProcess35Use_setChildProcessModifier_InsteadD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QProcess_Use_setChildProcessModifier_Instead": [
+      "address"
     ]
   }
 }

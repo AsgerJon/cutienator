@@ -86,6 +86,7 @@
     ],
     "ritual_set_23QScxmlExecutableContent10StateTable5State17serviceFactoryIds": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QScxmlExecutableContent_StateTable_State": ["address"]
   }
 }

@@ -2585,3 +2585,29 @@ QHash<int, QByteArray> *ritual_own_ZNK18QAbstractItemModel9roleNamesEv(
 
 #endif  // QT_CONFIG(itemmodel)
 #endif  // QT_CONFIG(itemmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+
+//  the QMetaType of QList<QAbstractItemModel *>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QAbstractItemModel_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QAbstractItemModel *>>());
+}
+
+//  the QMetaSequence of QList<QAbstractItemModel *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QAbstractItemModel_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QAbstractItemModel *>>());
+}
+
+#endif  // QT_CONFIG(itemmodel)
+#endif  // QT_CONFIG(itemmodel)

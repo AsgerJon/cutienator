@@ -49,10 +49,10 @@ class QOptionsWidget(QWidget):
   'setInvalidOptionText', 'optionSelectionChanged', 'optionText',
   'appendItem', 'appendSeparator'. None can be made from Python: one comes
   out of a function of another class that gives one back. The data members of
-  Qt's QOptionsWidget that Python can read are attributes, 7 in all:
+  Qt's QOptionsWidget that Python can read are attributes, 8 in all:
   'm_listWidget', 'm_noOptionText', 'm_invalidOptionText', 'm_validOptions',
-  'm_invalidOptions', 'm_selectedOptions', 'm_optionToItem'; see the section
-  'NAMESPACE'.
+  'm_invalidOptions', 'm_selectedOptions', 'm_optionToItem',
+  'm_itemToOption'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -118,6 +118,7 @@ class QOptionsWidget(QWidget):
   m_invalidOptions = Field()
   m_selectedOptions = Field()
   m_optionToItem = Field()
+  m_itemToOption = Field()
 
   #  Virtual Variables
 
@@ -210,6 +211,22 @@ class QOptionsWidget(QWidget):
     )
     from ..QtWidgets import QListWidgetItem
     return QHash[str, QListWidgetItem]._cuteInside(address, self)
+
+  @m_itemToOption.GET
+  def _getM_itemToOption(self) -> QHash[QListWidgetItem, str]:
+    """
+    Reads Qt's data member 'QHash<QListWidgetItem *, QString>
+    QOptionsWidget::m_itemToOption' in place: what it gives stands for the
+    member itself, and a change made through it changes this QOptionsWidget.
+    It keeps this object alive while it is held.
+    """
+    #  reads the data member QHash<QListWidgetItem *, QString>
+    #      QOptionsWidget::m_itemToOption
+    address = self.uglySide.call(
+        'ritual_get_14QOptionsWidget14m_itemToOption',
+    )
+    from ..QtWidgets import QListWidgetItem
+    return QHash[QListWidgetItem, str]._cuteInside(address, self)
 
   def metaObject(self) -> Optional[QMetaObject]:
     """
@@ -402,6 +419,25 @@ class QOptionsWidget(QWidget):
     #      QOptionsWidget::m_optionToItem
     self.uglySide.call(
         'ritual_set_14QOptionsWidget14m_optionToItem', self._valueOf(value),
+    )
+
+  @m_itemToOption.SET
+  def _setM_itemToOption(self, value: QHash[QListWidgetItem, str]) -> None:
+    """
+    Writes Qt's data member 'QHash<QListWidgetItem *, QString>
+    QOptionsWidget::m_itemToOption'. Anything but what the member holds is
+    refused with 'TypeException'.
+    """
+    from ..QtWidgets import QListWidgetItem
+    if isinstance(value, (list, tuple)):
+      value = QHash[QListWidgetItem, str](value)
+    if not isinstance(value, QHash[QListWidgetItem, str]):
+      raise TypeException(
+          'm_itemToOption', value, QHash[QListWidgetItem, str])
+    #  writes the data member QHash<QListWidgetItem *, QString>
+    #      QOptionsWidget::m_itemToOption
+    self.uglySide.call(
+        'ritual_set_14QOptionsWidget14m_itemToOption', self._valueOf(value),
     )
 
   @overload(QStringList, QStringList)

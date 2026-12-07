@@ -33,6 +33,7 @@
     "ritual_get_16QSGBatchRenderer4Rect2br": ["address", "address"],
     "ritual_set_16QSGBatchRenderer4Rect2br": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSGBatchRenderer_Rect": ["address"]
   }
 }

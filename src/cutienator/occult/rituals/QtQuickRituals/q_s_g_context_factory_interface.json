@@ -20,6 +20,7 @@
     "ritual_take_QSGContextFactoryInterface": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_ZN26QSGContextFactoryInterfaceC1Ev": ["address"]
+    "ritual_ZN26QSGContextFactoryInterfaceC1Ev": ["address"],
+    "ritual_meta_type_QSGContextFactoryInterface": ["address"]
   }
 }

@@ -98,6 +98,13 @@
     ],
     "ritual_map_drop_QHash_QGeoPositionInfo__Attribute_qreal": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QGeoPositionInfo": ["address"],
+    "ritual_map_meta_type_QHash_QGeoPositionInfo__Attribute_qreal": [
+      "address"
+    ],
+    "ritual_map_meta_association_QHash_QGeoPositionInfo__Attribute_qreal": [
+      "address"
     ]
   }
 }

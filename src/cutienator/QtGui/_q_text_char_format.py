@@ -22,7 +22,7 @@ from ..QtCore import QList, QMap, QStringList
 from . import QFont, QTextFormat
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Optional
+  from typing import Any, Never, Optional
 
   from ..QtCore import QDataStream, QVariant
   from . import QColor, QPen

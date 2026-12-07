@@ -40,6 +40,10 @@
     ],
     "ritual_map_drop_QMultiHash_QString_QOpcUaPlugin_ptr": [
       "nothing", "address"
+    ],
+    "ritual_map_meta_type_QMultiHash_QString_QOpcUaPlugin_ptr": ["address"],
+    "ritual_map_meta_association_QMultiHash_QString_QOpcUaPlugin_ptr": [
+      "address"
     ]
   }
 }

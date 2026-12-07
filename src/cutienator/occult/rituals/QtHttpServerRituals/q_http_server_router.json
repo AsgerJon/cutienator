@@ -29,6 +29,7 @@
     ],
     "ritual_cute_http_router_add_rule": [
       "address", "address", "address", "address", "long long"
-    ]
+    ],
+    "ritual_meta_type_QHttpServerRouter": ["address"]
   }
 }

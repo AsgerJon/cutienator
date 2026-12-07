@@ -22,6 +22,7 @@
     "ritual_get_12QIconPrivate9detach_no": ["int", "address"],
     "ritual_set_12QIconPrivate9detach_no": ["nothing", "address", "int"],
     "ritual_get_12QIconPrivate7is_mask": ["bool", "address"],
-    "ritual_set_12QIconPrivate7is_mask": ["nothing", "address", "bool"]
+    "ritual_set_12QIconPrivate7is_mask": ["nothing", "address", "bool"],
+    "ritual_meta_type_QIconPrivate": ["address"]
   }
 }

@@ -8,6 +8,7 @@
     "ritual_ZN17QAbstractUndoItem4undoEv": ["nothing", "address"],
     "ritual_ZN17QAbstractUndoItem4redoEv": ["nothing", "address"],
     "ritual_take_QAbstractUndoItem": ["bool", "address", "chars", "address"],
-    "ritual_ZN17QAbstractUndoItemC1Ev": ["address"]
+    "ritual_ZN17QAbstractUndoItemC1Ev": ["address"],
+    "ritual_meta_type_QAbstractUndoItem": ["address"]
   }
 }

@@ -19,6 +19,7 @@
     "ritual_ZN21QPropertyBindingErrorD1Ev": ["nothing", "address"],
     "ritual_ZNK21QPropertyBindingError8hasErrorEv": ["bool", "address"],
     "ritual_ZNK21QPropertyBindingError4typeEv": ["int", "address"],
-    "ritual_ZNK21QPropertyBindingError11descriptionEv": ["text", "address"]
+    "ritual_ZNK21QPropertyBindingError11descriptionEv": ["text", "address"],
+    "ritual_meta_type_QPropertyBindingError": ["address"]
   }
 }

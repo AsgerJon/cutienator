@@ -23,6 +23,7 @@
     ],
     "ritual_set_13QSvgCssValues19BezierControlPoints2c2": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSvgCssValues_BezierControlPoints": ["address"]
   }
 }

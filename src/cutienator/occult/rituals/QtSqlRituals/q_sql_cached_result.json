@@ -47,6 +47,7 @@
     ],
     "ritual_own_ZN16QSqlCachedResult27setNumericalPrecisionPolicyEN4QSql24NumericalPrecisionPolicyE": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QSqlCachedResult": ["address"]
   }
 }

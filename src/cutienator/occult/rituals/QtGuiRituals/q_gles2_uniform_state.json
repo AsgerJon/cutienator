@@ -11,6 +11,7 @@
     "ritual_get_18QGles2UniformState14componentCount": ["int", "address"],
     "ritual_set_18QGles2UniformState14componentCount": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QGles2UniformState": ["address"]
   }
 }

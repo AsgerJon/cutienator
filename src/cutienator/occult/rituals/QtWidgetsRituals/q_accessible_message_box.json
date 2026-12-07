@@ -17,6 +17,7 @@
     ],
     "ritual_own_ZNK21QAccessibleMessageBox4textEN11QAccessible4TextE": [
       "text", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QAccessibleMessageBox": ["address"]
   }
 }

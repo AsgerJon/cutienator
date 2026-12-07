@@ -45,6 +45,8 @@
     "ritual_ZN16QWaylandXdgShell18handleFocusChangedEP15QWaylandSurfaceS1_": [
       "nothing", "address", "address", "address"
     ],
-    "ritual_own_ZN16QWaylandXdgShell10initializeEv": ["nothing", "address"]
+    "ritual_own_ZN16QWaylandXdgShell10initializeEv": ["nothing", "address"],
+    "ritual_meta_type_QWaylandXdgShell": ["address"],
+    "ritual_method_list_QWaylandXdgShell": ["address"]
   }
 }

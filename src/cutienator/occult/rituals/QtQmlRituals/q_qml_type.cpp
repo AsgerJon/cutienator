@@ -709,3 +709,39 @@ extern "C" Q_DECL_EXPORT
 void ritual_qset_drop_QQmlType(QSet<QQmlType> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  the QMetaType of QQmlType, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlType() {
+  return new QMetaType(QMetaType::fromType<QQmlType>());
+}
+
+//  the QMetaType of QList<QQmlType>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QQmlType() {
+  return new QMetaType(QMetaType::fromType<QList<QQmlType>>());
+}
+
+//  the QMetaSequence of QList<QQmlType>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QQmlType() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QQmlType>>());
+}
+
+//  the QMetaType of QSet<QQmlType>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_qset_meta_type_QQmlType() {
+  return new QMetaType(QMetaType::fromType<QSet<QQmlType>>());
+}
+
+//  the QMetaSequence of QSet<QQmlType>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_qset_meta_sequence_QQmlType() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QSet<QQmlType>>());
+}

@@ -17,6 +17,7 @@
     "ritual_ZN9QtWayland31HardwareLayerIntegrationFactoryC1Ev": ["address"],
     "ritual_ZN9QtWayland31HardwareLayerIntegrationFactoryC1ERKS0_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QtWayland_HardwareLayerIntegrationFactory": ["address"]
   }
 }

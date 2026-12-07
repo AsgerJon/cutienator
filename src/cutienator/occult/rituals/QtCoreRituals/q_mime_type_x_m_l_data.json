@@ -27,6 +27,7 @@
     "ritual_get_16QMimeTypeXMLData12globPatterns": ["address", "address"],
     "ritual_set_16QMimeTypeXMLData12globPatterns": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QMimeTypeXMLData": ["address"]
   }
 }

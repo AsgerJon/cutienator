@@ -94,3 +94,28 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_12qoutputrange8accuracy(qoutputrange *self, qreal value) {
   self->accuracy = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of qoutputrange, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_qoutputrange() {
+  return new QMetaType(QMetaType::fromType<qoutputrange>());
+}
+
+//  the QMetaType of QList<qoutputrange>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_qoutputrange() {
+  return new QMetaType(QMetaType::fromType<QList<qoutputrange>>());
+}
+
+//  the QMetaSequence of QList<qoutputrange>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_qoutputrange() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<qoutputrange>>());
+}

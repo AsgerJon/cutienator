@@ -35,6 +35,7 @@
     ],
     "ritual_own_ZNK24QAccessibleStackedWidget5childEi": [
       "address", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QAccessibleStackedWidget": ["address"]
   }
 }

@@ -44,6 +44,7 @@
     ],
     "ritual_set_33QWebEngineNewWindowRequestPrivate16isRequestHandled": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QWebEngineNewWindowRequestPrivate": ["address"]
   }
 }

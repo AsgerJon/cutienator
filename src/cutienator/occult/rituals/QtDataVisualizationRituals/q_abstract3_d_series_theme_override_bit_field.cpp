@@ -156,3 +156,16 @@ void ritual_set_38QAbstract3DSeriesThemeOverrideBitField30multiHighlightGradient
     bool value) {
   self->multiHighlightGradientOverride = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QAbstract3DSeriesThemeOverrideBitField, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QAbstract3DSeriesThemeOverrideBitField() {
+  return new QMetaType(QMetaType::fromType<QAbstract3DSeriesThemeOverrideBitField>());
+}

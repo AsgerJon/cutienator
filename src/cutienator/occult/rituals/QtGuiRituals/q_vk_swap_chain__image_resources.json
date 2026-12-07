@@ -43,6 +43,7 @@
     "ritual_get_12QVkSwapChain14ImageResources7lastUse": ["int", "address"],
     "ritual_set_12QVkSwapChain14ImageResources7lastUse": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QVkSwapChain_ImageResources": ["address"]
   }
 }

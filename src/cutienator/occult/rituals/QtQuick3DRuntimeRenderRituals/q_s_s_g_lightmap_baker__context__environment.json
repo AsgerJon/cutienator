@@ -29,6 +29,7 @@
     ],
     "ritual_set_17QSSGLightmapBaker7Context11Environment9lmOptions": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGLightmapBaker_Context_Environment": ["address"]
   }
 }

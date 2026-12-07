@@ -214,3 +214,13 @@ QV4::SequencePrototype::RawCopyResult ritual_ZN3QV417SequencePrototype15getRawCo
       container,
       *typeHint);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  the QMetaType of QV4::SequencePrototype, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QV4_SequencePrototype() {
+  return new QMetaType(QMetaType::fromType<QV4::SequencePrototype>());
+}

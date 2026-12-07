@@ -6,6 +6,7 @@
   "sigils": {
     "ritual_ZN20QTextFrameLayoutDataD1Ev": ["nothing", "address"],
     "ritual_ZN20QTextFrameLayoutDataC1Ev": ["address"],
-    "ritual_ZN20QTextFrameLayoutDataC1ERKS_": ["address", "address"]
+    "ritual_ZN20QTextFrameLayoutDataC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QTextFrameLayoutData": ["address"]
   }
 }

@@ -1712,9 +1712,15 @@ class QListViewPrivate(QAbstractItemViewPrivate):
     #      QModelIndex *index)
     row = ctypes.c_int()
     col = ctypes.c_int()
-    given = self.uglySide.call(
+    ritual = (
         'ritual_ZN16QListViewPrivate6dropOnEP10QDropEventPiS2_P11QModelInde'
-        'x',
+        'x')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN16QListViewPrivate6dropOnEP10QDropEventPiS2_P11QMod'
+          'elIndex')
+    given = self.uglySide.call(
+        ritual,
         self._addressOf(event), ctypes.addressof(row), ctypes.addressof(col),
         self._addressOf(index),
     )

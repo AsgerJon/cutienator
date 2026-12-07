@@ -29,6 +29,7 @@
       "address", "address", "address"
     ],
     "ritual_ZN28QQuickUntypedDeferredPointerD1Ev": ["nothing", "address"],
-    "ritual_ZNK28QQuickUntypedDeferredPointer4dataEv": ["address", "address"]
+    "ritual_ZNK28QQuickUntypedDeferredPointer4dataEv": ["address", "address"],
+    "ritual_meta_type_QQuickUntypedDeferredPointer": ["address"]
   }
 }

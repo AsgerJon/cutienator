@@ -121,6 +121,7 @@
     ],
     "ritual_set_18QQuickShapePrivate18triangulationScale": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_meta_type_QQuickShapePrivate": ["address"]
   }
 }

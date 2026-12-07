@@ -82,6 +82,7 @@
     "ritual_cute_canvas_painter_item_renderer_grab_canvas": [
       "bool", "address", "address", "address", "address", "address",
       "address"
-    ]
+    ],
+    "ritual_meta_type_QCanvasPainterItemRenderer": ["address"]
   }
 }

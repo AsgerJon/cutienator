@@ -15,6 +15,7 @@
     "ritual_take_QChildWindowEvent": ["bool", "address", "chars", "address"],
     "ritual_own_ZNK17QChildWindowEvent5cloneEv": ["address", "address"],
     "ritual_get_17QChildWindowEvent1c": ["address", "address"],
-    "ritual_set_17QChildWindowEvent1c": ["nothing", "address", "address"]
+    "ritual_set_17QChildWindowEvent1c": ["nothing", "address", "address"],
+    "ritual_meta_type_QChildWindowEvent": ["address"]
   }
 }

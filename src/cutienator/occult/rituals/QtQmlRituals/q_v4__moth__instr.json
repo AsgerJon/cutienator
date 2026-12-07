@@ -458,6 +458,7 @@
     "ritual_get_3QV44Moth5Instr8TailCall": ["address", "address"],
     "ritual_set_3QV44Moth5Instr8TailCall": ["nothing", "address", "address"],
     "ritual_get_3QV44Moth5Instr5Debug": ["address", "address"],
-    "ritual_set_3QV44Moth5Instr5Debug": ["nothing", "address", "address"]
+    "ritual_set_3QV44Moth5Instr5Debug": ["nothing", "address", "address"],
+    "ritual_meta_type_QV4_Moth_Instr": ["address"]
   }
 }

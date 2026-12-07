@@ -49,6 +49,15 @@
     ],
     "ritual_list_drop_Qt3DAnimation__Animation__GLTFImporter__Animation": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_Qt3DAnimation_Animation_GLTFImporter_Animation": [
+      "address"
+    ],
+    "ritual_list_meta_type_Qt3DAnimation__Animation__GLTFImporter__Animation": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_Qt3DAnimation__Animation__GLTFImporter__Animation": [
+      "address"
     ]
   }
 }

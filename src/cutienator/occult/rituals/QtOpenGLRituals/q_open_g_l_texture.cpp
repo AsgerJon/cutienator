@@ -1182,3 +1182,39 @@ void ritual_map_drop_QMultiHash_QOpenGLContext_ptr_QOpenGLTexture_ptr(
 }
 
 #endif  // !defined(QT_NO_OPENGL)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if !defined(QT_NO_OPENGL)
+
+//  the QMetaType of QOpenGLTexture, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QOpenGLTexture() {
+  return new QMetaType(QMetaType::fromType<QOpenGLTexture>());
+}
+
+//  the meta-object moc wrote for QOpenGLTexture, which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QOpenGLTexture() {
+  return &QOpenGLTexture::staticMetaObject;
+}
+
+//  the QMetaType of QMultiHash<QOpenGLContext *, QOpenGLTexture *>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QMultiHash_QOpenGLContext_ptr_QOpenGLTexture_ptr() {
+  return new QMetaType(QMetaType::fromType<QMultiHash<QOpenGLContext *, QOpenGLTexture *>>());
+}
+
+//  the QMetaAssociation of QMultiHash<QOpenGLContext *, QOpenGLTexture *>,
+//      as QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QMultiHash_QOpenGLContext_ptr_QOpenGLTexture_ptr() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QMultiHash<QOpenGLContext *, QOpenGLTexture *>>());
+}
+
+#endif  // !defined(QT_NO_OPENGL)

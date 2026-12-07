@@ -94,6 +94,7 @@
     ],
     "ritual_set_36QDeclarativePolygonMapItemPrivateCPU18m_geopathProjected": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QDeclarativePolygonMapItemPrivateCPU": ["address"]
   }
 }

@@ -8,6 +8,11 @@
     "ritual_ZN23QPlatformAudioResamplerD1Ev": ["nothing", "address"],
     "ritual_ZN23QPlatformAudioResampler8resampleEPKcm": [
       "address", "address", "chars", "size_t"
-    ]
+    ],
+    "ritual_ZN23QPlatformAudioResamplerC1Ev": ["address"],
+    "ritual_take_QPlatformAudioResampler": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QPlatformAudioResampler": ["address"]
   }
 }

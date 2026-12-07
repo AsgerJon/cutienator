@@ -434,3 +434,15 @@ void ritual_set_13DocumentModel5State17initialTransition(
     DocumentModel::Transition *value) {
   self->initialTransition = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of DocumentModel::State, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_DocumentModel_State() {
+  return new QMetaType(QMetaType::fromType<DocumentModel::State>());
+}

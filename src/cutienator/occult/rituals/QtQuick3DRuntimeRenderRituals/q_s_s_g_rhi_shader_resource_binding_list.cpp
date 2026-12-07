@@ -266,3 +266,31 @@ void ritual_map_drop_QHash_QSSGRhiShaderResourceBindingList_QRhiShaderResourceBi
     QHash<QSSGRhiShaderResourceBindingList, QRhiShaderResourceBindings *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QSSGRhiShaderResourceBindingList, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSSGRhiShaderResourceBindingList() {
+  return new QMetaType(QMetaType::fromType<QSSGRhiShaderResourceBindingList>());
+}
+
+//  the QMetaType of QHash<QSSGRhiShaderResourceBindingList,
+//      QRhiShaderResourceBindings *>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_QSSGRhiShaderResourceBindingList_QRhiShaderResourceBindings_ptr() {
+  return new QMetaType(QMetaType::fromType<QHash<QSSGRhiShaderResourceBindingList, QRhiShaderResourceBindings *>>());
+}
+
+//  the QMetaAssociation of QHash<QSSGRhiShaderResourceBindingList,
+//      QRhiShaderResourceBindings *>, as QMetaAssociation::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_QSSGRhiShaderResourceBindingList_QRhiShaderResourceBindings_ptr() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<QSSGRhiShaderResourceBindingList, QRhiShaderResourceBindings *>>());
+}

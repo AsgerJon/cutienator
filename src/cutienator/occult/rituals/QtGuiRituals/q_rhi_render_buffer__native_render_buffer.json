@@ -17,6 +17,7 @@
     ],
     "ritual_set_16QRhiRenderBuffer18NativeRenderBuffer6object": [
       "nothing", "address", "unsigned long long"
-    ]
+    ],
+    "ritual_meta_type_QRhiRenderBuffer_NativeRenderBuffer": ["address"]
   }
 }

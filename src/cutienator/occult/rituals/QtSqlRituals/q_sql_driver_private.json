@@ -27,6 +27,8 @@
     "ritual_get_17QSqlDriverPrivate11isOpenError": ["bool", "address"],
     "ritual_set_17QSqlDriverPrivate11isOpenError": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_take_QSqlDriverPrivate": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QSqlDriverPrivate": ["address"]
   }
 }

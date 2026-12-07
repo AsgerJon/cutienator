@@ -28,6 +28,7 @@
     "ritual_get_15QScriptAnalysis13bidiDirection": ["int", "address"],
     "ritual_set_15QScriptAnalysis13bidiDirection": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QScriptAnalysis": ["address"]
   }
 }

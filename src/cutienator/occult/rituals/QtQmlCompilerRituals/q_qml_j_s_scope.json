@@ -517,6 +517,7 @@
     "ritual_drop_QQmlJSScope__QList_QQmlJSScope_Ptr": ["nothing", "address"],
     "ritual_drop_QQmlJSScope__QList_QQmlJSScope_ConstPtr": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlJSScope": ["address"]
   }
 }

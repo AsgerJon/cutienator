@@ -50,6 +50,8 @@
     "ritual_get_29QQuick3DRenderPassTargetBlend7opAlpha": ["int", "address"],
     "ritual_set_29QQuick3DRenderPassTargetBlend7opAlpha": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QQuick3DRenderPassTargetBlend": ["address"],
+    "ritual_method_list_QQuick3DRenderPassTargetBlend": ["address"]
   }
 }

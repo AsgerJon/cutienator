@@ -111,3 +111,15 @@ void ritual_drop_QSSGManagedRhiTexture__ssp_QSSGUserRenderPassManager(
     std::shared_ptr<QSSGUserRenderPassManager> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QSSGManagedRhiTexture, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSSGManagedRhiTexture() {
+  return new QMetaType(QMetaType::fromType<QSSGManagedRhiTexture>());
+}

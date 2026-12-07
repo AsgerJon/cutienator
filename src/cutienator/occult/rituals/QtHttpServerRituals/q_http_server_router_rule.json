@@ -37,6 +37,7 @@
     ],
     "ritual_cute_http_rule_create_path_regexp": [
       "bool", "address", "address", "long long", "address"
-    ]
+    ],
+    "ritual_meta_type_QHttpServerRouterRule": ["address"]
   }
 }

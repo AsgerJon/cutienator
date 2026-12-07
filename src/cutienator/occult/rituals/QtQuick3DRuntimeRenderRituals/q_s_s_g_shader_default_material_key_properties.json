@@ -242,6 +242,7 @@
     ],
     "ritual_set_38QSSGShaderDefaultMaterialKeyProperties16m_shadowSoftness": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGShaderDefaultMaterialKeyProperties": ["address"]
   }
 }

@@ -20,7 +20,7 @@ from ..QtCore import QIODevice, QList, QObject
 from . import QHttpHeaders, QNetworkAccessManager, QNetworkRequest
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import List, Optional, Tuple
+  from typing import List, Never, Optional, Tuple
 
   from ..QtCore import QByteArray, QByteArrayView, QMetaObject, QUrl
   from ..QtCore import QVariant
@@ -1257,9 +1257,10 @@ class QNetworkReply(QIODevice):
       are.
     """
     #  qint64 QNetworkReply::writeData(const char *data, qint64 len)
-    return self.uglySide.call(
-        'ritual_ZN13QNetworkReply9writeDataEPKcx', data, len(data),
-    )
+    ritual = 'ritual_ZN13QNetworkReply9writeDataEPKcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN13QNetworkReply9writeDataEPKcx'
+    return self.uglySide.call(ritual, data, len(data))
 
   @overload(QSslConfiguration)
   def sslConfigurationImplementation(self, a0: QSslConfiguration) -> None:

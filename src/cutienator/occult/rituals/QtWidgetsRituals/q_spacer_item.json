@@ -41,6 +41,7 @@
     "ritual_get_11QSpacerItem5sizeP": ["address", "address"],
     "ritual_set_11QSpacerItem5sizeP": ["nothing", "address", "address"],
     "ritual_get_11QSpacerItem4rect": ["address", "address"],
-    "ritual_set_11QSpacerItem4rect": ["nothing", "address", "address"]
+    "ritual_set_11QSpacerItem4rect": ["nothing", "address", "address"],
+    "ritual_meta_type_QSpacerItem": ["address"]
   }
 }

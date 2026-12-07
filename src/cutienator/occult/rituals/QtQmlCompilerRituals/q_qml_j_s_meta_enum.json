@@ -94,6 +94,9 @@
     "ritual_get_14QQmlJSMetaEnum10m_isScoped": ["bool", "address"],
     "ritual_set_14QQmlJSMetaEnum10m_isScoped": ["nothing", "address", "bool"],
     "ritual_get_14QQmlJSMetaEnum7m_isQml": ["bool", "address"],
-    "ritual_set_14QQmlJSMetaEnum7m_isQml": ["nothing", "address", "bool"]
+    "ritual_set_14QQmlJSMetaEnum7m_isQml": ["nothing", "address", "bool"],
+    "ritual_meta_type_QQmlJSMetaEnum": ["address"],
+    "ritual_map_meta_type_QHash_QString_QQmlJSMetaEnum": ["address"],
+    "ritual_map_meta_association_QHash_QString_QQmlJSMetaEnum": ["address"]
   }
 }

@@ -87,6 +87,7 @@
     ],
     "ritual_get_20QCRhiColorGlyphCache14m_invalidGlyph": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QCRhiColorGlyphCache": ["address"]
   }
 }

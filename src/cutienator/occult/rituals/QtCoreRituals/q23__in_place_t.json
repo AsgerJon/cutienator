@@ -7,6 +7,7 @@
   "sigils": {
     "ritual_ZN3q2310in_place_tC1Ev": ["address"],
     "ritual_ZN3q2310in_place_tD1Ev": ["nothing", "address"],
-    "ritual_ZN3q2310in_place_tC1ERKS0_": ["address", "address"]
+    "ritual_ZN3q2310in_place_tC1ERKS0_": ["address", "address"],
+    "ritual_meta_type_q23_in_place_t": ["address"]
   }
 }

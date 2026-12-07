@@ -10,6 +10,8 @@
     ],
     "ritual_ZN25QQmlDelegateChoiceForeignD1Ev": ["nothing", "address"],
     "ritual_ZN25QQmlDelegateChoiceForeignC1Ev": ["address"],
-    "ritual_ZN25QQmlDelegateChoiceForeignC1ERKS_": ["address", "address"]
+    "ritual_ZN25QQmlDelegateChoiceForeignC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QQmlDelegateChoiceForeign": ["address"],
+    "ritual_method_list_QQmlDelegateChoiceForeign": ["address"]
   }
 }

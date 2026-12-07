@@ -118,6 +118,10 @@
     "ritual_get_12QCanBusFrame4load": ["address", "address"],
     "ritual_set_12QCanBusFrame4load": ["nothing", "address", "address"],
     "ritual_get_12QCanBusFrame5stamp": ["address", "address"],
-    "ritual_set_12QCanBusFrame5stamp": ["nothing", "address", "address"]
+    "ritual_set_12QCanBusFrame5stamp": ["nothing", "address", "address"],
+    "ritual_meta_type_QCanBusFrame": ["address"],
+    "ritual_method_list_QCanBusFrame": ["address"],
+    "ritual_list_meta_type_QCanBusFrame": ["address"],
+    "ritual_list_meta_sequence_QCanBusFrame": ["address"]
   }
 }

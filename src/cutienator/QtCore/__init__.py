@@ -24,6 +24,8 @@ __all__ = (
     'QMultiMap',
     'QMultiHash',
     'QFuture',
+    'QBindable',
+    'QPropertyChangeHandler',
     'CalculateGrowingBlockSizeResult',
     'DecodedArchRequirements',
     'ProcessOpenModeResult',
@@ -37,6 +39,8 @@ __all__ = (
     'QCborParserError',
     'QChar',
     'QCharAttributes',
+    'QCollatorSortKeyPrivate',
+    'QCollatorSortKey',
     'QContiguousCacheData',
     'QDeadlineTimer',
     'QElapsedTimer',
@@ -107,7 +111,6 @@ __all__ = (
     'QBindingStorage',
     'QBitArray',
     'QByteArray',
-    'QCollatorSortKeyPrivate',
     'QGenericReturnArgument',
     'QIORingRequestOffsetFdBase',
     'QLine',
@@ -136,7 +139,6 @@ __all__ = (
     'QBasicReadWriteLock',
     'QBitRef',
     'QByteArrayMatcher',
-    'QCollatorSortKey',
     'QLineF',
     'QMetaAssociation',
     'QMetaSequence',
@@ -219,6 +221,7 @@ __all__ = (
     'QCborStreamReader',
     'QCborValue',
     'QCollator',
+    'QCollatorPrivate',
     'QEventLoop',
     'QLocaleData',
     'QMetaMethod',
@@ -288,7 +291,6 @@ __all__ = (
     'QCalendarPermission',
     'QCborValueRef',
     'QChronoTimer',
-    'QCollatorPrivate',
     'QConcatenateTablesProxyModel',
     'QContactsPermission',
     'QCryptographicHash',
@@ -449,8 +451,6 @@ __all__ = (
     'QTemporaryFilePrivate',
     'QUnifiedTimer',
     'QUntypedBindable',
-    'QBindable',
-    'QPropertyChangeHandler',
     'QZipWriter',
     'QAbstractFileEngineIterator',
     'QCoreApplication',
@@ -502,6 +502,7 @@ __all__ = (
     'QXmlStreamEntityDeclarations',
     'QXmlStreamNotationDeclarations',
     'QByteArrayList',
+    'UnparsedSettingsMap',
     'QIntHash',
     'QXmlStreamNamespaceDeclarations',
     'QObjectList',
@@ -509,6 +510,8 @@ __all__ = (
     'QVariantList',
     'QVariantHash',
     'QVariantMap',
+    'ParsedSettingsMap',
+    'QQStyleKitPropertyStorage',
     'QTranslatorList',
     'QFileInfoList',
     'AceLeadingDot',
@@ -568,6 +571,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_multi_map import QMultiMap
   from ._q_multi_hash import QMultiHash
   from ._q_future import QFuture
+  from ._q_bindable import QBindable
+  from ._q_property_change_handler import QPropertyChangeHandler
   from ._calculate_growing_block_size_result import CalculateGrowingBlockSizeResult
   from ._decoded_arch_requirements import DecodedArchRequirements
   from ._process_open_mode_result import ProcessOpenModeResult
@@ -581,6 +586,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_cbor_parser_error import QCborParserError
   from ._q_char import QChar
   from ._q_char_attributes import QCharAttributes
+  from ._q_collator_sort_key_private import QCollatorSortKeyPrivate
+  from ._q_collator_sort_key import QCollatorSortKey
   from ._q_contiguous_cache_data import QContiguousCacheData
   from ._q_deadline_timer import QDeadlineTimer
   from ._q_elapsed_timer import QElapsedTimer
@@ -651,7 +658,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_binding_storage import QBindingStorage
   from ._q_bit_array import QBitArray
   from ._q_byte_array import QByteArray
-  from ._q_collator_sort_key_private import QCollatorSortKeyPrivate
   from ._q_generic_return_argument import QGenericReturnArgument
   from ._q_i_o_ring_request_offset_fd_base import QIORingRequestOffsetFdBase
   from ._q_line import QLine
@@ -680,7 +686,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_basic_read_write_lock import QBasicReadWriteLock
   from ._q_bit_ref import QBitRef
   from ._q_byte_array_matcher import QByteArrayMatcher
-  from ._q_collator_sort_key import QCollatorSortKey
   from ._q_line_f import QLineF
   from ._q_meta_association import QMetaAssociation
   from ._q_meta_sequence import QMetaSequence
@@ -763,6 +768,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_cbor_stream_reader import QCborStreamReader
   from ._q_cbor_value import QCborValue
   from ._q_collator import QCollator
+  from ._q_collator_private import QCollatorPrivate
   from ._q_event_loop import QEventLoop
   from ._q_locale_data import QLocaleData
   from ._q_meta_method import QMetaMethod
@@ -832,7 +838,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_calendar_permission import QCalendarPermission
   from ._q_cbor_value_ref import QCborValueRef
   from ._q_chrono_timer import QChronoTimer
-  from ._q_collator_private import QCollatorPrivate
   from ._q_concatenate_tables_proxy_model import QConcatenateTablesProxyModel
   from ._q_contacts_permission import QContactsPermission
   from ._q_cryptographic_hash import QCryptographicHash
@@ -993,8 +998,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_temporary_file_private import QTemporaryFilePrivate
   from ._q_unified_timer import QUnifiedTimer
   from ._q_untyped_bindable import QUntypedBindable
-  from ._q_bindable import QBindable
-  from ._q_property_change_handler import QPropertyChangeHandler
   from ._q_zip_writer import QZipWriter
   from ._q_abstract_file_engine_iterator import QAbstractFileEngineIterator
   from ._q_core_application import QCoreApplication
@@ -1046,6 +1049,7 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_xml_stream_entity_declaration import QXmlStreamEntityDeclarations
   from ._q_xml_stream_notation_declaration import QXmlStreamNotationDeclarations
   from ._q_byte_array import QByteArrayList
+  from ._q_byte_array import UnparsedSettingsMap
   from ._q_byte_array import QIntHash
   from ._q_xml_stream_namespace_declaration import QXmlStreamNamespaceDeclarations
   from ._q_object import QObjectList
@@ -1053,6 +1057,8 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_variant import QVariantList
   from ._q_variant import QVariantHash
   from ._q_variant import QVariantMap
+  from ._q_variant import ParsedSettingsMap
+  from ._q_variant import QQStyleKitPropertyStorage
   from ._q_translator import QTranslatorList
   from ._q_file_info import QFileInfoList
   from ._top_enums import AceLeadingDot
@@ -1111,6 +1117,8 @@ else:
       'QMultiMap': '_q_multi_map',
       'QMultiHash': '_q_multi_hash',
       'QFuture': '_q_future',
+      'QBindable': '_q_bindable',
+      'QPropertyChangeHandler': '_q_property_change_handler',
       'CalculateGrowingBlockSizeResult': '_calculate_growing_block_size_result',
       'DecodedArchRequirements': '_decoded_arch_requirements',
       'ProcessOpenModeResult': '_process_open_mode_result',
@@ -1124,6 +1132,8 @@ else:
       'QCborParserError': '_q_cbor_parser_error',
       'QChar': '_q_char',
       'QCharAttributes': '_q_char_attributes',
+      'QCollatorSortKeyPrivate': '_q_collator_sort_key_private',
+      'QCollatorSortKey': '_q_collator_sort_key',
       'QContiguousCacheData': '_q_contiguous_cache_data',
       'QDeadlineTimer': '_q_deadline_timer',
       'QElapsedTimer': '_q_elapsed_timer',
@@ -1194,7 +1204,6 @@ else:
       'QBindingStorage': '_q_binding_storage',
       'QBitArray': '_q_bit_array',
       'QByteArray': '_q_byte_array',
-      'QCollatorSortKeyPrivate': '_q_collator_sort_key_private',
       'QGenericReturnArgument': '_q_generic_return_argument',
       'QIORingRequestOffsetFdBase': '_q_i_o_ring_request_offset_fd_base',
       'QLine': '_q_line',
@@ -1223,7 +1232,6 @@ else:
       'QBasicReadWriteLock': '_q_basic_read_write_lock',
       'QBitRef': '_q_bit_ref',
       'QByteArrayMatcher': '_q_byte_array_matcher',
-      'QCollatorSortKey': '_q_collator_sort_key',
       'QLineF': '_q_line_f',
       'QMetaAssociation': '_q_meta_association',
       'QMetaSequence': '_q_meta_sequence',
@@ -1306,6 +1314,7 @@ else:
       'QCborStreamReader': '_q_cbor_stream_reader',
       'QCborValue': '_q_cbor_value',
       'QCollator': '_q_collator',
+      'QCollatorPrivate': '_q_collator_private',
       'QEventLoop': '_q_event_loop',
       'QLocaleData': '_q_locale_data',
       'QMetaMethod': '_q_meta_method',
@@ -1375,7 +1384,6 @@ else:
       'QCalendarPermission': '_q_calendar_permission',
       'QCborValueRef': '_q_cbor_value_ref',
       'QChronoTimer': '_q_chrono_timer',
-      'QCollatorPrivate': '_q_collator_private',
       'QConcatenateTablesProxyModel': '_q_concatenate_tables_proxy_model',
       'QContactsPermission': '_q_contacts_permission',
       'QCryptographicHash': '_q_cryptographic_hash',
@@ -1536,8 +1544,6 @@ else:
       'QTemporaryFilePrivate': '_q_temporary_file_private',
       'QUnifiedTimer': '_q_unified_timer',
       'QUntypedBindable': '_q_untyped_bindable',
-      'QBindable': '_q_bindable',
-      'QPropertyChangeHandler': '_q_property_change_handler',
       'QZipWriter': '_q_zip_writer',
       'QAbstractFileEngineIterator': '_q_abstract_file_engine_iterator',
       'QCoreApplication': '_q_core_application',
@@ -1589,6 +1595,7 @@ else:
       'QXmlStreamEntityDeclarations': '_q_xml_stream_entity_declaration',
       'QXmlStreamNotationDeclarations': '_q_xml_stream_notation_declaration',
       'QByteArrayList': '_q_byte_array',
+      'UnparsedSettingsMap': '_q_byte_array',
       'QIntHash': '_q_byte_array',
       'QXmlStreamNamespaceDeclarations': '_q_xml_stream_namespace_declaration',
       'QObjectList': '_q_object',
@@ -1596,6 +1603,8 @@ else:
       'QVariantList': '_q_variant',
       'QVariantHash': '_q_variant',
       'QVariantMap': '_q_variant',
+      'ParsedSettingsMap': '_q_variant',
+      'QQStyleKitPropertyStorage': '_q_variant',
       'QTranslatorList': '_q_translator',
       'QFileInfoList': '_q_file_info',
       'AceLeadingDot': '_top_enums',
@@ -1615,6 +1624,622 @@ else:
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QHashPrivate', 'QHooks', 'QJsonPrivate', 'QLocalTime', 'QOhosAppContext', 'QRangeModelDetails', 'QTest', 'QUnicodeTables', 'QUnicodeTools', 'Qt', 'QtCbor', 'QtFuture', 'QtGlobalStatic', 'QtIpcCommon', 'QtMetaContainerPrivate', 'QtMetaTypePrivate', 'QtMocConstants', 'QtMocHelpers', 'QtOrderingPrivate', 'QtParseCommon', 'QtParseQtTemporalFormat', 'QtParseTemporal', 'QtParseTimeZone', 'QtPrivate', 'QtSharedPointer', 'QtTemporalPattern', 'QtUniqueHandleTraits', 'q20', 'q23', 'qxp',)
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_q20__identity', 'identity'): 'q20.identity',
+      ('_q20__identity',
+       'identity.is_transparent'):
+          'q20.identity.is_transparent',
+      ('_q23__detail__default_constructor_tag',
+       'default_constructor_tag'):
+          'q23.detail.default_constructor_tag',
+      ('_q23__detail__no_init_t', 'no_init_t'): 'q23.detail.no_init_t',
+      ('_q23__detail__swap_adl_tests__tag',
+       'tag'):
+          'q23.detail.swap_adl_tests.tag',
+      ('_q23__in_place_t', 'in_place_t'): 'q23.in_place_t',
+      ('_q23__monostate', 'monostate'): 'q23.monostate',
+      ('_q23__unexpect_t', 'unexpect_t'): 'q23.unexpect_t',
+      ('_q_abstract_event_dispatcher',
+       'QAbstractEventDispatcher.TimerInfo'):
+          'QAbstractEventDispatcher.TimerInfo',
+      ('_q_abstract_event_dispatcher',
+       'QAbstractEventDispatcher.TimerInfoV2'):
+          'QAbstractEventDispatcher.TimerInfoV2',
+      ('_q_abstract_file_engine',
+       'QAbstractFileEngine.ExtensionOption'):
+          'QAbstractFileEngine.ExtensionOption',
+      ('_q_abstract_file_engine',
+       'QAbstractFileEngine.ExtensionReturn'):
+          'QAbstractFileEngine.ExtensionReturn',
+      ('_q_abstract_file_engine',
+       'QAbstractFileEngine.MapExtensionOption'):
+          'QAbstractFileEngine.MapExtensionOption',
+      ('_q_abstract_file_engine',
+       'QAbstractFileEngine.MapExtensionReturn'):
+          'QAbstractFileEngine.MapExtensionReturn',
+      ('_q_abstract_file_engine',
+       'QAbstractFileEngine.UnMapExtensionOption'):
+          'QAbstractFileEngine.UnMapExtensionOption',
+      ('_q_abstract_item_model_private',
+       'QAbstractItemModelPrivate.Change'):
+          'QAbstractItemModelPrivate.Change',
+      ('_q_abstract_item_model_private',
+       'QAbstractItemModelPrivate.Persistent'):
+          'QAbstractItemModelPrivate.Persistent',
+      ('_q_any_string_view',
+       'QAnyStringView.QCharContainer'):
+          'QAnyStringView.QCharContainer',
+      ('_q_bluetooth_permission',
+       'QBluetoothPermission.ShortData'):
+          'QBluetoothPermission.ShortData',
+      ('_q_bluetooth_permission',
+       'QBluetoothPermission.U'):
+          'QBluetoothPermission.U',
+      ('_q_byte_array',
+       'QByteArray.FromBase64Result'):
+          'QByteArray.FromBase64Result',
+      ('_q_byte_array_matcher',
+       'QByteArrayMatcher.Data'):
+          'QByteArrayMatcher.Data',
+      ('_q_calendar', 'QCalendar.SystemId'): 'QCalendar.SystemId',
+      ('_q_calendar', 'QCalendar.YearMonthDay'): 'QCalendar.YearMonthDay',
+      ('_q_calendar_permission',
+       'QCalendarPermission.ShortData'):
+          'QCalendarPermission.ShortData',
+      ('_q_calendar_permission',
+       'QCalendarPermission.U'):
+          'QCalendarPermission.U',
+      ('_q_camera_permission',
+       'QCameraPermission.ShortData'):
+          'QCameraPermission.ShortData',
+      ('_q_camera_permission', 'QCameraPermission.U'): 'QCameraPermission.U',
+      ('_q_cbor_array',
+       'QCborArray.ConstIterator'):
+          'QCborArray.ConstIterator',
+      ('_q_cbor_array', 'QCborArray.Iterator'): 'QCborArray.Iterator',
+      ('_q_cbor_map', 'QCborMap.ConstIterator'): 'QCborMap.ConstIterator',
+      ('_q_cbor_map', 'QCborMap.Iterator'): 'QCborMap.Iterator',
+      ('_q_contacts_permission',
+       'QContactsPermission.ShortData'):
+          'QContactsPermission.ShortData',
+      ('_q_contacts_permission',
+       'QContactsPermission.U'):
+          'QContactsPermission.U',
+      ('_q_core_application_private',
+       'QCoreApplicationPrivate.QPostEventListLocker'):
+          'QCoreApplicationPrivate.QPostEventListLocker',
+      ('_q_date_time', 'QDateTime.Data'): 'QDateTime.Data',
+      ('_q_date_time', 'QDateTime.ShortData'): 'QDateTime.ShortData',
+      ('_q_date_time_parser',
+       'QDateTimeParser.ParsedSection'):
+          'QDateTimeParser.ParsedSection',
+      ('_q_date_time_parser',
+       'QDateTimeParser.SectionNode'):
+          'QDateTimeParser.SectionNode',
+      ('_q_date_time_parser',
+       'QDateTimeParser.StateNode'):
+          'QDateTimeParser.StateNode',
+      ('_q_date_time_private',
+       'QDateTimePrivate.ZoneState'):
+          'QDateTimePrivate.ZoneState',
+      ('_q_debug', 'QDebug.Stream'): 'QDebug.Stream',
+      ('_q_dir_entry_info',
+       'QDirEntryInfo.Iterator'):
+          'QDirEntryInfo.Iterator',
+      ('_q_dir_entry_info', 'QDirEntryInfo.Native'): 'QDirEntryInfo.Native',
+      ('_q_dir_listing', 'QDirListing.DirEntry'): 'QDirListing.DirEntry',
+      ('_q_dir_listing',
+       'QDirListing.const_iterator'):
+          'QDirListing.const_iterator',
+      ('_q_dir_listing', 'QDirListing.sentinel'): 'QDirListing.sentinel',
+      ('_q_dir_private', 'QDirPrivate.FileCache'): 'QDirPrivate.FileCache',
+      ('_q_event', 'QEvent.InputEventTag'): 'QEvent.InputEventTag',
+      ('_q_event', 'QEvent.PointerEventTag'): 'QEvent.PointerEventTag',
+      ('_q_event',
+       'QEvent.SinglePointEventTag'):
+          'QEvent.SinglePointEventTag',
+      ('_q_f_s_file_engine_private',
+       'QFSFileEnginePrivate.StartAndLength'):
+          'QFSFileEnginePrivate.StartAndLength',
+      ('_q_factory_loader',
+       'QFactoryLoader.Private'):
+          'QFactoryLoader.Private',
+      ('_q_file_system_entry',
+       'QFileSystemEntry.FromInternalPath'):
+          'QFileSystemEntry.FromInternalPath',
+      ('_q_file_system_entry',
+       'QFileSystemEntry.FromNativePath'):
+          'QFileSystemEntry.FromNativePath',
+      ('_q_file_system_iterator',
+       'QFileSystemIterator.DirStreamCloser'):
+          'QFileSystemIterator.DirStreamCloser',
+      ('_q_future_interface_base_private',
+       'QFutureInterfaceBasePrivate.Data'):
+          'QFutureInterfaceBasePrivate.Data',
+      ('_q_future_interface_base_private',
+       'QFutureInterfaceBasePrivate.ProgressData'):
+          'QFutureInterfaceBasePrivate.ProgressData',
+      ('_q_future_interface_base_private',
+       'QFutureInterfaceBasePrivate.RefCount'):
+          'QFutureInterfaceBasePrivate.RefCount',
+      ('_q_hash_private__span_constants',
+       'SpanConstants'):
+          'QHashPrivate.SpanConstants',
+      ('_q_i_o_device_private',
+       'QIODevicePrivate.QRingBufferRef'):
+          'QIODevicePrivate.QRingBufferRef',
+      ('_q_i_o_ring',
+       'QIORing.GenericRequestType'):
+          'QIORing.GenericRequestType',
+      ('_q_json_array',
+       'QJsonArray.const_iterator'):
+          'QJsonArray.const_iterator',
+      ('_q_json_array', 'QJsonArray.iterator'): 'QJsonArray.iterator',
+      ('_q_json_object',
+       'QJsonObject.const_iterator'):
+          'QJsonObject.const_iterator',
+      ('_q_json_object', 'QJsonObject.iterator'): 'QJsonObject.iterator',
+      ('_q_json_private__parser', 'Parser'): 'QJsonPrivate.Parser',
+      ('_q_json_private__value', 'Value'): 'QJsonPrivate.Value',
+      ('_q_json_private__variant', 'Variant'): 'QJsonPrivate.Variant',
+      ('_q_json_private__writer', 'Writer'): 'QJsonPrivate.Writer',
+      ('_q_library_info_private',
+       'QLibraryInfoPrivate.LocationInfo'):
+          'QLibraryInfoPrivate.LocationInfo',
+      ('_q_library_private',
+       'QLibraryPrivate.Deleter'):
+          'QLibraryPrivate.Deleter',
+      ('_q_local_time__system_millis_range',
+       'SystemMillisRange'):
+          'QLocalTime.SystemMillisRange',
+      ('_q_locale_data', 'QLocaleData.DataRange'): 'QLocaleData.DataRange',
+      ('_q_locale_data',
+       'QLocaleData.DigitSequence'):
+          'QLocaleData.DigitSequence',
+      ('_q_locale_data', 'QLocaleData.GroupSizes'): 'QLocaleData.GroupSizes',
+      ('_q_locale_data',
+       'QLocaleData.NumericData'):
+          'QLocaleData.NumericData',
+      ('_q_locale_data',
+       'QLocaleData.ParsingResult'):
+          'QLocaleData.ParsingResult',
+      ('_q_location_permission',
+       'QLocationPermission.ShortData'):
+          'QLocationPermission.ShortData',
+      ('_q_location_permission',
+       'QLocationPermission.U'):
+          'QLocationPermission.U',
+      ('_q_lock_file_private',
+       'QLockFilePrivate.LockFileInfo'):
+          'QLockFilePrivate.LockFileInfo',
+      ('_q_logging_category',
+       'QLoggingCategory.AtomicBools'):
+          'QLoggingCategory.AtomicBools',
+      ('_q_logging_category',
+       'QLoggingCategory.UnregisteredInitialization'):
+          'QLoggingCategory.UnregisteredInitialization',
+      ('_q_meta_call_event', 'QMetaCallEvent.Data'): 'QMetaCallEvent.Data',
+      ('_q_meta_class_info', 'QMetaClassInfo.Data'): 'QMetaClassInfo.Data',
+      ('_q_meta_enum', 'QMetaEnum.Data'): 'QMetaEnum.Data',
+      ('_q_meta_method', 'QMetaMethod.Data'): 'QMetaMethod.Data',
+      ('_q_meta_object', 'QMetaObject.Connection'): 'QMetaObject.Connection',
+      ('_q_meta_object', 'QMetaObject.Data'): 'QMetaObject.Data',
+      ('_q_meta_object', 'QMetaObject.SuperData'): 'QMetaObject.SuperData',
+      ('_q_meta_property', 'QMetaProperty.Data'): 'QMetaProperty.Data',
+      ('_q_microphone_permission',
+       'QMicrophonePermission.ShortData'):
+          'QMicrophonePermission.ShortData',
+      ('_q_microphone_permission',
+       'QMicrophonePermission.U'):
+          'QMicrophonePermission.U',
+      ('_q_mime_binary_provider',
+       'QMimeBinaryProvider.MimeTypeExtra'):
+          'QMimeBinaryProvider.MimeTypeExtra',
+      ('_q_native_ipc_key',
+       'QNativeIpcKey.TypeAndFlags'):
+          'QNativeIpcKey.TypeAndFlags',
+      ('_q_object_private',
+       'QObjectPrivate.Connection'):
+          'QObjectPrivate.Connection',
+      ('_q_object_private',
+       'QObjectPrivate.ConnectionData'):
+          'QObjectPrivate.ConnectionData',
+      ('_q_object_private',
+       'QObjectPrivate.ConnectionList'):
+          'QObjectPrivate.ConnectionList',
+      ('_q_object_private',
+       'QObjectPrivate.ConnectionOrSignalVector'):
+          'QObjectPrivate.ConnectionOrSignalVector',
+      ('_q_object_private',
+       'QObjectPrivate.ExtraData'):
+          'QObjectPrivate.ExtraData',
+      ('_q_object_private',
+       'QObjectPrivate.Sender'):
+          'QObjectPrivate.Sender',
+      ('_q_object_private',
+       'QObjectPrivate.SignalVector'):
+          'QObjectPrivate.SignalVector',
+      ('_q_object_private',
+       'QObjectPrivate.TaggedSignalVector'):
+          'QObjectPrivate.TaggedSignalVector',
+      ('_q_plugin_meta_data',
+       'QPluginMetaData.ElfNoteHeader'):
+          'QPluginMetaData.ElfNoteHeader',
+      ('_q_plugin_meta_data',
+       'QPluginMetaData.Header'):
+          'QPluginMetaData.Header',
+      ('_q_plugin_meta_data',
+       'QPluginMetaData.MagicHeader'):
+          'QPluginMetaData.MagicHeader',
+      ('_q_polling_file_system_watcher_engine',
+       'QPollingFileSystemWatcherEngine.FileInfo'):
+          'QPollingFileSystemWatcherEngine.FileInfo',
+      ('_q_process',
+       'QProcess.UnixProcessParameters'):
+          'QProcess.UnixProcessParameters',
+      ('_q_process',
+       'QProcess.Use_setChildProcessModifier_Instead'):
+          'QProcess.Use_setChildProcessModifier_Instead',
+      ('_q_process_environment_private',
+       'QProcessEnvironmentPrivate.MutexLocker'):
+          'QProcessEnvironmentPrivate.MutexLocker',
+      ('_q_process_environment_private',
+       'QProcessEnvironmentPrivate.OrderedMutexLocker'):
+          'QProcessEnvironmentPrivate.OrderedMutexLocker',
+      ('_q_process_private',
+       'QProcessPrivate.Channel'):
+          'QProcessPrivate.Channel',
+      ('_q_process_private',
+       'QProcessPrivate.UnixExtras'):
+          'QProcessPrivate.UnixExtras',
+      ('_q_queued_meta_call_event',
+       'QQueuedMetaCallEvent.ArgValueStorage'):
+          'QQueuedMetaCallEvent.ArgValueStorage',
+      ('_q_random_access_async_file_thread_pool_backend',
+       'QRandomAccessAsyncFileThreadPoolBackend.OperationResult'):
+          'QRandomAccessAsyncFileThreadPoolBackend.OperationResult',
+      ('_q_random_generator',
+       'QRandomGenerator.InitialRandomData'):
+          'QRandomGenerator.InitialRandomData',
+      ('_q_random_generator',
+       'QRandomGenerator.Storage'):
+          'QRandomGenerator.Storage',
+      ('_q_range_model_details__auto_connect_context',
+       'AutoConnectContext'):
+          'QRangeModelDetails.AutoConnectContext',
+      ('_q_range_model_details__connection_storage',
+       'ConnectionStorage'):
+          'QRangeModelDetails.ConnectionStorage',
+      ('_q_range_model_details__connection_storage',
+       'ConnectionStorage.Connection'):
+          'QRangeModelDetails.ConnectionStorage.Connection',
+      ('_q_range_model_details__dropped_entry_cell',
+       'DroppedEntryCell'):
+          'QRangeModelDetails.DroppedEntryCell',
+      ('_q_range_model_details__property_cache',
+       'PropertyCache'):
+          'QRangeModelDetails.PropertyCache',
+      ('_q_read_write_lock_private',
+       'QReadWriteLockPrivate.Reader'):
+          'QReadWriteLockPrivate.Reader',
+      ('_q_runnable',
+       'QRunnable.QGenericRunnable'):
+          'QRunnable.QGenericRunnable',
+      ('_q_runnable',
+       'QRunnable.QGenericRunnable.HelperBase'):
+          'QRunnable.QGenericRunnable.HelperBase',
+      ('_q_sequential_animation_group_private',
+       'QSequentialAnimationGroupPrivate.AnimationIndex'):
+          'QSequentialAnimationGroupPrivate.AnimationIndex',
+      ('_q_shared_memory_private',
+       'QSharedMemoryPrivate.Backend'):
+          'QSharedMemoryPrivate.Backend',
+      ('_q_single_shot_timer',
+       'QSingleShotTimer.StartTimerEvent'):
+          'QSingleShotTimer.StartTimerEvent',
+      ('_q_static_byte_array_matcher_base',
+       'QStaticByteArrayMatcherBase.Skiptable'):
+          'QStaticByteArrayMatcherBase.Skiptable',
+      ('_q_storage_info_private',
+       'QStorageInfoPrivate.MountInfo'):
+          'QStorageInfoPrivate.MountInfo',
+      ('_q_string_converter',
+       'QStringConverter.Interface'):
+          'QStringConverter.Interface',
+      ('_q_string_converter_base',
+       'QStringConverterBase.State'):
+          'QStringConverterBase.State',
+      ('_q_string_tokenizer_base_base',
+       'QStringTokenizerBaseBase.tokenizer_state'):
+          'QStringTokenizerBaseBase.tokenizer_state',
+      ('_q_system_locale',
+       'QSystemLocale.CurrencyToStringArgument'):
+          'QSystemLocale.CurrencyToStringArgument',
+      ('_q_system_semaphore_private',
+       'QSystemSemaphorePrivate.Backend'):
+          'QSystemSemaphorePrivate.Backend',
+      ('_q_text_stream_private',
+       'QTextStreamPrivate.PaddingResult'):
+          'QTextStreamPrivate.PaddingResult',
+      ('_q_text_stream_private',
+       'QTextStreamPrivate.Params'):
+          'QTextStreamPrivate.Params',
+      ('_q_time_zone', 'QTimeZone.Data'): 'QTimeZone.Data',
+      ('_q_time_zone', 'QTimeZone.OffsetData'): 'QTimeZone.OffsetData',
+      ('_q_time_zone', 'QTimeZone.ShortData'): 'QTimeZone.ShortData',
+      ('_q_unicode_tables__case_conversion',
+       'CaseConversion'):
+          'QUnicodeTables.CaseConversion',
+      ('_q_unicode_tables__properties',
+       'Properties'):
+          'QUnicodeTables.Properties',
+      ('_q_unicode_tools__script_item',
+       'ScriptItem'):
+          'QUnicodeTools.ScriptItem',
+      ('_q_utf8', 'QUtf8.ValidUtf8Result'): 'QUtf8.ValidUtf8Result',
+      ('_q_uuid', 'QUuid.Id128Bytes'): 'QUuid.Id128Bytes',
+      ('_q_v_l_a_base_base',
+       'QVLABaseBase.free_deleter'):
+          'QVLABaseBase.free_deleter',
+      ('_q_variant',
+       'QVariant.CborValueStandIn'):
+          'QVariant.CborValueStandIn',
+      ('_q_variant', 'QVariant.Private'): 'QVariant.Private',
+      ('_q_variant', 'QVariant.PrivateShared'): 'QVariant.PrivateShared',
+      ('_q_version_number', 'QVersionNumber.It'): 'QVersionNumber.It',
+      ('_q_version_number',
+       'QVersionNumber.SegmentStorage'):
+          'QVersionNumber.SegmentStorage',
+      ('_q_windows_file_system_watcher_engine',
+       'QWindowsFileSystemWatcherEngine.Handle'):
+          'QWindowsFileSystemWatcherEngine.Handle',
+      ('_q_windows_file_system_watcher_engine',
+       'QWindowsFileSystemWatcherEngine.PathInfo'):
+          'QWindowsFileSystemWatcherEngine.PathInfo',
+      ('_q_xml_stream_private_tag_stack',
+       'QXmlStreamPrivateTagStack.NamespaceDeclaration'):
+          'QXmlStreamPrivateTagStack.NamespaceDeclaration',
+      ('_q_xml_stream_private_tag_stack',
+       'QXmlStreamPrivateTagStack.Tag'):
+          'QXmlStreamPrivateTagStack.Tag',
+      ('_q_xml_stream_reader',
+       'QXmlStreamReader.PrivateConstructorTag'):
+          'QXmlStreamReader.PrivateConstructorTag',
+      ('_q_xml_stream_reader_private',
+       'QXmlStreamReaderPrivate.Attribute'):
+          'QXmlStreamReaderPrivate.Attribute',
+      ('_q_xml_stream_reader_private',
+       'QXmlStreamReaderPrivate.BufferAndEncoding'):
+          'QXmlStreamReaderPrivate.BufferAndEncoding',
+      ('_q_xml_stream_reader_private',
+       'QXmlStreamReaderPrivate.DtdAttribute'):
+          'QXmlStreamReaderPrivate.DtdAttribute',
+      ('_q_xml_stream_reader_private',
+       'QXmlStreamReaderPrivate.Entity'):
+          'QXmlStreamReaderPrivate.Entity',
+      ('_q_xml_stream_reader_private',
+       'QXmlStreamReaderPrivate.EntityDeclaration'):
+          'QXmlStreamReaderPrivate.EntityDeclaration',
+      ('_q_xml_stream_reader_private',
+       'QXmlStreamReaderPrivate.NotationDeclaration'):
+          'QXmlStreamReaderPrivate.NotationDeclaration',
+      ('_q_xml_stream_reader_private',
+       'QXmlStreamReaderPrivate.QEntityReference'):
+          'QXmlStreamReaderPrivate.QEntityReference',
+      ('_q_xml_stream_reader_private',
+       'QXmlStreamReaderPrivate.Value'):
+          'QXmlStreamReaderPrivate.Value',
+      ('_q_zip_reader', 'QZipReader.FileInfo'): 'QZipReader.FileInfo',
+      ('_qfloat16', 'qfloat16.Wrap'): 'qfloat16.Wrap',
+      ('_qt__disambiguated_t', 'Disambiguated_t'): 'Qt.Disambiguated_t',
+      ('_qt__ordered_unique_range_t',
+       'OrderedUniqueRange_t'):
+          'Qt.OrderedUniqueRange_t',
+      ('_qt__partial_ordering', 'partial_ordering'): 'Qt.partial_ordering',
+      ('_qt__strong_ordering', 'strong_ordering'): 'Qt.strong_ordering',
+      ('_qt__weak_ordering', 'weak_ordering'): 'Qt.weak_ordering',
+      ('_qt_cbor__byte_data', 'ByteData'): 'QtCbor.ByteData',
+      ('_qt_cbor__element', 'Element'): 'QtCbor.Element',
+      ('_qt_cbor__undefined', 'Undefined'): 'QtCbor.Undefined',
+      ('_qt_meta_container_private__association',
+       'Association'):
+          'QtMetaContainerPrivate.Association',
+      ('_qt_meta_container_private__associative_const_iterator',
+       'AssociativeConstIterator'):
+          'QtMetaContainerPrivate.AssociativeConstIterator',
+      ('_qt_meta_container_private__associative_iterator',
+       'AssociativeIterator'):
+          'QtMetaContainerPrivate.AssociativeIterator',
+      ('_qt_meta_container_private__q_meta_association_interface',
+       'QMetaAssociationInterface'):
+          'QtMetaContainerPrivate.QMetaAssociationInterface',
+      ('_qt_meta_container_private__q_meta_container_interface',
+       'QMetaContainerInterface'):
+          'QtMetaContainerPrivate.QMetaContainerInterface',
+      ('_qt_meta_container_private__q_meta_sequence_interface',
+       'QMetaSequenceInterface'):
+          'QtMetaContainerPrivate.QMetaSequenceInterface',
+      ('_qt_meta_container_private__sequence',
+       'Sequence'):
+          'QtMetaContainerPrivate.Sequence',
+      ('_qt_meta_container_private__sequential_const_iterator',
+       'SequentialConstIterator'):
+          'QtMetaContainerPrivate.SequentialConstIterator',
+      ('_qt_meta_container_private__sequential_iterator',
+       'SequentialIterator'):
+          'QtMetaContainerPrivate.SequentialIterator',
+      ('_qt_meta_type_private__q_pair_variant_interface_impl',
+       'QPairVariantInterfaceImpl'):
+          'QtMetaTypePrivate.QPairVariantInterfaceImpl',
+      ('_qt_moc_helpers__no_type', 'NoType'): 'QtMocHelpers.NoType',
+      ('_qt_parse_common__parsed_text',
+       'ParsedText'):
+          'QtParseCommon.ParsedText',
+      ('_qt_parse_qt_temporal_format__parsed_date_time_format',
+       'ParsedDateTimeFormat'):
+          'QtParseQtTemporalFormat.ParsedDateTimeFormat',
+      ('_qt_parse_temporal__parsed_temporal',
+       'ParsedTemporal'):
+          'QtParseTemporal.ParsedTemporal',
+      ('_qt_parse_time_zone__parsed_zone',
+       'ParsedZone'):
+          'QtParseTimeZone.ParsedZone',
+      ('_qt_private__aligned_q_array_data',
+       'AlignedQArrayData'):
+          'QtPrivate.AlignedQArrayData',
+      ('_qt_private__arg_base', 'ArgBase'): 'QtPrivate.ArgBase',
+      ('_qt_private__binding_evaluation_state',
+       'BindingEvaluationState'):
+          'QtPrivate.BindingEvaluationState',
+      ('_qt_private__binding_function_v_table',
+       'BindingFunctionVTable'):
+          'QtPrivate.BindingFunctionVTable',
+      ('_qt_private__binding_status_or_list',
+       'BindingStatusOrList'):
+          'QtPrivate.BindingStatusOrList',
+      ('_qt_private__compare_against_literal_zero',
+       'CompareAgainstLiteralZero'):
+          'QtPrivate.CompareAgainstLiteralZero',
+      ('_qt_private__compat_property_safe_point',
+       'CompatPropertySafePoint'):
+          'QtPrivate.CompatPropertySafePoint',
+      ('_qt_private__current_compat_property_thief',
+       'CurrentCompatPropertyThief'):
+          'QtPrivate.CurrentCompatPropertyThief',
+      ('_qt_private__deprecated_t',
+       'Deprecated_t'):
+          'QtPrivate.Deprecated_t',
+      ('_qt_private__enable_internal_data',
+       'EnableInternalData'):
+          'QtPrivate.EnableInternalData',
+      ('_qt_private__exception_store',
+       'ExceptionStore'):
+          'QtPrivate.ExceptionStore',
+      ('_qt_private__functor_call_base',
+       'FunctorCallBase'):
+          'QtPrivate.FunctorCallBase',
+      ('_qt_private__hide_char8_t',
+       'hide_char8_t'):
+          'QtPrivate.hide_char8_t',
+      ('_qt_private__m_s_v_c_work_around',
+       'MSVCWorkAround'):
+          'QtPrivate.MSVCWorkAround',
+      ('_qt_private__q_any_string_arg',
+       'QAnyStringArg'):
+          'QtPrivate.QAnyStringArg',
+      ('_qt_private__q_bindable_interface',
+       'QBindableInterface'):
+          'QtPrivate.QBindableInterface',
+      ('_qt_private__q_binding_status_access_token',
+       'QBindingStatusAccessToken'):
+          'QtPrivate.QBindingStatusAccessToken',
+      ('_qt_private__q_case_insensitive_latin1_hash',
+       'QCaseInsensitiveLatin1Hash'):
+          'QtPrivate.QCaseInsensitiveLatin1Hash',
+      ('_qt_private__q_case_sensitive_latin1_hash',
+       'QCaseSensitiveLatin1Hash'):
+          'QtPrivate.QCaseSensitiveLatin1Hash',
+      ('_qt_private__q_checked_integers__assert_report_policy',
+       'AssertReportPolicy'):
+          'QtPrivate.QCheckedIntegers.AssertReportPolicy',
+      ('_qt_private__q_container_impl_helper',
+       'QContainerImplHelper'):
+          'QtPrivate.QContainerImplHelper',
+      ('_qt_private__q_hash_combine_commutative_mixer',
+       'QHashCombineCommutativeMixer'):
+          'QtPrivate.QHashCombineCommutativeMixer',
+      ('_qt_private__q_hash_combine_mixer',
+       'QHashCombineMixer'):
+          'QtPrivate.QHashCombineMixer',
+      ('_qt_private__q_i_o_operation_data_storage',
+       'QIOOperationDataStorage'):
+          'QtPrivate.QIOOperationDataStorage',
+      ('_qt_private__q_latin1_string_arg',
+       'QLatin1StringArg'):
+          'QtPrivate.QLatin1StringArg',
+      ('_qt_private__q_meta_type_interface',
+       'QMetaTypeInterface'):
+          'QtPrivate.QMetaTypeInterface',
+      ('_qt_private__q_model_index_wrapper',
+       'QModelIndexWrapper'):
+          'QtPrivate.QModelIndexWrapper',
+      ('_qt_private__q_property_adaptor_slot_object',
+       'QPropertyAdaptorSlotObject'):
+          'QtPrivate.QPropertyAdaptorSlotObject',
+      ('_qt_private__q_property_binding_data',
+       'QPropertyBindingData'):
+          'QtPrivate.QPropertyBindingData',
+      ('_qt_private__q_property_binding_function',
+       'QPropertyBindingFunction'):
+          'QtPrivate.QPropertyBindingFunction',
+      ('_qt_private__q_regular_expression_match_iterator_range_based_for_iterator',
+       'QRegularExpressionMatchIteratorRangeBasedForIterator'):
+          'QtPrivate.QRegularExpressionMatchIteratorRangeBasedForIterator',
+      ('_qt_private__q_regular_expression_match_iterator_range_based_for_iterator_sentinel',
+       'QRegularExpressionMatchIteratorRangeBasedForIteratorSentinel'):
+          'QtPrivate.QRegularExpressionMatchIteratorRangeBasedForIteratorSentinel',
+      ('_qt_private__q_slot_object_base',
+       'QSlotObjectBase'):
+          'QtPrivate.QSlotObjectBase',
+      ('_qt_private__q_slot_object_base',
+       'QSlotObjectBase.Deleter'):
+          'QtPrivate.QSlotObjectBase.Deleter',
+      ('_qt_private__q_string_view_arg',
+       'QStringViewArg'):
+          'QtPrivate.QStringViewArg',
+      ('_qt_private__q_type_normalizer',
+       'QTypeNormalizer'):
+          'QtPrivate.QTypeNormalizer',
+      ('_qt_private__q_variant_type_coercer',
+       'QVariantTypeCoercer'):
+          'QtPrivate.QVariantTypeCoercer',
+      ('_qt_private__q_version_tag', 'QVersionTag'): 'QtPrivate.QVersionTag',
+      ('_qt_private__q_xml_string', 'QXmlString'): 'QtPrivate.QXmlString',
+      ('_qt_private__read_write_extra',
+       'ReadWriteExtra'):
+          'QtPrivate.ReadWriteExtra',
+      ('_qt_private__ref_count', 'RefCount'): 'QtPrivate.RefCount',
+      ('_qt_private__ref_counted', 'RefCounted'): 'QtPrivate.RefCounted',
+      ('_qt_private__result_item', 'ResultItem'): 'QtPrivate.ResultItem',
+      ('_qt_private__result_iterator_base',
+       'ResultIteratorBase'):
+          'QtPrivate.ResultIteratorBase',
+      ('_qt_private__result_store_base',
+       'ResultStoreBase'):
+          'QtPrivate.ResultStoreBase',
+      ('_qt_private__slot_obj_shared_ptr',
+       'SlotObjSharedPtr'):
+          'QtPrivate.SlotObjSharedPtr',
+      ('_qt_private__stream_state_saver',
+       'StreamStateSaver'):
+          'QtPrivate.StreamStateSaver',
+      ('_qt_private__unwrap_handler',
+       'UnwrapHandler'):
+          'QtPrivate.UnwrapHandler',
+      ('_qt_private__wrap_char', 'wrap_char'): 'QtPrivate.wrap_char',
+      ('_qt_private__xml_string_ref',
+       'XmlStringRef'):
+          'QtPrivate.XmlStringRef',
+      ('_qt_shared_pointer__external_ref_count_data',
+       'ExternalRefCountData'):
+          'QtSharedPointer.ExternalRefCountData',
+      ('_qt_shared_pointer__normal_deleter',
+       'NormalDeleter'):
+          'QtSharedPointer.NormalDeleter',
+      ('_qt_temporal_pattern__temporal_field',
+       'TemporalField'):
+          'QtTemporalPattern.TemporalField',
+      ('_qt_unique_handle_traits__f_i_l_e_handle_traits',
+       'FILEHandleTraits'):
+          'QtUniqueHandleTraits.FILEHandleTraits',
+      ('_qt_unique_handle_traits__file_descriptor_handle_traits',
+       'FileDescriptorHandleTraits'):
+          'QtUniqueHandleTraits.FileDescriptorHandleTraits',
+      ('_qxp__nonesuch', 'nonesuch'): 'qxp.nonesuch',
+  }
 
 
   def __getattr__(name: str) -> Any:

@@ -50,6 +50,7 @@
     ],
     "ritual_set_21QQuickItemViewPrivate12ChangeResult28countChangeAfterVisibleItems": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QQuickItemViewPrivate_ChangeResult": ["address"]
   }
 }

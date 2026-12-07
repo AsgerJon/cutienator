@@ -11,6 +11,7 @@
 //  Only a class built on QQmlProxyMetaObject may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
 struct OwnQQmlProxyMetaObject : QQmlProxyMetaObject {
+  using QQmlProxyMetaObject::metaCall;
   using QQmlProxyMetaObject::toDynamicMetaObject;
   using QQmlProxyMetaObject::objectDestroyed;
 };
@@ -18,38 +19,59 @@ struct OwnQQmlProxyMetaObject : QQmlProxyMetaObject {
 //  A QQmlProxyMetaObject that Python can take functions over in. Every QQmlProxyMetaObject
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
+typedef int (*CuteQQmlProxyMetaObjectCall0)(const void *, QObject *, int, int, void **, int *);
 #if !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0))
-typedef void * (*CuteQQmlProxyMetaObjectCall0)(const void *, QObject *, int *);
+typedef void * (*CuteQQmlProxyMetaObjectCall1)(const void *, QObject *, int *);
 #endif  // !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0))
-typedef void (*CuteQQmlProxyMetaObjectCall1)(const void *, QObject *, int *);
+typedef void (*CuteQQmlProxyMetaObjectCall2)(const void *, QObject *, int *);
 class CuteQQmlProxyMetaObject : public QQmlProxyMetaObject {
 public:
   using QQmlProxyMetaObject::QQmlProxyMetaObject;
   CuteQQmlProxyMetaObject(const QQmlProxyMetaObject & other) : QQmlProxyMetaObject(other) {}
-  void *taken[2] = {};
+  void *taken[3] = {};
 
   bool take(const char *key, void *call) {
+    if (!std::strcmp(key, "_ZN22QDynamicMetaObjectData8metaCallEP7QObjectN11QMetaObject4CallEiPPv")) {
+      taken[0] = call;
+      return true;
+    }
 #if !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0))
     if (!std::strcmp(key, "_ZN22QDynamicMetaObjectData19toDynamicMetaObjectEP7QObject")) {
-      taken[0] = call;
+      taken[1] = call;
       return true;
     }
 #endif  // !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0))
     if (!std::strcmp(key, "_ZN22QDynamicMetaObjectData15objectDestroyedEP7QObject")) {
-      taken[1] = call;
+      taken[2] = call;
       return true;
     }
     return false;
   }
 
+  //  int QQmlProxyMetaObject::metaCall(QObject *o, QMetaObject::Call _c,
+  //      int _id, void **_a)
+  int metaCall(
+      QObject *o,
+      QMetaObject::Call _c,
+      int _id,
+      void **_a) override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQQmlProxyMetaObjectCall0 cuteCall = reinterpret_cast<CuteQQmlProxyMetaObjectCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, o, static_cast<int>(_c), _id, _a, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QQmlProxyMetaObject::metaCall(o, _c, _id, _a);
+  }
+
 #if !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0))
   //  QMetaObject *QQmlProxyMetaObject::toDynamicMetaObject(QObject *a0)
   QMetaObject *toDynamicMetaObject(QObject *a0) override {
-    if (taken[0]) {
-      int handled = 0;
-      CuteQQmlProxyMetaObjectCall0 call = reinterpret_cast<CuteQQmlProxyMetaObjectCall0>(taken[0]);
-      void * given = call(this, a0, &handled);
-      if (handled) return static_cast<QMetaObject *>(given);
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQQmlProxyMetaObjectCall1 cuteCall = reinterpret_cast<CuteQQmlProxyMetaObjectCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return static_cast<QMetaObject *>(cuteGiven);
     }
     return QQmlProxyMetaObject::toDynamicMetaObject(a0);
   }
@@ -57,11 +79,11 @@ public:
 
   //  void QQmlProxyMetaObject::objectDestroyed(QObject *object)
   void objectDestroyed(QObject *object) override {
-    if (taken[1]) {
-      int handled = 0;
-      CuteQQmlProxyMetaObjectCall1 call = reinterpret_cast<CuteQQmlProxyMetaObjectCall1>(taken[1]);
-      call(this, object, &handled);
-      if (handled) return;
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQQmlProxyMetaObjectCall2 cuteCall = reinterpret_cast<CuteQQmlProxyMetaObjectCall2>(taken[2]);
+      cuteCall(this, object, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlProxyMetaObject::objectDestroyed(object);
   }
@@ -244,4 +266,32 @@ void ritual_set_19QQmlProxyMetaObject6object(
     QQmlProxyMetaObject *self,
     QObject *value) {
   self->object = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  int QQmlProxyMetaObject::metaCall(QObject *o, QMetaObject::Call _c, int
+//      _id, void **_a)
+extern "C" Q_DECL_EXPORT
+int ritual_own_ZN19QQmlProxyMetaObject8metaCallEP7QObjectN11QMetaObject4CallEiPPv(
+    QQmlProxyMetaObject *self,
+    QObject *o,
+    QMetaObject::Call _c,
+    int _id,
+    void **_a) {
+  return static_cast<OwnQQmlProxyMetaObject *>(self)->OwnQQmlProxyMetaObject::metaCall(
+      o,
+      _c,
+      _id,
+      _a);
+}
+
+//  the QMetaType of QQmlProxyMetaObject, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlProxyMetaObject() {
+  return new QMetaType(QMetaType::fromType<QQmlProxyMetaObject>());
 }

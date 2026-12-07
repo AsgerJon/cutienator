@@ -19,6 +19,7 @@
     ],
     "ritual_set_13QSvgCssValues10StepValues12stepPosition": [
       "nothing", "address", "unsigned char"
-    ]
+    ],
+    "ritual_meta_type_QSvgCssValues_StepValues": ["address"]
   }
 }

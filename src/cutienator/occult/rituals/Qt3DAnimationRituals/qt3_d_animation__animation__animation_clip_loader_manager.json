@@ -7,6 +7,9 @@
   "sigils": {
     "ritual_ZN13Qt3DAnimation9Animation26AnimationClipLoaderManagerC1Ev": [
       "address"
+    ],
+    "ritual_meta_type_Qt3DAnimation_Animation_AnimationClipLoaderManager": [
+      "address"
     ]
   }
 }

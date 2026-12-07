@@ -10,6 +10,7 @@
     "ritual_get_23QStyleHintReturnVariant7variant": ["address", "address"],
     "ritual_set_23QStyleHintReturnVariant7variant": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QStyleHintReturnVariant": ["address"]
   }
 }

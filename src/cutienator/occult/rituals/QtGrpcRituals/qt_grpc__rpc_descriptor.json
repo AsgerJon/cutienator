@@ -39,6 +39,7 @@
     "ritual_get_6QtGrpc13RpcDescriptor4type": ["unsigned char", "address"],
     "ritual_set_6QtGrpc13RpcDescriptor4type": [
       "nothing", "address", "unsigned char"
-    ]
+    ],
+    "ritual_meta_type_QtGrpc_RpcDescriptor": ["address"]
   }
 }

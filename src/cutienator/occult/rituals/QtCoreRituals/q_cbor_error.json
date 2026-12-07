@@ -10,6 +10,8 @@
     "ritual_ZN10QCborErrorC1Ev": ["address"],
     "ritual_ZN10QCborErrorC1ERKS_": ["address", "address"],
     "ritual_get_10QCborError1c": ["int", "address"],
-    "ritual_set_10QCborError1c": ["nothing", "address", "int"]
+    "ritual_set_10QCborError1c": ["nothing", "address", "int"],
+    "ritual_meta_type_QCborError": ["address"],
+    "ritual_method_list_QCborError": ["address"]
   }
 }

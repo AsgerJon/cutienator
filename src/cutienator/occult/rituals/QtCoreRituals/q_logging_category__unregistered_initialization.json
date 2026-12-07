@@ -9,6 +9,9 @@
     ],
     "ritual_ZN16QLoggingCategory26UnregisteredInitializationD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QLoggingCategory_UnregisteredInitialization": [
+      "address"
     ]
   }
 }

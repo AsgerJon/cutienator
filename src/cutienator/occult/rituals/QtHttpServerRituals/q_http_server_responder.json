@@ -69,6 +69,8 @@
     "ritual_get_20QHttpServerResponder5d_ptr": ["address", "address"],
     "ritual_set_20QHttpServerResponder5d_ptr": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QHttpServerResponder": ["address"],
+    "ritual_method_list_QHttpServerResponder": ["address"]
   }
 }

@@ -72,6 +72,7 @@
     "ritual_get_11QWidgetData3fnt": ["address", "address"],
     "ritual_set_11QWidgetData3fnt": ["nothing", "address", "address"],
     "ritual_get_11QWidgetData5wrect": ["address", "address"],
-    "ritual_set_11QWidgetData5wrect": ["nothing", "address", "address"]
+    "ritual_set_11QWidgetData5wrect": ["nothing", "address", "address"],
+    "ritual_meta_type_QWidgetData": ["address"]
   }
 }

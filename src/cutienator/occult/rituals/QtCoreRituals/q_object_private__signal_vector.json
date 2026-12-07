@@ -20,6 +20,7 @@
     ],
     "ritual_set_14QObjectPrivate12SignalVector9allocated": [
       "nothing", "address", "unsigned long long"
-    ]
+    ],
+    "ritual_meta_type_QObjectPrivate_SignalVector": ["address"]
   }
 }

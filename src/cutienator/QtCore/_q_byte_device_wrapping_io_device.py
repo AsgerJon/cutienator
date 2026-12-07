@@ -328,7 +328,7 @@ class QByteDeviceWrappingIoDevice(QIODevice):
     """
     #  qint64 QByteDeviceWrappingIoDevice::writeData(const char *data, qint64
     #      maxSize)
-    return self.uglySide.call(
-        'ritual_ZN27QByteDeviceWrappingIoDevice9writeDataEPKcx',
-        data, len(data),
-    )
+    ritual = 'ritual_ZN27QByteDeviceWrappingIoDevice9writeDataEPKcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN27QByteDeviceWrappingIoDevice9writeDataEPKcx'
+    return self.uglySide.call(ritual, data, len(data))

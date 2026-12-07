@@ -17,7 +17,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QPoint, QSize
 else:
@@ -44,8 +44,7 @@ class QVsp2Screen(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QNativeInterface::Private::QVsp2Screen that has a
   ritual and that Python can call so far, 6 names in all: 'addLayer',
   'setLayerBuffer', 'setLayerPosition', 'setLayerAlpha', 'removeLayer',
-  'addBlendListener'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'addBlendListener'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,9 +56,7 @@ class QVsp2Screen(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  5 of the 12 functions Qt declares: 4 forbidden; 1 the class is abstract, so
-  C++ cannot make one, and the Cute++ class does not fill in every function
-  it leaves open.
+  4 of the 12 functions Qt declares: 4 forbidden.
 
   What to expect
   --------------
@@ -72,9 +69,13 @@ class QVsp2Screen(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QNativeInterface::Private::QVsp2Screen.
-  - Each name of Qt's QNativeInterface::Private::QVsp2Screen that has no cute
-    function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - A class of a program built on QNativeInterface::Private::QVsp2Screen
+    writes a function of '__virtual_functions__' in the shape of the cute
+    function of its name. Where Qt hands text as C has it, it is handed a
+    'str'; where Qt hands memory, an address as a whole number, bytes as
+    'bytes', or memory to fill as a memoryview for the call alone; a number
+    Qt takes back through its address it gives back after its result. See
+    'CuteMixin._turnHanded'.
   """
 
   #  The classes Qt writes inside QNativeInterface::Private::QVsp2Screen,
@@ -263,19 +264,6 @@ class QVsp2Screen(CuteMixin, metaclass=MetaCute):
   __take_ritual__ = 'ritual_take_QNativeInterface_Private_QVsp2Screen'
 
   #  The functions Qt calls itself that
-  #  QNativeInterface::Private::QVsp2Screen is the first to declare and that
-  #  cannot be handed to Python yet, each as Qt declares it. A class of a
-  #  program that writes one of them anew is refused, since Qt would never
-  #  call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'addBlendListener': (
-          'void '
-          'QNativeInterface::Private::QVsp2Screen::addBlendListener(void '
-          '(*)())',
-      ),
-  }
-
-  #  The functions Qt calls itself that
   #  QNativeInterface::Private::QVsp2Screen is the first to declare. A class
   #  of a program built on it can write one anew, and Qt then calls that. For
   #  each name: the key C++ knows the function by, what it gives, and what it
@@ -323,6 +311,14 @@ class QVsp2Screen(CuteMixin, metaclass=MetaCute):
            ('bool', 'number', ''),
            (
                ('int', 'number', ''),
+           )),
+      ),
+      'addBlendListener': (
+          ('_ZN16QNativeInterface7Private11QVsp2Screen16addBlendListenerEPF'
+           'vvE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'memory', ''),
            )),
       ),
   }
@@ -422,19 +418,20 @@ class QVsp2Screen(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QNativeInterface::Private::QVsp2Screen::QVsp2Screen()': the class
-    is abstract, so C++ cannot make one, and the Cute++ class does not fill
-    in every function it leaves open.
+    Notes what was given, for Qt's
+    'QNativeInterface::Private::QVsp2Screen::QVsp2Screen()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnativeinterface-private-qvsp2screen.html
     """
-    raise NotImplementedError(
-        "'QNativeInterface.Private.QVsp2Screen.__init__' has no cute "
-        "function yet. Qt's "
-        "'QNativeInterface::Private::QVsp2Screen::QVsp2Screen()': the class "
-        "is abstract, so C++ cannot make one, and the Cute++ class does not "
-        "fill in every function it leaves open.")
+    #  QNativeInterface::Private::QVsp2Screen::QVsp2Screen()
+    self._noteCreation(QVsp2Screen, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN16QNativeInterface7Private11QVsp2ScreenC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -517,11 +514,13 @@ class QVsp2Screen(CuteMixin, metaclass=MetaCute):
 
   @overload(int)
   @overload(NoneType)
+  @abstract
   def addBlendListener(self, callback: Optional[int]) -> None:
     """
-    Calls Qt's 'void
-    QNativeInterface::Private::QVsp2Screen::addBlendListener(void (*)()
-    callback)'.
+    Qt's 'void QNativeInterface::Private::QVsp2Screen::addBlendListener(void
+    (*)() callback)', an abstract method: a class built on QVsp2Screen writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qnativeinterface-private-qvsp2screen.html
@@ -530,13 +529,6 @@ class QVsp2Screen(CuteMixin, metaclass=MetaCute):
     ----------
 
     callback : Optional[int]
-      The address of a 'void (*)()', which no cute class stands for, as a
-      number: an int, passed on as it is. None is passed on as no address.
+      The address Qt hands, a whole number, as a 'c_void_p' of ctypes holds
+      it. None where Qt hands no address.
     """
-    #  void QNativeInterface::Private::QVsp2Screen::addBlendListener(void
-    #      (*)() callback)
-    self.uglySide.call(
-        'ritual_ZN16QNativeInterface7Private11QVsp2Screen16addBlendListener'
-        'EPFvvE',
-        callback,
-    )

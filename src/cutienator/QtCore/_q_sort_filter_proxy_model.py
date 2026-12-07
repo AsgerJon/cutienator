@@ -24,11 +24,10 @@ from . import Qt, QAbstractItemModel, QAbstractProxyModel, QList, QObject
 from . import QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from . import QItemSelection, QMetaObject, QMimeData, QModelIndex
-  from . import QRegularExpression, QSize, QVariant
-  from . import QBindable
+  from . import QBindable, QRegularExpression, QSize, QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -200,7 +199,8 @@ class QSortFilterProxyModel(QAbstractProxyModel):
     #  QString QSortFilterProxyModel::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN21QSortFilterProxyModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1787,7 +1787,8 @@ class QSortFilterProxyModel(QAbstractProxyModel):
     #  QSortFilterProxyModel::QSortFilterProxyModel(QObject *parent)
     self._noteCreation(QSortFilterProxyModel, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN21QSortFilterProxyModelC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

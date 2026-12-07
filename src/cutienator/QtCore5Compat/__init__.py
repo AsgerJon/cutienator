@@ -188,6 +188,64 @@ else:
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QBinaryJson', 'QBinaryJsonPrivate',)
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_q_binary_json_private__array', 'Array'): 'QBinaryJsonPrivate.Array',
+      ('_q_binary_json_private__base', 'Base'): 'QBinaryJsonPrivate.Base',
+      ('_q_binary_json_private__const_data',
+       'ConstData'):
+          'QBinaryJsonPrivate.ConstData',
+      ('_q_binary_json_private__document_frame',
+       'DocumentFrame'):
+          'QBinaryJsonPrivate.DocumentFrame',
+      ('_q_binary_json_private__entry', 'Entry'): 'QBinaryJsonPrivate.Entry',
+      ('_q_binary_json_private__header',
+       'Header'):
+          'QBinaryJsonPrivate.Header',
+      ('_q_binary_json_private__is_valid_frame',
+       'IsValidFrame'):
+          'QBinaryJsonPrivate.IsValidFrame',
+      ('_q_binary_json_private__latin1_string',
+       'Latin1String'):
+          'QBinaryJsonPrivate.Latin1String',
+      ('_q_binary_json_private__latin1_string',
+       'Latin1String.Data'):
+          'QBinaryJsonPrivate.Latin1String.Data',
+      ('_q_binary_json_private__mutable_data',
+       'MutableData'):
+          'QBinaryJsonPrivate.MutableData',
+      ('_q_binary_json_private__object',
+       'Object'):
+          'QBinaryJsonPrivate.Object',
+      ('_q_binary_json_private__string',
+       'String'):
+          'QBinaryJsonPrivate.String',
+      ('_q_binary_json_private__string',
+       'String.Data'):
+          'QBinaryJsonPrivate.String.Data',
+      ('_q_binary_json_private__value', 'Value'): 'QBinaryJsonPrivate.Value',
+      ('_q_iconv_codec', 'QIconvCodec.IconvState'): 'QIconvCodec.IconvState',
+      ('_q_xml_attributes',
+       'QXmlAttributes.Attribute'):
+          'QXmlAttributes.Attribute',
+      ('_q_xml_simple_reader_private',
+       'QXmlSimpleReaderPrivate.ExternEntity'):
+          'QXmlSimpleReaderPrivate.ExternEntity',
+      ('_q_xml_simple_reader_private',
+       'QXmlSimpleReaderPrivate.ExternParameterEntity'):
+          'QXmlSimpleReaderPrivate.ExternParameterEntity',
+      ('_q_xml_simple_reader_private',
+       'QXmlSimpleReaderPrivate.FrameState'):
+          'QXmlSimpleReaderPrivate.FrameState',
+      ('_q_xml_simple_reader_private',
+       'QXmlSimpleReaderPrivate.ParseState'):
+          'QXmlSimpleReaderPrivate.ParseState',
+      ('_q_xml_simple_reader_private',
+       'QXmlSimpleReaderPrivate.XmlRef'):
+          'QXmlSimpleReaderPrivate.XmlRef',
+  }
 
 
   def __getattr__(name: str) -> Any:

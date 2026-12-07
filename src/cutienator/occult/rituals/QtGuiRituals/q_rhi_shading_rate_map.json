@@ -24,6 +24,7 @@
     ],
     "ritual_own_ZN18QRhiShadingRateMap10createFromEP11QRhiTexture": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QRhiShadingRateMap": ["address"]
   }
 }

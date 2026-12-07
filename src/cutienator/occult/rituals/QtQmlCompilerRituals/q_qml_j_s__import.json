@@ -29,6 +29,7 @@
     "ritual_get_6QQmlJS6Import14m_isDependency": ["bool", "address"],
     "ritual_set_6QQmlJS6Import14m_isDependency": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QQmlJS_Import": ["address"]
   }
 }

@@ -67,6 +67,9 @@
     ],
     "ritual_set_19QtMultimediaPrivate26QPlatformAudioSourceStream28m_ringbufferIsFullConnection": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QtMultimediaPrivate_QPlatformAudioSourceStream": [
+      "address"
     ]
   }
 }

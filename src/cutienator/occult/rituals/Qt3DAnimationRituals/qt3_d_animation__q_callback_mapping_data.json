@@ -35,6 +35,7 @@
     ],
     "ritual_set_13Qt3DAnimation20QCallbackMappingData13callbackFlags": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_Qt3DAnimation_QCallbackMappingData": ["address"]
   }
 }

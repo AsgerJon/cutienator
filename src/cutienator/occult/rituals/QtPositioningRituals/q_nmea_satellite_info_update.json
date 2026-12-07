@@ -65,6 +65,7 @@
     ],
     "ritual_set_24QNmeaSatelliteInfoUpdate12m_satellites": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QNmeaSatelliteInfoUpdate": ["address"]
   }
 }

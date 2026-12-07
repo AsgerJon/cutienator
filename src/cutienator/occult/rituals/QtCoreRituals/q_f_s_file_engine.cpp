@@ -112,21 +112,24 @@ typedef qint64 (*CuteQFSFileEngineCall26)(const void *, char *, qint64, int *);
 typedef qint64 (*CuteQFSFileEngineCall27)(const void *, char *, qint64, int *);
 #endif  // !defined(QT_NO_FSFILEENGINE)
 #if !defined(QT_NO_FSFILEENGINE)
-typedef int (*CuteQFSFileEngineCall28)(const void *, QAbstractFileEngine *, int *);
+typedef qint64 (*CuteQFSFileEngineCall28)(const void *, const char *, qint64, int *);
 #endif  // !defined(QT_NO_FSFILEENGINE)
 #if !defined(QT_NO_FSFILEENGINE)
-typedef bool (*CuteQFSFileEngineCall29)(const void *, int *);
+typedef int (*CuteQFSFileEngineCall29)(const void *, QAbstractFileEngine *, int *);
 #endif  // !defined(QT_NO_FSFILEENGINE)
 #if !defined(QT_NO_FSFILEENGINE)
-typedef bool (*CuteQFSFileEngineCall30)(const void *, int, const QAbstractFileEngine::ExtensionOption *, QAbstractFileEngine::ExtensionReturn *, int *);
+typedef bool (*CuteQFSFileEngineCall30)(const void *, int *);
 #endif  // !defined(QT_NO_FSFILEENGINE)
 #if !defined(QT_NO_FSFILEENGINE)
-typedef bool (*CuteQFSFileEngineCall31)(const void *, int, int *);
+typedef bool (*CuteQFSFileEngineCall31)(const void *, int, const QAbstractFileEngine::ExtensionOption *, QAbstractFileEngine::ExtensionReturn *, int *);
+#endif  // !defined(QT_NO_FSFILEENGINE)
+#if !defined(QT_NO_FSFILEENGINE)
+typedef bool (*CuteQFSFileEngineCall32)(const void *, int, int *);
 #endif  // !defined(QT_NO_FSFILEENGINE)
 class CuteQFSFileEngine : public QFSFileEngine {
 public:
   using QFSFileEngine::QFSFileEngine;
-  void *taken[32] = {};
+  void *taken[33] = {};
 
   bool take(const char *key, void *call) {
 #if !defined(QT_NO_FSFILEENGINE)
@@ -298,26 +301,32 @@ public:
     }
 #endif  // !defined(QT_NO_FSFILEENGINE)
 #if !defined(QT_NO_FSFILEENGINE)
-    if (!std::strcmp(key, "_ZN19QAbstractFileEngine7cloneToEPS_")) {
+    if (!std::strcmp(key, "_ZN19QAbstractFileEngine5writeEPKcx")) {
       taken[28] = call;
       return true;
     }
 #endif  // !defined(QT_NO_FSFILEENGINE)
 #if !defined(QT_NO_FSFILEENGINE)
-    if (!std::strcmp(key, "_ZNK13QFSFileEngine13isUnnamedFileEv")) {
+    if (!std::strcmp(key, "_ZN19QAbstractFileEngine7cloneToEPS_")) {
       taken[29] = call;
       return true;
     }
 #endif  // !defined(QT_NO_FSFILEENGINE)
 #if !defined(QT_NO_FSFILEENGINE)
-    if (!std::strcmp(key, "_ZN19QAbstractFileEngine9extensionENS_9ExtensionEPKNS_15ExtensionOptionEPNS_15ExtensionReturnE")) {
+    if (!std::strcmp(key, "_ZNK13QFSFileEngine13isUnnamedFileEv")) {
       taken[30] = call;
       return true;
     }
 #endif  // !defined(QT_NO_FSFILEENGINE)
 #if !defined(QT_NO_FSFILEENGINE)
-    if (!std::strcmp(key, "_ZNK19QAbstractFileEngine17supportsExtensionENS_9ExtensionE")) {
+    if (!std::strcmp(key, "_ZN19QAbstractFileEngine9extensionENS_9ExtensionEPKNS_15ExtensionOptionEPNS_15ExtensionReturnE")) {
       taken[31] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_FSFILEENGINE)
+#if !defined(QT_NO_FSFILEENGINE)
+    if (!std::strcmp(key, "_ZNK19QAbstractFileEngine17supportsExtensionENS_9ExtensionE")) {
+      taken[32] = call;
       return true;
     }
 #endif  // !defined(QT_NO_FSFILEENGINE)
@@ -702,12 +711,25 @@ public:
 #endif  // !defined(QT_NO_FSFILEENGINE)
 
 #if !defined(QT_NO_FSFILEENGINE)
-  //  TriStateResult QFSFileEngine::cloneTo(QAbstractFileEngine *target)
-  QAbstractFileEngine::TriStateResult cloneTo(
-      QAbstractFileEngine *target) override {
+  //  qint64 QFSFileEngine::write(const char *data, qint64 len)
+  qint64 write(const char *data, qint64 len) override {
     if (taken[28]) {
       int cuteHandled = 0;
       CuteQFSFileEngineCall28 cuteCall = reinterpret_cast<CuteQFSFileEngineCall28>(taken[28]);
+      qint64 cuteGiven = cuteCall(this, data, len, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QFSFileEngine::write(data, len);
+  }
+#endif  // !defined(QT_NO_FSFILEENGINE)
+
+#if !defined(QT_NO_FSFILEENGINE)
+  //  TriStateResult QFSFileEngine::cloneTo(QAbstractFileEngine *target)
+  QAbstractFileEngine::TriStateResult cloneTo(
+      QAbstractFileEngine *target) override {
+    if (taken[29]) {
+      int cuteHandled = 0;
+      CuteQFSFileEngineCall29 cuteCall = reinterpret_cast<CuteQFSFileEngineCall29>(taken[29]);
       int cuteGiven = cuteCall(this, target, &cuteHandled);
       if (cuteHandled) return static_cast<QAbstractFileEngine::TriStateResult>(cuteGiven);
     }
@@ -718,9 +740,9 @@ public:
 #if !defined(QT_NO_FSFILEENGINE)
   //  bool QFSFileEngine::isUnnamedFile() const
   bool isUnnamedFile() const override {
-    if (taken[29]) {
+    if (taken[30]) {
       int cuteHandled = 0;
-      CuteQFSFileEngineCall29 cuteCall = reinterpret_cast<CuteQFSFileEngineCall29>(taken[29]);
+      CuteQFSFileEngineCall30 cuteCall = reinterpret_cast<CuteQFSFileEngineCall30>(taken[30]);
       bool cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -735,9 +757,9 @@ public:
       QAbstractFileEngine::Extension extension,
       const QAbstractFileEngine::ExtensionOption *option,
       QAbstractFileEngine::ExtensionReturn *output) override {
-    if (taken[30]) {
+    if (taken[31]) {
       int cuteHandled = 0;
-      CuteQFSFileEngineCall30 cuteCall = reinterpret_cast<CuteQFSFileEngineCall30>(taken[30]);
+      CuteQFSFileEngineCall31 cuteCall = reinterpret_cast<CuteQFSFileEngineCall31>(taken[31]);
       bool cuteGiven = cuteCall(this, static_cast<int>(extension), option, output, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -749,9 +771,9 @@ public:
   //  bool QFSFileEngine::supportsExtension(Extension extension) const
   bool supportsExtension(
       QAbstractFileEngine::Extension extension) const override {
-    if (taken[31]) {
+    if (taken[32]) {
       int cuteHandled = 0;
-      CuteQFSFileEngineCall31 cuteCall = reinterpret_cast<CuteQFSFileEngineCall31>(taken[31]);
+      CuteQFSFileEngineCall32 cuteCall = reinterpret_cast<CuteQFSFileEngineCall32>(taken[32]);
       bool cuteGiven = cuteCall(this, static_cast<int>(extension), &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1425,6 +1447,31 @@ QDateTime *ritual_own_ZNK13QFSFileEngine8fileTimeEN11QFileDevice8FileTimeE(
     const QFSFileEngine *self,
     QFile::FileTime time) {
   return new QDateTime(self->QFSFileEngine::fileTime(time));
+}
+
+#endif  // !defined(QT_NO_FSFILEENGINE)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if !defined(QT_NO_FSFILEENGINE)
+
+//  qint64 QFSFileEngine::write(const char *data, qint64 len)
+extern "C" Q_DECL_EXPORT
+qint64 ritual_own_ZN13QFSFileEngine5writeEPKcx(
+    QFSFileEngine *self,
+    const char *data,
+    qint64 len) {
+  return self->QFSFileEngine::write(data, len);
+}
+
+//  the QMetaType of QFSFileEngine, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QFSFileEngine() {
+  return new QMetaType(QMetaType::fromType<QFSFileEngine>());
 }
 
 #endif  // !defined(QT_NO_FSFILEENGINE)

@@ -308,3 +308,32 @@ void ritual_list_drop_Qt3DAnimation__Animation__GLTFImporter__AccessorData(
     QList<Qt3DAnimation::Animation::GLTFImporter::AccessorData> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of Qt3DAnimation::Animation::GLTFImporter::AccessorData, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_Qt3DAnimation_Animation_GLTFImporter_AccessorData() {
+  return new QMetaType(QMetaType::fromType<Qt3DAnimation::Animation::GLTFImporter::AccessorData>());
+}
+
+//  the QMetaType of
+//      QList<Qt3DAnimation::Animation::GLTFImporter::AccessorData>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_Qt3DAnimation__Animation__GLTFImporter__AccessorData() {
+  return new QMetaType(QMetaType::fromType<QList<Qt3DAnimation::Animation::GLTFImporter::AccessorData>>());
+}
+
+//  the QMetaSequence of
+//      QList<Qt3DAnimation::Animation::GLTFImporter::AccessorData>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_Qt3DAnimation__Animation__GLTFImporter__AccessorData() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<Qt3DAnimation::Animation::GLTFImporter::AccessorData>>());
+}

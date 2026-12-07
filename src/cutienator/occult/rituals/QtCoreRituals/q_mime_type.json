@@ -31,6 +31,10 @@
     "ritual_list_add_QMimeType": ["nothing", "address", "address"],
     "ritual_list_size_QMimeType": ["long long", "address"],
     "ritual_list_at_QMimeType": ["address", "address", "long long"],
-    "ritual_list_drop_QMimeType": ["nothing", "address"]
+    "ritual_list_drop_QMimeType": ["nothing", "address"],
+    "ritual_meta_type_QMimeType": ["address"],
+    "ritual_method_list_QMimeType": ["address"],
+    "ritual_list_meta_type_QMimeType": ["address"],
+    "ritual_list_meta_sequence_QMimeType": ["address"]
   }
 }

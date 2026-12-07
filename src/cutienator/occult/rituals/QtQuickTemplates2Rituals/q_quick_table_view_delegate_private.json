@@ -44,6 +44,7 @@
     ],
     "ritual_set_30QQuickTableViewDelegatePrivate11m_tableView": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickTableViewDelegatePrivate": ["address"]
   }
 }

@@ -76,6 +76,9 @@
     "ritual_list_add_QCState": ["nothing", "address", "address"],
     "ritual_list_size_QCState": ["long long", "address"],
     "ritual_list_at_QCState": ["address", "address", "long long"],
-    "ritual_list_drop_QCState": ["nothing", "address"]
+    "ritual_list_drop_QCState": ["nothing", "address"],
+    "ritual_meta_type_QCState": ["address"],
+    "ritual_list_meta_type_QCState": ["address"],
+    "ritual_list_meta_sequence_QCState": ["address"]
   }
 }

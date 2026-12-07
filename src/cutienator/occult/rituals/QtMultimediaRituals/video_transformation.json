@@ -30,6 +30,7 @@
     ],
     "ritual_set_19VideoTransformation33mirroredHorizontallyAfterRotation": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_VideoTransformation": ["address"]
   }
 }

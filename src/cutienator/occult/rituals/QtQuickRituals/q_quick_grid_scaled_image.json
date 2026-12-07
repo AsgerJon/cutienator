@@ -40,6 +40,7 @@
     "ritual_get_21QQuickGridScaledImage2_v": ["int", "address"],
     "ritual_set_21QQuickGridScaledImage2_v": ["nothing", "address", "int"],
     "ritual_get_21QQuickGridScaledImage4_pix": ["text", "address"],
-    "ritual_set_21QQuickGridScaledImage4_pix": ["nothing", "address", "text"]
+    "ritual_set_21QQuickGridScaledImage4_pix": ["nothing", "address", "text"],
+    "ritual_meta_type_QQuickGridScaledImage": ["address"]
   }
 }

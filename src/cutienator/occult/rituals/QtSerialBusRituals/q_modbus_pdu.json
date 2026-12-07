@@ -50,6 +50,7 @@
     ],
     "ritual_cute_modbus_pdu_decode_quint16": [
       "nothing", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QModbusPdu": ["address"]
   }
 }

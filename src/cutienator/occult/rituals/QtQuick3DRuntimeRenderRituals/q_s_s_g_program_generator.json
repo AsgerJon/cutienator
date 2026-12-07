@@ -50,6 +50,7 @@
     ],
     "ritual_drop_QSSGProgramGenerator__ssp_QSSGRhiShaderPipeline": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGProgramGenerator": ["address"]
   }
 }

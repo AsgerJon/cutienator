@@ -201,6 +201,10 @@
     "ritual_qset_at_QAbstractPhysicsNode_ptr": [
       "address", "address", "long long"
     ],
-    "ritual_qset_drop_QAbstractPhysicsNode_ptr": ["nothing", "address"]
+    "ritual_qset_drop_QAbstractPhysicsNode_ptr": ["nothing", "address"],
+    "ritual_list_meta_type_QAbstractPhysicsNode_ptr": ["address"],
+    "ritual_list_meta_sequence_QAbstractPhysicsNode_ptr": ["address"],
+    "ritual_qset_meta_type_QAbstractPhysicsNode_ptr": ["address"],
+    "ritual_qset_meta_sequence_QAbstractPhysicsNode_ptr": ["address"]
   }
 }

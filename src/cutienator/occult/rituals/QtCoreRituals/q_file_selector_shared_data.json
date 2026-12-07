@@ -19,6 +19,7 @@
     ],
     "ritual_set_23QFileSelectorSharedData16preloadedStatics": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QFileSelectorSharedData": ["address"]
   }
 }

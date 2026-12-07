@@ -43,6 +43,7 @@
     "ritual_get_24QCanBusDeviceInfoPrivate9isVirtual": ["bool", "address"],
     "ritual_set_24QCanBusDeviceInfoPrivate9isVirtual": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QCanBusDeviceInfoPrivate": ["address"]
   }
 }

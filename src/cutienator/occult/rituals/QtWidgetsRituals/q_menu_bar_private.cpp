@@ -2126,3 +2126,21 @@ QRect *ritual_ZNK15QMenuBarPrivate8menuRectEb(
 
 #endif  // QT_CONFIG(menubar)
 #endif  // QT_CONFIG(menubar)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(menubar)
+#if QT_CONFIG(menubar)
+
+//  the QMetaType of QMenuBarPrivate, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QMenuBarPrivate() {
+  return new QMetaType(QMetaType::fromType<QMenuBarPrivate>());
+}
+
+#endif  // QT_CONFIG(menubar)
+#endif  // QT_CONFIG(menubar)

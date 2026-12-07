@@ -208,6 +208,9 @@ class ExecutionEngine(QV4.EngineBase):
     'registerNativeModule', 'setCppStackProperties', 'stackTrace',
     'typeLoader', holds a function that raises 'NotImplementedError', and its
     docstring says why.
+  - Qt's QV4::ExecutionEngine has static functions beside functions of the
+    object at 'qmlContext'. Through an object, as in C++, a call only a
+    static function takes is handed to it, through the class.
   """
 
   #  The enums Qt writes inside QV4::ExecutionEngine, each a class in here as
@@ -928,6 +931,22 @@ class ExecutionEngine(QV4.EngineBase):
         'ritual_ZNK3QV415ExecutionEngine10qmlContextEv',
     )
     return QV4.Heap.QmlContext._cuteAt(address)
+
+  @overload(WAIT['QV4.Heap.ExecutionContext'])
+  @overload(NoneType)
+  def qmlContext(
+      self,
+      *args: object,
+      **kwargs: object,
+  ) -> Optional[QV4.Heap.ExecutionContext]:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'QV4.ExecutionEngine.qmlContext(...)', which calls Qt's 'static
+    Heap::ExecutionContext
+    *QV4::ExecutionEngine::qmlContext(Heap::ExecutionContext *ctx)'.
+    """
+    return QV4.ExecutionEngine.qmlContext(*args, **kwargs)
 
   @staticmethod
   @overload(WAIT['QV4.Value'], QMetaType)

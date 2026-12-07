@@ -28,6 +28,9 @@
     ],
     "ritual_ZNK3QV44Moth17BytecodeGenerator16ExceptionHandler7isValidEv": [
       "bool", "address"
+    ],
+    "ritual_meta_type_QV4_Moth_BytecodeGenerator_ExceptionHandler": [
+      "address"
     ]
   }
 }

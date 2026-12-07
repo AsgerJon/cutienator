@@ -115,6 +115,7 @@
     ],
     "ritual_drop_QSSGDebugDrawSystem__ssp_QSSGRhiBuffer": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGDebugDrawSystem": ["address"]
   }
 }

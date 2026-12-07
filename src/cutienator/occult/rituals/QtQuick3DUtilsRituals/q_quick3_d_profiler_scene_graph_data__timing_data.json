@@ -8,6 +8,7 @@
     "ritual_ZN30QQuick3DProfilerSceneGraphData10TimingDataC1Ev": ["address"],
     "ritual_ZN30QQuick3DProfilerSceneGraphData10TimingDataD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuick3DProfilerSceneGraphData_TimingData": ["address"]
   }
 }

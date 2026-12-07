@@ -65,6 +65,7 @@
     ],
     "ritual_set_27QQuickBasePositionerPrivate9ExtraData21explicitBottomPadding": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QQuickBasePositionerPrivate_ExtraData": ["address"]
   }
 }

@@ -18,6 +18,9 @@
     "ritual_list_add_QCss__PageRule": ["nothing", "address", "address"],
     "ritual_list_size_QCss__PageRule": ["long long", "address"],
     "ritual_list_at_QCss__PageRule": ["address", "address", "long long"],
-    "ritual_list_drop_QCss__PageRule": ["nothing", "address"]
+    "ritual_list_drop_QCss__PageRule": ["nothing", "address"],
+    "ritual_meta_type_QCss_PageRule": ["address"],
+    "ritual_list_meta_type_QCss__PageRule": ["address"],
+    "ritual_list_meta_sequence_QCss__PageRule": ["address"]
   }
 }

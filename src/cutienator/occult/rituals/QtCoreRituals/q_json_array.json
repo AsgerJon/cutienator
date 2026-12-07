@@ -90,6 +90,7 @@
     "ritual_ZN10QJsonArrayC1EP21QCborContainerPrivate": [
       "address", "address"
     ],
-    "ritual_ZN10QJsonArray6detachEx": ["bool", "address", "long long"]
+    "ritual_ZN10QJsonArray6detachEx": ["bool", "address", "long long"],
+    "ritual_meta_type_QJsonArray": ["address"]
   }
 }

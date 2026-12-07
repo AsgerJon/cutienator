@@ -103,6 +103,7 @@
     "ritual_get_17QHttpHeaderParser13maxFieldCount": ["long long", "address"],
     "ritual_set_17QHttpHeaderParser13maxFieldCount": [
       "nothing", "address", "long long"
-    ]
+    ],
+    "ritual_meta_type_QHttpHeaderParser": ["address"]
   }
 }

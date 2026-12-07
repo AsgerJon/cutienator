@@ -14,6 +14,7 @@
     "ritual_get_19QWaylandSurfaceRole6m_name": ["address", "address"],
     "ritual_set_19QWaylandSurfaceRole6m_name": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QWaylandSurfaceRole": ["address"]
   }
 }

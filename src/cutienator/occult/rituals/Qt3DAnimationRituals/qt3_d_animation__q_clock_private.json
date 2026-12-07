@@ -20,6 +20,7 @@
     ],
     "ritual_set_13Qt3DAnimation13QClockPrivate14m_playbackRate": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_meta_type_Qt3DAnimation_QClockPrivate": ["address"]
   }
 }

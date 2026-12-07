@@ -36,6 +36,7 @@
     "ritual_get_17QSslServerPrivate16handshakeTimeout": ["int", "address"],
     "ritual_set_17QSslServerPrivate16handshakeTimeout": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QSslServerPrivate": ["address"]
   }
 }

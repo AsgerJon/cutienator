@@ -97,6 +97,11 @@
     ],
     "ritual_set_30DomStringPropertySpecification15m_has_attr_notr": [
       "nothing", "address", "bool"
+    ],
+    "ritual_meta_type_DomStringPropertySpecification": ["address"],
+    "ritual_list_meta_type_DomStringPropertySpecification_ptr": ["address"],
+    "ritual_list_meta_sequence_DomStringPropertySpecification_ptr": [
+      "address"
     ]
   }
 }

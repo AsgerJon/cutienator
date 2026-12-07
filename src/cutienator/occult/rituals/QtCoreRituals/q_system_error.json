@@ -21,6 +21,7 @@
     "ritual_get_12QSystemError9errorCode": ["int", "address"],
     "ritual_set_12QSystemError9errorCode": ["nothing", "address", "int"],
     "ritual_get_12QSystemError10errorScope": ["int", "address"],
-    "ritual_set_12QSystemError10errorScope": ["nothing", "address", "int"]
+    "ritual_set_12QSystemError10errorScope": ["nothing", "address", "int"],
+    "ritual_meta_type_QSystemError": ["address"]
   }
 }

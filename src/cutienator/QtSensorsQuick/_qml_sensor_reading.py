@@ -23,11 +23,10 @@ from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QBindable, QMetaObject
   from ..QtSensors import QSensorReading
-  from ..QtCore import QBindable
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -143,7 +142,8 @@ class QmlSensorReading(QObject):
     #  QString QmlSensorReading::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtSensorsQuick', 'ritual_ZN16QmlSensorReading2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def _qt_property_m_timestamp_offset() -> int:
@@ -156,7 +156,8 @@ class QmlSensorReading(QObject):
     #  size_t QmlSensorReading::_qt_property_m_timestamp_offset()
     return Rituals.callFrom(
         'QtSensorsQuick',
-        'ritual_ZN16QmlSensorReading31_qt_property_m_timestamp_offsetEv')
+        'ritual_ZN16QmlSensorReading31_qt_property_m_timestamp_offsetEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -277,7 +278,8 @@ class QmlSensorReading(QObject):
     """
     #  QmlSensorReading::QmlSensorReading()
     self._noteCreation(QmlSensorReading, lambda: Rituals.callFrom(
-        'QtSensorsQuick', 'ritual_ZN16QmlSensorReadingC1Ev'))
+        'QtSensorsQuick', 'ritual_ZN16QmlSensorReadingC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

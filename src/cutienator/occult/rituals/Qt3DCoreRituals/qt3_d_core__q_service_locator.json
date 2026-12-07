@@ -44,6 +44,7 @@
     ],
     "ritual_ZN8Qt3DCore15QServiceLocator7serviceINS_28QAbstractFrameAdvanceServiceEEEPT_i": [
       "address", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_Qt3DCore_QServiceLocator": ["address"]
   }
 }

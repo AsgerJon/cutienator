@@ -54,12 +54,13 @@ typedef int (*CuteQAbstractFileEngineCall25)(const void *, int *);
 typedef int (*CuteQAbstractFileEngineCall26)(const void *, QAbstractFileEngine *, int *);
 typedef qint64 (*CuteQAbstractFileEngineCall27)(const void *, char *, qint64, int *);
 typedef qint64 (*CuteQAbstractFileEngineCall28)(const void *, char *, qint64, int *);
-typedef bool (*CuteQAbstractFileEngineCall29)(const void *, int, const QAbstractFileEngine::ExtensionOption *, QAbstractFileEngine::ExtensionReturn *, int *);
-typedef bool (*CuteQAbstractFileEngineCall30)(const void *, int, int *);
+typedef qint64 (*CuteQAbstractFileEngineCall29)(const void *, const char *, qint64, int *);
+typedef bool (*CuteQAbstractFileEngineCall30)(const void *, int, const QAbstractFileEngine::ExtensionOption *, QAbstractFileEngine::ExtensionReturn *, int *);
+typedef bool (*CuteQAbstractFileEngineCall31)(const void *, int, int *);
 class CuteQAbstractFileEngine : public QAbstractFileEngine {
 public:
   using QAbstractFileEngine::QAbstractFileEngine;
-  void *taken[31] = {};
+  void *taken[32] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN19QAbstractFileEngine5closeEv")) {
@@ -178,12 +179,16 @@ public:
       taken[28] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN19QAbstractFileEngine9extensionENS_9ExtensionEPKNS_15ExtensionOptionEPNS_15ExtensionReturnE")) {
+    if (!std::strcmp(key, "_ZN19QAbstractFileEngine5writeEPKcx")) {
       taken[29] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK19QAbstractFileEngine17supportsExtensionENS_9ExtensionE")) {
+    if (!std::strcmp(key, "_ZN19QAbstractFileEngine9extensionENS_9ExtensionEPKNS_15ExtensionOptionEPNS_15ExtensionReturnE")) {
       taken[30] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK19QAbstractFileEngine17supportsExtensionENS_9ExtensionE")) {
+      taken[31] = call;
       return true;
     }
     return false;
@@ -523,15 +528,26 @@ public:
     return QAbstractFileEngine::readLine(data, maxlen);
   }
 
+  //  qint64 QAbstractFileEngine::write(const char *data, qint64 len)
+  qint64 write(const char *data, qint64 len) override {
+    if (taken[29]) {
+      int cuteHandled = 0;
+      CuteQAbstractFileEngineCall29 cuteCall = reinterpret_cast<CuteQAbstractFileEngineCall29>(taken[29]);
+      qint64 cuteGiven = cuteCall(this, data, len, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QAbstractFileEngine::write(data, len);
+  }
+
   //  bool QAbstractFileEngine::extension(Extension extension, const
   //      ExtensionOption *option, ExtensionReturn *output)
   bool extension(
       QAbstractFileEngine::Extension extension,
       const QAbstractFileEngine::ExtensionOption *option,
       QAbstractFileEngine::ExtensionReturn *output) override {
-    if (taken[29]) {
+    if (taken[30]) {
       int cuteHandled = 0;
-      CuteQAbstractFileEngineCall29 cuteCall = reinterpret_cast<CuteQAbstractFileEngineCall29>(taken[29]);
+      CuteQAbstractFileEngineCall30 cuteCall = reinterpret_cast<CuteQAbstractFileEngineCall30>(taken[30]);
       bool cuteGiven = cuteCall(this, static_cast<int>(extension), option, output, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -542,9 +558,9 @@ public:
   //      const
   bool supportsExtension(
       QAbstractFileEngine::Extension extension) const override {
-    if (taken[30]) {
+    if (taken[31]) {
       int cuteHandled = 0;
-      CuteQAbstractFileEngineCall30 cuteCall = reinterpret_cast<CuteQAbstractFileEngineCall30>(taken[30]);
+      CuteQAbstractFileEngineCall31 cuteCall = reinterpret_cast<CuteQAbstractFileEngineCall31>(taken[31]);
       bool cuteGiven = cuteCall(this, static_cast<int>(extension), &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1232,4 +1248,25 @@ QDateTime *ritual_own_ZNK19QAbstractFileEngine8fileTimeEN11QFileDevice8FileTimeE
     const QAbstractFileEngine *self,
     QFile::FileTime time) {
   return new QDateTime(self->QAbstractFileEngine::fileTime(time));
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  qint64 QAbstractFileEngine::write(const char *data, qint64 len)
+extern "C" Q_DECL_EXPORT
+qint64 ritual_own_ZN19QAbstractFileEngine5writeEPKcx(
+    QAbstractFileEngine *self,
+    const char *data,
+    qint64 len) {
+  return self->QAbstractFileEngine::write(data, len);
+}
+
+//  the QMetaType of QAbstractFileEngine, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QAbstractFileEngine() {
+  return new QMetaType(QMetaType::fromType<QAbstractFileEngine>());
 }

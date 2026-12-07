@@ -7,6 +7,7 @@
   "sigils": {
     "ritual_ZN26QQuick3DPhysicsMeshManagerD1Ev": ["nothing", "address"],
     "ritual_ZN26QQuick3DPhysicsMeshManagerC1Ev": ["address"],
-    "ritual_ZN26QQuick3DPhysicsMeshManagerC1ERKS_": ["address", "address"]
+    "ritual_ZN26QQuick3DPhysicsMeshManagerC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QQuick3DPhysicsMeshManager": ["address"]
   }
 }

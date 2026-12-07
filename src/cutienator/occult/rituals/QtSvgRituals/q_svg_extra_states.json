@@ -61,6 +61,7 @@
     "ritual_get_15QSvgExtraStates5inUse": ["bool", "address"],
     "ritual_set_15QSvgExtraStates5inUse": ["nothing", "address", "bool"],
     "ritual_get_15QSvgExtraStates5m_doc": ["address", "address"],
-    "ritual_set_15QSvgExtraStates5m_doc": ["nothing", "address", "address"]
+    "ritual_set_15QSvgExtraStates5m_doc": ["nothing", "address", "address"],
+    "ritual_meta_type_QSvgExtraStates": ["address"]
   }
 }

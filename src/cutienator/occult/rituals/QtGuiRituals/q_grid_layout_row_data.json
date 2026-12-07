@@ -40,6 +40,7 @@
     ],
     "ritual_ZN18QGridLayoutRowData19calculateGeometriesEiidPdS0_S0_RK14QGridLayoutBoxRK18QGridLayoutRowInfob": [
       "nothing", "address", "int", "int", "double", "address", "address", "address", "address", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QGridLayoutRowData": ["address"]
   }
 }

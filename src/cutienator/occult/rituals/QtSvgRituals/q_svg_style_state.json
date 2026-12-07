@@ -43,6 +43,7 @@
     "ritual_get_14QSvgStyleState10offsetPath": ["address", "address"],
     "ritual_set_14QSvgStyleState10offsetPath": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSvgStyleState": ["address"]
   }
 }

@@ -61,6 +61,7 @@
     ],
     "ritual_set_18QTreeWidgetPrivate20supportedDragActions": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QTreeWidgetPrivate": ["address"]
   }
 }

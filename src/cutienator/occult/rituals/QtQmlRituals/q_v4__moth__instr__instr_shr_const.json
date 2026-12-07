@@ -13,6 +13,7 @@
     "ritual_get_3QV44Moth5Instr14instr_ShrConst3rhs": ["int", "address"],
     "ritual_set_3QV44Moth5Instr14instr_ShrConst3rhs": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QV4_Moth_Instr_instr_ShrConst": ["address"]
   }
 }

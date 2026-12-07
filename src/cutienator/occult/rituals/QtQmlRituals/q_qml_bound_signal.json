@@ -30,6 +30,7 @@
       "nothing", "address", "address"
     ],
     "ritual_get_15QQmlBoundSignal9m_enabled": ["bool", "address"],
-    "ritual_set_15QQmlBoundSignal9m_enabled": ["nothing", "address", "bool"]
+    "ritual_set_15QQmlBoundSignal9m_enabled": ["nothing", "address", "bool"],
+    "ritual_meta_type_QQmlBoundSignal": ["address"]
   }
 }

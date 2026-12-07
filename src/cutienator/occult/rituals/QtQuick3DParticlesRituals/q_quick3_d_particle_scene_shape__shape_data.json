@@ -83,6 +83,7 @@
     ],
     "ritual_ZN26QQuick3DParticleSceneShape9ShapeDataD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuick3DParticleSceneShape_ShapeData": ["address"]
   }
 }

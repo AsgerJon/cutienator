@@ -23,6 +23,7 @@
     "ritual_get_19QSSGAllocateTexture8m_format": ["address", "address"],
     "ritual_set_19QSSGAllocateTexture8m_format": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGAllocateTexture": ["address"]
   }
 }

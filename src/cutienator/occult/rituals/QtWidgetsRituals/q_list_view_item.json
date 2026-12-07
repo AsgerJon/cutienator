@@ -40,6 +40,9 @@
     "ritual_list_add_QListViewItem": ["nothing", "address", "address"],
     "ritual_list_size_QListViewItem": ["long long", "address"],
     "ritual_list_at_QListViewItem": ["address", "address", "long long"],
-    "ritual_list_drop_QListViewItem": ["nothing", "address"]
+    "ritual_list_drop_QListViewItem": ["nothing", "address"],
+    "ritual_meta_type_QListViewItem": ["address"],
+    "ritual_list_meta_type_QListViewItem": ["address"],
+    "ritual_list_meta_sequence_QListViewItem": ["address"]
   }
 }

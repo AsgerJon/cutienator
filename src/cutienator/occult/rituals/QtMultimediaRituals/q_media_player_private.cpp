@@ -29,6 +29,7 @@
 #include <QtMultimedia/private/qplatformmediaintegration_p.h>
 #include <QtCore/qdebug.h>
 #include <QtCore/qtemporaryfile.h>
+#include <cstring>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -209,6 +210,41 @@ inline void QMediaPlayerPrivate::setMedia(QUrl media, QIODevice *stream)
 }
 //  -----------------------------------------------------------------------
 
+//  A QMediaPlayerPrivate that Python can take functions over in. Every QMediaPlayerPrivate
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQMediaPlayerPrivateCall0)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+class CuteQMediaPlayerPrivate : public QMediaPlayerPrivate {
+public:
+  using QMediaPlayerPrivate::QMediaPlayerPrivate;
+  void *taken[1] = {};
+
+  bool take(const char *key, void *call) {
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[0] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+    return false;
+  }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQMediaPlayerPrivateCall0 cuteCall = reinterpret_cast<CuteQMediaPlayerPrivateCall0>(taken[0]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+};
+
 //  QMediaPlayer *QMediaPlayerPrivate::q_func()
 extern "C" Q_DECL_EXPORT
 QMediaPlayer *ritual_ZN19QMediaPlayerPrivate6q_funcEv(
@@ -233,7 +269,7 @@ QMediaPlayerPrivate *ritual_ZN19QMediaPlayerPrivate3getEP12QMediaPlayer(
 //  QMediaPlayerPrivate::QMediaPlayerPrivate()
 extern "C" Q_DECL_EXPORT
 QMediaPlayerPrivate *ritual_ZN19QMediaPlayerPrivateC1Ev() {
-  return new QMediaPlayerPrivate();
+  return new CuteQMediaPlayerPrivate();
 }
 
 //  QList<QMediaMetaData>
@@ -463,4 +499,26 @@ void ritual_set_19QMediaPlayerPrivate11videoOutput(
     QMediaPlayerPrivate *self,
     QObject *value) {
   self->videoOutput = QPointer<QObject>(value);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  a Python function taken by a CuteQMediaPlayerPrivate, for the function
+//      named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QMediaPlayerPrivate(
+    QMediaPlayerPrivate *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQMediaPlayerPrivate *>(self)->take(key, call);
+}
+
+//  the QMetaType of QMediaPlayerPrivate, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QMediaPlayerPrivate() {
+  return new QMetaType(QMetaType::fromType<QMediaPlayerPrivate>());
 }

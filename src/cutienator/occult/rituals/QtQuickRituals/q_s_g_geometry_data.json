@@ -25,6 +25,7 @@
       "nothing", "address"
     ],
     "ritual_ZN15QSGGeometryDataC1Ev": ["address"],
-    "ritual_ZN15QSGGeometryDataC1ERKS_": ["address", "address"]
+    "ritual_ZN15QSGGeometryDataC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QSGGeometryData": ["address"]
   }
 }

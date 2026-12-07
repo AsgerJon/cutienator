@@ -812,6 +812,7 @@
     ],
     "ritual_set_3QV415ExecutionEngine15m_extensionData": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_ExecutionEngine": ["address"]
   }
 }

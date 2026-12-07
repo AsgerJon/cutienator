@@ -278,39 +278,42 @@ typedef bool (*CuteQHttpMultiPartIODeviceCall6)(const void *, int *);
 #if QT_CONFIG(http)
 typedef qint64 (*CuteQHttpMultiPartIODeviceCall7)(const void *, char *, qint64, int *);
 #endif  // QT_CONFIG(http)
-typedef bool (*CuteQHttpMultiPartIODeviceCall8)(const void *, int, int *);
-typedef qint64 (*CuteQHttpMultiPartIODeviceCall9)(const void *, int *);
-typedef bool (*CuteQHttpMultiPartIODeviceCall10)(const void *, qint64, int *);
-typedef bool (*CuteQHttpMultiPartIODeviceCall11)(const void *, int *);
-typedef bool (*CuteQHttpMultiPartIODeviceCall12)(const void *, int, int *);
+#if QT_CONFIG(http)
+typedef qint64 (*CuteQHttpMultiPartIODeviceCall8)(const void *, const char *, qint64, int *);
+#endif  // QT_CONFIG(http)
+typedef bool (*CuteQHttpMultiPartIODeviceCall9)(const void *, int, int *);
+typedef qint64 (*CuteQHttpMultiPartIODeviceCall10)(const void *, int *);
+typedef bool (*CuteQHttpMultiPartIODeviceCall11)(const void *, qint64, int *);
+typedef bool (*CuteQHttpMultiPartIODeviceCall12)(const void *, int *);
 typedef bool (*CuteQHttpMultiPartIODeviceCall13)(const void *, int, int *);
-typedef qint64 (*CuteQHttpMultiPartIODeviceCall14)(const void *, char *, qint64, int *);
-typedef qint64 (*CuteQHttpMultiPartIODeviceCall15)(const void *, qint64, int *);
+typedef bool (*CuteQHttpMultiPartIODeviceCall14)(const void *, int, int *);
+typedef qint64 (*CuteQHttpMultiPartIODeviceCall15)(const void *, char *, qint64, int *);
+typedef qint64 (*CuteQHttpMultiPartIODeviceCall16)(const void *, qint64, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQHttpMultiPartIODeviceCall16)(const void *, QEvent *, int *);
+typedef bool (*CuteQHttpMultiPartIODeviceCall17)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQHttpMultiPartIODeviceCall17)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQHttpMultiPartIODeviceCall18)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQHttpMultiPartIODeviceCall18)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQHttpMultiPartIODeviceCall19)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQHttpMultiPartIODeviceCall19)(const void *, QChildEvent *, int *);
+typedef void (*CuteQHttpMultiPartIODeviceCall20)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQHttpMultiPartIODeviceCall20)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQHttpMultiPartIODeviceCall21)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQHttpMultiPartIODeviceCall21)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQHttpMultiPartIODeviceCall22)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQHttpMultiPartIODeviceCall23)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQHttpMultiPartIODevice : public QHttpMultiPartIODevice {
 public:
   using QHttpMultiPartIODevice::QHttpMultiPartIODevice;
-  void *taken[23] = {};
+  void *taken[24] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(http)
@@ -361,77 +364,83 @@ public:
       return true;
     }
 #endif  // QT_CONFIG(http)
-    if (!std::strcmp(key, "_ZN9QIODevice4openE6QFlagsIN13QIODeviceBase12OpenModeFlagEE")) {
+#if QT_CONFIG(http)
+    if (!std::strcmp(key, "_ZN9QIODevice9writeDataEPKcx")) {
       taken[8] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK9QIODevice3posEv")) {
+#endif  // QT_CONFIG(http)
+    if (!std::strcmp(key, "_ZN9QIODevice4openE6QFlagsIN13QIODeviceBase12OpenModeFlagEE")) {
       taken[9] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice4seekEx")) {
+    if (!std::strcmp(key, "_ZNK9QIODevice3posEv")) {
       taken[10] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK9QIODevice11canReadLineEv")) {
+    if (!std::strcmp(key, "_ZN9QIODevice4seekEx")) {
       taken[11] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice16waitForReadyReadEi")) {
+    if (!std::strcmp(key, "_ZNK9QIODevice11canReadLineEv")) {
       taken[12] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice19waitForBytesWrittenEi")) {
+    if (!std::strcmp(key, "_ZN9QIODevice16waitForReadyReadEi")) {
       taken[13] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice12readLineDataEPcx")) {
+    if (!std::strcmp(key, "_ZN9QIODevice19waitForBytesWrittenEi")) {
       taken[14] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice8skipDataEx")) {
+    if (!std::strcmp(key, "_ZN9QIODevice12readLineDataEPcx")) {
       taken[15] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN9QIODevice8skipDataEx")) {
+      taken[16] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[16] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[17] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[18] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[19] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[20] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[21] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[22] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[23] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -442,10 +451,10 @@ public:
   //  bool QHttpMultiPartIODevice::atEnd() const
   bool atEnd() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQHttpMultiPartIODeviceCall0 call = reinterpret_cast<CuteQHttpMultiPartIODeviceCall0>(taken[0]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQHttpMultiPartIODeviceCall0 cuteCall = reinterpret_cast<CuteQHttpMultiPartIODeviceCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QHttpMultiPartIODevice::atEnd();
   }
@@ -455,10 +464,10 @@ public:
   //  qint64 QHttpMultiPartIODevice::bytesAvailable() const
   qint64 bytesAvailable() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQHttpMultiPartIODeviceCall1 call = reinterpret_cast<CuteQHttpMultiPartIODeviceCall1>(taken[1]);
-      qint64 given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQHttpMultiPartIODeviceCall1 cuteCall = reinterpret_cast<CuteQHttpMultiPartIODeviceCall1>(taken[1]);
+      qint64 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QHttpMultiPartIODevice::bytesAvailable();
   }
@@ -468,10 +477,10 @@ public:
   //  void QHttpMultiPartIODevice::close()
   void close() override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQHttpMultiPartIODeviceCall2 call = reinterpret_cast<CuteQHttpMultiPartIODeviceCall2>(taken[2]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQHttpMultiPartIODeviceCall2 cuteCall = reinterpret_cast<CuteQHttpMultiPartIODeviceCall2>(taken[2]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QHttpMultiPartIODevice::close();
   }
@@ -481,10 +490,10 @@ public:
   //  qint64 QHttpMultiPartIODevice::bytesToWrite() const
   qint64 bytesToWrite() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQHttpMultiPartIODeviceCall3 call = reinterpret_cast<CuteQHttpMultiPartIODeviceCall3>(taken[3]);
-      qint64 given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQHttpMultiPartIODeviceCall3 cuteCall = reinterpret_cast<CuteQHttpMultiPartIODeviceCall3>(taken[3]);
+      qint64 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QHttpMultiPartIODevice::bytesToWrite();
   }
@@ -494,10 +503,10 @@ public:
   //  qint64 QHttpMultiPartIODevice::size() const
   qint64 size() const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQHttpMultiPartIODeviceCall4 call = reinterpret_cast<CuteQHttpMultiPartIODeviceCall4>(taken[4]);
-      qint64 given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQHttpMultiPartIODeviceCall4 cuteCall = reinterpret_cast<CuteQHttpMultiPartIODeviceCall4>(taken[4]);
+      qint64 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QHttpMultiPartIODevice::size();
   }
@@ -507,10 +516,10 @@ public:
   //  bool QHttpMultiPartIODevice::isSequential() const
   bool isSequential() const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQHttpMultiPartIODeviceCall5 call = reinterpret_cast<CuteQHttpMultiPartIODeviceCall5>(taken[5]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQHttpMultiPartIODeviceCall5 cuteCall = reinterpret_cast<CuteQHttpMultiPartIODeviceCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QHttpMultiPartIODevice::isSequential();
   }
@@ -520,10 +529,10 @@ public:
   //  bool QHttpMultiPartIODevice::reset()
   bool reset() override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQHttpMultiPartIODeviceCall6 call = reinterpret_cast<CuteQHttpMultiPartIODeviceCall6>(taken[6]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQHttpMultiPartIODeviceCall6 cuteCall = reinterpret_cast<CuteQHttpMultiPartIODeviceCall6>(taken[6]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QHttpMultiPartIODevice::reset();
   }
@@ -533,99 +542,113 @@ public:
   //  qint64 QHttpMultiPartIODevice::readData(char *data, qint64 maxSize)
   qint64 readData(char *data, qint64 maxSize) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQHttpMultiPartIODeviceCall7 call = reinterpret_cast<CuteQHttpMultiPartIODeviceCall7>(taken[7]);
-      qint64 given = call(this, data, maxSize, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQHttpMultiPartIODeviceCall7 cuteCall = reinterpret_cast<CuteQHttpMultiPartIODeviceCall7>(taken[7]);
+      qint64 cuteGiven = cuteCall(this, data, maxSize, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QHttpMultiPartIODevice::readData(data, maxSize);
   }
 #endif  // QT_CONFIG(http)
 
+#if QT_CONFIG(http)
+  //  qint64 QHttpMultiPartIODevice::writeData(const char *data, qint64
+  //      maxSize)
+  qint64 writeData(const char *data, qint64 maxSize) override {
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQHttpMultiPartIODeviceCall8 cuteCall = reinterpret_cast<CuteQHttpMultiPartIODeviceCall8>(taken[8]);
+      qint64 cuteGiven = cuteCall(this, data, maxSize, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QHttpMultiPartIODevice::writeData(data, maxSize);
+  }
+#endif  // QT_CONFIG(http)
+
   //  bool QIODevice::open(QIODeviceBase::OpenMode mode)
   bool open(QIODeviceBase::OpenMode mode) override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQHttpMultiPartIODeviceCall8 call = reinterpret_cast<CuteQHttpMultiPartIODeviceCall8>(taken[8]);
-      bool given = call(this, static_cast<int>(mode.toInt()), &handled);
-      if (handled) return given;
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQHttpMultiPartIODeviceCall9 cuteCall = reinterpret_cast<CuteQHttpMultiPartIODeviceCall9>(taken[9]);
+      bool cuteGiven = cuteCall(this, static_cast<int>(mode.toInt()), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::open(mode);
   }
 
   //  qint64 QIODevice::pos() const
   qint64 pos() const override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQHttpMultiPartIODeviceCall9 call = reinterpret_cast<CuteQHttpMultiPartIODeviceCall9>(taken[9]);
-      qint64 given = call(this, &handled);
-      if (handled) return given;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQHttpMultiPartIODeviceCall10 cuteCall = reinterpret_cast<CuteQHttpMultiPartIODeviceCall10>(taken[10]);
+      qint64 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::pos();
   }
 
   //  bool QIODevice::seek(qint64 pos)
   bool seek(qint64 pos) override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQHttpMultiPartIODeviceCall10 call = reinterpret_cast<CuteQHttpMultiPartIODeviceCall10>(taken[10]);
-      bool given = call(this, pos, &handled);
-      if (handled) return given;
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQHttpMultiPartIODeviceCall11 cuteCall = reinterpret_cast<CuteQHttpMultiPartIODeviceCall11>(taken[11]);
+      bool cuteGiven = cuteCall(this, pos, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::seek(pos);
   }
 
   //  bool QIODevice::canReadLine() const
   bool canReadLine() const override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteQHttpMultiPartIODeviceCall11 call = reinterpret_cast<CuteQHttpMultiPartIODeviceCall11>(taken[11]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQHttpMultiPartIODeviceCall12 cuteCall = reinterpret_cast<CuteQHttpMultiPartIODeviceCall12>(taken[12]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::canReadLine();
   }
 
   //  bool QIODevice::waitForReadyRead(int msecs)
   bool waitForReadyRead(int msecs) override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQHttpMultiPartIODeviceCall12 call = reinterpret_cast<CuteQHttpMultiPartIODeviceCall12>(taken[12]);
-      bool given = call(this, msecs, &handled);
-      if (handled) return given;
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQHttpMultiPartIODeviceCall13 cuteCall = reinterpret_cast<CuteQHttpMultiPartIODeviceCall13>(taken[13]);
+      bool cuteGiven = cuteCall(this, msecs, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::waitForReadyRead(msecs);
   }
 
   //  bool QIODevice::waitForBytesWritten(int msecs)
   bool waitForBytesWritten(int msecs) override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteQHttpMultiPartIODeviceCall13 call = reinterpret_cast<CuteQHttpMultiPartIODeviceCall13>(taken[13]);
-      bool given = call(this, msecs, &handled);
-      if (handled) return given;
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQHttpMultiPartIODeviceCall14 cuteCall = reinterpret_cast<CuteQHttpMultiPartIODeviceCall14>(taken[14]);
+      bool cuteGiven = cuteCall(this, msecs, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::waitForBytesWritten(msecs);
   }
 
   //  qint64 QIODevice::readLineData(char *data, qint64 maxlen)
   qint64 readLineData(char *data, qint64 maxlen) override {
-    if (taken[14]) {
-      int handled = 0;
-      CuteQHttpMultiPartIODeviceCall14 call = reinterpret_cast<CuteQHttpMultiPartIODeviceCall14>(taken[14]);
-      qint64 given = call(this, data, maxlen, &handled);
-      if (handled) return given;
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteQHttpMultiPartIODeviceCall15 cuteCall = reinterpret_cast<CuteQHttpMultiPartIODeviceCall15>(taken[15]);
+      qint64 cuteGiven = cuteCall(this, data, maxlen, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::readLineData(data, maxlen);
   }
 
   //  qint64 QIODevice::skipData(qint64 maxSize)
   qint64 skipData(qint64 maxSize) override {
-    if (taken[15]) {
-      int handled = 0;
-      CuteQHttpMultiPartIODeviceCall15 call = reinterpret_cast<CuteQHttpMultiPartIODeviceCall15>(taken[15]);
-      qint64 given = call(this, maxSize, &handled);
-      if (handled) return given;
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQHttpMultiPartIODeviceCall16 cuteCall = reinterpret_cast<CuteQHttpMultiPartIODeviceCall16>(taken[16]);
+      qint64 cuteGiven = cuteCall(this, maxSize, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::skipData(maxSize);
   }
@@ -633,11 +656,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[16]) {
-      int handled = 0;
-      CuteQHttpMultiPartIODeviceCall16 call = reinterpret_cast<CuteQHttpMultiPartIODeviceCall16>(taken[16]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteQHttpMultiPartIODeviceCall17 cuteCall = reinterpret_cast<CuteQHttpMultiPartIODeviceCall17>(taken[17]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -646,11 +669,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[17]) {
-      int handled = 0;
-      CuteQHttpMultiPartIODeviceCall17 call = reinterpret_cast<CuteQHttpMultiPartIODeviceCall17>(taken[17]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteQHttpMultiPartIODeviceCall18 cuteCall = reinterpret_cast<CuteQHttpMultiPartIODeviceCall18>(taken[18]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -659,11 +682,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[18]) {
-      int handled = 0;
-      CuteQHttpMultiPartIODeviceCall18 call = reinterpret_cast<CuteQHttpMultiPartIODeviceCall18>(taken[18]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[19]) {
+      int cuteHandled = 0;
+      CuteQHttpMultiPartIODeviceCall19 cuteCall = reinterpret_cast<CuteQHttpMultiPartIODeviceCall19>(taken[19]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -672,11 +695,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[19]) {
-      int handled = 0;
-      CuteQHttpMultiPartIODeviceCall19 call = reinterpret_cast<CuteQHttpMultiPartIODeviceCall19>(taken[19]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[20]) {
+      int cuteHandled = 0;
+      CuteQHttpMultiPartIODeviceCall20 cuteCall = reinterpret_cast<CuteQHttpMultiPartIODeviceCall20>(taken[20]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -685,11 +708,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[20]) {
-      int handled = 0;
-      CuteQHttpMultiPartIODeviceCall20 call = reinterpret_cast<CuteQHttpMultiPartIODeviceCall20>(taken[20]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[21]) {
+      int cuteHandled = 0;
+      CuteQHttpMultiPartIODeviceCall21 cuteCall = reinterpret_cast<CuteQHttpMultiPartIODeviceCall21>(taken[21]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -698,11 +721,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[21]) {
-      int handled = 0;
-      CuteQHttpMultiPartIODeviceCall21 call = reinterpret_cast<CuteQHttpMultiPartIODeviceCall21>(taken[21]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[22]) {
+      int cuteHandled = 0;
+      CuteQHttpMultiPartIODeviceCall22 cuteCall = reinterpret_cast<CuteQHttpMultiPartIODeviceCall22>(taken[22]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -711,11 +734,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[22]) {
-      int handled = 0;
-      CuteQHttpMultiPartIODeviceCall22 call = reinterpret_cast<CuteQHttpMultiPartIODeviceCall22>(taken[22]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[23]) {
+      int cuteHandled = 0;
+      CuteQHttpMultiPartIODeviceCall23 cuteCall = reinterpret_cast<CuteQHttpMultiPartIODeviceCall23>(taken[23]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -998,6 +1021,26 @@ void ritual_set_22QHttpMultiPartIODevice10deviceSize(
     QHttpMultiPartIODevice *self,
     qint64 value) {
   self->deviceSize = value;
+}
+
+#endif  // QT_CONFIG(http)
+#endif  // (defined(Q_OS_WASM)) || (QT_CONFIG(http))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if (defined(Q_OS_WASM)) || (QT_CONFIG(http))
+#if QT_CONFIG(http)
+
+//  qint64 QHttpMultiPartIODevice::writeData(const char *data, qint64
+//      maxSize)
+extern "C" Q_DECL_EXPORT
+qint64 ritual_own_ZN22QHttpMultiPartIODevice9writeDataEPKcx(
+    QHttpMultiPartIODevice *self,
+    const char *data,
+    qint64 maxSize) {
+  return self->QHttpMultiPartIODevice::writeData(data, maxSize);
 }
 
 #endif  // QT_CONFIG(http)

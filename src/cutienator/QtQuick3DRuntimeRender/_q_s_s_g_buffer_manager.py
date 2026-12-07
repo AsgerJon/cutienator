@@ -143,6 +143,9 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
     'getCustomMeshMap', 'getCustomTextureMap', 'getImageMap', 'getMeshMap',
     'getSGImageMap', 'registerUserRenderPassManager', holds a function that
     raises 'NotImplementedError', and its docstring says why.
+  - Qt's QSSGBufferManager has static functions beside functions of the
+    object at 'loadMeshData'. Through an object, as in C++, a call only a
+    static function takes is handed to it, through the class.
   """
 
   #  The enums Qt writes inside QSSGBufferManager, each a class in here as in
@@ -1671,6 +1674,17 @@ class QSSGBufferManager(CuteMixin, metaclass=MetaCute):
         self._addressOf(geometry),
     )
     return QSSGMesh.Mesh._cuteOwning(address)
+
+  @overload(QSSGRenderPath)
+  def loadMeshData(self, *args: object, **kwargs: object) -> QSSGMesh.Mesh:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'QSSGBufferManager.loadMeshData(...)', which calls Qt's 'static
+    QSSGMesh::Mesh QSSGBufferManager::loadMeshData(const QSSGRenderPath
+    &inSourcePath)'.
+    """
+    return QSSGBufferManager.loadMeshData(*args, **kwargs)
 
   @staticmethod
   @overload(QSSGRenderTextureFormat)

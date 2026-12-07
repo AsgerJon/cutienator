@@ -53,6 +53,7 @@
     ],
     "ritual_ZN25QScxmlStateMachinePrivate10OrderedSetC1ERKS0_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QScxmlStateMachinePrivate_OrderedSet": ["address"]
   }
 }

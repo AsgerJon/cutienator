@@ -22,6 +22,7 @@
 #include <QtCore/qdebug.h>
 #include <algorithm>
 #include <functional>
+#include <cstring>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -573,6 +574,41 @@ inline void QItemSelectionModelPrivate::layoutChanged(const QList<QPersistentMod
 }
 //  -----------------------------------------------------------------------
 
+//  A QItemSelectionModelPrivate that Python can take functions over in. Every QItemSelectionModelPrivate
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQItemSelectionModelPrivateCall0)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+class CuteQItemSelectionModelPrivate : public QItemSelectionModelPrivate {
+public:
+  using QItemSelectionModelPrivate::QItemSelectionModelPrivate;
+  void *taken[1] = {};
+
+  bool take(const char *key, void *call) {
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[0] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+    return false;
+  }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQItemSelectionModelPrivateCall0 cuteCall = reinterpret_cast<CuteQItemSelectionModelPrivateCall0>(taken[0]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+};
+
 //  QItemSelectionModel *QItemSelectionModelPrivate::q_func()
 extern "C" Q_DECL_EXPORT
 QItemSelectionModel *ritual_ZN26QItemSelectionModelPrivate6q_funcEv(
@@ -590,7 +626,7 @@ const QItemSelectionModel *ritual_ZNK26QItemSelectionModelPrivate6q_funcEv(
 //  QItemSelectionModelPrivate::QItemSelectionModelPrivate()
 extern "C" Q_DECL_EXPORT
 QItemSelectionModelPrivate *ritual_ZN26QItemSelectionModelPrivateC1Ev() {
-  return new QItemSelectionModelPrivate();
+  return new CuteQItemSelectionModelPrivate();
 }
 
 //  QItemSelectionModelPrivate::~QItemSelectionModelPrivate()
@@ -934,6 +970,35 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN26QItemSelectionModelPrivate20triggerLayoutChangedEv(
     QItemSelectionModelPrivate *self) {
   self->triggerLayoutChanged();
+}
+
+#endif  // QT_CONFIG(itemmodel)
+#endif  // QT_CONFIG(itemmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+
+//  a Python function taken by a CuteQItemSelectionModelPrivate, for the
+//      function named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QItemSelectionModelPrivate(
+    QItemSelectionModelPrivate *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQItemSelectionModelPrivate *>(self)->take(key, call);
+}
+
+//  the QMetaType of QItemSelectionModelPrivate, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QItemSelectionModelPrivate() {
+  return new QMetaType(QMetaType::fromType<QItemSelectionModelPrivate>());
 }
 
 #endif  // QT_CONFIG(itemmodel)

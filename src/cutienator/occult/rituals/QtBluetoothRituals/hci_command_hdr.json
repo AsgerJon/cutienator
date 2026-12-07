@@ -15,6 +15,7 @@
     "ritual_get_15hci_command_hdr4plen": ["unsigned char", "address"],
     "ritual_set_15hci_command_hdr4plen": [
       "nothing", "address", "unsigned char"
-    ]
+    ],
+    "ritual_meta_type_hci_command_hdr": ["address"]
   }
 }

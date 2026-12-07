@@ -62,6 +62,7 @@
     ],
     "ritual_own_ZNK19QSvgFilterContainer14shouldDrawNodeEP8QPainterR15QSvgExtraStates": [
       "bool", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSvgFilterContainer": ["address"]
   }
 }

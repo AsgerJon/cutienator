@@ -29,6 +29,7 @@
     ],
     "ritual_set_24QDnsServiceRecordPrivate6weight": [
       "nothing", "address", "unsigned short"
-    ]
+    ],
+    "ritual_meta_type_QDnsServiceRecordPrivate": ["address"]
   }
 }

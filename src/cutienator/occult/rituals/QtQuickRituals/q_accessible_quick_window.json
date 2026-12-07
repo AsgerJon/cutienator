@@ -54,6 +54,7 @@
     "ritual_own_ZNK22QAccessibleQuickWindow7childAtEii": [
       "address", "address", "int", "int"
     ],
-    "ritual_own_ZNK22QAccessibleQuickWindow6windowEv": ["address", "address"]
+    "ritual_own_ZNK22QAccessibleQuickWindow6windowEv": ["address", "address"],
+    "ritual_meta_type_QAccessibleQuickWindow": ["address"]
   }
 }

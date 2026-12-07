@@ -117,6 +117,7 @@
     ],
     "ritual_set_22QQuickImageBasePrivate18retainWhileLoading": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QQuickImageBasePrivate": ["address"]
   }
 }

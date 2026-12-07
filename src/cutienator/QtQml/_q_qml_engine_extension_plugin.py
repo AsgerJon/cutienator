@@ -274,8 +274,11 @@ class QQmlEngineExtensionPlugin(QObject, QQmlEngineExtensionInterface):
     """
     #  void QQmlEngineExtensionPlugin::initializeEngine(QQmlEngine *engine,
     #      const char *uri)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN25QQmlEngineExtensionPlugin16initializeEngineEP10QQmlEngi'
-        'nePKc',
-        self._addressOf(engine), self._bytesOf(uri),
-    )
+        'nePKc')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN25QQmlEngineExtensionPlugin16initializeEngineEP10QQ'
+          'mlEnginePKc')
+    self.uglySide.call(ritual, self._addressOf(engine), self._bytesOf(uri))

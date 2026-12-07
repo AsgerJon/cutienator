@@ -68,6 +68,9 @@
     "ritual_get_20QQuick3DInstanceList11m_instances": ["address", "address"],
     "ritual_set_20QQuick3DInstanceList11m_instances": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN20QQuick3DInstanceList17getInstanceBufferEPi": [
+      "address", "address", "address"
     ]
   }
 }

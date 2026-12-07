@@ -60,6 +60,10 @@
     ],
     "ritual_set_27QEventDispatcherUNIXPrivate31wakeUpCalledDuringProcessEvents": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QEventDispatcherUNIXPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QEventDispatcherUNIXPrivate": ["address"]
   }
 }

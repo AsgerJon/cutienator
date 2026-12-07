@@ -50,6 +50,8 @@
     ],
     "ritual_ZN33QWebEngineFileSystemAccessRequestC1ESt10shared_ptrIN15QtWebEngineCore43FileSystemAccessPermissionRequestControllerEE": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QWebEngineFileSystemAccessRequest": ["address"],
+    "ritual_method_list_QWebEngineFileSystemAccessRequest": ["address"]
   }
 }

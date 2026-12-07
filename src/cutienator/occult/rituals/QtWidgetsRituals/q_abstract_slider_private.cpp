@@ -872,3 +872,21 @@ void ritual_set_22QAbstractSliderPrivate12repeatAction(
 
 #endif  // QT_CONFIG(abstractslider)
 #endif  // QT_CONFIG(abstractslider)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(abstractslider)
+#if QT_CONFIG(abstractslider)
+
+//  the QMetaType of QAbstractSliderPrivate, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QAbstractSliderPrivate() {
+  return new QMetaType(QMetaType::fromType<QAbstractSliderPrivate>());
+}
+
+#endif  // QT_CONFIG(abstractslider)
+#endif  // QT_CONFIG(abstractslider)

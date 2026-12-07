@@ -1775,6 +1775,15 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
         'QtQml', 'ritual_ZN17QJSPrimitiveValue8toStringEd', d,
     )
 
+  @overload(float)
+  def toString(self, *args: object, **kwargs: object) -> str:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QJSPrimitiveValue.toString(...)',
+    which calls Qt's 'static QString QJSPrimitiveValue::toString(double d)'.
+    """
+    return QJSPrimitiveValue.toString(*args, **kwargs)
+
   def toVariant(self) -> QVariant:
     """
     Calls Qt's 'QVariant QJSPrimitiveValue::toVariant() const'.
@@ -2652,6 +2661,7 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
   #  2026-12-06).
   __operator_names__ = (
       'AddOperators', 'SubOperators', 'MulOperators', 'DivOperators')
+
   __integer_names__ = {int: 'int', bool: 'bool'}
 
   @staticmethod

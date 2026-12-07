@@ -57,6 +57,7 @@
     "ritual_get_25QOpenGLPaintDevicePrivate6engine": ["address", "address"],
     "ritual_set_25QOpenGLPaintDevicePrivate6engine": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpenGLPaintDevicePrivate": ["address"]
   }
 }

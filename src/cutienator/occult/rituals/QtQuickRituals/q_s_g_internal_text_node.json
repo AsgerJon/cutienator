@@ -279,6 +279,7 @@
     ],
     "ritual_set_19QSGInternalTextNode18m_devicePixelRatio": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_meta_type_QSGInternalTextNode": ["address"]
   }
 }

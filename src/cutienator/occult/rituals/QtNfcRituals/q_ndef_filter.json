@@ -35,6 +35,7 @@
     ],
     "ritual_ZN11QNdefFilter12appendRecordI25QNdefNfcSmartPosterRecordEEbjj": [
       "bool", "address", "unsigned int", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QNdefFilter": ["address"]
   }
 }

@@ -29,6 +29,7 @@
     ],
     "ritual_drop_QQmlQmldirData_PrioritizedImport__ssp_QQmlTypeLoader_Blob_PendingImport": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlQmldirData_PrioritizedImport": ["address"]
   }
 }

@@ -92,6 +92,7 @@
     ],
     "ritual_set_15QTextHtmlParser19externalStyleSheets": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QTextHtmlParser": ["address"]
   }
 }

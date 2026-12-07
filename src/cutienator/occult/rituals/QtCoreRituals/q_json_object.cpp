@@ -1032,3 +1032,42 @@ QJsonObject::iterator *ritual_cute_json_object_insert_at_latin1(
     bool exists) {
   return new QJsonObject::iterator(self->insertAt(i, *key, *val, exists));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QJsonObject, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QJsonObject() {
+  return new QMetaType(QMetaType::fromType<QJsonObject>());
+}
+
+//  the QMetaType of QMap<QString, QJsonObject>, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QMap_QString_QJsonObject() {
+  return new QMetaType(QMetaType::fromType<QMap<QString, QJsonObject>>());
+}
+
+//  the QMetaAssociation of QMap<QString, QJsonObject>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QMap_QString_QJsonObject() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QMap<QString, QJsonObject>>());
+}
+
+//  the QMetaType of QHash<int, QJsonObject>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_int_QJsonObject() {
+  return new QMetaType(QMetaType::fromType<QHash<int, QJsonObject>>());
+}
+
+//  the QMetaAssociation of QHash<int, QJsonObject>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_int_QJsonObject() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<int, QJsonObject>>());
+}

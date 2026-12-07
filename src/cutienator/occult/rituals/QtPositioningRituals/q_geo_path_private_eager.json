@@ -38,6 +38,7 @@
     "ritual_get_20QGeoPathPrivateEager9m_maxLati": ["double", "address"],
     "ritual_set_20QGeoPathPrivateEager9m_maxLati": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_meta_type_QGeoPathPrivateEager": ["address"]
   }
 }

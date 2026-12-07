@@ -13,7 +13,6 @@ Qt3DRender::Render::AbstractRenderer binding of the Qt C++
 #  class we have.
 from __future__ import annotations
 
-import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import abstract, overload
@@ -114,6 +113,13 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
   - Each name of Qt's Qt3DRender::Render::AbstractRenderer that has no cute
     function yet, '__init__', 'preRenderingJobs', 'renderBinJobs', holds a
     function that raises 'NotImplementedError', and its docstring says why.
+  - A class of a program built on Qt3DRender::Render::AbstractRenderer writes
+    a function of '__virtual_functions__' in the shape of the cute function
+    of its name. Where Qt hands text as C has it, it is handed a 'str'; where
+    Qt hands memory, an address as a whole number, bytes as 'bytes', or
+    memory to fill as a memoryview for the call alone; a number Qt takes back
+    through its address it gives back after its result. See
+    'CuteMixin._turnHanded'.
   """
 
   #  The enums Qt writes inside Qt3DRender::Render::AbstractRenderer, each a
@@ -186,11 +192,6 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
       'renderBinJobs': (
           'std::vector<Qt3DCore::QAspectJobPtr> '
           'Qt3DRender::Render::AbstractRenderer::renderBinJobs()',
-      ),
-      'accessOpenGLTexture': (
-          'bool '
-          'Qt3DRender::Render::AbstractRenderer::accessOpenGLTexture(Qt3DCo'
-          're::QNodeId, QOpenGLTexture **, QMutex **, bool)',
       ),
       'resourceAccessor': (
           'QSharedPointer<RenderBackendResourceAccessor> '
@@ -473,6 +474,17 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
           ('_ZNK10Qt3DRender6Render16AbstractRenderer6screenEv',
            ('address', 'address', 'QtGui:QScreen'),
            ()),
+      ),
+      'accessOpenGLTexture': (
+          ('_ZN10Qt3DRender6Render16AbstractRenderer19accessOpenGLTextureEN'
+           '8Qt3DCore7QNodeIdEPP14QOpenGLTexturePP6QMutexb',
+           ('bool', 'number', ''),
+           (
+               ('address', 'value', 'Qt3DCore:Qt3DCore.QNodeId'),
+               ('address', 'memory', ''),
+               ('address', 'memory', ''),
+               ('bool', 'number', ''),
+           )),
       ),
       'setOffscreenSurfaceHelper': (
           ('_ZN10Qt3DRender6Render16AbstractRenderer25setOffscreenSurfaceHe'
@@ -1573,17 +1585,21 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
     """
 
   @overload(WAIT['Qt3DCore.QNodeId'], object, object, bool)
+  @abstract
   def accessOpenGLTexture(
       self,
       nodeId: Qt3DCore.QNodeId,
-      texture: object,
-      lock: object,
+      texture: Optional[int],
+      lock: Optional[int],
       readonly: bool,
   ) -> bool:
     """
-    Calls Qt's 'bool
+    Qt's 'bool
     Qt3DRender::Render::AbstractRenderer::accessOpenGLTexture(Qt3DCore::
-    QNodeId nodeId, QOpenGLTexture **texture, QMutex **lock, bool readonly)'.
+    QNodeId nodeId, QOpenGLTexture **texture, QMutex **lock, bool readonly)',
+    an abstract method: a class built on AbstractRenderer writes it, and Qt
+    calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3drender-render-abstractrenderer.html
@@ -1595,33 +1611,17 @@ class AbstractRenderer(CuteMixin, metaclass=MetaCute):
       Passed on as a value: Qt reads the C++ Qt3DCore::QNodeId, which stays
       Python's own.
 
-    texture : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+    texture : Optional[int]
+      The address Qt hands, a whole number, as a 'c_void_p' of ctypes holds
+      it. None where Qt hands no address.
 
-    lock : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+    lock : Optional[int]
+      The address Qt hands, a whole number, as a 'c_void_p' of ctypes holds
+      it. None where Qt hands no address.
 
     readonly : bool
       Passed on as it is.
     """
-    #  bool Qt3DRender::Render::AbstractRenderer::accessOpenGLTexture(
-    #      Qt3DCore::QNodeId nodeId, QOpenGLTexture **texture, QMutex **lock,
-    #      bool readonly)
-    texture = self._memoryOf(texture, ctypes.c_void_p, True)
-    lock = self._memoryOf(lock, ctypes.c_void_p, True)
-    return self.uglySide.call(
-        'ritual_ZN10Qt3DRender6Render16AbstractRenderer19accessOpenGLTextur'
-        'eEN8Qt3DCore7QNodeIdEPP14QOpenGLTexturePP6QMutexb',
-        self._valueOf(nodeId), texture[0], lock[0], readonly,
-    )
 
   @abstract
   def format(self) -> QSurfaceFormat:

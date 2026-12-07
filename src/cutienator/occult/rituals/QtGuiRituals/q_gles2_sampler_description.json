@@ -25,6 +25,7 @@
     "ritual_get_24QGles2SamplerDescription8sbinding": ["int", "address"],
     "ritual_set_24QGles2SamplerDescription8sbinding": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QGles2SamplerDescription": ["address"]
   }
 }

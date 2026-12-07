@@ -84,3 +84,23 @@ void ritual_set_39QRandomAccessAsyncFileThreadPoolBackend15OperationResult5error
 
 #endif  // QT_CONFIG(future) && QT_CONFIG(thread)
 #endif  // QT_CONFIG(async_io)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(async_io)
+#if QT_CONFIG(future) && QT_CONFIG(thread)
+
+//  the QMetaType of
+//      QRandomAccessAsyncFileThreadPoolBackend::OperationResult, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QRandomAccessAsyncFileThreadPoolBackend_OperationResult() {
+  return new QMetaType(QMetaType::fromType<QRandomAccessAsyncFileThreadPoolBackend::OperationResult>());
+}
+
+#endif  // QT_CONFIG(future) && QT_CONFIG(thread)
+#endif  // QT_CONFIG(async_io)

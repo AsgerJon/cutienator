@@ -36,6 +36,11 @@
     ],
     "ritual_ZN15QTextHtmlParser18ExternalStyleSheetD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QTextHtmlParser_ExternalStyleSheet": ["address"],
+    "ritual_list_meta_type_QTextHtmlParser__ExternalStyleSheet": ["address"],
+    "ritual_list_meta_sequence_QTextHtmlParser__ExternalStyleSheet": [
+      "address"
     ]
   }
 }

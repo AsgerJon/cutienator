@@ -37,6 +37,7 @@
     "ritual_get_20QCoapResourcePrivate10observable": ["bool", "address"],
     "ritual_set_20QCoapResourcePrivate10observable": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QCoapResourcePrivate": ["address"]
   }
 }

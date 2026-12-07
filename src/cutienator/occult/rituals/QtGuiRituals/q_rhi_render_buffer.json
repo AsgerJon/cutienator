@@ -57,6 +57,9 @@
     "ritual_list_at_QRhiRenderBuffer_ptr": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QRhiRenderBuffer_ptr": ["nothing", "address"]
+    "ritual_list_drop_QRhiRenderBuffer_ptr": ["nothing", "address"],
+    "ritual_meta_type_QRhiRenderBuffer": ["address"],
+    "ritual_list_meta_type_QRhiRenderBuffer_ptr": ["address"],
+    "ritual_list_meta_sequence_QRhiRenderBuffer_ptr": ["address"]
   }
 }

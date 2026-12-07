@@ -90,6 +90,9 @@
     "ritual_list_at_QSSGRenderUserPass_ptr": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QSSGRenderUserPass_ptr": ["nothing", "address"]
+    "ritual_list_drop_QSSGRenderUserPass_ptr": ["nothing", "address"],
+    "ritual_meta_type_QSSGRenderUserPass": ["address"],
+    "ritual_list_meta_type_QSSGRenderUserPass_ptr": ["address"],
+    "ritual_list_meta_sequence_QSSGRenderUserPass_ptr": ["address"]
   }
 }

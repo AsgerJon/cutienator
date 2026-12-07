@@ -19,7 +19,7 @@ from . import Qt, QAbstractItemModel, QHash, QList, QMap, QObject
 from . import QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from . import QAbstractProxyModelPrivate, QByteArray, QItemSelection
   from . import QMetaObject, QMimeData, QModelIndex, QSize, QVariant
@@ -143,7 +143,8 @@ class QAbstractProxyModel(QAbstractItemModel):
     #  QString QAbstractProxyModel::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN19QAbstractProxyModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1081,7 +1082,8 @@ class QAbstractProxyModel(QAbstractItemModel):
     #  QAbstractProxyModel::QAbstractProxyModel(QObject *parent)
     self._noteCreation(QAbstractProxyModel, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN19QAbstractProxyModelC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QAbstractProxyModelPrivate, QObject)
   @overload(QAbstractProxyModelPrivate, NoneType)
@@ -1114,7 +1116,9 @@ class QAbstractProxyModel(QAbstractItemModel):
     self._noteCreation(QAbstractProxyModel, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN19QAbstractProxyModelC1ER26QAbstractProxyModelPrivateP7QO'
-        'bject', self._addressOf(dd), self._addressOf(parent, 'QObject')))
+        'bject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

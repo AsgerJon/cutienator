@@ -52,6 +52,7 @@
     "ritual_set_18QDockWidgetPrivate9DragState8ctrlDrag": [
       "nothing", "address", "bool"
     ],
-    "ritual_ZN18QDockWidgetPrivate9DragStateD1Ev": ["nothing", "address"]
+    "ritual_ZN18QDockWidgetPrivate9DragStateD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QDockWidgetPrivate_DragState": ["address"]
   }
 }

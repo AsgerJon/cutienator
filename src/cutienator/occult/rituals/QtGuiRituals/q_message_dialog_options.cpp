@@ -329,3 +329,22 @@ void ritual_drop_QMessageDialogOptions__qsp_QMessageDialogOptions(
     QSharedPointer<QMessageDialogOptions> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QMessageDialogOptions, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QMessageDialogOptions() {
+  return new QMetaType(QMetaType::fromType<QMessageDialogOptions>());
+}
+
+//  the meta-object moc wrote for QMessageDialogOptions, which Qt marks
+//      Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QMessageDialogOptions() {
+  return &QMessageDialogOptions::staticMetaObject;
+}

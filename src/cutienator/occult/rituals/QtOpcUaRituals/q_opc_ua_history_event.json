@@ -41,6 +41,9 @@
     "ritual_list_drop_QOpcUaHistoryEvent": ["nothing", "address"],
     "ritual_drop_QOpcUaHistoryEvent__QList_QVariantList": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpcUaHistoryEvent": ["address"],
+    "ritual_list_meta_type_QOpcUaHistoryEvent": ["address"],
+    "ritual_list_meta_sequence_QOpcUaHistoryEvent": ["address"]
   }
 }

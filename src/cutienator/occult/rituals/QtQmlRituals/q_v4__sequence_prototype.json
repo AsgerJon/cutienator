@@ -57,6 +57,7 @@
     ],
     "ritual_ZN3QV417SequencePrototype15getRawContainerEPKNS_8SequenceEPv9QMetaType": [
       "int", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_SequencePrototype": ["address"]
   }
 }

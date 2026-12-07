@@ -926,3 +926,35 @@ void ritual_list_drop_QAbstractAnimationJob_ptr(
 
 #endif  // QT_CONFIG(qml_animation)
 #endif  // QT_CONFIG(qml_animation)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(qml_animation)
+#if QT_CONFIG(qml_animation)
+
+//  the QMetaType of QAbstractAnimationJob, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QAbstractAnimationJob() {
+  return new QMetaType(QMetaType::fromType<QAbstractAnimationJob>());
+}
+
+//  the QMetaType of QList<QAbstractAnimationJob *>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QAbstractAnimationJob_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QAbstractAnimationJob *>>());
+}
+
+//  the QMetaSequence of QList<QAbstractAnimationJob *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QAbstractAnimationJob_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QAbstractAnimationJob *>>());
+}
+
+#endif  // QT_CONFIG(qml_animation)
+#endif  // QT_CONFIG(qml_animation)

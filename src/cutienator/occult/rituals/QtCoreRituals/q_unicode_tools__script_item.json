@@ -17,6 +17,7 @@
     "ritual_get_13QUnicodeTools10ScriptItem6script": ["int", "address"],
     "ritual_set_13QUnicodeTools10ScriptItem6script": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QUnicodeTools_ScriptItem": ["address"]
   }
 }

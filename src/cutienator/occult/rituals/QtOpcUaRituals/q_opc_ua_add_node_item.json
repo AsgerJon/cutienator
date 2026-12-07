@@ -45,6 +45,7 @@
     ],
     "ritual_ZN17QOpcUaAddNodeItem17setTypeDefinitionERK20QOpcUaExpandedNodeId": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpcUaAddNodeItem": ["address"]
   }
 }

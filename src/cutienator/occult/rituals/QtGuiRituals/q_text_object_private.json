@@ -17,6 +17,8 @@
     "ritual_get_18QTextObjectPrivate11objectIndex": ["int", "address"],
     "ritual_set_18QTextObjectPrivate11objectIndex": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_take_QTextObjectPrivate": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QTextObjectPrivate": ["address"]
   }
 }

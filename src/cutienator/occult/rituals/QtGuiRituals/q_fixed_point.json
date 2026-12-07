@@ -20,6 +20,9 @@
     "ritual_list_add_QFixedPoint": ["nothing", "address", "address"],
     "ritual_list_size_QFixedPoint": ["long long", "address"],
     "ritual_list_at_QFixedPoint": ["address", "address", "long long"],
-    "ritual_list_drop_QFixedPoint": ["nothing", "address"]
+    "ritual_list_drop_QFixedPoint": ["nothing", "address"],
+    "ritual_meta_type_QFixedPoint": ["address"],
+    "ritual_list_meta_type_QFixedPoint": ["address"],
+    "ritual_list_meta_sequence_QFixedPoint": ["address"]
   }
 }

@@ -153,6 +153,7 @@
     "ritual_get_21QTextMarkdownImporter11m_imageSpan": ["bool", "address"],
     "ritual_set_21QTextMarkdownImporter11m_imageSpan": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QTextMarkdownImporter": ["address"]
   }
 }

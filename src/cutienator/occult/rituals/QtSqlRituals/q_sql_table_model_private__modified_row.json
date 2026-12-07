@@ -79,6 +79,7 @@
     ],
     "ritual_set_21QSqlTableModelPrivate11ModifiedRow8m_insert": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QSqlTableModelPrivate_ModifiedRow": ["address"]
   }
 }

@@ -25,6 +25,8 @@
     "ritual_get_9ChartItem11m_validData": ["bool", "address"],
     "ritual_set_9ChartItem11m_validData": ["nothing", "address", "bool"],
     "ritual_get_9ChartItem8m_series": ["address", "address"],
-    "ritual_set_9ChartItem8m_series": ["nothing", "address", "address"]
+    "ritual_set_9ChartItem8m_series": ["nothing", "address", "address"],
+    "ritual_list_meta_type_ChartItem_ptr": ["address"],
+    "ritual_list_meta_sequence_ChartItem_ptr": ["address"]
   }
 }

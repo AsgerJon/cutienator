@@ -17,7 +17,7 @@ from ..occult import Rituals
 from ..QtCore import Qt, QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Optional
+  from typing import Any, Never, Optional
 
   from ..QtCore import QMetaObject, QPoint, QRect, QSize, QSizeF
   from . import QPixmap, QPlatformScreen, QScreenPrivate, QTransform

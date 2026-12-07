@@ -64,6 +64,7 @@
     "ritual_get_18QQuickSimpleAction14m_reverseEvent": ["bool", "address"],
     "ritual_set_18QQuickSimpleAction14m_reverseEvent": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QQuickSimpleAction": ["address"]
   }
 }

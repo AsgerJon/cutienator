@@ -31,6 +31,9 @@
     ],
     "ritual_set_3QV44Moth5Instr30instr_IteratorNextForYieldStar6offset": [
       "nothing", "address", "int"
+    ],
+    "ritual_meta_type_QV4_Moth_Instr_instr_IteratorNextForYieldStar": [
+      "address"
     ]
   }
 }

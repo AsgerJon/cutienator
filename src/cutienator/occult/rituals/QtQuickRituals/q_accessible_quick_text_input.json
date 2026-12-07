@@ -49,6 +49,7 @@
     ],
     "ritual_own_ZN25QAccessibleQuickTextInput11replaceTextEiiRK7QString": [
       "nothing", "address", "int", "int", "text"
-    ]
+    ],
+    "ritual_meta_type_QAccessibleQuickTextInput": ["address"]
   }
 }

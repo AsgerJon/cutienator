@@ -1957,6 +1957,26 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
         CuteMixin._valueOf(s1), CuteMixin._valueOf(s2), cs.value,
     )
 
+  @overload(THIS, str)
+  @overload(THIS, str, Qt.CaseSensitivity)
+  @overload(THIS, THIS)
+  @overload(THIS, THIS, Qt.CaseSensitivity)
+  @overload(THIS, QLatin1String)
+  @overload(THIS, QLatin1String, Qt.CaseSensitivity)
+  def compare(self, *args: object, **kwargs: object) -> int:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QStringRef.compare(...)', which
+    calls one of:
+    - Qt's 'static int QStringRef::compare(const QStringRef &s1, const
+      QString &s2, Qt::CaseSensitivity a2)'
+    - Qt's 'static int QStringRef::compare(const QStringRef &s1, const
+      QStringRef &s2, Qt::CaseSensitivity a2)'
+    - Qt's 'static int QStringRef::compare(const QStringRef &s1,
+      QLatin1String s2, Qt::CaseSensitivity cs)'
+    """
+    return QStringRef.compare(*args, **kwargs)
+
   @overload(str)
   def localeAwareCompare(self, s: str) -> int:
     """
@@ -2048,6 +2068,20 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
         'QtCore5Compat', 'ritual_ZN10QStringRef18localeAwareCompareERKS_S1_',
         CuteMixin._valueOf(s1), CuteMixin._valueOf(s2),
     )
+
+  @overload(THIS, str)
+  @overload(THIS, THIS)
+  def localeAwareCompare(self, *args: object, **kwargs: object) -> int:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QStringRef.localeAwareCompare(...)',
+    which calls one of:
+    - Qt's 'static int QStringRef::localeAwareCompare(const QStringRef &s1,
+      const QString &s2)'
+    - Qt's 'static int QStringRef::localeAwareCompare(const QStringRef &s1,
+      const QStringRef &s2)'
+    """
+    return QStringRef.localeAwareCompare(*args, **kwargs)
 
   def trimmed(self) -> QStringRef:
     """

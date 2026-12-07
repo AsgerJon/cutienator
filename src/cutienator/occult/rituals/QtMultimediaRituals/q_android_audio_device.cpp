@@ -110,3 +110,19 @@ void ritual_set_19QAndroidAudioDevice19m_isBluetoothDevice(
 }
 
 #endif  // defined(Q_OS_ANDROID)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if defined(Q_OS_ANDROID)
+
+//  the QMetaType of QAndroidAudioDevice, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QAndroidAudioDevice() {
+  return new QMetaType(QMetaType::fromType<QAndroidAudioDevice>());
+}
+
+#endif  // defined(Q_OS_ANDROID)

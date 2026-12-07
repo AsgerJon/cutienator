@@ -40,6 +40,9 @@
     ],
     "ritual_ZN25QQmlJSMetaPropertyBinding7Content17TranslationStringD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QQmlJSMetaPropertyBinding_Content_TranslationString": [
+      "address"
     ]
   }
 }

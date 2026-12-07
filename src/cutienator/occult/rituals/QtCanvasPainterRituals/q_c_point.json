@@ -23,6 +23,7 @@
     "ritual_get_7QCPoint3dmy": ["float", "address"],
     "ritual_set_7QCPoint3dmy": ["nothing", "address", "float"],
     "ritual_get_7QCPoint5flags": ["unsigned char", "address"],
-    "ritual_set_7QCPoint5flags": ["nothing", "address", "unsigned char"]
+    "ritual_set_7QCPoint5flags": ["nothing", "address", "unsigned char"],
+    "ritual_meta_type_QCPoint": ["address"]
   }
 }

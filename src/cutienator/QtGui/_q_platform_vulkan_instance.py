@@ -135,10 +135,6 @@ class QPlatformVulkanInstance(CuteMixin, metaclass=MetaCute):
           'PFN_vkVoidFunction '
           'QPlatformVulkanInstance::getInstanceProcAddr(const char *)',
       ),
-      'supportsPresent': (
-          'bool QPlatformVulkanInstance::supportsPresent(VkPhysicalDevice, '
-          'uint32_t, QWindow *)',
-      ),
       'setDebugFilters': (
           'void QPlatformVulkanInstance::setDebugFilters(const '
           'QList<QVulkanInstance::DebugFilter> &)',
@@ -178,6 +174,16 @@ class QPlatformVulkanInstance(CuteMixin, metaclass=MetaCute):
           ('_ZNK23QPlatformVulkanInstance17enabledExtensionsEv',
            ('address', 'list', 'QList|QtCore:QByteArray'),
            ()),
+      ),
+      'supportsPresent': (
+          ('_ZN23QPlatformVulkanInstance15supportsPresentEP18VkPhysicalDevi'
+           'ce_TjP7QWindow',
+           ('bool', 'number', ''),
+           (
+               ('address', 'memory', ''),
+               ('unsigned int', 'number', ''),
+               ('address', 'address', 'QtGui:QWindow'),
+           )),
       ),
       'presentAboutToBeQueued': (
           ('_ZN23QPlatformVulkanInstance22presentAboutToBeQueuedEP7QWindow',
@@ -287,18 +293,6 @@ class QPlatformVulkanInstance(CuteMixin, metaclass=MetaCute):
       A new cute list around the copy Qt gave back. Python owns it.
     """
 
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
   @staticmethod
   def _takeVulkanFilters(filters: Any, given: int, role: str) -> list:
     """
@@ -355,6 +349,18 @@ class QPlatformVulkanInstance(CuteMixin, metaclass=MetaCute):
         info = infoSpec % (role, given, index, typeError)
         raise TypeError(' '.join(info.split())) from typeError
     return functions
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -427,7 +433,6 @@ class QPlatformVulkanInstance(CuteMixin, metaclass=MetaCute):
   @overload(int, int, NoneType)
   @overload(NoneType, int, QWindow)
   @overload(NoneType, int, NoneType)
-  @abstract
   def supportsPresent(
       self,
       physicalDevice: Optional[int],
@@ -435,14 +440,20 @@ class QPlatformVulkanInstance(CuteMixin, metaclass=MetaCute):
       window: Optional[QWindow],
   ) -> bool:
     """
-    Qt's 'bool QPlatformVulkanInstance::supportsPresent(VkPhysicalDevice
-    physicalDevice, uint32_t queueFamilyIndex, QWindow *window)', an abstract
-    method: a class built on QPlatformVulkanInstance writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    Calls Qt's 'bool
+    QPlatformVulkanInstance::supportsPresent(VkPhysicalDevice physicalDevice,
+    uint32_t queueFamilyIndex, QWindow *window)'.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformvulkaninstance.html#supportsPresent
+
+    In Qt it is an abstract method: a class built on QPlatformVulkanInstance
+    writes it, and Qt calls what it wrote, in the shape of this function. It
+    is no worktoy '@abstract': 'QBasicPlatformVulkanInstance', built on
+    QPlatformVulkanInstance, writes it anew taking other signatures, or none,
+    which that would leave abstract. So a class of a program leaving it
+    unwritten is made, and its C++ object answers Qt with what the type of
+    the answer is made of from nothing.
 
     Parameters
     ----------
@@ -458,7 +469,28 @@ class QPlatformVulkanInstance(CuteMixin, metaclass=MetaCute):
     window : Optional[QWindow]
       Passed on as the address of its C++ object. None is passed on as no
       object.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QPlatformVulkanInstance, as 'super().supportsPresent(physicalDevice,
+      queueFamilyIndex, window)': Qt has no 'supportsPresent' of its own to
+      run.
     """
+    #  bool QPlatformVulkanInstance::supportsPresent(VkPhysicalDevice
+    #      physicalDevice, uint32_t queueFamilyIndex, QWindow *window)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QPlatformVulkanInstance has no 'supportsPresent'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    return self.uglySide.call(
+        'ritual_ZN23QPlatformVulkanInstance15supportsPresentEP18VkPhysicalD'
+        'evice_TjP7QWindow',
+        physicalDevice, queueFamilyIndex, self._addressOf(window),
+    )
 
   @overload(QWindow)
   @overload(NoneType)

@@ -203,6 +203,7 @@
     ],
     "ritual_set_24QNetworkReplyImplPrivate14downloadBuffer": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QNetworkReplyImplPrivate": ["address"]
   }
 }

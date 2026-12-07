@@ -11,6 +11,7 @@
     "ritual_get_28QDnsHostAddressRecordPrivate5value": ["address", "address"],
     "ritual_set_28QDnsHostAddressRecordPrivate5value": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QDnsHostAddressRecordPrivate": ["address"]
   }
 }

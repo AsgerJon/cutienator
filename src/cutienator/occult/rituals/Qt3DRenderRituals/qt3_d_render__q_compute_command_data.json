@@ -39,6 +39,7 @@
     ],
     "ritual_set_10Qt3DRender19QComputeCommandData10frameCount": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_QComputeCommandData": ["address"]
   }
 }

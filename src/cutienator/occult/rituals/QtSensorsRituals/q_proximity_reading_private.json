@@ -11,6 +11,7 @@
     "ritual_get_24QProximityReadingPrivate5close": ["bool", "address"],
     "ritual_set_24QProximityReadingPrivate5close": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QProximityReadingPrivate": ["address"]
   }
 }

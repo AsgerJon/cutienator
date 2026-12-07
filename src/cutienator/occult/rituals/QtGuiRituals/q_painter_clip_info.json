@@ -38,6 +38,9 @@
     "ritual_list_add_QPainterClipInfo": ["nothing", "address", "address"],
     "ritual_list_size_QPainterClipInfo": ["long long", "address"],
     "ritual_list_at_QPainterClipInfo": ["address", "address", "long long"],
-    "ritual_list_drop_QPainterClipInfo": ["nothing", "address"]
+    "ritual_list_drop_QPainterClipInfo": ["nothing", "address"],
+    "ritual_meta_type_QPainterClipInfo": ["address"],
+    "ritual_list_meta_type_QPainterClipInfo": ["address"],
+    "ritual_list_meta_sequence_QPainterClipInfo": ["address"]
   }
 }

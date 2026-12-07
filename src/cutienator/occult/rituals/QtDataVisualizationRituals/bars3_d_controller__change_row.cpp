@@ -101,3 +101,30 @@ void ritual_list_drop_Bars3DController__ChangeRow(
     QList<Bars3DController::ChangeRow> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of Bars3DController::ChangeRow, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_Bars3DController_ChangeRow() {
+  return new QMetaType(QMetaType::fromType<Bars3DController::ChangeRow>());
+}
+
+//  the QMetaType of QList<Bars3DController::ChangeRow>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_Bars3DController__ChangeRow() {
+  return new QMetaType(QMetaType::fromType<QList<Bars3DController::ChangeRow>>());
+}
+
+//  the QMetaSequence of QList<Bars3DController::ChangeRow>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_Bars3DController__ChangeRow() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<Bars3DController::ChangeRow>>());
+}

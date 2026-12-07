@@ -117,6 +117,7 @@
     ],
     "ritual_set_15QQmlTypePrivate15QQmlCppTypeData17populateValueType": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QQmlTypePrivate_QQmlCppTypeData": ["address"]
   }
 }

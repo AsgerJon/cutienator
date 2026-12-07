@@ -143,3 +143,16 @@ void ritual_set_10Qt3DRender17QPointSizePrivate7m_value(
     float value) {
   self->m_value = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of Qt3DRender::QPointSizePrivate, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_Qt3DRender_QPointSizePrivate() {
+  return new QMetaType(QMetaType::fromType<Qt3DRender::QPointSizePrivate>());
+}

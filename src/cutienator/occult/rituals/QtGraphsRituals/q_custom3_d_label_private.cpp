@@ -20,6 +20,7 @@
 #include <QtGraphs/private/qgraphs3dlogging_p.h>
 #include <QtGraphs/private/qcustom3dlabel_p.h>
 #include <QtGraphs/private/qgraphs3dlogging_p.h>
+#include <cstring>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -126,6 +127,41 @@ inline void QCustom3DLabelPrivate::resetDirtyBits()
 }
 //  -----------------------------------------------------------------------
 
+//  A QCustom3DLabelPrivate that Python can take functions over in. Every QCustom3DLabelPrivate
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQCustom3DLabelPrivateCall0)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+class CuteQCustom3DLabelPrivate : public QCustom3DLabelPrivate {
+public:
+  using QCustom3DLabelPrivate::QCustom3DLabelPrivate;
+  void *taken[1] = {};
+
+  bool take(const char *key, void *call) {
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[0] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+    return false;
+  }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQCustom3DLabelPrivateCall0 cuteCall = reinterpret_cast<CuteQCustom3DLabelPrivateCall0>(taken[0]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+};
+
 //  QCustom3DLabel *QCustom3DLabelPrivate::q_func()
 extern "C" Q_DECL_EXPORT
 QCustom3DLabel *ritual_ZN21QCustom3DLabelPrivate6q_funcEv(
@@ -143,7 +179,7 @@ const QCustom3DLabel *ritual_ZNK21QCustom3DLabelPrivate6q_funcEv(
 //  QCustom3DLabelPrivate::QCustom3DLabelPrivate()
 extern "C" Q_DECL_EXPORT
 QCustom3DLabelPrivate *ritual_ZN21QCustom3DLabelPrivateC1Ev() {
-  return new QCustom3DLabelPrivate();
+  return new CuteQCustom3DLabelPrivate();
 }
 
 //  QCustom3DLabelPrivate::QCustom3DLabelPrivate(const QString &text, const
@@ -156,7 +192,7 @@ QCustom3DLabelPrivate *ritual_ZN21QCustom3DLabelPrivateC1ERK7QStringRK5QFont9QVe
     const QVector3D *position,
     const QVector3D *scaling,
     const QQuaternion *rotation) {
-  return new QCustom3DLabelPrivate(
+  return new CuteQCustom3DLabelPrivate(
       *text,
       *font,
       *position,
@@ -319,6 +355,32 @@ void ritual_set_21QCustom3DLabelPrivate19m_facingCameraDirty(
     QCustom3DLabelPrivate *self,
     bool value) {
   self->m_facingCameraDirty = value;
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))
+
+//  a Python function taken by a CuteQCustom3DLabelPrivate, for the function
+//      named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QCustom3DLabelPrivate(
+    QCustom3DLabelPrivate *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQCustom3DLabelPrivate *>(self)->take(key, call);
+}
+
+//  the QMetaType of QCustom3DLabelPrivate, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QCustom3DLabelPrivate() {
+  return new QMetaType(QMetaType::fromType<QCustom3DLabelPrivate>());
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))

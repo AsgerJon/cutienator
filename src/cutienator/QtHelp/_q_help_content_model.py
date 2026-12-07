@@ -21,7 +21,7 @@ from ..QtCore import QAbstractItemModel
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtCore import Qt, QMetaObject, QModelIndex, QVariant
+  from ..QtCore import QMetaObject, QModelIndex, QVariant, Qt
   from . import QHelpContentItem, QHelpEngineCore
 else:
   #  The cute classes this file names and is not built on. Each is brought in

@@ -146,3 +146,30 @@ void ritual_list_drop_QCanSignalDescription__MultiplexValueRange(
     QList<QCanSignalDescription::MultiplexValueRange> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QCanSignalDescription::MultiplexValueRange, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QCanSignalDescription_MultiplexValueRange() {
+  return new QMetaType(QMetaType::fromType<QCanSignalDescription::MultiplexValueRange>());
+}
+
+//  the QMetaType of QList<QCanSignalDescription::MultiplexValueRange>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QCanSignalDescription__MultiplexValueRange() {
+  return new QMetaType(QMetaType::fromType<QList<QCanSignalDescription::MultiplexValueRange>>());
+}
+
+//  the QMetaSequence of QList<QCanSignalDescription::MultiplexValueRange>,
+//      as QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QCanSignalDescription__MultiplexValueRange() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QCanSignalDescription::MultiplexValueRange>>());
+}

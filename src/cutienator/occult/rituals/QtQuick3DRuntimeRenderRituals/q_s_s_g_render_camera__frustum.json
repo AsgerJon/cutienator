@@ -23,6 +23,7 @@
     "ritual_get_16QSSGRenderCamera7Frustum5right": ["float", "address"],
     "ritual_set_16QSSGRenderCamera7Frustum5right": [
       "nothing", "address", "float"
-    ]
+    ],
+    "ritual_meta_type_QSSGRenderCamera_Frustum": ["address"]
   }
 }

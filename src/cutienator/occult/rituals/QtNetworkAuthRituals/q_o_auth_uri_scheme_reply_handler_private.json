@@ -36,6 +36,7 @@
     ],
     "ritual_ZN34QOAuthUriSchemeReplyHandlerPrivate20_q_handleRedirectUrlERK4QUrl": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QOAuthUriSchemeReplyHandlerPrivate": ["address"]
   }
 }

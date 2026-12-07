@@ -107,6 +107,7 @@
     ],
     "ritual_set_15QSSGRenderImage18m_textureTransform": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGRenderImage": ["address"]
   }
 }

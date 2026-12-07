@@ -46,10 +46,13 @@ typedef bool (*CuteQPlatformOpenGLContextCall8)(const void *, int *);
 #if !defined(QT_NO_OPENGL)
 typedef bool (*CuteQPlatformOpenGLContextCall9)(const void *, int *);
 #endif  // !defined(QT_NO_OPENGL)
+#if !defined(QT_NO_OPENGL)
+typedef void * (*CuteQPlatformOpenGLContextCall10)(const void *, const char *, int *);
+#endif  // !defined(QT_NO_OPENGL)
 class CuteQPlatformOpenGLContext : public QPlatformOpenGLContext {
 public:
   using QPlatformOpenGLContext::QPlatformOpenGLContext;
-  void *taken[10] = {};
+  void *taken[11] = {};
 
   bool take(const char *key, void *call) {
 #if !defined(QT_NO_OPENGL)
@@ -112,6 +115,12 @@ public:
       return true;
     }
 #endif  // !defined(QT_NO_OPENGL)
+#if !defined(QT_NO_OPENGL)
+    if (!std::strcmp(key, "_ZN22QPlatformOpenGLContext14getProcAddressEPKc")) {
+      taken[10] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_OPENGL)
     return false;
   }
 
@@ -119,10 +128,10 @@ public:
   //  void QPlatformOpenGLContext::initialize()
   void initialize() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQPlatformOpenGLContextCall0 call = reinterpret_cast<CuteQPlatformOpenGLContextCall0>(taken[0]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPlatformOpenGLContextCall0 cuteCall = reinterpret_cast<CuteQPlatformOpenGLContextCall0>(taken[0]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPlatformOpenGLContext::initialize();
   }
@@ -132,12 +141,12 @@ public:
   //  QSurfaceFormat QPlatformOpenGLContext::format() const
   QSurfaceFormat format() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQPlatformOpenGLContextCall1 call = reinterpret_cast<CuteQPlatformOpenGLContextCall1>(taken[1]);
-      const QSurfaceFormat * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQPlatformOpenGLContextCall1 cuteCall = reinterpret_cast<CuteQPlatformOpenGLContextCall1>(taken[1]);
+      const QSurfaceFormat * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QSurfaceFormat();
   }
 #endif  // !defined(QT_NO_OPENGL)
 
@@ -145,10 +154,10 @@ public:
   //  void QPlatformOpenGLContext::swapBuffers(QPlatformSurface *surface)
   void swapBuffers(QPlatformSurface *surface) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQPlatformOpenGLContextCall2 call = reinterpret_cast<CuteQPlatformOpenGLContextCall2>(taken[2]);
-      call(this, surface, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPlatformOpenGLContextCall2 cuteCall = reinterpret_cast<CuteQPlatformOpenGLContextCall2>(taken[2]);
+      cuteCall(this, surface, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 #endif  // !defined(QT_NO_OPENGL)
@@ -159,10 +168,10 @@ public:
   //      *surface) const
   GLuint defaultFramebufferObject(QPlatformSurface *surface) const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQPlatformOpenGLContextCall3 call = reinterpret_cast<CuteQPlatformOpenGLContextCall3>(taken[3]);
-      GLuint given = call(this, surface, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPlatformOpenGLContextCall3 cuteCall = reinterpret_cast<CuteQPlatformOpenGLContextCall3>(taken[3]);
+      GLuint cuteGiven = cuteCall(this, surface, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPlatformOpenGLContext::defaultFramebufferObject(surface);
   }
@@ -172,12 +181,12 @@ public:
   //  bool QPlatformOpenGLContext::makeCurrent(QPlatformSurface *surface)
   bool makeCurrent(QPlatformSurface *surface) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQPlatformOpenGLContextCall4 call = reinterpret_cast<CuteQPlatformOpenGLContextCall4>(taken[4]);
-      bool given = call(this, surface, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPlatformOpenGLContextCall4 cuteCall = reinterpret_cast<CuteQPlatformOpenGLContextCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, surface, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 #endif  // !defined(QT_NO_OPENGL)
 
@@ -185,10 +194,10 @@ public:
   //  void QPlatformOpenGLContext::doneCurrent()
   void doneCurrent() override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQPlatformOpenGLContextCall5 call = reinterpret_cast<CuteQPlatformOpenGLContextCall5>(taken[5]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPlatformOpenGLContextCall5 cuteCall = reinterpret_cast<CuteQPlatformOpenGLContextCall5>(taken[5]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 #endif  // !defined(QT_NO_OPENGL)
@@ -197,10 +206,10 @@ public:
   //  void QPlatformOpenGLContext::beginFrame()
   void beginFrame() override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQPlatformOpenGLContextCall6 call = reinterpret_cast<CuteQPlatformOpenGLContextCall6>(taken[6]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPlatformOpenGLContextCall6 cuteCall = reinterpret_cast<CuteQPlatformOpenGLContextCall6>(taken[6]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPlatformOpenGLContext::beginFrame();
   }
@@ -210,10 +219,10 @@ public:
   //  void QPlatformOpenGLContext::endFrame()
   void endFrame() override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQPlatformOpenGLContextCall7 call = reinterpret_cast<CuteQPlatformOpenGLContextCall7>(taken[7]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPlatformOpenGLContextCall7 cuteCall = reinterpret_cast<CuteQPlatformOpenGLContextCall7>(taken[7]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPlatformOpenGLContext::endFrame();
   }
@@ -223,10 +232,10 @@ public:
   //  bool QPlatformOpenGLContext::isSharing() const
   bool isSharing() const override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQPlatformOpenGLContextCall8 call = reinterpret_cast<CuteQPlatformOpenGLContextCall8>(taken[8]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPlatformOpenGLContextCall8 cuteCall = reinterpret_cast<CuteQPlatformOpenGLContextCall8>(taken[8]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPlatformOpenGLContext::isSharing();
   }
@@ -236,12 +245,26 @@ public:
   //  bool QPlatformOpenGLContext::isValid() const
   bool isValid() const override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQPlatformOpenGLContextCall9 call = reinterpret_cast<CuteQPlatformOpenGLContextCall9>(taken[9]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPlatformOpenGLContextCall9 cuteCall = reinterpret_cast<CuteQPlatformOpenGLContextCall9>(taken[9]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPlatformOpenGLContext::isValid();
+  }
+#endif  // !defined(QT_NO_OPENGL)
+
+#if !defined(QT_NO_OPENGL)
+  //  QFunctionPointer QPlatformOpenGLContext::getProcAddress(const char
+  //      *procName)
+  QFunctionPointer getProcAddress(const char *procName) override {
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQPlatformOpenGLContextCall10 cuteCall = reinterpret_cast<CuteQPlatformOpenGLContextCall10>(taken[10]);
+      void * cuteGiven = cuteCall(this, procName, &cuteHandled);
+      if (cuteHandled) return reinterpret_cast<QFunctionPointer>(cuteGiven);
+    }
+    return QFunctionPointer();
   }
 #endif  // !defined(QT_NO_OPENGL)
 };
@@ -430,6 +453,28 @@ extern "C" Q_DECL_EXPORT
 bool ritual_own_ZNK22QPlatformOpenGLContext7isValidEv(
     const QPlatformOpenGLContext *self) {
   return self->QPlatformOpenGLContext::isValid();
+}
+
+#endif  // !defined(QT_NO_OPENGL)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if !defined(QT_NO_OPENGL)
+
+//  QPlatformOpenGLContext::QPlatformOpenGLContext()
+extern "C" Q_DECL_EXPORT
+QPlatformOpenGLContext *ritual_ZN22QPlatformOpenGLContextC1Ev() {
+  return new CuteQPlatformOpenGLContext();
+}
+
+//  the QMetaType of QPlatformOpenGLContext, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QPlatformOpenGLContext() {
+  return new QMetaType(QMetaType::fromType<QPlatformOpenGLContext>());
 }
 
 #endif  // !defined(QT_NO_OPENGL)

@@ -46,6 +46,10 @@
     "ritual_own_ZNK8QPicture11paintEngineEv": ["address", "address"],
     "ritual_own_ZNK8QPicture6metricEN12QPaintDevice17PaintDeviceMetricE": [
       "int", "address", "int"
-    ]
+    ],
+    "ritual_own_ZN8QPicture7setDataEPKcj": [
+      "nothing", "address", "chars", "unsigned int"
+    ],
+    "ritual_meta_type_QPicture": ["address"]
   }
 }

@@ -102,3 +102,16 @@ Qt3DInput::QuickInputNodeFactory *ritual_ZN9Qt3DInput21QuickInputNodeFactoryC1ER
     const Qt3DInput::QuickInputNodeFactory *other) {
   return new Qt3DInput::QuickInputNodeFactory(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of Qt3DInput::QuickInputNodeFactory, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_Qt3DInput_QuickInputNodeFactory() {
+  return new QMetaType(QMetaType::fromType<Qt3DInput::QuickInputNodeFactory>());
+}

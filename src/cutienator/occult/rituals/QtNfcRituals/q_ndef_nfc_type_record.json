@@ -14,6 +14,7 @@
     ],
     "ritual_ZNK18QNdefNfcTypeRecord8typeInfoEv": ["text", "address"],
     "ritual_ZN18QNdefNfcTypeRecordD1Ev": ["nothing", "address"],
-    "ritual_ZN18QNdefNfcTypeRecordC1ERKS_": ["address", "address"]
+    "ritual_ZN18QNdefNfcTypeRecordC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QNdefNfcTypeRecord": ["address"]
   }
 }

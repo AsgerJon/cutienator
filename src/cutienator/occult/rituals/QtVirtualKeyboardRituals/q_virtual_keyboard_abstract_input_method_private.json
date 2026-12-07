@@ -11,6 +11,12 @@
     ],
     "ritual_set_42QVirtualKeyboardAbstractInputMethodPrivate11inputEngine": [
       "nothing", "address", "address"
+    ],
+    "ritual_take_QVirtualKeyboardAbstractInputMethodPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QVirtualKeyboardAbstractInputMethodPrivate": [
+      "address"
     ]
   }
 }

@@ -45,6 +45,7 @@
     ],
     "ritual_set_3QV49MarkStack16m_drainRecursion": [
       "nothing", "address", "unsigned long long"
-    ]
+    ],
+    "ritual_meta_type_QV4_MarkStack": ["address"]
   }
 }

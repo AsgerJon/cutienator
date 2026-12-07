@@ -25,133 +25,135 @@ typedef QString * (*CuteQDesignerFormWindowInterfaceCall7)(const void *, int *);
 typedef void (*CuteQDesignerFormWindowInterfaceCall8)(const void *, const QString *, int *);
 typedef QString * (*CuteQDesignerFormWindowInterfaceCall9)(const void *, int *);
 typedef void (*CuteQDesignerFormWindowInterfaceCall10)(const void *, const QString *, int *);
-typedef void (*CuteQDesignerFormWindowInterfaceCall11)(const void *, int, int, int *);
-typedef void (*CuteQDesignerFormWindowInterfaceCall12)(const void *, QString *, QString *, int *);
-typedef void (*CuteQDesignerFormWindowInterfaceCall13)(const void *, const QString *, const QString *, int *);
-typedef QString * (*CuteQDesignerFormWindowInterfaceCall14)(const void *, int *);
-typedef void (*CuteQDesignerFormWindowInterfaceCall15)(const void *, const QString *, int *);
-typedef QString * (*CuteQDesignerFormWindowInterfaceCall16)(const void *, int *);
-typedef void (*CuteQDesignerFormWindowInterfaceCall17)(const void *, const QString *, int *);
-typedef const QList<QString> * (*CuteQDesignerFormWindowInterfaceCall18)(const void *, int *);
-typedef void (*CuteQDesignerFormWindowInterfaceCall19)(const void *, const QList<QString> *, int *);
-typedef int (*CuteQDesignerFormWindowInterfaceCall20)(const void *, int *);
-typedef void (*CuteQDesignerFormWindowInterfaceCall21)(const void *, int, int *);
-typedef void * (*CuteQDesignerFormWindowInterfaceCall22)(const void *, int *);
-typedef void (*CuteQDesignerFormWindowInterfaceCall23)(const void *, QtResourceSet *, int *);
-typedef void * (*CuteQDesignerFormWindowInterfaceCall24)(const void *, int *);
-#if !defined(QT_NO_CURSOR)
+typedef void (*CuteQDesignerFormWindowInterfaceCall11)(const void *, int *, int *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall12)(const void *, int, int, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall13)(const void *, QString *, QString *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall14)(const void *, const QString *, const QString *, int *);
+typedef QString * (*CuteQDesignerFormWindowInterfaceCall15)(const void *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall16)(const void *, const QString *, int *);
+typedef QString * (*CuteQDesignerFormWindowInterfaceCall17)(const void *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall18)(const void *, const QString *, int *);
+typedef const QList<QString> * (*CuteQDesignerFormWindowInterfaceCall19)(const void *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall20)(const void *, const QList<QString> *, int *);
+typedef int (*CuteQDesignerFormWindowInterfaceCall21)(const void *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall22)(const void *, int, int *);
+typedef void * (*CuteQDesignerFormWindowInterfaceCall23)(const void *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall24)(const void *, QtResourceSet *, int *);
 typedef void * (*CuteQDesignerFormWindowInterfaceCall25)(const void *, int *);
+#if !defined(QT_NO_CURSOR)
+typedef void * (*CuteQDesignerFormWindowInterfaceCall26)(const void *, int *);
 #endif  // !defined(QT_NO_CURSOR)
-typedef int (*CuteQDesignerFormWindowInterfaceCall26)(const void *, int *);
 typedef int (*CuteQDesignerFormWindowInterfaceCall27)(const void *, int *);
-typedef void (*CuteQDesignerFormWindowInterfaceCall28)(const void *, int, int *);
-typedef void * (*CuteQDesignerFormWindowInterfaceCall29)(const void *, int, int *);
-typedef void (*CuteQDesignerFormWindowInterfaceCall30)(const void *, QDesignerFormWindowToolInterface *, int *);
-typedef const QPoint * (*CuteQDesignerFormWindowInterfaceCall31)(const void *, int *);
-typedef void * (*CuteQDesignerFormWindowInterfaceCall32)(const void *, int *);
-typedef void (*CuteQDesignerFormWindowInterfaceCall33)(const void *, QWidget *, int *);
-typedef void * (*CuteQDesignerFormWindowInterfaceCall34)(const void *, int *);
-typedef bool (*CuteQDesignerFormWindowInterfaceCall35)(const void *, QWidget *, int *);
-typedef bool (*CuteQDesignerFormWindowInterfaceCall36)(const void *, int *);
-typedef void * (*CuteQDesignerFormWindowInterfaceCall37)(const void *, int *);
-typedef void (*CuteQDesignerFormWindowInterfaceCall38)(const void *, const QString *, int *);
-typedef void (*CuteQDesignerFormWindowInterfaceCall39)(const void *, int *);
-typedef void (*CuteQDesignerFormWindowInterfaceCall40)(const void *, QList<QWidget *> *, int *);
-typedef void (*CuteQDesignerFormWindowInterfaceCall41)(const void *, int *);
-typedef const QList<QString> * (*CuteQDesignerFormWindowInterfaceCall42)(const void *, int *);
-typedef void (*CuteQDesignerFormWindowInterfaceCall43)(const void *, const QString *, int *);
+typedef int (*CuteQDesignerFormWindowInterfaceCall28)(const void *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall29)(const void *, int, int *);
+typedef void * (*CuteQDesignerFormWindowInterfaceCall30)(const void *, int, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall31)(const void *, QDesignerFormWindowToolInterface *, int *);
+typedef const QPoint * (*CuteQDesignerFormWindowInterfaceCall32)(const void *, int *);
+typedef void * (*CuteQDesignerFormWindowInterfaceCall33)(const void *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall34)(const void *, QWidget *, int *);
+typedef void * (*CuteQDesignerFormWindowInterfaceCall35)(const void *, int *);
+typedef bool (*CuteQDesignerFormWindowInterfaceCall36)(const void *, QWidget *, int *);
+typedef bool (*CuteQDesignerFormWindowInterfaceCall37)(const void *, int *);
+typedef void * (*CuteQDesignerFormWindowInterfaceCall38)(const void *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall39)(const void *, const QString *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall40)(const void *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall41)(const void *, QList<QWidget *> *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall42)(const void *, int *);
+typedef const QList<QString> * (*CuteQDesignerFormWindowInterfaceCall43)(const void *, int *);
 typedef void (*CuteQDesignerFormWindowInterfaceCall44)(const void *, const QString *, int *);
-typedef void (*CuteQDesignerFormWindowInterfaceCall45)(const void *, QObject *, int *);
-typedef void (*CuteQDesignerFormWindowInterfaceCall46)(const void *, QWidget *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall45)(const void *, const QString *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall46)(const void *, QObject *, int *);
 typedef void (*CuteQDesignerFormWindowInterfaceCall47)(const void *, QWidget *, int *);
-typedef void (*CuteQDesignerFormWindowInterfaceCall48)(const void *, int, int *);
-typedef void (*CuteQDesignerFormWindowInterfaceCall49)(const void *, bool, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall48)(const void *, QWidget *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall49)(const void *, int, int *);
 typedef void (*CuteQDesignerFormWindowInterfaceCall50)(const void *, bool, int *);
-typedef void (*CuteQDesignerFormWindowInterfaceCall51)(const void *, QWidget *, bool, int *);
-typedef void (*CuteQDesignerFormWindowInterfaceCall52)(const void *, const QPoint *, int *);
-typedef void (*CuteQDesignerFormWindowInterfaceCall53)(const void *, const QString *, int *);
-typedef bool (*CuteQDesignerFormWindowInterfaceCall54)(const void *, const QString *, int *);
-typedef void (*CuteQDesignerFormWindowInterfaceCall55)(const void *, int *);
-typedef int (*CuteQDesignerFormWindowInterfaceCall56)(const void *, int *);
-typedef void (*CuteQDesignerFormWindowInterfaceCall57)(const void *, bool, int *);
-typedef const QSize * (*CuteQDesignerFormWindowInterfaceCall58)(const void *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall51)(const void *, bool, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall52)(const void *, QWidget *, bool, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall53)(const void *, const QPoint *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall54)(const void *, const QString *, int *);
+typedef bool (*CuteQDesignerFormWindowInterfaceCall55)(const void *, const QString *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall56)(const void *, int *);
+typedef int (*CuteQDesignerFormWindowInterfaceCall57)(const void *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall58)(const void *, bool, int *);
 typedef const QSize * (*CuteQDesignerFormWindowInterfaceCall59)(const void *, int *);
-typedef int (*CuteQDesignerFormWindowInterfaceCall60)(const void *, int, int *);
-typedef bool (*CuteQDesignerFormWindowInterfaceCall61)(const void *, int *);
-typedef void * (*CuteQDesignerFormWindowInterfaceCall62)(const void *, int *);
+typedef const QSize * (*CuteQDesignerFormWindowInterfaceCall60)(const void *, int *);
+typedef int (*CuteQDesignerFormWindowInterfaceCall61)(const void *, int, int *);
+typedef bool (*CuteQDesignerFormWindowInterfaceCall62)(const void *, int *);
+typedef void * (*CuteQDesignerFormWindowInterfaceCall63)(const void *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQDesignerFormWindowInterfaceCall63)(const void *, QEvent *, int *);
+typedef bool (*CuteQDesignerFormWindowInterfaceCall64)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
-typedef void (*CuteQDesignerFormWindowInterfaceCall64)(const void *, QMouseEvent *, int *);
 typedef void (*CuteQDesignerFormWindowInterfaceCall65)(const void *, QMouseEvent *, int *);
 typedef void (*CuteQDesignerFormWindowInterfaceCall66)(const void *, QMouseEvent *, int *);
 typedef void (*CuteQDesignerFormWindowInterfaceCall67)(const void *, QMouseEvent *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall68)(const void *, QMouseEvent *, int *);
 #if QT_CONFIG(wheelevent)
-typedef void (*CuteQDesignerFormWindowInterfaceCall68)(const void *, QWheelEvent *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall69)(const void *, QWheelEvent *, int *);
 #endif  // QT_CONFIG(wheelevent)
-typedef void (*CuteQDesignerFormWindowInterfaceCall69)(const void *, QKeyEvent *, int *);
 typedef void (*CuteQDesignerFormWindowInterfaceCall70)(const void *, QKeyEvent *, int *);
-typedef void (*CuteQDesignerFormWindowInterfaceCall71)(const void *, QFocusEvent *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall71)(const void *, QKeyEvent *, int *);
 typedef void (*CuteQDesignerFormWindowInterfaceCall72)(const void *, QFocusEvent *, int *);
-typedef void (*CuteQDesignerFormWindowInterfaceCall73)(const void *, QEnterEvent *, int *);
-typedef void (*CuteQDesignerFormWindowInterfaceCall74)(const void *, QEvent *, int *);
-typedef void (*CuteQDesignerFormWindowInterfaceCall75)(const void *, QPaintEvent *, int *);
-typedef void (*CuteQDesignerFormWindowInterfaceCall76)(const void *, QMoveEvent *, int *);
-typedef void (*CuteQDesignerFormWindowInterfaceCall77)(const void *, QResizeEvent *, int *);
-typedef void (*CuteQDesignerFormWindowInterfaceCall78)(const void *, QCloseEvent *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall73)(const void *, QFocusEvent *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall74)(const void *, QEnterEvent *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall75)(const void *, QEvent *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall76)(const void *, QPaintEvent *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall77)(const void *, QMoveEvent *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall78)(const void *, QResizeEvent *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall79)(const void *, QCloseEvent *, int *);
 #if !defined(QT_NO_CONTEXTMENU)
-typedef void (*CuteQDesignerFormWindowInterfaceCall79)(const void *, QContextMenuEvent *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall80)(const void *, QContextMenuEvent *, int *);
 #endif  // !defined(QT_NO_CONTEXTMENU)
 #if QT_CONFIG(tabletevent)
-typedef void (*CuteQDesignerFormWindowInterfaceCall80)(const void *, QTabletEvent *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall81)(const void *, QTabletEvent *, int *);
 #endif  // QT_CONFIG(tabletevent)
 #if !defined(QT_NO_ACTION)
-typedef void (*CuteQDesignerFormWindowInterfaceCall81)(const void *, QActionEvent *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall82)(const void *, QActionEvent *, int *);
 #endif  // !defined(QT_NO_ACTION)
 #if QT_CONFIG(draganddrop)
-typedef void (*CuteQDesignerFormWindowInterfaceCall82)(const void *, QDragEnterEvent *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall83)(const void *, QDragEnterEvent *, int *);
 #endif  // QT_CONFIG(draganddrop)
 #if QT_CONFIG(draganddrop)
-typedef void (*CuteQDesignerFormWindowInterfaceCall83)(const void *, QDragMoveEvent *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall84)(const void *, QDragMoveEvent *, int *);
 #endif  // QT_CONFIG(draganddrop)
 #if QT_CONFIG(draganddrop)
-typedef void (*CuteQDesignerFormWindowInterfaceCall84)(const void *, QDragLeaveEvent *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall85)(const void *, QDragLeaveEvent *, int *);
 #endif  // QT_CONFIG(draganddrop)
 #if QT_CONFIG(draganddrop)
-typedef void (*CuteQDesignerFormWindowInterfaceCall85)(const void *, QDropEvent *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall86)(const void *, QDropEvent *, int *);
 #endif  // QT_CONFIG(draganddrop)
-typedef void (*CuteQDesignerFormWindowInterfaceCall86)(const void *, QShowEvent *, int *);
-typedef void (*CuteQDesignerFormWindowInterfaceCall87)(const void *, QHideEvent *, int *);
-typedef void (*CuteQDesignerFormWindowInterfaceCall88)(const void *, QEvent *, int *);
-typedef int (*CuteQDesignerFormWindowInterfaceCall89)(const void *, int, int *);
-typedef void (*CuteQDesignerFormWindowInterfaceCall90)(const void *, QPainter *, int *);
-typedef void * (*CuteQDesignerFormWindowInterfaceCall91)(const void *, QPoint *, int *);
-typedef void * (*CuteQDesignerFormWindowInterfaceCall92)(const void *, int *);
-typedef void (*CuteQDesignerFormWindowInterfaceCall93)(const void *, QInputMethodEvent *, int *);
-typedef const QVariant * (*CuteQDesignerFormWindowInterfaceCall94)(const void *, int, int *);
-typedef bool (*CuteQDesignerFormWindowInterfaceCall95)(const void *, bool, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall87)(const void *, QShowEvent *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall88)(const void *, QHideEvent *, int *);
+typedef bool (*CuteQDesignerFormWindowInterfaceCall89)(const void *, const QByteArray *, void *, qintptr *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall90)(const void *, QEvent *, int *);
+typedef int (*CuteQDesignerFormWindowInterfaceCall91)(const void *, int, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall92)(const void *, QPainter *, int *);
+typedef void * (*CuteQDesignerFormWindowInterfaceCall93)(const void *, QPoint *, int *);
+typedef void * (*CuteQDesignerFormWindowInterfaceCall94)(const void *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall95)(const void *, QInputMethodEvent *, int *);
+typedef const QVariant * (*CuteQDesignerFormWindowInterfaceCall96)(const void *, int, int *);
+typedef bool (*CuteQDesignerFormWindowInterfaceCall97)(const void *, bool, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQDesignerFormWindowInterfaceCall96)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQDesignerFormWindowInterfaceCall98)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQDesignerFormWindowInterfaceCall97)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall99)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQDesignerFormWindowInterfaceCall98)(const void *, QChildEvent *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall100)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQDesignerFormWindowInterfaceCall99)(const void *, QEvent *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall101)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQDesignerFormWindowInterfaceCall100)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall102)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQDesignerFormWindowInterfaceCall101)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQDesignerFormWindowInterfaceCall103)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 class CuteQDesignerFormWindowInterface : public QDesignerFormWindowInterface {
 public:
   using QDesignerFormWindowInterface::QDesignerFormWindowInterface;
-  void *taken[102] = {};
+  void *taken[104] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK28QDesignerFormWindowInterface8fileNameEv")) {
@@ -198,399 +200,407 @@ public:
       taken[10] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface16setLayoutDefaultEii")) {
+    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface13layoutDefaultEPiS0_")) {
       taken[11] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface14layoutFunctionEP7QStringS1_")) {
+    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface16setLayoutDefaultEii")) {
       taken[12] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface17setLayoutFunctionERK7QStringS2_")) {
+    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface14layoutFunctionEP7QStringS1_")) {
       taken[13] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK28QDesignerFormWindowInterface14pixmapFunctionEv")) {
+    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface17setLayoutFunctionERK7QStringS2_")) {
       taken[14] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface17setPixmapFunctionERK7QString")) {
+    if (!std::strcmp(key, "_ZNK28QDesignerFormWindowInterface14pixmapFunctionEv")) {
       taken[15] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK28QDesignerFormWindowInterface11exportMacroEv")) {
+    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface17setPixmapFunctionERK7QString")) {
       taken[16] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface14setExportMacroERK7QString")) {
+    if (!std::strcmp(key, "_ZNK28QDesignerFormWindowInterface11exportMacroEv")) {
       taken[17] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK28QDesignerFormWindowInterface12includeHintsEv")) {
+    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface14setExportMacroERK7QString")) {
       taken[18] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface15setIncludeHintsERK5QListI7QStringE")) {
+    if (!std::strcmp(key, "_ZNK28QDesignerFormWindowInterface12includeHintsEv")) {
       taken[19] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK28QDesignerFormWindowInterface20resourceFileSaveModeEv")) {
+    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface15setIncludeHintsERK5QListI7QStringE")) {
       taken[20] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface23setResourceFileSaveModeENS_20ResourceFileSaveModeE")) {
+    if (!std::strcmp(key, "_ZNK28QDesignerFormWindowInterface20resourceFileSaveModeEv")) {
       taken[21] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK28QDesignerFormWindowInterface11resourceSetEv")) {
+    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface23setResourceFileSaveModeENS_20ResourceFileSaveModeE")) {
       taken[22] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface14setResourceSetEP13QtResourceSet")) {
+    if (!std::strcmp(key, "_ZNK28QDesignerFormWindowInterface11resourceSetEv")) {
       taken[23] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK28QDesignerFormWindowInterface4coreEv")) {
+    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface14setResourceSetEP13QtResourceSet")) {
       taken[24] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK28QDesignerFormWindowInterface4coreEv")) {
+      taken[25] = call;
       return true;
     }
 #if !defined(QT_NO_CURSOR)
     if (!std::strcmp(key, "_ZNK7QWidget6cursorEv")) {
-      taken[25] = call;
+      taken[26] = call;
       return true;
     }
 #endif  // !defined(QT_NO_CURSOR)
     if (!std::strcmp(key, "_ZNK28QDesignerFormWindowInterface9toolCountEv")) {
-      taken[26] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZNK28QDesignerFormWindowInterface11currentToolEv")) {
       taken[27] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface14setCurrentToolEi")) {
+    if (!std::strcmp(key, "_ZNK28QDesignerFormWindowInterface11currentToolEv")) {
       taken[28] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK28QDesignerFormWindowInterface4toolEi")) {
+    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface14setCurrentToolEi")) {
       taken[29] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface12registerToolEP32QDesignerFormWindowToolInterface")) {
+    if (!std::strcmp(key, "_ZNK28QDesignerFormWindowInterface4toolEi")) {
       taken[30] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK28QDesignerFormWindowInterface4gridEv")) {
+    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface12registerToolEP32QDesignerFormWindowToolInterface")) {
       taken[31] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK28QDesignerFormWindowInterface13mainContainerEv")) {
+    if (!std::strcmp(key, "_ZNK28QDesignerFormWindowInterface4gridEv")) {
       taken[32] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface16setMainContainerEP7QWidget")) {
+    if (!std::strcmp(key, "_ZNK28QDesignerFormWindowInterface13mainContainerEv")) {
       taken[33] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK28QDesignerFormWindowInterface13formContainerEv")) {
+    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface16setMainContainerEP7QWidget")) {
       taken[34] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK28QDesignerFormWindowInterface9isManagedEP7QWidget")) {
+    if (!std::strcmp(key, "_ZNK28QDesignerFormWindowInterface13formContainerEv")) {
       taken[35] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK28QDesignerFormWindowInterface7isDirtyEv")) {
+    if (!std::strcmp(key, "_ZNK28QDesignerFormWindowInterface9isManagedEP7QWidget")) {
       taken[36] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK28QDesignerFormWindowInterface14commandHistoryEv")) {
+    if (!std::strcmp(key, "_ZNK28QDesignerFormWindowInterface7isDirtyEv")) {
       taken[37] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface12beginCommandERK7QString")) {
+    if (!std::strcmp(key, "_ZNK28QDesignerFormWindowInterface14commandHistoryEv")) {
       taken[38] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface10endCommandEv")) {
+    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface12beginCommandERK7QString")) {
       taken[39] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK28QDesignerFormWindowInterface17simplifySelectionEP5QListIP7QWidgetE")) {
+    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface10endCommandEv")) {
       taken[40] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface20emitSelectionChangedEv")) {
+    if (!std::strcmp(key, "_ZNK28QDesignerFormWindowInterface17simplifySelectionEP5QListIP7QWidgetE")) {
       taken[41] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK28QDesignerFormWindowInterface13resourceFilesEv")) {
+    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface20emitSelectionChangedEv")) {
       taken[42] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface15addResourceFileERK7QString")) {
+    if (!std::strcmp(key, "_ZNK28QDesignerFormWindowInterface13resourceFilesEv")) {
       taken[43] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface18removeResourceFileERK7QString")) {
+    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface15addResourceFileERK7QString")) {
       taken[44] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface22ensureUniqueObjectNameEP7QObject")) {
+    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface18removeResourceFileERK7QString")) {
       taken[45] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface12manageWidgetEP7QWidget")) {
+    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface22ensureUniqueObjectNameEP7QObject")) {
       taken[46] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface14unmanageWidgetEP7QWidget")) {
+    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface12manageWidgetEP7QWidget")) {
       taken[47] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface11setFeaturesE6QFlagsINS_11FeatureFlagEE")) {
+    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface14unmanageWidgetEP7QWidget")) {
       taken[48] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface8setDirtyEb")) {
+    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface11setFeaturesE6QFlagsINS_11FeatureFlagEE")) {
       taken[49] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface14clearSelectionEb")) {
+    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface8setDirtyEb")) {
       taken[50] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface12selectWidgetEP7QWidgetb")) {
+    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface14clearSelectionEb")) {
       taken[51] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface7setGridERK6QPoint")) {
+    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface12selectWidgetEP7QWidgetb")) {
       taken[52] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface11setFileNameERK7QString")) {
+    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface7setGridERK6QPoint")) {
       taken[53] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface11setContentsERK7QString")) {
+    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface11setFileNameERK7QString")) {
       taken[54] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface11editWidgetsEv")) {
+    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface11setContentsERK7QString")) {
       taken[55] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice7devTypeEv")) {
+    if (!std::strcmp(key, "_ZN28QDesignerFormWindowInterface11editWidgetsEv")) {
       taken[56] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget10setVisibleEb")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice7devTypeEv")) {
       taken[57] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK7QWidget8sizeHintEv")) {
+    if (!std::strcmp(key, "_ZN7QWidget10setVisibleEb")) {
       taken[58] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK7QWidget15minimumSizeHintEv")) {
+    if (!std::strcmp(key, "_ZNK7QWidget8sizeHintEv")) {
       taken[59] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK7QWidget14heightForWidthEi")) {
+    if (!std::strcmp(key, "_ZNK7QWidget15minimumSizeHintEv")) {
       taken[60] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK7QWidget17hasHeightForWidthEv")) {
+    if (!std::strcmp(key, "_ZNK7QWidget14heightForWidthEi")) {
       taken[61] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice11paintEngineEv")) {
+    if (!std::strcmp(key, "_ZNK7QWidget17hasHeightForWidthEv")) {
       taken[62] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK12QPaintDevice11paintEngineEv")) {
+      taken[63] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[63] = call;
+      taken[64] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QWidget15mousePressEventEP11QMouseEvent")) {
-      taken[64] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZN7QWidget17mouseReleaseEventEP11QMouseEvent")) {
       taken[65] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget21mouseDoubleClickEventEP11QMouseEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget17mouseReleaseEventEP11QMouseEvent")) {
       taken[66] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget14mouseMoveEventEP11QMouseEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget21mouseDoubleClickEventEP11QMouseEvent")) {
       taken[67] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN7QWidget14mouseMoveEventEP11QMouseEvent")) {
+      taken[68] = call;
       return true;
     }
 #if QT_CONFIG(wheelevent)
     if (!std::strcmp(key, "_ZN7QWidget10wheelEventEP11QWheelEvent")) {
-      taken[68] = call;
+      taken[69] = call;
       return true;
     }
 #endif  // QT_CONFIG(wheelevent)
     if (!std::strcmp(key, "_ZN7QWidget13keyPressEventEP9QKeyEvent")) {
-      taken[69] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZN7QWidget15keyReleaseEventEP9QKeyEvent")) {
       taken[70] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget12focusInEventEP11QFocusEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget15keyReleaseEventEP9QKeyEvent")) {
       taken[71] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget13focusOutEventEP11QFocusEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget12focusInEventEP11QFocusEvent")) {
       taken[72] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget10enterEventEP11QEnterEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget13focusOutEventEP11QFocusEvent")) {
       taken[73] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget10leaveEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget10enterEventEP11QEnterEvent")) {
       taken[74] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget10paintEventEP11QPaintEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget10leaveEventEP6QEvent")) {
       taken[75] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget9moveEventEP10QMoveEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget10paintEventEP11QPaintEvent")) {
       taken[76] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget11resizeEventEP12QResizeEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget9moveEventEP10QMoveEvent")) {
       taken[77] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget10closeEventEP11QCloseEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget11resizeEventEP12QResizeEvent")) {
       taken[78] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN7QWidget10closeEventEP11QCloseEvent")) {
+      taken[79] = call;
       return true;
     }
 #if !defined(QT_NO_CONTEXTMENU)
     if (!std::strcmp(key, "_ZN7QWidget16contextMenuEventEP17QContextMenuEvent")) {
-      taken[79] = call;
+      taken[80] = call;
       return true;
     }
 #endif  // !defined(QT_NO_CONTEXTMENU)
 #if QT_CONFIG(tabletevent)
     if (!std::strcmp(key, "_ZN7QWidget11tabletEventEP12QTabletEvent")) {
-      taken[80] = call;
+      taken[81] = call;
       return true;
     }
 #endif  // QT_CONFIG(tabletevent)
 #if !defined(QT_NO_ACTION)
     if (!std::strcmp(key, "_ZN7QWidget11actionEventEP12QActionEvent")) {
-      taken[81] = call;
+      taken[82] = call;
       return true;
     }
 #endif  // !defined(QT_NO_ACTION)
 #if QT_CONFIG(draganddrop)
     if (!std::strcmp(key, "_ZN7QWidget14dragEnterEventEP15QDragEnterEvent")) {
-      taken[82] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(draganddrop)
-#if QT_CONFIG(draganddrop)
-    if (!std::strcmp(key, "_ZN7QWidget13dragMoveEventEP14QDragMoveEvent")) {
       taken[83] = call;
       return true;
     }
 #endif  // QT_CONFIG(draganddrop)
 #if QT_CONFIG(draganddrop)
-    if (!std::strcmp(key, "_ZN7QWidget14dragLeaveEventEP15QDragLeaveEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget13dragMoveEventEP14QDragMoveEvent")) {
       taken[84] = call;
       return true;
     }
 #endif  // QT_CONFIG(draganddrop)
 #if QT_CONFIG(draganddrop)
-    if (!std::strcmp(key, "_ZN7QWidget9dropEventEP10QDropEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget14dragLeaveEventEP15QDragLeaveEvent")) {
       taken[85] = call;
       return true;
     }
 #endif  // QT_CONFIG(draganddrop)
-    if (!std::strcmp(key, "_ZN7QWidget9showEventEP10QShowEvent")) {
+#if QT_CONFIG(draganddrop)
+    if (!std::strcmp(key, "_ZN7QWidget9dropEventEP10QDropEvent")) {
       taken[86] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget9hideEventEP10QHideEvent")) {
+#endif  // QT_CONFIG(draganddrop)
+    if (!std::strcmp(key, "_ZN7QWidget9showEventEP10QShowEvent")) {
       taken[87] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget11changeEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget9hideEventEP10QHideEvent")) {
       taken[88] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice6metricENS_17PaintDeviceMetricE")) {
+    if (!std::strcmp(key, "_ZN7QWidget11nativeEventERK10QByteArrayPvPx")) {
       taken[89] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice11initPainterEP8QPainter")) {
+    if (!std::strcmp(key, "_ZN7QWidget11changeEventEP6QEvent")) {
       taken[90] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice10redirectedEP6QPoint")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice6metricENS_17PaintDeviceMetricE")) {
       taken[91] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice13sharedPainterEv")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice11initPainterEP8QPainter")) {
       taken[92] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget16inputMethodEventEP17QInputMethodEvent")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice10redirectedEP6QPoint")) {
       taken[93] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK7QWidget16inputMethodQueryEN2Qt16InputMethodQueryE")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice13sharedPainterEv")) {
       taken[94] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget18focusNextPrevChildEb")) {
+    if (!std::strcmp(key, "_ZN7QWidget16inputMethodEventEP17QInputMethodEvent")) {
       taken[95] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK7QWidget16inputMethodQueryEN2Qt16InputMethodQueryE")) {
+      taken[96] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN7QWidget18focusNextPrevChildEb")) {
+      taken[97] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[96] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
-      taken[97] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[98] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[99] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[100] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[101] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+      taken[102] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[103] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -733,9 +743,9 @@ public:
     }
   }
 
-  //  void QDesignerFormWindowInterface::setLayoutDefault(int margin, int
-  //      spacing)
-  void setLayoutDefault(int margin, int spacing) override {
+  //  void QDesignerFormWindowInterface::layoutDefault(int *margin, int
+  //      *spacing)
+  void layoutDefault(int *margin, int *spacing) override {
     if (taken[11]) {
       int cuteHandled = 0;
       CuteQDesignerFormWindowInterfaceCall11 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall11>(taken[11]);
@@ -744,12 +754,23 @@ public:
     }
   }
 
-  //  void QDesignerFormWindowInterface::layoutFunction(QString *margin,
-  //      QString *spacing)
-  void layoutFunction(QString *margin, QString *spacing) override {
+  //  void QDesignerFormWindowInterface::setLayoutDefault(int margin, int
+  //      spacing)
+  void setLayoutDefault(int margin, int spacing) override {
     if (taken[12]) {
       int cuteHandled = 0;
       CuteQDesignerFormWindowInterfaceCall12 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall12>(taken[12]);
+      cuteCall(this, margin, spacing, &cuteHandled);
+      if (cuteHandled) return;
+    }
+  }
+
+  //  void QDesignerFormWindowInterface::layoutFunction(QString *margin,
+  //      QString *spacing)
+  void layoutFunction(QString *margin, QString *spacing) override {
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQDesignerFormWindowInterfaceCall13 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall13>(taken[13]);
       cuteCall(this, margin, spacing, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -760,9 +781,9 @@ public:
   void setLayoutFunction(
       const QString &margin,
       const QString &spacing) override {
-    if (taken[13]) {
+    if (taken[14]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall13 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall13>(taken[13]);
+      CuteQDesignerFormWindowInterfaceCall14 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall14>(taken[14]);
       cuteCall(this, &margin, &spacing, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -770,9 +791,9 @@ public:
 
   //  QString QDesignerFormWindowInterface::pixmapFunction() const
   QString pixmapFunction() const override {
-    if (taken[14]) {
+    if (taken[15]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall14 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall14>(taken[14]);
+      CuteQDesignerFormWindowInterfaceCall15 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall15>(taken[15]);
       QString * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled && cuteGiven) {
         QString cuteBack(*cuteGiven);
@@ -786,9 +807,9 @@ public:
   //  void QDesignerFormWindowInterface::setPixmapFunction(const QString
   //      &pixmapFunction)
   void setPixmapFunction(const QString &pixmapFunction) override {
-    if (taken[15]) {
+    if (taken[16]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall15 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall15>(taken[15]);
+      CuteQDesignerFormWindowInterfaceCall16 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall16>(taken[16]);
       cuteCall(this, &pixmapFunction, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -796,9 +817,9 @@ public:
 
   //  QString QDesignerFormWindowInterface::exportMacro() const
   QString exportMacro() const override {
-    if (taken[16]) {
+    if (taken[17]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall16 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall16>(taken[16]);
+      CuteQDesignerFormWindowInterfaceCall17 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall17>(taken[17]);
       QString * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled && cuteGiven) {
         QString cuteBack(*cuteGiven);
@@ -812,9 +833,9 @@ public:
   //  void QDesignerFormWindowInterface::setExportMacro(const QString
   //      &exportMacro)
   void setExportMacro(const QString &exportMacro) override {
-    if (taken[17]) {
+    if (taken[18]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall17 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall17>(taken[17]);
+      CuteQDesignerFormWindowInterfaceCall18 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall18>(taken[18]);
       cuteCall(this, &exportMacro, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -822,9 +843,9 @@ public:
 
   //  QStringList QDesignerFormWindowInterface::includeHints() const
   QStringList includeHints() const override {
-    if (taken[18]) {
+    if (taken[19]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall18 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall18>(taken[18]);
+      CuteQDesignerFormWindowInterfaceCall19 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall19>(taken[19]);
       const QList<QString> * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -834,9 +855,9 @@ public:
   //  void QDesignerFormWindowInterface::setIncludeHints(const QStringList
   //      &includeHints)
   void setIncludeHints(const QStringList &includeHints) override {
-    if (taken[19]) {
+    if (taken[20]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall19 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall19>(taken[19]);
+      CuteQDesignerFormWindowInterfaceCall20 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall20>(taken[20]);
       cuteCall(this, &includeHints, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -845,9 +866,9 @@ public:
   //  ResourceFileSaveMode
   //      QDesignerFormWindowInterface::resourceFileSaveMode() const
   QDesignerFormWindowInterface::ResourceFileSaveMode resourceFileSaveMode() const override {
-    if (taken[20]) {
+    if (taken[21]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall20 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall20>(taken[20]);
+      CuteQDesignerFormWindowInterfaceCall21 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall21>(taken[21]);
       int cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return static_cast<QDesignerFormWindowInterface::ResourceFileSaveMode>(cuteGiven);
     }
@@ -858,9 +879,9 @@ public:
   //      leSaveMode behaviour)
   void setResourceFileSaveMode(
       QDesignerFormWindowInterface::ResourceFileSaveMode behaviour) override {
-    if (taken[21]) {
+    if (taken[22]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall21 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall21>(taken[21]);
+      CuteQDesignerFormWindowInterfaceCall22 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall22>(taken[22]);
       cuteCall(this, static_cast<int>(behaviour), &cuteHandled);
       if (cuteHandled) return;
     }
@@ -868,9 +889,9 @@ public:
 
   //  QtResourceSet *QDesignerFormWindowInterface::resourceSet() const
   QtResourceSet *resourceSet() const override {
-    if (taken[22]) {
+    if (taken[23]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall22 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall22>(taken[22]);
+      CuteQDesignerFormWindowInterfaceCall23 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall23>(taken[23]);
       void * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return static_cast<QtResourceSet *>(cuteGiven);
     }
@@ -880,9 +901,9 @@ public:
   //  void QDesignerFormWindowInterface::setResourceSet(QtResourceSet
   //      *resourceSet)
   void setResourceSet(QtResourceSet *resourceSet) override {
-    if (taken[23]) {
+    if (taken[24]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall23 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall23>(taken[23]);
+      CuteQDesignerFormWindowInterfaceCall24 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall24>(taken[24]);
       cuteCall(this, resourceSet, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -891,9 +912,9 @@ public:
   //  QDesignerFormEditorInterface *QDesignerFormWindowInterface::core()
   //      const
   QDesignerFormEditorInterface *core() const override {
-    if (taken[24]) {
+    if (taken[25]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall24 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall24>(taken[24]);
+      CuteQDesignerFormWindowInterfaceCall25 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall25>(taken[25]);
       void * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return static_cast<QDesignerFormEditorInterface *>(cuteGiven);
     }
@@ -904,9 +925,9 @@ public:
   //  QDesignerFormWindowCursorInterface
   //      *QDesignerFormWindowInterface::cursor() const
   QDesignerFormWindowCursorInterface *cursor() const override {
-    if (taken[25]) {
+    if (taken[26]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall25 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall25>(taken[25]);
+      CuteQDesignerFormWindowInterfaceCall26 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall26>(taken[26]);
       void * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return static_cast<QDesignerFormWindowCursorInterface *>(cuteGiven);
     }
@@ -916,17 +937,6 @@ public:
 
   //  int QDesignerFormWindowInterface::toolCount() const
   int toolCount() const override {
-    if (taken[26]) {
-      int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall26 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall26>(taken[26]);
-      int cuteGiven = cuteCall(this, &cuteHandled);
-      if (cuteHandled) return cuteGiven;
-    }
-    return int();
-  }
-
-  //  int QDesignerFormWindowInterface::currentTool() const
-  int currentTool() const override {
     if (taken[27]) {
       int cuteHandled = 0;
       CuteQDesignerFormWindowInterfaceCall27 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall27>(taken[27]);
@@ -936,11 +946,22 @@ public:
     return int();
   }
 
-  //  void QDesignerFormWindowInterface::setCurrentTool(int index)
-  void setCurrentTool(int index) override {
+  //  int QDesignerFormWindowInterface::currentTool() const
+  int currentTool() const override {
     if (taken[28]) {
       int cuteHandled = 0;
       CuteQDesignerFormWindowInterfaceCall28 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall28>(taken[28]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return int();
+  }
+
+  //  void QDesignerFormWindowInterface::setCurrentTool(int index)
+  void setCurrentTool(int index) override {
+    if (taken[29]) {
+      int cuteHandled = 0;
+      CuteQDesignerFormWindowInterfaceCall29 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall29>(taken[29]);
       cuteCall(this, index, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -949,9 +970,9 @@ public:
   //  QDesignerFormWindowToolInterface
   //      *QDesignerFormWindowInterface::tool(int index) const
   QDesignerFormWindowToolInterface *tool(int index) const override {
-    if (taken[29]) {
+    if (taken[30]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall29 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall29>(taken[29]);
+      CuteQDesignerFormWindowInterfaceCall30 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall30>(taken[30]);
       void * cuteGiven = cuteCall(this, index, &cuteHandled);
       if (cuteHandled) return static_cast<QDesignerFormWindowToolInterface *>(cuteGiven);
     }
@@ -961,9 +982,9 @@ public:
   //  void QDesignerFormWindowInterface::registerTool(QDesignerFormWindowTo
   //      olInterface *tool)
   void registerTool(QDesignerFormWindowToolInterface *tool) override {
-    if (taken[30]) {
+    if (taken[31]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall30 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall30>(taken[30]);
+      CuteQDesignerFormWindowInterfaceCall31 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall31>(taken[31]);
       cuteCall(this, tool, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -971,9 +992,9 @@ public:
 
   //  QPoint QDesignerFormWindowInterface::grid() const
   QPoint grid() const override {
-    if (taken[31]) {
+    if (taken[32]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall31 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall31>(taken[31]);
+      CuteQDesignerFormWindowInterfaceCall32 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall32>(taken[32]);
       const QPoint * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -982,9 +1003,9 @@ public:
 
   //  QWidget *QDesignerFormWindowInterface::mainContainer() const
   QWidget *mainContainer() const override {
-    if (taken[32]) {
+    if (taken[33]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall32 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall32>(taken[32]);
+      CuteQDesignerFormWindowInterfaceCall33 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall33>(taken[33]);
       void * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return static_cast<QWidget *>(cuteGiven);
     }
@@ -994,9 +1015,9 @@ public:
   //  void QDesignerFormWindowInterface::setMainContainer(QWidget
   //      *mainContainer)
   void setMainContainer(QWidget *mainContainer) override {
-    if (taken[33]) {
+    if (taken[34]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall33 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall33>(taken[33]);
+      CuteQDesignerFormWindowInterfaceCall34 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall34>(taken[34]);
       cuteCall(this, mainContainer, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1004,9 +1025,9 @@ public:
 
   //  QWidget *QDesignerFormWindowInterface::formContainer() const
   QWidget *formContainer() const override {
-    if (taken[34]) {
+    if (taken[35]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall34 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall34>(taken[34]);
+      CuteQDesignerFormWindowInterfaceCall35 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall35>(taken[35]);
       void * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return static_cast<QWidget *>(cuteGiven);
     }
@@ -1015,9 +1036,9 @@ public:
 
   //  bool QDesignerFormWindowInterface::isManaged(QWidget *widget) const
   bool isManaged(QWidget *widget) const override {
-    if (taken[35]) {
+    if (taken[36]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall35 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall35>(taken[35]);
+      CuteQDesignerFormWindowInterfaceCall36 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall36>(taken[36]);
       bool cuteGiven = cuteCall(this, widget, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1026,9 +1047,9 @@ public:
 
   //  bool QDesignerFormWindowInterface::isDirty() const
   bool isDirty() const override {
-    if (taken[36]) {
+    if (taken[37]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall36 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall36>(taken[36]);
+      CuteQDesignerFormWindowInterfaceCall37 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall37>(taken[37]);
       bool cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1037,9 +1058,9 @@ public:
 
   //  QUndoStack *QDesignerFormWindowInterface::commandHistory() const
   QUndoStack *commandHistory() const override {
-    if (taken[37]) {
+    if (taken[38]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall37 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall37>(taken[37]);
+      CuteQDesignerFormWindowInterfaceCall38 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall38>(taken[38]);
       void * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return static_cast<QUndoStack *>(cuteGiven);
     }
@@ -1049,9 +1070,9 @@ public:
   //  void QDesignerFormWindowInterface::beginCommand(const QString
   //      &description)
   void beginCommand(const QString &description) override {
-    if (taken[38]) {
+    if (taken[39]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall38 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall38>(taken[38]);
+      CuteQDesignerFormWindowInterfaceCall39 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall39>(taken[39]);
       cuteCall(this, &description, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1059,9 +1080,9 @@ public:
 
   //  void QDesignerFormWindowInterface::endCommand()
   void endCommand() override {
-    if (taken[39]) {
+    if (taken[40]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall39 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall39>(taken[39]);
+      CuteQDesignerFormWindowInterfaceCall40 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall40>(taken[40]);
       cuteCall(this, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1070,9 +1091,9 @@ public:
   //  void QDesignerFormWindowInterface::simplifySelection(QList<QWidget *>
   //      *widgets) const
   void simplifySelection(QList<QWidget *> *widgets) const override {
-    if (taken[40]) {
+    if (taken[41]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall40 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall40>(taken[40]);
+      CuteQDesignerFormWindowInterfaceCall41 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall41>(taken[41]);
       cuteCall(this, widgets, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1080,9 +1101,9 @@ public:
 
   //  void QDesignerFormWindowInterface::emitSelectionChanged()
   void emitSelectionChanged() override {
-    if (taken[41]) {
+    if (taken[42]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall41 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall41>(taken[41]);
+      CuteQDesignerFormWindowInterfaceCall42 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall42>(taken[42]);
       cuteCall(this, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1090,9 +1111,9 @@ public:
 
   //  QStringList QDesignerFormWindowInterface::resourceFiles() const
   QStringList resourceFiles() const override {
-    if (taken[42]) {
+    if (taken[43]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall42 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall42>(taken[42]);
+      CuteQDesignerFormWindowInterfaceCall43 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall43>(taken[43]);
       const QList<QString> * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -1102,17 +1123,6 @@ public:
   //  void QDesignerFormWindowInterface::addResourceFile(const QString
   //      &path)
   void addResourceFile(const QString &path) override {
-    if (taken[43]) {
-      int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall43 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall43>(taken[43]);
-      cuteCall(this, &path, &cuteHandled);
-      if (cuteHandled) return;
-    }
-  }
-
-  //  void QDesignerFormWindowInterface::removeResourceFile(const QString
-  //      &path)
-  void removeResourceFile(const QString &path) override {
     if (taken[44]) {
       int cuteHandled = 0;
       CuteQDesignerFormWindowInterfaceCall44 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall44>(taken[44]);
@@ -1121,12 +1131,23 @@ public:
     }
   }
 
-  //  void QDesignerFormWindowInterface::ensureUniqueObjectName(QObject
-  //      *object)
-  void ensureUniqueObjectName(QObject *object) override {
+  //  void QDesignerFormWindowInterface::removeResourceFile(const QString
+  //      &path)
+  void removeResourceFile(const QString &path) override {
     if (taken[45]) {
       int cuteHandled = 0;
       CuteQDesignerFormWindowInterfaceCall45 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall45>(taken[45]);
+      cuteCall(this, &path, &cuteHandled);
+      if (cuteHandled) return;
+    }
+  }
+
+  //  void QDesignerFormWindowInterface::ensureUniqueObjectName(QObject
+  //      *object)
+  void ensureUniqueObjectName(QObject *object) override {
+    if (taken[46]) {
+      int cuteHandled = 0;
+      CuteQDesignerFormWindowInterfaceCall46 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall46>(taken[46]);
       cuteCall(this, object, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1134,16 +1155,6 @@ public:
 
   //  void QDesignerFormWindowInterface::manageWidget(QWidget *widget)
   void manageWidget(QWidget *widget) override {
-    if (taken[46]) {
-      int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall46 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall46>(taken[46]);
-      cuteCall(this, widget, &cuteHandled);
-      if (cuteHandled) return;
-    }
-  }
-
-  //  void QDesignerFormWindowInterface::unmanageWidget(QWidget *widget)
-  void unmanageWidget(QWidget *widget) override {
     if (taken[47]) {
       int cuteHandled = 0;
       CuteQDesignerFormWindowInterfaceCall47 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall47>(taken[47]);
@@ -1152,11 +1163,21 @@ public:
     }
   }
 
-  //  void QDesignerFormWindowInterface::setFeatures(Feature f)
-  void setFeatures(QDesignerFormWindowInterface::Feature f) override {
+  //  void QDesignerFormWindowInterface::unmanageWidget(QWidget *widget)
+  void unmanageWidget(QWidget *widget) override {
     if (taken[48]) {
       int cuteHandled = 0;
       CuteQDesignerFormWindowInterfaceCall48 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall48>(taken[48]);
+      cuteCall(this, widget, &cuteHandled);
+      if (cuteHandled) return;
+    }
+  }
+
+  //  void QDesignerFormWindowInterface::setFeatures(Feature f)
+  void setFeatures(QDesignerFormWindowInterface::Feature f) override {
+    if (taken[49]) {
+      int cuteHandled = 0;
+      CuteQDesignerFormWindowInterfaceCall49 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall49>(taken[49]);
       cuteCall(this, static_cast<int>(f.toInt()), &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1164,9 +1185,9 @@ public:
 
   //  void QDesignerFormWindowInterface::setDirty(bool dirty)
   void setDirty(bool dirty) override {
-    if (taken[49]) {
+    if (taken[50]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall49 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall49>(taken[49]);
+      CuteQDesignerFormWindowInterfaceCall50 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall50>(taken[50]);
       cuteCall(this, dirty, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1175,9 +1196,9 @@ public:
   //  void QDesignerFormWindowInterface::clearSelection(bool
   //      changePropertyDisplay)
   void clearSelection(bool changePropertyDisplay) override {
-    if (taken[50]) {
+    if (taken[51]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall50 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall50>(taken[50]);
+      CuteQDesignerFormWindowInterfaceCall51 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall51>(taken[51]);
       cuteCall(this, changePropertyDisplay, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1186,9 +1207,9 @@ public:
   //  void QDesignerFormWindowInterface::selectWidget(QWidget *w, bool
   //      select)
   void selectWidget(QWidget *w, bool select) override {
-    if (taken[51]) {
+    if (taken[52]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall51 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall51>(taken[51]);
+      CuteQDesignerFormWindowInterfaceCall52 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall52>(taken[52]);
       cuteCall(this, w, select, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1196,9 +1217,9 @@ public:
 
   //  void QDesignerFormWindowInterface::setGrid(const QPoint &grid)
   void setGrid(const QPoint &grid) override {
-    if (taken[52]) {
+    if (taken[53]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall52 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall52>(taken[52]);
+      CuteQDesignerFormWindowInterfaceCall53 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall53>(taken[53]);
       cuteCall(this, &grid, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1207,9 +1228,9 @@ public:
   //  void QDesignerFormWindowInterface::setFileName(const QString
   //      &fileName)
   void setFileName(const QString &fileName) override {
-    if (taken[53]) {
+    if (taken[54]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall53 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall53>(taken[53]);
+      CuteQDesignerFormWindowInterfaceCall54 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall54>(taken[54]);
       cuteCall(this, &fileName, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1218,9 +1239,9 @@ public:
   //  bool QDesignerFormWindowInterface::setContents(const QString
   //      &contents)
   bool setContents(const QString &contents) override {
-    if (taken[54]) {
+    if (taken[55]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall54 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall54>(taken[54]);
+      CuteQDesignerFormWindowInterfaceCall55 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall55>(taken[55]);
       bool cuteGiven = cuteCall(this, &contents, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1229,9 +1250,9 @@ public:
 
   //  void QDesignerFormWindowInterface::editWidgets()
   void editWidgets() override {
-    if (taken[55]) {
+    if (taken[56]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall55 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall55>(taken[55]);
+      CuteQDesignerFormWindowInterfaceCall56 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall56>(taken[56]);
       cuteCall(this, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1239,9 +1260,9 @@ public:
 
   //  int QWidget::devType() const
   int devType() const override {
-    if (taken[56]) {
+    if (taken[57]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall56 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall56>(taken[56]);
+      CuteQDesignerFormWindowInterfaceCall57 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall57>(taken[57]);
       int cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1250,9 +1271,9 @@ public:
 
   //  void QWidget::setVisible(bool visible)
   void setVisible(bool visible) override {
-    if (taken[57]) {
+    if (taken[58]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall57 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall57>(taken[57]);
+      CuteQDesignerFormWindowInterfaceCall58 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall58>(taken[58]);
       cuteCall(this, visible, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1261,9 +1282,9 @@ public:
 
   //  QSize QWidget::sizeHint() const
   QSize sizeHint() const override {
-    if (taken[58]) {
+    if (taken[59]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall58 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall58>(taken[58]);
+      CuteQDesignerFormWindowInterfaceCall59 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall59>(taken[59]);
       const QSize * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -1272,9 +1293,9 @@ public:
 
   //  QSize QWidget::minimumSizeHint() const
   QSize minimumSizeHint() const override {
-    if (taken[59]) {
+    if (taken[60]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall59 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall59>(taken[59]);
+      CuteQDesignerFormWindowInterfaceCall60 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall60>(taken[60]);
       const QSize * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -1283,9 +1304,9 @@ public:
 
   //  int QWidget::heightForWidth(int a0) const
   int heightForWidth(int a0) const override {
-    if (taken[60]) {
+    if (taken[61]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall60 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall60>(taken[60]);
+      CuteQDesignerFormWindowInterfaceCall61 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall61>(taken[61]);
       int cuteGiven = cuteCall(this, a0, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1294,9 +1315,9 @@ public:
 
   //  bool QWidget::hasHeightForWidth() const
   bool hasHeightForWidth() const override {
-    if (taken[61]) {
+    if (taken[62]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall61 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall61>(taken[61]);
+      CuteQDesignerFormWindowInterfaceCall62 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall62>(taken[62]);
       bool cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1305,9 +1326,9 @@ public:
 
   //  QPaintEngine *QWidget::paintEngine() const
   QPaintEngine *paintEngine() const override {
-    if (taken[62]) {
+    if (taken[63]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall62 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall62>(taken[62]);
+      CuteQDesignerFormWindowInterfaceCall63 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall63>(taken[63]);
       void * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return static_cast<QPaintEngine *>(cuteGiven);
     }
@@ -1317,9 +1338,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QWidget::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[63]) {
+    if (taken[64]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall63 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall63>(taken[63]);
+      CuteQDesignerFormWindowInterfaceCall64 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall64>(taken[64]);
       bool cuteGiven = cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1329,9 +1350,9 @@ public:
 
   //  void QWidget::mousePressEvent(QMouseEvent *event)
   void mousePressEvent(QMouseEvent *event) override {
-    if (taken[64]) {
+    if (taken[65]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall64 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall64>(taken[64]);
+      CuteQDesignerFormWindowInterfaceCall65 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall65>(taken[65]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1340,9 +1361,9 @@ public:
 
   //  void QWidget::mouseReleaseEvent(QMouseEvent *event)
   void mouseReleaseEvent(QMouseEvent *event) override {
-    if (taken[65]) {
+    if (taken[66]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall65 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall65>(taken[65]);
+      CuteQDesignerFormWindowInterfaceCall66 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall66>(taken[66]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1351,9 +1372,9 @@ public:
 
   //  void QWidget::mouseDoubleClickEvent(QMouseEvent *event)
   void mouseDoubleClickEvent(QMouseEvent *event) override {
-    if (taken[66]) {
+    if (taken[67]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall66 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall66>(taken[66]);
+      CuteQDesignerFormWindowInterfaceCall67 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall67>(taken[67]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1362,9 +1383,9 @@ public:
 
   //  void QWidget::mouseMoveEvent(QMouseEvent *event)
   void mouseMoveEvent(QMouseEvent *event) override {
-    if (taken[67]) {
+    if (taken[68]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall67 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall67>(taken[67]);
+      CuteQDesignerFormWindowInterfaceCall68 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall68>(taken[68]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1374,9 +1395,9 @@ public:
 #if QT_CONFIG(wheelevent)
   //  void QWidget::wheelEvent(QWheelEvent *event)
   void wheelEvent(QWheelEvent *event) override {
-    if (taken[68]) {
+    if (taken[69]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall68 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall68>(taken[68]);
+      CuteQDesignerFormWindowInterfaceCall69 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall69>(taken[69]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1386,9 +1407,9 @@ public:
 
   //  void QWidget::keyPressEvent(QKeyEvent *event)
   void keyPressEvent(QKeyEvent *event) override {
-    if (taken[69]) {
+    if (taken[70]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall69 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall69>(taken[69]);
+      CuteQDesignerFormWindowInterfaceCall70 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall70>(taken[70]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1397,9 +1418,9 @@ public:
 
   //  void QWidget::keyReleaseEvent(QKeyEvent *event)
   void keyReleaseEvent(QKeyEvent *event) override {
-    if (taken[70]) {
+    if (taken[71]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall70 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall70>(taken[70]);
+      CuteQDesignerFormWindowInterfaceCall71 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall71>(taken[71]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1408,9 +1429,9 @@ public:
 
   //  void QWidget::focusInEvent(QFocusEvent *event)
   void focusInEvent(QFocusEvent *event) override {
-    if (taken[71]) {
+    if (taken[72]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall71 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall71>(taken[71]);
+      CuteQDesignerFormWindowInterfaceCall72 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall72>(taken[72]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1419,9 +1440,9 @@ public:
 
   //  void QWidget::focusOutEvent(QFocusEvent *event)
   void focusOutEvent(QFocusEvent *event) override {
-    if (taken[72]) {
+    if (taken[73]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall72 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall72>(taken[72]);
+      CuteQDesignerFormWindowInterfaceCall73 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall73>(taken[73]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1430,9 +1451,9 @@ public:
 
   //  void QWidget::enterEvent(QEnterEvent *event)
   void enterEvent(QEnterEvent *event) override {
-    if (taken[73]) {
+    if (taken[74]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall73 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall73>(taken[73]);
+      CuteQDesignerFormWindowInterfaceCall74 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall74>(taken[74]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1441,9 +1462,9 @@ public:
 
   //  void QWidget::leaveEvent(QEvent *event)
   void leaveEvent(QEvent *event) override {
-    if (taken[74]) {
+    if (taken[75]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall74 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall74>(taken[74]);
+      CuteQDesignerFormWindowInterfaceCall75 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall75>(taken[75]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1452,9 +1473,9 @@ public:
 
   //  void QWidget::paintEvent(QPaintEvent *event)
   void paintEvent(QPaintEvent *event) override {
-    if (taken[75]) {
+    if (taken[76]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall75 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall75>(taken[75]);
+      CuteQDesignerFormWindowInterfaceCall76 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall76>(taken[76]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1463,9 +1484,9 @@ public:
 
   //  void QWidget::moveEvent(QMoveEvent *event)
   void moveEvent(QMoveEvent *event) override {
-    if (taken[76]) {
+    if (taken[77]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall76 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall76>(taken[76]);
+      CuteQDesignerFormWindowInterfaceCall77 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall77>(taken[77]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1474,9 +1495,9 @@ public:
 
   //  void QWidget::resizeEvent(QResizeEvent *event)
   void resizeEvent(QResizeEvent *event) override {
-    if (taken[77]) {
+    if (taken[78]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall77 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall77>(taken[77]);
+      CuteQDesignerFormWindowInterfaceCall78 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall78>(taken[78]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1485,9 +1506,9 @@ public:
 
   //  void QWidget::closeEvent(QCloseEvent *event)
   void closeEvent(QCloseEvent *event) override {
-    if (taken[78]) {
+    if (taken[79]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall78 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall78>(taken[78]);
+      CuteQDesignerFormWindowInterfaceCall79 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall79>(taken[79]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1497,9 +1518,9 @@ public:
 #if !defined(QT_NO_CONTEXTMENU)
   //  void QWidget::contextMenuEvent(QContextMenuEvent *event)
   void contextMenuEvent(QContextMenuEvent *event) override {
-    if (taken[79]) {
+    if (taken[80]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall79 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall79>(taken[79]);
+      CuteQDesignerFormWindowInterfaceCall80 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall80>(taken[80]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1510,9 +1531,9 @@ public:
 #if QT_CONFIG(tabletevent)
   //  void QWidget::tabletEvent(QTabletEvent *event)
   void tabletEvent(QTabletEvent *event) override {
-    if (taken[80]) {
+    if (taken[81]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall80 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall80>(taken[80]);
+      CuteQDesignerFormWindowInterfaceCall81 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall81>(taken[81]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1523,9 +1544,9 @@ public:
 #if !defined(QT_NO_ACTION)
   //  void QWidget::actionEvent(QActionEvent *event)
   void actionEvent(QActionEvent *event) override {
-    if (taken[81]) {
+    if (taken[82]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall81 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall81>(taken[81]);
+      CuteQDesignerFormWindowInterfaceCall82 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall82>(taken[82]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1536,9 +1557,9 @@ public:
 #if QT_CONFIG(draganddrop)
   //  void QWidget::dragEnterEvent(QDragEnterEvent *event)
   void dragEnterEvent(QDragEnterEvent *event) override {
-    if (taken[82]) {
+    if (taken[83]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall82 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall82>(taken[82]);
+      CuteQDesignerFormWindowInterfaceCall83 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall83>(taken[83]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1549,9 +1570,9 @@ public:
 #if QT_CONFIG(draganddrop)
   //  void QWidget::dragMoveEvent(QDragMoveEvent *event)
   void dragMoveEvent(QDragMoveEvent *event) override {
-    if (taken[83]) {
+    if (taken[84]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall83 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall83>(taken[83]);
+      CuteQDesignerFormWindowInterfaceCall84 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall84>(taken[84]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1562,9 +1583,9 @@ public:
 #if QT_CONFIG(draganddrop)
   //  void QWidget::dragLeaveEvent(QDragLeaveEvent *event)
   void dragLeaveEvent(QDragLeaveEvent *event) override {
-    if (taken[84]) {
+    if (taken[85]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall84 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall84>(taken[84]);
+      CuteQDesignerFormWindowInterfaceCall85 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall85>(taken[85]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1575,9 +1596,9 @@ public:
 #if QT_CONFIG(draganddrop)
   //  void QWidget::dropEvent(QDropEvent *event)
   void dropEvent(QDropEvent *event) override {
-    if (taken[85]) {
+    if (taken[86]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall85 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall85>(taken[85]);
+      CuteQDesignerFormWindowInterfaceCall86 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall86>(taken[86]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1587,9 +1608,9 @@ public:
 
   //  void QWidget::showEvent(QShowEvent *event)
   void showEvent(QShowEvent *event) override {
-    if (taken[86]) {
+    if (taken[87]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall86 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall86>(taken[86]);
+      CuteQDesignerFormWindowInterfaceCall87 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall87>(taken[87]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1598,20 +1619,35 @@ public:
 
   //  void QWidget::hideEvent(QHideEvent *event)
   void hideEvent(QHideEvent *event) override {
-    if (taken[87]) {
+    if (taken[88]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall87 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall87>(taken[87]);
+      CuteQDesignerFormWindowInterfaceCall88 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall88>(taken[88]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
     QWidget::hideEvent(event);
   }
 
+  //  bool QWidget::nativeEvent(const QByteArray &eventType, void *message,
+  //      qintptr *result)
+  bool nativeEvent(
+      const QByteArray &eventType,
+      void *message,
+      qintptr *result) override {
+    if (taken[89]) {
+      int cuteHandled = 0;
+      CuteQDesignerFormWindowInterfaceCall89 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall89>(taken[89]);
+      bool cuteGiven = cuteCall(this, &eventType, message, result, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QWidget::nativeEvent(eventType, message, result);
+  }
+
   //  void QWidget::changeEvent(QEvent *a0)
   void changeEvent(QEvent *a0) override {
-    if (taken[88]) {
+    if (taken[90]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall88 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall88>(taken[88]);
+      CuteQDesignerFormWindowInterfaceCall90 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall90>(taken[90]);
       cuteCall(this, a0, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1620,9 +1656,9 @@ public:
 
   //  int QWidget::metric(PaintDeviceMetric a0) const
   int metric(QPaintDevice::PaintDeviceMetric a0) const override {
-    if (taken[89]) {
+    if (taken[91]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall89 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall89>(taken[89]);
+      CuteQDesignerFormWindowInterfaceCall91 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall91>(taken[91]);
       int cuteGiven = cuteCall(this, static_cast<int>(a0), &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1631,9 +1667,9 @@ public:
 
   //  void QWidget::initPainter(QPainter *painter) const
   void initPainter(QPainter *painter) const override {
-    if (taken[90]) {
+    if (taken[92]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall90 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall90>(taken[90]);
+      CuteQDesignerFormWindowInterfaceCall92 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall92>(taken[92]);
       cuteCall(this, painter, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1642,9 +1678,9 @@ public:
 
   //  QPaintDevice *QWidget::redirected(QPoint *offset) const
   QPaintDevice *redirected(QPoint *offset) const override {
-    if (taken[91]) {
+    if (taken[93]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall91 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall91>(taken[91]);
+      CuteQDesignerFormWindowInterfaceCall93 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall93>(taken[93]);
       void * cuteGiven = cuteCall(this, offset, &cuteHandled);
       if (cuteHandled) return static_cast<QPaintDevice *>(cuteGiven);
     }
@@ -1653,9 +1689,9 @@ public:
 
   //  QPainter *QWidget::sharedPainter() const
   QPainter *sharedPainter() const override {
-    if (taken[92]) {
+    if (taken[94]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall92 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall92>(taken[92]);
+      CuteQDesignerFormWindowInterfaceCall94 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall94>(taken[94]);
       void * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return static_cast<QPainter *>(cuteGiven);
     }
@@ -1664,9 +1700,9 @@ public:
 
   //  void QWidget::inputMethodEvent(QInputMethodEvent *a0)
   void inputMethodEvent(QInputMethodEvent *a0) override {
-    if (taken[93]) {
+    if (taken[95]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall93 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall93>(taken[93]);
+      CuteQDesignerFormWindowInterfaceCall95 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall95>(taken[95]);
       cuteCall(this, a0, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1675,9 +1711,9 @@ public:
 
   //  QVariant QWidget::inputMethodQuery(Qt::InputMethodQuery a0) const
   QVariant inputMethodQuery(Qt::InputMethodQuery a0) const override {
-    if (taken[94]) {
+    if (taken[96]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall94 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall94>(taken[94]);
+      CuteQDesignerFormWindowInterfaceCall96 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall96>(taken[96]);
       const QVariant * cuteGiven = cuteCall(this, static_cast<int>(a0), &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -1686,9 +1722,9 @@ public:
 
   //  bool QWidget::focusNextPrevChild(bool next)
   bool focusNextPrevChild(bool next) override {
-    if (taken[95]) {
+    if (taken[97]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall95 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall95>(taken[95]);
+      CuteQDesignerFormWindowInterfaceCall97 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall97>(taken[97]);
       bool cuteGiven = cuteCall(this, next, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1698,9 +1734,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[96]) {
+    if (taken[98]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall96 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall96>(taken[96]);
+      CuteQDesignerFormWindowInterfaceCall98 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall98>(taken[98]);
       bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1711,9 +1747,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[97]) {
+    if (taken[99]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall97 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall97>(taken[97]);
+      CuteQDesignerFormWindowInterfaceCall99 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall99>(taken[99]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1724,9 +1760,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[98]) {
+    if (taken[100]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall98 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall98>(taken[98]);
+      CuteQDesignerFormWindowInterfaceCall100 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall100>(taken[100]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1737,9 +1773,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[99]) {
+    if (taken[101]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall99 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall99>(taken[99]);
+      CuteQDesignerFormWindowInterfaceCall101 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall101>(taken[101]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1750,9 +1786,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[100]) {
+    if (taken[102]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall100 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall100>(taken[100]);
+      CuteQDesignerFormWindowInterfaceCall102 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall102>(taken[102]);
       cuteCall(this, &signal, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1763,9 +1799,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[101]) {
+    if (taken[103]) {
       int cuteHandled = 0;
-      CuteQDesignerFormWindowInterfaceCall101 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall101>(taken[101]);
+      CuteQDesignerFormWindowInterfaceCall103 cuteCall = reinterpret_cast<CuteQDesignerFormWindowInterfaceCall103>(taken[103]);
       cuteCall(this, &signal, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -2491,4 +2527,19 @@ extern "C" Q_DECL_EXPORT
 QDesignerFormEditorInterface *ritual_own_ZNK28QDesignerFormWindowInterface4coreEv(
     const QDesignerFormWindowInterface *self) {
   return self->QDesignerFormWindowInterface::core();
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QDesignerFormWindowInterface::QDesignerFormWindowInterface(QWidget
+//      *parent, Qt::WindowFlags flags)
+extern "C" Q_DECL_EXPORT
+QDesignerFormWindowInterface *ritual_ZN28QDesignerFormWindowInterfaceC1EP7QWidget6QFlagsIN2Qt10WindowTypeEE(
+    QWidget *parent,
+    int flags) {
+  return new CuteQDesignerFormWindowInterface(
+      parent,
+      QFlags<Qt::WindowType>::fromInt(flags));
 }

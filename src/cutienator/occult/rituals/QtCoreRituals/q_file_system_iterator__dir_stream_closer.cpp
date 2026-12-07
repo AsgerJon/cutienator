@@ -44,3 +44,22 @@ void ritual_ZN19QFileSystemIterator15DirStreamCloserD1Ev(
 
 #endif  // !(defined(Q_OS_WIN))
 #endif  // !defined(QT_NO_FILESYSTEMITERATOR)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if !defined(QT_NO_FILESYSTEMITERATOR)
+#if !(defined(Q_OS_WIN))
+
+//  the QMetaType of QFileSystemIterator::DirStreamCloser, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QFileSystemIterator_DirStreamCloser() {
+  return new QMetaType(QMetaType::fromType<QFileSystemIterator::DirStreamCloser>());
+}
+
+#endif  // !(defined(Q_OS_WIN))
+#endif  // !defined(QT_NO_FILESYSTEMITERATOR)

@@ -64,6 +64,7 @@
     "ritual_get_11QTextOption3tab": ["double", "address"],
     "ritual_set_11QTextOption3tab": ["nothing", "address", "double"],
     "ritual_get_11QTextOption1d": ["address", "address"],
-    "ritual_set_11QTextOption1d": ["nothing", "address", "address"]
+    "ritual_set_11QTextOption1d": ["nothing", "address", "address"],
+    "ritual_meta_type_QTextOption": ["address"]
   }
 }

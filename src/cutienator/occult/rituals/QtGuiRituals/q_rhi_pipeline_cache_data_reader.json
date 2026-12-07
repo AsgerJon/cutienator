@@ -23,6 +23,7 @@
     "ritual_get_27QRhiPipelineCacheDataReader5m_end": ["chars", "address"],
     "ritual_set_27QRhiPipelineCacheDataReader5m_end": [
       "nothing", "address", "chars"
-    ]
+    ],
+    "ritual_meta_type_QRhiPipelineCacheDataReader": ["address"]
   }
 }

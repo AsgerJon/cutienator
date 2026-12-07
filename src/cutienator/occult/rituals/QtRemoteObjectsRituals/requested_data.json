@@ -18,6 +18,9 @@
     "ritual_list_add_RequestedData": ["nothing", "address", "address"],
     "ritual_list_size_RequestedData": ["long long", "address"],
     "ritual_list_at_RequestedData": ["address", "address", "long long"],
-    "ritual_list_drop_RequestedData": ["nothing", "address"]
+    "ritual_list_drop_RequestedData": ["nothing", "address"],
+    "ritual_meta_type_RequestedData": ["address"],
+    "ritual_list_meta_type_RequestedData": ["address"],
+    "ritual_list_meta_sequence_RequestedData": ["address"]
   }
 }

@@ -77,6 +77,7 @@
     ],
     "ritual_set_14QQmlJSImporter13ImportedTypes10m_warnings": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlJSImporter_ImportedTypes": ["address"]
   }
 }

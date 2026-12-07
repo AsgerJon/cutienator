@@ -72,6 +72,10 @@ class QQuickDropEventEx(QDropEvent):
     is as in C++.
   - A function giving a QQuickDropEventEx back gives a copy the ritual made
     for Python, in a new cute QQuickDropEventEx.
+  - Qt's QQuickDropEventEx has static functions beside functions of the
+    object at 'setProposedAction', 'copyActions'. Through an object, as in
+    C++, a call only a static function takes is handed to it, through the
+    class.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -165,6 +169,18 @@ class QQuickDropEventEx(QDropEvent):
         '0DropActionE',
         CuteMixin._addressOf(event), action.value,
     )
+
+  @overload(QDropEvent, Qt.DropAction)
+  @overload(NoneType, Qt.DropAction)
+  def setProposedAction(self, *args: object, **kwargs: object) -> None:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'QQuickDropEventEx.setProposedAction(...)', which calls Qt's 'static void
+    QQuickDropEventEx::setProposedAction(QDropEvent *event, Qt::DropAction
+    action)'.
+    """
+    return QQuickDropEventEx.setProposedAction(*args, **kwargs)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -281,3 +297,14 @@ class QQuickDropEventEx(QDropEvent):
         'ritual_ZN17QQuickDropEventEx11copyActionsEP10QDropEventRKS0_',
         CuteMixin._addressOf(to), CuteMixin._valueOf(from_),
     )
+
+  @overload(QDropEvent, QDropEvent)
+  @overload(NoneType, QDropEvent)
+  def copyActions(self, *args: object, **kwargs: object) -> None:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QQuickDropEventEx.copyActions(...)',
+    which calls Qt's 'static void QQuickDropEventEx::copyActions(QDropEvent
+    *to, const QDropEvent &from)'.
+    """
+    return QQuickDropEventEx.copyActions(*args, **kwargs)

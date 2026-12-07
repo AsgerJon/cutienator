@@ -51,6 +51,7 @@
     ],
     "ritual_drop_QNonContiguousByteDeviceFactory__ssp_QRingBuffer": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QNonContiguousByteDeviceFactory": ["address"]
   }
 }

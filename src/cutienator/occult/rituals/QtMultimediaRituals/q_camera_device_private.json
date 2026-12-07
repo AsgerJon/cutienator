@@ -45,6 +45,7 @@
     "ritual_get_20QCameraDevicePrivate12videoFormats": ["address", "address"],
     "ritual_set_20QCameraDevicePrivate12videoFormats": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QCameraDevicePrivate": ["address"]
   }
 }

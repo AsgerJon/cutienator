@@ -19,6 +19,7 @@
     ],
     "ritual_set_21QReadWriteLockPrivate6Reader14recursionLevel": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QReadWriteLockPrivate_Reader": ["address"]
   }
 }

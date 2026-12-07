@@ -157,6 +157,7 @@
     "ritual_get_22QQuickContainerPrivate11changeTypes": ["int", "address"],
     "ritual_set_22QQuickContainerPrivate11changeTypes": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QQuickContainerPrivate": ["address"]
   }
 }

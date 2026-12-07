@@ -44,6 +44,7 @@
     "ritual_get_16QHttpPartPrivate11readPointer": ["long long", "address"],
     "ritual_set_16QHttpPartPrivate11readPointer": [
       "nothing", "address", "long long"
-    ]
+    ],
+    "ritual_meta_type_QHttpPartPrivate": ["address"]
   }
 }

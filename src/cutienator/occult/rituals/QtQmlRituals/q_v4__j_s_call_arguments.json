@@ -21,6 +21,7 @@
     "ritual_set_3QV415JSCallArguments4args": [
       "nothing", "address", "address"
     ],
-    "ritual_get_3QV415JSCallArguments4argc": ["int", "address"]
+    "ritual_get_3QV415JSCallArguments4argc": ["int", "address"],
+    "ritual_meta_type_QV4_JSCallArguments": ["address"]
   }
 }

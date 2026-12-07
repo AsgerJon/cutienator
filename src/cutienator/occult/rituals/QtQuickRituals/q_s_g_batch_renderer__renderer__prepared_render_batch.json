@@ -22,6 +22,9 @@
     ],
     "ritual_ZN16QSGBatchRenderer8Renderer19PreparedRenderBatchD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QSGBatchRenderer_Renderer_PreparedRenderBatch": [
+      "address"
     ]
   }
 }

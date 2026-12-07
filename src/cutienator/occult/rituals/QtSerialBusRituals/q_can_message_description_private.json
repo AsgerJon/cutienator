@@ -45,6 +45,7 @@
     ],
     "ritual_set_29QCanMessageDescriptionPrivate14messageSignals": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QCanMessageDescriptionPrivate": ["address"]
   }
 }

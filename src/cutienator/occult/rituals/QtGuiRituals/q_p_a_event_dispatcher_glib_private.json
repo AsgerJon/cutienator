@@ -17,6 +17,9 @@
     ],
     "ritual_set_29QPAEventDispatcherGlibPrivate15userEventSource": [
       "nothing", "address", "address"
+    ],
+    "ritual_take_QPAEventDispatcherGlibPrivate": [
+      "bool", "address", "chars", "address"
     ]
   }
 }

@@ -53,6 +53,7 @@
     "ritual_get_22QQuickParticleDataHeap9m_lookups": ["address", "address"],
     "ritual_set_22QQuickParticleDataHeap9m_lookups": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickParticleDataHeap": ["address"]
   }
 }

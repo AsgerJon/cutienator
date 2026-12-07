@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..occult import Rituals
-from . import CuteMixin, MetaCute, WAIT
+from . import CuteMixin, CuteSpace, MetaCute
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Dict, Iterator, List, Optional, Tuple
@@ -54,7 +54,13 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     of an enum of Qt; or an object of a class of Qt, as 'QByteArray'.
     Anything else is refused with 'TypeError', on the line that hands it
     over.
-  - 'QMap[...]' with what Qt has no map of raises 'TypeError'.
+  - 'QMap[...]' with what is no side of a map, as '5' or a function,
+    raises 'TypeError' on that line. One of sides that each have a name,
+    whose specialization no file completed yet, is named on that line,
+    as a signature names it: the file that completes it may come later,
+    and a class of its keys or values may be made before that file is
+    brought in. It raises 'TypeError' where it is first used, a map made
+    of it or handed over, when Qt has no such map that cutienator knows.
   - A function of Qt that takes a map takes a dict of Python as well:
     the map of Qt is made from it, every key and value checked, and the
     call is refused when one does not fit.
@@ -67,10 +73,10 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     and so does 'value' here.
   - A map never waits for the class of its keys or values. 'QMap[int,
     QVariant]' is the class of that specialization from the line that names
-    it, also where QVariant is still a 'WAIT', and brings the file of
-    QVariant in itself the first time it needs it. So an empty dict
-    goes through a function that takes such a map whether or not the
-    program ever made a QVariant.
+    it, also where QVariant is still the placeholder 'WAIT' gives, and
+    brings the file of QVariant in itself the first time it needs it. So
+    an empty dict goes through a function that takes such a map whether
+    or not the program ever made a QVariant.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -84,14 +90,15 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     kept under: 'str' for text; for a number the name of its specialization,
     'int' for Python's 'int', 'qreal' for 'float', or the name Qt writes it
     by, as 'qsizetype' (see 'QList'); the name Qt has for a class or an enum,
-    with dots for '::', as 'QFont.Tag'; the name of a 'WAIT', as it
-    waits. None for what is no side of a map.
+    with dots for '::', as 'QFont.Tag'; the name a placeholder of 'WAIT'
+    stands for, as it waits. None for what is no side of a map.
     """
     if isinstance(side, str):
       from ..QtCore import QList
       return QList.__number_names__.get(side, None)
-    if isinstance(side, WAIT):
-      return side.getWaitingName()
+    waited = MetaCute.findPlaceholderName(side)
+    if waited is not None:
+      return waited
     if not isinstance(side, type):
       return None
     if side is str:
@@ -245,7 +252,9 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     A specialization a class body named before the class of its values was
     brought in knows only the name of that class. The file of the class
     is brought in here, and ends with 'createSpecialization', which completes
-    the specialization.
+    the specialization. A specialization completed while the class of its
+    keys or values was still waited for knows the placeholder of 'WAIT'
+    for it: the class is brought in here, and takes its place.
 
     Raises
     ------
@@ -268,6 +277,19 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     if kind.__value_class__ is None:
       infoSpec = """Qt has no '%s' that cutienator knows."""
       raise TypeError(infoSpec % kind.__name__)
+    #  A side completed while its class was still waited for holds the
+    #  placeholder 'WAIT' gave: the class takes its place once it is
+    #  made, and it is made here when it is not.
+    for side in ('__key_class__', '__value_class__'):
+      held = type.__getattribute__(kind, '__dict__').get(side, None)
+      waited = MetaCute.findPlaceholderName(held)
+      if waited is None:
+        continue
+      if MetaCute.findLateClass(held) is held:
+        CuteSpace._bringLateClass(waited)
+      late = MetaCute.findLateClass(held)
+      if late is not held:
+        type.__setattr__(kind, side, late)
     return kind
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -293,15 +315,16 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     pair : Any
       The keys and the values, each 'str' for text, 'int' or 'float'
       for Qt's 'int' and 'qreal', the name Qt writes another number by,
-      as 'qsizetype', a cute class or enum, or a 'WAIT' for one that is
-      not brought in yet. The class of the specialization is then given by
-      the names alone, and completed later.
+      as 'qsizetype', a cute class or enum, or the placeholder a 'WAIT'
+      gives for one that is not brought in yet. A specialization no file
+      completed yet is given by the names alone, and completed later.
 
     Raises
     ------
 
     TypeError
-      Qt has no such map that cutienator knows, or the class
+      A side is no side of a map, or a class of a side is another class
+      of the name of the one the specialization holds, or the class
       subscripted is the specialization already.
     """
     root = cls._getRoot()
@@ -312,22 +335,25 @@ class CuteMap(CuteMixin, metaclass=MetaCute):
     if not isinstance(pair, tuple) or len(pair) != 2:
       raise TypeError(infoSpec % (cls.__name__, pair))
     key, value = pair
-    late = isinstance(key, WAIT) or isinstance(value, WAIT)
+    late = any(
+        MetaCute.findPlaceholderName(side) is not None for side in pair)
     keyName = cls._findSideName(key)
     valueName = cls._findSideName(value)
     shown = '%s, %s' % (keyName or key, valueName or value)
     if keyName is None or valueName is None:
       raise TypeError(infoSpec % (cls.__name__, shown))
     kinds = cls._getSpecializations()
-    if (keyName, valueName) not in kinds and late:
+    if (keyName, valueName) not in kinds:
+      #  Named by the names alone: a class body naming it may run before
+      #  the file that completes it, also where the classes of its sides
+      #  are made, which 'WAIT' then gives. Where no file completes it,
+      #  its first use is refused; see '_getMadeSpecialization'.
       kinds[keyName, valueName] = cls._createNamedSpecialization(
           keyName, valueName)
-    try:
-      kind = kinds[keyName, valueName]
-    except KeyError:
-      raise TypeError(infoSpec % (cls.__name__, shown)) from None
+    kind = kinds[keyName, valueName]
     for side, held in ((key, kind.__key_class__),
                        (value, kind.__value_class__)):
+      held = MetaCute.findLateClass(held)
       if late or not isinstance(side, type) or held is None:
         continue
       if side not in (int, float, bool, str) and held is not side:

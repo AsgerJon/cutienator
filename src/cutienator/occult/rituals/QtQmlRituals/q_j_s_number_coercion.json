@@ -26,6 +26,7 @@
     "ritual_get_17QJSNumberCoercion1d": ["unsigned long long", "address"],
     "ritual_set_17QJSNumberCoercion1d": [
       "nothing", "address", "unsigned long long"
-    ]
+    ],
+    "ritual_meta_type_QJSNumberCoercion": ["address"]
   }
 }

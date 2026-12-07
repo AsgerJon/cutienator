@@ -97,6 +97,9 @@ class QQmlSorterCompositor(QQmlSorterBase):
   - Each name of Qt's QQmlSorterCompositor that has no cute function yet,
     '__init__', 'sortersListProperty', holds a function that raises
     'NotImplementedError', and its docstring says why.
+  - Qt's QQmlSorterCompositor has static functions beside functions of the
+    object at 'append', 'count', 'at', 'clear'. Through an object, as in C++,
+    a call only a static function takes is handed to it, through the class.
   """
 
   #  The enums Qt writes inside QQmlSorterCompositor, each a class in here as
@@ -380,6 +383,20 @@ class QQmlSorterCompositor(QQmlSorterBase):
         sorterComp, CuteMixin._addressOf(sorter),
     )
 
+  @overload(int, QQmlSorterBase)
+  @overload(int, NoneType)
+  @overload(NoneType, QQmlSorterBase)
+  @overload(NoneType, NoneType)
+  def append(self, *args: object, **kwargs: object) -> None:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QQmlSorterCompositor.append(...)',
+    which calls Qt's 'static void
+    QQmlSorterCompositor::append(QQmlListProperty<QQmlSorterBase>
+    *sorterComp, QQmlSorterBase *sorter)'.
+    """
+    return QQmlSorterCompositor.append(*args, **kwargs)
+
   @overload()
   def count(self) -> int:
     """
@@ -417,6 +434,18 @@ class QQmlSorterCompositor(QQmlSorterBase):
         'rterBaseE',
         sorterComp,
     )
+
+  @overload(int)
+  @overload(NoneType)
+  def count(self, *args: object, **kwargs: object) -> int:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QQmlSorterCompositor.count(...)',
+    which calls Qt's 'static qsizetype
+    QQmlSorterCompositor::count(QQmlListProperty<QQmlSorterBase>
+    *sorterComp)'.
+    """
+    return QQmlSorterCompositor.count(*args, **kwargs)
 
   @overload(int)
   def at(self, index: int) -> Optional[QQmlSorterBase]:
@@ -484,6 +513,18 @@ class QQmlSorterCompositor(QQmlSorterBase):
     )
     return QQmlSorterBase._cuteAt(address)
 
+  @overload(int, int)
+  @overload(NoneType, int)
+  def at(self, *args: object, **kwargs: object) -> Optional[QQmlSorterBase]:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QQmlSorterCompositor.at(...)', which
+    calls Qt's 'static QQmlSorterBase
+    *QQmlSorterCompositor::at(QQmlListProperty<QQmlSorterBase> *sorterComp,
+    qsizetype index)'.
+    """
+    return QQmlSorterCompositor.at(*args, **kwargs)
+
   @overload()
   def clear(self) -> None:
     """
@@ -521,6 +562,18 @@ class QQmlSorterCompositor(QQmlSorterBase):
         'rterBaseE',
         sorterComp,
     )
+
+  @overload(int)
+  @overload(NoneType)
+  def clear(self, *args: object, **kwargs: object) -> None:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QQmlSorterCompositor.clear(...)',
+    which calls Qt's 'static void
+    QQmlSorterCompositor::clear(QQmlListProperty<QQmlSorterBase>
+    *sorterComp)'.
+    """
+    return QQmlSorterCompositor.clear(*args, **kwargs)
 
   def updateSorters(self) -> None:
     """

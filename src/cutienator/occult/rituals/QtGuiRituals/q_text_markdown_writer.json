@@ -80,6 +80,7 @@
     ],
     "ritual_set_19QTextMarkdownWriter17m_fencedCodeBlock": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QTextMarkdownWriter": ["address"]
   }
 }

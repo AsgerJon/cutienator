@@ -19,6 +19,7 @@
     "ritual_get_14QUnicodeTables14CaseConversion4diff": ["short", "address"],
     "ritual_set_14QUnicodeTables14CaseConversion4diff": [
       "nothing", "address", "short"
-    ]
+    ],
+    "ritual_meta_type_QUnicodeTables_CaseConversion": ["address"]
   }
 }

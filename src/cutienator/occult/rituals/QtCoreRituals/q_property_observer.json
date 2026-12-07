@@ -35,6 +35,7 @@
     ],
     "ritual_ZN17QPropertyObserver9setSourceI9QPropertyI8QVariantELb1EEvRKT_": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QPropertyObserver": ["address"]
   }
 }

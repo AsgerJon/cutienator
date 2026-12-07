@@ -22,6 +22,7 @@
     ],
     "ritual_drop_Qt3DCore_QAspectJobProviderInterface__std_vector_Qt3DCore_QAspectJobPtr": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DCore_QAspectJobProviderInterface": ["address"]
   }
 }

@@ -38,6 +38,8 @@
     "ritual_ZN11QGraphsLine6detachEv": ["nothing", "address"],
     "ritual_ZNK11QGraphsLinecv8QVariantEv": ["address", "address"],
     "ritual_ZeqRK11QGraphsLineS1_": ["bool", "address", "address"],
-    "ritual_ZneRK11QGraphsLineS1_": ["bool", "address", "address"]
+    "ritual_ZneRK11QGraphsLineS1_": ["bool", "address", "address"],
+    "ritual_meta_type_QGraphsLine": ["address"],
+    "ritual_method_list_QGraphsLine": ["address"]
   }
 }

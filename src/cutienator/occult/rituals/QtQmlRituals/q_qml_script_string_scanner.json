@@ -16,6 +16,7 @@
     ],
     "ritual_get_23QQmlScriptStringScanner14propertyCaches": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlScriptStringScanner": ["address"]
   }
 }

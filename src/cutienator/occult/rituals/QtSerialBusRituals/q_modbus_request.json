@@ -16,6 +16,7 @@
       "nothing", "int", "address"
     ],
     "ritual_take_QModbusRequest": ["bool", "address", "chars", "address"],
-    "ritual_ZN14QModbusRequestC1ERKS_": ["address", "address"]
+    "ritual_ZN14QModbusRequestC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QModbusRequest": ["address"]
   }
 }

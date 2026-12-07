@@ -29,6 +29,7 @@
     ],
     "ritual_set_36QGeoTiledMappingManagerEnginePrivate8fetcher_": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QGeoTiledMappingManagerEnginePrivate": ["address"]
   }
 }

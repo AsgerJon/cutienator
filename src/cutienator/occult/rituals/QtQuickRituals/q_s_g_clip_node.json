@@ -26,6 +26,7 @@
     "ritual_get_11QSGClipNode11m_clip_rect": ["address", "address"],
     "ritual_set_11QSGClipNode11m_clip_rect": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSGClipNode": ["address"]
   }
 }

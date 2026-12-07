@@ -22,6 +22,9 @@
     ],
     "ritual_ZN34QQmlReusableDelegateModelItemsPool8PoolItemD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QQmlReusableDelegateModelItemsPool_PoolItem": [
+      "address"
     ]
   }
 }

@@ -23,6 +23,7 @@
     "ritual_get_11QDirPrivate9FileCache8metaData": ["address", "address"],
     "ritual_set_11QDirPrivate9FileCache8metaData": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QDirPrivate_FileCache": ["address"]
   }
 }

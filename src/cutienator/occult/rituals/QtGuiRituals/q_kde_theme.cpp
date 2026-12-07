@@ -583,3 +583,19 @@ QPlatformSystemTrayIcon *ritual_own_ZNK9QKdeTheme28createPlatformSystemTrayIconE
 #endif  // QT_CONFIG(dbus) && QT_CONFIG(systemtrayicon)
 
 #endif  // defined(Q_OS_UNIX) && QT_CONFIG(settings) && QT_CONFIG(dbus) && (QT_CONFIG(xcb) || QT_CONFIG(wayland))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if defined(Q_OS_UNIX) && QT_CONFIG(settings) && QT_CONFIG(dbus) && (QT_CONFIG(xcb) || QT_CONFIG(wayland))
+
+//  the QMetaType of QKdeTheme, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QKdeTheme() {
+  return new QMetaType(QMetaType::fromType<QKdeTheme>());
+}
+
+#endif  // defined(Q_OS_UNIX) && QT_CONFIG(settings) && QT_CONFIG(dbus) && (QT_CONFIG(xcb) || QT_CONFIG(wayland))

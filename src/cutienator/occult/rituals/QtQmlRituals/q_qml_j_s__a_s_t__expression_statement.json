@@ -40,6 +40,7 @@
     ],
     "ritual_set_6QQmlJS3AST19ExpressionStatement14semicolonToken": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlJS_AST_ExpressionStatement": ["address"]
   }
 }

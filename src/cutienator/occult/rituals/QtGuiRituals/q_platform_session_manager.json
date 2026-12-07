@@ -125,6 +125,7 @@
     ],
     "ritual_own_ZN23QPlatformSessionManager18setManagerPropertyERK7QStringRK5QListIS0_E": [
       "nothing", "address", "text", "address"
-    ]
+    ],
+    "ritual_meta_type_QPlatformSessionManager": ["address"]
   }
 }

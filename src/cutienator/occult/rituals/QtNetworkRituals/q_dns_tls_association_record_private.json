@@ -33,6 +33,7 @@
     ],
     "ritual_set_31QDnsTlsAssociationRecordPrivate5value": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QDnsTlsAssociationRecordPrivate": ["address"]
   }
 }

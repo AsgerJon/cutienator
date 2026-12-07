@@ -17,6 +17,7 @@
     ],
     "ritual_set_23QPressureReadingPrivate11temperature": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_meta_type_QPressureReadingPrivate": ["address"]
   }
 }

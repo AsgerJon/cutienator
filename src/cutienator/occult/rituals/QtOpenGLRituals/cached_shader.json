@@ -16,6 +16,7 @@
       "bool", "address", "address", "address"
     ],
     "ritual_ZN12CachedShaderD1Ev": ["nothing", "address"],
-    "ritual_ZN12CachedShaderC1ERKS_": ["address", "address"]
+    "ritual_ZN12CachedShaderC1ERKS_": ["address", "address"],
+    "ritual_meta_type_CachedShader": ["address"]
   }
 }

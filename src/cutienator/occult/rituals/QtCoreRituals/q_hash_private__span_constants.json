@@ -6,6 +6,7 @@
   "sigils": {
     "ritual_ZN12QHashPrivate13SpanConstantsD1Ev": ["nothing", "address"],
     "ritual_ZN12QHashPrivate13SpanConstantsC1Ev": ["address"],
-    "ritual_ZN12QHashPrivate13SpanConstantsC1ERKS0_": ["address", "address"]
+    "ritual_ZN12QHashPrivate13SpanConstantsC1ERKS0_": ["address", "address"],
+    "ritual_meta_type_QHashPrivate_SpanConstants": ["address"]
   }
 }

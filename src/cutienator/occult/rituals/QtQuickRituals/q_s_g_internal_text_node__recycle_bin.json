@@ -33,6 +33,7 @@
     ],
     "ritual_set_19QSGInternalTextNode10RecycleBin14unusedTextures": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSGInternalTextNode_RecycleBin": ["address"]
   }
 }

@@ -12,6 +12,7 @@
     "ritual_get_20QVectorPathConverter8pathData": ["address", "address"],
     "ritual_set_20QVectorPathConverter8pathData": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QVectorPathConverter": ["address"]
   }
 }

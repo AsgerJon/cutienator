@@ -29,6 +29,7 @@
     "ritual_get_12QRhiViewport10m_minDepth": ["float", "address"],
     "ritual_set_12QRhiViewport10m_minDepth": ["nothing", "address", "float"],
     "ritual_get_12QRhiViewport10m_maxDepth": ["float", "address"],
-    "ritual_set_12QRhiViewport10m_maxDepth": ["nothing", "address", "float"]
+    "ritual_set_12QRhiViewport10m_maxDepth": ["nothing", "address", "float"],
+    "ritual_meta_type_QRhiViewport": ["address"]
   }
 }

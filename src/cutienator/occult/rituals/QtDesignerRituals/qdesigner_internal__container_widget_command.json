@@ -43,6 +43,7 @@
     ],
     "ritual_set_18qdesigner_internal22ContainerWidgetCommand8m_widget": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_qdesigner_internal_ContainerWidgetCommand": ["address"]
   }
 }

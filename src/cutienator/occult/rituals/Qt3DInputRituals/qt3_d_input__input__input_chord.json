@@ -63,6 +63,7 @@
     ],
     "ritual_set_9Qt3DInput5Input10InputChord11m_startTime": [
       "nothing", "address", "long long"
-    ]
+    ],
+    "ritual_meta_type_Qt3DInput_Input_InputChord": ["address"]
   }
 }

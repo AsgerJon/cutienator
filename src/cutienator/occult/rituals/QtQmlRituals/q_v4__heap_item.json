@@ -27,6 +27,7 @@
       "address", "address"
     ],
     "ritual_ZN3QV48HeapItemC1Ev": ["address"],
-    "ritual_ZN3QV48HeapItemC1ERKS0_": ["address", "address"]
+    "ritual_ZN3QV48HeapItemC1ERKS0_": ["address", "address"],
+    "ritual_meta_type_QV4_HeapItem": ["address"]
   }
 }

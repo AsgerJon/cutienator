@@ -62,6 +62,7 @@
     ],
     "ritual_set_14QQmlTypeLoader4Blob13PendingImport7version": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlTypeLoader_Blob_PendingImport": ["address"]
   }
 }

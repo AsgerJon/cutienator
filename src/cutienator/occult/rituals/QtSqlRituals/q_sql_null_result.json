@@ -80,6 +80,7 @@
     ],
     "ritual_own_ZN14QSqlNullResult9bindValueERK7QStringRK8QVariant6QFlagsIN4QSql13ParamTypeFlagEE": [
       "nothing", "address", "text", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QSqlNullResult": ["address"]
   }
 }

@@ -47,6 +47,7 @@
     "ritual_get_10QRhiBuffer7m_usage": ["int", "address"],
     "ritual_set_10QRhiBuffer7m_usage": ["nothing", "address", "int"],
     "ritual_get_10QRhiBuffer6m_size": ["unsigned int", "address"],
-    "ritual_set_10QRhiBuffer6m_size": ["nothing", "address", "unsigned int"]
+    "ritual_set_10QRhiBuffer6m_size": ["nothing", "address", "unsigned int"],
+    "ritual_meta_type_QRhiBuffer": ["address"]
   }
 }

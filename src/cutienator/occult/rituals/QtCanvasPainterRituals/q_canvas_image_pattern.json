@@ -76,6 +76,7 @@
     "ritual_Zls6QDebugRK19QCanvasImagePattern": [
       "address", "address", "address"
     ],
-    "ritual_ZN19QCanvasImagePattern6detachEv": ["nothing", "address"]
+    "ritual_ZN19QCanvasImagePattern6detachEv": ["nothing", "address"],
+    "ritual_meta_type_QCanvasImagePattern": ["address"]
   }
 }

@@ -56,6 +56,7 @@
     ],
     "ritual_ZN9QtPrivate23QIOOperationDataStorageC1ERKS0_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QtPrivate_QIOOperationDataStorage": ["address"]
   }
 }

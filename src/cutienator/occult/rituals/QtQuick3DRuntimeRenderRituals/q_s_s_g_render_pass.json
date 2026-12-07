@@ -15,6 +15,7 @@
     "ritual_ZNK14QSSGRenderPass8passTypeEv": ["int", "address"],
     "ritual_ZN14QSSGRenderPass13resetForFrameEv": ["nothing", "address"],
     "ritual_take_QSSGRenderPass": ["bool", "address", "chars", "address"],
-    "ritual_ZN14QSSGRenderPassC1Ev": ["address"]
+    "ritual_ZN14QSSGRenderPassC1Ev": ["address"],
+    "ritual_meta_type_QSSGRenderPass": ["address"]
   }
 }

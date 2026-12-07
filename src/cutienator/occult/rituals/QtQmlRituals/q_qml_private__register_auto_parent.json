@@ -20,6 +20,7 @@
     ],
     "ritual_set_11QQmlPrivate18RegisterAutoParent8function": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlPrivate_RegisterAutoParent": ["address"]
   }
 }

@@ -35,6 +35,7 @@
     ],
     "ritual_set_24QLowEnergyServicePrivate8CharData5value": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QLowEnergyServicePrivate_CharData": ["address"]
   }
 }

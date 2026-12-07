@@ -83,6 +83,7 @@
     ],
     "ritual_set_35QMqttServerConnectionPropertiesData27sharedSubscriptionSupported": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QMqttServerConnectionPropertiesData": ["address"]
   }
 }

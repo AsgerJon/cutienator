@@ -20,6 +20,7 @@
     ],
     "ritual_set_21QQuick3DObjectPrivate13ConnectionKey7context": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuick3DObjectPrivate_ConnectionKey": ["address"]
   }
 }

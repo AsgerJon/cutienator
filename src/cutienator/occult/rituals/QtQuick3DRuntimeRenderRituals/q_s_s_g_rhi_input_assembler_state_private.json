@@ -17,6 +17,7 @@
     "ritual_ZN33QSSGRhiInputAssemblerStatePrivateC1Ev": ["address"],
     "ritual_ZN33QSSGRhiInputAssemblerStatePrivateC1ERKS_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGRhiInputAssemblerStatePrivate": ["address"]
   }
 }

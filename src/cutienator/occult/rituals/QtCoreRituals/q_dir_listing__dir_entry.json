@@ -53,6 +53,7 @@
     "ritual_get_11QDirListing8DirEntry10dirListPtr": ["address", "address"],
     "ritual_set_11QDirListing8DirEntry10dirListPtr": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QDirListing_DirEntry": ["address"]
   }
 }

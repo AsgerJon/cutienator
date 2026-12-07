@@ -14,6 +14,7 @@
     ],
     "ritual_take_QQuickItemViewTransitionChangeListener": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickItemViewTransitionChangeListener": ["address"]
   }
 }

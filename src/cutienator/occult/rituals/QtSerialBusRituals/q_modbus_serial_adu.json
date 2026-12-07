@@ -43,6 +43,7 @@
     "ritual_get_16QModbusSerialAdu9m_rawData": ["address", "address"],
     "ritual_set_16QModbusSerialAdu9m_rawData": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QModbusSerialAdu": ["address"]
   }
 }

@@ -141,3 +141,31 @@ void ritual_list_drop_QWindowSystemInterfacePrivate__WindowSystemEvent_ptr(
     QList<QWindowSystemInterfacePrivate::WindowSystemEvent *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QWindowSystemInterfacePrivate::WindowSystemEvent, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QWindowSystemInterfacePrivate_WindowSystemEvent() {
+  return new QMetaType(QMetaType::fromType<QWindowSystemInterfacePrivate::WindowSystemEvent>());
+}
+
+//  the QMetaType of QList<QWindowSystemInterfacePrivate::WindowSystemEvent
+//      *>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QWindowSystemInterfacePrivate__WindowSystemEvent_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QWindowSystemInterfacePrivate::WindowSystemEvent *>>());
+}
+
+//  the QMetaSequence of
+//      QList<QWindowSystemInterfacePrivate::WindowSystemEvent *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QWindowSystemInterfacePrivate__WindowSystemEvent_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QWindowSystemInterfacePrivate::WindowSystemEvent *>>());
+}

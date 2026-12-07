@@ -1182,10 +1182,10 @@ class QSoundEffectPrivateSynchronous(QIODevice, QSoundEffectPrivate):
     """
     #  qint64 QSoundEffectPrivateSynchronous::writeData(const char *data,
     #      qint64 len)
-    return self.uglySide.call(
-        'ritual_ZN30QSoundEffectPrivateSynchronous9writeDataEPKcx',
-        data, len(data),
-    )
+    ritual = 'ritual_ZN30QSoundEffectPrivateSynchronous9writeDataEPKcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN30QSoundEffectPrivateSynchronous9writeDataEPKcx'
+    return self.uglySide.call(ritual, data, len(data))
 
   def updateAudioOutput(self) -> bool:
     """

@@ -63,6 +63,13 @@
     ],
     "ritual_list_drop_QQuick3DParticleLineParticle__LineData": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QQuick3DParticleLineParticle_LineData": ["address"],
+    "ritual_list_meta_type_QQuick3DParticleLineParticle__LineData": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QQuick3DParticleLineParticle__LineData": [
+      "address"
     ]
   }
 }

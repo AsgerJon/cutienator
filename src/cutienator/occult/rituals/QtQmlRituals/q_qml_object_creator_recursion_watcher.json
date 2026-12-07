@@ -16,6 +16,7 @@
     ],
     "ritual_ZN33QQmlObjectCreatorRecursionWatcherC1ERKS_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlObjectCreatorRecursionWatcher": ["address"]
   }
 }

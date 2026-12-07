@@ -16,6 +16,10 @@
     ],
     "ritual_set_32QPhysicsCommandApplyCentralForce5force": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QPhysicsCommandApplyCentralForce": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QPhysicsCommandApplyCentralForce": ["address"]
   }
 }

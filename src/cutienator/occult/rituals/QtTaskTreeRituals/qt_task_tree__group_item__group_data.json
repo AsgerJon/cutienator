@@ -29,6 +29,7 @@
     ],
     "ritual_set_10QtTaskTree9GroupItem9GroupData14m_groupHandler": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QtTaskTree_GroupItem_GroupData": ["address"]
   }
 }

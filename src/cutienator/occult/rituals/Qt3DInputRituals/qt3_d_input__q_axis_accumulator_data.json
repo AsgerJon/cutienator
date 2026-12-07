@@ -25,6 +25,7 @@
     "ritual_get_9Qt3DInput20QAxisAccumulatorData5scale": ["float", "address"],
     "ritual_set_9Qt3DInput20QAxisAccumulatorData5scale": [
       "nothing", "address", "float"
-    ]
+    ],
+    "ritual_meta_type_Qt3DInput_QAxisAccumulatorData": ["address"]
   }
 }

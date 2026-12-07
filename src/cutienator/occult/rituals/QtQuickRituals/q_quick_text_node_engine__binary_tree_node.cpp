@@ -551,3 +551,30 @@ void ritual_list_drop_QQuickTextNodeEngine__BinaryTreeNode(
     QList<QQuickTextNodeEngine::BinaryTreeNode> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QQuickTextNodeEngine::BinaryTreeNode, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQuickTextNodeEngine_BinaryTreeNode() {
+  return new QMetaType(QMetaType::fromType<QQuickTextNodeEngine::BinaryTreeNode>());
+}
+
+//  the QMetaType of QList<QQuickTextNodeEngine::BinaryTreeNode>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QQuickTextNodeEngine__BinaryTreeNode() {
+  return new QMetaType(QMetaType::fromType<QList<QQuickTextNodeEngine::BinaryTreeNode>>());
+}
+
+//  the QMetaSequence of QList<QQuickTextNodeEngine::BinaryTreeNode>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QQuickTextNodeEngine__BinaryTreeNode() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QQuickTextNodeEngine::BinaryTreeNode>>());
+}

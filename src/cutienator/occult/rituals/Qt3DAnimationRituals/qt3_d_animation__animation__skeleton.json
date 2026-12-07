@@ -56,6 +56,7 @@
     ],
     "ritual_set_13Qt3DAnimation9Animation8Skeleton17m_jointLocalPoses": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DAnimation_Animation_Skeleton": ["address"]
   }
 }

@@ -239,6 +239,7 @@
     ],
     "ritual_own_ZN29QSGBasicInternalRectangleNode16setGradientStopsERK5QListISt4pairId6QColorEE": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSGBasicInternalRectangleNode": ["address"]
   }
 }

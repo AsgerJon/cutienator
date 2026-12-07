@@ -85,6 +85,9 @@
     ],
     "ritual_cute_texture_data_update_set_data": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_QTextureDataUpdate": ["address"],
+    "ritual_list_meta_type_Qt3DRender__QTextureDataUpdate": ["address"],
+    "ritual_list_meta_sequence_Qt3DRender__QTextureDataUpdate": ["address"]
   }
 }

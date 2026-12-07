@@ -15,6 +15,9 @@
     ],
     "ritual_ZN9QtPrivate16QCheckedIntegers18AssertReportPolicyC1ERKS1_": [
       "address", "address"
+    ],
+    "ritual_meta_type_QtPrivate_QCheckedIntegers_AssertReportPolicy": [
+      "address"
     ]
   }
 }

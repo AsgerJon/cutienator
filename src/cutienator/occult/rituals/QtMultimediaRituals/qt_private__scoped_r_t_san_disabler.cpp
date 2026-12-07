@@ -24,3 +24,20 @@ void ritual_ZN9QtPrivate19ScopedRTSanDisablerD1Ev(
 }
 
 #endif  // !(defined(__has_feature) && __has_feature(realtime_sanitizer))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if !(defined(__has_feature) && __has_feature(realtime_sanitizer))
+
+//  the QMetaType of QtPrivate::ScopedRTSanDisabler, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QtPrivate_ScopedRTSanDisabler() {
+  return new QMetaType(QMetaType::fromType<QtPrivate::ScopedRTSanDisabler>());
+}
+
+#endif  // !(defined(__has_feature) && __has_feature(realtime_sanitizer))

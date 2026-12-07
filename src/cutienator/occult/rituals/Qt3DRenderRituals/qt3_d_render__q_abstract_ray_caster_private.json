@@ -89,6 +89,7 @@
     ],
     "ritual_own_ZN10Qt3DRender25QAbstractRayCasterPrivate12dispatchHitsERK5QListINS_13QRayCasterHitEE": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_QAbstractRayCasterPrivate": ["address"]
   }
 }

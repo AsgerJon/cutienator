@@ -225,6 +225,9 @@
     "ritual_list_at_QTextHtmlParserNode_ptr": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QTextHtmlParserNode_ptr": ["nothing", "address"]
+    "ritual_list_drop_QTextHtmlParserNode_ptr": ["nothing", "address"],
+    "ritual_meta_type_QTextHtmlParserNode": ["address"],
+    "ritual_list_meta_type_QTextHtmlParserNode_ptr": ["address"],
+    "ritual_list_meta_sequence_QTextHtmlParserNode_ptr": ["address"]
   }
 }

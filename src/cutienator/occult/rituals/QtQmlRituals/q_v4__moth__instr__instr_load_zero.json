@@ -9,6 +9,7 @@
     "ritual_ZN3QV44Moth5Instr14instr_LoadZeroC1Ev": ["address"],
     "ritual_ZN3QV44Moth5Instr14instr_LoadZeroC1ERKS2_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_Moth_Instr_instr_LoadZero": ["address"]
   }
 }

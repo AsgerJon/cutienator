@@ -26,6 +26,7 @@
     "ritual_get_11QTextEngine14ItemDecoration3pen": ["address", "address"],
     "ritual_set_11QTextEngine14ItemDecoration3pen": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QTextEngine_ItemDecoration": ["address"]
   }
 }

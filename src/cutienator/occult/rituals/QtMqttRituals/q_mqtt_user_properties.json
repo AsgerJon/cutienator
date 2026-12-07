@@ -6,6 +6,7 @@
   "sigils": {
     "ritual_ZN19QMqttUserPropertiesD1Ev": ["nothing", "address"],
     "ritual_ZN19QMqttUserPropertiesC1Ev": ["address"],
-    "ritual_ZN19QMqttUserPropertiesC1ERKS_": ["address", "address"]
+    "ritual_ZN19QMqttUserPropertiesC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QMqttUserProperties": ["address"]
   }
 }

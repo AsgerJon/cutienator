@@ -15,6 +15,7 @@
     "ritual_get_16evt_cmd_complete6opcode": ["unsigned short", "address"],
     "ritual_set_16evt_cmd_complete6opcode": [
       "nothing", "address", "unsigned short"
-    ]
+    ],
+    "ritual_meta_type_evt_cmd_complete": ["address"]
   }
 }

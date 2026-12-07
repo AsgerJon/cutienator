@@ -28,6 +28,7 @@
     "ritual_get_22QGeoMapPolygonGeometry13assumeSimple_": ["bool", "address"],
     "ritual_set_22QGeoMapPolygonGeometry13assumeSimple_": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QGeoMapPolygonGeometry": ["address"]
   }
 }

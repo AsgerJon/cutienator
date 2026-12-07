@@ -11,6 +11,7 @@
     "ritual_ZN3QV44Heap32QQmlValueTypeWrapperOffsetStructC1Ev": ["address"],
     "ritual_ZN3QV44Heap32QQmlValueTypeWrapperOffsetStructC1ERKS1_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_Heap_QQmlValueTypeWrapperOffsetStruct": ["address"]
   }
 }

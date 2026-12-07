@@ -14,6 +14,7 @@
     ],
     "ritual_ZNK18qdesigner_internal22QDesignerIntrospection24metaObjectForQMetaObjectEPK11QMetaObject": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_qdesigner_internal_QDesignerIntrospection": ["address"]
   }
 }

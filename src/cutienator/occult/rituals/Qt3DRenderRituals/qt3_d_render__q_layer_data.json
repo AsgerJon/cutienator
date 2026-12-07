@@ -11,6 +11,7 @@
     "ritual_get_10Qt3DRender10QLayerData11m_recursive": ["bool", "address"],
     "ritual_set_10Qt3DRender10QLayerData11m_recursive": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_QLayerData": ["address"]
   }
 }

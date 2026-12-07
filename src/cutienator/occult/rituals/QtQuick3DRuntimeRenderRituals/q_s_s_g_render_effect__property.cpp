@@ -172,3 +172,30 @@ void ritual_list_drop_QSSGRenderEffect__Property(
     QList<QSSGRenderEffect::Property> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QSSGRenderEffect::Property, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSSGRenderEffect_Property() {
+  return new QMetaType(QMetaType::fromType<QSSGRenderEffect::Property>());
+}
+
+//  the QMetaType of QList<QSSGRenderEffect::Property>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QSSGRenderEffect__Property() {
+  return new QMetaType(QMetaType::fromType<QList<QSSGRenderEffect::Property>>());
+}
+
+//  the QMetaSequence of QList<QSSGRenderEffect::Property>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QSSGRenderEffect__Property() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QSSGRenderEffect::Property>>());
+}

@@ -5,6 +5,7 @@
   ],
   "sigils": {
     "ritual_ZN16QDebugStateSaverC1ER6QDebug": ["address", "address"],
-    "ritual_ZN16QDebugStateSaverD1Ev": ["nothing", "address"]
+    "ritual_ZN16QDebugStateSaverD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QDebugStateSaver": ["address"]
   }
 }

@@ -17,6 +17,7 @@
       "nothing", "address", "address"
     ],
     "ritual_ZNK26QPlaceProposedSearchResult6d_funcEv": ["address", "address"],
-    "ritual_ZN26QPlaceProposedSearchResultC1ERKS_": ["address", "address"]
+    "ritual_ZN26QPlaceProposedSearchResultC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QPlaceProposedSearchResult": ["address"]
   }
 }

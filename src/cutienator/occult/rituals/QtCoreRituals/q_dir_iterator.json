@@ -23,6 +23,7 @@
     "ritual_ZNK12QDirIterator8fileNameEv": ["text", "address"],
     "ritual_ZNK12QDirIterator8filePathEv": ["text", "address"],
     "ritual_ZNK12QDirIterator8fileInfoEv": ["address", "address"],
-    "ritual_ZNK12QDirIterator4pathEv": ["text", "address"]
+    "ritual_ZNK12QDirIterator4pathEv": ["text", "address"],
+    "ritual_meta_type_QDirIterator": ["address"]
   }
 }

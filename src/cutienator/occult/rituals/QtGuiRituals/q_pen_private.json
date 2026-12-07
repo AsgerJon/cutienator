@@ -31,6 +31,7 @@
     "ritual_get_11QPenPrivate8cosmetic": ["unsigned int", "address"],
     "ritual_set_11QPenPrivate8cosmetic": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QPenPrivate": ["address"]
   }
 }

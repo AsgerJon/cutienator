@@ -296,3 +296,15 @@ QJsonArray *ritual_ZN3QV410JsonObject11toJsonArrayEPKNS_6ObjectER4QSetINS_10Obje
     QV4::JsonObject::V4ObjectSet *visitedObjects) {
   return new QJsonArray(QV4::JsonObject::toJsonArray(o, *visitedObjects));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QV4::JsonObject, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QV4_JsonObject() {
+  return new QMetaType(QMetaType::fromType<QV4::JsonObject>());
+}

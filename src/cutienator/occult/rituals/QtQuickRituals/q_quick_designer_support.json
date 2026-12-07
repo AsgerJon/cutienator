@@ -98,6 +98,7 @@
     ],
     "ritual_set_21QQuickDesignerSupport17m_itemTextureHash": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickDesignerSupport": ["address"]
   }
 }

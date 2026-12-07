@@ -26,6 +26,7 @@
 #    include <QtNetwork/qsslconfiguration.h>
 #endif
 #include <QtNetwork/private/qdecompresshelper_p.h>
+#include <cstring>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -676,13 +677,54 @@ inline void QHttpNetworkReplyPrivate::removeAutoDecompressHeader()
         parser.removeHeaderField(name);
     }
 }
+
+//  from src/network/access/qhttpnetworkheader.cpp, line 68, as _ZNK25QHttpNetworkHeaderPrivateeqERKS_
+inline bool QHttpNetworkHeaderPrivate::operator==(const QHttpNetworkHeaderPrivate &other) const
+{
+   return (url == other.url);
+}
 //  -----------------------------------------------------------------------
+
+//  A QHttpNetworkReplyPrivate that Python can take functions over in. Every QHttpNetworkReplyPrivate
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQHttpNetworkReplyPrivateCall0)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+class CuteQHttpNetworkReplyPrivate : public QHttpNetworkReplyPrivate {
+public:
+  using QHttpNetworkReplyPrivate::QHttpNetworkReplyPrivate;
+  void *taken[1] = {};
+
+  bool take(const char *key, void *call) {
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[0] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+    return false;
+  }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQHttpNetworkReplyPrivateCall0 cuteCall = reinterpret_cast<CuteQHttpNetworkReplyPrivateCall0>(taken[0]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+};
 
 //  QHttpNetworkReplyPrivate::QHttpNetworkReplyPrivate(const QUrl &newUrl)
 extern "C" Q_DECL_EXPORT
 QHttpNetworkReplyPrivate *ritual_ZN24QHttpNetworkReplyPrivateC1ERK4QUrl(
     const QUrl *newUrl) {
-  return new QHttpNetworkReplyPrivate(*newUrl);
+  return new CuteQHttpNetworkReplyPrivate(*newUrl);
 }
 
 //  QHttpNetworkReplyPrivate::~QHttpNetworkReplyPrivate()
@@ -1346,6 +1388,35 @@ void ritual_set_24QHttpNetworkReplyPrivate17connectionChannel(
     QHttpNetworkReplyPrivate *self,
     QHttpNetworkConnectionChannel *value) {
   self->connectionChannel = QPointer<QHttpNetworkConnectionChannel>(value);
+}
+
+#endif  // QT_CONFIG(http)
+#endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(http)
+#if QT_CONFIG(http)
+
+//  a Python function taken by a CuteQHttpNetworkReplyPrivate, for the
+//      function named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QHttpNetworkReplyPrivate(
+    QHttpNetworkReplyPrivate *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQHttpNetworkReplyPrivate *>(self)->take(key, call);
+}
+
+//  the QMetaType of QHttpNetworkReplyPrivate, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QHttpNetworkReplyPrivate() {
+  return new QMetaType(QMetaType::fromType<QHttpNetworkReplyPrivate>());
 }
 
 #endif  // QT_CONFIG(http)

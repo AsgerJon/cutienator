@@ -20,6 +20,7 @@
     "ritual_get_16QPlaceHolderItem12topLevelRect": ["address", "address"],
     "ritual_set_16QPlaceHolderItem12topLevelRect": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QPlaceHolderItem": ["address"]
   }
 }

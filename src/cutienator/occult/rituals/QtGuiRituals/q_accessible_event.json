@@ -28,6 +28,7 @@
     "ritual_get_16QAccessibleEvent8m_object": ["address", "address"],
     "ritual_set_16QAccessibleEvent8m_object": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QAccessibleEvent": ["address"]
   }
 }

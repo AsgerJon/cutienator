@@ -53,6 +53,7 @@
     "ritual_get_11QFontEngine10Properties9lineWidth": ["address", "address"],
     "ritual_set_11QFontEngine10Properties9lineWidth": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QFontEngine_Properties": ["address"]
   }
 }

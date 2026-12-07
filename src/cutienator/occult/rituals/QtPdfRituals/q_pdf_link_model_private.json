@@ -29,6 +29,7 @@
       "nothing", "address", "address"
     ],
     "ritual_get_20QPdfLinkModelPrivate4page": ["int", "address"],
-    "ritual_set_20QPdfLinkModelPrivate4page": ["nothing", "address", "int"]
+    "ritual_set_20QPdfLinkModelPrivate4page": ["nothing", "address", "int"],
+    "ritual_meta_type_QPdfLinkModelPrivate": ["address"]
   }
 }

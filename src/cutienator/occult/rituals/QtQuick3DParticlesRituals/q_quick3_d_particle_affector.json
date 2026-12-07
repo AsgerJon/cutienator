@@ -158,6 +158,14 @@
     ],
     "ritual_map_drop_QMap_QQuick3DParticleAffector_ptr_QMetaObject__Connection": [
       "nothing", "address"
+    ],
+    "ritual_list_meta_type_QQuick3DParticleAffector_ptr": ["address"],
+    "ritual_list_meta_sequence_QQuick3DParticleAffector_ptr": ["address"],
+    "ritual_map_meta_type_QMap_QQuick3DParticleAffector_ptr_QMetaObject__Connection": [
+      "address"
+    ],
+    "ritual_map_meta_association_QMap_QQuick3DParticleAffector_ptr_QMetaObject__Connection": [
+      "address"
     ]
   }
 }

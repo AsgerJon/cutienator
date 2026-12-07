@@ -134,6 +134,7 @@
     ],
     "ritual_ZN17QHttpServerParser5parseEP12QHttp2Stream": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QHttpServerParser": ["address"]
   }
 }

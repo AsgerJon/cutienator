@@ -2880,3 +2880,177 @@ extern "C" Q_DECL_EXPORT
 qsizetype ritual_cute_byte_array_std_string_size(const std::string *self) {
   return static_cast<qsizetype>(self->size());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QByteArray, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QByteArray() {
+  return new QMetaType(QMetaType::fromType<QByteArray>());
+}
+
+//  the QMetaType of QList<QByteArray>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QByteArray() {
+  return new QMetaType(QMetaType::fromType<QList<QByteArray>>());
+}
+
+//  the QMetaSequence of QList<QByteArray>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QByteArray() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QByteArray>>());
+}
+
+//  the QMetaType of QSet<QByteArray>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_qset_meta_type_QByteArray() {
+  return new QMetaType(QMetaType::fromType<QSet<QByteArray>>());
+}
+
+//  the QMetaSequence of QSet<QByteArray>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_qset_meta_sequence_QByteArray() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QSet<QByteArray>>());
+}
+
+//  the QMetaType of QHash<QByteArray, QByteArray>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_QByteArray_QByteArray() {
+  return new QMetaType(QMetaType::fromType<QHash<QByteArray, QByteArray>>());
+}
+
+//  the QMetaAssociation of QHash<QByteArray, QByteArray>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_QByteArray_QByteArray() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<QByteArray, QByteArray>>());
+}
+
+//  the QMetaType of QMultiHash<quint16, QByteArray>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QMultiHash_quint16_QByteArray() {
+  return new QMetaType(QMetaType::fromType<QMultiHash<quint16, QByteArray>>());
+}
+
+//  the QMetaAssociation of QMultiHash<quint16, QByteArray>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QMultiHash_quint16_QByteArray() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QMultiHash<quint16, QByteArray>>());
+}
+
+//  the QMetaType of QMultiHash<QByteArray, QByteArray>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QMultiHash_QByteArray_QByteArray() {
+  return new QMetaType(QMetaType::fromType<QMultiHash<QByteArray, QByteArray>>());
+}
+
+//  the QMetaAssociation of QMultiHash<QByteArray, QByteArray>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QMultiHash_QByteArray_QByteArray() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QMultiHash<QByteArray, QByteArray>>());
+}
+
+//  the QMetaType of QMultiMap<QByteArray, QByteArray>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QMultiMap_QByteArray_QByteArray() {
+  return new QMetaType(QMetaType::fromType<QMultiMap<QByteArray, QByteArray>>());
+}
+
+//  the QMetaAssociation of QMultiMap<QByteArray, QByteArray>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QMultiMap_QByteArray_QByteArray() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QMultiMap<QByteArray, QByteArray>>());
+}
+
+//  the QMetaType of QMap<int, QByteArray>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QMap_int_QByteArray() {
+  return new QMetaType(QMetaType::fromType<QMap<int, QByteArray>>());
+}
+
+//  the QMetaAssociation of QMap<int, QByteArray>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QMap_int_QByteArray() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QMap<int, QByteArray>>());
+}
+
+//  the QMetaType of QMap<QByteArray, QByteArray>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QMap_QByteArray_QByteArray() {
+  return new QMetaType(QMetaType::fromType<QMap<QByteArray, QByteArray>>());
+}
+
+//  the QMetaAssociation of QMap<QByteArray, QByteArray>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QMap_QByteArray_QByteArray() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QMap<QByteArray, QByteArray>>());
+}
+
+//  the QMetaType of QHash<int, QByteArray>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_int_QByteArray() {
+  return new QMetaType(QMetaType::fromType<QHash<int, QByteArray>>());
+}
+
+//  the QMetaAssociation of QHash<int, QByteArray>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_int_QByteArray() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<int, QByteArray>>());
+}
+
+//  the QMetaType of QHash<QByteArray, bool>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_QByteArray_bool() {
+  return new QMetaType(QMetaType::fromType<QHash<QByteArray, bool>>());
+}
+
+//  the QMetaAssociation of QHash<QByteArray, bool>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_QByteArray_bool() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<QByteArray, bool>>());
+}
+
+//  the QMetaType of QHash<QByteArray, int>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_QByteArray_int() {
+  return new QMetaType(QMetaType::fromType<QHash<QByteArray, int>>());
+}
+
+//  the QMetaAssociation of QHash<QByteArray, int>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_QByteArray_int() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<QByteArray, int>>());
+}
+
+//  the QMetaType of QMultiMap<QString, QByteArray>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QMultiMap_QString_QByteArray() {
+  return new QMetaType(QMetaType::fromType<QMultiMap<QString, QByteArray>>());
+}
+
+//  the QMetaAssociation of QMultiMap<QString, QByteArray>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QMultiMap_QString_QByteArray() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QMultiMap<QString, QByteArray>>());
+}

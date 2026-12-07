@@ -38,6 +38,9 @@
     ],
     "ritual_own_ZN17QQuickStylePlugin15unregisterTypesEv": [
       "nothing", "address"
+    ],
+    "ritual_own_ZN17QQuickStylePlugin13registerTypesEPKc": [
+      "nothing", "address", "chars"
     ]
   }
 }

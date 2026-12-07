@@ -35,3 +35,20 @@ QtPrivate::PushBackWrapper *ritual_ZN9QtPrivate15PushBackWrapperC1ERKS0_(
 }
 
 #endif  // !defined(QT_NO_CONCURRENT) || defined(Q_QDOC)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if !defined(QT_NO_CONCURRENT) || defined(Q_QDOC)
+
+//  the QMetaType of QtPrivate::PushBackWrapper, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QtPrivate_PushBackWrapper() {
+  return new QMetaType(QMetaType::fromType<QtPrivate::PushBackWrapper>());
+}
+
+#endif  // !defined(QT_NO_CONCURRENT) || defined(Q_QDOC)

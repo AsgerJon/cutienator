@@ -1072,9 +1072,10 @@ class QBluetoothSocket(QIODevice):
       are.
     """
     #  qint64 QBluetoothSocket::writeData(const char *data, qint64 maxSize)
-    return self.uglySide.call(
-        'ritual_ZN16QBluetoothSocket9writeDataEPKcx', data, len(data),
-    )
+    ritual = 'ritual_ZN16QBluetoothSocket9writeDataEPKcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN16QBluetoothSocket9writeDataEPKcx'
+    return self.uglySide.call(ritual, data, len(data))
 
   @overload(QBluetoothServiceInfo, QIODeviceBase.OpenMode)
   def doDeviceDiscovery(

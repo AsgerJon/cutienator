@@ -15,6 +15,7 @@
       "bool", "address", "chars", "address"
     ],
     "ritual_own_ZN20QNullComputePipeline7destroyEv": ["nothing", "address"],
-    "ritual_own_ZN20QNullComputePipeline6createEv": ["bool", "address"]
+    "ritual_own_ZN20QNullComputePipeline6createEv": ["bool", "address"],
+    "ritual_meta_type_QNullComputePipeline": ["address"]
   }
 }

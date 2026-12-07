@@ -23,6 +23,7 @@
     "ritual_get_23QQuick3DLoaderIncubator8m_loader": ["address", "address"],
     "ritual_set_23QQuick3DLoaderIncubator8m_loader": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuick3DLoaderIncubator": ["address"]
   }
 }

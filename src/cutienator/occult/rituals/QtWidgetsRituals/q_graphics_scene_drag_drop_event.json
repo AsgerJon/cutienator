@@ -76,6 +76,7 @@
     ],
     "ritual_take_QGraphicsSceneDragDropEvent": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_meta_type_QGraphicsSceneDragDropEvent": ["address"]
   }
 }

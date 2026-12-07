@@ -300,6 +300,7 @@
     "ritual_get_27QQuickAbstractButtonPrivate6action": ["address", "address"],
     "ritual_set_27QQuickAbstractButtonPrivate6action": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickAbstractButtonPrivate": ["address"]
   }
 }

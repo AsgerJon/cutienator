@@ -84,6 +84,7 @@
     "ritual_get_2Qt15strong_ordering7m_order": ["signed char", "address"],
     "ritual_set_2Qt15strong_ordering7m_order": [
       "nothing", "address", "signed char"
-    ]
+    ],
+    "ritual_meta_type_Qt_strong_ordering": ["address"]
   }
 }

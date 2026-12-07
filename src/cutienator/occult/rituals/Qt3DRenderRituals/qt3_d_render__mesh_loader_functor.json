@@ -85,6 +85,7 @@
     ],
     "ritual_ZN10Qt3DRender17MeshLoaderFunctorC1EPNS_5QMeshERK10QByteArray": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_MeshLoaderFunctor": ["address"]
   }
 }

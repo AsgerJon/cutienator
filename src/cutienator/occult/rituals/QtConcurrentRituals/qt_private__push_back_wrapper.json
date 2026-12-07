@@ -7,6 +7,7 @@
   "sigils": {
     "ritual_ZN9QtPrivate15PushBackWrapperD1Ev": ["nothing", "address"],
     "ritual_ZN9QtPrivate15PushBackWrapperC1Ev": ["address"],
-    "ritual_ZN9QtPrivate15PushBackWrapperC1ERKS0_": ["address", "address"]
+    "ritual_ZN9QtPrivate15PushBackWrapperC1ERKS0_": ["address", "address"],
+    "ritual_meta_type_QtPrivate_PushBackWrapper": ["address"]
   }
 }

@@ -34,6 +34,7 @@
     ],
     "ritual_get_17QtProtobufPrivate18QProtobufFieldInfo5index": [
       "int", "address"
-    ]
+    ],
+    "ritual_meta_type_QtProtobufPrivate_QProtobufFieldInfo": ["address"]
   }
 }

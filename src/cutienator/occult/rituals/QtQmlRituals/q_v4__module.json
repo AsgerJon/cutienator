@@ -45,6 +45,7 @@
     ],
     "ritual_ZN3QV46Module19virtualIsExtensibleEPKNS_7ManagedE": [
       "bool", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_Module": ["address"]
   }
 }

@@ -48,3 +48,16 @@ QWebViewFactory::LoadingInfo *ritual_ZN15QWebViewFactory11LoadingInfoC1ERKS0_(
     const QWebViewFactory::LoadingInfo *other) {
   return new QWebViewFactory::LoadingInfo(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QWebViewFactory::LoadingInfo, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QWebViewFactory_LoadingInfo() {
+  return new QMetaType(QMetaType::fromType<QWebViewFactory::LoadingInfo>());
+}

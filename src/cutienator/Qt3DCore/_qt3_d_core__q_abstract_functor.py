@@ -17,7 +17,7 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any
+  from typing import Any, Never
 
 
 class QAbstractFunctor(CuteMixin, metaclass=MetaCute):

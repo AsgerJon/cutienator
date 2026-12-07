@@ -34,6 +34,7 @@
     "ritual_get_26QAccessibleTextUpdateEvent6m_text": ["text", "address"],
     "ritual_set_26QAccessibleTextUpdateEvent6m_text": [
       "nothing", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_QAccessibleTextUpdateEvent": ["address"]
   }
 }

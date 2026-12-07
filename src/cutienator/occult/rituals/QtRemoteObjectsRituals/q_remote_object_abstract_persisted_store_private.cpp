@@ -23,6 +23,7 @@
 #include <QtCore/qabstractitemmodel.h>
 #include <memory>
 #include <algorithm>
+#include <cstring>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -47,11 +48,46 @@ inline QRemoteObjectAbstractPersistedStorePrivate::QRemoteObjectAbstractPersiste
 }
 //  -----------------------------------------------------------------------
 
+//  A QRemoteObjectAbstractPersistedStorePrivate that Python can take functions over in. Every QRemoteObjectAbstractPersistedStorePrivate
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQRemoteObjectAbstractPersistedStorePrivateCall0)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+class CuteQRemoteObjectAbstractPersistedStorePrivate : public QRemoteObjectAbstractPersistedStorePrivate {
+public:
+  using QRemoteObjectAbstractPersistedStorePrivate::QRemoteObjectAbstractPersistedStorePrivate;
+  void *taken[1] = {};
+
+  bool take(const char *key, void *call) {
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[0] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+    return false;
+  }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQRemoteObjectAbstractPersistedStorePrivateCall0 cuteCall = reinterpret_cast<CuteQRemoteObjectAbstractPersistedStorePrivateCall0>(taken[0]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+};
+
 //  QRemoteObjectAbstractPersistedStorePrivate::QRemoteObjectAbstractPersiste
 //      dStorePrivate()
 extern "C" Q_DECL_EXPORT
 QRemoteObjectAbstractPersistedStorePrivate *ritual_ZN42QRemoteObjectAbstractPersistedStorePrivateC1Ev() {
-  return new QRemoteObjectAbstractPersistedStorePrivate();
+  return new CuteQRemoteObjectAbstractPersistedStorePrivate();
 }
 
 //  QRemoteObjectAbstractPersistedStorePrivate::~QRemoteObjectAbstractPersist
@@ -76,4 +112,28 @@ extern "C" Q_DECL_EXPORT
 const QRemoteObjectAbstractPersistedStore *ritual_ZNK42QRemoteObjectAbstractPersistedStorePrivate6q_funcEv(
     const QRemoteObjectAbstractPersistedStorePrivate *self) {
   return self->q_func();
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  a Python function taken by a
+//      CuteQRemoteObjectAbstractPersistedStorePrivate, for the function
+//      named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QRemoteObjectAbstractPersistedStorePrivate(
+    QRemoteObjectAbstractPersistedStorePrivate *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQRemoteObjectAbstractPersistedStorePrivate *>(self)->take(key, call);
+}
+
+//  the QMetaType of QRemoteObjectAbstractPersistedStorePrivate, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QRemoteObjectAbstractPersistedStorePrivate() {
+  return new QMetaType(QMetaType::fromType<QRemoteObjectAbstractPersistedStorePrivate>());
 }

@@ -22,6 +22,7 @@
     ],
     "ritual_take_QQueuedMetaCallEvent": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_meta_type_QQueuedMetaCallEvent": ["address"]
   }
 }

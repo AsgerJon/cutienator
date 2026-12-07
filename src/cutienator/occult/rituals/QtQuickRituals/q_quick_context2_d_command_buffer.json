@@ -260,6 +260,7 @@
     ],
     "ritual_set_28QQuickContext2DCommandBuffer6images": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickContext2DCommandBuffer": ["address"]
   }
 }

@@ -185,6 +185,7 @@
     "ritual_get_14QTabBarPrivate9textSizes": ["address", "address"],
     "ritual_set_14QTabBarPrivate9textSizes": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QTabBarPrivate": ["address"]
   }
 }

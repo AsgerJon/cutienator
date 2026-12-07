@@ -40,78 +40,78 @@ typedef void (*CuteQLegendCall2)(const void *, QShowEvent *, int *);
 typedef void (*CuteQLegendCall3)(const void *, const QRectF *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef int (*CuteQLegendCall4)(const void *, int *);
+typedef void (*CuteQLegendCall4)(const void *, qreal *, qreal *, qreal *, qreal *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteQLegendCall5)(const void *, QPainter *, const QStyleOptionGraphicsItem *, QWidget *, int *);
+typedef int (*CuteQLegendCall5)(const void *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QRectF * (*CuteQLegendCall6)(const void *, int *);
+typedef void (*CuteQLegendCall6)(const void *, QPainter *, const QStyleOptionGraphicsItem *, QWidget *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QPainterPath * (*CuteQLegendCall7)(const void *, int *);
+typedef const QRectF * (*CuteQLegendCall7)(const void *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteQLegendCall8)(const void *, QStyleOption *, int *);
+typedef const QPainterPath * (*CuteQLegendCall8)(const void *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QSizeF * (*CuteQLegendCall9)(const void *, int, const QSizeF *, int *);
+typedef void (*CuteQLegendCall9)(const void *, QStyleOption *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteQLegendCall10)(const void *, int *);
+typedef const QSizeF * (*CuteQLegendCall10)(const void *, int, const QSizeF *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QVariant * (*CuteQLegendCall11)(const void *, int, const QVariant *, int *);
+typedef void (*CuteQLegendCall11)(const void *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QVariant * (*CuteQLegendCall12)(const void *, const QString *, const QVariant *, int *);
+typedef const QVariant * (*CuteQLegendCall12)(const void *, int, const QVariant *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CuteQLegendCall13)(const void *, QEvent *, int *);
+typedef const QVariant * (*CuteQLegendCall13)(const void *, const QString *, const QVariant *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
 typedef bool (*CuteQLegendCall14)(const void *, QEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef int (*CuteQLegendCall15)(const void *, const QPointF *, int *);
+typedef bool (*CuteQLegendCall15)(const void *, QEvent *, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef int (*CuteQLegendCall16)(const void *, const QPointF *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CuteQLegendCall16)(const void *, QEvent *, int *);
+typedef bool (*CuteQLegendCall17)(const void *, QEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #endif  // !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteQLegendCall17)(const void *, QEvent *, int *);
+typedef void (*CuteQLegendCall18)(const void *, QEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteQLegendCall18)(const void *, QCloseEvent *, int *);
+typedef void (*CuteQLegendCall19)(const void *, QCloseEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteQLegendCall19)(const void *, QFocusEvent *, int *);
+typedef void (*CuteQLegendCall20)(const void *, QFocusEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CuteQLegendCall20)(const void *, bool, int *);
+typedef bool (*CuteQLegendCall21)(const void *, bool, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteQLegendCall21)(const void *, QFocusEvent *, int *);
+typedef void (*CuteQLegendCall22)(const void *, QFocusEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteQLegendCall22)(const void *, QGraphicsSceneMoveEvent *, int *);
+typedef void (*CuteQLegendCall23)(const void *, QGraphicsSceneMoveEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteQLegendCall23)(const void *, int *);
+typedef void (*CuteQLegendCall24)(const void *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteQLegendCall24)(const void *, QGraphicsSceneResizeEvent *, int *);
-#endif  // QT_CONFIG(graphicsview)
-#if QT_CONFIG(graphicsview)
-typedef void (*CuteQLegendCall25)(const void *, QGraphicsSceneHoverEvent *, int *);
+typedef void (*CuteQLegendCall25)(const void *, QGraphicsSceneResizeEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
 typedef void (*CuteQLegendCall26)(const void *, QGraphicsSceneHoverEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteQLegendCall27)(const void *, QEvent *, int *);
+typedef void (*CuteQLegendCall27)(const void *, QGraphicsSceneHoverEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
 typedef void (*CuteQLegendCall28)(const void *, QEvent *, int *);
@@ -122,53 +122,53 @@ typedef void (*CuteQLegendCall29)(const void *, QEvent *, int *);
 #if QT_CONFIG(graphicsview)
 typedef void (*CuteQLegendCall30)(const void *, QEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef void (*CuteQLegendCall31)(const void *, QEvent *, int *);
+#endif  // QT_CONFIG(graphicsview)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQLegendCall31)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQLegendCall32)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQLegendCall32)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQLegendCall33)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQLegendCall33)(const void *, QChildEvent *, int *);
+typedef void (*CuteQLegendCall34)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQLegendCall34)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQLegendCall35)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQLegendCall35)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQLegendCall36)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQLegendCall37)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CuteQLegendCall37)(const void *, int *);
+typedef bool (*CuteQLegendCall38)(const void *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteQLegendCall38)(const void *, int, int *);
+typedef void (*CuteQLegendCall39)(const void *, int, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CuteQLegendCall39)(const void *, const QPointF *, int *);
+typedef bool (*CuteQLegendCall40)(const void *, const QPointF *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CuteQLegendCall40)(const void *, const QGraphicsItem *, int, int *);
+typedef bool (*CuteQLegendCall41)(const void *, const QGraphicsItem *, int, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CuteQLegendCall41)(const void *, const QPainterPath *, int, int *);
+typedef bool (*CuteQLegendCall42)(const void *, const QPainterPath *, int, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CuteQLegendCall42)(const void *, const QGraphicsItem *, int *);
+typedef bool (*CuteQLegendCall43)(const void *, const QGraphicsItem *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QPainterPath * (*CuteQLegendCall43)(const void *, int *);
+typedef const QPainterPath * (*CuteQLegendCall44)(const void *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CuteQLegendCall44)(const void *, QGraphicsItem *, QEvent *, int *);
+typedef bool (*CuteQLegendCall45)(const void *, QGraphicsItem *, QEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteQLegendCall45)(const void *, QGraphicsSceneContextMenuEvent *, int *);
-#endif  // QT_CONFIG(graphicsview)
-#if QT_CONFIG(graphicsview)
-typedef void (*CuteQLegendCall46)(const void *, QGraphicsSceneDragDropEvent *, int *);
+typedef void (*CuteQLegendCall46)(const void *, QGraphicsSceneContextMenuEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
 typedef void (*CuteQLegendCall47)(const void *, QGraphicsSceneDragDropEvent *, int *);
@@ -180,16 +180,16 @@ typedef void (*CuteQLegendCall48)(const void *, QGraphicsSceneDragDropEvent *, i
 typedef void (*CuteQLegendCall49)(const void *, QGraphicsSceneDragDropEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteQLegendCall50)(const void *, QGraphicsSceneHoverEvent *, int *);
+typedef void (*CuteQLegendCall50)(const void *, QGraphicsSceneDragDropEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteQLegendCall51)(const void *, QKeyEvent *, int *);
+typedef void (*CuteQLegendCall51)(const void *, QGraphicsSceneHoverEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
 typedef void (*CuteQLegendCall52)(const void *, QKeyEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteQLegendCall53)(const void *, QGraphicsSceneMouseEvent *, int *);
+typedef void (*CuteQLegendCall53)(const void *, QKeyEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
 typedef void (*CuteQLegendCall54)(const void *, QGraphicsSceneMouseEvent *, int *);
@@ -201,27 +201,30 @@ typedef void (*CuteQLegendCall55)(const void *, QGraphicsSceneMouseEvent *, int 
 typedef void (*CuteQLegendCall56)(const void *, QGraphicsSceneMouseEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteQLegendCall57)(const void *, QGraphicsSceneWheelEvent *, int *);
+typedef void (*CuteQLegendCall57)(const void *, QGraphicsSceneMouseEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteQLegendCall58)(const void *, QInputMethodEvent *, int *);
+typedef void (*CuteQLegendCall58)(const void *, QGraphicsSceneWheelEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QVariant * (*CuteQLegendCall59)(const void *, int, int *);
+typedef void (*CuteQLegendCall59)(const void *, QInputMethodEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CuteQLegendCall60)(const void *, int, int *);
+typedef const QVariant * (*CuteQLegendCall60)(const void *, int, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteQLegendCall61)(const void *, int, const QVariant *, int *);
+typedef bool (*CuteQLegendCall61)(const void *, int, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QVariant * (*CuteQLegendCall62)(const void *, const QVariant *, int *);
+typedef void (*CuteQLegendCall62)(const void *, int, const QVariant *, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef const QVariant * (*CuteQLegendCall63)(const void *, const QVariant *, int *);
 #endif  // QT_CONFIG(graphicsview)
 class CuteQLegend : public QLegend {
 public:
   using QLegend::QLegend;
-  void *taken[63] = {};
+  void *taken[64] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(graphicsview)
@@ -249,358 +252,364 @@ public:
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem4typeEv")) {
+    if (!std::strcmp(key, "_ZNK19QGraphicsLayoutItem18getContentsMarginsEPdS0_S0_S0_")) {
       taken[4] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN15QGraphicsWidget16paintWindowFrameEP8QPainterPK24QStyleOptionGraphicsItemP7QWidget")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem4typeEv")) {
       taken[5] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem12boundingRectEv")) {
+    if (!std::strcmp(key, "_ZN15QGraphicsWidget16paintWindowFrameEP8QPainterPK24QStyleOptionGraphicsItemP7QWidget")) {
       taken[6] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem5shapeEv")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem12boundingRectEv")) {
       taken[7] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK15QGraphicsWidget15initStyleOptionEP12QStyleOption")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem5shapeEv")) {
       taken[8] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK19QGraphicsLayoutItem8sizeHintEN2Qt8SizeHintERK6QSizeF")) {
+    if (!std::strcmp(key, "_ZNK15QGraphicsWidget15initStyleOptionEP12QStyleOption")) {
       taken[9] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN19QGraphicsLayoutItem14updateGeometryEv")) {
+    if (!std::strcmp(key, "_ZNK19QGraphicsLayoutItem8sizeHintEN2Qt8SizeHintERK6QSizeF")) {
       taken[10] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem10itemChangeENS_18GraphicsItemChangeERK8QVariant")) {
+    if (!std::strcmp(key, "_ZN19QGraphicsLayoutItem14updateGeometryEv")) {
       taken[11] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN15QGraphicsWidget14propertyChangeERK7QStringRK8QVariant")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem10itemChangeENS_18GraphicsItemChangeERK8QVariant")) {
       taken[12] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem10sceneEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN15QGraphicsWidget14propertyChangeERK7QStringRK8QVariant")) {
       taken[13] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN15QGraphicsWidget16windowFrameEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem10sceneEventEP6QEvent")) {
       taken[14] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK15QGraphicsWidget20windowFrameSectionAtERK7QPointF")) {
+    if (!std::strcmp(key, "_ZN15QGraphicsWidget16windowFrameEventEP6QEvent")) {
       taken[15] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZNK15QGraphicsWidget20windowFrameSectionAtERK7QPointF")) {
+      taken[16] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(graphicsview)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[16] = call;
+      taken[17] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #endif  // !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(graphicsview)
     if (!std::strcmp(key, "_ZN15QGraphicsWidget11changeEventEP6QEvent")) {
-      taken[17] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(graphicsview)
-#if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN15QGraphicsWidget10closeEventEP11QCloseEvent")) {
       taken[18] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem12focusInEventEP11QFocusEvent")) {
+    if (!std::strcmp(key, "_ZN15QGraphicsWidget10closeEventEP11QCloseEvent")) {
       taken[19] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN15QGraphicsWidget18focusNextPrevChildEb")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem12focusInEventEP11QFocusEvent")) {
       taken[20] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem13focusOutEventEP11QFocusEvent")) {
+    if (!std::strcmp(key, "_ZN15QGraphicsWidget18focusNextPrevChildEb")) {
       taken[21] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN15QGraphicsWidget9moveEventEP23QGraphicsSceneMoveEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem13focusOutEventEP11QFocusEvent")) {
       taken[22] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN15QGraphicsWidget11polishEventEv")) {
+    if (!std::strcmp(key, "_ZN15QGraphicsWidget9moveEventEP23QGraphicsSceneMoveEvent")) {
       taken[23] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN15QGraphicsWidget11resizeEventEP25QGraphicsSceneResizeEvent")) {
+    if (!std::strcmp(key, "_ZN15QGraphicsWidget11polishEventEv")) {
       taken[24] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem14hoverMoveEventEP24QGraphicsSceneHoverEvent")) {
+    if (!std::strcmp(key, "_ZN15QGraphicsWidget11resizeEventEP25QGraphicsSceneResizeEvent")) {
       taken[25] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem15hoverLeaveEventEP24QGraphicsSceneHoverEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem14hoverMoveEventEP24QGraphicsSceneHoverEvent")) {
       taken[26] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN15QGraphicsWidget14grabMouseEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem15hoverLeaveEventEP24QGraphicsSceneHoverEvent")) {
       taken[27] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN15QGraphicsWidget16ungrabMouseEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN15QGraphicsWidget14grabMouseEventEP6QEvent")) {
       taken[28] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN15QGraphicsWidget17grabKeyboardEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN15QGraphicsWidget16ungrabMouseEventEP6QEvent")) {
       taken[29] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN15QGraphicsWidget19ungrabKeyboardEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN15QGraphicsWidget17grabKeyboardEventEP6QEvent")) {
       taken[30] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZN15QGraphicsWidget19ungrabKeyboardEventEP6QEvent")) {
+      taken[31] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[31] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[32] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[33] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[34] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[35] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[36] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[37] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(graphicsview)
     if (!std::strcmp(key, "_ZNK19QGraphicsLayoutItem7isEmptyEv")) {
-      taken[37] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(graphicsview)
-#if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem7advanceEi")) {
       taken[38] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem8containsERK7QPointF")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem7advanceEi")) {
       taken[39] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem16collidesWithItemEPKS_N2Qt17ItemSelectionModeE")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem8containsERK7QPointF")) {
       taken[40] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem16collidesWithPathERK12QPainterPathN2Qt17ItemSelectionModeE")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem16collidesWithItemEPKS_N2Qt17ItemSelectionModeE")) {
       taken[41] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem12isObscuredByEPKS_")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem16collidesWithPathERK12QPainterPathN2Qt17ItemSelectionModeE")) {
       taken[42] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem10opaqueAreaEv")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem12isObscuredByEPKS_")) {
       taken[43] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem16sceneEventFilterEPS_P6QEvent")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem10opaqueAreaEv")) {
       taken[44] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem16contextMenuEventEP30QGraphicsSceneContextMenuEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem16sceneEventFilterEPS_P6QEvent")) {
       taken[45] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem14dragEnterEventEP27QGraphicsSceneDragDropEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem16contextMenuEventEP30QGraphicsSceneContextMenuEvent")) {
       taken[46] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem14dragLeaveEventEP27QGraphicsSceneDragDropEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem14dragEnterEventEP27QGraphicsSceneDragDropEvent")) {
       taken[47] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem13dragMoveEventEP27QGraphicsSceneDragDropEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem14dragLeaveEventEP27QGraphicsSceneDragDropEvent")) {
       taken[48] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem9dropEventEP27QGraphicsSceneDragDropEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem13dragMoveEventEP27QGraphicsSceneDragDropEvent")) {
       taken[49] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem15hoverEnterEventEP24QGraphicsSceneHoverEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem9dropEventEP27QGraphicsSceneDragDropEvent")) {
       taken[50] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem13keyPressEventEP9QKeyEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem15hoverEnterEventEP24QGraphicsSceneHoverEvent")) {
       taken[51] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem15keyReleaseEventEP9QKeyEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem13keyPressEventEP9QKeyEvent")) {
       taken[52] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem15mousePressEventEP24QGraphicsSceneMouseEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem15keyReleaseEventEP9QKeyEvent")) {
       taken[53] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem14mouseMoveEventEP24QGraphicsSceneMouseEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem15mousePressEventEP24QGraphicsSceneMouseEvent")) {
       taken[54] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem17mouseReleaseEventEP24QGraphicsSceneMouseEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem14mouseMoveEventEP24QGraphicsSceneMouseEvent")) {
       taken[55] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem21mouseDoubleClickEventEP24QGraphicsSceneMouseEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem17mouseReleaseEventEP24QGraphicsSceneMouseEvent")) {
       taken[56] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem10wheelEventEP24QGraphicsSceneWheelEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem21mouseDoubleClickEventEP24QGraphicsSceneMouseEvent")) {
       taken[57] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem16inputMethodEventEP17QInputMethodEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem10wheelEventEP24QGraphicsSceneWheelEvent")) {
       taken[58] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem16inputMethodQueryEN2Qt16InputMethodQueryE")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem16inputMethodEventEP17QInputMethodEvent")) {
       taken[59] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem17supportsExtensionENS_9ExtensionE")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem16inputMethodQueryEN2Qt16InputMethodQueryE")) {
       taken[60] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem12setExtensionENS_9ExtensionERK8QVariant")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem17supportsExtensionENS_9ExtensionE")) {
       taken[61] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem9extensionERK8QVariant")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem12setExtensionENS_9ExtensionERK8QVariant")) {
       taken[62] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem9extensionERK8QVariant")) {
+      taken[63] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
@@ -615,10 +624,10 @@ public:
       const QStyleOptionGraphicsItem *option,
       QWidget *widget) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQLegendCall0 call = reinterpret_cast<CuteQLegendCall0>(taken[0]);
-      call(this, painter, option, widget, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLegendCall0 cuteCall = reinterpret_cast<CuteQLegendCall0>(taken[0]);
+      cuteCall(this, painter, option, widget, &cuteHandled);
+      if (cuteHandled) return;
     }
     QLegend::paint(painter, option, widget);
   }
@@ -628,10 +637,10 @@ public:
   //  void QLegend::hideEvent(QHideEvent *event)
   void hideEvent(QHideEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQLegendCall1 call = reinterpret_cast<CuteQLegendCall1>(taken[1]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLegendCall1 cuteCall = reinterpret_cast<CuteQLegendCall1>(taken[1]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QLegend::hideEvent(event);
   }
@@ -641,10 +650,10 @@ public:
   //  void QLegend::showEvent(QShowEvent *event)
   void showEvent(QShowEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQLegendCall2 call = reinterpret_cast<CuteQLegendCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLegendCall2 cuteCall = reinterpret_cast<CuteQLegendCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QLegend::showEvent(event);
   }
@@ -654,23 +663,41 @@ public:
   //  void QGraphicsWidget::setGeometry(const QRectF &rect)
   void setGeometry(const QRectF &rect) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQLegendCall3 call = reinterpret_cast<CuteQLegendCall3>(taken[3]);
-      call(this, &rect, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQLegendCall3 cuteCall = reinterpret_cast<CuteQLegendCall3>(taken[3]);
+      cuteCall(this, &rect, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsWidget::setGeometry(rect);
   }
 #endif  // QT_CONFIG(graphicsview)
 
 #if QT_CONFIG(graphicsview)
+  //  void QGraphicsWidget::getContentsMargins(qreal *left, qreal *top,
+  //      qreal *right, qreal *bottom) const
+  void getContentsMargins(
+      qreal *left,
+      qreal *top,
+      qreal *right,
+      qreal *bottom) const override {
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQLegendCall4 cuteCall = reinterpret_cast<CuteQLegendCall4>(taken[4]);
+      cuteCall(this, left, top, right, bottom, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QGraphicsWidget::getContentsMargins(left, top, right, bottom);
+  }
+#endif  // QT_CONFIG(graphicsview)
+
+#if QT_CONFIG(graphicsview)
   //  int QGraphicsWidget::type() const
   int type() const override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQLegendCall4 call = reinterpret_cast<CuteQLegendCall4>(taken[4]);
-      int given = call(this, &handled);
-      if (handled) return given;
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQLegendCall5 cuteCall = reinterpret_cast<CuteQLegendCall5>(taken[5]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsWidget::type();
   }
@@ -683,11 +710,11 @@ public:
       QPainter *painter,
       const QStyleOptionGraphicsItem *option,
       QWidget *widget) override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQLegendCall5 call = reinterpret_cast<CuteQLegendCall5>(taken[5]);
-      call(this, painter, option, widget, &handled);
-      if (handled) return;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQLegendCall6 cuteCall = reinterpret_cast<CuteQLegendCall6>(taken[6]);
+      cuteCall(this, painter, option, widget, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsWidget::paintWindowFrame(painter, option, widget);
   }
@@ -696,11 +723,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  QRectF QGraphicsWidget::boundingRect() const
   QRectF boundingRect() const override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQLegendCall6 call = reinterpret_cast<CuteQLegendCall6>(taken[6]);
-      const QRectF * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQLegendCall7 cuteCall = reinterpret_cast<CuteQLegendCall7>(taken[7]);
+      const QRectF * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGraphicsWidget::boundingRect();
   }
@@ -709,11 +736,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  QPainterPath QGraphicsWidget::shape() const
   QPainterPath shape() const override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQLegendCall7 call = reinterpret_cast<CuteQLegendCall7>(taken[7]);
-      const QPainterPath * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQLegendCall8 cuteCall = reinterpret_cast<CuteQLegendCall8>(taken[8]);
+      const QPainterPath * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGraphicsWidget::shape();
   }
@@ -722,11 +749,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsWidget::initStyleOption(QStyleOption *option) const
   void initStyleOption(QStyleOption *option) const override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQLegendCall8 call = reinterpret_cast<CuteQLegendCall8>(taken[8]);
-      call(this, option, &handled);
-      if (handled) return;
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQLegendCall9 cuteCall = reinterpret_cast<CuteQLegendCall9>(taken[9]);
+      cuteCall(this, option, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsWidget::initStyleOption(option);
   }
@@ -738,11 +765,11 @@ public:
   QSizeF sizeHint(
       Qt::SizeHint which,
       const QSizeF &constraint) const override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQLegendCall9 call = reinterpret_cast<CuteQLegendCall9>(taken[9]);
-      const QSizeF * given = call(this, static_cast<int>(which), &constraint, &handled);
-      if (handled && given) return *given;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQLegendCall10 cuteCall = reinterpret_cast<CuteQLegendCall10>(taken[10]);
+      const QSizeF * cuteGiven = cuteCall(this, static_cast<int>(which), &constraint, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGraphicsWidget::sizeHint(which, constraint);
   }
@@ -751,11 +778,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsWidget::updateGeometry()
   void updateGeometry() override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQLegendCall10 call = reinterpret_cast<CuteQLegendCall10>(taken[10]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQLegendCall11 cuteCall = reinterpret_cast<CuteQLegendCall11>(taken[11]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsWidget::updateGeometry();
   }
@@ -767,11 +794,11 @@ public:
   QVariant itemChange(
       QGraphicsItem::GraphicsItemChange change,
       const QVariant &value) override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteQLegendCall11 call = reinterpret_cast<CuteQLegendCall11>(taken[11]);
-      const QVariant * given = call(this, static_cast<int>(change), &value, &handled);
-      if (handled && given) return *given;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQLegendCall12 cuteCall = reinterpret_cast<CuteQLegendCall12>(taken[12]);
+      const QVariant * cuteGiven = cuteCall(this, static_cast<int>(change), &value, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGraphicsWidget::itemChange(change, value);
   }
@@ -783,11 +810,11 @@ public:
   QVariant propertyChange(
       const QString &propertyName,
       const QVariant &value) override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQLegendCall12 call = reinterpret_cast<CuteQLegendCall12>(taken[12]);
-      const QVariant * given = call(this, &propertyName, &value, &handled);
-      if (handled && given) return *given;
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQLegendCall13 cuteCall = reinterpret_cast<CuteQLegendCall13>(taken[13]);
+      const QVariant * cuteGiven = cuteCall(this, &propertyName, &value, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGraphicsWidget::propertyChange(propertyName, value);
   }
@@ -796,11 +823,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  bool QGraphicsWidget::sceneEvent(QEvent *event)
   bool sceneEvent(QEvent *event) override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteQLegendCall13 call = reinterpret_cast<CuteQLegendCall13>(taken[13]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQLegendCall14 cuteCall = reinterpret_cast<CuteQLegendCall14>(taken[14]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsWidget::sceneEvent(event);
   }
@@ -809,11 +836,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  bool QGraphicsWidget::windowFrameEvent(QEvent *e)
   bool windowFrameEvent(QEvent *e) override {
-    if (taken[14]) {
-      int handled = 0;
-      CuteQLegendCall14 call = reinterpret_cast<CuteQLegendCall14>(taken[14]);
-      bool given = call(this, e, &handled);
-      if (handled) return given;
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteQLegendCall15 cuteCall = reinterpret_cast<CuteQLegendCall15>(taken[15]);
+      bool cuteGiven = cuteCall(this, e, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsWidget::windowFrameEvent(e);
   }
@@ -824,11 +851,11 @@ public:
   //      QPointF &pos) const
   Qt::WindowFrameSection windowFrameSectionAt(
       const QPointF &pos) const override {
-    if (taken[15]) {
-      int handled = 0;
-      CuteQLegendCall15 call = reinterpret_cast<CuteQLegendCall15>(taken[15]);
-      int given = call(this, &pos, &handled);
-      if (handled) return static_cast<Qt::WindowFrameSection>(given);
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQLegendCall16 cuteCall = reinterpret_cast<CuteQLegendCall16>(taken[16]);
+      int cuteGiven = cuteCall(this, &pos, &cuteHandled);
+      if (cuteHandled) return static_cast<Qt::WindowFrameSection>(cuteGiven);
     }
     return QGraphicsWidget::windowFrameSectionAt(pos);
   }
@@ -838,11 +865,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  bool QGraphicsWidget::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[16]) {
-      int handled = 0;
-      CuteQLegendCall16 call = reinterpret_cast<CuteQLegendCall16>(taken[16]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteQLegendCall17 cuteCall = reinterpret_cast<CuteQLegendCall17>(taken[17]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsWidget::event(event);
   }
@@ -852,11 +879,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsWidget::changeEvent(QEvent *event)
   void changeEvent(QEvent *event) override {
-    if (taken[17]) {
-      int handled = 0;
-      CuteQLegendCall17 call = reinterpret_cast<CuteQLegendCall17>(taken[17]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteQLegendCall18 cuteCall = reinterpret_cast<CuteQLegendCall18>(taken[18]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsWidget::changeEvent(event);
   }
@@ -865,11 +892,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsWidget::closeEvent(QCloseEvent *event)
   void closeEvent(QCloseEvent *event) override {
-    if (taken[18]) {
-      int handled = 0;
-      CuteQLegendCall18 call = reinterpret_cast<CuteQLegendCall18>(taken[18]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[19]) {
+      int cuteHandled = 0;
+      CuteQLegendCall19 cuteCall = reinterpret_cast<CuteQLegendCall19>(taken[19]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsWidget::closeEvent(event);
   }
@@ -878,11 +905,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsWidget::focusInEvent(QFocusEvent *event)
   void focusInEvent(QFocusEvent *event) override {
-    if (taken[19]) {
-      int handled = 0;
-      CuteQLegendCall19 call = reinterpret_cast<CuteQLegendCall19>(taken[19]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[20]) {
+      int cuteHandled = 0;
+      CuteQLegendCall20 cuteCall = reinterpret_cast<CuteQLegendCall20>(taken[20]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsWidget::focusInEvent(event);
   }
@@ -891,11 +918,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  bool QGraphicsWidget::focusNextPrevChild(bool next)
   bool focusNextPrevChild(bool next) override {
-    if (taken[20]) {
-      int handled = 0;
-      CuteQLegendCall20 call = reinterpret_cast<CuteQLegendCall20>(taken[20]);
-      bool given = call(this, next, &handled);
-      if (handled) return given;
+    if (taken[21]) {
+      int cuteHandled = 0;
+      CuteQLegendCall21 cuteCall = reinterpret_cast<CuteQLegendCall21>(taken[21]);
+      bool cuteGiven = cuteCall(this, next, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsWidget::focusNextPrevChild(next);
   }
@@ -904,11 +931,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsWidget::focusOutEvent(QFocusEvent *event)
   void focusOutEvent(QFocusEvent *event) override {
-    if (taken[21]) {
-      int handled = 0;
-      CuteQLegendCall21 call = reinterpret_cast<CuteQLegendCall21>(taken[21]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[22]) {
+      int cuteHandled = 0;
+      CuteQLegendCall22 cuteCall = reinterpret_cast<CuteQLegendCall22>(taken[22]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsWidget::focusOutEvent(event);
   }
@@ -917,11 +944,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsWidget::moveEvent(QGraphicsSceneMoveEvent *event)
   void moveEvent(QGraphicsSceneMoveEvent *event) override {
-    if (taken[22]) {
-      int handled = 0;
-      CuteQLegendCall22 call = reinterpret_cast<CuteQLegendCall22>(taken[22]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[23]) {
+      int cuteHandled = 0;
+      CuteQLegendCall23 cuteCall = reinterpret_cast<CuteQLegendCall23>(taken[23]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsWidget::moveEvent(event);
   }
@@ -930,11 +957,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsWidget::polishEvent()
   void polishEvent() override {
-    if (taken[23]) {
-      int handled = 0;
-      CuteQLegendCall23 call = reinterpret_cast<CuteQLegendCall23>(taken[23]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[24]) {
+      int cuteHandled = 0;
+      CuteQLegendCall24 cuteCall = reinterpret_cast<CuteQLegendCall24>(taken[24]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsWidget::polishEvent();
   }
@@ -943,11 +970,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsWidget::resizeEvent(QGraphicsSceneResizeEvent *event)
   void resizeEvent(QGraphicsSceneResizeEvent *event) override {
-    if (taken[24]) {
-      int handled = 0;
-      CuteQLegendCall24 call = reinterpret_cast<CuteQLegendCall24>(taken[24]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[25]) {
+      int cuteHandled = 0;
+      CuteQLegendCall25 cuteCall = reinterpret_cast<CuteQLegendCall25>(taken[25]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsWidget::resizeEvent(event);
   }
@@ -956,11 +983,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsWidget::hoverMoveEvent(QGraphicsSceneHoverEvent *event)
   void hoverMoveEvent(QGraphicsSceneHoverEvent *event) override {
-    if (taken[25]) {
-      int handled = 0;
-      CuteQLegendCall25 call = reinterpret_cast<CuteQLegendCall25>(taken[25]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[26]) {
+      int cuteHandled = 0;
+      CuteQLegendCall26 cuteCall = reinterpret_cast<CuteQLegendCall26>(taken[26]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsWidget::hoverMoveEvent(event);
   }
@@ -970,11 +997,11 @@ public:
   //  void QGraphicsWidget::hoverLeaveEvent(QGraphicsSceneHoverEvent
   //      *event)
   void hoverLeaveEvent(QGraphicsSceneHoverEvent *event) override {
-    if (taken[26]) {
-      int handled = 0;
-      CuteQLegendCall26 call = reinterpret_cast<CuteQLegendCall26>(taken[26]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[27]) {
+      int cuteHandled = 0;
+      CuteQLegendCall27 cuteCall = reinterpret_cast<CuteQLegendCall27>(taken[27]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsWidget::hoverLeaveEvent(event);
   }
@@ -983,11 +1010,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsWidget::grabMouseEvent(QEvent *event)
   void grabMouseEvent(QEvent *event) override {
-    if (taken[27]) {
-      int handled = 0;
-      CuteQLegendCall27 call = reinterpret_cast<CuteQLegendCall27>(taken[27]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[28]) {
+      int cuteHandled = 0;
+      CuteQLegendCall28 cuteCall = reinterpret_cast<CuteQLegendCall28>(taken[28]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsWidget::grabMouseEvent(event);
   }
@@ -996,11 +1023,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsWidget::ungrabMouseEvent(QEvent *event)
   void ungrabMouseEvent(QEvent *event) override {
-    if (taken[28]) {
-      int handled = 0;
-      CuteQLegendCall28 call = reinterpret_cast<CuteQLegendCall28>(taken[28]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[29]) {
+      int cuteHandled = 0;
+      CuteQLegendCall29 cuteCall = reinterpret_cast<CuteQLegendCall29>(taken[29]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsWidget::ungrabMouseEvent(event);
   }
@@ -1009,11 +1036,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsWidget::grabKeyboardEvent(QEvent *event)
   void grabKeyboardEvent(QEvent *event) override {
-    if (taken[29]) {
-      int handled = 0;
-      CuteQLegendCall29 call = reinterpret_cast<CuteQLegendCall29>(taken[29]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[30]) {
+      int cuteHandled = 0;
+      CuteQLegendCall30 cuteCall = reinterpret_cast<CuteQLegendCall30>(taken[30]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsWidget::grabKeyboardEvent(event);
   }
@@ -1022,11 +1049,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsWidget::ungrabKeyboardEvent(QEvent *event)
   void ungrabKeyboardEvent(QEvent *event) override {
-    if (taken[30]) {
-      int handled = 0;
-      CuteQLegendCall30 call = reinterpret_cast<CuteQLegendCall30>(taken[30]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[31]) {
+      int cuteHandled = 0;
+      CuteQLegendCall31 cuteCall = reinterpret_cast<CuteQLegendCall31>(taken[31]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsWidget::ungrabKeyboardEvent(event);
   }
@@ -1035,11 +1062,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[31]) {
-      int handled = 0;
-      CuteQLegendCall31 call = reinterpret_cast<CuteQLegendCall31>(taken[31]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[32]) {
+      int cuteHandled = 0;
+      CuteQLegendCall32 cuteCall = reinterpret_cast<CuteQLegendCall32>(taken[32]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -1048,11 +1075,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[32]) {
-      int handled = 0;
-      CuteQLegendCall32 call = reinterpret_cast<CuteQLegendCall32>(taken[32]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[33]) {
+      int cuteHandled = 0;
+      CuteQLegendCall33 cuteCall = reinterpret_cast<CuteQLegendCall33>(taken[33]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -1061,11 +1088,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[33]) {
-      int handled = 0;
-      CuteQLegendCall33 call = reinterpret_cast<CuteQLegendCall33>(taken[33]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[34]) {
+      int cuteHandled = 0;
+      CuteQLegendCall34 cuteCall = reinterpret_cast<CuteQLegendCall34>(taken[34]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -1074,11 +1101,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[34]) {
-      int handled = 0;
-      CuteQLegendCall34 call = reinterpret_cast<CuteQLegendCall34>(taken[34]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[35]) {
+      int cuteHandled = 0;
+      CuteQLegendCall35 cuteCall = reinterpret_cast<CuteQLegendCall35>(taken[35]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -1087,11 +1114,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[35]) {
-      int handled = 0;
-      CuteQLegendCall35 call = reinterpret_cast<CuteQLegendCall35>(taken[35]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[36]) {
+      int cuteHandled = 0;
+      CuteQLegendCall36 cuteCall = reinterpret_cast<CuteQLegendCall36>(taken[36]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -1100,11 +1127,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[36]) {
-      int handled = 0;
-      CuteQLegendCall36 call = reinterpret_cast<CuteQLegendCall36>(taken[36]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[37]) {
+      int cuteHandled = 0;
+      CuteQLegendCall37 cuteCall = reinterpret_cast<CuteQLegendCall37>(taken[37]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -1113,11 +1140,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  bool QGraphicsLayoutItem::isEmpty() const
   bool isEmpty() const override {
-    if (taken[37]) {
-      int handled = 0;
-      CuteQLegendCall37 call = reinterpret_cast<CuteQLegendCall37>(taken[37]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[38]) {
+      int cuteHandled = 0;
+      CuteQLegendCall38 cuteCall = reinterpret_cast<CuteQLegendCall38>(taken[38]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsLayoutItem::isEmpty();
   }
@@ -1126,11 +1153,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::advance(int phase)
   void advance(int phase) override {
-    if (taken[38]) {
-      int handled = 0;
-      CuteQLegendCall38 call = reinterpret_cast<CuteQLegendCall38>(taken[38]);
-      call(this, phase, &handled);
-      if (handled) return;
+    if (taken[39]) {
+      int cuteHandled = 0;
+      CuteQLegendCall39 cuteCall = reinterpret_cast<CuteQLegendCall39>(taken[39]);
+      cuteCall(this, phase, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::advance(phase);
   }
@@ -1139,11 +1166,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  bool QGraphicsItem::contains(const QPointF &point) const
   bool contains(const QPointF &point) const override {
-    if (taken[39]) {
-      int handled = 0;
-      CuteQLegendCall39 call = reinterpret_cast<CuteQLegendCall39>(taken[39]);
-      bool given = call(this, &point, &handled);
-      if (handled) return given;
+    if (taken[40]) {
+      int cuteHandled = 0;
+      CuteQLegendCall40 cuteCall = reinterpret_cast<CuteQLegendCall40>(taken[40]);
+      bool cuteGiven = cuteCall(this, &point, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsItem::contains(point);
   }
@@ -1155,11 +1182,11 @@ public:
   bool collidesWithItem(
       const QGraphicsItem *other,
       Qt::ItemSelectionMode mode) const override {
-    if (taken[40]) {
-      int handled = 0;
-      CuteQLegendCall40 call = reinterpret_cast<CuteQLegendCall40>(taken[40]);
-      bool given = call(this, other, static_cast<int>(mode), &handled);
-      if (handled) return given;
+    if (taken[41]) {
+      int cuteHandled = 0;
+      CuteQLegendCall41 cuteCall = reinterpret_cast<CuteQLegendCall41>(taken[41]);
+      bool cuteGiven = cuteCall(this, other, static_cast<int>(mode), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsItem::collidesWithItem(other, mode);
   }
@@ -1171,11 +1198,11 @@ public:
   bool collidesWithPath(
       const QPainterPath &path,
       Qt::ItemSelectionMode mode) const override {
-    if (taken[41]) {
-      int handled = 0;
-      CuteQLegendCall41 call = reinterpret_cast<CuteQLegendCall41>(taken[41]);
-      bool given = call(this, &path, static_cast<int>(mode), &handled);
-      if (handled) return given;
+    if (taken[42]) {
+      int cuteHandled = 0;
+      CuteQLegendCall42 cuteCall = reinterpret_cast<CuteQLegendCall42>(taken[42]);
+      bool cuteGiven = cuteCall(this, &path, static_cast<int>(mode), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsItem::collidesWithPath(path, mode);
   }
@@ -1184,11 +1211,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  bool QGraphicsItem::isObscuredBy(const QGraphicsItem *item) const
   bool isObscuredBy(const QGraphicsItem *item) const override {
-    if (taken[42]) {
-      int handled = 0;
-      CuteQLegendCall42 call = reinterpret_cast<CuteQLegendCall42>(taken[42]);
-      bool given = call(this, item, &handled);
-      if (handled) return given;
+    if (taken[43]) {
+      int cuteHandled = 0;
+      CuteQLegendCall43 cuteCall = reinterpret_cast<CuteQLegendCall43>(taken[43]);
+      bool cuteGiven = cuteCall(this, item, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsItem::isObscuredBy(item);
   }
@@ -1197,11 +1224,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  QPainterPath QGraphicsItem::opaqueArea() const
   QPainterPath opaqueArea() const override {
-    if (taken[43]) {
-      int handled = 0;
-      CuteQLegendCall43 call = reinterpret_cast<CuteQLegendCall43>(taken[43]);
-      const QPainterPath * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[44]) {
+      int cuteHandled = 0;
+      CuteQLegendCall44 cuteCall = reinterpret_cast<CuteQLegendCall44>(taken[44]);
+      const QPainterPath * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGraphicsItem::opaqueArea();
   }
@@ -1211,11 +1238,11 @@ public:
   //  bool QGraphicsItem::sceneEventFilter(QGraphicsItem *watched, QEvent
   //      *event)
   bool sceneEventFilter(QGraphicsItem *watched, QEvent *event) override {
-    if (taken[44]) {
-      int handled = 0;
-      CuteQLegendCall44 call = reinterpret_cast<CuteQLegendCall44>(taken[44]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[45]) {
+      int cuteHandled = 0;
+      CuteQLegendCall45 cuteCall = reinterpret_cast<CuteQLegendCall45>(taken[45]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsItem::sceneEventFilter(watched, event);
   }
@@ -1225,11 +1252,11 @@ public:
   //  void QGraphicsItem::contextMenuEvent(QGraphicsSceneContextMenuEvent
   //      *event)
   void contextMenuEvent(QGraphicsSceneContextMenuEvent *event) override {
-    if (taken[45]) {
-      int handled = 0;
-      CuteQLegendCall45 call = reinterpret_cast<CuteQLegendCall45>(taken[45]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[46]) {
+      int cuteHandled = 0;
+      CuteQLegendCall46 cuteCall = reinterpret_cast<CuteQLegendCall46>(taken[46]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::contextMenuEvent(event);
   }
@@ -1239,11 +1266,11 @@ public:
   //  void QGraphicsItem::dragEnterEvent(QGraphicsSceneDragDropEvent
   //      *event)
   void dragEnterEvent(QGraphicsSceneDragDropEvent *event) override {
-    if (taken[46]) {
-      int handled = 0;
-      CuteQLegendCall46 call = reinterpret_cast<CuteQLegendCall46>(taken[46]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[47]) {
+      int cuteHandled = 0;
+      CuteQLegendCall47 cuteCall = reinterpret_cast<CuteQLegendCall47>(taken[47]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::dragEnterEvent(event);
   }
@@ -1253,11 +1280,11 @@ public:
   //  void QGraphicsItem::dragLeaveEvent(QGraphicsSceneDragDropEvent
   //      *event)
   void dragLeaveEvent(QGraphicsSceneDragDropEvent *event) override {
-    if (taken[47]) {
-      int handled = 0;
-      CuteQLegendCall47 call = reinterpret_cast<CuteQLegendCall47>(taken[47]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[48]) {
+      int cuteHandled = 0;
+      CuteQLegendCall48 cuteCall = reinterpret_cast<CuteQLegendCall48>(taken[48]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::dragLeaveEvent(event);
   }
@@ -1266,11 +1293,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::dragMoveEvent(QGraphicsSceneDragDropEvent *event)
   void dragMoveEvent(QGraphicsSceneDragDropEvent *event) override {
-    if (taken[48]) {
-      int handled = 0;
-      CuteQLegendCall48 call = reinterpret_cast<CuteQLegendCall48>(taken[48]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[49]) {
+      int cuteHandled = 0;
+      CuteQLegendCall49 cuteCall = reinterpret_cast<CuteQLegendCall49>(taken[49]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::dragMoveEvent(event);
   }
@@ -1279,11 +1306,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::dropEvent(QGraphicsSceneDragDropEvent *event)
   void dropEvent(QGraphicsSceneDragDropEvent *event) override {
-    if (taken[49]) {
-      int handled = 0;
-      CuteQLegendCall49 call = reinterpret_cast<CuteQLegendCall49>(taken[49]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[50]) {
+      int cuteHandled = 0;
+      CuteQLegendCall50 cuteCall = reinterpret_cast<CuteQLegendCall50>(taken[50]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::dropEvent(event);
   }
@@ -1292,11 +1319,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::hoverEnterEvent(QGraphicsSceneHoverEvent *event)
   void hoverEnterEvent(QGraphicsSceneHoverEvent *event) override {
-    if (taken[50]) {
-      int handled = 0;
-      CuteQLegendCall50 call = reinterpret_cast<CuteQLegendCall50>(taken[50]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[51]) {
+      int cuteHandled = 0;
+      CuteQLegendCall51 cuteCall = reinterpret_cast<CuteQLegendCall51>(taken[51]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::hoverEnterEvent(event);
   }
@@ -1305,11 +1332,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::keyPressEvent(QKeyEvent *event)
   void keyPressEvent(QKeyEvent *event) override {
-    if (taken[51]) {
-      int handled = 0;
-      CuteQLegendCall51 call = reinterpret_cast<CuteQLegendCall51>(taken[51]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[52]) {
+      int cuteHandled = 0;
+      CuteQLegendCall52 cuteCall = reinterpret_cast<CuteQLegendCall52>(taken[52]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::keyPressEvent(event);
   }
@@ -1318,11 +1345,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::keyReleaseEvent(QKeyEvent *event)
   void keyReleaseEvent(QKeyEvent *event) override {
-    if (taken[52]) {
-      int handled = 0;
-      CuteQLegendCall52 call = reinterpret_cast<CuteQLegendCall52>(taken[52]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[53]) {
+      int cuteHandled = 0;
+      CuteQLegendCall53 cuteCall = reinterpret_cast<CuteQLegendCall53>(taken[53]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::keyReleaseEvent(event);
   }
@@ -1331,11 +1358,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::mousePressEvent(QGraphicsSceneMouseEvent *event)
   void mousePressEvent(QGraphicsSceneMouseEvent *event) override {
-    if (taken[53]) {
-      int handled = 0;
-      CuteQLegendCall53 call = reinterpret_cast<CuteQLegendCall53>(taken[53]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[54]) {
+      int cuteHandled = 0;
+      CuteQLegendCall54 cuteCall = reinterpret_cast<CuteQLegendCall54>(taken[54]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::mousePressEvent(event);
   }
@@ -1344,11 +1371,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::mouseMoveEvent(QGraphicsSceneMouseEvent *event)
   void mouseMoveEvent(QGraphicsSceneMouseEvent *event) override {
-    if (taken[54]) {
-      int handled = 0;
-      CuteQLegendCall54 call = reinterpret_cast<CuteQLegendCall54>(taken[54]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[55]) {
+      int cuteHandled = 0;
+      CuteQLegendCall55 cuteCall = reinterpret_cast<CuteQLegendCall55>(taken[55]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::mouseMoveEvent(event);
   }
@@ -1358,11 +1385,11 @@ public:
   //  void QGraphicsItem::mouseReleaseEvent(QGraphicsSceneMouseEvent
   //      *event)
   void mouseReleaseEvent(QGraphicsSceneMouseEvent *event) override {
-    if (taken[55]) {
-      int handled = 0;
-      CuteQLegendCall55 call = reinterpret_cast<CuteQLegendCall55>(taken[55]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[56]) {
+      int cuteHandled = 0;
+      CuteQLegendCall56 cuteCall = reinterpret_cast<CuteQLegendCall56>(taken[56]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::mouseReleaseEvent(event);
   }
@@ -1372,11 +1399,11 @@ public:
   //  void QGraphicsItem::mouseDoubleClickEvent(QGraphicsSceneMouseEvent
   //      *event)
   void mouseDoubleClickEvent(QGraphicsSceneMouseEvent *event) override {
-    if (taken[56]) {
-      int handled = 0;
-      CuteQLegendCall56 call = reinterpret_cast<CuteQLegendCall56>(taken[56]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[57]) {
+      int cuteHandled = 0;
+      CuteQLegendCall57 cuteCall = reinterpret_cast<CuteQLegendCall57>(taken[57]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::mouseDoubleClickEvent(event);
   }
@@ -1385,11 +1412,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::wheelEvent(QGraphicsSceneWheelEvent *event)
   void wheelEvent(QGraphicsSceneWheelEvent *event) override {
-    if (taken[57]) {
-      int handled = 0;
-      CuteQLegendCall57 call = reinterpret_cast<CuteQLegendCall57>(taken[57]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[58]) {
+      int cuteHandled = 0;
+      CuteQLegendCall58 cuteCall = reinterpret_cast<CuteQLegendCall58>(taken[58]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::wheelEvent(event);
   }
@@ -1398,11 +1425,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::inputMethodEvent(QInputMethodEvent *event)
   void inputMethodEvent(QInputMethodEvent *event) override {
-    if (taken[58]) {
-      int handled = 0;
-      CuteQLegendCall58 call = reinterpret_cast<CuteQLegendCall58>(taken[58]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[59]) {
+      int cuteHandled = 0;
+      CuteQLegendCall59 cuteCall = reinterpret_cast<CuteQLegendCall59>(taken[59]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::inputMethodEvent(event);
   }
@@ -1412,11 +1439,11 @@ public:
   //  QVariant QGraphicsItem::inputMethodQuery(Qt::InputMethodQuery query)
   //      const
   QVariant inputMethodQuery(Qt::InputMethodQuery query) const override {
-    if (taken[59]) {
-      int handled = 0;
-      CuteQLegendCall59 call = reinterpret_cast<CuteQLegendCall59>(taken[59]);
-      const QVariant * given = call(this, static_cast<int>(query), &handled);
-      if (handled && given) return *given;
+    if (taken[60]) {
+      int cuteHandled = 0;
+      CuteQLegendCall60 cuteCall = reinterpret_cast<CuteQLegendCall60>(taken[60]);
+      const QVariant * cuteGiven = cuteCall(this, static_cast<int>(query), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGraphicsItem::inputMethodQuery(query);
   }
@@ -1425,11 +1452,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  bool QGraphicsItem::supportsExtension(Extension extension) const
   bool supportsExtension(QGraphicsItem::Extension extension) const override {
-    if (taken[60]) {
-      int handled = 0;
-      CuteQLegendCall60 call = reinterpret_cast<CuteQLegendCall60>(taken[60]);
-      bool given = call(this, static_cast<int>(extension), &handled);
-      if (handled) return given;
+    if (taken[61]) {
+      int cuteHandled = 0;
+      CuteQLegendCall61 cuteCall = reinterpret_cast<CuteQLegendCall61>(taken[61]);
+      bool cuteGiven = cuteCall(this, static_cast<int>(extension), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsItem::supportsExtension(extension);
   }
@@ -1441,11 +1468,11 @@ public:
   void setExtension(
       QGraphicsItem::Extension extension,
       const QVariant &variant) override {
-    if (taken[61]) {
-      int handled = 0;
-      CuteQLegendCall61 call = reinterpret_cast<CuteQLegendCall61>(taken[61]);
-      call(this, static_cast<int>(extension), &variant, &handled);
-      if (handled) return;
+    if (taken[62]) {
+      int cuteHandled = 0;
+      CuteQLegendCall62 cuteCall = reinterpret_cast<CuteQLegendCall62>(taken[62]);
+      cuteCall(this, static_cast<int>(extension), &variant, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::setExtension(extension, variant);
   }
@@ -1454,11 +1481,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  QVariant QGraphicsItem::extension(const QVariant &variant) const
   QVariant extension(const QVariant &variant) const override {
-    if (taken[62]) {
-      int handled = 0;
-      CuteQLegendCall62 call = reinterpret_cast<CuteQLegendCall62>(taken[62]);
-      const QVariant * given = call(this, &variant, &handled);
-      if (handled && given) return *given;
+    if (taken[63]) {
+      int cuteHandled = 0;
+      CuteQLegendCall63 cuteCall = reinterpret_cast<CuteQLegendCall63>(taken[63]);
+      const QVariant * cuteGiven = cuteCall(this, &variant, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGraphicsItem::extension(variant);
   }

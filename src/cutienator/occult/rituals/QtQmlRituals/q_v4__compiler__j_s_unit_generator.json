@@ -141,6 +141,7 @@
     ],
     "ritual_set_3QV48Compiler15JSUnitGenerator12translations": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_Compiler_JSUnitGenerator": ["address"]
   }
 }

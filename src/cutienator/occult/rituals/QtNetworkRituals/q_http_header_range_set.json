@@ -42,6 +42,7 @@
     "ritual_cute_http_range_at": ["address", "address", "long long"],
     "ritual_cute_http_set_ranges": [
       "nothing", "address", "address", "long long"
-    ]
+    ],
+    "ritual_meta_type_QHttpHeaderRangeSet": ["address"]
   }
 }

@@ -28,6 +28,7 @@
     ],
     "ritual_set_10Qt3DRender6Render17EntityAccumulator9m_manager": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_Render_EntityAccumulator": ["address"]
   }
 }

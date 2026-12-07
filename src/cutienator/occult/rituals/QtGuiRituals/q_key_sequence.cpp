@@ -334,3 +334,40 @@ void ritual_set_12QKeySequence1d(
 
 #endif  // QT_CONFIG(shortcut)
 #endif  // QT_CONFIG(shortcut)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(shortcut)
+#if QT_CONFIG(shortcut)
+
+//  the QMetaType of QKeySequence, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QKeySequence() {
+  return new QMetaType(QMetaType::fromType<QKeySequence>());
+}
+
+//  the meta-object moc wrote for QKeySequence, which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QKeySequence() {
+  return &QKeySequence::staticMetaObject;
+}
+
+//  the QMetaType of QList<QKeySequence>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QKeySequence() {
+  return new QMetaType(QMetaType::fromType<QList<QKeySequence>>());
+}
+
+//  the QMetaSequence of QList<QKeySequence>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QKeySequence() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QKeySequence>>());
+}
+
+#endif  // QT_CONFIG(shortcut)
+#endif  // QT_CONFIG(shortcut)

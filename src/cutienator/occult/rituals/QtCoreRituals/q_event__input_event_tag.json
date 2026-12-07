@@ -5,6 +5,7 @@
   ],
   "sigils": {
     "ritual_ZN6QEvent13InputEventTagC1Ev": ["address"],
-    "ritual_ZN6QEvent13InputEventTagD1Ev": ["nothing", "address"]
+    "ritual_ZN6QEvent13InputEventTagD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QEvent_InputEventTag": ["address"]
   }
 }

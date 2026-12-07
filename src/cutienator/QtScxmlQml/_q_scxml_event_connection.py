@@ -24,11 +24,10 @@ from ..QtCore import QObject, QStringList
 from ..QtQml import QQmlParserStatus
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QBindable, QMetaObject
   from ..QtScxml import QScxmlEvent, QScxmlStateMachine
-  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -140,7 +139,8 @@ class QScxmlEventConnection(QObject, QQmlParserStatus):
     #  QString QScxmlEventConnection::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtScxmlQml', 'ritual_ZN21QScxmlEventConnection2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def _qt_property_m_stateMachine_offset() -> int:
@@ -155,7 +155,8 @@ class QScxmlEventConnection(QObject, QQmlParserStatus):
     return Rituals.callFrom(
         'QtScxmlQml',
         'ritual_ZN21QScxmlEventConnection34_qt_property_m_stateMachine_offs'
-        'etEv')
+        'etEv',
+    )
 
   @staticmethod
   def _qt_property_m_events_offset() -> int:
@@ -169,7 +170,8 @@ class QScxmlEventConnection(QObject, QQmlParserStatus):
     #  size_t QScxmlEventConnection::_qt_property_m_events_offset()
     return Rituals.callFrom(
         'QtScxmlQml',
-        'ritual_ZN21QScxmlEventConnection28_qt_property_m_events_offsetEv')
+        'ritual_ZN21QScxmlEventConnection28_qt_property_m_events_offsetEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -366,7 +368,8 @@ class QScxmlEventConnection(QObject, QQmlParserStatus):
     #  QScxmlEventConnection::QScxmlEventConnection(QObject *parent)
     self._noteCreation(QScxmlEventConnection, lambda: Rituals.callFrom(
         'QtScxmlQml', 'ritual_ZN21QScxmlEventConnectionC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

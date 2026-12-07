@@ -18,6 +18,7 @@
     ],
     "ritual_ZN29QMqttUnsubscriptionProperties17setUserPropertiesERK19QMqttUserProperties": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QMqttUnsubscriptionProperties": ["address"]
   }
 }

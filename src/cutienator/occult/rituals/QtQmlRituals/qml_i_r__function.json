@@ -29,6 +29,7 @@
       "nothing", "address", "address"
     ],
     "ritual_get_5QmlIR8Function4next": ["address", "address"],
-    "ritual_set_5QmlIR8Function4next": ["nothing", "address", "address"]
+    "ritual_set_5QmlIR8Function4next": ["nothing", "address", "address"],
+    "ritual_meta_type_QmlIR_Function": ["address"]
   }
 }

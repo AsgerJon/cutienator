@@ -8,6 +8,7 @@
     "ritual_ZN21QPlatformAudioDevices10PrivateTagC1Ev": ["address"],
     "ritual_ZN21QPlatformAudioDevices10PrivateTagD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QPlatformAudioDevices_PrivateTag": ["address"]
   }
 }

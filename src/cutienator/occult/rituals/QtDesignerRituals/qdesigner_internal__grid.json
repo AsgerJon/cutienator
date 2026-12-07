@@ -80,6 +80,7 @@
     "ritual_get_18qdesigner_internal4Grid8m_deltaY": ["int", "address"],
     "ritual_set_18qdesigner_internal4Grid8m_deltaY": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_qdesigner_internal_Grid": ["address"]
   }
 }

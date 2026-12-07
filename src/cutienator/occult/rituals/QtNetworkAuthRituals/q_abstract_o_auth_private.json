@@ -71,6 +71,10 @@
     ],
     "ritual_set_21QAbstractOAuthPrivate27networkAccessManagerPointer": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QAbstractOAuthPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QAbstractOAuthPrivate": ["address"]
   }
 }

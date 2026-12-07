@@ -29,6 +29,7 @@
     "ritual_get_27QDeclarativeGeoMapItemUtils4vec21y": ["float", "address"],
     "ritual_set_27QDeclarativeGeoMapItemUtils4vec21y": [
       "nothing", "address", "float"
-    ]
+    ],
+    "ritual_meta_type_QDeclarativeGeoMapItemUtils_vec2": ["address"]
   }
 }

@@ -190,6 +190,9 @@
     ],
     "ritual_set_10Qt3DExtras31QDiffuseSpecularMaterialPrivate11m_filterKey": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_Qt3DExtras_QDiffuseSpecularMaterialPrivate": [
+      "address"
     ]
   }
 }

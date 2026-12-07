@@ -104,6 +104,7 @@
     ],
     "ritual_cute_http_config_blacklist": [
       "long long", "address", "address", "address", "long long"
-    ]
+    ],
+    "ritual_meta_type_QHttpServerConfiguration": ["address"]
   }
 }

@@ -43,6 +43,7 @@
     "ritual_get_14QStringMatcher9q_pattern": ["text", "address"],
     "ritual_set_14QStringMatcher9q_pattern": ["nothing", "address", "text"],
     "ritual_get_14QStringMatcher4q_sv": ["text", "address"],
-    "ritual_set_14QStringMatcher4q_sv": ["nothing", "address", "text"]
+    "ritual_set_14QStringMatcher4q_sv": ["nothing", "address", "text"],
+    "ritual_meta_type_QStringMatcher": ["address"]
   }
 }

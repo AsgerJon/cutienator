@@ -79,6 +79,10 @@
     ],
     "ritual_set_19QWaylandViewPrivate24independentFrameCallback": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_take_QWaylandViewPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QWaylandViewPrivate": ["address"]
   }
 }

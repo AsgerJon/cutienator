@@ -99,6 +99,7 @@
     ],
     "ritual_ZN24QCanDbcFileParserPrivate29postProcessSignalMultiplexingEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QCanDbcFileParserPrivate": ["address"]
   }
 }

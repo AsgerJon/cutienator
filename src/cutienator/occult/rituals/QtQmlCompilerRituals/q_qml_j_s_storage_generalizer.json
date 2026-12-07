@@ -25,6 +25,7 @@
     ],
     "ritual_own_ZN24QQmlJSStorageGeneralizer16startInstructionEN3QV44Moth5Instr4TypeE": [
       "int", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QQmlJSStorageGeneralizer": ["address"]
   }
 }

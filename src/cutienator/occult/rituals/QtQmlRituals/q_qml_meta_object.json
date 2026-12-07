@@ -46,6 +46,7 @@
       "bool", "address", "address", "address", "address"
     ],
     "ritual_get_14QQmlMetaObject2_m": ["address", "address"],
-    "ritual_set_14QQmlMetaObject2_m": ["nothing", "address", "address"]
+    "ritual_set_14QQmlMetaObject2_m": ["nothing", "address", "address"],
+    "ritual_meta_type_QQmlMetaObject": ["address"]
   }
 }

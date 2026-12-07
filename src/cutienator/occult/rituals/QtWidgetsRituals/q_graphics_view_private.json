@@ -436,6 +436,7 @@
     "ritual_get_20QGraphicsViewPrivate5scene": ["address", "address"],
     "ritual_set_20QGraphicsViewPrivate5scene": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QGraphicsViewPrivate": ["address"]
   }
 }

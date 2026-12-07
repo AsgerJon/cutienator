@@ -118,6 +118,7 @@
     "ritual_get_14QDialogPrivate9eventLoop": ["address", "address"],
     "ritual_set_14QDialogPrivate9eventLoop": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QDialogPrivate": ["address"]
   }
 }

@@ -158,6 +158,7 @@
       "nothing", "address", "unsigned int"
     ],
     "ritual_get_3QV46Lookup8reserved": ["unsigned int", "address"],
-    "ritual_set_3QV46Lookup8reserved": ["nothing", "address", "unsigned int"]
+    "ritual_set_3QV46Lookup8reserved": ["nothing", "address", "unsigned int"],
+    "ritual_meta_type_QV4_Lookup": ["address"]
   }
 }

@@ -16,3 +16,16 @@ extern "C" Q_DECL_EXPORT
 QGeoRoutingManagerPrivate *ritual_ZN25QGeoRoutingManagerPrivateC1Ev() {
   return new QGeoRoutingManagerPrivate();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QGeoRoutingManagerPrivate, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QGeoRoutingManagerPrivate() {
+  return new QMetaType(QMetaType::fromType<QGeoRoutingManagerPrivate>());
+}

@@ -26,6 +26,10 @@
     ],
     "ritual_set_37QQuickFolderDialogImplAttachedPrivate13breadcrumbBar": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QQuickFolderDialogImplAttachedPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QQuickFolderDialogImplAttachedPrivate": ["address"]
   }
 }

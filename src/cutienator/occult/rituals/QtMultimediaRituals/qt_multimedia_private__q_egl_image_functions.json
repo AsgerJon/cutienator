@@ -26,6 +26,7 @@
     ],
     "ritual_set_19QtMultimediaPrivate18QEglImageFunctions30m_glEGLImageTargetTexture2DOES": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QtMultimediaPrivate_QEglImageFunctions": ["address"]
   }
 }

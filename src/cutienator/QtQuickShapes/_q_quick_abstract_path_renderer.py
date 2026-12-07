@@ -13,18 +13,18 @@ QQuickAbstractPathRenderer binding of the Qt C++
 #  have.
 from __future__ import annotations
 
-import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import abstract, overload
 from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
+from ..occult import Rituals
 from ..QtCore import QList
 from . import QQuickShapePath
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QQuickShapeGradient
   from ..QtGui import QColor, QPainterPath
@@ -60,21 +60,14 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
   'setCosmeticStroke', 'setJoinStyle', 'setCapStyle', 'setStrokeStyle',
   'setFillColor', 'setFillRule', 'setFillGradient', 'setStrokeGradient',
   'setFillTextureProvider', 'setFillTransform', 'setTriangulationScale',
-  'handleSceneChange', 'updateNode'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  'handleSceneChange', 'updateNode'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QQuickAbstractPathRenderer::~QQuickAbstractPathRenderer()': the
     destructor: Python never removes a C++ QQuickAbstractPathRenderer.
-
-  What has no ritual
-  ------------------
-
-  1 of the 23 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the Cute++ class does not fill in every function it leaves
-  open.
 
   What to expect
   --------------
@@ -87,9 +80,13 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQuickAbstractPathRenderer.
-  - Each name of Qt's QQuickAbstractPathRenderer that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+  - A class of a program built on QQuickAbstractPathRenderer writes a
+    function of '__virtual_functions__' in the shape of the cute function of
+    its name. Where Qt hands text as C has it, it is handed a 'str'; where Qt
+    hands memory, an address as a whole number, bytes as 'bytes', or memory
+    to fill as a memoryview for the call alone; a number Qt takes back
+    through its address it gives back after its result. See
+    'CuteMixin._turnHanded'.
   """
 
   #  The enums Qt writes inside QQuickAbstractPathRenderer, each a class in
@@ -136,30 +133,31 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
   __take_ritual__ = 'ritual_take_QQuickAbstractPathRenderer'
 
   #  The functions Qt calls itself that QQuickAbstractPathRenderer is the
-  #  first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'beginSync': (
-          'void QQuickAbstractPathRenderer::beginSync(int, bool *)',
-      ),
-      'setAsyncCallback': (
-          'void QQuickAbstractPathRenderer::setAsyncCallback(void (*)(void '
-          '*), void *)',
-      ),
-  }
-
-  #  The functions Qt calls itself that QQuickAbstractPathRenderer is the
   #  first to declare. A class of a program built on it can write one anew,
   #  and Qt then calls that. For each name: the key C++ knows the function
   #  by, what it gives, and what it takes.
   __virtual_functions__ = {
+      'beginSync': (
+          ('_ZN26QQuickAbstractPathRenderer9beginSyncEiPb',
+           ('nothing', 'nothing', ''),
+           (
+               ('int', 'number', ''),
+               ('address', 'number given back', 'bool'),
+           )),
+      ),
       'endSync': (
           ('_ZN26QQuickAbstractPathRenderer7endSyncEb',
            ('nothing', 'nothing', ''),
            (
                ('bool', 'number', ''),
+           )),
+      ),
+      'setAsyncCallback': (
+          ('_ZN26QQuickAbstractPathRenderer16setAsyncCallbackEPFvPvES0_',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'memory', ''),
+               ('address', 'memory', ''),
            )),
       ),
       'flags': (
@@ -375,10 +373,13 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
     #  void QQuickAbstractPathRenderer::setAsyncCallback(void (*)(void *) a0,
     #      void *a1)
     data = self._memoryOf(data, None, True)
-    self.uglySide.call(
-        'ritual_ZN26QQuickAbstractPathRenderer16setAsyncCallbackEPFvPvES0_',
-        a0, data[0],
-    )
+    ritual = (
+        'ritual_ZN26QQuickAbstractPathRenderer16setAsyncCallbackEPFvPvES0_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN26QQuickAbstractPathRenderer16setAsyncCallbackEPFvP'
+          'vES0_')
+    self.uglySide.call(ritual, a0, data[0])
 
   @overload(int, QQuickPath)
   @overload(int, NoneType)
@@ -807,18 +808,20 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QQuickAbstractPathRenderer::QQuickAbstractPathRenderer()': the
-    class is abstract, so C++ cannot make one, and the Cute++ class does not
-    fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'QQuickAbstractPathRenderer::QQuickAbstractPathRenderer()', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickabstractpathrenderer.html
     """
-    raise NotImplementedError(
-        "'QQuickAbstractPathRenderer.__init__' has no cute function yet. "
-        "Qt's 'QQuickAbstractPathRenderer::QQuickAbstractPathRenderer()': "
-        "the class is abstract, so C++ cannot make one, and the Cute++ "
-        "class does not fill in every function it leaves open.")
+    #  QQuickAbstractPathRenderer::QQuickAbstractPathRenderer()
+    self._noteCreation(QQuickAbstractPathRenderer, lambda: Rituals.callFrom(
+        'QtQuickShapes', 'ritual_ZN26QQuickAbstractPathRendererC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -841,10 +844,14 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
+  @abstract
   def beginSync(self, totalCount: int) -> bool:
     """
-    Calls Qt's 'void QQuickAbstractPathRenderer::beginSync(int totalCount,
-    bool *countChanged)'.
+    Qt's 'void QQuickAbstractPathRenderer::beginSync(int totalCount, bool
+    *countChanged)', an abstract method: a class built on
+    QQuickAbstractPathRenderer writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquickabstractpathrenderer.html#beginSync
@@ -859,16 +866,9 @@ class QQuickAbstractPathRenderer(CuteMixin, metaclass=MetaCute):
     -------
 
     bool
-      What Qt left in 'countChanged', in that order.
+      The number Qt takes back for 'countChanged', written nowhere where Qt
+      hands no place for it.
     """
-    #  void QQuickAbstractPathRenderer::beginSync(int totalCount, bool
-    #      *countChanged)
-    countChanged = ctypes.c_bool()
-    self.uglySide.call(
-        'ritual_ZN26QQuickAbstractPathRenderer9beginSyncEiPb',
-        totalCount, ctypes.addressof(countChanged),
-    )
-    return countChanged.value
 
   @overload(bool)
   @abstract

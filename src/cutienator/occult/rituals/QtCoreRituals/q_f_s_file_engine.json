@@ -177,6 +177,10 @@
     ],
     "ritual_own_ZNK13QFSFileEngine8fileTimeEN11QFileDevice8FileTimeE": [
       "address", "address", "int"
-    ]
+    ],
+    "ritual_own_ZN13QFSFileEngine5writeEPKcx": [
+      "long long", "address", "chars", "long long"
+    ],
+    "ritual_meta_type_QFSFileEngine": ["address"]
   }
 }

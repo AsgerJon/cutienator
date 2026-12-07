@@ -60,6 +60,9 @@
     ],
     "ritual_drop_QPrinterInfo__QList_QPrinter_ColorMode": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QPrinterInfo": ["address"],
+    "ritual_list_meta_type_QPrinterInfo": ["address"],
+    "ritual_list_meta_sequence_QPrinterInfo": ["address"]
   }
 }

@@ -40,6 +40,7 @@
     "ritual_get_27QResourceFileEngineIterator5index": ["int", "address"],
     "ritual_set_27QResourceFileEngineIterator5index": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QResourceFileEngineIterator": ["address"]
   }
 }

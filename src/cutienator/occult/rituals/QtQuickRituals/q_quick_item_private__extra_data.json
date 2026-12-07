@@ -181,6 +181,7 @@
     "ritual_get_17QQuickItemPrivate9ExtraData4mask": ["address", "address"],
     "ritual_set_17QQuickItemPrivate9ExtraData4mask": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickItemPrivate_ExtraData": ["address"]
   }
 }

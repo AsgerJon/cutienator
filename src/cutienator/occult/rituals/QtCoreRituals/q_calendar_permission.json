@@ -22,6 +22,8 @@
     ],
     "ritual_ZN19QCalendarPermission4swapERS_": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QCalendarPermission": ["address"],
+    "ritual_method_list_QCalendarPermission": ["address"]
   }
 }

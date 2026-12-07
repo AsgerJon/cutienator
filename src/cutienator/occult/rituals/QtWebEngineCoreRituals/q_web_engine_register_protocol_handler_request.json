@@ -32,6 +32,10 @@
     ],
     "ritual_ZN40QWebEngineRegisterProtocolHandlerRequestC1ERKS_": [
       "address", "address"
+    ],
+    "ritual_meta_type_QWebEngineRegisterProtocolHandlerRequest": ["address"],
+    "ritual_method_list_QWebEngineRegisterProtocolHandlerRequest": [
+      "address"
     ]
   }
 }

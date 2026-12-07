@@ -21,6 +21,7 @@
     "ritual_get_3QV423InternalClassTransition5flags": ["int", "address"],
     "ritual_set_3QV423InternalClassTransition5flags": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QV4_InternalClassTransition": ["address"]
   }
 }

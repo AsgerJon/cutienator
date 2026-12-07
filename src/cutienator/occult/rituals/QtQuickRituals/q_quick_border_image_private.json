@@ -48,6 +48,7 @@
     "ritual_get_24QQuickBorderImagePrivate8sciReply": ["address", "address"],
     "ritual_set_24QQuickBorderImagePrivate8sciReply": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickBorderImagePrivate": ["address"]
   }
 }

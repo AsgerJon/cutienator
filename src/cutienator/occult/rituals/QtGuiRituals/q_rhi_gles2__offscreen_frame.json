@@ -11,6 +11,7 @@
     "ritual_get_9QRhiGles214OffscreenFrame6active": ["bool", "address"],
     "ritual_set_9QRhiGles214OffscreenFrame6active": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QRhiGles2_OffscreenFrame": ["address"]
   }
 }

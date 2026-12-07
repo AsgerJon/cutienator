@@ -11,6 +11,8 @@
     ],
     "ritual_set_17QTapSensorPrivate21returnDoubleTapEvents": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_take_QTapSensorPrivate": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QTapSensorPrivate": ["address"]
   }
 }

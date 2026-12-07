@@ -39,6 +39,8 @@
     ],
     "ritual_ZN25QQuickColorSpaceValueTypeD1Ev": ["nothing", "address"],
     "ritual_ZN25QQuickColorSpaceValueTypeC1Ev": ["address"],
-    "ritual_ZN25QQuickColorSpaceValueTypeC1ERKS_": ["address", "address"]
+    "ritual_ZN25QQuickColorSpaceValueTypeC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QQuickColorSpaceValueType": ["address"],
+    "ritual_method_list_QQuickColorSpaceValueType": ["address"]
   }
 }

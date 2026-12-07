@@ -28,6 +28,7 @@
     "ritual_get_22QStyleOptionTabBarBase12documentMode": ["bool", "address"],
     "ritual_set_22QStyleOptionTabBarBase12documentMode": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QStyleOptionTabBarBase": ["address"]
   }
 }

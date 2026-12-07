@@ -41,6 +41,7 @@
     "ritual_get_23QGeoPolygonPrivateEager9m_maxLati": ["double", "address"],
     "ritual_set_23QGeoPolygonPrivateEager9m_maxLati": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_meta_type_QGeoPolygonPrivateEager": ["address"]
   }
 }

@@ -38,6 +38,8 @@
     ],
     "ritual_drop_QFontDialogOptions__qsp_QFontDialogOptions": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QFontDialogOptions": ["address"],
+    "ritual_method_list_QFontDialogOptions": ["address"]
   }
 }

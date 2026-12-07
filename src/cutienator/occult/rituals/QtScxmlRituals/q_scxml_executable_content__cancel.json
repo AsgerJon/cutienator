@@ -21,6 +21,7 @@
     ],
     "ritual_set_23QScxmlExecutableContent6Cancel10sendidexpr": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QScxmlExecutableContent_Cancel": ["address"]
   }
 }

@@ -21,6 +21,7 @@
       "nothing", "address", "double"
     ],
     "ritual_get_20QPlaceRatingsPrivate5count": ["int", "address"],
-    "ritual_set_20QPlaceRatingsPrivate5count": ["nothing", "address", "int"]
+    "ritual_set_20QPlaceRatingsPrivate5count": ["nothing", "address", "int"],
+    "ritual_meta_type_QPlaceRatingsPrivate": ["address"]
   }
 }

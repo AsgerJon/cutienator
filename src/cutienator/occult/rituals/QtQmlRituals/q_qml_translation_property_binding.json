@@ -21,6 +21,7 @@
     "ritual_ZN30QQmlTranslationPropertyBindingC1Ev": ["address"],
     "ritual_ZN30QQmlTranslationPropertyBindingC1ERKS_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlTranslationPropertyBinding": ["address"]
   }
 }

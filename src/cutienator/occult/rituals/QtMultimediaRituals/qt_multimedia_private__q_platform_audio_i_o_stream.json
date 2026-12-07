@@ -43,6 +43,9 @@
     ],
     "ritual_get_19QtMultimediaPrivate22QPlatformAudioIOStream20m_nativePeriodFrames": [
       "address", "address"
+    ],
+    "ritual_meta_type_QtMultimediaPrivate_QPlatformAudioIOStream": [
+      "address"
     ]
   }
 }

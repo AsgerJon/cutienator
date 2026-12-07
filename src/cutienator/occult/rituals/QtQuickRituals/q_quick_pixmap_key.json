@@ -17,6 +17,7 @@
     "ritual_get_15QQuickPixmapKey5frame": ["int", "address"],
     "ritual_set_15QQuickPixmapKey5frame": ["nothing", "address", "int"],
     "ritual_get_15QQuickPixmapKey7options": ["address", "address"],
-    "ritual_set_15QQuickPixmapKey7options": ["nothing", "address", "address"]
+    "ritual_set_15QQuickPixmapKey7options": ["nothing", "address", "address"],
+    "ritual_meta_type_QQuickPixmapKey": ["address"]
   }
 }

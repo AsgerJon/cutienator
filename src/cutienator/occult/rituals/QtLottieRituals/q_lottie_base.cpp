@@ -617,3 +617,28 @@ void ritual_own_ZNK11QLottieBase6renderER15QLottieRenderer(
     QLottieRenderer *renderer) {
   self->QLottieBase::render(*renderer);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QLottieBase, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QLottieBase() {
+  return new QMetaType(QMetaType::fromType<QLottieBase>());
+}
+
+//  the QMetaType of QList<QLottieBase *>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QLottieBase_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QLottieBase *>>());
+}
+
+//  the QMetaSequence of QList<QLottieBase *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QLottieBase_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QLottieBase *>>());
+}

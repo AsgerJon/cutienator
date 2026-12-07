@@ -107,6 +107,7 @@
     ],
     "ritual_set_20QQuickOverlayPrivate24lastActiveFocusItemPopup": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickOverlayPrivate": ["address"]
   }
 }

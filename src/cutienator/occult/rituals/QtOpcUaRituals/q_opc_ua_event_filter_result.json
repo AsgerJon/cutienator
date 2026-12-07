@@ -32,6 +32,7 @@
     ],
     "ritual_drop_QOpcUaEventFilterResult__QList_QOpcUa_UaStatusCode": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpcUaEventFilterResult": ["address"]
   }
 }

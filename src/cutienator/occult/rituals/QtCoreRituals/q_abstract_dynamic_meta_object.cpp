@@ -14,12 +14,15 @@
 #if !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0))
 typedef void * (*CuteQAbstractDynamicMetaObjectCall0)(const void *, QObject *, int *);
 #endif  // !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0))
-typedef void (*CuteQAbstractDynamicMetaObjectCall1)(const void *, QObject *, int *);
+typedef int (*CuteQAbstractDynamicMetaObjectCall1)(const void *, const char *, const char *, int *);
+typedef int (*CuteQAbstractDynamicMetaObjectCall2)(const void *, QObject *, int, int, void **, int *);
+typedef int (*CuteQAbstractDynamicMetaObjectCall3)(const void *, int, int, void **, int *);
+typedef void (*CuteQAbstractDynamicMetaObjectCall4)(const void *, QObject *, int *);
 class CuteQAbstractDynamicMetaObject : public QAbstractDynamicMetaObject {
 public:
   using QAbstractDynamicMetaObject::QAbstractDynamicMetaObject;
   CuteQAbstractDynamicMetaObject(const QAbstractDynamicMetaObject & other) : QAbstractDynamicMetaObject(other) {}
-  void *taken[2] = {};
+  void *taken[5] = {};
 
   bool take(const char *key, void *call) {
 #if !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0))
@@ -28,8 +31,20 @@ public:
       return true;
     }
 #endif  // !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0))
-    if (!std::strcmp(key, "_ZN22QDynamicMetaObjectData15objectDestroyedEP7QObject")) {
+    if (!std::strcmp(key, "_ZN26QAbstractDynamicMetaObject14createPropertyEPKcS1_")) {
       taken[1] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN22QDynamicMetaObjectData8metaCallEP7QObjectN11QMetaObject4CallEiPPv")) {
+      taken[2] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN26QAbstractDynamicMetaObject8metaCallEN11QMetaObject4CallEiPPv")) {
+      taken[3] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN22QDynamicMetaObjectData15objectDestroyedEP7QObject")) {
+      taken[4] = call;
       return true;
     }
     return false;
@@ -40,22 +55,62 @@ public:
   //      *a0)
   QMetaObject *toDynamicMetaObject(QObject *a0) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQAbstractDynamicMetaObjectCall0 call = reinterpret_cast<CuteQAbstractDynamicMetaObjectCall0>(taken[0]);
-      void * given = call(this, a0, &handled);
-      if (handled) return static_cast<QMetaObject *>(given);
+      int cuteHandled = 0;
+      CuteQAbstractDynamicMetaObjectCall0 cuteCall = reinterpret_cast<CuteQAbstractDynamicMetaObjectCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return static_cast<QMetaObject *>(cuteGiven);
     }
     return QAbstractDynamicMetaObject::toDynamicMetaObject(a0);
   }
 #endif  // !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0))
 
+  //  int QAbstractDynamicMetaObject::createProperty(const char *a0, const
+  //      char *a1)
+  int createProperty(const char *a0, const char *a1) override {
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQAbstractDynamicMetaObjectCall1 cuteCall = reinterpret_cast<CuteQAbstractDynamicMetaObjectCall1>(taken[1]);
+      int cuteGiven = cuteCall(this, a0, a1, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QAbstractDynamicMetaObject::createProperty(a0, a1);
+  }
+
+  //  int QAbstractDynamicMetaObject::metaCall(QObject *a0,
+  //      QMetaObject::Call c, int _id, void **a)
+  int metaCall(
+      QObject *a0,
+      QMetaObject::Call c,
+      int _id,
+      void **a) override {
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQAbstractDynamicMetaObjectCall2 cuteCall = reinterpret_cast<CuteQAbstractDynamicMetaObjectCall2>(taken[2]);
+      int cuteGiven = cuteCall(this, a0, static_cast<int>(c), _id, a, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QAbstractDynamicMetaObject::metaCall(a0, c, _id, a);
+  }
+
+  //  int QAbstractDynamicMetaObject::metaCall(QMetaObject::Call a0, int
+  //      _id, void **a2)
+  int metaCall(QMetaObject::Call a0, int _id, void **a2) override {
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQAbstractDynamicMetaObjectCall3 cuteCall = reinterpret_cast<CuteQAbstractDynamicMetaObjectCall3>(taken[3]);
+      int cuteGiven = cuteCall(this, static_cast<int>(a0), _id, a2, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QAbstractDynamicMetaObject::metaCall(a0, _id, a2);
+  }
+
   //  void QDynamicMetaObjectData::objectDestroyed(QObject *a0)
   void objectDestroyed(QObject *a0) override {
-    if (taken[1]) {
-      int handled = 0;
-      CuteQAbstractDynamicMetaObjectCall1 call = reinterpret_cast<CuteQAbstractDynamicMetaObjectCall1>(taken[1]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQAbstractDynamicMetaObjectCall4 cuteCall = reinterpret_cast<CuteQAbstractDynamicMetaObjectCall4>(taken[4]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QDynamicMetaObjectData::objectDestroyed(a0);
   }
@@ -154,4 +209,50 @@ extern "C" Q_DECL_EXPORT
 QAbstractDynamicMetaObject *ritual_ZN26QAbstractDynamicMetaObjectC1ERKS_(
     const QAbstractDynamicMetaObject *other) {
   return new CuteQAbstractDynamicMetaObject(*other);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  int QAbstractDynamicMetaObject::createProperty(const char *a0, const char
+//      *a1)
+extern "C" Q_DECL_EXPORT
+int ritual_own_ZN26QAbstractDynamicMetaObject14createPropertyEPKcS1_(
+    QAbstractDynamicMetaObject *self,
+    const char *a0,
+    const char *a1) {
+  return self->QAbstractDynamicMetaObject::createProperty(a0, a1);
+}
+
+//  int QAbstractDynamicMetaObject::metaCall(QObject *a0, QMetaObject::Call
+//      c, int _id, void **a)
+extern "C" Q_DECL_EXPORT
+int ritual_own_ZN26QAbstractDynamicMetaObject8metaCallEP7QObjectN11QMetaObject4CallEiPPv(
+    QAbstractDynamicMetaObject *self,
+    QObject *a0,
+    QMetaObject::Call c,
+    int _id,
+    void **a) {
+  return self->QAbstractDynamicMetaObject::metaCall(a0, c, _id, a);
+}
+
+//  int QAbstractDynamicMetaObject::metaCall(QMetaObject::Call a0, int _id,
+//      void **a2)
+extern "C" Q_DECL_EXPORT
+int ritual_own_ZN26QAbstractDynamicMetaObject8metaCallEN11QMetaObject4CallEiPPv(
+    QAbstractDynamicMetaObject *self,
+    QMetaObject::Call a0,
+    int _id,
+    void **a2) {
+  return self->QAbstractDynamicMetaObject::metaCall(a0, _id, a2);
+}
+
+//  the QMetaType of QAbstractDynamicMetaObject, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QAbstractDynamicMetaObject() {
+  return new QMetaType(QMetaType::fromType<QAbstractDynamicMetaObject>());
 }

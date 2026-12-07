@@ -69,6 +69,7 @@
     "ritual_drop_QAccessibleTableInterface__QList_int": [
       "nothing", "address"
     ],
-    "ritual_ZN25QAccessibleTableInterfaceC1Ev": ["address"]
+    "ritual_ZN25QAccessibleTableInterfaceC1Ev": ["address"],
+    "ritual_meta_type_QAccessibleTableInterface": ["address"]
   }
 }

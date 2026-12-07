@@ -863,3 +863,28 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_6QColor5cspec(QColor *self, QColor::Spec value) {
   self->cspec = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QColor, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QColor() {
+  return new QMetaType(QMetaType::fromType<QColor>());
+}
+
+//  the QMetaType of QList<QColor>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QColor() {
+  return new QMetaType(QMetaType::fromType<QList<QColor>>());
+}
+
+//  the QMetaSequence of QList<QColor>, as QMetaSequence::fromContainer gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QColor() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QColor>>());
+}

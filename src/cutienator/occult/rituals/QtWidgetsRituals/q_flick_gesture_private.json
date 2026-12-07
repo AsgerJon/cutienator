@@ -23,6 +23,10 @@
     "ritual_get_20QFlickGesturePrivate8receiver": ["address", "address"],
     "ritual_set_20QFlickGesturePrivate8receiver": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QFlickGesturePrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QFlickGesturePrivate": ["address"]
   }
 }

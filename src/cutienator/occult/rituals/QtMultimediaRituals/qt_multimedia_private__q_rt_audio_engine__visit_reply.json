@@ -10,6 +10,9 @@
     ],
     "ritual_ZN19QtMultimediaPrivate14QRtAudioEngine10VisitReplyD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QtMultimediaPrivate_QRtAudioEngine_VisitReply": [
+      "address"
     ]
   }
 }

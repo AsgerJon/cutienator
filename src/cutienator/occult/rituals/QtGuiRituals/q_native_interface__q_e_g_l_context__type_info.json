@@ -8,6 +8,7 @@
     "ritual_ZN16QNativeInterface11QEGLContext8TypeInfoC1Ev": ["address"],
     "ritual_ZN16QNativeInterface11QEGLContext8TypeInfoD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QNativeInterface_QEGLContext_TypeInfo": ["address"]
   }
 }

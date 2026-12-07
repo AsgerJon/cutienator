@@ -44,6 +44,7 @@
     ],
     "ritual_set_33QQuickPointerDeviceHandlerPrivate17acceptedModifiers": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QQuickPointerDeviceHandlerPrivate": ["address"]
   }
 }

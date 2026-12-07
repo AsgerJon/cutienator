@@ -1400,6 +1400,7 @@
     ],
     "ritual_own_ZN6QQmlJS3AST9JSVisitor8endVisitEPNS0_10UiRequiredE": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlJS_AST_JSVisitor": ["address"]
   }
 }

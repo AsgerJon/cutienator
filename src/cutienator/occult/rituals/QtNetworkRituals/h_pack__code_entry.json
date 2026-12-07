@@ -19,6 +19,7 @@
     "ritual_get_5HPack9CodeEntry9bitLength": ["unsigned int", "address"],
     "ritual_set_5HPack9CodeEntry9bitLength": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_HPack_CodeEntry": ["address"]
   }
 }

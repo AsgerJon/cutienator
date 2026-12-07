@@ -57,6 +57,9 @@ class QJSNumberCoercion(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QJSNumberCoercion back gives a copy the ritual made
     for Python, in a new cute QJSNumberCoercion.
+  - Qt's QJSNumberCoercion has static functions beside functions of the
+    object at 'toInteger'. Through an object, as in C++, a call only a static
+    function takes is handed to it, through the class.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -150,6 +153,15 @@ class QJSNumberCoercion(CuteMixin, metaclass=MetaCute):
     """
     #  int QJSNumberCoercion::toInteger()
     return self.uglySide.call('ritual_ZN17QJSNumberCoercion9toIntegerEv')
+
+  @overload(float)
+  def toInteger(self, *args: object, **kwargs: object) -> int:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QJSNumberCoercion.toInteger(...)',
+    which calls Qt's 'static int QJSNumberCoercion::toInteger(double d)'.
+    """
+    return QJSNumberCoercion.toInteger(*args, **kwargs)
 
   @staticmethod
   @overload(float, float)

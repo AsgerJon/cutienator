@@ -16,6 +16,7 @@
 #include <QtCore/private/qobject_p.h>
 #include <QtCore/private/qeventloop_p.h>
 #include <QtCore/private/qthread_p.h>
+#include <cstring>
 #if __has_include(<cxxabi.h>)
 #  include <cxxabi.h>
 #endif
@@ -35,6 +36,41 @@ inline QEventLoopPrivate::~QEventLoopPrivate()
     = default;
 //  -----------------------------------------------------------------------
 
+//  A QEventLoopPrivate that Python can take functions over in. Every QEventLoopPrivate
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQEventLoopPrivateCall0)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+class CuteQEventLoopPrivate : public QEventLoopPrivate {
+public:
+  using QEventLoopPrivate::QEventLoopPrivate;
+  void *taken[1] = {};
+
+  bool take(const char *key, void *call) {
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[0] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+    return false;
+  }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQEventLoopPrivateCall0 cuteCall = reinterpret_cast<CuteQEventLoopPrivateCall0>(taken[0]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+};
+
 //  QEventLoop *QEventLoopPrivate::q_func()
 extern "C" Q_DECL_EXPORT
 QEventLoop *ritual_ZN17QEventLoopPrivate6q_funcEv(QEventLoopPrivate *self) {
@@ -51,7 +87,7 @@ const QEventLoop *ritual_ZNK17QEventLoopPrivate6q_funcEv(
 //  QEventLoopPrivate::QEventLoopPrivate()
 extern "C" Q_DECL_EXPORT
 QEventLoopPrivate *ritual_ZN17QEventLoopPrivateC1Ev() {
-  return new QEventLoopPrivate();
+  return new CuteQEventLoopPrivate();
 }
 
 //  QEventLoopPrivate::~QEventLoopPrivate()
@@ -134,4 +170,26 @@ void ritual_set_17QEventLoopPrivate6inExec(
     QEventLoopPrivate *self,
     bool value) {
   self->inExec = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  a Python function taken by a CuteQEventLoopPrivate, for the function
+//      named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QEventLoopPrivate(
+    QEventLoopPrivate *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQEventLoopPrivate *>(self)->take(key, call);
+}
+
+//  the QMetaType of QEventLoopPrivate, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QEventLoopPrivate() {
+  return new QMetaType(QMetaType::fromType<QEventLoopPrivate>());
 }

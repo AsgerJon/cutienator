@@ -166,6 +166,7 @@
     ],
     "ritual_own_ZNK20QPlacePrivateDefault18extendedAttributesEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QPlacePrivateDefault": ["address"]
   }
 }

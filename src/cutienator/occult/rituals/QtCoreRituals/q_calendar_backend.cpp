@@ -32,19 +32,20 @@ typedef bool (*CuteQCalendarBackendCall10)(const void *, int *);
 typedef int (*CuteQCalendarBackendCall11)(const void *, int *);
 typedef int (*CuteQCalendarBackendCall12)(const void *, int *);
 typedef int (*CuteQCalendarBackendCall13)(const void *, int *);
-typedef const QCalendar::YearMonthDay * (*CuteQCalendarBackendCall14)(const void *, qint64, int *);
-typedef int (*CuteQCalendarBackendCall15)(const void *, qint64, int *);
-typedef qint64 (*CuteQCalendarBackendCall16)(const void *, const QCalendar::YearMonthDay *, int, int *);
-typedef QString * (*CuteQCalendarBackendCall17)(const void *, const QLocale *, int, int, int, int *);
+typedef bool (*CuteQCalendarBackendCall14)(const void *, int, int, int, qint64 *, int *);
+typedef const QCalendar::YearMonthDay * (*CuteQCalendarBackendCall15)(const void *, qint64, int *);
+typedef int (*CuteQCalendarBackendCall16)(const void *, qint64, int *);
+typedef qint64 (*CuteQCalendarBackendCall17)(const void *, const QCalendar::YearMonthDay *, int, int *);
 typedef QString * (*CuteQCalendarBackendCall18)(const void *, const QLocale *, int, int, int, int *);
-typedef QString * (*CuteQCalendarBackendCall19)(const void *, const QLocale *, int, int, int *);
+typedef QString * (*CuteQCalendarBackendCall19)(const void *, const QLocale *, int, int, int, int *);
 typedef QString * (*CuteQCalendarBackendCall20)(const void *, const QLocale *, int, int, int *);
-typedef void * (*CuteQCalendarBackendCall21)(const void *, int *);
+typedef QString * (*CuteQCalendarBackendCall21)(const void *, const QLocale *, int, int, int *);
 typedef void * (*CuteQCalendarBackendCall22)(const void *, int *);
+typedef void * (*CuteQCalendarBackendCall23)(const void *, int *);
 class CuteQCalendarBackend : public QCalendarBackend {
 public:
   using QCalendarBackend::QCalendarBackend;
-  void *taken[23] = {};
+  void *taken[24] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK16QCalendarBackend4nameEv")) {
@@ -103,40 +104,44 @@ public:
       taken[13] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK16QCalendarBackend15julianDayToDateEx")) {
+    if (!std::strcmp(key, "_ZNK16QCalendarBackend15dateToJulianDayEiiiPx")) {
       taken[14] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK16QCalendarBackend9dayOfWeekEx")) {
+    if (!std::strcmp(key, "_ZNK16QCalendarBackend15julianDayToDateEx")) {
       taken[15] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK16QCalendarBackend21matchCenturyToWeekdayERKN9QCalendar12YearMonthDayEi")) {
+    if (!std::strcmp(key, "_ZNK16QCalendarBackend9dayOfWeekEx")) {
       taken[16] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK16QCalendarBackend9monthNameERK7QLocaleiiNS0_10FormatTypeE")) {
+    if (!std::strcmp(key, "_ZNK16QCalendarBackend21matchCenturyToWeekdayERKN9QCalendar12YearMonthDayEi")) {
       taken[17] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK16QCalendarBackend19standaloneMonthNameERK7QLocaleiiNS0_10FormatTypeE")) {
+    if (!std::strcmp(key, "_ZNK16QCalendarBackend9monthNameERK7QLocaleiiNS0_10FormatTypeE")) {
       taken[18] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK16QCalendarBackend11weekDayNameERK7QLocaleiNS0_10FormatTypeE")) {
+    if (!std::strcmp(key, "_ZNK16QCalendarBackend19standaloneMonthNameERK7QLocaleiiNS0_10FormatTypeE")) {
       taken[19] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK16QCalendarBackend21standaloneWeekDayNameERK7QLocaleiNS0_10FormatTypeE")) {
+    if (!std::strcmp(key, "_ZNK16QCalendarBackend11weekDayNameERK7QLocaleiNS0_10FormatTypeE")) {
       taken[20] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK16QCalendarBackend20localeMonthIndexDataEv")) {
+    if (!std::strcmp(key, "_ZNK16QCalendarBackend21standaloneWeekDayNameERK7QLocaleiNS0_10FormatTypeE")) {
       taken[21] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK16QCalendarBackend15localeMonthDataEv")) {
+    if (!std::strcmp(key, "_ZNK16QCalendarBackend20localeMonthIndexDataEv")) {
       taken[22] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK16QCalendarBackend15localeMonthDataEv")) {
+      taken[23] = call;
       return true;
     }
     return false;
@@ -145,36 +150,36 @@ public:
   //  QString QCalendarBackend::name() const
   QString name() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQCalendarBackendCall0 call = reinterpret_cast<CuteQCalendarBackendCall0>(taken[0]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQCalendarBackendCall0 cuteCall = reinterpret_cast<CuteQCalendarBackendCall0>(taken[0]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
-    return {};
+    return QString();
   }
 
   //  int QCalendarBackend::daysInMonth(int month, int year) const
   int daysInMonth(int month, int year) const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQCalendarBackendCall1 call = reinterpret_cast<CuteQCalendarBackendCall1>(taken[1]);
-      int given = call(this, month, year, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQCalendarBackendCall1 cuteCall = reinterpret_cast<CuteQCalendarBackendCall1>(taken[1]);
+      int cuteGiven = cuteCall(this, month, year, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 
   //  int QCalendarBackend::daysInYear(int year) const
   int daysInYear(int year) const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQCalendarBackendCall2 call = reinterpret_cast<CuteQCalendarBackendCall2>(taken[2]);
-      int given = call(this, year, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQCalendarBackendCall2 cuteCall = reinterpret_cast<CuteQCalendarBackendCall2>(taken[2]);
+      int cuteGiven = cuteCall(this, year, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QCalendarBackend::daysInYear(year);
   }
@@ -182,10 +187,10 @@ public:
   //  int QCalendarBackend::monthsInYear(int year) const
   int monthsInYear(int year) const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQCalendarBackendCall3 call = reinterpret_cast<CuteQCalendarBackendCall3>(taken[3]);
-      int given = call(this, year, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQCalendarBackendCall3 cuteCall = reinterpret_cast<CuteQCalendarBackendCall3>(taken[3]);
+      int cuteGiven = cuteCall(this, year, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QCalendarBackend::monthsInYear(year);
   }
@@ -194,10 +199,10 @@ public:
   //      const
   bool isDateValid(int year, int month, int day) const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQCalendarBackendCall4 call = reinterpret_cast<CuteQCalendarBackendCall4>(taken[4]);
-      bool given = call(this, year, month, day, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQCalendarBackendCall4 cuteCall = reinterpret_cast<CuteQCalendarBackendCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, year, month, day, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QCalendarBackend::isDateValid(year, month, day);
   }
@@ -205,54 +210,54 @@ public:
   //  bool QCalendarBackend::isLeapYear(int year) const
   bool isLeapYear(int year) const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQCalendarBackendCall5 call = reinterpret_cast<CuteQCalendarBackendCall5>(taken[5]);
-      bool given = call(this, year, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQCalendarBackendCall5 cuteCall = reinterpret_cast<CuteQCalendarBackendCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, year, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QCalendarBackend::isLunar() const
   bool isLunar() const override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQCalendarBackendCall6 call = reinterpret_cast<CuteQCalendarBackendCall6>(taken[6]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQCalendarBackendCall6 cuteCall = reinterpret_cast<CuteQCalendarBackendCall6>(taken[6]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QCalendarBackend::isLuniSolar() const
   bool isLuniSolar() const override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQCalendarBackendCall7 call = reinterpret_cast<CuteQCalendarBackendCall7>(taken[7]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQCalendarBackendCall7 cuteCall = reinterpret_cast<CuteQCalendarBackendCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QCalendarBackend::isSolar() const
   bool isSolar() const override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQCalendarBackendCall8 call = reinterpret_cast<CuteQCalendarBackendCall8>(taken[8]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQCalendarBackendCall8 cuteCall = reinterpret_cast<CuteQCalendarBackendCall8>(taken[8]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  bool QCalendarBackend::isProleptic() const
   bool isProleptic() const override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQCalendarBackendCall9 call = reinterpret_cast<CuteQCalendarBackendCall9>(taken[9]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQCalendarBackendCall9 cuteCall = reinterpret_cast<CuteQCalendarBackendCall9>(taken[9]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QCalendarBackend::isProleptic();
   }
@@ -260,10 +265,10 @@ public:
   //  bool QCalendarBackend::hasYearZero() const
   bool hasYearZero() const override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQCalendarBackendCall10 call = reinterpret_cast<CuteQCalendarBackendCall10>(taken[10]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQCalendarBackendCall10 cuteCall = reinterpret_cast<CuteQCalendarBackendCall10>(taken[10]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QCalendarBackend::hasYearZero();
   }
@@ -271,10 +276,10 @@ public:
   //  int QCalendarBackend::maximumDaysInMonth() const
   int maximumDaysInMonth() const override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQCalendarBackendCall11 call = reinterpret_cast<CuteQCalendarBackendCall11>(taken[11]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQCalendarBackendCall11 cuteCall = reinterpret_cast<CuteQCalendarBackendCall11>(taken[11]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QCalendarBackend::maximumDaysInMonth();
   }
@@ -282,10 +287,10 @@ public:
   //  int QCalendarBackend::minimumDaysInMonth() const
   int minimumDaysInMonth() const override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQCalendarBackendCall12 call = reinterpret_cast<CuteQCalendarBackendCall12>(taken[12]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQCalendarBackendCall12 cuteCall = reinterpret_cast<CuteQCalendarBackendCall12>(taken[12]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QCalendarBackend::minimumDaysInMonth();
   }
@@ -293,33 +298,49 @@ public:
   //  int QCalendarBackend::maximumMonthsInYear() const
   int maximumMonthsInYear() const override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQCalendarBackendCall13 call = reinterpret_cast<CuteQCalendarBackendCall13>(taken[13]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQCalendarBackendCall13 cuteCall = reinterpret_cast<CuteQCalendarBackendCall13>(taken[13]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QCalendarBackend::maximumMonthsInYear();
+  }
+
+  //  bool QCalendarBackend::dateToJulianDay(int year, int month, int day,
+  //      qint64 *jd) const
+  bool dateToJulianDay(
+      int year,
+      int month,
+      int day,
+      qint64 *jd) const override {
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQCalendarBackendCall14 cuteCall = reinterpret_cast<CuteQCalendarBackendCall14>(taken[14]);
+      bool cuteGiven = cuteCall(this, year, month, day, jd, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return bool();
   }
 
   //  QCalendar::YearMonthDay QCalendarBackend::julianDayToDate(qint64 jd)
   //      const
   QCalendar::YearMonthDay julianDayToDate(qint64 jd) const override {
-    if (taken[14]) {
-      int handled = 0;
-      CuteQCalendarBackendCall14 call = reinterpret_cast<CuteQCalendarBackendCall14>(taken[14]);
-      const QCalendar::YearMonthDay * given = call(this, jd, &handled);
-      if (handled && given) return *given;
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteQCalendarBackendCall15 cuteCall = reinterpret_cast<CuteQCalendarBackendCall15>(taken[15]);
+      const QCalendar::YearMonthDay * cuteGiven = cuteCall(this, jd, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QCalendar::YearMonthDay();
   }
 
   //  int QCalendarBackend::dayOfWeek(qint64 jd) const
   int dayOfWeek(qint64 jd) const override {
-    if (taken[15]) {
-      int handled = 0;
-      CuteQCalendarBackendCall15 call = reinterpret_cast<CuteQCalendarBackendCall15>(taken[15]);
-      int given = call(this, jd, &handled);
-      if (handled) return given;
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQCalendarBackendCall16 cuteCall = reinterpret_cast<CuteQCalendarBackendCall16>(taken[16]);
+      int cuteGiven = cuteCall(this, jd, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QCalendarBackend::dayOfWeek(jd);
   }
@@ -329,11 +350,11 @@ public:
   qint64 matchCenturyToWeekday(
       const QCalendar::YearMonthDay &parts,
       int dow) const override {
-    if (taken[16]) {
-      int handled = 0;
-      CuteQCalendarBackendCall16 call = reinterpret_cast<CuteQCalendarBackendCall16>(taken[16]);
-      qint64 given = call(this, &parts, dow, &handled);
-      if (handled) return given;
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteQCalendarBackendCall17 cuteCall = reinterpret_cast<CuteQCalendarBackendCall17>(taken[17]);
+      qint64 cuteGiven = cuteCall(this, &parts, dow, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QCalendarBackend::matchCenturyToWeekday(parts, dow);
   }
@@ -345,14 +366,14 @@ public:
       int month,
       int year,
       QLocale::FormatType format) const override {
-    if (taken[17]) {
-      int handled = 0;
-      CuteQCalendarBackendCall17 call = reinterpret_cast<CuteQCalendarBackendCall17>(taken[17]);
-      QString * given = call(this, &locale, month, year, static_cast<int>(format), &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteQCalendarBackendCall18 cuteCall = reinterpret_cast<CuteQCalendarBackendCall18>(taken[18]);
+      QString * cuteGiven = cuteCall(this, &locale, month, year, static_cast<int>(format), &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QCalendarBackend::monthName(locale, month, year, format);
@@ -365,14 +386,14 @@ public:
       int month,
       int year,
       QLocale::FormatType format) const override {
-    if (taken[18]) {
-      int handled = 0;
-      CuteQCalendarBackendCall18 call = reinterpret_cast<CuteQCalendarBackendCall18>(taken[18]);
-      QString * given = call(this, &locale, month, year, static_cast<int>(format), &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+    if (taken[19]) {
+      int cuteHandled = 0;
+      CuteQCalendarBackendCall19 cuteCall = reinterpret_cast<CuteQCalendarBackendCall19>(taken[19]);
+      QString * cuteGiven = cuteCall(this, &locale, month, year, static_cast<int>(format), &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QCalendarBackend::standaloneMonthName(locale, month, year, format);
@@ -384,14 +405,14 @@ public:
       const QLocale &locale,
       int day,
       QLocale::FormatType format) const override {
-    if (taken[19]) {
-      int handled = 0;
-      CuteQCalendarBackendCall19 call = reinterpret_cast<CuteQCalendarBackendCall19>(taken[19]);
-      QString * given = call(this, &locale, day, static_cast<int>(format), &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+    if (taken[20]) {
+      int cuteHandled = 0;
+      CuteQCalendarBackendCall20 cuteCall = reinterpret_cast<CuteQCalendarBackendCall20>(taken[20]);
+      QString * cuteGiven = cuteCall(this, &locale, day, static_cast<int>(format), &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QCalendarBackend::weekDayName(locale, day, format);
@@ -403,14 +424,14 @@ public:
       const QLocale &locale,
       int day,
       QLocale::FormatType format) const override {
-    if (taken[20]) {
-      int handled = 0;
-      CuteQCalendarBackendCall20 call = reinterpret_cast<CuteQCalendarBackendCall20>(taken[20]);
-      QString * given = call(this, &locale, day, static_cast<int>(format), &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+    if (taken[21]) {
+      int cuteHandled = 0;
+      CuteQCalendarBackendCall21 cuteCall = reinterpret_cast<CuteQCalendarBackendCall21>(taken[21]);
+      QString * cuteGiven = cuteCall(this, &locale, day, static_cast<int>(format), &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QCalendarBackend::standaloneWeekDayName(locale, day, format);
@@ -418,24 +439,24 @@ public:
 
   //  const QCalendarLocale *QCalendarBackend::localeMonthIndexData() const
   const QCalendarLocale *localeMonthIndexData() const override {
-    if (taken[21]) {
-      int handled = 0;
-      CuteQCalendarBackendCall21 call = reinterpret_cast<CuteQCalendarBackendCall21>(taken[21]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<const QCalendarLocale *>(given);
+    if (taken[22]) {
+      int cuteHandled = 0;
+      CuteQCalendarBackendCall22 cuteCall = reinterpret_cast<CuteQCalendarBackendCall22>(taken[22]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<const QCalendarLocale *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  const char16_t *QCalendarBackend::localeMonthData() const
   const char16_t *localeMonthData() const override {
-    if (taken[22]) {
-      int handled = 0;
-      CuteQCalendarBackendCall22 call = reinterpret_cast<CuteQCalendarBackendCall22>(taken[22]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<const char16_t *>(given);
+    if (taken[23]) {
+      int cuteHandled = 0;
+      CuteQCalendarBackendCall23 cuteCall = reinterpret_cast<CuteQCalendarBackendCall23>(taken[23]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<const char16_t *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 };
 
@@ -921,4 +942,22 @@ void ritual_set_16QCalendarBackend4m_id(
     QCalendarBackend *self,
     const QCalendar::SystemId *value) {
   self->m_id = *value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  QCalendarBackend::QCalendarBackend()
+extern "C" Q_DECL_EXPORT
+QCalendarBackend *ritual_ZN16QCalendarBackendC1Ev() {
+  return new CuteQCalendarBackend();
+}
+
+//  the QMetaType of QCalendarBackend, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QCalendarBackend() {
+  return new QMetaType(QMetaType::fromType<QCalendarBackend>());
 }

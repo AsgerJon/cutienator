@@ -25,6 +25,9 @@
     ],
     "ritual_set_18qdesigner_internal24DeleteConnectionsCommand10m_con_list": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_qdesigner_internal_DeleteConnectionsCommand": [
+      "address"
     ]
   }
 }

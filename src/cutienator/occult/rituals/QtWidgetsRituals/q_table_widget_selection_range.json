@@ -52,6 +52,9 @@
     "ritual_get_26QTableWidgetSelectionRange7m_right": ["int", "address"],
     "ritual_set_26QTableWidgetSelectionRange7m_right": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QTableWidgetSelectionRange": ["address"],
+    "ritual_list_meta_type_QTableWidgetSelectionRange": ["address"],
+    "ritual_list_meta_sequence_QTableWidgetSelectionRange": ["address"]
   }
 }

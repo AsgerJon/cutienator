@@ -19,6 +19,7 @@
       "nothing", "address"
     ],
     "ritual_ZN22QJSManagedValuePrivateC1Ev": ["address"],
-    "ritual_ZN22QJSManagedValuePrivateC1ERKS_": ["address", "address"]
+    "ritual_ZN22QJSManagedValuePrivateC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QJSManagedValuePrivate": ["address"]
   }
 }

@@ -351,6 +351,7 @@
     ],
     "ritual_ZN25QWidgetTextControlPrivate21mouseDoubleClickEventEP6QEventN2Qt11MouseButtonERK7QPointF6QFlagsINS2_16KeyboardModifierEES7_IS3_ES6_": [
       "nothing", "address", "address", "int", "address", "int", "int", "address"
-    ]
+    ],
+    "ritual_meta_type_QWidgetTextControlPrivate": ["address"]
   }
 }

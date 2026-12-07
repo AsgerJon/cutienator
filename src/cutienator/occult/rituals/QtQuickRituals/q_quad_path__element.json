@@ -99,6 +99,9 @@
     "ritual_list_add_QQuadPath__Element": ["nothing", "address", "address"],
     "ritual_list_size_QQuadPath__Element": ["long long", "address"],
     "ritual_list_at_QQuadPath__Element": ["address", "address", "long long"],
-    "ritual_list_drop_QQuadPath__Element": ["nothing", "address"]
+    "ritual_list_drop_QQuadPath__Element": ["nothing", "address"],
+    "ritual_meta_type_QQuadPath_Element": ["address"],
+    "ritual_list_meta_type_QQuadPath__Element": ["address"],
+    "ritual_list_meta_sequence_QQuadPath__Element": ["address"]
   }
 }

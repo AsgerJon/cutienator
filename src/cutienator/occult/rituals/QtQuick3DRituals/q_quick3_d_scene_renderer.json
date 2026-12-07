@@ -314,6 +314,7 @@
     ],
     "ritual_drop_QQuick3DSceneRenderer__ssp_QSSGRenderContextInterface": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuick3DSceneRenderer": ["address"]
   }
 }

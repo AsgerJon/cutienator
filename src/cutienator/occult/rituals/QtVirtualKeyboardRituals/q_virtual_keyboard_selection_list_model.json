@@ -102,6 +102,12 @@
     ],
     "ritual_own_ZNK34QVirtualKeyboardSelectionListModel9roleNamesEv": [
       "address", "address"
+    ],
+    "ritual_list_meta_type_QVirtualKeyboardSelectionListModel__Type": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QVirtualKeyboardSelectionListModel__Type": [
+      "address"
     ]
   }
 }

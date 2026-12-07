@@ -34,6 +34,7 @@
       "nothing", "address", "address", "int"
     ],
     "ritual_ZN27QAnimationJobChangeListenerC1Ev": ["address"],
-    "ritual_ZN27QAnimationJobChangeListenerC1ERKS_": ["address", "address"]
+    "ritual_ZN27QAnimationJobChangeListenerC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QAnimationJobChangeListener": ["address"]
   }
 }

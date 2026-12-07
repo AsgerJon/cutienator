@@ -7,6 +7,7 @@
   "sigils": {
     "ritual_ZN22QSGGeometryNodePrivateC1Ev": ["address"],
     "ritual_ZN22QSGGeometryNodePrivateD1Ev": ["nothing", "address"],
-    "ritual_ZN22QSGGeometryNodePrivateC1ERKS_": ["address", "address"]
+    "ritual_ZN22QSGGeometryNodePrivateC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QSGGeometryNodePrivate": ["address"]
   }
 }

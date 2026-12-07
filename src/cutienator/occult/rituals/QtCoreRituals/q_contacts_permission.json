@@ -22,6 +22,8 @@
     ],
     "ritual_ZN19QContactsPermission4swapERS_": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QContactsPermission": ["address"],
+    "ritual_method_list_QContactsPermission": ["address"]
   }
 }

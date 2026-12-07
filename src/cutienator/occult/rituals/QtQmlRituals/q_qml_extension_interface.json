@@ -8,6 +8,11 @@
     "ritual_ZN22QQmlExtensionInterfaceD1Ev": ["nothing", "address"],
     "ritual_ZN22QQmlExtensionInterface16initializeEngineEP10QQmlEnginePKc": [
       "nothing", "address", "address", "chars"
-    ]
+    ],
+    "ritual_ZN22QQmlExtensionInterfaceC1Ev": ["address"],
+    "ritual_take_QQmlExtensionInterface": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QQmlExtensionInterface": ["address"]
   }
 }

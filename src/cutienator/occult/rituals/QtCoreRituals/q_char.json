@@ -120,6 +120,7 @@
     "ritual_ZN5QCharC1ERKS_": ["address", "address"],
     "ritual_get_5QChar3ucs": ["unsigned short", "address"],
     "ritual_set_5QChar3ucs": ["nothing", "address", "unsigned short"],
-    "ritual_cute_char_from_ucs4": ["text", "unsigned int"]
+    "ritual_cute_char_from_ucs4": ["text", "unsigned int"],
+    "ritual_meta_type_QChar": ["address"]
   }
 }

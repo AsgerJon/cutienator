@@ -200,6 +200,7 @@
     "ritual_get_12QPaintEngine8extended": ["unsigned int", "address"],
     "ritual_set_12QPaintEngine8extended": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QPaintEngine": ["address"]
   }
 }

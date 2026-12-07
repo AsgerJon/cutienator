@@ -12,6 +12,7 @@
     "ritual_get_22QCtfTracePointProvider8metadata": ["address", "address"],
     "ritual_set_22QCtfTracePointProvider8metadata": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QCtfTracePointProvider": ["address"]
   }
 }

@@ -151,6 +151,7 @@
     "ritual_ZN18QSerialPortPrivate19settingFromBaudRateEi": ["int", "int"],
     "ritual_ZN18QSerialPortPrivate12readFromPortEPcx": [
       "long long", "address", "address", "long long"
-    ]
+    ],
+    "ritual_meta_type_QSerialPortPrivate": ["address"]
   }
 }

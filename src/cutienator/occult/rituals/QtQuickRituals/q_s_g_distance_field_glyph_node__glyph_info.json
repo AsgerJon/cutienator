@@ -20,6 +20,7 @@
     ],
     "ritual_ZN25QSGDistanceFieldGlyphNode9GlyphInfoD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QSGDistanceFieldGlyphNode_GlyphInfo": ["address"]
   }
 }

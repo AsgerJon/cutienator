@@ -271,3 +271,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_12QPixelFormat4data(QPixelFormat *self, quint64 value) {
   self->data = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QPixelFormat, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QPixelFormat() {
+  return new QMetaType(QMetaType::fromType<QPixelFormat>());
+}
+
+//  the meta-object moc wrote for QPixelFormat, which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QPixelFormat() {
+  return &QPixelFormat::staticMetaObject;
+}

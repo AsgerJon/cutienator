@@ -62,6 +62,7 @@
     ],
     "ritual_set_23LegendMoveResizeHandler19m_reattachThreshold": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_meta_type_LegendMoveResizeHandler": ["address"]
   }
 }

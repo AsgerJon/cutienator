@@ -21,6 +21,7 @@
     ],
     "ritual_set_3QV414GCStateMachine10StepTiming5count": [
       "nothing", "address", "long long"
-    ]
+    ],
+    "ritual_meta_type_QV4_GCStateMachine_StepTiming": ["address"]
   }
 }

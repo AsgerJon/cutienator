@@ -226,6 +226,9 @@
     ],
     "ritual_cute_byte_array_view_std_string_view_size": [
       "long long", "address"
-    ]
+    ],
+    "ritual_meta_type_QByteArrayView": ["address"],
+    "ritual_list_meta_type_QByteArrayView": ["address"],
+    "ritual_list_meta_sequence_QByteArrayView": ["address"]
   }
 }

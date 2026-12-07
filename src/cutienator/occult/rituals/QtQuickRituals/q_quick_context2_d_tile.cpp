@@ -382,3 +382,35 @@ void ritual_list_drop_QQuickContext2DTile_ptr(
 
 #endif  // QT_CONFIG(quick_canvas)
 #endif  // QT_CONFIG(quick_canvas)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(quick_canvas)
+#if QT_CONFIG(quick_canvas)
+
+//  the QMetaType of QQuickContext2DTile, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQuickContext2DTile() {
+  return new QMetaType(QMetaType::fromType<QQuickContext2DTile>());
+}
+
+//  the QMetaType of QList<QQuickContext2DTile *>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QQuickContext2DTile_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QQuickContext2DTile *>>());
+}
+
+//  the QMetaSequence of QList<QQuickContext2DTile *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QQuickContext2DTile_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QQuickContext2DTile *>>());
+}
+
+#endif  // QT_CONFIG(quick_canvas)
+#endif  // QT_CONFIG(quick_canvas)

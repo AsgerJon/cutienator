@@ -31,6 +31,7 @@
     "ritual_ZN23QDBusUnixFileDescriptor18takeFileDescriptorEv": [
       "int", "address"
     ],
-    "ritual_ZN23QDBusUnixFileDescriptor11isSupportedEv": ["bool"]
+    "ritual_ZN23QDBusUnixFileDescriptor11isSupportedEv": ["bool"],
+    "ritual_meta_type_QDBusUnixFileDescriptor": ["address"]
   }
 }

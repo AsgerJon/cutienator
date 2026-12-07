@@ -38,6 +38,7 @@
     ],
     "ritual_own_ZNK19QAccessibleWidgetV213attributeKeysEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QAccessibleWidgetV2": ["address"]
   }
 }

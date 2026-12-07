@@ -88,6 +88,7 @@
     ],
     "ritual_set_19QDBusMessagePrivate15isReplyRequired": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QDBusMessagePrivate": ["address"]
   }
 }

@@ -188,3 +188,36 @@ void ritual_list_drop_QHeaderViewPrivate__SectionItem(
 
 #endif  // QT_CONFIG(itemviews)
 #endif  // QT_CONFIG(itemviews)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(itemviews)
+#if QT_CONFIG(itemviews)
+
+//  the QMetaType of QHeaderViewPrivate::SectionItem, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QHeaderViewPrivate_SectionItem() {
+  return new QMetaType(QMetaType::fromType<QHeaderViewPrivate::SectionItem>());
+}
+
+//  the QMetaType of QList<QHeaderViewPrivate::SectionItem>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QHeaderViewPrivate__SectionItem() {
+  return new QMetaType(QMetaType::fromType<QList<QHeaderViewPrivate::SectionItem>>());
+}
+
+//  the QMetaSequence of QList<QHeaderViewPrivate::SectionItem>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QHeaderViewPrivate__SectionItem() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QHeaderViewPrivate::SectionItem>>());
+}
+
+#endif  // QT_CONFIG(itemviews)
+#endif  // QT_CONFIG(itemviews)

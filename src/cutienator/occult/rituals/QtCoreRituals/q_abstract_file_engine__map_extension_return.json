@@ -5,6 +5,7 @@
     "Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN19QAbstractFileEngine18MapExtensionReturnC1Ev": ["address"]
+    "ritual_ZN19QAbstractFileEngine18MapExtensionReturnC1Ev": ["address"],
+    "ritual_meta_type_QAbstractFileEngine_MapExtensionReturn": ["address"]
   }
 }

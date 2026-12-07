@@ -20,6 +20,7 @@
       "nothing", "address", "unsigned int"
     ],
     "ritual_get_11QtFontStyle3Key7stretch": ["int", "address"],
-    "ritual_set_11QtFontStyle3Key7stretch": ["nothing", "address", "int"]
+    "ritual_set_11QtFontStyle3Key7stretch": ["nothing", "address", "int"],
+    "ritual_meta_type_QtFontStyle_Key": ["address"]
   }
 }

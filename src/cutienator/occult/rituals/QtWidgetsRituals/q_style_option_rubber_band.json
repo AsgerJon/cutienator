@@ -18,6 +18,7 @@
     "ritual_get_22QStyleOptionRubberBand6opaque": ["bool", "address"],
     "ritual_set_22QStyleOptionRubberBand6opaque": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QStyleOptionRubberBand": ["address"]
   }
 }

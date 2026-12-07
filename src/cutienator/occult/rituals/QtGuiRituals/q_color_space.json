@@ -95,6 +95,8 @@
     ],
     "ritual_ZNK11QColorSpacecv8QVariantEv": ["address", "address"],
     "ritual_ZNK11QColorSpace6equalsERKS_": ["bool", "address", "address"],
-    "ritual_Zls6QDebugRK11QColorSpace": ["address", "address", "address"]
+    "ritual_Zls6QDebugRK11QColorSpace": ["address", "address", "address"],
+    "ritual_meta_type_QColorSpace": ["address"],
+    "ritual_method_list_QColorSpace": ["address"]
   }
 }

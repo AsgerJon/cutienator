@@ -76,6 +76,7 @@
     ],
     "ritual_set_30QRhiResourceUpdateBatchPrivate8BufferOp6result": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QRhiResourceUpdateBatchPrivate_BufferOp": ["address"]
   }
 }

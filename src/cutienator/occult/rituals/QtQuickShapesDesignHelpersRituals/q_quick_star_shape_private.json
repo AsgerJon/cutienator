@@ -41,6 +41,7 @@
     "ritual_get_22QQuickStarShapePrivate4path": ["address", "address"],
     "ritual_set_22QQuickStarShapePrivate4path": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickStarShapePrivate": ["address"]
   }
 }

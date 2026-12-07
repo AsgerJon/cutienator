@@ -70,6 +70,7 @@
     ],
     "ritual_set_6QQmlJS3AST17ExportDeclaration13exportDefault": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QQmlJS_AST_ExportDeclaration": ["address"]
   }
 }

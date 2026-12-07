@@ -170,3 +170,15 @@ QQuickItemsModule *ritual_ZN17QQuickItemsModuleC1ERKS_(
     const QQuickItemsModule *other) {
   return new QQuickItemsModule(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QQuickItemsModule, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQuickItemsModule() {
+  return new QMetaType(QMetaType::fromType<QQuickItemsModule>());
+}

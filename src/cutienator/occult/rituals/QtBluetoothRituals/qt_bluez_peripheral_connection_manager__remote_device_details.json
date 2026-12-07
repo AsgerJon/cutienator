@@ -28,6 +28,9 @@
     ],
     "ritual_ZN34QtBluezPeripheralConnectionManager19RemoteDeviceDetailsD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QtBluezPeripheralConnectionManager_RemoteDeviceDetails": [
+      "address"
     ]
   }
 }

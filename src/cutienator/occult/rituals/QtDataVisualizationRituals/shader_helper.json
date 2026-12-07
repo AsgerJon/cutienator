@@ -215,6 +215,7 @@
     "ritual_get_12ShaderHelper13m_initialized": ["unsigned char", "address"],
     "ritual_set_12ShaderHelper13m_initialized": [
       "nothing", "address", "unsigned char"
-    ]
+    ],
+    "ritual_meta_type_ShaderHelper": ["address"]
   }
 }

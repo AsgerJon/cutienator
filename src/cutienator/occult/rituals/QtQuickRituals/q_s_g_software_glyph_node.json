@@ -73,6 +73,7 @@
     "ritual_get_20QSGSoftwareGlyphNode10m_recycled": ["bool", "address"],
     "ritual_set_20QSGSoftwareGlyphNode10m_recycled": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QSGSoftwareGlyphNode": ["address"]
   }
 }

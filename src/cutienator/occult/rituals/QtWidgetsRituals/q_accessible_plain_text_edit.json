@@ -68,6 +68,7 @@
     ],
     "ritual_own_ZNK24QAccessiblePlainTextEdit8viewportEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QAccessiblePlainTextEdit": ["address"]
   }
 }

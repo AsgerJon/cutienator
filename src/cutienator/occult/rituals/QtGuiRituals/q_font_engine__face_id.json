@@ -21,6 +21,7 @@
       "nothing", "address", "int"
     ],
     "ritual_get_11QFontEngine6FaceId8encoding": ["int", "address"],
-    "ritual_set_11QFontEngine6FaceId8encoding": ["nothing", "address", "int"]
+    "ritual_set_11QFontEngine6FaceId8encoding": ["nothing", "address", "int"],
+    "ritual_meta_type_QFontEngine_FaceId": ["address"]
   }
 }

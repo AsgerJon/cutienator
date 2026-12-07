@@ -30,6 +30,7 @@
     ],
     "ritual_ZN9QtPrivate10QXmlStringD1Ev": ["nothing", "address"],
     "ritual_ZN9QtPrivate10QXmlStringC1ERKS0_": ["address", "address"],
-    "ritual_cute_xml_string_string_view": ["address", "address"]
+    "ritual_cute_xml_string_string_view": ["address", "address"],
+    "ritual_meta_type_QtPrivate_QXmlString": ["address"]
   }
 }

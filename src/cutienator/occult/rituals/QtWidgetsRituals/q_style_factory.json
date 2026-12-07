@@ -8,6 +8,7 @@
     "ritual_ZN13QStyleFactory6createERK7QString": ["address", "text"],
     "ritual_ZN13QStyleFactoryD1Ev": ["nothing", "address"],
     "ritual_ZN13QStyleFactoryC1Ev": ["address"],
-    "ritual_ZN13QStyleFactoryC1ERKS_": ["address", "address"]
+    "ritual_ZN13QStyleFactoryC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QStyleFactory": ["address"]
   }
 }

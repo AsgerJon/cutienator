@@ -80,6 +80,7 @@
     "ritual_ZNK13QFontMetricsF9lineWidthEv": ["double", "address"],
     "ritual_ZNK13QFontMetricsF7fontDpiEv": ["double", "address"],
     "ritual_ZNK13QFontMetricsFeqERKS_": ["bool", "address", "address"],
-    "ritual_ZNK13QFontMetricsFneERKS_": ["bool", "address", "address"]
+    "ritual_ZNK13QFontMetricsFneERKS_": ["bool", "address", "address"],
+    "ritual_meta_type_QFontMetricsF": ["address"]
   }
 }

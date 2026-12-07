@@ -29,6 +29,7 @@
     ],
     "ritual_set_19QSSGRhiContextStats17InstancedDrawInfo13instanceCount": [
       "nothing", "address", "unsigned long long"
-    ]
+    ],
+    "ritual_meta_type_QSSGRhiContextStats_InstancedDrawInfo": ["address"]
   }
 }

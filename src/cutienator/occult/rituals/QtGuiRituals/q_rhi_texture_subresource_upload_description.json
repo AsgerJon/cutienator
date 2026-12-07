@@ -92,6 +92,7 @@
     ],
     "ritual_set_39QRhiTextureSubresourceUploadDescription15m_sourceTopLeft": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QRhiTextureSubresourceUploadDescription": ["address"]
   }
 }

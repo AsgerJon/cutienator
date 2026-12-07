@@ -57,6 +57,8 @@
     "ritual_get_14QOAuth1Private14tokenRequested": ["bool", "address"],
     "ritual_set_14QOAuth1Private14tokenRequested": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_take_QOAuth1Private": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QOAuth1Private": ["address"]
   }
 }

@@ -63,6 +63,7 @@
     ],
     "ritual_listed_ZN3QV415SparseArrayData10push_frontEPNS_6ObjectEPKNS_5ValueEj": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_SparseArrayData": ["address"]
   }
 }

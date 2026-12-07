@@ -549,6 +549,7 @@
     ],
     "ritual_set_11QLocaleData16m_grouping_least": [
       "nothing", "address", "unsigned char"
-    ]
+    ],
+    "ritual_meta_type_QLocaleData": ["address"]
   }
 }

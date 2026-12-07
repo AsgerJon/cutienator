@@ -61,6 +61,9 @@
     "ritual_get_18QSslKeyingMaterial10m_reserved": ["address", "address"],
     "ritual_set_18QSslKeyingMaterial10m_reserved": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSslKeyingMaterial": ["address"],
+    "ritual_list_meta_type_QSslKeyingMaterial": ["address"],
+    "ritual_list_meta_sequence_QSslKeyingMaterial": ["address"]
   }
 }

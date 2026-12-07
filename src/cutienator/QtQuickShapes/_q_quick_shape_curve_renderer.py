@@ -1629,10 +1629,13 @@ class QQuickShapeCurveRenderer(QQuickAbstractPathRenderer):
     #  void QQuickShapeCurveRenderer::setAsyncCallback(void (*)(void *) a0,
     #      void *a1)
     data = self._memoryOf(data, None, True)
-    self.uglySide.call(
-        'ritual_ZN24QQuickShapeCurveRenderer16setAsyncCallbackEPFvPvES0_',
-        a0, data[0],
-    )
+    ritual = (
+        'ritual_ZN24QQuickShapeCurveRenderer16setAsyncCallbackEPFvPvES0_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN24QQuickShapeCurveRenderer16setAsyncCallbackEPFvPvE'
+          'S0_')
+    self.uglySide.call(ritual, a0, data[0])
 
   @overload(QSGNode)
   @overload(NoneType)
@@ -1796,10 +1799,10 @@ class QQuickShapeCurveRenderer(QQuickAbstractPathRenderer):
     #  void QQuickShapeCurveRenderer::beginSync(int totalCount, bool
     #      *countChanged)
     countChanged = ctypes.c_bool()
-    self.uglySide.call(
-        'ritual_ZN24QQuickShapeCurveRenderer9beginSyncEiPb',
-        totalCount, ctypes.addressof(countChanged),
-    )
+    ritual = 'ritual_ZN24QQuickShapeCurveRenderer9beginSyncEiPb'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN24QQuickShapeCurveRenderer9beginSyncEiPb'
+    self.uglySide.call(ritual, totalCount, ctypes.addressof(countChanged))
     return countChanged.value
 
   @overload(bool)

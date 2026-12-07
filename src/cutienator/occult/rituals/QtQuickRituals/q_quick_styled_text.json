@@ -7,6 +7,7 @@
   "sigils": {
     "ritual_ZN16QQuickStyledTextD1Ev": ["nothing", "address"],
     "ritual_get_16QQuickStyledText1d": ["address", "address"],
-    "ritual_set_16QQuickStyledText1d": ["nothing", "address", "address"]
+    "ritual_set_16QQuickStyledText1d": ["nothing", "address", "address"],
+    "ritual_meta_type_QQuickStyledText": ["address"]
   }
 }

@@ -38,6 +38,15 @@
     ],
     "ritual_list_drop_QCRhiDistanceFieldGlyphCache__GlyphPosition": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QCRhiDistanceFieldGlyphCache_GlyphPosition": [
+      "address"
+    ],
+    "ritual_list_meta_type_QCRhiDistanceFieldGlyphCache__GlyphPosition": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QCRhiDistanceFieldGlyphCache__GlyphPosition": [
+      "address"
     ]
   }
 }

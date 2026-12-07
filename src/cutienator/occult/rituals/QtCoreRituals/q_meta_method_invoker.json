@@ -10,6 +10,7 @@
       "address"
     ],
     "ritual_ZN18QMetaMethodInvokerD1Ev": ["nothing", "address"],
-    "ritual_ZN18QMetaMethodInvokerC1ERKS_": ["address", "address"]
+    "ritual_ZN18QMetaMethodInvokerC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QMetaMethodInvoker": ["address"]
   }
 }

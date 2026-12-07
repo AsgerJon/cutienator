@@ -1542,14 +1542,6 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
       ritual = 'ritual_own_ZN15QTreeWidgetItem7setDataEiiRK8QVariant'
     self.uglySide.call(ritual, column, role, self._valueOf(value))
 
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
   @staticmethod
   def _refuseWideInt(taker: str, **numbers: int) -> None:
     """
@@ -1580,6 +1572,14 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
         from %d to %d, not %d."""
         info = infoSpec % (taker, name, -2 ** 31, 2 ** 31 - 1, number)
         raise OverflowError(' '.join(info.split()))
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(THIS)
   def __lt__(self, other: QTreeWidgetItem) -> bool:

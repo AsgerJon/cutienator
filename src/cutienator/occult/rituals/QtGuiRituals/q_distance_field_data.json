@@ -24,6 +24,7 @@
     "ritual_get_18QDistanceFieldData6height": ["int", "address"],
     "ritual_set_18QDistanceFieldData6height": ["nothing", "address", "int"],
     "ritual_get_18QDistanceFieldData6nbytes": ["int", "address"],
-    "ritual_set_18QDistanceFieldData6nbytes": ["nothing", "address", "int"]
+    "ritual_set_18QDistanceFieldData6nbytes": ["nothing", "address", "int"],
+    "ritual_meta_type_QDistanceFieldData": ["address"]
   }
 }

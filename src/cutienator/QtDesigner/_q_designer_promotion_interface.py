@@ -5,8 +5,11 @@ QDesignerPromotionInterface binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtDesigner/abstractpromotioninterface.h, Qt 6.12.0. Changes made here are
-#  lost, save '_createPromotedClassList', 'promotedClasses', written by hand
-#  on 2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  lost, save '_createPromotedClassList', 'promotedClasses',
+#  '__virtual_functions__', written by hand on 2026-12-07 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt. Taken out by hand on 2026-12-07:
+#  '__virtual_left_out__', which held the function promotedClasses alone, now
+#  among the virtual functions.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -509,14 +512,6 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
       object.
     """
 
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
   @staticmethod
   def _createPromotedClassList() -> type:
     """
@@ -537,6 +532,14 @@ class QDesignerPromotionInterface(CuteMixin, metaclass=MetaCute):
         at='ritual_cute_promoted_class_list_at',
         drop='ritual_cute_promoted_class_list_drop',
     )
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

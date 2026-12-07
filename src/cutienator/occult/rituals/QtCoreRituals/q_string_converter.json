@@ -37,6 +37,7 @@
       "nothing", "address"
     ],
     "ritual_get_16QStringConverter5iface": ["address", "address"],
-    "ritual_set_16QStringConverter5iface": ["nothing", "address", "address"]
+    "ritual_set_16QStringConverter5iface": ["nothing", "address", "address"],
+    "ritual_meta_type_QStringConverter": ["address"]
   }
 }

@@ -200,6 +200,7 @@
     ],
     "ritual_set_22QOpcUaGdsClientPrivate16m_directoryNodes": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpcUaGdsClientPrivate": ["address"]
   }
 }

@@ -159,11 +159,14 @@ class QUtf8Codec(QTextCodec):
     """
     #  QString QUtf8Codec::convertToUnicode(const char *a0, int a1,
     #      ConverterState *a2) const
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZNK10QUtf8Codec16convertToUnicodeEPKciPN20QStringConverterB'
-        'ase5StateE',
-        chars, len(chars), state,
-    )
+        'ase5StateE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK10QUtf8Codec16convertToUnicodeEPKciPN20QStringConv'
+          'erterBase5StateE')
+    return self.uglySide.call(ritual, chars, len(chars), state)
 
   @overload(QString, bytes, int)
   @overload(QString, bytes, NoneType)

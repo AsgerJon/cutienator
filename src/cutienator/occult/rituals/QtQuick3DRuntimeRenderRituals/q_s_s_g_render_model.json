@@ -119,6 +119,7 @@
     "ritual_get_15QSSGRenderModel17levelOfDetailBias": ["float", "address"],
     "ritual_set_15QSSGRenderModel17levelOfDetailBias": [
       "nothing", "address", "float"
-    ]
+    ],
+    "ritual_meta_type_QSSGRenderModel": ["address"]
   }
 }

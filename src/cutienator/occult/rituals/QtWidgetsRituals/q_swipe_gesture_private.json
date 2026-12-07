@@ -37,6 +37,10 @@
     "ritual_get_20QSwipeGesturePrivate4time": ["address", "address"],
     "ritual_set_20QSwipeGesturePrivate4time": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QSwipeGesturePrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QSwipeGesturePrivate": ["address"]
   }
 }

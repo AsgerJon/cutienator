@@ -18,6 +18,7 @@
     "ritual_get_12QActionEvent8m_action": ["address", "address"],
     "ritual_set_12QActionEvent8m_action": ["nothing", "address", "address"],
     "ritual_get_12QActionEvent8m_before": ["address", "address"],
-    "ritual_set_12QActionEvent8m_before": ["nothing", "address", "address"]
+    "ritual_set_12QActionEvent8m_before": ["nothing", "address", "address"],
+    "ritual_meta_type_QActionEvent": ["address"]
   }
 }

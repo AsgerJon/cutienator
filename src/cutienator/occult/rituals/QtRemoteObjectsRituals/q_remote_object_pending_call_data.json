@@ -28,6 +28,7 @@
     "ritual_get_28QRemoteObjectPendingCallData5error": ["int", "address"],
     "ritual_set_28QRemoteObjectPendingCallData5error": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QRemoteObjectPendingCallData": ["address"]
   }
 }

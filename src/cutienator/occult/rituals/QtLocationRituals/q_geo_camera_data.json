@@ -34,6 +34,7 @@
       "nothing", "address", "double"
     ],
     "ritual_ZNK14QGeoCameraData9zoomLevelEv": ["double", "address"],
-    "ritual_ZNK14QGeoCameraData7isEqualERKS_": ["bool", "address", "address"]
+    "ritual_ZNK14QGeoCameraData7isEqualERKS_": ["bool", "address", "address"],
+    "ritual_meta_type_QGeoCameraData": ["address"]
   }
 }

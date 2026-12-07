@@ -122,6 +122,8 @@
       "text", "address", "address", "int", "int"
     ],
     "ritual_get_16QCalendarBackend4m_id": ["address", "address"],
-    "ritual_set_16QCalendarBackend4m_id": ["nothing", "address", "address"]
+    "ritual_set_16QCalendarBackend4m_id": ["nothing", "address", "address"],
+    "ritual_ZN16QCalendarBackendC1Ev": ["address"],
+    "ritual_meta_type_QCalendarBackend": ["address"]
   }
 }

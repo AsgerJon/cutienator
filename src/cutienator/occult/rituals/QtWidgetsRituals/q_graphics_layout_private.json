@@ -44,6 +44,7 @@
     "ritual_get_22QGraphicsLayoutPrivate9activated": ["bool", "address"],
     "ritual_set_22QGraphicsLayoutPrivate9activated": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QGraphicsLayoutPrivate": ["address"]
   }
 }

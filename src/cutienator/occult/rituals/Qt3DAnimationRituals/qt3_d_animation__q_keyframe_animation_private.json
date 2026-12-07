@@ -98,6 +98,10 @@
     ],
     "ritual_set_13Qt3DAnimation25QKeyframeAnimationPrivate20m_positionConnection": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_Qt3DAnimation_QKeyframeAnimationPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_Qt3DAnimation_QKeyframeAnimationPrivate": ["address"]
   }
 }

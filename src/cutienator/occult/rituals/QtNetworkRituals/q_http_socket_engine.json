@@ -212,6 +212,27 @@
     ],
     "ritual_own_ZN17QHttpSocketEngine31setExceptionNotificationEnabledEb": [
       "nothing", "address", "bool"
+    ],
+    "ritual_own_ZN17QHttpSocketEngine10initializeEN15QAbstractSocket10SocketTypeENS0_20NetworkLayerProtocolE": [
+      "bool", "address", "int", "int"
+    ],
+    "ritual_own_ZN17QHttpSocketEngine10initializeExN15QAbstractSocket11SocketStateE": [
+      "bool", "address", "long long", "int"
+    ],
+    "ritual_own_ZN17QHttpSocketEngine5writeEPKcx": [
+      "long long", "address", "chars", "long long"
+    ],
+    "ritual_own_ZN17QHttpSocketEngine13writeDatagramEPKcxRK15QIpPacketHeader": [
+      "long long", "address", "chars", "long long", "address"
+    ],
+    "ritual_own_ZN17QHttpSocketEngine11waitForReadE14QDeadlineTimerPb": [
+      "bool", "address", "address", "address"
+    ],
+    "ritual_own_ZN17QHttpSocketEngine12waitForWriteE14QDeadlineTimerPb": [
+      "bool", "address", "address", "address"
+    ],
+    "ritual_own_ZN17QHttpSocketEngine18waitForReadOrWriteEPbS0_bb14QDeadlineTimerS0_": [
+      "bool", "address", "address", "address", "bool", "bool", "address", "address"
     ]
   }
 }

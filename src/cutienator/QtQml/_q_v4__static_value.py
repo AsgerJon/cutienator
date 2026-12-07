@@ -89,6 +89,10 @@ class StaticValue(CuteMixin, metaclass=MetaCute):
     'asValue', 'data_ptr', 'movePointerBits', 'rawValueRef',
     'retrievePointerBits', 'storePointerBits', holds a function that raises
     'NotImplementedError', and its docstring says why.
+  - Qt's QV4::StaticValue has static functions beside functions of the object
+    at 'integerCompatible', 'isInt32', 'toInt32'. Through an object, as in
+    C++, a call only a static function takes is handed to it, through the
+    class.
   """
 
   #  The enums Qt writes inside QV4::StaticValue, each a class in here as in
@@ -744,6 +748,16 @@ class StaticValue(CuteMixin, metaclass=MetaCute):
         CuteMixin._valueOf(a), CuteMixin._valueOf(b),
     )
 
+  @overload(THIS, THIS)
+  def integerCompatible(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'QV4.StaticValue.integerCompatible(...)', which calls Qt's 'static bool
+    QV4::StaticValue::integerCompatible(StaticValue a, StaticValue b)'.
+    """
+    return QV4.StaticValue.integerCompatible(*args, **kwargs)
+
   def isNaN(self) -> bool:
     """
     Calls Qt's 'bool QV4::StaticValue::isNaN() const'.
@@ -835,6 +849,15 @@ class StaticValue(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV411StaticValue7toInt32Ed', d,
     )
+
+  @overload(float)
+  def toInt32(self, *args: object, **kwargs: object) -> int:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QV4.StaticValue.toInt32(...)', which
+    calls Qt's 'static int QV4::StaticValue::toInt32(double d)'.
+    """
+    return QV4.StaticValue.toInt32(*args, **kwargs)
 
   def asReturnedValue(self) -> int:
     """
@@ -1119,6 +1142,15 @@ class StaticValue(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtQml', 'ritual_ZN3QV411StaticValue7isInt32Ed', d,
     )
+
+  @overload(float)
+  def isInt32(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QV4.StaticValue.isInt32(...)', which
+    calls Qt's 'static bool QV4::StaticValue::isInt32(double d)'.
+    """
+    return QV4.StaticValue.isInt32(*args, **kwargs)
 
   def tryIntegerConversion(self) -> bool:
     """

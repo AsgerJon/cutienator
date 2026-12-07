@@ -87,3 +87,19 @@ void ritual_set_11QQuaternion4Axis1z(QQuaternion::Axis *self, float value) {
 }
 
 #endif  // !defined(QT_NO_QUATERNION)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if !defined(QT_NO_QUATERNION)
+
+//  the QMetaType of QQuaternion::Axis, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQuaternion_Axis() {
+  return new QMetaType(QMetaType::fromType<QQuaternion::Axis>());
+}
+
+#endif  // !defined(QT_NO_QUATERNION)

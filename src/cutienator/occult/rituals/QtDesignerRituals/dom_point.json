@@ -28,6 +28,7 @@
     "ritual_get_8DomPoint3m_x": ["int", "address"],
     "ritual_set_8DomPoint3m_x": ["nothing", "address", "int"],
     "ritual_get_8DomPoint3m_y": ["int", "address"],
-    "ritual_set_8DomPoint3m_y": ["nothing", "address", "int"]
+    "ritual_set_8DomPoint3m_y": ["nothing", "address", "int"],
+    "ritual_meta_type_DomPoint": ["address"]
   }
 }

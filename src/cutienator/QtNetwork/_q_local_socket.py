@@ -20,11 +20,10 @@ from ..occult import Rituals
 from ..QtCore import QIODevice, QIODeviceBase, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QBindable, QMetaObject
   from . import QLocalSocketPrivate
-  from ..QtCore import QBindable
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -179,7 +178,8 @@ class QLocalSocket(QIODevice):
     #  QString QLocalSocket::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtNetwork', 'ritual_ZN12QLocalSocket2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -524,7 +524,8 @@ class QLocalSocket(QIODevice):
     #  QLocalSocket::QLocalSocket(QObject *parent)
     self._noteCreation(QLocalSocket, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN12QLocalSocketC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -920,9 +921,10 @@ class QLocalSocket(QIODevice):
       Passed on as it is.
     """
     #  qint64 QLocalSocket::writeData(const char *a0, qint64 a1)
-    return self.uglySide.call(
-        'ritual_ZN12QLocalSocket9writeDataEPKcx', self._bytesOf(data), a1,
-    )
+    ritual = 'ritual_ZN12QLocalSocket9writeDataEPKcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN12QLocalSocket9writeDataEPKcx'
+    return self.uglySide.call(ritual, self._bytesOf(data), a1)
 
   def bindableSocketOptions(self) -> QBindable:
     """

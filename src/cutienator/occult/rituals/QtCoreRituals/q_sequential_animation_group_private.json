@@ -104,6 +104,7 @@
     ],
     "ritual_drop_QSequentialAnimationGroupPrivate__QSequentialAnimationGroupPrivate_AnimationIndex": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QSequentialAnimationGroupPrivate": ["address"]
   }
 }

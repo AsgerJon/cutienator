@@ -49,38 +49,39 @@ typedef bool (*CuteQSctpSocketCall16)(const void *, int, int *);
 typedef bool (*CuteQSctpSocketCall17)(const void *, int, int *);
 typedef bool (*CuteQSctpSocketCall18)(const void *, int, int *);
 typedef qint64 (*CuteQSctpSocketCall19)(const void *, qint64, int *);
-typedef bool (*CuteQSctpSocketCall20)(const void *, int, int *);
-typedef qint64 (*CuteQSctpSocketCall21)(const void *, int *);
+typedef qint64 (*CuteQSctpSocketCall20)(const void *, const char *, qint64, int *);
+typedef bool (*CuteQSctpSocketCall21)(const void *, int, int *);
 typedef qint64 (*CuteQSctpSocketCall22)(const void *, int *);
-typedef bool (*CuteQSctpSocketCall23)(const void *, qint64, int *);
-typedef bool (*CuteQSctpSocketCall24)(const void *, int *);
+typedef qint64 (*CuteQSctpSocketCall23)(const void *, int *);
+typedef bool (*CuteQSctpSocketCall24)(const void *, qint64, int *);
 typedef bool (*CuteQSctpSocketCall25)(const void *, int *);
 typedef bool (*CuteQSctpSocketCall26)(const void *, int *);
+typedef bool (*CuteQSctpSocketCall27)(const void *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQSctpSocketCall27)(const void *, QEvent *, int *);
+typedef bool (*CuteQSctpSocketCall28)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQSctpSocketCall28)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQSctpSocketCall29)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQSctpSocketCall29)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQSctpSocketCall30)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQSctpSocketCall30)(const void *, QChildEvent *, int *);
+typedef void (*CuteQSctpSocketCall31)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQSctpSocketCall31)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQSctpSocketCall32)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQSctpSocketCall32)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQSctpSocketCall33)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQSctpSocketCall34)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQSctpSocket : public QSctpSocket {
 public:
   using QSctpSocket::QSctpSocket;
-  void *taken[34] = {};
+  void *taken[35] = {};
 
   bool take(const char *key, void *call) {
 #if !defined(QT_NO_SCTP) || defined(Q_QDOC)
@@ -171,73 +172,77 @@ public:
       taken[19] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice4openE6QFlagsIN13QIODeviceBase12OpenModeFlagEE")) {
+    if (!std::strcmp(key, "_ZN9QIODevice9writeDataEPKcx")) {
       taken[20] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK9QIODevice3posEv")) {
+    if (!std::strcmp(key, "_ZN9QIODevice4openE6QFlagsIN13QIODeviceBase12OpenModeFlagEE")) {
       taken[21] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK9QIODevice4sizeEv")) {
+    if (!std::strcmp(key, "_ZNK9QIODevice3posEv")) {
       taken[22] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice4seekEx")) {
+    if (!std::strcmp(key, "_ZNK9QIODevice4sizeEv")) {
       taken[23] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK9QIODevice5atEndEv")) {
+    if (!std::strcmp(key, "_ZN9QIODevice4seekEx")) {
       taken[24] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice5resetEv")) {
+    if (!std::strcmp(key, "_ZNK9QIODevice5atEndEv")) {
       taken[25] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK9QIODevice11canReadLineEv")) {
+    if (!std::strcmp(key, "_ZN9QIODevice5resetEv")) {
       taken[26] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK9QIODevice11canReadLineEv")) {
+      taken[27] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[27] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[28] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[29] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[30] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[31] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[32] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[33] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[34] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -248,10 +253,10 @@ public:
   //  void QSctpSocket::close()
   void close() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQSctpSocketCall0 call = reinterpret_cast<CuteQSctpSocketCall0>(taken[0]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSctpSocketCall0 cuteCall = reinterpret_cast<CuteQSctpSocketCall0>(taken[0]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSctpSocket::close();
   }
@@ -261,10 +266,10 @@ public:
   //  void QSctpSocket::disconnectFromHost()
   void disconnectFromHost() override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQSctpSocketCall1 call = reinterpret_cast<CuteQSctpSocketCall1>(taken[1]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSctpSocketCall1 cuteCall = reinterpret_cast<CuteQSctpSocketCall1>(taken[1]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSctpSocket::disconnectFromHost();
   }
@@ -274,10 +279,10 @@ public:
   //  qint64 QSctpSocket::readData(char *data, qint64 maxlen)
   qint64 readData(char *data, qint64 maxlen) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQSctpSocketCall2 call = reinterpret_cast<CuteQSctpSocketCall2>(taken[2]);
-      qint64 given = call(this, data, maxlen, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSctpSocketCall2 cuteCall = reinterpret_cast<CuteQSctpSocketCall2>(taken[2]);
+      qint64 cuteGiven = cuteCall(this, data, maxlen, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSctpSocket::readData(data, maxlen);
   }
@@ -287,10 +292,10 @@ public:
   //  qint64 QSctpSocket::readLineData(char *data, qint64 maxlen)
   qint64 readLineData(char *data, qint64 maxlen) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQSctpSocketCall3 call = reinterpret_cast<CuteQSctpSocketCall3>(taken[3]);
-      qint64 given = call(this, data, maxlen, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSctpSocketCall3 cuteCall = reinterpret_cast<CuteQSctpSocketCall3>(taken[3]);
+      qint64 cuteGiven = cuteCall(this, data, maxlen, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSctpSocket::readLineData(data, maxlen);
   }
@@ -299,10 +304,10 @@ public:
   //  void QAbstractSocket::resume()
   void resume() override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQSctpSocketCall4 call = reinterpret_cast<CuteQSctpSocketCall4>(taken[4]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSctpSocketCall4 cuteCall = reinterpret_cast<CuteQSctpSocketCall4>(taken[4]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractSocket::resume();
   }
@@ -314,10 +319,10 @@ public:
       quint16 port,
       QAbstractSocket::BindMode mode) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQSctpSocketCall5 call = reinterpret_cast<CuteQSctpSocketCall5>(taken[5]);
-      bool given = call(this, &address, port, static_cast<int>(mode.toInt()), &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSctpSocketCall5 cuteCall = reinterpret_cast<CuteQSctpSocketCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, &address, port, static_cast<int>(mode.toInt()), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractSocket::bind(address, port, mode);
   }
@@ -330,10 +335,10 @@ public:
       QIODeviceBase::OpenMode mode,
       QAbstractSocket::NetworkLayerProtocol protocol) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQSctpSocketCall6 call = reinterpret_cast<CuteQSctpSocketCall6>(taken[6]);
-      call(this, &hostName, port, static_cast<int>(mode.toInt()), static_cast<int>(protocol), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSctpSocketCall6 cuteCall = reinterpret_cast<CuteQSctpSocketCall6>(taken[6]);
+      cuteCall(this, &hostName, port, static_cast<int>(mode.toInt()), static_cast<int>(protocol), &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractSocket::connectToHost(hostName, port, mode, protocol);
   }
@@ -341,10 +346,10 @@ public:
   //  qint64 QAbstractSocket::bytesAvailable() const
   qint64 bytesAvailable() const override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQSctpSocketCall7 call = reinterpret_cast<CuteQSctpSocketCall7>(taken[7]);
-      qint64 given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSctpSocketCall7 cuteCall = reinterpret_cast<CuteQSctpSocketCall7>(taken[7]);
+      qint64 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractSocket::bytesAvailable();
   }
@@ -352,10 +357,10 @@ public:
   //  qint64 QAbstractSocket::bytesToWrite() const
   qint64 bytesToWrite() const override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQSctpSocketCall8 call = reinterpret_cast<CuteQSctpSocketCall8>(taken[8]);
-      qint64 given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSctpSocketCall8 cuteCall = reinterpret_cast<CuteQSctpSocketCall8>(taken[8]);
+      qint64 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractSocket::bytesToWrite();
   }
@@ -363,10 +368,10 @@ public:
   //  void QAbstractSocket::setReadBufferSize(qint64 size)
   void setReadBufferSize(qint64 size) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQSctpSocketCall9 call = reinterpret_cast<CuteQSctpSocketCall9>(taken[9]);
-      call(this, size, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSctpSocketCall9 cuteCall = reinterpret_cast<CuteQSctpSocketCall9>(taken[9]);
+      cuteCall(this, size, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractSocket::setReadBufferSize(size);
   }
@@ -374,10 +379,10 @@ public:
   //  qintptr QAbstractSocket::socketDescriptor() const
   qintptr socketDescriptor() const override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQSctpSocketCall10 call = reinterpret_cast<CuteQSctpSocketCall10>(taken[10]);
-      qintptr given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSctpSocketCall10 cuteCall = reinterpret_cast<CuteQSctpSocketCall10>(taken[10]);
+      qintptr cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractSocket::socketDescriptor();
   }
@@ -389,10 +394,10 @@ public:
       QAbstractSocket::SocketState state,
       QIODeviceBase::OpenMode openMode) override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQSctpSocketCall11 call = reinterpret_cast<CuteQSctpSocketCall11>(taken[11]);
-      bool given = call(this, socketDescriptor, static_cast<int>(state), static_cast<int>(openMode.toInt()), &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSctpSocketCall11 cuteCall = reinterpret_cast<CuteQSctpSocketCall11>(taken[11]);
+      bool cuteGiven = cuteCall(this, socketDescriptor, static_cast<int>(state), static_cast<int>(openMode.toInt()), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractSocket::setSocketDescriptor(socketDescriptor, state, openMode);
   }
@@ -403,10 +408,10 @@ public:
       QAbstractSocket::SocketOption option,
       const QVariant &value) override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQSctpSocketCall12 call = reinterpret_cast<CuteQSctpSocketCall12>(taken[12]);
-      call(this, static_cast<int>(option), &value, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSctpSocketCall12 cuteCall = reinterpret_cast<CuteQSctpSocketCall12>(taken[12]);
+      cuteCall(this, static_cast<int>(option), &value, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractSocket::setSocketOption(option, value);
   }
@@ -415,10 +420,10 @@ public:
   //      option)
   QVariant socketOption(QAbstractSocket::SocketOption option) override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQSctpSocketCall13 call = reinterpret_cast<CuteQSctpSocketCall13>(taken[13]);
-      const QVariant * given = call(this, static_cast<int>(option), &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQSctpSocketCall13 cuteCall = reinterpret_cast<CuteQSctpSocketCall13>(taken[13]);
+      const QVariant * cuteGiven = cuteCall(this, static_cast<int>(option), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QAbstractSocket::socketOption(option);
   }
@@ -426,10 +431,10 @@ public:
   //  bool QAbstractSocket::isSequential() const
   bool isSequential() const override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQSctpSocketCall14 call = reinterpret_cast<CuteQSctpSocketCall14>(taken[14]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSctpSocketCall14 cuteCall = reinterpret_cast<CuteQSctpSocketCall14>(taken[14]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractSocket::isSequential();
   }
@@ -437,10 +442,10 @@ public:
   //  bool QAbstractSocket::waitForConnected(int msecs)
   bool waitForConnected(int msecs) override {
     if (taken[15]) {
-      int handled = 0;
-      CuteQSctpSocketCall15 call = reinterpret_cast<CuteQSctpSocketCall15>(taken[15]);
-      bool given = call(this, msecs, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSctpSocketCall15 cuteCall = reinterpret_cast<CuteQSctpSocketCall15>(taken[15]);
+      bool cuteGiven = cuteCall(this, msecs, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractSocket::waitForConnected(msecs);
   }
@@ -448,10 +453,10 @@ public:
   //  bool QAbstractSocket::waitForReadyRead(int msecs)
   bool waitForReadyRead(int msecs) override {
     if (taken[16]) {
-      int handled = 0;
-      CuteQSctpSocketCall16 call = reinterpret_cast<CuteQSctpSocketCall16>(taken[16]);
-      bool given = call(this, msecs, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSctpSocketCall16 cuteCall = reinterpret_cast<CuteQSctpSocketCall16>(taken[16]);
+      bool cuteGiven = cuteCall(this, msecs, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractSocket::waitForReadyRead(msecs);
   }
@@ -459,10 +464,10 @@ public:
   //  bool QAbstractSocket::waitForBytesWritten(int msecs)
   bool waitForBytesWritten(int msecs) override {
     if (taken[17]) {
-      int handled = 0;
-      CuteQSctpSocketCall17 call = reinterpret_cast<CuteQSctpSocketCall17>(taken[17]);
-      bool given = call(this, msecs, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSctpSocketCall17 cuteCall = reinterpret_cast<CuteQSctpSocketCall17>(taken[17]);
+      bool cuteGiven = cuteCall(this, msecs, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractSocket::waitForBytesWritten(msecs);
   }
@@ -470,10 +475,10 @@ public:
   //  bool QAbstractSocket::waitForDisconnected(int msecs)
   bool waitForDisconnected(int msecs) override {
     if (taken[18]) {
-      int handled = 0;
-      CuteQSctpSocketCall18 call = reinterpret_cast<CuteQSctpSocketCall18>(taken[18]);
-      bool given = call(this, msecs, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSctpSocketCall18 cuteCall = reinterpret_cast<CuteQSctpSocketCall18>(taken[18]);
+      bool cuteGiven = cuteCall(this, msecs, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractSocket::waitForDisconnected(msecs);
   }
@@ -481,87 +486,98 @@ public:
   //  qint64 QAbstractSocket::skipData(qint64 maxSize)
   qint64 skipData(qint64 maxSize) override {
     if (taken[19]) {
-      int handled = 0;
-      CuteQSctpSocketCall19 call = reinterpret_cast<CuteQSctpSocketCall19>(taken[19]);
-      qint64 given = call(this, maxSize, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSctpSocketCall19 cuteCall = reinterpret_cast<CuteQSctpSocketCall19>(taken[19]);
+      qint64 cuteGiven = cuteCall(this, maxSize, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractSocket::skipData(maxSize);
   }
 
+  //  qint64 QAbstractSocket::writeData(const char *data, qint64 len)
+  qint64 writeData(const char *data, qint64 len) override {
+    if (taken[20]) {
+      int cuteHandled = 0;
+      CuteQSctpSocketCall20 cuteCall = reinterpret_cast<CuteQSctpSocketCall20>(taken[20]);
+      qint64 cuteGiven = cuteCall(this, data, len, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QAbstractSocket::writeData(data, len);
+  }
+
   //  bool QIODevice::open(QIODeviceBase::OpenMode mode)
   bool open(QIODeviceBase::OpenMode mode) override {
-    if (taken[20]) {
-      int handled = 0;
-      CuteQSctpSocketCall20 call = reinterpret_cast<CuteQSctpSocketCall20>(taken[20]);
-      bool given = call(this, static_cast<int>(mode.toInt()), &handled);
-      if (handled) return given;
+    if (taken[21]) {
+      int cuteHandled = 0;
+      CuteQSctpSocketCall21 cuteCall = reinterpret_cast<CuteQSctpSocketCall21>(taken[21]);
+      bool cuteGiven = cuteCall(this, static_cast<int>(mode.toInt()), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::open(mode);
   }
 
   //  qint64 QIODevice::pos() const
   qint64 pos() const override {
-    if (taken[21]) {
-      int handled = 0;
-      CuteQSctpSocketCall21 call = reinterpret_cast<CuteQSctpSocketCall21>(taken[21]);
-      qint64 given = call(this, &handled);
-      if (handled) return given;
+    if (taken[22]) {
+      int cuteHandled = 0;
+      CuteQSctpSocketCall22 cuteCall = reinterpret_cast<CuteQSctpSocketCall22>(taken[22]);
+      qint64 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::pos();
   }
 
   //  qint64 QIODevice::size() const
   qint64 size() const override {
-    if (taken[22]) {
-      int handled = 0;
-      CuteQSctpSocketCall22 call = reinterpret_cast<CuteQSctpSocketCall22>(taken[22]);
-      qint64 given = call(this, &handled);
-      if (handled) return given;
+    if (taken[23]) {
+      int cuteHandled = 0;
+      CuteQSctpSocketCall23 cuteCall = reinterpret_cast<CuteQSctpSocketCall23>(taken[23]);
+      qint64 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::size();
   }
 
   //  bool QIODevice::seek(qint64 pos)
   bool seek(qint64 pos) override {
-    if (taken[23]) {
-      int handled = 0;
-      CuteQSctpSocketCall23 call = reinterpret_cast<CuteQSctpSocketCall23>(taken[23]);
-      bool given = call(this, pos, &handled);
-      if (handled) return given;
+    if (taken[24]) {
+      int cuteHandled = 0;
+      CuteQSctpSocketCall24 cuteCall = reinterpret_cast<CuteQSctpSocketCall24>(taken[24]);
+      bool cuteGiven = cuteCall(this, pos, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::seek(pos);
   }
 
   //  bool QIODevice::atEnd() const
   bool atEnd() const override {
-    if (taken[24]) {
-      int handled = 0;
-      CuteQSctpSocketCall24 call = reinterpret_cast<CuteQSctpSocketCall24>(taken[24]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[25]) {
+      int cuteHandled = 0;
+      CuteQSctpSocketCall25 cuteCall = reinterpret_cast<CuteQSctpSocketCall25>(taken[25]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::atEnd();
   }
 
   //  bool QIODevice::reset()
   bool reset() override {
-    if (taken[25]) {
-      int handled = 0;
-      CuteQSctpSocketCall25 call = reinterpret_cast<CuteQSctpSocketCall25>(taken[25]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[26]) {
+      int cuteHandled = 0;
+      CuteQSctpSocketCall26 cuteCall = reinterpret_cast<CuteQSctpSocketCall26>(taken[26]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::reset();
   }
 
   //  bool QIODevice::canReadLine() const
   bool canReadLine() const override {
-    if (taken[26]) {
-      int handled = 0;
-      CuteQSctpSocketCall26 call = reinterpret_cast<CuteQSctpSocketCall26>(taken[26]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[27]) {
+      int cuteHandled = 0;
+      CuteQSctpSocketCall27 cuteCall = reinterpret_cast<CuteQSctpSocketCall27>(taken[27]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::canReadLine();
   }
@@ -569,11 +585,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[27]) {
-      int handled = 0;
-      CuteQSctpSocketCall27 call = reinterpret_cast<CuteQSctpSocketCall27>(taken[27]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[28]) {
+      int cuteHandled = 0;
+      CuteQSctpSocketCall28 cuteCall = reinterpret_cast<CuteQSctpSocketCall28>(taken[28]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -582,11 +598,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[28]) {
-      int handled = 0;
-      CuteQSctpSocketCall28 call = reinterpret_cast<CuteQSctpSocketCall28>(taken[28]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[29]) {
+      int cuteHandled = 0;
+      CuteQSctpSocketCall29 cuteCall = reinterpret_cast<CuteQSctpSocketCall29>(taken[29]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -595,11 +611,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[29]) {
-      int handled = 0;
-      CuteQSctpSocketCall29 call = reinterpret_cast<CuteQSctpSocketCall29>(taken[29]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[30]) {
+      int cuteHandled = 0;
+      CuteQSctpSocketCall30 cuteCall = reinterpret_cast<CuteQSctpSocketCall30>(taken[30]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -608,11 +624,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[30]) {
-      int handled = 0;
-      CuteQSctpSocketCall30 call = reinterpret_cast<CuteQSctpSocketCall30>(taken[30]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[31]) {
+      int cuteHandled = 0;
+      CuteQSctpSocketCall31 cuteCall = reinterpret_cast<CuteQSctpSocketCall31>(taken[31]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -621,11 +637,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[31]) {
-      int handled = 0;
-      CuteQSctpSocketCall31 call = reinterpret_cast<CuteQSctpSocketCall31>(taken[31]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[32]) {
+      int cuteHandled = 0;
+      CuteQSctpSocketCall32 cuteCall = reinterpret_cast<CuteQSctpSocketCall32>(taken[32]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -634,11 +650,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[32]) {
-      int handled = 0;
-      CuteQSctpSocketCall32 call = reinterpret_cast<CuteQSctpSocketCall32>(taken[32]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[33]) {
+      int cuteHandled = 0;
+      CuteQSctpSocketCall33 cuteCall = reinterpret_cast<CuteQSctpSocketCall33>(taken[33]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -647,11 +663,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[33]) {
-      int handled = 0;
-      CuteQSctpSocketCall33 call = reinterpret_cast<CuteQSctpSocketCall33>(taken[33]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[34]) {
+      int cuteHandled = 0;
+      CuteQSctpSocketCall34 cuteCall = reinterpret_cast<CuteQSctpSocketCall34>(taken[34]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }

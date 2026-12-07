@@ -7,6 +7,12 @@
   "sigils": {
     "ritual_ZN8Qt3DCore35QAbstractFrameAdvanceServicePrivateC1ERK7QString": [
       "address", "text"
+    ],
+    "ritual_take_Qt3DCore_QAbstractFrameAdvanceServicePrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_Qt3DCore_QAbstractFrameAdvanceServicePrivate": [
+      "address"
     ]
   }
 }

@@ -29,6 +29,7 @@
     ],
     "ritual_set_28QSSGRenderInstanceTableEntry12instanceData": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGRenderInstanceTableEntry": ["address"]
   }
 }

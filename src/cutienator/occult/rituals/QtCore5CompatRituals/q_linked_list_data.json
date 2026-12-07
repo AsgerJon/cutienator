@@ -15,6 +15,7 @@
     "ritual_get_15QLinkedListData8sharable": ["unsigned int", "address"],
     "ritual_set_15QLinkedListData8sharable": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QLinkedListData": ["address"]
   }
 }

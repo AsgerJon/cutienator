@@ -33,6 +33,7 @@
     ],
     "ritual_set_19QSSGRhiContextStats10GlobalInfo20effectGenerationTime": [
       "nothing", "address", "long long"
-    ]
+    ],
+    "ritual_meta_type_QSSGRhiContextStats_GlobalInfo": ["address"]
   }
 }

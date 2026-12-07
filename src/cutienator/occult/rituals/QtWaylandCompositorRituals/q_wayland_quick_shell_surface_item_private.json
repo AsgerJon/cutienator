@@ -65,6 +65,7 @@
     ],
     "ritual_set_36QWaylandQuickShellSurfaceItemPrivate13staysOnBottom": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QWaylandQuickShellSurfaceItemPrivate": ["address"]
   }
 }

@@ -75,3 +75,22 @@ void ritual_set_20QFSFileEnginePrivate14StartAndLength6length(
 
 #endif  // !(defined(Q_OS_WIN))
 #endif  // !defined(QT_NO_FSFILEENGINE)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if !defined(QT_NO_FSFILEENGINE)
+#if !(defined(Q_OS_WIN))
+
+//  the QMetaType of QFSFileEnginePrivate::StartAndLength, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QFSFileEnginePrivate_StartAndLength() {
+  return new QMetaType(QMetaType::fromType<QFSFileEnginePrivate::StartAndLength>());
+}
+
+#endif  // !(defined(Q_OS_WIN))
+#endif  // !defined(QT_NO_FSFILEENGINE)

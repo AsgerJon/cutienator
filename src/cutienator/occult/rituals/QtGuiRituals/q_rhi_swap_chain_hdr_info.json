@@ -21,6 +21,7 @@
     "ritual_get_20QRhiSwapChainHdrInfo13sdrWhiteLevel": ["float", "address"],
     "ritual_set_20QRhiSwapChainHdrInfo13sdrWhiteLevel": [
       "nothing", "address", "float"
-    ]
+    ],
+    "ritual_meta_type_QRhiSwapChainHdrInfo": ["address"]
   }
 }

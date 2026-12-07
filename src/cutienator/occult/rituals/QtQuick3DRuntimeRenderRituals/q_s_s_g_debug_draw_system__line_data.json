@@ -35,6 +35,9 @@
     "ritual_list_at_QSSGDebugDrawSystem__LineData": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QSSGDebugDrawSystem__LineData": ["nothing", "address"]
+    "ritual_list_drop_QSSGDebugDrawSystem__LineData": ["nothing", "address"],
+    "ritual_meta_type_QSSGDebugDrawSystem_LineData": ["address"],
+    "ritual_list_meta_type_QSSGDebugDrawSystem__LineData": ["address"],
+    "ritual_list_meta_sequence_QSSGDebugDrawSystem__LineData": ["address"]
   }
 }

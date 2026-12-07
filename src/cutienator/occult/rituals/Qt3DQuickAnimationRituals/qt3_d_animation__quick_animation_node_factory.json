@@ -17,6 +17,7 @@
     "ritual_ZN13Qt3DAnimation25QuickAnimationNodeFactoryC1Ev": ["address"],
     "ritual_ZN13Qt3DAnimation25QuickAnimationNodeFactoryC1ERKS0_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DAnimation_QuickAnimationNodeFactory": ["address"]
   }
 }

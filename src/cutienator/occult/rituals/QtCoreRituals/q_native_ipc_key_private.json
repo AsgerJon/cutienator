@@ -23,6 +23,7 @@
     "ritual_get_20QNativeIpcKeyPrivate10legacyKey_": ["text", "address"],
     "ritual_set_20QNativeIpcKeyPrivate10legacyKey_": [
       "nothing", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_QNativeIpcKeyPrivate": ["address"]
   }
 }

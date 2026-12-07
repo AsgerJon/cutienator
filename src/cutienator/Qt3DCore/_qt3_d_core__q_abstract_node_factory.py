@@ -16,7 +16,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
@@ -24,7 +24,7 @@ from ..QtCore import QList
 from . import Qt3DCore
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -41,8 +41,8 @@ class QAbstractNodeFactory(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's Qt3DCore::QAbstractNodeFactory that has a ritual and
   that Python can call so far, 3 names in all: 'createNode',
-  'registerNodeFactory', 'nodeFactories'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'registerNodeFactory', 'nodeFactories'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,9 +53,7 @@ class QAbstractNodeFactory(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 6 functions Qt declares: 1 a template; 1 the class is abstract, so
-  C++ cannot make one, and the Cute++ class does not fill in every function
-  it leaves open.
+  1 of the 6 functions Qt declares: 1 a template.
 
   What to expect
   --------------
@@ -68,9 +66,13 @@ class QAbstractNodeFactory(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DCore::QAbstractNodeFactory.
-  - Each name of Qt's Qt3DCore::QAbstractNodeFactory that has no cute
-    function yet, '__init__', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+  - A class of a program built on Qt3DCore::QAbstractNodeFactory writes a
+    function of '__virtual_functions__' in the shape of the cute function of
+    its name. Where Qt hands text as C has it, it is handed a 'str'; where Qt
+    hands memory, an address as a whole number, bytes as 'bytes', or memory
+    to fill as a memoryview for the call alone; a number Qt takes back
+    through its address it gives back after its result. See
+    'CuteMixin._turnHanded'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -135,14 +137,22 @@ class QAbstractNodeFactory(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'Qt3DCore::QAbstractNodeFactory'
 
+  #  A C++ Qt3DCore::QAbstractNodeFactory Python makes is of a Cute++ class,
+  #  in which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_Qt3DCore_QAbstractNodeFactory'
+
   #  The functions Qt calls itself that Qt3DCore::QAbstractNodeFactory is the
-  #  first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  first to declare. A class of a program built on it can write one anew,
+  #  and Qt then calls that. For each name: the key C++ knows the function
+  #  by, what it gives, and what it takes.
+  __virtual_functions__ = {
       'createNode': (
-          'QNode *Qt3DCore::QAbstractNodeFactory::createNode(const char *)',
+          ('_ZN8Qt3DCore20QAbstractNodeFactory10createNodeEPKc',
+           ('address', 'address', 'Qt3DCore:Qt3DCore.QNode'),
+           (
+               ('address', 'chars', ''),
+           )),
       ),
   }
 
@@ -174,18 +184,20 @@ class QAbstractNodeFactory(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'Qt3DCore::QAbstractNodeFactory::QAbstractNodeFactory()': the class
-    is abstract, so C++ cannot make one, and the Cute++ class does not fill
-    in every function it leaves open.
+    Notes what was given, for Qt's
+    'Qt3DCore::QAbstractNodeFactory::QAbstractNodeFactory()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qabstractnodefactory.html
     """
-    raise NotImplementedError(
-        "'Qt3DCore.QAbstractNodeFactory.__init__' has no cute function yet. "
-        "Qt's 'Qt3DCore::QAbstractNodeFactory::QAbstractNodeFactory()': the "
-        "class is abstract, so C++ cannot make one, and the Cute++ class "
-        "does not fill in every function it leaves open.")
+    #  Qt3DCore::QAbstractNodeFactory::QAbstractNodeFactory()
+    self._noteCreation(QAbstractNodeFactory, lambda: Rituals.callFrom(
+        'Qt3DCore', 'ritual_ZN8Qt3DCore20QAbstractNodeFactoryC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -209,10 +221,13 @@ class QAbstractNodeFactory(CuteMixin, metaclass=MetaCute):
 
   @overload(str)
   @overload(NoneType)
+  @abstract
   def createNode(self, type: Optional[str]) -> Optional[Qt3DCore.QNode]:
     """
-    Calls Qt's 'QNode *Qt3DCore::QAbstractNodeFactory::createNode(const char
-    *type)'.
+    Qt's 'QNode *Qt3DCore::QAbstractNodeFactory::createNode(const char
+    *type)', an abstract method: a class built on QAbstractNodeFactory writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dcore-qabstractnodefactory.html#createNode
@@ -221,7 +236,8 @@ class QAbstractNodeFactory(CuteMixin, metaclass=MetaCute):
     ----------
 
     type : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
+      The text Qt hands as C has it, up to its zero byte, read as UTF-8. None
+      where Qt hands no text.
 
     Returns
     -------
@@ -230,12 +246,6 @@ class QAbstractNodeFactory(CuteMixin, metaclass=MetaCute):
       The cute object standing for what Qt gave back. None when Qt gave back
       no object.
     """
-    #  QNode *Qt3DCore::QAbstractNodeFactory::createNode(const char *type)
-    address = self.uglySide.call(
-        'ritual_ZN8Qt3DCore20QAbstractNodeFactory10createNodeEPKc',
-        self._bytesOf(type),
-    )
-    return Qt3DCore.QNode._cuteAt(address)
 
 
 #  Qt's 'QList<Qt3DCore::QAbstractNodeFactory *>': the list of

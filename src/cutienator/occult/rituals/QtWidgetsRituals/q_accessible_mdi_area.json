@@ -21,6 +21,7 @@
     ],
     "ritual_own_ZNK18QAccessibleMdiArea12indexOfChildEPK20QAccessibleInterface": [
       "int", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QAccessibleMdiArea": ["address"]
   }
 }

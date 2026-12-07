@@ -48,6 +48,13 @@
     ],
     "ritual_ZN19Scatter3DController18InsertRemoveRecordD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_Scatter3DController_InsertRemoveRecord": ["address"],
+    "ritual_list_meta_type_Scatter3DController__InsertRemoveRecord": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_Scatter3DController__InsertRemoveRecord": [
+      "address"
     ]
   }
 }

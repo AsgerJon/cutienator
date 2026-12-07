@@ -77,6 +77,11 @@
     ],
     "ritual_ZN16QSGCurveFillNode15CurveNodeVertexD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QSGCurveFillNode_CurveNodeVertex": ["address"],
+    "ritual_list_meta_type_QSGCurveFillNode__CurveNodeVertex": ["address"],
+    "ritual_list_meta_sequence_QSGCurveFillNode__CurveNodeVertex": [
+      "address"
     ]
   }
 }

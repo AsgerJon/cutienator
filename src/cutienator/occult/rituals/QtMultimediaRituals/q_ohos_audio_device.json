@@ -9,6 +9,7 @@
       "address", "address", "text", "int", "address", "int", "bool"
     ],
     "ritual_ZN16QOhosAudioDeviceD1Ev": ["nothing", "address"],
-    "ritual_ZN16QOhosAudioDeviceC1ERKS_": ["address", "address"]
+    "ritual_ZN16QOhosAudioDeviceC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QOhosAudioDevice": ["address"]
   }
 }

@@ -26,6 +26,7 @@
     ],
     "ritual_set_10Qt3DRender6Render13MemoryBarrier16m_waitOperations": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_Render_MemoryBarrier": ["address"]
   }
 }

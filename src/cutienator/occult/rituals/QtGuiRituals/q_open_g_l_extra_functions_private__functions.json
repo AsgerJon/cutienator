@@ -1304,6 +1304,7 @@
     ],
     "ritual_set_28QOpenGLExtraFunctionsPrivate9Functions23TexStorage3DMultisample": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpenGLExtraFunctionsPrivate_Functions": ["address"]
   }
 }

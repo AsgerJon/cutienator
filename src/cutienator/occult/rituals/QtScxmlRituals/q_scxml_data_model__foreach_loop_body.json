@@ -9,6 +9,11 @@
     ],
     "ritual_ZN15QScxmlDataModel15ForeachLoopBody3runEPb": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN15QScxmlDataModel15ForeachLoopBodyC1Ev": ["address"],
+    "ritual_take_QScxmlDataModel_ForeachLoopBody": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QScxmlDataModel_ForeachLoopBody": ["address"]
   }
 }

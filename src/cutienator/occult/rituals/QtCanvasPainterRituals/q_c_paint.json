@@ -23,6 +23,7 @@
     "ritual_get_7QCPaint7feather": ["float", "address"],
     "ritual_set_7QCPaint7feather": ["nothing", "address", "float"],
     "ritual_get_7QCPaint5alpha": ["float", "address"],
-    "ritual_set_7QCPaint5alpha": ["nothing", "address", "float"]
+    "ritual_set_7QCPaint5alpha": ["nothing", "address", "float"],
+    "ritual_meta_type_QCPaint": ["address"]
   }
 }

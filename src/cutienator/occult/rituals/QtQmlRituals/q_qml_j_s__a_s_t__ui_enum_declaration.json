@@ -62,6 +62,7 @@
     ],
     "ritual_set_6QQmlJS3AST17UiEnumDeclaration7members": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlJS_AST_UiEnumDeclaration": ["address"]
   }
 }

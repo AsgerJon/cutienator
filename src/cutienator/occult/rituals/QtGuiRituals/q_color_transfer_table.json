@@ -46,6 +46,7 @@
     "ritual_get_19QColorTransferTable9m_table16": ["address", "address"],
     "ritual_set_19QColorTransferTable9m_table16": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QColorTransferTable": ["address"]
   }
 }

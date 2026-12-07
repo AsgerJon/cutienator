@@ -39,6 +39,10 @@
     ],
     "ritual_set_28QQuickTumblerAttachedPrivate7tumbler": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QQuickTumblerAttachedPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QQuickTumblerAttachedPrivate": ["address"]
   }
 }

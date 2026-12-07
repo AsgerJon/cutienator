@@ -32,6 +32,7 @@
     ],
     "ritual_ZN20ExtrudedTextGeometry12GeometryDataD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_ExtrudedTextGeometry_GeometryData": ["address"]
   }
 }

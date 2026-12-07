@@ -28,6 +28,7 @@
     "ritual_ZN12QColorOutput13discardBufferEv": ["nothing", "address"],
     "ritual_ZN12QColorOutput5writeIvEEvRK7QStringi": [
       "nothing", "address", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QColorOutput": ["address"]
   }
 }

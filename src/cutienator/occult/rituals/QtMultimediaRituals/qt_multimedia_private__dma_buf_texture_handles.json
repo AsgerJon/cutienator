@@ -25,6 +25,7 @@
     ],
     "ritual_get_19QtMultimediaPrivate20DmaBufTextureHandles9m_nPlanes": [
       "int", "address"
-    ]
+    ],
+    "ritual_meta_type_QtMultimediaPrivate_DmaBufTextureHandles": ["address"]
   }
 }

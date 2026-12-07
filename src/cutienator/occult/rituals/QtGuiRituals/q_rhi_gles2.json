@@ -510,6 +510,10 @@
     ],
     "ritual_set_9QRhiGles226supportedCompressedFormats": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_own_ZN9QRhiGles219beginOffscreenFrameEPP17QRhiCommandBuffer6QFlagsIN4QRhi14BeginFrameFlagEE": [
+      "int", "address", "address", "int"
+    ],
+    "ritual_meta_type_QRhiGles2": ["address"]
   }
 }

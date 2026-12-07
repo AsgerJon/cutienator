@@ -9,6 +9,10 @@
     "ritual_get_22QRotationSensorPrivate4hasZ": ["bool", "address"],
     "ritual_set_22QRotationSensorPrivate4hasZ": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_take_QRotationSensorPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QRotationSensorPrivate": ["address"]
   }
 }

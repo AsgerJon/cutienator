@@ -22,6 +22,8 @@
       "nothing", "address", "address"
     ],
     "ritual_get_17QEventLoopPrivate6inExec": ["bool", "address"],
-    "ritual_set_17QEventLoopPrivate6inExec": ["nothing", "address", "bool"]
+    "ritual_set_17QEventLoopPrivate6inExec": ["nothing", "address", "bool"],
+    "ritual_take_QEventLoopPrivate": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QEventLoopPrivate": ["address"]
   }
 }

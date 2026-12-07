@@ -11,6 +11,7 @@
     "ritual_ZN16QDomCDATASectionC1EP23QDomCDATASectionPrivate": [
       "address", "address"
     ],
-    "ritual_ZN16QDomCDATASectionD1Ev": ["nothing", "address"]
+    "ritual_ZN16QDomCDATASectionD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QDomCDATASection": ["address"]
   }
 }

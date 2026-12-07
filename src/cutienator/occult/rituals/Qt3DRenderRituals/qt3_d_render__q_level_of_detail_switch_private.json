@@ -20,6 +20,7 @@
     ],
     "ritual_own_ZN10Qt3DRender27QLevelOfDetailSwitchPrivate15setCurrentIndexEi": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_QLevelOfDetailSwitchPrivate": ["address"]
   }
 }

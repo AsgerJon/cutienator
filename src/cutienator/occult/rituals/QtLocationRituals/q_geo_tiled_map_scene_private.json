@@ -146,6 +146,10 @@
     ],
     "ritual_drop_QGeoTiledMapScenePrivate__qsp_QGeoTileTexture": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_take_QGeoTiledMapScenePrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QGeoTiledMapScenePrivate": ["address"]
   }
 }

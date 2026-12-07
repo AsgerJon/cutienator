@@ -85,3 +85,21 @@ extern "C" Q_DECL_EXPORT
 QLibraryInfo *ritual_ZN12QLibraryInfoC1ERKS_(const QLibraryInfo *other) {
   return new QLibraryInfo(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QLibraryInfo, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QLibraryInfo() {
+  return new QMetaType(QMetaType::fromType<QLibraryInfo>());
+}
+
+//  the meta-object moc wrote for QLibraryInfo, which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QLibraryInfo() {
+  return &QLibraryInfo::staticMetaObject;
+}

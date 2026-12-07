@@ -130,3 +130,28 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QTextOption__Tab(QList<QTextOption::Tab> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QTextOption::Tab, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QTextOption_Tab() {
+  return new QMetaType(QMetaType::fromType<QTextOption::Tab>());
+}
+
+//  the QMetaType of QList<QTextOption::Tab>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QTextOption__Tab() {
+  return new QMetaType(QMetaType::fromType<QList<QTextOption::Tab>>());
+}
+
+//  the QMetaSequence of QList<QTextOption::Tab>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QTextOption__Tab() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QTextOption::Tab>>());
+}

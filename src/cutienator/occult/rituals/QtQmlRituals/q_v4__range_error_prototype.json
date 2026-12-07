@@ -7,6 +7,7 @@
   "sigils": {
     "ritual_ZN3QV419RangeErrorPrototype4initEPNS_15ExecutionEngineEPNS_6ObjectE": [
       "nothing", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_RangeErrorPrototype": ["address"]
   }
 }

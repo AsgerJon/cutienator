@@ -13,6 +13,8 @@
     ],
     "ritual_ZN18QScxmlEventForeignD1Ev": ["nothing", "address"],
     "ritual_ZN18QScxmlEventForeignC1Ev": ["address"],
-    "ritual_ZN18QScxmlEventForeignC1ERKS_": ["address", "address"]
+    "ritual_ZN18QScxmlEventForeignC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QScxmlEventForeign": ["address"],
+    "ritual_method_list_QScxmlEventForeign": ["address"]
   }
 }

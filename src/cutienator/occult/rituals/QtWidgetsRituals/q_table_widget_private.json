@@ -45,6 +45,7 @@
     ],
     "ritual_set_19QTableWidgetPrivate20supportedDragActions": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QTableWidgetPrivate": ["address"]
   }
 }

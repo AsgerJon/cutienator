@@ -70,6 +70,15 @@
     ],
     "ritual_list_drop_QQuick3DParticleSpriteParticle__SpriteParticleData": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QQuick3DParticleSpriteParticle_SpriteParticleData": [
+      "address"
+    ],
+    "ritual_list_meta_type_QQuick3DParticleSpriteParticle__SpriteParticleData": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QQuick3DParticleSpriteParticle__SpriteParticleData": [
+      "address"
     ]
   }
 }

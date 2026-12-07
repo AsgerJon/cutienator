@@ -44,6 +44,7 @@
     "ritual_get_15QIpPacketHeader11endOfRecord": ["bool", "address"],
     "ritual_set_15QIpPacketHeader11endOfRecord": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QIpPacketHeader": ["address"]
   }
 }

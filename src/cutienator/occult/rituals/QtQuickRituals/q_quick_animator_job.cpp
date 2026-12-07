@@ -709,3 +709,29 @@ void ritual_set_17QQuickAnimatorJob8m_target(
     QQuickItem *value) {
   self->m_target = QPointer<QQuickItem>(value);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QQuickAnimatorJob, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQuickAnimatorJob() {
+  return new QMetaType(QMetaType::fromType<QQuickAnimatorJob>());
+}
+
+//  the QMetaType of QSet<QQuickAnimatorJob *>, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_qset_meta_type_QQuickAnimatorJob_ptr() {
+  return new QMetaType(QMetaType::fromType<QSet<QQuickAnimatorJob *>>());
+}
+
+//  the QMetaSequence of QSet<QQuickAnimatorJob *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_qset_meta_sequence_QQuickAnimatorJob_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QSet<QQuickAnimatorJob *>>());
+}

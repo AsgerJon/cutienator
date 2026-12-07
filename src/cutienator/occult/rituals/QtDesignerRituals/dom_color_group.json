@@ -30,6 +30,7 @@
       "nothing", "address", "address"
     ],
     "ritual_get_13DomColorGroup7m_color": ["address", "address"],
-    "ritual_set_13DomColorGroup7m_color": ["nothing", "address", "address"]
+    "ritual_set_13DomColorGroup7m_color": ["nothing", "address", "address"],
+    "ritual_meta_type_DomColorGroup": ["address"]
   }
 }

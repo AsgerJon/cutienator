@@ -181,3 +181,28 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QGeoLocation(QList<QGeoLocation> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QGeoLocation, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QGeoLocation() {
+  return new QMetaType(QMetaType::fromType<QGeoLocation>());
+}
+
+//  the QMetaType of QList<QGeoLocation>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QGeoLocation() {
+  return new QMetaType(QMetaType::fromType<QList<QGeoLocation>>());
+}
+
+//  the QMetaSequence of QList<QGeoLocation>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QGeoLocation() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QGeoLocation>>());
+}

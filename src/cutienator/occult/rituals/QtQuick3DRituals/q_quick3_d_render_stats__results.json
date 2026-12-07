@@ -120,6 +120,7 @@
     ],
     "ritual_set_19QQuick3DRenderStats7Results12activeMeshes": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuick3DRenderStats_Results": ["address"]
   }
 }

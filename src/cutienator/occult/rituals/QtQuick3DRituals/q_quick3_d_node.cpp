@@ -1010,3 +1010,35 @@ extern "C" Q_DECL_EXPORT
 void ritual_qset_drop_QQuick3DNode_ptr(QSet<QQuick3DNode *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QList<QQuick3DNode *>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QQuick3DNode_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QQuick3DNode *>>());
+}
+
+//  the QMetaSequence of QList<QQuick3DNode *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QQuick3DNode_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QQuick3DNode *>>());
+}
+
+//  the QMetaType of QSet<QQuick3DNode *>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_qset_meta_type_QQuick3DNode_ptr() {
+  return new QMetaType(QMetaType::fromType<QSet<QQuick3DNode *>>());
+}
+
+//  the QMetaSequence of QSet<QQuick3DNode *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_qset_meta_sequence_QQuick3DNode_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QSet<QQuick3DNode *>>());
+}

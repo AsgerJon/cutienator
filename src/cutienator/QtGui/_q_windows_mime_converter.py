@@ -81,6 +81,12 @@ class QWindowsMimeConverter(CuteMixin, metaclass=MetaCute):
     '__init__', 'canConvertFromMime', 'convertFromMime', 'formatsForMime',
     'mimeForFormat', holds a function that raises 'NotImplementedError', and
     its docstring says why.
+  - A class of a program built on QWindowsMimeConverter writes a function of
+    '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -140,17 +146,35 @@ class QWindowsMimeConverter(CuteMixin, metaclass=MetaCute):
           'QList<FORMATETC> QWindowsMimeConverter::formatsForMime(const '
           'QString &, const QMimeData *) const',
       ),
-      'canConvertToMime': (
-          'bool QWindowsMimeConverter::canConvertToMime(const QString &, '
-          'IDataObject *) const',
-      ),
-      'convertToMime': (
-          'QVariant QWindowsMimeConverter::convertToMime(const QString &, '
-          'IDataObject *, QMetaType) const',
-      ),
       'mimeForFormat': (
           'QString QWindowsMimeConverter::mimeForFormat(const FORMATETC &) '
           'const',
+      ),
+  }
+
+  #  The functions Qt calls itself that QWindowsMimeConverter is the first to
+  #  declare. A class of a program built on it can write one anew, and Qt
+  #  then calls that. For each name: the key C++ knows the function by, what
+  #  it gives, and what it takes.
+  __virtual_functions__ = {
+      'canConvertToMime': (
+          ('_ZNK21QWindowsMimeConverter16canConvertToMimeERK7QStringP11IDat'
+           'aObject',
+           ('bool', 'number', ''),
+           (
+               ('address', 'text', ''),
+               ('address', 'memory', ''),
+           )),
+      ),
+      'convertToMime': (
+          ('_ZNK21QWindowsMimeConverter13convertToMimeERK7QStringP11IDataOb'
+           'ject9QMetaType',
+           ('address', 'value', 'QtCore:QVariant'),
+           (
+               ('address', 'text', ''),
+               ('address', 'memory', ''),
+               ('address', 'value', 'QtCore:QMetaType'),
+           )),
       ),
   }
 
@@ -187,12 +211,12 @@ class QWindowsMimeConverter(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
 
     pDataObj : Optional[int]
-      The address of a 'IDataObject', which no cute class stands for, as a
-      number: an int, passed on as it is. None is passed on as no address.
+      The address Qt hands, a whole number, as a 'c_void_p' of ctypes holds
+      it. None where Qt hands no address.
     """
 
-  @overload(str, int, QMetaType)
-  @overload(str, NoneType, QMetaType)
+  @overload(str, int, object)
+  @overload(str, NoneType, object)
   @abstract
   def convertToMime(
       self,
@@ -217,8 +241,8 @@ class QWindowsMimeConverter(CuteMixin, metaclass=MetaCute):
       Passed on as it is: a QString is made of it for the call.
 
     pDataObj : Optional[int]
-      The address of a 'IDataObject', which no cute class stands for, as a
-      number: an int, passed on as it is. None is passed on as no address.
+      The address Qt hands, a whole number, as a 'c_void_p' of ctypes holds
+      it. None where Qt hands no address.
 
     preferredType : QMetaType
       Passed on as a value: Qt reads the C++ QMetaType, which stays Python's

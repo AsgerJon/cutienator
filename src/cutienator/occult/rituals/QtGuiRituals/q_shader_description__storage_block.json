@@ -70,6 +70,9 @@
     ],
     "ritual_list_drop_QShaderDescription__StorageBlock": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QShaderDescription_StorageBlock": ["address"],
+    "ritual_list_meta_type_QShaderDescription__StorageBlock": ["address"],
+    "ritual_list_meta_sequence_QShaderDescription__StorageBlock": ["address"]
   }
 }

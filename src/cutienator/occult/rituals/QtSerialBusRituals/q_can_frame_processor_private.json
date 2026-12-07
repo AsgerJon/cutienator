@@ -59,6 +59,7 @@
     ],
     "ritual_ZN25QCanFrameProcessorPrivate12fillUniqueIdEPhtN8QtCanBus8UniqueIdE": [
       "bool", "address", "address", "unsigned short", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QCanFrameProcessorPrivate": ["address"]
   }
 }

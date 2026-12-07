@@ -72,6 +72,20 @@ class TestOccultUgly(BaseTest):
     ugly.setAddress(self._address())
     return ugly
 
+  def _owned(self, ritualName: str) -> Ugly:
+    """An 'Ugly' of a made-up address in QtCore that owns its object,
+    removed by 'ritualName'."""
+    ugly = self._ugly()
+    ugly.setPartName('QtCore')
+    ugly.setDeleteRitual(ritualName)
+    return ugly
+
+  @staticmethod
+  def _removed(callFrom: Any) -> list:
+    """The name of each ritual the stand-in of 'Rituals.callFrom' was
+    asked to run, in order."""
+    return [call[0][1] for call in callFrom.call_args_list]
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  THE ADDRESS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -277,6 +291,104 @@ class TestOccultUgly(BaseTest):
     with self.assertRaises(RuntimeError) as caught:
       ugly.setDeleteRitual('ritual_drop')
     self.assertIn('set once', str(caught.exception))
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  STANDING ON ANOTHER  # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  def test_an_object_standing_on_another_goes_first(self) -> None:
+    """Of an object and the two standing on it, the object is removed
+    last, whichever 'Ugly' goes first, and each just once."""
+    callFrom = self._calls()
+    names = ('under', 'over', 'beside')
+    for order in (names, names[::-1], ('over', 'under', 'beside')):
+      with self.subTest(order=order):
+        callFrom.reset_mock()
+        uglies = {name: self._owned('ritual_drop_' + name)
+                  for name in names}
+        uglies['over'].standOn(uglies['under'])
+        uglies['beside'].standOn(uglies['under'])
+        for name in order:
+          del uglies[name]
+          gc.collect()
+          if uglies.keys() & {'over', 'beside'}:
+            self.assertNotIn('ritual_drop_under', self._removed(callFrom))
+        removed = self._removed(callFrom)
+        self.assertEqual(sorted(removed),
+                         sorted('ritual_drop_' + name for name in names))
+        self.assertEqual(removed[-1], 'ritual_drop_under')
+
+  def test_standing_on_another_in_one_round_of_the_collector(self) -> None:
+    """Two 'Ugly' objects in a cycle, which the collector takes in one
+    round, in an order of its own: the one stood on is removed last,
+    both ways round, and a copy standing on the same is removed first
+    too."""
+    callFrom = self._calls()
+    for first in ('under', 'over'):
+      with self.subTest(first=first):
+        callFrom.reset_mock()
+        made = [self._owned('ritual_drop_' + first)]
+        made.append(self._owned('ritual_drop_' + (
+            'over' if first == 'under' else 'under')))
+        under, over = made if first == 'under' else made[::-1]
+        copy = self._owned('ritual_drop_copy')
+        over.standOn(under)
+        copy.standOn(under)
+        under.cycle, over.cycle, copy.cycle = over, copy, under
+        del made, under, over, copy
+        gc.collect()
+        removed = self._removed(callFrom)
+        self.assertEqual(sorted(removed), [
+            'ritual_drop_copy', 'ritual_drop_over', 'ritual_drop_under'])
+        self.assertEqual(removed[-1], 'ritual_drop_under')
+
+  def test_standing_on_another_disowned(self) -> None:
+    """An object disowned that stands on another keeps it from Python's
+    removal for good, as Qt may keep the first; one stood on that is
+    disowned is never removed by Python."""
+    callFrom = self._calls()
+    under = self._owned('ritual_drop_under')
+    over = self._owned('ritual_drop_over')
+    over.standOn(under)
+    over.disown()
+    del under, over
+    gc.collect()
+    callFrom.assert_not_called()
+    under = self._owned('ritual_drop_under')
+    over = self._owned('ritual_drop_over')
+    over.standOn(under)
+    under.disown()
+    del under, over
+    gc.collect()
+    self.assertEqual(self._removed(callFrom), ['ritual_drop_over'])
+
+  def test_standing_on_another_not_owned(self) -> None:
+    """Standing on an object Python does not own holds nothing back."""
+    callFrom = self._calls()
+    under = self._ugly()
+    over = self._owned('ritual_drop_over')
+    over.standOn(under)
+    del over
+    gc.collect()
+    self.assertEqual(self._removed(callFrom), ['ritual_drop_over'])
+
+  def test_standing_on_another_refused(self) -> None:
+    """Only an 'Ugly' is stood on, never itself, and only by an object
+    Python owns, also not after 'disown'."""
+    self._calls()
+    over = self._owned('ritual_drop_over')
+    with self.assertRaises(TypeException):
+      over.standOn(over.getAddress())
+    with self.assertRaises(ValueError) as caught:
+      over.standOn(over)
+    self.assertIn(hex(over.getAddress()), str(caught.exception))
+    plain = self._ugly()
+    with self.assertRaises(RuntimeError) as caught:
+      plain.standOn(over)
+    self.assertIn("not Python's own", str(caught.exception))
+    over.disown()
+    with self.assertRaises(RuntimeError):
+      over.standOn(self._owned('ritual_drop_under'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  WATCHING   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

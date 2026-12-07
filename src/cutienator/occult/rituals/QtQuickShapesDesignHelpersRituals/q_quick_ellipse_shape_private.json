@@ -99,6 +99,7 @@
     "ritual_get_25QQuickEllipseShapePrivate10borderMode": ["int", "address"],
     "ritual_set_25QQuickEllipseShapePrivate10borderMode": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QQuickEllipseShapePrivate": ["address"]
   }
 }

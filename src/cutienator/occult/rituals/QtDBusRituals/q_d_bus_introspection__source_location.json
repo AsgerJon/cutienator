@@ -23,6 +23,7 @@
     ],
     "ritual_set_18QDBusIntrospection14SourceLocation12columnNumber": [
       "nothing", "address", "long long"
-    ]
+    ],
+    "ritual_meta_type_QDBusIntrospection_SourceLocation": ["address"]
   }
 }

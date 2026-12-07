@@ -69,6 +69,7 @@
     ],
     "ritual_own_ZN19QFontconfigDatabase18addApplicationFontERK10QByteArrayRK7QStringPN20QFontDatabasePrivate15ApplicationFontE": [
       "address", "address", "address", "text", "address"
-    ]
+    ],
+    "ritual_meta_type_QFontconfigDatabase": ["address"]
   }
 }

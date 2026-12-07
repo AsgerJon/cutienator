@@ -22,6 +22,8 @@
     "ritual_get_16QQuickAnchorLine10anchorLine": ["unsigned int", "address"],
     "ritual_set_16QQuickAnchorLine10anchorLine": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QQuickAnchorLine": ["address"],
+    "ritual_method_list_QQuickAnchorLine": ["address"]
   }
 }

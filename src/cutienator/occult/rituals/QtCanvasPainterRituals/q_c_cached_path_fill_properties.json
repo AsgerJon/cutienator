@@ -17,6 +17,7 @@
     ],
     "ritual_set_26QCCachedPathFillProperties11renderHints": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QCCachedPathFillProperties": ["address"]
   }
 }

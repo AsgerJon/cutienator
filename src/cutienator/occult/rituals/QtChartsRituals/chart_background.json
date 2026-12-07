@@ -29,6 +29,7 @@
     "ritual_get_15ChartBackground12m_dropShadow": ["address", "address"],
     "ritual_set_15ChartBackground12m_dropShadow": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_ChartBackground": ["address"]
   }
 }

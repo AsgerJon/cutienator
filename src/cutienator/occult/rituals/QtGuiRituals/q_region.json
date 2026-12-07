@@ -97,6 +97,7 @@
     "ritual_drop_QRegion__QSpan_const_QRect": ["nothing", "address"],
     "ritual_get_7QRegion1d": ["address", "address"],
     "ritual_set_7QRegion1d": ["nothing", "address", "address"],
-    "ritual_cute_region_rect_at": ["address", "address", "long long"]
+    "ritual_cute_region_rect_at": ["address", "address", "long long"],
+    "ritual_meta_type_QRegion": ["address"]
   }
 }

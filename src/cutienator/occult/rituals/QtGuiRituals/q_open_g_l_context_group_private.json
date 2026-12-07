@@ -56,6 +56,10 @@
     ],
     "ritual_set_26QOpenGLContextGroupPrivate11m_resources": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QOpenGLContextGroupPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QOpenGLContextGroupPrivate": ["address"]
   }
 }

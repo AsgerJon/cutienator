@@ -146,3 +146,21 @@ void ritual_set_11QDirListing1d(
     QDirListingPrivate *value) {
   self->d = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QDirListing, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QDirListing() {
+  return new QMetaType(QMetaType::fromType<QDirListing>());
+}
+
+//  the meta-object moc wrote for QDirListing, which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QDirListing() {
+  return &QDirListing::staticMetaObject;
+}

@@ -11,6 +11,7 @@
     "ritual_ZN13Qt3DAnimation27QAbstractChannelMappingDataC1Ev": ["address"],
     "ritual_ZN13Qt3DAnimation27QAbstractChannelMappingDataC1ERKS0_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DAnimation_QAbstractChannelMappingData": ["address"]
   }
 }

@@ -433,3 +433,41 @@ extern "C" Q_DECL_EXPORT
 void ritual_qset_drop_QSGNode_ptr(QSet<QSGNode *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QSGNode, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSGNode() {
+  return new QMetaType(QMetaType::fromType<QSGNode>());
+}
+
+//  the QMetaType of QSet<QSGNode *>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_qset_meta_type_QSGNode_ptr() {
+  return new QMetaType(QMetaType::fromType<QSet<QSGNode *>>());
+}
+
+//  the QMetaSequence of QSet<QSGNode *>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_qset_meta_sequence_QSGNode_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QSet<QSGNode *>>());
+}
+
+//  the QMetaType of QList<QSGNode *>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QSGNode_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QSGNode *>>());
+}
+
+//  the QMetaSequence of QList<QSGNode *>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QSGNode_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QSGNode *>>());
+}

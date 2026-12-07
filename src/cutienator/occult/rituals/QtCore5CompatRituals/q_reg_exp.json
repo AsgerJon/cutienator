@@ -74,6 +74,7 @@
     ],
     "ritual_ZN7QRegExp6escapeERK7QString": ["text", "text"],
     "ritual_get_7QRegExp4priv": ["address", "address"],
-    "ritual_set_7QRegExp4priv": ["nothing", "address", "address"]
+    "ritual_set_7QRegExp4priv": ["nothing", "address", "address"],
+    "ritual_meta_type_QRegExp": ["address"]
   }
 }

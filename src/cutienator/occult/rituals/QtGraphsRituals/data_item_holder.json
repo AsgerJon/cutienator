@@ -23,6 +23,9 @@
     "ritual_get_14DataItemHolder5scale": ["address", "address"],
     "ritual_set_14DataItemHolder5scale": ["nothing", "address", "address"],
     "ritual_get_14DataItemHolder4hide": ["bool", "address"],
-    "ritual_set_14DataItemHolder4hide": ["nothing", "address", "bool"]
+    "ritual_set_14DataItemHolder4hide": ["nothing", "address", "bool"],
+    "ritual_meta_type_DataItemHolder": ["address"],
+    "ritual_list_meta_type_DataItemHolder": ["address"],
+    "ritual_list_meta_sequence_DataItemHolder": ["address"]
   }
 }

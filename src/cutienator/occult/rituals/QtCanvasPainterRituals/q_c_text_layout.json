@@ -23,6 +23,7 @@
     "ritual_ZN12QCTextLayoutD1Ev": ["nothing", "address"],
     "ritual_drop_QCTextLayout__std_pair_float_float": ["nothing", "address"],
     "ritual_ZN12QCTextLayoutC1Ev": ["address"],
-    "ritual_ZN12QCTextLayoutC1ERKS_": ["address", "address"]
+    "ritual_ZN12QCTextLayoutC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QCTextLayout": ["address"]
   }
 }

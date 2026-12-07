@@ -395,3 +395,28 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QBrush(QList<QBrush> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QBrush, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QBrush() {
+  return new QMetaType(QMetaType::fromType<QBrush>());
+}
+
+//  the QMetaType of QList<QBrush>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QBrush() {
+  return new QMetaType(QMetaType::fromType<QList<QBrush>>());
+}
+
+//  the QMetaSequence of QList<QBrush>, as QMetaSequence::fromContainer gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QBrush() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QBrush>>());
+}

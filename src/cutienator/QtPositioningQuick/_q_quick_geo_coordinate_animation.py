@@ -25,12 +25,11 @@ from ..QtCore import QObject
 from ..QtQuick import QQuickPropertyAnimation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QBindable, QMetaObject
   from ..QtPositioning import QGeoCoordinate
   from . import QQuickGeoCoordinateAnimationPrivate
-  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -159,7 +158,8 @@ class QQuickGeoCoordinateAnimation(QQuickPropertyAnimation):
     return Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN28QQuickGeoCoordinateAnimation2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -384,7 +384,8 @@ class QQuickGeoCoordinateAnimation(QQuickPropertyAnimation):
         QQuickGeoCoordinateAnimation, lambda: Rituals.callFrom(
             'QtPositioningQuick',
             'ritual_ZN28QQuickGeoCoordinateAnimationC1EP7QObject',
-            self._addressOf(parent, 'QObject')))
+            self._addressOf(parent, 'QObject'),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

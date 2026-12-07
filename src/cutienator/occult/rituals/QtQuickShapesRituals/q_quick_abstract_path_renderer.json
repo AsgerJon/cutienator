@@ -76,6 +76,11 @@
     ],
     "ritual_own_ZN26QQuickAbstractPathRenderer21setTriangulationScaleEid": [
       "nothing", "address", "int", "double"
-    ]
+    ],
+    "ritual_ZN26QQuickAbstractPathRendererC1Ev": ["address"],
+    "ritual_own_ZN26QQuickAbstractPathRenderer16setAsyncCallbackEPFvPvES0_": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_meta_type_QQuickAbstractPathRenderer": ["address"]
   }
 }

@@ -27,6 +27,7 @@
     "ritual_get_9QRhiGles27Scratch15SeparateTexture4elem": ["int", "address"],
     "ritual_set_9QRhiGles27Scratch15SeparateTexture4elem": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QRhiGles2_Scratch_SeparateTexture": ["address"]
   }
 }

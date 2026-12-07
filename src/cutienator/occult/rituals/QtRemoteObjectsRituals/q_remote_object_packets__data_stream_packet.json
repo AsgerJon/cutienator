@@ -37,6 +37,7 @@
     ],
     "ritual_set_20QRemoteObjectPackets16DataStreamPacket4size": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QRemoteObjectPackets_DataStreamPacket": ["address"]
   }
 }

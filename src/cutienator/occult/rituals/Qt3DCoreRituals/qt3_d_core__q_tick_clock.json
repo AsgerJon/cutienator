@@ -25,6 +25,7 @@
     "ritual_get_8Qt3DCore10QTickClock6m_time": ["long long", "address"],
     "ritual_set_8Qt3DCore10QTickClock6m_time": [
       "nothing", "address", "long long"
-    ]
+    ],
+    "ritual_meta_type_Qt3DCore_QTickClock": ["address"]
   }
 }

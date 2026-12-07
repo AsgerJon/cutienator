@@ -341,3 +341,20 @@ void ritual_set_26QQuickPathAnimationPrivate16activeAnimations(
 }
 
 #endif  // QT_CONFIG(quick_path)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(quick_path)
+
+//  the QMetaType of QQuickPathAnimationPrivate, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQuickPathAnimationPrivate() {
+  return new QMetaType(QMetaType::fromType<QQuickPathAnimationPrivate>());
+}
+
+#endif  // QT_CONFIG(quick_path)

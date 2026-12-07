@@ -58,6 +58,10 @@
     ],
     "ritual_set_25QQmlInterceptorMetaObject12interceptors": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_own_ZN25QQmlInterceptorMetaObject8metaCallEP7QObjectN11QMetaObject4CallEiPPv": [
+      "int", "address", "address", "int", "int", "address"
+    ],
+    "ritual_meta_type_QQmlInterceptorMetaObject": ["address"]
   }
 }

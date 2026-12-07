@@ -31,6 +31,8 @@
     "ritual_get_10QDBusError2nm": ["text", "address"],
     "ritual_set_10QDBusError2nm": ["nothing", "address", "text"],
     "ritual_get_10QDBusError6unused": ["address", "address"],
-    "ritual_set_10QDBusError6unused": ["nothing", "address", "address"]
+    "ritual_set_10QDBusError6unused": ["nothing", "address", "address"],
+    "ritual_meta_type_QDBusError": ["address"],
+    "ritual_method_list_QDBusError": ["address"]
   }
 }

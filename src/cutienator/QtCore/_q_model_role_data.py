@@ -17,11 +17,11 @@ from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
-from ..cute import CuteMixin, MetaCute, CuteNum
+from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Optional
+  from typing import Any, Never, Optional
 
   from . import QVariant
 

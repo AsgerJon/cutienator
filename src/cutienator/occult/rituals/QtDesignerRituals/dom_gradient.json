@@ -210,6 +210,7 @@
     "ritual_get_11DomGradient14m_gradientStop": ["address", "address"],
     "ritual_set_11DomGradient14m_gradientStop": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_DomGradient": ["address"]
   }
 }

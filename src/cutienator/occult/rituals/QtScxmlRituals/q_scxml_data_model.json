@@ -69,6 +69,10 @@
     "ritual_method_list_QScxmlDataModel": ["address"],
     "ritual_drop_QScxmlDataModel__QBindable_QScxmlStateMachine": [
       "nothing", "address"
+    ],
+    "ritual_ZN15QScxmlDataModelC1EP7QObject": ["address", "address"],
+    "ritual_ZN15QScxmlDataModelC1ER22QScxmlDataModelPrivateP7QObject": [
+      "address", "address", "address"
     ]
   }
 }

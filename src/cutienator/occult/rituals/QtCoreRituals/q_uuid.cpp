@@ -381,3 +381,28 @@ QByteArrayView *ritual_cute_uuid_id128_bytes_byte_array_view(
     const QUuid::Id128Bytes *self) {
   return new QByteArrayView(self->operator QByteArrayView());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QUuid, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QUuid() {
+  return new QMetaType(QMetaType::fromType<QUuid>());
+}
+
+//  the QMetaType of QSet<QUuid>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_qset_meta_type_QUuid() {
+  return new QMetaType(QMetaType::fromType<QSet<QUuid>>());
+}
+
+//  the QMetaSequence of QSet<QUuid>, as QMetaSequence::fromContainer gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_qset_meta_sequence_QUuid() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QSet<QUuid>>());
+}

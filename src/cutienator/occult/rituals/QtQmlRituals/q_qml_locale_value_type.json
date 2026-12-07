@@ -100,6 +100,8 @@
     "ritual_set_19QQmlLocaleValueType6locale": [
       "nothing", "address", "address"
     ],
-    "ritual_ZNK19QQmlLocaleValueType8weekDaysEv": ["address", "address"]
+    "ritual_ZNK19QQmlLocaleValueType8weekDaysEv": ["address", "address"],
+    "ritual_meta_type_QQmlLocaleValueType": ["address"],
+    "ritual_method_list_QQmlLocaleValueType": ["address"]
   }
 }

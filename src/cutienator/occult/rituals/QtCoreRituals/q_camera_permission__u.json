@@ -17,6 +17,7 @@
     "ritual_get_17QCameraPermission1U4data": ["address", "address"],
     "ritual_set_17QCameraPermission1U4data": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QCameraPermission_U": ["address"]
   }
 }

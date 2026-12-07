@@ -143,3 +143,15 @@ QV4::ReturnedValue ritual_ZN3QV414ErrorPrototype15method_toStringEPKNS_14Functio
     int argc) {
   return QV4::ErrorPrototype::method_toString(a0, thisObject, argv, argc);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QV4::ErrorPrototype, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QV4_ErrorPrototype() {
+  return new QMetaType(QMetaType::fromType<QV4::ErrorPrototype>());
+}

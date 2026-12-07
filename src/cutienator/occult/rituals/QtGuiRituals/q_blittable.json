@@ -46,6 +46,7 @@
       "address"
     ],
     "ritual_get_10QBlittable5d_ptr": ["address", "address"],
-    "ritual_set_10QBlittable5d_ptr": ["nothing", "address", "address"]
+    "ritual_set_10QBlittable5d_ptr": ["nothing", "address", "address"],
+    "ritual_meta_type_QBlittable": ["address"]
   }
 }

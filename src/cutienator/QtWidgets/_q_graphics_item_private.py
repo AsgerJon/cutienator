@@ -139,6 +139,9 @@ class QGraphicsItemPrivate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QGraphicsItemPrivate back gives a copy the ritual
     made for Python, in a new cute QGraphicsItemPrivate.
+  - Qt's QGraphicsItemPrivate has static functions beside functions of the
+    object at 'isOpacityNull'. Through an object, as in C++, a call only a
+    static function takes is handed to it, through the class.
   """
 
   #  The enums Qt writes inside QGraphicsItemPrivate, each a class in here as
@@ -2267,6 +2270,16 @@ class QGraphicsItemPrivate(CuteMixin, metaclass=MetaCute):
         'QtWidgets', 'ritual_ZN20QGraphicsItemPrivate13isOpacityNullEd',
         opacity,
     )
+
+  @overload(float)
+  def isOpacityNull(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'QGraphicsItemPrivate.isOpacityNull(...)', which calls Qt's 'static bool
+    QGraphicsItemPrivate::isOpacityNull(qreal opacity)'.
+    """
+    return QGraphicsItemPrivate.isOpacityNull(*args, **kwargs)
 
   def isFullyTransparent(self) -> bool:
     """

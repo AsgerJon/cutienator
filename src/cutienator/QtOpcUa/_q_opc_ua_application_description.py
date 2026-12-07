@@ -20,6 +20,8 @@ from ..occult import Rituals
 from ..QtCore import QList, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never
+
   from . import QOpcUaLocalizedText
 else:
   #  The cute classes this file names and is not built on. Each is brought in

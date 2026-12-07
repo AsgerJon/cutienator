@@ -21,21 +21,21 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
-from ..QtCore import Qt, QList, QObject, QSet
+from ..QtCore import Qt, QHash, QList, QObject, QSet
 from ..QtQml import QQmlParserStatus
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
 
   from ..QtCore import QEvent, QMetaObject, QPointF, QRectF, QSize, QSizeF
-  from ..QtCore import QVariant
+  from ..QtCore import QBindable, QVariant
   from ..QtGui import QCursor, QDragEnterEvent, QDragLeaveEvent
   from ..QtGui import QDragMoveEvent, QDropEvent, QFocusEvent, QHoverEvent
   from ..QtGui import QInputMethodEvent, QKeyEvent, QMouseEvent, QTouchEvent
   from ..QtGui import QTransform, QWheelEvent
   from ..QtQml import QJSValue, QQmlV4Function
-  from . import QQuickItemPrivate, QQuickWindow, QSGNode, QSGTextureProvider
-  from ..QtCore import QBindable
+  from . import QQuickItemGrabResult, QQuickItemPrivate, QQuickWindow
+  from . import QSGNode, QSGTextureProvider
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -481,7 +481,8 @@ class QQuickItem(QObject, QQmlParserStatus):
       #  QQuickItem::ItemChangeData::ItemChangeData(QQuickItem *v)
       self._noteCreation(QQuickItem.ItemChangeData, lambda: Rituals.callFrom(
           'QtQuick', 'ritual_ZN10QQuickItem14ItemChangeDataC1EPS_',
-          self._addressOf(v)))
+          self._addressOf(v),
+      ))
 
     @overload(QQuickWindow)
     def __init__(self, v: Optional[QQuickWindow]) -> None:
@@ -504,7 +505,8 @@ class QQuickItem(QObject, QQmlParserStatus):
       self._noteCreation(QQuickItem.ItemChangeData, lambda: Rituals.callFrom(
           'QtQuick',
           'ritual_ZN10QQuickItem14ItemChangeDataC1EP12QQuickWindow',
-          self._addressOf(v)))
+          self._addressOf(v),
+      ))
 
     @overload(float)
     def __init__(self, v: float) -> None:
@@ -524,7 +526,8 @@ class QQuickItem(QObject, QQmlParserStatus):
       """
       #  QQuickItem::ItemChangeData::ItemChangeData(qreal v)
       self._noteCreation(QQuickItem.ItemChangeData, lambda: Rituals.callFrom(
-          'QtQuick', 'ritual_ZN10QQuickItem14ItemChangeDataC1Ed', v))
+          'QtQuick', 'ritual_ZN10QQuickItem14ItemChangeDataC1Ed', v,
+      ))
 
     @overload(bool)
     def __init__(self, v: bool) -> None:
@@ -544,7 +547,8 @@ class QQuickItem(QObject, QQmlParserStatus):
       """
       #  QQuickItem::ItemChangeData::ItemChangeData(bool v)
       self._noteCreation(QQuickItem.ItemChangeData, lambda: Rituals.callFrom(
-          'QtQuick', 'ritual_ZN10QQuickItem14ItemChangeDataC1Eb', v))
+          'QtQuick', 'ritual_ZN10QQuickItem14ItemChangeDataC1Eb', v,
+      ))
 
     @overload(THIS)
     def __init__(self, other: QQuickItem.ItemChangeData) -> None:
@@ -567,7 +571,8 @@ class QQuickItem(QObject, QQmlParserStatus):
       #      QQuickItem::ItemChangeData &other)
       self._noteCreation(QQuickItem.ItemChangeData, lambda: Rituals.callFrom(
           'QtQuick', 'ritual_ZN10QQuickItem14ItemChangeDataC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -738,7 +743,8 @@ class QQuickItem(QObject, QQmlParserStatus):
       #  QQuickItem::UpdatePaintNodeData::UpdatePaintNodeData()
       self._noteCreation(
           QQuickItem.UpdatePaintNodeData, lambda: Rituals.callFrom(
-              'QtQuick', 'ritual_ZN10QQuickItem19UpdatePaintNodeDataC1Ev'))
+              'QtQuick', 'ritual_ZN10QQuickItem19UpdatePaintNodeDataC1Ev',
+          ))
 
     @overload(THIS)
     def __init__(self, other: QQuickItem.UpdatePaintNodeData) -> None:
@@ -764,7 +770,8 @@ class QQuickItem(QObject, QQmlParserStatus):
           QQuickItem.UpdatePaintNodeData, lambda: Rituals.callFrom(
               'QtQuick',
               'ritual_ZN10QQuickItem19UpdatePaintNodeDataC1ERKS0_',
-              self._valueOf(other)))
+              self._valueOf(other),
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -828,8 +835,9 @@ class QQuickItem(QObject, QQmlParserStatus):
     """
     #  QString QQuickItem::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtQuick', 'ritual_ZN10QQuickItem2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtQuick', 'ritual_ZN10QQuickItem2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2773,7 +2781,8 @@ class QQuickItem(QObject, QQmlParserStatus):
     """
     #  QQuickItem::QQuickItem(QQuickItem *parent)
     self._noteCreation(QQuickItem, lambda: Rituals.callFrom(
-        'QtQuick', 'ritual_ZN10QQuickItemC1EPS_', self._addressOf(parent)))
+        'QtQuick', 'ritual_ZN10QQuickItemC1EPS_', self._addressOf(parent),
+    ))
 
   @overload(QQuickItemPrivate)
   @overload(QQuickItemPrivate, THIS)
@@ -2803,7 +2812,8 @@ class QQuickItem(QObject, QQmlParserStatus):
     #  QQuickItem::QQuickItem(QQuickItemPrivate &dd, QQuickItem *parent)
     self._noteCreation(QQuickItem, lambda: Rituals.callFrom(
         'QtQuick', 'ritual_ZN10QQuickItemC1ER17QQuickItemPrivatePS_',
-        self._addressOf(dd), self._addressOf(parent)))
+        self._addressOf(dd), self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2999,6 +3009,48 @@ class QQuickItem(QObject, QQmlParserStatus):
         'ritual_ZN10QQuickItem11grabToImageERK8QJSValueRK5QSize',
         self._valueOf(callback), self._valueOf(targetSize),
     )
+
+  @overload()
+  @overload(QSize)
+  def grabToImage(
+      self,
+      targetSize: Optional[QSize] = None,
+  ) -> Optional[QQuickItemGrabResult]:
+    """
+    Calls Qt's 'QSharedPointer<QQuickItemGrabResult>
+    QQuickItem::grabToImage(const QSize &targetSize)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qquickitem.html#grabToImage
+
+    Parameters
+    ----------
+
+    targetSize : Optional[QSize]
+      Passed on as a value: Qt reads the C++ QSize, which stays Python's own.
+      May be left out, as in Qt: a new 'QSize()' is then passed on.
+
+    Returns
+    -------
+
+    Optional[QQuickItemGrabResult]
+      The cute object the QSharedPointer<QQuickItemGrabResult> Qt gave back
+      points at, which holds a copy of it, so the object lives as long as
+      Python holds it; None when it points at none.
+    """
+    #  QSharedPointer<QQuickItemGrabResult> QQuickItem::grabToImage(const
+    #      QSize &targetSize)
+    if targetSize is None:
+      from ..QtCore import QSize
+      targetSize = QSize()
+    address = self.uglySide.call(
+        'ritual_ZN10QQuickItem11grabToImageERK5QSize',
+        self._valueOf(targetSize),
+    )
+    from . import QQuickItemGrabResult
+    return QQuickItemGrabResult._cuteShared(
+        address,
+        'QtQuick',
+        'QQuickItem__qsp_QQuickItemGrabResult')
 
   def polish(self) -> None:
     """
@@ -4773,4 +4825,38 @@ QSet.createSpecialization(
     size='ritual_qset_size_QQuickItem_ptr',
     at='ritual_qset_at_QQuickItem_ptr',
     drop='ritual_qset_drop_QQuickItem_ptr',
+)
+
+
+#  Qt's 'QHash<QQuickItem *, QMetaObject::Connection>', which
+#  'QHash[QQuickItem, QMetaObject.Connection]' gives. It is completed here,
+#  in the file of the class whose rituals it has.
+from ..QtCore import QMetaObject
+QHash.createSpecialization(
+    QQuickItem, QMetaObject.Connection, 'value',
+    keyCrossing='address',
+    make='ritual_map_make_QHash_QQuickItem_ptr_QMetaObject__Connection',
+    put='ritual_map_put_QHash_QQuickItem_ptr_QMetaObject__Connection',
+    size='ritual_map_size_QHash_QQuickItem_ptr_QMetaObject__Connection',
+    key='ritual_map_key_QHash_QQuickItem_ptr_QMetaObject__Connection',
+    value='ritual_map_value_QHash_QQuickItem_ptr_QMetaObject__Connection',
+    has='ritual_map_has_QHash_QQuickItem_ptr_QMetaObject__Connection',
+    get='ritual_map_get_QHash_QQuickItem_ptr_QMetaObject__Connection',
+    drop='ritual_map_drop_QHash_QQuickItem_ptr_QMetaObject__Connection',
+)
+
+
+#  Qt's 'QHash<QQuickItem *, int>', which 'QHash[QQuickItem, int]' gives. It
+#  is completed here, in the file of the class whose rituals it has.
+QHash.createSpecialization(
+    QQuickItem, int, 'number',
+    keyCrossing='address',
+    make='ritual_map_make_QHash_QQuickItem_ptr_int',
+    put='ritual_map_put_QHash_QQuickItem_ptr_int',
+    size='ritual_map_size_QHash_QQuickItem_ptr_int',
+    key='ritual_map_key_QHash_QQuickItem_ptr_int',
+    value='ritual_map_value_QHash_QQuickItem_ptr_int',
+    has='ritual_map_has_QHash_QQuickItem_ptr_int',
+    get='ritual_map_get_QHash_QQuickItem_ptr_int',
+    drop='ritual_map_drop_QHash_QQuickItem_ptr_int',
 )

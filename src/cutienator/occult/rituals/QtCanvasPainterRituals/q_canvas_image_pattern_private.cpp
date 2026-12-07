@@ -453,3 +453,16 @@ QCPaint *ritual_own_ZNK26QCanvasImagePatternPrivate11createPaintEP14QCanvasPaint
     QCanvasPainter *painter) {
   return new QCPaint(self->QCanvasImagePatternPrivate::createPaint(painter));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QCanvasImagePatternPrivate, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QCanvasImagePatternPrivate() {
+  return new QMetaType(QMetaType::fromType<QCanvasImagePatternPrivate>());
+}

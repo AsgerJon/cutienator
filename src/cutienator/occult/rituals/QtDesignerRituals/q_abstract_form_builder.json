@@ -342,6 +342,10 @@
     ],
     "ritual_own_ZN20QAbstractFormBuilder17computePropertiesEP7QObject": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_own_ZN20QAbstractFormBuilder10layoutInfoEP9DomLayoutP7QObjectPiS4_": [
+      "nothing", "address", "address", "address", "address", "address"
+    ],
+    "ritual_meta_type_QAbstractFormBuilder": ["address"]
   }
 }

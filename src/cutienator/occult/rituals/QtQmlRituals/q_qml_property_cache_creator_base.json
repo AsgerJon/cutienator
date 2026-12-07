@@ -28,6 +28,7 @@
       "nothing", "address"
     ],
     "ritual_ZN28QQmlPropertyCacheCreatorBaseC1Ev": ["address"],
-    "ritual_ZN28QQmlPropertyCacheCreatorBaseC1ERKS_": ["address", "address"]
+    "ritual_ZN28QQmlPropertyCacheCreatorBaseC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QQmlPropertyCacheCreatorBase": ["address"]
   }
 }

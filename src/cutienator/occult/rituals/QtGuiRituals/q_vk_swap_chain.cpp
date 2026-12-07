@@ -1052,3 +1052,32 @@ void ritual_qset_drop_QVkSwapChain_ptr(QSet<QVkSwapChain *> *self) {
 }
 
 #endif  // QT_CONFIG(vulkan)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(vulkan)
+
+//  the QMetaType of QVkSwapChain, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QVkSwapChain() {
+  return new QMetaType(QMetaType::fromType<QVkSwapChain>());
+}
+
+//  the QMetaType of QSet<QVkSwapChain *>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_qset_meta_type_QVkSwapChain_ptr() {
+  return new QMetaType(QMetaType::fromType<QSet<QVkSwapChain *>>());
+}
+
+//  the QMetaSequence of QSet<QVkSwapChain *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_qset_meta_sequence_QVkSwapChain_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QSet<QVkSwapChain *>>());
+}
+
+#endif  // QT_CONFIG(vulkan)

@@ -29,6 +29,7 @@
     "ritual_get_17QQuickDragGrabber8m_target": ["address", "address"],
     "ritual_set_17QQuickDragGrabber8m_target": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickDragGrabber": ["address"]
   }
 }

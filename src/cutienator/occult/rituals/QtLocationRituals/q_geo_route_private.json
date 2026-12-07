@@ -109,6 +109,7 @@
     "ritual_get_16QGeoRoutePrivate10m_legIndex": ["int", "address"],
     "ritual_set_16QGeoRoutePrivate10m_legIndex": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QGeoRoutePrivate": ["address"]
   }
 }

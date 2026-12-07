@@ -128,6 +128,7 @@
     ],
     "ritual_set_11QQmlPrivate12RegisterType14creationMethod": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QQmlPrivate_RegisterType": ["address"]
   }
 }

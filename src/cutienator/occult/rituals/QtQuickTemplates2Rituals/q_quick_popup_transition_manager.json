@@ -23,6 +23,7 @@
     "ritual_get_28QQuickPopupTransitionManager5popup": ["address", "address"],
     "ritual_set_28QQuickPopupTransitionManager5popup": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickPopupTransitionManager": ["address"]
   }
 }

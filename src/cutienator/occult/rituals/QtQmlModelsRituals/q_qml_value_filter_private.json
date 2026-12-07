@@ -11,6 +11,10 @@
     "ritual_get_22QQmlValueFilterPrivate7m_value": ["address", "address"],
     "ritual_set_22QQmlValueFilterPrivate7m_value": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QQmlValueFilterPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QQmlValueFilterPrivate": ["address"]
   }
 }

@@ -32,6 +32,7 @@
     ],
     "ritual_set_21QSSGPerFrameAllocator13FastAllocator6offset": [
       "nothing", "address", "size_t"
-    ]
+    ],
+    "ritual_meta_type_QSSGPerFrameAllocator_FastAllocator": ["address"]
   }
 }

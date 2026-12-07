@@ -37,6 +37,9 @@
     ],
     "ritual_set_19QGles2CommandBuffer17GraphicsPassState9ColorMask1a": [
       "nothing", "address", "bool"
+    ],
+    "ritual_meta_type_QGles2CommandBuffer_GraphicsPassState_ColorMask": [
+      "address"
     ]
   }
 }

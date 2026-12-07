@@ -30,6 +30,7 @@
     "ritual_get_22QQuickRectanglePrivate6radius": ["double", "address"],
     "ritual_set_22QQuickRectanglePrivate6radius": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_meta_type_QQuickRectanglePrivate": ["address"]
   }
 }

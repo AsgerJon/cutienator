@@ -11,6 +11,7 @@
     "ritual_ZN16QNearFieldTarget16RequestIdPrivateC1Ev": ["address"],
     "ritual_ZN16QNearFieldTarget16RequestIdPrivateC1ERKS0_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QNearFieldTarget_RequestIdPrivate": ["address"]
   }
 }

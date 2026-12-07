@@ -36,6 +36,7 @@
     ],
     "ritual_set_26QStubReplicaImplementation17m_propertyStorage": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QStubReplicaImplementation": ["address"]
   }
 }

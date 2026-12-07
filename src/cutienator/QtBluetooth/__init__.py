@@ -216,6 +216,101 @@ else:
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('DarwinBluetooth', 'QBluetooth', 'QBluezConst', 'QtBluetoothPrivate',)
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_darwin_bluetooth__l_e_c_b_manager_notifier',
+       'LECBManagerNotifier'):
+          'DarwinBluetooth.LECBManagerNotifier',
+      ('_darwin_bluetooth__scoped_pointer',
+       'ScopedPointer'):
+          'DarwinBluetooth.ScopedPointer',
+      ('_darwin_bluetooth__strong_reference',
+       'StrongReference'):
+          'DarwinBluetooth.StrongReference',
+      ('_q_bluetooth_service_info',
+       'QBluetoothServiceInfo.Alternative'):
+          'QBluetoothServiceInfo.Alternative',
+      ('_q_bluetooth_service_info',
+       'QBluetoothServiceInfo.Sequence'):
+          'QBluetoothServiceInfo.Sequence',
+      ('_q_low_energy_advertising_parameters',
+       'QLowEnergyAdvertisingParameters.AddressInfo'):
+          'QLowEnergyAdvertisingParameters.AddressInfo',
+      ('_q_low_energy_controller_private_bluez_d_bus',
+       'QLowEnergyControllerPrivateBluezDBus.GattCharacteristic'):
+          'QLowEnergyControllerPrivateBluezDBus.GattCharacteristic',
+      ('_q_low_energy_controller_private_bluez_d_bus',
+       'QLowEnergyControllerPrivateBluezDBus.GattJob'):
+          'QLowEnergyControllerPrivateBluezDBus.GattJob',
+      ('_q_low_energy_controller_private_bluez_d_bus',
+       'QLowEnergyControllerPrivateBluezDBus.GattService'):
+          'QLowEnergyControllerPrivateBluezDBus.GattService',
+      ('_q_low_energy_service_private',
+       'QLowEnergyServicePrivate.CharData'):
+          'QLowEnergyServicePrivate.CharData',
+      ('_q_low_energy_service_private',
+       'QLowEnergyServicePrivate.DescData'):
+          'QLowEnergyServicePrivate.DescData',
+      ('_qt_bluetooth_private__org_bluez_adapter1_interface',
+       'OrgBluezAdapter1Interface'):
+          'QtBluetoothPrivate.OrgBluezAdapter1Interface',
+      ('_qt_bluetooth_private__org_bluez_battery1_interface',
+       'OrgBluezBattery1Interface'):
+          'QtBluetoothPrivate.OrgBluezBattery1Interface',
+      ('_qt_bluetooth_private__org_bluez_device1_interface',
+       'OrgBluezDevice1Interface'):
+          'QtBluetoothPrivate.OrgBluezDevice1Interface',
+      ('_qt_bluetooth_private__org_bluez_gatt_characteristic1_adaptor',
+       'OrgBluezGattCharacteristic1Adaptor'):
+          'QtBluetoothPrivate.OrgBluezGattCharacteristic1Adaptor',
+      ('_qt_bluetooth_private__org_bluez_gatt_characteristic1_interface',
+       'OrgBluezGattCharacteristic1Interface'):
+          'QtBluetoothPrivate.OrgBluezGattCharacteristic1Interface',
+      ('_qt_bluetooth_private__org_bluez_gatt_descriptor1_adaptor',
+       'OrgBluezGattDescriptor1Adaptor'):
+          'QtBluetoothPrivate.OrgBluezGattDescriptor1Adaptor',
+      ('_qt_bluetooth_private__org_bluez_gatt_descriptor1_interface',
+       'OrgBluezGattDescriptor1Interface'):
+          'QtBluetoothPrivate.OrgBluezGattDescriptor1Interface',
+      ('_qt_bluetooth_private__org_bluez_gatt_manager1_interface',
+       'OrgBluezGattManager1Interface'):
+          'QtBluetoothPrivate.OrgBluezGattManager1Interface',
+      ('_qt_bluetooth_private__org_bluez_gatt_service1_adaptor',
+       'OrgBluezGattService1Adaptor'):
+          'QtBluetoothPrivate.OrgBluezGattService1Adaptor',
+      ('_qt_bluetooth_private__org_bluez_gatt_service1_interface',
+       'OrgBluezGattService1Interface'):
+          'QtBluetoothPrivate.OrgBluezGattService1Interface',
+      ('_qt_bluetooth_private__org_bluez_l_e_advertisement1_adaptor',
+       'OrgBluezLEAdvertisement1Adaptor'):
+          'QtBluetoothPrivate.OrgBluezLEAdvertisement1Adaptor',
+      ('_qt_bluetooth_private__org_bluez_l_e_advertising_manager1_interface',
+       'OrgBluezLEAdvertisingManager1Interface'):
+          'QtBluetoothPrivate.OrgBluezLEAdvertisingManager1Interface',
+      ('_qt_bluetooth_private__org_bluez_profile1_interface',
+       'OrgBluezProfile1Interface'):
+          'QtBluetoothPrivate.OrgBluezProfile1Interface',
+      ('_qt_bluetooth_private__org_bluez_profile_manager1_interface',
+       'OrgBluezProfileManager1Interface'):
+          'QtBluetoothPrivate.OrgBluezProfileManager1Interface',
+      ('_qt_bluetooth_private__org_freedesktop_d_bus_object_manager_adaptor',
+       'OrgFreedesktopDBusObjectManagerAdaptor'):
+          'QtBluetoothPrivate.OrgFreedesktopDBusObjectManagerAdaptor',
+      ('_qt_bluetooth_private__org_freedesktop_d_bus_object_manager_interface',
+       'OrgFreedesktopDBusObjectManagerInterface'):
+          'QtBluetoothPrivate.OrgFreedesktopDBusObjectManagerInterface',
+      ('_qt_bluetooth_private__org_freedesktop_d_bus_properties_adaptor',
+       'OrgFreedesktopDBusPropertiesAdaptor'):
+          'QtBluetoothPrivate.OrgFreedesktopDBusPropertiesAdaptor',
+      ('_qt_bluetooth_private__org_freedesktop_d_bus_properties_interface',
+       'OrgFreedesktopDBusPropertiesInterface'):
+          'QtBluetoothPrivate.OrgFreedesktopDBusPropertiesInterface',
+      ('_qt_bluez_peripheral_connection_manager',
+       'QtBluezPeripheralConnectionManager.RemoteDeviceDetails'):
+          'QtBluezPeripheralConnectionManager.RemoteDeviceDetails',
+  }
 
 
   def __getattr__(name: str) -> Any:

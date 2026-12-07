@@ -35,6 +35,9 @@
     "ritual_set_9QSvgTspan9m_isTspan": ["nothing", "address", "bool"],
     "ritual_own_ZN9QSvgTspan11drawCommandEP8QPainterR15QSvgExtraStates": [
       "nothing", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSvgTspan": ["address"],
+    "ritual_list_meta_type_QSvgTspan_ptr": ["address"],
+    "ritual_list_meta_sequence_QSvgTspan_ptr": ["address"]
   }
 }

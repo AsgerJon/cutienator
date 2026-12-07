@@ -19,6 +19,7 @@
     ],
     "ritual_set_12QHttp2Stream13Configuration15useHeaderBuffer": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QHttp2Stream_Configuration": ["address"]
   }
 }

@@ -33,6 +33,8 @@
     "ritual_ZNK17QQmlRectValueType3topEv": ["int", "address"],
     "ritual_ZNK17QQmlRectValueType6bottomEv": ["int", "address"],
     "ritual_ZN17QQmlRectValueTypeD1Ev": ["nothing", "address"],
-    "ritual_ZN17QQmlRectValueTypeC1ERKS_": ["address", "address"]
+    "ritual_ZN17QQmlRectValueTypeC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QQmlRectValueType": ["address"],
+    "ritual_method_list_QQmlRectValueType": ["address"]
   }
 }

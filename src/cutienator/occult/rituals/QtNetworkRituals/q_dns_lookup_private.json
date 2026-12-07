@@ -43,6 +43,8 @@
     ],
     "ritual_set_17QDnsLookupPrivate16sslConfiguration": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QDnsLookupPrivate": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QDnsLookupPrivate": ["address"]
   }
 }

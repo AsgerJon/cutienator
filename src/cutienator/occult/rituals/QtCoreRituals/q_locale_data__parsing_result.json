@@ -11,6 +11,7 @@
     "ritual_get_11QLocaleData13ParsingResult5state": ["int", "address"],
     "ritual_set_11QLocaleData13ParsingResult5state": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QLocaleData_ParsingResult": ["address"]
   }
 }

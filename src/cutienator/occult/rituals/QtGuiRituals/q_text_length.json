@@ -30,6 +30,9 @@
     "ritual_get_11QTextLength22fixedValueOrPercentage": ["double", "address"],
     "ritual_set_11QTextLength22fixedValueOrPercentage": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_meta_type_QTextLength": ["address"],
+    "ritual_list_meta_type_QTextLength": ["address"],
+    "ritual_list_meta_sequence_QTextLength": ["address"]
   }
 }

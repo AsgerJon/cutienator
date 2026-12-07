@@ -14,6 +14,7 @@
       "text", "text"
     ],
     "ritual_ZN15QQmlTranslationD1Ev": ["nothing", "address"],
-    "ritual_ZN15QQmlTranslationC1ERKS_": ["address", "address"]
+    "ritual_ZN15QQmlTranslationC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QQmlTranslation": ["address"]
   }
 }

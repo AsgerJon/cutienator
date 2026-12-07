@@ -55,6 +55,9 @@
     "ritual_list_drop_QDistanceField": ["nothing", "address"],
     "ritual_ZN14QDistanceField4bitsEv": ["address", "address"],
     "ritual_ZN14QDistanceField8scanLineEi": ["address", "address", "int"],
-    "ritual_ZN14QDistanceFieldC1ERKS_": ["address", "address"]
+    "ritual_ZN14QDistanceFieldC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QDistanceField": ["address"],
+    "ritual_list_meta_type_QDistanceField": ["address"],
+    "ritual_list_meta_sequence_QDistanceField": ["address"]
   }
 }

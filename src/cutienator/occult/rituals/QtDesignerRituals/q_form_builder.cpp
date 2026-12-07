@@ -64,10 +64,11 @@ typedef void * (*CuteQFormBuilderCall34)(const void *, int *);
 typedef const QList<DomProperty *> * (*CuteQFormBuilderCall35)(const void *, QObject *, int *);
 typedef bool (*CuteQFormBuilderCall36)(const void *, QObject *, const QString *, int *);
 typedef void * (*CuteQFormBuilderCall37)(const void *, QObject *, const QString *, const QVariant *, int *);
+typedef void (*CuteQFormBuilderCall38)(const void *, DomLayout *, QObject *, int *, int *, int *);
 class CuteQFormBuilder : public QFormBuilder {
 public:
   using QFormBuilder::QFormBuilder;
-  void *taken[38] = {};
+  void *taken[39] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN20QAbstractFormBuilder6createEP5DomUIP7QWidget")) {
@@ -220,6 +221,10 @@ public:
     }
     if (!std::strcmp(key, "_ZN20QAbstractFormBuilder14createPropertyEP7QObjectRK7QStringRK8QVariant")) {
       taken[37] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder10layoutInfoEP9DomLayoutP7QObjectPiS4_")) {
+      taken[38] = call;
       return true;
     }
     return false;
@@ -714,6 +719,22 @@ public:
     }
     return QAbstractFormBuilder::createProperty(object, propertyName, value);
   }
+
+  //  void QAbstractFormBuilder::layoutInfo(DomLayout *layout, QObject
+  //      *parent, int *margin, int *spacing)
+  void layoutInfo(
+      DomLayout *layout,
+      QObject *parent,
+      int *margin,
+      int *spacing) override {
+    if (taken[38]) {
+      int cuteHandled = 0;
+      CuteQFormBuilderCall38 cuteCall = reinterpret_cast<CuteQFormBuilderCall38>(taken[38]);
+      cuteCall(this, layout, parent, margin, spacing, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QAbstractFormBuilder::layoutInfo(layout, parent, margin, spacing);
+  }
 };
 
 //  QFormBuilder::QFormBuilder()
@@ -1076,4 +1097,16 @@ void ritual_own_ZN12QFormBuilder15applyPropertiesEP7QObjectRK5QListIP11DomProper
   static_cast<OwnQFormBuilder *>(self)->OwnQFormBuilder::applyProperties(
       o,
       *properties);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QFormBuilder, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QFormBuilder() {
+  return new QMetaType(QMetaType::fromType<QFormBuilder>());
 }

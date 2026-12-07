@@ -45,6 +45,7 @@
       "nothing", "address", "short"
     ],
     "ritual_get_13QWidgetItemV21d": ["address", "address"],
-    "ritual_set_13QWidgetItemV21d": ["nothing", "address", "address"]
+    "ritual_set_13QWidgetItemV21d": ["nothing", "address", "address"],
+    "ritual_meta_type_QWidgetItemV2": ["address"]
   }
 }

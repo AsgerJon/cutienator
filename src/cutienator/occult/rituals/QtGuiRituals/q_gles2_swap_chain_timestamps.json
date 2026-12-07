@@ -16,6 +16,7 @@
     ],
     "ritual_ZN25QGles2SwapChainTimestampsD1Ev": ["nothing", "address"],
     "ritual_ZN25QGles2SwapChainTimestampsC1Ev": ["address"],
-    "ritual_ZN25QGles2SwapChainTimestampsC1ERKS_": ["address", "address"]
+    "ritual_ZN25QGles2SwapChainTimestampsC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QGles2SwapChainTimestamps": ["address"]
   }
 }

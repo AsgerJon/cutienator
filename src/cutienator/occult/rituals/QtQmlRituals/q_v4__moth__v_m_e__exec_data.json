@@ -15,6 +15,7 @@
     "ritual_get_3QV44Moth3VME8ExecData5scope": ["address", "address"],
     "ritual_set_3QV44Moth3VME8ExecData5scope": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_Moth_VME_ExecData": ["address"]
   }
 }

@@ -73,6 +73,7 @@
     ],
     "ritual_set_6QQmlSA19GenericPropertyPass9m_onWrite": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlSA_GenericPropertyPass": ["address"]
   }
 }

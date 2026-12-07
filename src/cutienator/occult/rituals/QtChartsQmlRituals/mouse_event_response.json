@@ -25,6 +25,9 @@
     "ritual_list_add_MouseEventResponse": ["nothing", "address", "address"],
     "ritual_list_size_MouseEventResponse": ["long long", "address"],
     "ritual_list_at_MouseEventResponse": ["address", "address", "long long"],
-    "ritual_list_drop_MouseEventResponse": ["nothing", "address"]
+    "ritual_list_drop_MouseEventResponse": ["nothing", "address"],
+    "ritual_meta_type_MouseEventResponse": ["address"],
+    "ritual_list_meta_type_MouseEventResponse": ["address"],
+    "ritual_list_meta_sequence_MouseEventResponse": ["address"]
   }
 }

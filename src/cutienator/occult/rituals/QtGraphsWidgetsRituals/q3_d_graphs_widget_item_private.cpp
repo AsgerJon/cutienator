@@ -346,3 +346,16 @@ void ritual_set_26Q3DGraphsWidgetItemPrivate11m_graphType(
     const QString *value) {
   self->m_graphType = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of Q3DGraphsWidgetItemPrivate, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_Q3DGraphsWidgetItemPrivate() {
+  return new QMetaType(QMetaType::fromType<Q3DGraphsWidgetItemPrivate>());
+}

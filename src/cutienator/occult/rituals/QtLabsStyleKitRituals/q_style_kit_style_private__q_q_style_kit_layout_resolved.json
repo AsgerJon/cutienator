@@ -46,6 +46,9 @@
     ],
     "ritual_ZN21QStyleKitStylePrivate24QQStyleKitLayoutResolvedD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QStyleKitStylePrivate_QQStyleKitLayoutResolved": [
+      "address"
     ]
   }
 }

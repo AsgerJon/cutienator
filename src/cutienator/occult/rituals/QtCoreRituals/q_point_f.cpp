@@ -304,3 +304,41 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QList_QPointF(QList<QList<QPointF>> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QPointF, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QPointF() {
+  return new QMetaType(QMetaType::fromType<QPointF>());
+}
+
+//  the QMetaType of QList<QPointF>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QPointF() {
+  return new QMetaType(QMetaType::fromType<QList<QPointF>>());
+}
+
+//  the QMetaSequence of QList<QPointF>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QPointF() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QPointF>>());
+}
+
+//  the QMetaType of QList<QList<QPointF>>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QList_QPointF() {
+  return new QMetaType(QMetaType::fromType<QList<QList<QPointF>>>());
+}
+
+//  the QMetaSequence of QList<QList<QPointF>>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QList_QPointF() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QList<QPointF>>>());
+}

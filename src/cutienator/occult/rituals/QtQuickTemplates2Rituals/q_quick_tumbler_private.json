@@ -176,6 +176,7 @@
     "ritual_get_20QQuickTumblerPrivate13ignoreSignals": ["bool", "address"],
     "ritual_set_20QQuickTumblerPrivate13ignoreSignals": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QQuickTumblerPrivate": ["address"]
   }
 }

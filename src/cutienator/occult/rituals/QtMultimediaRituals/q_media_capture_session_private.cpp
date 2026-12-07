@@ -23,6 +23,7 @@
 #include <QtMultimedia/qwindowcapture.h>
 #include <QtMultimedia/private/qplatformmediaintegration_p.h>
 #include <QtMultimedia/private/qplatformmediacapture_p.h>
+#include <cstring>
 #if QT_CONFIG(gstreamer_qt_api)
 #  include <QtMultimedia/spi/qgstreamervideosource.h>
 #endif
@@ -54,6 +55,41 @@ inline void QMediaCaptureSessionPrivate::setVideoSink(QVideoSink *sink)
     emit q->videoOutputChanged();
 }
 //  -----------------------------------------------------------------------
+
+//  A QMediaCaptureSessionPrivate that Python can take functions over in. Every QMediaCaptureSessionPrivate
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQMediaCaptureSessionPrivateCall0)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+class CuteQMediaCaptureSessionPrivate : public QMediaCaptureSessionPrivate {
+public:
+  using QMediaCaptureSessionPrivate::QMediaCaptureSessionPrivate;
+  void *taken[1] = {};
+
+  bool take(const char *key, void *call) {
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[0] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+    return false;
+  }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQMediaCaptureSessionPrivateCall0 cuteCall = reinterpret_cast<CuteQMediaCaptureSessionPrivateCall0>(taken[0]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+};
 
 //  QMediaCaptureSessionPrivate
 //      *QMediaCaptureSessionPrivate::get(QMediaCaptureSession *session)
@@ -92,7 +128,7 @@ void ritual_ZN27QMediaCaptureSessionPrivate12setVideoSinkEP10QVideoSink(
 //  QMediaCaptureSessionPrivate::QMediaCaptureSessionPrivate()
 extern "C" Q_DECL_EXPORT
 QMediaCaptureSessionPrivate *ritual_ZN27QMediaCaptureSessionPrivateC1Ev() {
-  return new QMediaCaptureSessionPrivate();
+  return new CuteQMediaCaptureSessionPrivate();
 }
 
 //  reads the data member QAudioInput *
@@ -303,4 +339,27 @@ void ritual_set_27QMediaCaptureSessionPrivate11videoOutput(
     QMediaCaptureSessionPrivate *self,
     QObject *value) {
   self->videoOutput = QPointer<QObject>(value);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  a Python function taken by a CuteQMediaCaptureSessionPrivate, for the
+//      function named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QMediaCaptureSessionPrivate(
+    QMediaCaptureSessionPrivate *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQMediaCaptureSessionPrivate *>(self)->take(key, call);
+}
+
+//  the QMetaType of QMediaCaptureSessionPrivate, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QMediaCaptureSessionPrivate() {
+  return new QMetaType(QMetaType::fromType<QMediaCaptureSessionPrivate>());
 }

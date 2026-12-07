@@ -26,6 +26,9 @@
     "ritual_list_add_QQuickRevertAction": ["nothing", "address", "address"],
     "ritual_list_size_QQuickRevertAction": ["long long", "address"],
     "ritual_list_at_QQuickRevertAction": ["address", "address", "long long"],
-    "ritual_list_drop_QQuickRevertAction": ["nothing", "address"]
+    "ritual_list_drop_QQuickRevertAction": ["nothing", "address"],
+    "ritual_meta_type_QQuickRevertAction": ["address"],
+    "ritual_list_meta_type_QQuickRevertAction": ["address"],
+    "ritual_list_meta_sequence_QQuickRevertAction": ["address"]
   }
 }

@@ -22,6 +22,9 @@
     ],
     "ritual_set_10Qt3DRender6Render28UpdateWorldBoundingVolumeJob9m_manager": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_Qt3DRender_Render_UpdateWorldBoundingVolumeJob": [
+      "address"
     ]
   }
 }

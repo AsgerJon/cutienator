@@ -96,6 +96,38 @@ else:
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('fulltextsearch',)
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_fulltextsearch__q_help_search_index_reader',
+       'QHelpSearchIndexReader'):
+          'fulltextsearch.QHelpSearchIndexReader',
+      ('_fulltextsearch__q_help_search_index_writer',
+       'QHelpSearchIndexWriter'):
+          'fulltextsearch.QHelpSearchIndexWriter',
+      ('_q_help_collection_handler',
+       'QHelpCollectionHandler.ContentsData'):
+          'QHelpCollectionHandler.ContentsData',
+      ('_q_help_collection_handler',
+       'QHelpCollectionHandler.FileInfo'):
+          'QHelpCollectionHandler.FileInfo',
+      ('_q_help_collection_handler',
+       'QHelpCollectionHandler.TimeStamp'):
+          'QHelpCollectionHandler.TimeStamp',
+      ('_q_help_d_b_reader',
+       'QHelpDBReader.ContentsItem'):
+          'QHelpDBReader.ContentsItem',
+      ('_q_help_d_b_reader',
+       'QHelpDBReader.FileItem'):
+          'QHelpDBReader.FileItem',
+      ('_q_help_d_b_reader',
+       'QHelpDBReader.IndexItem'):
+          'QHelpDBReader.IndexItem',
+      ('_q_help_d_b_reader',
+       'QHelpDBReader.IndexTable'):
+          'QHelpDBReader.IndexTable',
+  }
 
 
   def __getattr__(name: str) -> Any:

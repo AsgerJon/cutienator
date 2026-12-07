@@ -87,6 +87,10 @@
     ],
     "ritual_set_27QMediaCaptureSessionPrivate11videoOutput": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QMediaCaptureSessionPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QMediaCaptureSessionPrivate": ["address"]
   }
 }

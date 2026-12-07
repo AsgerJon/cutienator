@@ -23,6 +23,7 @@
     "ritual_get_13LineArrowItem17m_axisOrientation": ["int", "address"],
     "ritual_set_13LineArrowItem17m_axisOrientation": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_LineArrowItem": ["address"]
   }
 }

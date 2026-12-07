@@ -25,6 +25,7 @@
     "ritual_get_21QPlaceSupplierPrivate4icon": ["address", "address"],
     "ritual_set_21QPlaceSupplierPrivate4icon": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QPlaceSupplierPrivate": ["address"]
   }
 }

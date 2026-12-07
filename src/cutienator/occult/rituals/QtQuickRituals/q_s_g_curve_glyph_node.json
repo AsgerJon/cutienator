@@ -93,6 +93,7 @@
     "ritual_get_17QSGCurveGlyphNode11m_styleNode": ["address", "address"],
     "ritual_set_17QSGCurveGlyphNode11m_styleNode": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSGCurveGlyphNode": ["address"]
   }
 }

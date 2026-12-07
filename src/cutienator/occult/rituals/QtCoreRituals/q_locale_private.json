@@ -26,6 +26,7 @@
     "ritual_get_14QLocalePrivate15m_numberOptions": ["int", "address"],
     "ritual_set_14QLocalePrivate15m_numberOptions": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QLocalePrivate": ["address"]
   }
 }

@@ -227,6 +227,11 @@
     ],
     "ritual_own_ZNK8QSvgNode14shouldDrawNodeEP8QPainterR15QSvgExtraStates": [
       "bool", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSvgNode": ["address"],
+    "ritual_list_meta_type_QSvgNode_ptr": ["address"],
+    "ritual_list_meta_sequence_QSvgNode_ptr": ["address"],
+    "ritual_map_meta_type_QHash_QString_QSvgNode_ptr": ["address"],
+    "ritual_map_meta_association_QHash_QString_QSvgNode_ptr": ["address"]
   }
 }

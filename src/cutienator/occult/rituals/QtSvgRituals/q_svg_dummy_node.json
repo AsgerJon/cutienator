@@ -15,6 +15,7 @@
     "ritual_ZN13QSvgDummyNodeC1Ev": ["address"],
     "ritual_own_ZN13QSvgDummyNode11drawCommandEP8QPainterR15QSvgExtraStates": [
       "nothing", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSvgDummyNode": ["address"]
   }
 }

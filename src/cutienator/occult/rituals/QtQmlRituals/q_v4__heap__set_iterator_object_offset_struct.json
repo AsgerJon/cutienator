@@ -23,6 +23,7 @@
     ],
     "ritual_set_3QV44Heap29SetIteratorObjectOffsetStruct12setNextIndex": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QV4_Heap_SetIteratorObjectOffsetStruct": ["address"]
   }
 }

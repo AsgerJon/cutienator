@@ -24,6 +24,7 @@
       "nothing", "address", "address"
     ],
     "ritual_ZeqRK20QOpcUaEnumDefinitionS1_": ["bool", "address", "address"],
-    "ritual_ZneRK20QOpcUaEnumDefinitionS1_": ["bool", "address", "address"]
+    "ritual_ZneRK20QOpcUaEnumDefinitionS1_": ["bool", "address", "address"],
+    "ritual_meta_type_QOpcUaEnumDefinition": ["address"]
   }
 }

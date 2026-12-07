@@ -116,3 +116,41 @@ void ritual_list_drop_QQmlLocale__DayOfWeek(
 
 #endif  // QT_CONFIG(qml_locale)
 #endif  // QT_CONFIG(qml_locale)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(qml_locale)
+#if QT_CONFIG(qml_locale)
+
+//  the QMetaType of QQmlLocale, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlLocale() {
+  return new QMetaType(QMetaType::fromType<QQmlLocale>());
+}
+
+//  the meta-object moc wrote for QQmlLocale, which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QQmlLocale() {
+  return &QQmlLocale::staticMetaObject;
+}
+
+//  the QMetaType of QList<QQmlLocale::DayOfWeek>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QQmlLocale__DayOfWeek() {
+  return new QMetaType(QMetaType::fromType<QList<QQmlLocale::DayOfWeek>>());
+}
+
+//  the QMetaSequence of QList<QQmlLocale::DayOfWeek>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QQmlLocale__DayOfWeek() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QQmlLocale::DayOfWeek>>());
+}
+
+#endif  // QT_CONFIG(qml_locale)
+#endif  // QT_CONFIG(qml_locale)

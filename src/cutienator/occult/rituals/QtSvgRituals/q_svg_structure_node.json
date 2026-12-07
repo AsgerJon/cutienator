@@ -35,6 +35,7 @@
     ],
     "ritual_ZN17QSvgStructureNode8addChildEP12QSvgDocumentSt10unique_ptrI8QSvgNodeSt14default_deleteIS3_EERK7QString": [
       "nothing", "address", "address", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_QSvgStructureNode": ["address"]
   }
 }

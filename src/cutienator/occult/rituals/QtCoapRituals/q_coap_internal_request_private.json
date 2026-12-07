@@ -77,6 +77,10 @@
     ],
     "ritual_set_27QCoapInternalRequestPrivate22transmissionInProgress": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_take_QCoapInternalRequestPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QCoapInternalRequestPrivate": ["address"]
   }
 }

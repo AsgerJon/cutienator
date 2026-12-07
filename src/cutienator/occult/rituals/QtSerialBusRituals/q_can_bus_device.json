@@ -119,6 +119,8 @@
     ],
     "ritual_list_drop_QCanBusDevice__ConfigurationKey": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_list_meta_type_QCanBusDevice__ConfigurationKey": ["address"],
+    "ritual_list_meta_sequence_QCanBusDevice__ConfigurationKey": ["address"]
   }
 }

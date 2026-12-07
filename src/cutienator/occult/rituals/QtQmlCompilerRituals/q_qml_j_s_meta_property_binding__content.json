@@ -8,6 +8,7 @@
     "ritual_ZN25QQmlJSMetaPropertyBinding7ContentC1Ev": ["address"],
     "ritual_ZN25QQmlJSMetaPropertyBinding7ContentD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlJSMetaPropertyBinding_Content": ["address"]
   }
 }

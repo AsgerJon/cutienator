@@ -294,3 +294,29 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QSSGShadowMapEntry(QList<QSSGShadowMapEntry> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QSSGShadowMapEntry, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSSGShadowMapEntry() {
+  return new QMetaType(QMetaType::fromType<QSSGShadowMapEntry>());
+}
+
+//  the QMetaType of QList<QSSGShadowMapEntry>, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QSSGShadowMapEntry() {
+  return new QMetaType(QMetaType::fromType<QList<QSSGShadowMapEntry>>());
+}
+
+//  the QMetaSequence of QList<QSSGShadowMapEntry>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QSSGShadowMapEntry() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QSSGShadowMapEntry>>());
+}

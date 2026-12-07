@@ -43,6 +43,9 @@
     ],
     "ritual_set_26QProtobufSerializerPrivate28ProtobufSerializationHandler8wireType": [
       "nothing", "address", "int"
+    ],
+    "ritual_meta_type_QProtobufSerializerPrivate_ProtobufSerializationHandler": [
+      "address"
     ]
   }
 }

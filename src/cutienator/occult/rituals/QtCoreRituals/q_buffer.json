@@ -69,6 +69,9 @@
     ],
     "ritual_own_ZN7QBuffer8readDataEPcx": [
       "long long", "address", "address", "long long"
+    ],
+    "ritual_own_ZN7QBuffer9writeDataEPKcx": [
+      "long long", "address", "chars", "long long"
     ]
   }
 }

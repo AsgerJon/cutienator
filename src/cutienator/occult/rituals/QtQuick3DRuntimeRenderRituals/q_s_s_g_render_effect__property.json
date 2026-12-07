@@ -41,6 +41,9 @@
     "ritual_list_at_QSSGRenderEffect__Property": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QSSGRenderEffect__Property": ["nothing", "address"]
+    "ritual_list_drop_QSSGRenderEffect__Property": ["nothing", "address"],
+    "ritual_meta_type_QSSGRenderEffect_Property": ["address"],
+    "ritual_list_meta_type_QSSGRenderEffect__Property": ["address"],
+    "ritual_list_meta_sequence_QSSGRenderEffect__Property": ["address"]
   }
 }

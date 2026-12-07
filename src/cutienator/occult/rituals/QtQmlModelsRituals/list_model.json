@@ -28,6 +28,7 @@
     ],
     "ritual_ZN9ListModel19getOrCreateListRoleERK7QString": [
       "address", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_ListModel": ["address"]
   }
 }

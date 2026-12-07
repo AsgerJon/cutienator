@@ -37,6 +37,7 @@
     ],
     "ritual_set_22QtGraphicsAnchorLayout18ParallelAnchorData19m_secondConstraints": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QtGraphicsAnchorLayout_ParallelAnchorData": ["address"]
   }
 }

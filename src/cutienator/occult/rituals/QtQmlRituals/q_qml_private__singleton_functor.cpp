@@ -87,3 +87,20 @@ void ritual_set_11QQmlPrivate16SingletonFunctor8m_object(
 }
 
 #endif  // QT_DEPRECATED_SINCE(6, 3)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_DEPRECATED_SINCE(6, 3)
+
+//  the QMetaType of QQmlPrivate::SingletonFunctor, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlPrivate_SingletonFunctor() {
+  return new QMetaType(QMetaType::fromType<QQmlPrivate::SingletonFunctor>());
+}
+
+#endif  // QT_DEPRECATED_SINCE(6, 3)

@@ -100,3 +100,30 @@ void ritual_list_drop_QQuickStatePrivate__OperationGuard(
     QList<QQuickStatePrivate::OperationGuard> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QQuickStatePrivate::OperationGuard, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQuickStatePrivate_OperationGuard() {
+  return new QMetaType(QMetaType::fromType<QQuickStatePrivate::OperationGuard>());
+}
+
+//  the QMetaType of QList<QQuickStatePrivate::OperationGuard>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QQuickStatePrivate__OperationGuard() {
+  return new QMetaType(QMetaType::fromType<QList<QQuickStatePrivate::OperationGuard>>());
+}
+
+//  the QMetaSequence of QList<QQuickStatePrivate::OperationGuard>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QQuickStatePrivate__OperationGuard() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QQuickStatePrivate::OperationGuard>>());
+}

@@ -45,6 +45,13 @@
     ],
     "ritual_ZN29QSGSoftwareThreadedRenderLoop10WindowDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QSGSoftwareThreadedRenderLoop_WindowData": ["address"],
+    "ritual_list_meta_type_QSGSoftwareThreadedRenderLoop__WindowData": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QSGSoftwareThreadedRenderLoop__WindowData": [
+      "address"
     ]
   }
 }

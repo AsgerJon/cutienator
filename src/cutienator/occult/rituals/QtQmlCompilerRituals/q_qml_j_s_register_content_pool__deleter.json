@@ -8,6 +8,7 @@
     "ritual_ZN25QQmlJSRegisterContentPool7DeleterC1Ev": ["address"],
     "ritual_ZN25QQmlJSRegisterContentPool7DeleterD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlJSRegisterContentPool_Deleter": ["address"]
   }
 }

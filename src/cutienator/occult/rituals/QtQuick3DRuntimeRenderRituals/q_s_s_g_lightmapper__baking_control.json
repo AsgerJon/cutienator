@@ -15,6 +15,7 @@
     ],
     "ritual_set_15QSSGLightmapper13BakingControl9cancelled": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QSSGLightmapper_BakingControl": ["address"]
   }
 }

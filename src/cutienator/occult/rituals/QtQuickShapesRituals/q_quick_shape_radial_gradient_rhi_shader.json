@@ -41,6 +41,7 @@
     ],
     "ritual_set_34QQuickShapeRadialGradientRhiShader13m_focalRadius": [
       "nothing", "address", "float"
-    ]
+    ],
+    "ritual_meta_type_QQuickShapeRadialGradientRhiShader": ["address"]
   }
 }

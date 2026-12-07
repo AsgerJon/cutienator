@@ -113,6 +113,9 @@ class QDate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QDate back gives a copy the ritual made for Python,
     in a new cute QDate.
+  - Qt's QDate has static functions beside functions of the object at
+    'isValid'. Through an object, as in C++, a call only a static function
+    takes is handed to it, through the class.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -451,6 +454,15 @@ class QDate(CuteMixin, metaclass=MetaCute):
     """
     #  bool QDate::isValid(int y, int m, int d)
     return Rituals.callFrom('QtCore', 'ritual_ZN5QDate7isValidEiii', y, m, d)
+
+  @overload(int, int, int)
+  def isValid(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QDate.isValid(...)', which calls
+    Qt's 'static bool QDate::isValid(int y, int m, int d)'.
+    """
+    return QDate.isValid(*args, **kwargs)
 
   @overload()
   def year(self) -> int:

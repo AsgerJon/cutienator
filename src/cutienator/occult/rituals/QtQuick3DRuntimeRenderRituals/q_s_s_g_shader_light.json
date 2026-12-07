@@ -16,6 +16,7 @@
     "ritual_get_15QSSGShaderLight9direction": ["address", "address"],
     "ritual_set_15QSSGShaderLight9direction": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGShaderLight": ["address"]
   }
 }

@@ -14,6 +14,7 @@ from typing import TYPE_CHECKING
 from worktoy.desc import Field
 from worktoy.dispatch import Dispatcher
 from worktoy.mcls import BaseObject, BaseSpace
+from worktoy.waitaminute import TypeException
 
 from ..occult import Rituals, Ugly
 from ._event_classes import EventClasses
@@ -244,18 +245,25 @@ class CuteMixin(BaseObject):
       reference' for a
       'QString &' or a number by reference, as 'int &', that Qt hands
       the function to change: the function is given what it holds, and
-      gives back what it is to hold, see '_writeReferences'.
+      gives back what it is to hold, see '_writeReferences'. Or
+      'memory' for raw memory, as 'void *', or a handle of the system;
+      or 'chars' for text as C has it alone, 'const char *'. Memory
+      with its length after it, 'bytes' and 'buffer', is turned by
+      '_turnMemory'; a number Qt takes back through its address, 'number
+      given back', and the length of 'bytes', 'length', are handed to
+      no argument; see '_turnHanded'.
 
     where : str
       Where its cute class or enum is found, as '_findNamed' reads it.
-      Empty for a number and for text. For a number by reference: its
-      type of C, as 'int'. For a list or set: as '_findListSpecialization'
-      reads it; for a map, as '_findMapSpecialization' does.
+      Empty for a number, for text, for memory and for 'chars'. For a
+      number by reference: its type of C, as 'int'. For a list or set:
+      as '_findListSpecialization' reads it; for a map, as
+      '_findMapSpecialization' does.
 
     handed : Any
       What C++ handed over: the number, the address of Qt's text, the
-      number of the member or of the flags, or the address of the C++
-      object.
+      number of the member or of the flags, the address of the C++
+      object, or the address of the memory, None for no address.
 
     Returns
     -------
@@ -268,10 +276,18 @@ class CuteMixin(BaseObject):
       at the address stood for an object that was there before, and a
       new one is made: Qt hands one event first as a 'QEvent' and then
       as a 'QResizeEvent', and makes its events in places it uses over
-      and over.
+      and over. For memory: its address as a whole number, or None for
+      no address, as the cute function of the name takes it. For
+      'chars': the text up to the zero byte C ends it with, read as
+      UTF-8, as a 'str', or None for no text, as the cute function of
+      the name takes it, whose 'str' is passed on in UTF-8.
     """
-    if how == 'number':
+    if how in ('number', 'memory'):
       return handed
+    if how == 'chars':
+      if handed is None:
+        return None
+      return ctypes.string_at(handed).decode('utf-8')
     if how in ('text', 'text reference'):
       return Rituals.takeText(handed)
     if how == 'number reference':
@@ -309,6 +325,15 @@ class CuteMixin(BaseObject):
     nothing gives them alone, and one of them as it is: 'fixup' gives
     the text.
 
+    A number Qt takes back through its address, 'number given back', as
+    the 'qintptr *result' of 'nativeEventFilter', is no argument of the
+    function, as it is none of the cute function of the name: the
+    function gives it back all the same, in its place among the things
+    given back, '(stopped, result)'. Where Qt handed no place, a null
+    'bool *ok', it is written nowhere, as C++ writes 'if (ok) *ok =
+    true;'. A whole number too large for its type of C is refused, as
+    is a number where Qt holds a 'bool'.
+
     Parameters
     ----------
 
@@ -323,7 +348,7 @@ class CuteMixin(BaseObject):
 
     handed : Tuple[Any, ...]
       What C++ handed over, the addresses of the things by reference
-      among it.
+      among it; for a number given back, None where Qt handed no place.
 
     given : Any
       What the Python function gave back.
@@ -341,9 +366,13 @@ class CuteMixin(BaseObject):
     TypeError
       The function gave back another number of things, or a thing of
       another type than it was handed.
+
+    OverflowError
+      A whole number does not fit the type of C of its place.
     """
     places = [(index, how, where) for index, (_, how, where) in enumerate(
-        takes) if how in ('text reference', 'number reference')]
+        takes) if how in (
+        'text reference', 'number reference', 'number given back')]
     if not places:
       return given
     count = len(places) + (0 if gives[1] == 'nothing' else 1)
@@ -354,7 +383,9 @@ class CuteMixin(BaseObject):
       what it may change, but gave %r."""
       said = ', '.join(['its result'] * (count - len(places)) + [
           'what it leaves in its argument %d' % (index + 1)
-          for index, _, _ in places])
+          if how != 'number given back' else
+          'the number Qt takes back for its argument %d' % (index + 1)
+          for index, how, _ in places])
       info = infoSpec % (name, count, said, given)
       raise TypeError(' '.join(info.split()))
     for (index, how, where), value in zip(places, given[count - len(
@@ -364,14 +395,228 @@ class CuteMixin(BaseObject):
         continue
       kind = CuteMixin.__reference_numbers__[where]
       wanted = float if kind in (ctypes.c_float, ctypes.c_double) else int
+      if kind is ctypes.c_bool:
+        wanted = bool
       if not isinstance(value, wanted) or isinstance(value, bool) and (
           kind is not ctypes.c_bool):
         infoSpec = """'%s' has to give back a '%s' for its argument %d,
         but gave %r."""
         info = infoSpec % (name, wanted.__name__, index + 1, value)
         raise TypeError(' '.join(info.split()))
-      kind.from_address(handed[index]).value = value
+      CuteMixin._checkWhole(
+          kind, value, "'%s' gives back for its argument %d" % (
+              name, index + 1))
+      if handed[index] is not None:
+        kind.from_address(handed[index]).value = value
     return None if gives[1] == 'nothing' else given[0]
+
+  @staticmethod
+  def _checkWhole(kind: Any, value: Any, what: str) -> None:
+    """
+    Refuses a whole number that the type of C it goes into cannot hold,
+    as 2 ** 40 for an 'int': 'ctypes' would cut it down without a word.
+    Nothing is checked for a type of C that holds no whole numbers, as
+    'double' and 'bool'.
+
+    Parameters
+    ----------
+
+    kind : Any
+      The type of 'ctypes', as 'ctypes.c_int'.
+
+    value : Any
+      The number.
+
+    what : str
+      Says what the number is, for the message: "'pos' gives back".
+
+    Raises
+    ------
+
+    OverflowError
+      The number does not fit.
+    """
+    if kind not in CuteMixin.__whole_kinds__:
+      return
+    bits = 8 * ctypes.sizeof(kind)
+    if kind(-1).value < 0:
+      low, high = -(1 << (bits - 1)), (1 << (bits - 1)) - 1
+    else:
+      low, high = 0, (1 << bits) - 1
+    if low <= value <= high:
+      return
+    infoSpec = """%s %d, which C++ cannot hold in the %d bits of its
+    '%s': the number has to be from %d to %d."""
+    info = infoSpec % (what, value, bits, kind.__name__, low, high)
+    raise OverflowError(' '.join(info.split()))
+
+  @staticmethod
+  def _turnHanded(
+      name: str,
+      takes: Tuple[Tuple[str, str, str], ...],
+      handed: Tuple[Any, ...],
+      lent: List[Any],
+  ) -> List[Any]:
+    """
+    Turns what C++ hands a Python function it calls into the arguments
+    of the Python function, in Qt's order, with the very shape of the
+    cute function of the name, which a program calls: each as
+    '_cuteOfHanded' turns it, and memory with its length after it as
+    '_turnMemory' does. What the cute function takes no argument for is
+    left out: the length of 'bytes', 'length', which the bytes hold, as
+    'writeData(data)' takes them; and a number Qt takes back through
+    its address, 'number given back', which the function gives back
+    after its result; see '_writeReferences'.
+
+    Parameters
+    ----------
+
+    name : str
+      The name of the function, for the messages.
+
+    takes : Tuple[Tuple[str, str, str], ...]
+      What Qt's function takes, each as '_cuteOfHanded' reads it.
+
+    handed : Tuple[Any, ...]
+      What C++ handed over.
+
+    lent : List[Any]
+      Where the memory Qt lends the function for the call is noted, for
+      '_settleLent'.
+    """
+    turned = []  # type: List[Any]
+    for index, ((_, how, where), one) in enumerate(zip(takes, handed)):
+      if how in ('length', 'number given back'):
+        continue
+      if how in ('bytes', 'buffer'):
+        size = handed[int(where)]
+        turned.append(CuteMixin._turnMemory(
+            name, how, index, one, size, lent))
+        continue
+      turned.append(CuteMixin._cuteOfHanded(how, where, one))
+    return turned
+
+  @staticmethod
+  def _turnMemory(
+      name: str,
+      how: str,
+      index: int,
+      address: Optional[int],
+      size: int,
+      lent: List[Any],
+  ) -> Any:
+    """
+    Turns memory C++ hands a Python function together with its length,
+    as the 'char *data, qint64 maxlen' of 'QIODevice::readData', into
+    what the function is handed in its place.
+
+    - 'bytes', memory Qt hands to be read, as 'const char *data, qint64
+      len' or 'const void *data, quint32 size': a copy of that many
+      bytes, as 'bytes', which every cute function taking such memory
+      takes. Where the length is 'length' it is no argument of its own,
+      as for the cute function of the name, 'writeData(data)'; else it
+      is handed after the bytes. Qt's memory is never None here: no
+      address with no byte is b''.
+    - 'buffer', memory Qt lends the function to fill, as 'char *data,
+      qint64 maxlen': a writable memoryview of that many bytes, holding
+      what Qt's memory holds, which the cute function of the name takes
+      as memory Qt writes; None where Qt handed no address. The length
+      is handed after it. As the function returns, what the view holds
+      is written into Qt's memory, and the view is released; see
+      '_settleLent'. The view is over memory of Python, which is copied
+      in and out: a view over Qt's memory itself could not be taken
+      back from a program that kept a slice of it, and would touch
+      memory Qt has freed.
+
+    Raises
+    ------
+
+    ValueError
+      Qt handed a length below 0, or no address with bytes to be read.
+    """
+    if size < 0:
+      infoSpec = """Qt handed '%s' memory of %d bytes in its argument %d,
+      and memory has no length below 0."""
+      info = infoSpec % (name, size, index + 1)
+      raise ValueError(' '.join(info.split()))
+    if how == 'bytes':
+      if address is None and size:
+        infoSpec = """Qt handed '%s' %d bytes to read in its argument %d
+        at no address."""
+        info = infoSpec % (name, size, index + 1)
+        raise ValueError(' '.join(info.split()))
+      return ctypes.string_at(address, size) if size else b''
+    if address is None:
+      return None
+    scratch = bytearray(size)
+    if size:
+      window = (ctypes.c_char * size).from_buffer(scratch)
+      ctypes.memmove(window, address, size)
+      del window
+    view = memoryview(scratch)
+    lent.append((index, address, scratch, view))
+    return view
+
+  @staticmethod
+  def _settleLent(name: str, lent: List[Any], returned: bool) -> None:
+    """
+    Takes back the memory '_turnMemory' lent a Python function, as the
+    function returns or raises: each view handed to it is released, so
+    that a view the program kept raises 'ValueError' at its next use.
+    When the function returned, what each view holds is written into
+    Qt's memory.
+
+    A view made of the one handed over, as 'data[2:]', is no longer
+    released with it. Whether one is left is told by the memory of
+    Python under the views, which cannot be shrunk while any view of it
+    lives: the memory stays for such a view, so it never touches
+    memory Qt has freed, and the call is refused.
+
+    Parameters
+    ----------
+
+    name : str
+      The name of the function, for the message.
+
+    lent : List[Any]
+      For each memory lent: the place of the argument, the address of
+      Qt's memory, the memory of Python and the view handed over.
+
+    returned : bool
+      Whether the function returned. When it raised, nothing is written
+      into Qt's memory, and what it raised is the one kept.
+
+    Raises
+    ------
+
+    BufferError
+      The function returned and kept a view of memory lent to it.
+    """
+    kept = []  # type: List[int]
+    for index, address, scratch, view in lent:
+      try:
+        view.release()
+      except BufferError:
+        #  Something holds the view's memory through the buffer
+        #  protocol, as an array of numpy made of it.
+        kept.append(index)
+        continue
+      if returned and scratch:
+        window = (ctypes.c_char * len(scratch)).from_buffer(scratch)
+        ctypes.memmove(address, window, len(scratch))
+        del window
+      try:
+        del scratch[:]
+      except BufferError:
+        kept.append(index)
+    if not kept or not returned:
+      return
+    infoSpec = """'%s' kept a view of the memory Qt lent it in its
+    argument %s after it returned. That memory is Qt's for the call
+    alone, and what is written into such a view after the call reaches
+    nobody. Keep a copy, as 'bytes(data)', in its place."""
+    places = ' and '.join('%d' % (index + 1) for index in kept)
+    raise BufferError(' '.join((infoSpec % (name, places)).split()))
 
   @staticmethod
   def _findListSpecialization(where: str) -> type:
@@ -431,10 +676,12 @@ class CuteMixin(BaseObject):
     gives : Tuple[str, str, str]
       What Qt's function gives: the word of it as a sigil has it, what
       it is ('nothing', 'number', 'text', 'enum', 'flags', 'address',
-      'value', 'list' or 'map'), and where its cute class or enum is
-      found. A list or set may be given as a list, tuple, set or
+      'value', 'list', 'map' or 'memory'), and where its cute class or
+      enum is found. A list or set may be given as a list, tuple, set or
       frozenset of Python as well, and a map as a dict, which the kind
-      takes, as a call of Qt does.
+      takes, as a call of Qt does. Memory, as 'void *' or a handle of
+      the system, is given as its address, a whole number, or None for
+      no address.
 
     given : Any
       What the Python function gave back.
@@ -445,8 +692,8 @@ class CuteMixin(BaseObject):
     Any
       None for a function giving nothing, whatever the Python function
       gave. Else the number, the address of a text of Qt made from the
-      'str', the number of the member or of the flags, or the address
-      of the C++ object.
+      'str', the number of the member or of the flags, the address of
+      the C++ object, or the address of the memory.
 
     Raises
     ------
@@ -454,10 +701,25 @@ class CuteMixin(BaseObject):
     TypeError
       The Python function gave something else than Qt's function
       gives, as None where Qt's gives a 'bool'.
+
+    OverflowError
+      The Python function gave a whole number that the type of C of
+      Qt's function cannot hold.
     """
     word, how, where = gives
     if how == 'nothing':
       return None
+    if how == 'memory':
+      if given is None:
+        return None
+      if not isinstance(given, int) or isinstance(given, bool):
+        infoSpec = """'%s' has to give an address, a whole number, or
+        None for no address, as Qt's own does, but gave '%s'."""
+        info = infoSpec % (name, type(given).__name__)
+        raise TypeError(' '.join(info.split()))
+      CuteMixin._checkWhole(
+          ctypes.c_void_p, given, "'%s' gave the address" % name)
+      return given
     if how == 'number':
       if word == 'bool':
         wanted = bool
@@ -495,6 +757,10 @@ class CuteMixin(BaseObject):
       info = infoSpec % (name, wanted.__name__, type(given).__name__)
       raise TypeError(' '.join(info.split()))
     if how == 'number':
+      if wanted is int:
+        CuteMixin._checkWhole(
+            Rituals.__sigil_words__.get(word, None), given,
+            "'%s' gave" % name)
       return given
     if how == 'text':
       return Rituals.giveText(given)
@@ -528,14 +794,28 @@ class CuteMixin(BaseObject):
   __deferred_delete__ = 52
   #  The types of C of the numbers Qt hands a function it calls by
   #  reference to change, as the 'int &pos' of 'QValidator::validate',
-  #  by the word '__virtual_functions__' names them with.
+  #  or by address to take back, as the 'qintptr *result' of
+  #  'nativeEventFilter', by the word '__virtual_functions__' names them
+  #  with.
   __reference_numbers__ = {
       'int': ctypes.c_int, 'unsigned int': ctypes.c_uint,
       'long long': ctypes.c_longlong,
       'unsigned long long': ctypes.c_ulonglong,
       'double': ctypes.c_double, 'float': ctypes.c_float,
       'bool': ctypes.c_bool,
+      'signed char': ctypes.c_byte, 'unsigned char': ctypes.c_ubyte,
+      'short': ctypes.c_short, 'unsigned short': ctypes.c_ushort,
+      'long': ctypes.c_long, 'unsigned long': ctypes.c_ulong,
+      'size_t': ctypes.c_size_t,
   }
+  #  The types of C of whole numbers, whose bounds '_checkWhole' holds a
+  #  number C++ is given to.
+  __whole_kinds__ = (
+      ctypes.c_byte, ctypes.c_ubyte, ctypes.c_short, ctypes.c_ushort,
+      ctypes.c_int, ctypes.c_uint, ctypes.c_long, ctypes.c_ulong,
+      ctypes.c_longlong, ctypes.c_ulonglong, ctypes.c_size_t,
+      ctypes.c_void_p,
+  )
   #  Whether '_finishDeletes' is set to run as Python ends.
   __finish_noted__: bool = False
   #  In a class whose class of Qt is built on more than one class: for
@@ -579,6 +859,11 @@ class CuteMixin(BaseObject):
   #  C++ object holding the member lives as long as this one. See
   #  '_cuteInside'.
   __held_inside__: Optional[Any] = None
+  #  The cute objects whose C++ objects the C++ object of this one reads
+  #  for as long as it lives, its removal included, as an iterator reads
+  #  its iterable: held so that they live as long as this one, and their
+  #  C++ objects are removed after its own. See '_standOn'.
+  __stands_on__: Optional[Tuple[Any, ...]] = None
   #  In a class of a program that wrote a function Qt calls itself: the
   #  function of C made for each, under its key. C++ holds the address
   #  of each alone, so they are kept for as long as the class lives.
@@ -905,6 +1190,10 @@ class CuteMixin(BaseObject):
     #  the next round of Qt's loop.
     if self.__delete_ritual__ is not None and not self.__watched_by_qt__:
       ugly.setDeleteRitual(self.__delete_ritual__)
+    #  What an '__init__' said the object stands on before it was made,
+    #  as a copy of an iterator does; see '_standOn'.
+    for other in self.__stands_on__ or ():
+      ugly.standOn(other.uglySide)
     if self.__watched_by_qt__:
       ugly.watch()
     ugly.setCuteSide(self)
@@ -1059,9 +1348,17 @@ class CuteMixin(BaseObject):
        Qt's own in its place would hide that.
     3. It turns each thing handed over into what the cute function of
        that name takes, calls the function of the object by its name,
-       and turns what that gives into what C++ takes back.
-    4. Whatever is raised on the way is kept by
+       and turns what that gives into what C++ takes back; see
+       '_turnHanded', '_writeReferences' and '_handBack'.
+    4. Memory Qt lent the function to fill is taken back as the
+       function returns or raises, and what it holds is written into
+       Qt's memory when it returned; see '_settleLent'.
+    5. Whatever is raised on the way is kept by
        'Rituals.keepException', which has it raised where Python was.
+
+    Qt may call the function from a thread of its own: 'ctypes' takes
+    Python's lock for the call, and nothing of one call is shared with
+    another.
 
     Parameters
     ----------
@@ -1071,12 +1368,18 @@ class CuteMixin(BaseObject):
 
     gives : Tuple[str, str, str]
       What Qt's function gives: the word of it as a sigil has it, what
-      it is ('nothing', 'number', 'text', 'enum', 'flags', 'address'
-      or 'value'), and for the last four where its cute class or enum
-      is found, as 'QtCore:QSize'.
+      it is ('nothing', 'number', 'text', 'enum', 'flags', 'address',
+      'value', 'list', 'map' or 'memory'), and for a class, an enum or
+      a specialization where it is found, as 'QtCore:QSize'.
 
     takes : Tuple[Tuple[str, str, str], ...]
-      The same for each thing Qt's function takes.
+      The same for each thing Qt's function takes, which may also be
+      'text reference', 'number reference', 'chars', and memory with
+      its length after it, 'bytes' or 'buffer', whose third place is
+      the place of the length among them, as '1'; and, for what the
+      cute function of the name takes no argument for, 'length' and
+      'number given back'. The Python function has the shape of that
+      cute function; see '_turnHanded'.
 
     Returns
     -------
@@ -1106,12 +1409,15 @@ class CuteMixin(BaseObject):
         error.__cause__ = gone
         Rituals.keepException(error)
         return nothing
+      lent = []  # type: List[Any]
       try:
-        turned = [
-            CuteMixin._cuteOfHanded(how, where, one)
-            for (_, how, where), one in zip(takes, handed[:-1])
-        ]
-        given = getattr(cuteSide, name)(*turned)
+        try:
+          turned = CuteMixin._turnHanded(name, takes, handed[:-1], lent)
+          given = getattr(cuteSide, name)(*turned)
+        except BaseException:
+          CuteMixin._settleLent(name, lent, False)
+          raise
+        CuteMixin._settleLent(name, lent, True)
         given = CuteMixin._writeReferences(name, gives, takes, handed[:-1],
                                            given)
         back = CuteMixin._handBack(name, gives, given)
@@ -1469,6 +1775,54 @@ class CuteMixin(BaseObject):
     cuteSide.__ugly_side__ = ugly
     cuteSide.__held_inside__ = holder
     return cuteSide
+
+  def _standOn(self, *others: Any) -> None:
+    """
+    Tells that the C++ object of this cute object reads the C++ object
+    of each of 'others' for as long as it lives, its removal included,
+    as Qt's iterator reads its iterable: its destructor asks the
+    iterable how to remove what it holds. A function giving an iterator
+    of an iterable ends with it, and so does a copy of an iterator,
+    which stands on what the iterator copied stands on:
+
+      iterator = self._ownIterator(address)
+      iterator._standOn(self)
+      return iterator
+
+      self._standOn(*(it.__stands_on__ or ()))
+
+    Each of 'others' is from here on
+
+    - held by this cute object, so that it lives as long as this one,
+      and a use of this one never reads a C++ object that is gone; and
+    - removed after it: its C++ object waits for the C++ object of this
+      one to be removed, whichever cute object goes first, and in
+      whatever order Python's collector takes them; see 'Ugly.standOn'.
+
+    It may be called before the C++ object is made, in an '__init__':
+    'Ugly.standOn' is then told as it is made. Nothing else in a
+    class is needed: the rule lives in 'Ugly'.
+
+    Raises
+    ------
+
+    TypeException
+      One of 'others' is no cute object.
+
+    RuntimeError
+      Python does not own the C++ object of this one; see
+      'Ugly.standOn'. Raised where the C++ object is made, when it is
+      not yet.
+    """
+    for other in others:
+      if not isinstance(other, CuteMixin):
+        raise TypeException('other', other, CuteMixin)
+    self.__stands_on__ = (*(self.__stands_on__ or ()), *others)
+    ugly = self.__ugly_side__
+    if ugly is None:
+      return
+    for other in others:
+      ugly.standOn(other.uglySide)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #

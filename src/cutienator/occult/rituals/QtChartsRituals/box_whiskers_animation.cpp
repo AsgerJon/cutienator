@@ -654,3 +654,27 @@ void ritual_map_drop_QHash_BoxWhiskers_ptr_BoxWhiskersAnimation_ptr(
 }
 
 #endif  // QT_CONFIG(charts_boxplot_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(charts_boxplot_chart)
+
+//  the QMetaType of QHash<BoxWhiskers *, BoxWhiskersAnimation *>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_BoxWhiskers_ptr_BoxWhiskersAnimation_ptr() {
+  return new QMetaType(QMetaType::fromType<QHash<BoxWhiskers *, BoxWhiskersAnimation *>>());
+}
+
+//  the QMetaAssociation of QHash<BoxWhiskers *, BoxWhiskersAnimation *>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_BoxWhiskers_ptr_BoxWhiskersAnimation_ptr() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<BoxWhiskers *, BoxWhiskersAnimation *>>());
+}
+
+#endif  // QT_CONFIG(charts_boxplot_chart)

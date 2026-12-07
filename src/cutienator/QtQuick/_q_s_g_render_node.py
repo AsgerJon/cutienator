@@ -137,6 +137,13 @@ class QSGRenderNode(QSGNode):
       has it, and is passed on as nothing. Whether Qt can do with nothing
       there is as in C++.
     - Python never removes the C++ QSGRenderNode::RenderState.
+    - A class of a program built on QSGRenderNode::RenderState writes a
+      function of '__virtual_functions__' in the shape of the cute function
+      of its name. Where Qt hands text as C has it, it is handed a 'str';
+      where Qt hands memory, an address as a whole number, bytes as 'bytes',
+      or memory to fill as a memoryview for the call alone; a number Qt takes
+      back through its address it gives back after its result. See
+      'CuteMixin._turnHanded'.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -155,17 +162,6 @@ class QSGRenderNode(QSGNode):
     #  which Python can take functions over. This ritual hands one over; see
     #  'CuteMixin._takeOver'.
     __take_ritual__ = 'ritual_take_QSGRenderNode_RenderState'
-
-    #  The functions Qt calls itself that QSGRenderNode::RenderState is the
-    #  first to declare and that cannot be handed to Python yet, each as Qt
-    #  declares it. A class of a program that writes one of them anew is
-    #  refused, since Qt would never call what it wrote; see
-    #  'CuteMixin._refuseLeftOut'.
-    __virtual_left_out__ = {
-        'get': (
-            'void *QSGRenderNode::RenderState::get(const char *) const',
-        ),
-    }
 
     #  The functions Qt calls itself that QSGRenderNode::RenderState is the
     #  first to declare. A class of a program built on it can write one anew,
@@ -201,6 +197,13 @@ class QSGRenderNode(QSGNode):
             ('_ZNK13QSGRenderNode11RenderState10clipRegionEv',
              ('address', 'address', 'QtGui:QRegion'),
              ()),
+        ),
+        'get': (
+            ('_ZNK13QSGRenderNode11RenderState3getEPKc',
+             ('address', 'memory', ''),
+             (
+                 ('address', 'chars', ''),
+             )),
         ),
     }
 
@@ -332,10 +335,10 @@ class QSGRenderNode(QSGNode):
         back no address.
       """
       #  void *QSGRenderNode::RenderState::get(const char *state) const
-      return self.uglySide.call(
-          'ritual_ZNK13QSGRenderNode11RenderState3getEPKc',
-          self._bytesOf(state),
-      )
+      ritual = 'ritual_ZNK13QSGRenderNode11RenderState3getEPKc'
+      if self.uglySide.isOurs():
+        ritual = 'ritual_own_ZNK13QSGRenderNode11RenderState3getEPKc'
+      return self.uglySide.call(ritual, self._bytesOf(state))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

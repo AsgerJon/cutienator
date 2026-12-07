@@ -44,3 +44,22 @@ QAbstractStateForeign *ritual_ZN21QAbstractStateForeignC1ERKS_(
     const QAbstractStateForeign *other) {
   return new QAbstractStateForeign(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QAbstractStateForeign, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QAbstractStateForeign() {
+  return new QMetaType(QMetaType::fromType<QAbstractStateForeign>());
+}
+
+//  the meta-object moc wrote for QAbstractStateForeign, which Qt marks
+//      Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QAbstractStateForeign() {
+  return &QAbstractStateForeign::staticMetaObject;
+}

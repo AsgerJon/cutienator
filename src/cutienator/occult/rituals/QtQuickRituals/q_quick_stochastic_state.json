@@ -92,6 +92,8 @@
     "ritual_get_21QQuickStochasticState13m_randomStart": ["bool", "address"],
     "ritual_set_21QQuickStochasticState13m_randomStart": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_list_meta_type_QQuickStochasticState_ptr": ["address"],
+    "ritual_list_meta_sequence_QQuickStochasticState_ptr": ["address"]
   }
 }

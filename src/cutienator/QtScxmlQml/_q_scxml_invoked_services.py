@@ -28,9 +28,8 @@ from ..QtQml import QQmlParserStatus
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QVariant
+  from ..QtCore import QBindable, QVariant
   from ..QtScxml import QScxmlStateMachine
-  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -144,7 +143,8 @@ class QScxmlInvokedServices(QObject, QQmlParserStatus):
     #  QString QScxmlInvokedServices::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtScxmlQml', 'ritual_ZN21QScxmlInvokedServices2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def _qt_property_m_stateMachine_offset() -> int:
@@ -159,7 +159,8 @@ class QScxmlInvokedServices(QObject, QQmlParserStatus):
     return Rituals.callFrom(
         'QtScxmlQml',
         'ritual_ZN21QScxmlInvokedServices34_qt_property_m_stateMachine_offs'
-        'etEv')
+        'etEv',
+    )
 
   @staticmethod
   def _qt_property_m_children_offset() -> int:
@@ -173,7 +174,8 @@ class QScxmlInvokedServices(QObject, QQmlParserStatus):
     #  size_t QScxmlInvokedServices::_qt_property_m_children_offset()
     return Rituals.callFrom(
         'QtScxmlQml',
-        'ritual_ZN21QScxmlInvokedServices30_qt_property_m_children_offsetEv')
+        'ritual_ZN21QScxmlInvokedServices30_qt_property_m_children_offsetEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -416,7 +418,8 @@ class QScxmlInvokedServices(QObject, QQmlParserStatus):
     #  QScxmlInvokedServices::QScxmlInvokedServices(QObject *parent)
     self._noteCreation(QScxmlInvokedServices, lambda: Rituals.callFrom(
         'QtScxmlQml', 'ritual_ZN21QScxmlInvokedServicesC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

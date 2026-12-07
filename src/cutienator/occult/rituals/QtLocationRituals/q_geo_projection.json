@@ -76,6 +76,7 @@
     "ritual_get_14QGeoProjection19m_qsgTransformDirty": ["bool", "address"],
     "ritual_set_14QGeoProjection19m_qsgTransformDirty": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QGeoProjection": ["address"]
   }
 }

@@ -182,6 +182,7 @@
     ],
     "ritual_drop_Qt3DRender_Render_GeometryRenderer__qsp_Qt3DCore_QGeometryFactory": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_Render_GeometryRenderer": ["address"]
   }
 }

@@ -14,6 +14,7 @@
     "ritual_ZNK3QV423MemberGeneratorFunction1dEv": ["address", "address"],
     "ritual_ZN3QV423MemberGeneratorFunction20defaultInternalClassEPNS_10EngineBaseE": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_MemberGeneratorFunction": ["address"]
   }
 }

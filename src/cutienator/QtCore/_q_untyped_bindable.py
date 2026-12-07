@@ -22,7 +22,7 @@ from ..occult import Rituals
 from . import QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from . import QMetaProperty, QMetaType, QObject
   from . import QPropertyBindingSourceLocation, QPropertyObserver
@@ -368,7 +368,9 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QUntypedBindable, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN16QUntypedBindableC1EP20QUntypedPropertyDataPKN9QtPrivate'
-        '18QBindableInterfaceE', self._addressOf(d), self._addressOf(i)))
+        '18QBindableInterfaceE',
+        self._addressOf(d), self._addressOf(i),
+    ))
 
   @overload(QObject, QMetaProperty, WAIT['QtPrivate.QBindableInterface'])
   @overload(QObject, QMetaProperty, NoneType)
@@ -409,8 +411,10 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QUntypedBindable, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN16QUntypedBindableC1EP7QObjectRK13QMetaPropertyPKN9QtPriv'
-        'ate18QBindableInterfaceE', self._addressOf(obj, 'QObject'),
-        self._valueOf(property), self._addressOf(i)))
+        'ate18QBindableInterfaceE',
+        self._addressOf(obj, 'QObject'), self._valueOf(property),
+        self._addressOf(i),
+    ))
 
   @overload(QObject, str, WAIT['QtPrivate.QBindableInterface'])
   @overload(QObject, str, NoneType)
@@ -454,8 +458,10 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QUntypedBindable, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN16QUntypedBindableC1EP7QObjectPKcPKN9QtPrivate18QBindable'
-        'InterfaceE', self._addressOf(obj, 'QObject'),
-        self._bytesOf(property), self._addressOf(i)))
+        'InterfaceE',
+        self._addressOf(obj, 'QObject'), self._bytesOf(property),
+        self._addressOf(i),
+    ))
 
   @overload()
   def __init__(self) -> None:
@@ -468,7 +474,8 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
     """
     #  QUntypedBindable::QUntypedBindable()
     self._noteCreation(QUntypedBindable, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN16QUntypedBindableC1Ev'))
+        'QtCore', 'ritual_ZN16QUntypedBindableC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QUntypedBindable) -> None:
@@ -488,8 +495,8 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
     """
     #  QUntypedBindable::QUntypedBindable(const QUntypedBindable &other)
     self._noteCreation(QUntypedBindable, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN16QUntypedBindableC1ERKS_',
-        self._valueOf(other)))
+        'QtCore', 'ritual_ZN16QUntypedBindableC1ERKS_', self._valueOf(other),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

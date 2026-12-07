@@ -114,9 +114,6 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     function as long as Qt keeps it.
   """
 
-  #  The enums Qt writes inside QRhi, each a class in here as in C++, and the
-  #  names Qt has for the combinations of its flags enums.
-
   class BeginFrameFlag(CuteFlags):
     """
     The flags enum 'QRhi::BeginFrameFlag' of Qt, which has no names in Qt
@@ -126,6 +123,9 @@ class QRhi(CuteMixin, metaclass=MetaCute):
     """
 
   BeginFrameFlags = BeginFrameFlag
+
+  #  The enums Qt writes inside QRhi, each a class in here as in C++, and the
+  #  names Qt has for the combinations of its flags enums.
 
   class EndFrameFlag(CuteFlags):
     """
@@ -645,6 +645,15 @@ class QRhi(CuteMixin, metaclass=MetaCute):
         impl.value,
     )
     return None if not chars else ctypes.string_at(chars).decode()
+
+  @overload(Implementation)
+  def backendName(self, *args: object, **kwargs: object) -> Optional[str]:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QRhi.backendName(...)', which calls
+    Qt's 'static const char *QRhi::backendName(Implementation impl)'.
+    """
+    return QRhi.backendName(*args, **kwargs)
 
   def driverInfo(self) -> QRhiDriverInfo:
     """

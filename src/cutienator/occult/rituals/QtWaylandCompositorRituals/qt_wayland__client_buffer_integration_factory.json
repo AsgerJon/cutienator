@@ -18,6 +18,7 @@
     "ritual_ZN9QtWayland30ClientBufferIntegrationFactoryC1Ev": ["address"],
     "ritual_ZN9QtWayland30ClientBufferIntegrationFactoryC1ERKS0_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QtWayland_ClientBufferIntegrationFactory": ["address"]
   }
 }

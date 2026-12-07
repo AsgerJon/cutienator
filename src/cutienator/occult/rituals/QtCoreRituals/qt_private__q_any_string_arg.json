@@ -13,6 +13,7 @@
     "ritual_get_9QtPrivate13QAnyStringArg6string": ["text", "address"],
     "ritual_set_9QtPrivate13QAnyStringArg6string": [
       "nothing", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_QtPrivate_QAnyStringArg": ["address"]
   }
 }

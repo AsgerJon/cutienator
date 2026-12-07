@@ -54,6 +54,7 @@
     "ritual_get_6QQmlSA14BindingPrivate12m_isAttached": ["bool", "address"],
     "ritual_set_6QQmlSA14BindingPrivate12m_isAttached": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QQmlSA_BindingPrivate": ["address"]
   }
 }

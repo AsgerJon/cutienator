@@ -9,6 +9,10 @@
     "ritual_get_25QScxmlCppDataModelPrivate5event": ["address", "address"],
     "ritual_set_25QScxmlCppDataModelPrivate5event": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QScxmlCppDataModelPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QScxmlCppDataModelPrivate": ["address"]
   }
 }

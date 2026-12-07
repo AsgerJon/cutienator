@@ -53,6 +53,12 @@
     ],
     "ritual_ZN37QWindowsFileSystemWatcherEngineThread11qt_metacallEN11QMetaObject4CallEiPPv": [
       "int", "address", "int", "int", "address"
+    ],
+    "ritual_list_meta_type_QWindowsFileSystemWatcherEngineThread_ptr": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QWindowsFileSystemWatcherEngineThread_ptr": [
+      "address"
     ]
   }
 }

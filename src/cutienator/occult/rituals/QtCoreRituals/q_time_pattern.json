@@ -34,6 +34,7 @@
     "ritual_get_12QTimePattern8m_fields": ["address", "address"],
     "ritual_set_12QTimePattern8m_fields": ["nothing", "address", "address"],
     "ritual_get_12QTimePattern8m_locale": ["address", "address"],
-    "ritual_set_12QTimePattern8m_locale": ["nothing", "address", "address"]
+    "ritual_set_12QTimePattern8m_locale": ["nothing", "address", "address"],
+    "ritual_meta_type_QTimePattern": ["address"]
   }
 }

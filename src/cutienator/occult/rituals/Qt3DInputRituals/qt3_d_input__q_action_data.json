@@ -11,6 +11,7 @@
     "ritual_get_9Qt3DInput11QActionData8inputIds": ["address", "address"],
     "ritual_set_9Qt3DInput11QActionData8inputIds": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DInput_QActionData": ["address"]
   }
 }

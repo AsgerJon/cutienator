@@ -268,3 +268,49 @@ void ritual_map_drop_QHash_QOpenGLVersionProfile_QAbstractOpenGLFunctions_ptr(
 }
 
 #endif  // !defined(QT_NO_OPENGL)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if !defined(QT_NO_OPENGL)
+
+//  the QMetaType of QAbstractOpenGLFunctions, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QAbstractOpenGLFunctions() {
+  return new QMetaType(QMetaType::fromType<QAbstractOpenGLFunctions>());
+}
+
+//  the QMetaType of QSet<QAbstractOpenGLFunctions *>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_qset_meta_type_QAbstractOpenGLFunctions_ptr() {
+  return new QMetaType(QMetaType::fromType<QSet<QAbstractOpenGLFunctions *>>());
+}
+
+//  the QMetaSequence of QSet<QAbstractOpenGLFunctions *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_qset_meta_sequence_QAbstractOpenGLFunctions_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QSet<QAbstractOpenGLFunctions *>>());
+}
+
+//  the QMetaType of QHash<QOpenGLVersionProfile, QAbstractOpenGLFunctions
+//      *>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_QOpenGLVersionProfile_QAbstractOpenGLFunctions_ptr() {
+  return new QMetaType(QMetaType::fromType<QHash<QOpenGLVersionProfile, QAbstractOpenGLFunctions *>>());
+}
+
+//  the QMetaAssociation of QHash<QOpenGLVersionProfile,
+//      QAbstractOpenGLFunctions *>, as QMetaAssociation::fromContainer gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_QOpenGLVersionProfile_QAbstractOpenGLFunctions_ptr() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<QOpenGLVersionProfile, QAbstractOpenGLFunctions *>>());
+}
+
+#endif  // !defined(QT_NO_OPENGL)

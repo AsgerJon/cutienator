@@ -30,6 +30,7 @@
     "ritual_ZN27QWebSocketCorsAuthenticator10setAllowedEb": [
       "nothing", "address", "bool"
     ],
-    "ritual_ZNK27QWebSocketCorsAuthenticator7allowedEv": ["bool", "address"]
+    "ritual_ZNK27QWebSocketCorsAuthenticator7allowedEv": ["bool", "address"],
+    "ritual_meta_type_QWebSocketCorsAuthenticator": ["address"]
   }
 }

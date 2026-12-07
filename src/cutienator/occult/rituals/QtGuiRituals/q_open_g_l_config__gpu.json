@@ -40,6 +40,7 @@
     "ritual_get_13QOpenGLConfig3Gpu8glVendor": ["address", "address"],
     "ritual_set_13QOpenGLConfig3Gpu8glVendor": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpenGLConfig_Gpu": ["address"]
   }
 }

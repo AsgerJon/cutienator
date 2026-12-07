@@ -131,6 +131,7 @@
     ],
     "ritual_set_23QSurface3DSeriesPrivate11m_dataArray": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSurface3DSeriesPrivate": ["address"]
   }
 }

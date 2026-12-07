@@ -230,3 +230,15 @@ bool ritual_ZN11QGeoAddress6equalsERKS_S1_(
     const QGeoAddress *rhs) {
   return QGeoAddress::equals(*lhs, *rhs);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QGeoAddress, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QGeoAddress() {
+  return new QMetaType(QMetaType::fromType<QGeoAddress>());
+}

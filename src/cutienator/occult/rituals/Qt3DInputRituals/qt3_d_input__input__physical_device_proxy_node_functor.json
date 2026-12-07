@@ -28,6 +28,9 @@
     ],
     "ritual_set_9Qt3DInput5Input30PhysicalDeviceProxyNodeFunctor9m_manager": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_Qt3DInput_Input_PhysicalDeviceProxyNodeFunctor": [
+      "address"
     ]
   }
 }

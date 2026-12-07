@@ -106,32 +106,33 @@ typedef void (*CuteQGroupBoxCall32)(const void *, QDropEvent *, int *);
 #endif  // QT_CONFIG(draganddrop)
 typedef void (*CuteQGroupBoxCall33)(const void *, QShowEvent *, int *);
 typedef void (*CuteQGroupBoxCall34)(const void *, QHideEvent *, int *);
-typedef int (*CuteQGroupBoxCall35)(const void *, int, int *);
-typedef void (*CuteQGroupBoxCall36)(const void *, QPainter *, int *);
-typedef void * (*CuteQGroupBoxCall37)(const void *, QPoint *, int *);
-typedef void * (*CuteQGroupBoxCall38)(const void *, int *);
-typedef void (*CuteQGroupBoxCall39)(const void *, QInputMethodEvent *, int *);
-typedef const QVariant * (*CuteQGroupBoxCall40)(const void *, int, int *);
-typedef bool (*CuteQGroupBoxCall41)(const void *, bool, int *);
+typedef bool (*CuteQGroupBoxCall35)(const void *, const QByteArray *, void *, qintptr *, int *);
+typedef int (*CuteQGroupBoxCall36)(const void *, int, int *);
+typedef void (*CuteQGroupBoxCall37)(const void *, QPainter *, int *);
+typedef void * (*CuteQGroupBoxCall38)(const void *, QPoint *, int *);
+typedef void * (*CuteQGroupBoxCall39)(const void *, int *);
+typedef void (*CuteQGroupBoxCall40)(const void *, QInputMethodEvent *, int *);
+typedef const QVariant * (*CuteQGroupBoxCall41)(const void *, int, int *);
+typedef bool (*CuteQGroupBoxCall42)(const void *, bool, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQGroupBoxCall42)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQGroupBoxCall43)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQGroupBoxCall43)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQGroupBoxCall44)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQGroupBoxCall44)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQGroupBoxCall45)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQGroupBoxCall45)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQGroupBoxCall46)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQGroupBoxCall47)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQGroupBox : public QGroupBox {
 public:
   using QGroupBox::QGroupBox;
-  void *taken[47] = {};
+  void *taken[48] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(groupbox)
@@ -316,61 +317,65 @@ public:
       taken[34] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice6metricENS_17PaintDeviceMetricE")) {
+    if (!std::strcmp(key, "_ZN7QWidget11nativeEventERK10QByteArrayPvPx")) {
       taken[35] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice11initPainterEP8QPainter")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice6metricENS_17PaintDeviceMetricE")) {
       taken[36] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice10redirectedEP6QPoint")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice11initPainterEP8QPainter")) {
       taken[37] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice13sharedPainterEv")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice10redirectedEP6QPoint")) {
       taken[38] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget16inputMethodEventEP17QInputMethodEvent")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice13sharedPainterEv")) {
       taken[39] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK7QWidget16inputMethodQueryEN2Qt16InputMethodQueryE")) {
+    if (!std::strcmp(key, "_ZN7QWidget16inputMethodEventEP17QInputMethodEvent")) {
       taken[40] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget18focusNextPrevChildEb")) {
+    if (!std::strcmp(key, "_ZNK7QWidget16inputMethodQueryEN2Qt16InputMethodQueryE")) {
       taken[41] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN7QWidget18focusNextPrevChildEb")) {
+      taken[42] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[42] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[43] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[44] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[45] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[46] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[47] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -381,10 +386,10 @@ public:
   //  QSize QGroupBox::minimumSizeHint() const
   QSize minimumSizeHint() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQGroupBoxCall0 call = reinterpret_cast<CuteQGroupBoxCall0>(taken[0]);
-      const QSize * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQGroupBoxCall0 cuteCall = reinterpret_cast<CuteQGroupBoxCall0>(taken[0]);
+      const QSize * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGroupBox::minimumSizeHint();
   }
@@ -395,10 +400,10 @@ public:
   //  bool QGroupBox::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQGroupBoxCall1 call = reinterpret_cast<CuteQGroupBoxCall1>(taken[1]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGroupBoxCall1 cuteCall = reinterpret_cast<CuteQGroupBoxCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGroupBox::event(event);
   }
@@ -410,10 +415,10 @@ public:
   //  void QGroupBox::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQGroupBoxCall2 call = reinterpret_cast<CuteQGroupBoxCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGroupBoxCall2 cuteCall = reinterpret_cast<CuteQGroupBoxCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGroupBox::childEvent(event);
   }
@@ -424,10 +429,10 @@ public:
   //  void QGroupBox::resizeEvent(QResizeEvent *event)
   void resizeEvent(QResizeEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQGroupBoxCall3 call = reinterpret_cast<CuteQGroupBoxCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGroupBoxCall3 cuteCall = reinterpret_cast<CuteQGroupBoxCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGroupBox::resizeEvent(event);
   }
@@ -437,10 +442,10 @@ public:
   //  void QGroupBox::paintEvent(QPaintEvent *event)
   void paintEvent(QPaintEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQGroupBoxCall4 call = reinterpret_cast<CuteQGroupBoxCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGroupBoxCall4 cuteCall = reinterpret_cast<CuteQGroupBoxCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGroupBox::paintEvent(event);
   }
@@ -450,10 +455,10 @@ public:
   //  void QGroupBox::focusInEvent(QFocusEvent *event)
   void focusInEvent(QFocusEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQGroupBoxCall5 call = reinterpret_cast<CuteQGroupBoxCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGroupBoxCall5 cuteCall = reinterpret_cast<CuteQGroupBoxCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGroupBox::focusInEvent(event);
   }
@@ -463,10 +468,10 @@ public:
   //  void QGroupBox::changeEvent(QEvent *event)
   void changeEvent(QEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQGroupBoxCall6 call = reinterpret_cast<CuteQGroupBoxCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGroupBoxCall6 cuteCall = reinterpret_cast<CuteQGroupBoxCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGroupBox::changeEvent(event);
   }
@@ -476,10 +481,10 @@ public:
   //  void QGroupBox::mousePressEvent(QMouseEvent *event)
   void mousePressEvent(QMouseEvent *event) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQGroupBoxCall7 call = reinterpret_cast<CuteQGroupBoxCall7>(taken[7]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGroupBoxCall7 cuteCall = reinterpret_cast<CuteQGroupBoxCall7>(taken[7]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGroupBox::mousePressEvent(event);
   }
@@ -489,10 +494,10 @@ public:
   //  void QGroupBox::mouseMoveEvent(QMouseEvent *event)
   void mouseMoveEvent(QMouseEvent *event) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQGroupBoxCall8 call = reinterpret_cast<CuteQGroupBoxCall8>(taken[8]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGroupBoxCall8 cuteCall = reinterpret_cast<CuteQGroupBoxCall8>(taken[8]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGroupBox::mouseMoveEvent(event);
   }
@@ -502,10 +507,10 @@ public:
   //  void QGroupBox::mouseReleaseEvent(QMouseEvent *event)
   void mouseReleaseEvent(QMouseEvent *event) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQGroupBoxCall9 call = reinterpret_cast<CuteQGroupBoxCall9>(taken[9]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGroupBoxCall9 cuteCall = reinterpret_cast<CuteQGroupBoxCall9>(taken[9]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGroupBox::mouseReleaseEvent(event);
   }
@@ -515,10 +520,10 @@ public:
   //  void QGroupBox::initStyleOption(QStyleOptionGroupBox *option) const
   void initStyleOption(QStyleOptionGroupBox *option) const override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQGroupBoxCall10 call = reinterpret_cast<CuteQGroupBoxCall10>(taken[10]);
-      call(this, option, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGroupBoxCall10 cuteCall = reinterpret_cast<CuteQGroupBoxCall10>(taken[10]);
+      cuteCall(this, option, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGroupBox::initStyleOption(option);
   }
@@ -527,10 +532,10 @@ public:
   //  int QWidget::devType() const
   int devType() const override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQGroupBoxCall11 call = reinterpret_cast<CuteQGroupBoxCall11>(taken[11]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGroupBoxCall11 cuteCall = reinterpret_cast<CuteQGroupBoxCall11>(taken[11]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::devType();
   }
@@ -538,10 +543,10 @@ public:
   //  void QWidget::setVisible(bool visible)
   void setVisible(bool visible) override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQGroupBoxCall12 call = reinterpret_cast<CuteQGroupBoxCall12>(taken[12]);
-      call(this, visible, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGroupBoxCall12 cuteCall = reinterpret_cast<CuteQGroupBoxCall12>(taken[12]);
+      cuteCall(this, visible, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::setVisible(visible);
   }
@@ -549,10 +554,10 @@ public:
   //  QSize QWidget::sizeHint() const
   QSize sizeHint() const override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQGroupBoxCall13 call = reinterpret_cast<CuteQGroupBoxCall13>(taken[13]);
-      const QSize * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQGroupBoxCall13 cuteCall = reinterpret_cast<CuteQGroupBoxCall13>(taken[13]);
+      const QSize * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QWidget::sizeHint();
   }
@@ -560,10 +565,10 @@ public:
   //  int QWidget::heightForWidth(int a0) const
   int heightForWidth(int a0) const override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQGroupBoxCall14 call = reinterpret_cast<CuteQGroupBoxCall14>(taken[14]);
-      int given = call(this, a0, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGroupBoxCall14 cuteCall = reinterpret_cast<CuteQGroupBoxCall14>(taken[14]);
+      int cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::heightForWidth(a0);
   }
@@ -571,10 +576,10 @@ public:
   //  bool QWidget::hasHeightForWidth() const
   bool hasHeightForWidth() const override {
     if (taken[15]) {
-      int handled = 0;
-      CuteQGroupBoxCall15 call = reinterpret_cast<CuteQGroupBoxCall15>(taken[15]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGroupBoxCall15 cuteCall = reinterpret_cast<CuteQGroupBoxCall15>(taken[15]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::hasHeightForWidth();
   }
@@ -582,10 +587,10 @@ public:
   //  QPaintEngine *QWidget::paintEngine() const
   QPaintEngine *paintEngine() const override {
     if (taken[16]) {
-      int handled = 0;
-      CuteQGroupBoxCall16 call = reinterpret_cast<CuteQGroupBoxCall16>(taken[16]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPaintEngine *>(given);
+      int cuteHandled = 0;
+      CuteQGroupBoxCall16 cuteCall = reinterpret_cast<CuteQGroupBoxCall16>(taken[16]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPaintEngine *>(cuteGiven);
     }
     return QWidget::paintEngine();
   }
@@ -593,10 +598,10 @@ public:
   //  void QWidget::mouseDoubleClickEvent(QMouseEvent *event)
   void mouseDoubleClickEvent(QMouseEvent *event) override {
     if (taken[17]) {
-      int handled = 0;
-      CuteQGroupBoxCall17 call = reinterpret_cast<CuteQGroupBoxCall17>(taken[17]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGroupBoxCall17 cuteCall = reinterpret_cast<CuteQGroupBoxCall17>(taken[17]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::mouseDoubleClickEvent(event);
   }
@@ -605,10 +610,10 @@ public:
   //  void QWidget::wheelEvent(QWheelEvent *event)
   void wheelEvent(QWheelEvent *event) override {
     if (taken[18]) {
-      int handled = 0;
-      CuteQGroupBoxCall18 call = reinterpret_cast<CuteQGroupBoxCall18>(taken[18]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGroupBoxCall18 cuteCall = reinterpret_cast<CuteQGroupBoxCall18>(taken[18]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::wheelEvent(event);
   }
@@ -617,10 +622,10 @@ public:
   //  void QWidget::keyPressEvent(QKeyEvent *event)
   void keyPressEvent(QKeyEvent *event) override {
     if (taken[19]) {
-      int handled = 0;
-      CuteQGroupBoxCall19 call = reinterpret_cast<CuteQGroupBoxCall19>(taken[19]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGroupBoxCall19 cuteCall = reinterpret_cast<CuteQGroupBoxCall19>(taken[19]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::keyPressEvent(event);
   }
@@ -628,10 +633,10 @@ public:
   //  void QWidget::keyReleaseEvent(QKeyEvent *event)
   void keyReleaseEvent(QKeyEvent *event) override {
     if (taken[20]) {
-      int handled = 0;
-      CuteQGroupBoxCall20 call = reinterpret_cast<CuteQGroupBoxCall20>(taken[20]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGroupBoxCall20 cuteCall = reinterpret_cast<CuteQGroupBoxCall20>(taken[20]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::keyReleaseEvent(event);
   }
@@ -639,10 +644,10 @@ public:
   //  void QWidget::focusOutEvent(QFocusEvent *event)
   void focusOutEvent(QFocusEvent *event) override {
     if (taken[21]) {
-      int handled = 0;
-      CuteQGroupBoxCall21 call = reinterpret_cast<CuteQGroupBoxCall21>(taken[21]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGroupBoxCall21 cuteCall = reinterpret_cast<CuteQGroupBoxCall21>(taken[21]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::focusOutEvent(event);
   }
@@ -650,10 +655,10 @@ public:
   //  void QWidget::enterEvent(QEnterEvent *event)
   void enterEvent(QEnterEvent *event) override {
     if (taken[22]) {
-      int handled = 0;
-      CuteQGroupBoxCall22 call = reinterpret_cast<CuteQGroupBoxCall22>(taken[22]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGroupBoxCall22 cuteCall = reinterpret_cast<CuteQGroupBoxCall22>(taken[22]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::enterEvent(event);
   }
@@ -661,10 +666,10 @@ public:
   //  void QWidget::leaveEvent(QEvent *event)
   void leaveEvent(QEvent *event) override {
     if (taken[23]) {
-      int handled = 0;
-      CuteQGroupBoxCall23 call = reinterpret_cast<CuteQGroupBoxCall23>(taken[23]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGroupBoxCall23 cuteCall = reinterpret_cast<CuteQGroupBoxCall23>(taken[23]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::leaveEvent(event);
   }
@@ -672,10 +677,10 @@ public:
   //  void QWidget::moveEvent(QMoveEvent *event)
   void moveEvent(QMoveEvent *event) override {
     if (taken[24]) {
-      int handled = 0;
-      CuteQGroupBoxCall24 call = reinterpret_cast<CuteQGroupBoxCall24>(taken[24]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGroupBoxCall24 cuteCall = reinterpret_cast<CuteQGroupBoxCall24>(taken[24]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::moveEvent(event);
   }
@@ -683,10 +688,10 @@ public:
   //  void QWidget::closeEvent(QCloseEvent *event)
   void closeEvent(QCloseEvent *event) override {
     if (taken[25]) {
-      int handled = 0;
-      CuteQGroupBoxCall25 call = reinterpret_cast<CuteQGroupBoxCall25>(taken[25]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGroupBoxCall25 cuteCall = reinterpret_cast<CuteQGroupBoxCall25>(taken[25]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::closeEvent(event);
   }
@@ -695,10 +700,10 @@ public:
   //  void QWidget::contextMenuEvent(QContextMenuEvent *event)
   void contextMenuEvent(QContextMenuEvent *event) override {
     if (taken[26]) {
-      int handled = 0;
-      CuteQGroupBoxCall26 call = reinterpret_cast<CuteQGroupBoxCall26>(taken[26]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGroupBoxCall26 cuteCall = reinterpret_cast<CuteQGroupBoxCall26>(taken[26]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::contextMenuEvent(event);
   }
@@ -708,10 +713,10 @@ public:
   //  void QWidget::tabletEvent(QTabletEvent *event)
   void tabletEvent(QTabletEvent *event) override {
     if (taken[27]) {
-      int handled = 0;
-      CuteQGroupBoxCall27 call = reinterpret_cast<CuteQGroupBoxCall27>(taken[27]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGroupBoxCall27 cuteCall = reinterpret_cast<CuteQGroupBoxCall27>(taken[27]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::tabletEvent(event);
   }
@@ -721,10 +726,10 @@ public:
   //  void QWidget::actionEvent(QActionEvent *event)
   void actionEvent(QActionEvent *event) override {
     if (taken[28]) {
-      int handled = 0;
-      CuteQGroupBoxCall28 call = reinterpret_cast<CuteQGroupBoxCall28>(taken[28]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGroupBoxCall28 cuteCall = reinterpret_cast<CuteQGroupBoxCall28>(taken[28]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::actionEvent(event);
   }
@@ -734,10 +739,10 @@ public:
   //  void QWidget::dragEnterEvent(QDragEnterEvent *event)
   void dragEnterEvent(QDragEnterEvent *event) override {
     if (taken[29]) {
-      int handled = 0;
-      CuteQGroupBoxCall29 call = reinterpret_cast<CuteQGroupBoxCall29>(taken[29]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGroupBoxCall29 cuteCall = reinterpret_cast<CuteQGroupBoxCall29>(taken[29]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::dragEnterEvent(event);
   }
@@ -747,10 +752,10 @@ public:
   //  void QWidget::dragMoveEvent(QDragMoveEvent *event)
   void dragMoveEvent(QDragMoveEvent *event) override {
     if (taken[30]) {
-      int handled = 0;
-      CuteQGroupBoxCall30 call = reinterpret_cast<CuteQGroupBoxCall30>(taken[30]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGroupBoxCall30 cuteCall = reinterpret_cast<CuteQGroupBoxCall30>(taken[30]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::dragMoveEvent(event);
   }
@@ -760,10 +765,10 @@ public:
   //  void QWidget::dragLeaveEvent(QDragLeaveEvent *event)
   void dragLeaveEvent(QDragLeaveEvent *event) override {
     if (taken[31]) {
-      int handled = 0;
-      CuteQGroupBoxCall31 call = reinterpret_cast<CuteQGroupBoxCall31>(taken[31]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGroupBoxCall31 cuteCall = reinterpret_cast<CuteQGroupBoxCall31>(taken[31]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::dragLeaveEvent(event);
   }
@@ -773,10 +778,10 @@ public:
   //  void QWidget::dropEvent(QDropEvent *event)
   void dropEvent(QDropEvent *event) override {
     if (taken[32]) {
-      int handled = 0;
-      CuteQGroupBoxCall32 call = reinterpret_cast<CuteQGroupBoxCall32>(taken[32]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGroupBoxCall32 cuteCall = reinterpret_cast<CuteQGroupBoxCall32>(taken[32]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::dropEvent(event);
   }
@@ -785,10 +790,10 @@ public:
   //  void QWidget::showEvent(QShowEvent *event)
   void showEvent(QShowEvent *event) override {
     if (taken[33]) {
-      int handled = 0;
-      CuteQGroupBoxCall33 call = reinterpret_cast<CuteQGroupBoxCall33>(taken[33]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGroupBoxCall33 cuteCall = reinterpret_cast<CuteQGroupBoxCall33>(taken[33]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::showEvent(event);
   }
@@ -796,87 +801,102 @@ public:
   //  void QWidget::hideEvent(QHideEvent *event)
   void hideEvent(QHideEvent *event) override {
     if (taken[34]) {
-      int handled = 0;
-      CuteQGroupBoxCall34 call = reinterpret_cast<CuteQGroupBoxCall34>(taken[34]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGroupBoxCall34 cuteCall = reinterpret_cast<CuteQGroupBoxCall34>(taken[34]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::hideEvent(event);
   }
 
+  //  bool QWidget::nativeEvent(const QByteArray &eventType, void *message,
+  //      qintptr *result)
+  bool nativeEvent(
+      const QByteArray &eventType,
+      void *message,
+      qintptr *result) override {
+    if (taken[35]) {
+      int cuteHandled = 0;
+      CuteQGroupBoxCall35 cuteCall = reinterpret_cast<CuteQGroupBoxCall35>(taken[35]);
+      bool cuteGiven = cuteCall(this, &eventType, message, result, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QWidget::nativeEvent(eventType, message, result);
+  }
+
   //  int QWidget::metric(PaintDeviceMetric a0) const
   int metric(QPaintDevice::PaintDeviceMetric a0) const override {
-    if (taken[35]) {
-      int handled = 0;
-      CuteQGroupBoxCall35 call = reinterpret_cast<CuteQGroupBoxCall35>(taken[35]);
-      int given = call(this, static_cast<int>(a0), &handled);
-      if (handled) return given;
+    if (taken[36]) {
+      int cuteHandled = 0;
+      CuteQGroupBoxCall36 cuteCall = reinterpret_cast<CuteQGroupBoxCall36>(taken[36]);
+      int cuteGiven = cuteCall(this, static_cast<int>(a0), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::metric(a0);
   }
 
   //  void QWidget::initPainter(QPainter *painter) const
   void initPainter(QPainter *painter) const override {
-    if (taken[36]) {
-      int handled = 0;
-      CuteQGroupBoxCall36 call = reinterpret_cast<CuteQGroupBoxCall36>(taken[36]);
-      call(this, painter, &handled);
-      if (handled) return;
+    if (taken[37]) {
+      int cuteHandled = 0;
+      CuteQGroupBoxCall37 cuteCall = reinterpret_cast<CuteQGroupBoxCall37>(taken[37]);
+      cuteCall(this, painter, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::initPainter(painter);
   }
 
   //  QPaintDevice *QWidget::redirected(QPoint *offset) const
   QPaintDevice *redirected(QPoint *offset) const override {
-    if (taken[37]) {
-      int handled = 0;
-      CuteQGroupBoxCall37 call = reinterpret_cast<CuteQGroupBoxCall37>(taken[37]);
-      void * given = call(this, offset, &handled);
-      if (handled) return static_cast<QPaintDevice *>(given);
+    if (taken[38]) {
+      int cuteHandled = 0;
+      CuteQGroupBoxCall38 cuteCall = reinterpret_cast<CuteQGroupBoxCall38>(taken[38]);
+      void * cuteGiven = cuteCall(this, offset, &cuteHandled);
+      if (cuteHandled) return static_cast<QPaintDevice *>(cuteGiven);
     }
     return QWidget::redirected(offset);
   }
 
   //  QPainter *QWidget::sharedPainter() const
   QPainter *sharedPainter() const override {
-    if (taken[38]) {
-      int handled = 0;
-      CuteQGroupBoxCall38 call = reinterpret_cast<CuteQGroupBoxCall38>(taken[38]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPainter *>(given);
+    if (taken[39]) {
+      int cuteHandled = 0;
+      CuteQGroupBoxCall39 cuteCall = reinterpret_cast<CuteQGroupBoxCall39>(taken[39]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPainter *>(cuteGiven);
     }
     return QWidget::sharedPainter();
   }
 
   //  void QWidget::inputMethodEvent(QInputMethodEvent *a0)
   void inputMethodEvent(QInputMethodEvent *a0) override {
-    if (taken[39]) {
-      int handled = 0;
-      CuteQGroupBoxCall39 call = reinterpret_cast<CuteQGroupBoxCall39>(taken[39]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[40]) {
+      int cuteHandled = 0;
+      CuteQGroupBoxCall40 cuteCall = reinterpret_cast<CuteQGroupBoxCall40>(taken[40]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::inputMethodEvent(a0);
   }
 
   //  QVariant QWidget::inputMethodQuery(Qt::InputMethodQuery a0) const
   QVariant inputMethodQuery(Qt::InputMethodQuery a0) const override {
-    if (taken[40]) {
-      int handled = 0;
-      CuteQGroupBoxCall40 call = reinterpret_cast<CuteQGroupBoxCall40>(taken[40]);
-      const QVariant * given = call(this, static_cast<int>(a0), &handled);
-      if (handled && given) return *given;
+    if (taken[41]) {
+      int cuteHandled = 0;
+      CuteQGroupBoxCall41 cuteCall = reinterpret_cast<CuteQGroupBoxCall41>(taken[41]);
+      const QVariant * cuteGiven = cuteCall(this, static_cast<int>(a0), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QWidget::inputMethodQuery(a0);
   }
 
   //  bool QWidget::focusNextPrevChild(bool next)
   bool focusNextPrevChild(bool next) override {
-    if (taken[41]) {
-      int handled = 0;
-      CuteQGroupBoxCall41 call = reinterpret_cast<CuteQGroupBoxCall41>(taken[41]);
-      bool given = call(this, next, &handled);
-      if (handled) return given;
+    if (taken[42]) {
+      int cuteHandled = 0;
+      CuteQGroupBoxCall42 cuteCall = reinterpret_cast<CuteQGroupBoxCall42>(taken[42]);
+      bool cuteGiven = cuteCall(this, next, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::focusNextPrevChild(next);
   }
@@ -884,11 +904,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[42]) {
-      int handled = 0;
-      CuteQGroupBoxCall42 call = reinterpret_cast<CuteQGroupBoxCall42>(taken[42]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[43]) {
+      int cuteHandled = 0;
+      CuteQGroupBoxCall43 cuteCall = reinterpret_cast<CuteQGroupBoxCall43>(taken[43]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -897,11 +917,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[43]) {
-      int handled = 0;
-      CuteQGroupBoxCall43 call = reinterpret_cast<CuteQGroupBoxCall43>(taken[43]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[44]) {
+      int cuteHandled = 0;
+      CuteQGroupBoxCall44 cuteCall = reinterpret_cast<CuteQGroupBoxCall44>(taken[44]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -910,11 +930,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[44]) {
-      int handled = 0;
-      CuteQGroupBoxCall44 call = reinterpret_cast<CuteQGroupBoxCall44>(taken[44]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[45]) {
+      int cuteHandled = 0;
+      CuteQGroupBoxCall45 cuteCall = reinterpret_cast<CuteQGroupBoxCall45>(taken[45]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -923,11 +943,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[45]) {
-      int handled = 0;
-      CuteQGroupBoxCall45 call = reinterpret_cast<CuteQGroupBoxCall45>(taken[45]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[46]) {
+      int cuteHandled = 0;
+      CuteQGroupBoxCall46 cuteCall = reinterpret_cast<CuteQGroupBoxCall46>(taken[46]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -936,11 +956,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[46]) {
-      int handled = 0;
-      CuteQGroupBoxCall46 call = reinterpret_cast<CuteQGroupBoxCall46>(taken[46]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[47]) {
+      int cuteHandled = 0;
+      CuteQGroupBoxCall47 cuteCall = reinterpret_cast<CuteQGroupBoxCall47>(taken[47]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }

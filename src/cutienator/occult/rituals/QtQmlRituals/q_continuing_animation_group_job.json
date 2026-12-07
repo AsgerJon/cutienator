@@ -45,6 +45,7 @@
     ],
     "ritual_own_ZNK28QContinuingAnimationGroupJob14debugAnimationE6QDebug": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QContinuingAnimationGroupJob": ["address"]
   }
 }

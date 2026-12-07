@@ -511,3 +511,29 @@ void ritual_set_15DomCustomWidget24m_propertyspecifications(
     DomPropertySpecifications *value) {
   self->m_propertyspecifications = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of DomCustomWidget, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_DomCustomWidget() {
+  return new QMetaType(QMetaType::fromType<DomCustomWidget>());
+}
+
+//  the QMetaType of QList<DomCustomWidget *>, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_DomCustomWidget_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<DomCustomWidget *>>());
+}
+
+//  the QMetaSequence of QList<DomCustomWidget *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_DomCustomWidget_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<DomCustomWidget *>>());
+}

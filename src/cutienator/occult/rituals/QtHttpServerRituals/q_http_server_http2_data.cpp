@@ -186,3 +186,37 @@ void ritual_map_drop_QHash_quint32_QHttpServerHttp2Data(
 #endif  // QT_CONFIG(ssl)
 #endif  // QT_CONFIG(http)
 #endif  // QT_CONFIG(http) && QT_CONFIG(ssl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(http) && QT_CONFIG(ssl)
+#if QT_CONFIG(http)
+#if QT_CONFIG(ssl)
+
+//  the QMetaType of QHttpServerHttp2Data, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QHttpServerHttp2Data() {
+  return new QMetaType(QMetaType::fromType<QHttpServerHttp2Data>());
+}
+
+//  the QMetaType of QHash<quint32, QHttpServerHttp2Data>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_quint32_QHttpServerHttp2Data() {
+  return new QMetaType(QMetaType::fromType<QHash<quint32, QHttpServerHttp2Data>>());
+}
+
+//  the QMetaAssociation of QHash<quint32, QHttpServerHttp2Data>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_quint32_QHttpServerHttp2Data() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<quint32, QHttpServerHttp2Data>>());
+}
+
+#endif  // QT_CONFIG(ssl)
+#endif  // QT_CONFIG(http)
+#endif  // QT_CONFIG(http) && QT_CONFIG(ssl)

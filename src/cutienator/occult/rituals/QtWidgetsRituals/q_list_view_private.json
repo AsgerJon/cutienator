@@ -203,6 +203,9 @@
     "ritual_get_16QListViewPrivate10hiddenRows": ["address", "address"],
     "ritual_set_16QListViewPrivate10hiddenRows": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN16QListViewPrivate6dropOnEP10QDropEventPiS2_P11QModelIndex": [
+      "bool", "address", "address", "address", "address", "address"
     ]
   }
 }

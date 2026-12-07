@@ -102,6 +102,7 @@
     "ritual_get_24QOpenGLTextureGlyphCache8m_buffer": ["address", "address"],
     "ritual_set_24QOpenGLTextureGlyphCache8m_buffer": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpenGLTextureGlyphCache": ["address"]
   }
 }

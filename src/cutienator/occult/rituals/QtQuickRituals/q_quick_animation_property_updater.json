@@ -72,6 +72,7 @@
     ],
     "ritual_set_30QQuickAnimationPropertyUpdater13fromIsDefined": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QQuickAnimationPropertyUpdater": ["address"]
   }
 }

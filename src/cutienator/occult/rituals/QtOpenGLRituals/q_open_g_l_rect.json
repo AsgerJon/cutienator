@@ -19,6 +19,7 @@
     "ritual_get_11QOpenGLRect5right": ["float", "address"],
     "ritual_set_11QOpenGLRect5right": ["nothing", "address", "float"],
     "ritual_get_11QOpenGLRect6bottom": ["float", "address"],
-    "ritual_set_11QOpenGLRect6bottom": ["nothing", "address", "float"]
+    "ritual_set_11QOpenGLRect6bottom": ["nothing", "address", "float"],
+    "ritual_meta_type_QOpenGLRect": ["address"]
   }
 }

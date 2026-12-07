@@ -241,6 +241,53 @@ else:
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QtWayland',)
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_qt_wayland__client_buffer_integration_factory',
+       'ClientBufferIntegrationFactory'):
+          'QtWayland.ClientBufferIntegrationFactory',
+      ('_qt_wayland__client_buffer_integration_plugin',
+       'ClientBufferIntegrationPlugin'):
+          'QtWayland.ClientBufferIntegrationPlugin',
+      ('_qt_wayland__hardware_layer_integration',
+       'HardwareLayerIntegration'):
+          'QtWayland.HardwareLayerIntegration',
+      ('_qt_wayland__hardware_layer_integration_factory',
+       'HardwareLayerIntegrationFactory'):
+          'QtWayland.HardwareLayerIntegrationFactory',
+      ('_qt_wayland__hardware_layer_integration_plugin',
+       'HardwareLayerIntegrationPlugin'):
+          'QtWayland.HardwareLayerIntegrationPlugin',
+      ('_qt_wayland__ivi_surface_integration',
+       'IviSurfaceIntegration'):
+          'QtWayland.IviSurfaceIntegration',
+      ('_qt_wayland__q_wayland_texture_orphanage',
+       'QWaylandTextureOrphanage'):
+          'QtWayland.QWaylandTextureOrphanage',
+      ('_qt_wayland__server_buffer',
+       'ServerBuffer'):
+          'QtWayland.ServerBuffer',
+      ('_qt_wayland__server_buffer_integration',
+       'ServerBufferIntegration'):
+          'QtWayland.ServerBufferIntegration',
+      ('_qt_wayland__server_buffer_integration_factory',
+       'ServerBufferIntegrationFactory'):
+          'QtWayland.ServerBufferIntegrationFactory',
+      ('_qt_wayland__server_buffer_integration_plugin',
+       'ServerBufferIntegrationPlugin'):
+          'QtWayland.ServerBufferIntegrationPlugin',
+      ('_qt_wayland__wl_shell_integration',
+       'WlShellIntegration'):
+          'QtWayland.WlShellIntegration',
+      ('_qt_wayland__xdg_popup_integration',
+       'XdgPopupIntegration'):
+          'QtWayland.XdgPopupIntegration',
+      ('_qt_wayland__xdg_toplevel_integration',
+       'XdgToplevelIntegration'):
+          'QtWayland.XdgToplevelIntegration',
+  }
 
 
   def __getattr__(name: str) -> Any:

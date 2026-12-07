@@ -53,6 +53,7 @@
     ],
     "ritual_set_22QGraphicsWidgetPrivate10WindowData10buttonRect": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QGraphicsWidgetPrivate_WindowData": ["address"]
   }
 }

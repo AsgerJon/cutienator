@@ -648,34 +648,35 @@ typedef void (*CuteGLWidgetCall34)(const void *, QDropEvent *, int *);
 #endif  // QT_CONFIG(draganddrop)
 typedef void (*CuteGLWidgetCall35)(const void *, QShowEvent *, int *);
 typedef void (*CuteGLWidgetCall36)(const void *, QHideEvent *, int *);
-typedef void (*CuteGLWidgetCall37)(const void *, QEvent *, int *);
-typedef void (*CuteGLWidgetCall38)(const void *, QPainter *, int *);
-typedef void * (*CuteGLWidgetCall39)(const void *, int *);
-typedef void (*CuteGLWidgetCall40)(const void *, QInputMethodEvent *, int *);
-typedef const QVariant * (*CuteGLWidgetCall41)(const void *, int, int *);
-typedef bool (*CuteGLWidgetCall42)(const void *, bool, int *);
+typedef bool (*CuteGLWidgetCall37)(const void *, const QByteArray *, void *, qintptr *, int *);
+typedef void (*CuteGLWidgetCall38)(const void *, QEvent *, int *);
+typedef void (*CuteGLWidgetCall39)(const void *, QPainter *, int *);
+typedef void * (*CuteGLWidgetCall40)(const void *, int *);
+typedef void (*CuteGLWidgetCall41)(const void *, QInputMethodEvent *, int *);
+typedef const QVariant * (*CuteGLWidgetCall42)(const void *, int, int *);
+typedef bool (*CuteGLWidgetCall43)(const void *, bool, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteGLWidgetCall43)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteGLWidgetCall44)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteGLWidgetCall44)(const void *, QTimerEvent *, int *);
+typedef void (*CuteGLWidgetCall45)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteGLWidgetCall45)(const void *, QChildEvent *, int *);
+typedef void (*CuteGLWidgetCall46)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteGLWidgetCall46)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteGLWidgetCall47)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteGLWidgetCall47)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteGLWidgetCall48)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteGLWidgetCall49)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteGLWidget : public GLWidget {
 public:
   using GLWidget::GLWidget;
-  void *taken[49] = {};
+  void *taken[50] = {};
 
   bool take(const char *key, void *call) {
 #if !defined(QT_NO_OPENGL)
@@ -858,63 +859,67 @@ public:
       taken[36] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget11changeEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget11nativeEventERK10QByteArrayPvPx")) {
       taken[37] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice11initPainterEP8QPainter")) {
+    if (!std::strcmp(key, "_ZN7QWidget11changeEventEP6QEvent")) {
       taken[38] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice13sharedPainterEv")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice11initPainterEP8QPainter")) {
       taken[39] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget16inputMethodEventEP17QInputMethodEvent")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice13sharedPainterEv")) {
       taken[40] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK7QWidget16inputMethodQueryEN2Qt16InputMethodQueryE")) {
+    if (!std::strcmp(key, "_ZN7QWidget16inputMethodEventEP17QInputMethodEvent")) {
       taken[41] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget18focusNextPrevChildEb")) {
+    if (!std::strcmp(key, "_ZNK7QWidget16inputMethodQueryEN2Qt16InputMethodQueryE")) {
       taken[42] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN7QWidget18focusNextPrevChildEb")) {
+      taken[43] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[43] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[44] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[45] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[46] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[47] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[48] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[49] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -925,10 +930,10 @@ public:
   //  void GLWidget::initializeGL()
   void initializeGL() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteGLWidgetCall0 call = reinterpret_cast<CuteGLWidgetCall0>(taken[0]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteGLWidgetCall0 cuteCall = reinterpret_cast<CuteGLWidgetCall0>(taken[0]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     GLWidget::initializeGL();
   }
@@ -938,10 +943,10 @@ public:
   //  void GLWidget::paintGL()
   void paintGL() override {
     if (taken[1]) {
-      int handled = 0;
-      CuteGLWidgetCall1 call = reinterpret_cast<CuteGLWidgetCall1>(taken[1]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteGLWidgetCall1 cuteCall = reinterpret_cast<CuteGLWidgetCall1>(taken[1]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     GLWidget::paintGL();
   }
@@ -951,10 +956,10 @@ public:
   //  void GLWidget::resizeGL(int width, int height)
   void resizeGL(int width, int height) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteGLWidgetCall2 call = reinterpret_cast<CuteGLWidgetCall2>(taken[2]);
-      call(this, width, height, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteGLWidgetCall2 cuteCall = reinterpret_cast<CuteGLWidgetCall2>(taken[2]);
+      cuteCall(this, width, height, &cuteHandled);
+      if (cuteHandled) return;
     }
     GLWidget::resizeGL(width, height);
   }
@@ -964,10 +969,10 @@ public:
   //  void GLWidget::mouseDoubleClickEvent(QMouseEvent *event)
   void mouseDoubleClickEvent(QMouseEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteGLWidgetCall3 call = reinterpret_cast<CuteGLWidgetCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteGLWidgetCall3 cuteCall = reinterpret_cast<CuteGLWidgetCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     GLWidget::mouseDoubleClickEvent(event);
   }
@@ -977,10 +982,10 @@ public:
   //  void GLWidget::mouseMoveEvent(QMouseEvent *event)
   void mouseMoveEvent(QMouseEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteGLWidgetCall4 call = reinterpret_cast<CuteGLWidgetCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteGLWidgetCall4 cuteCall = reinterpret_cast<CuteGLWidgetCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     GLWidget::mouseMoveEvent(event);
   }
@@ -990,10 +995,10 @@ public:
   //  void GLWidget::mousePressEvent(QMouseEvent *event)
   void mousePressEvent(QMouseEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteGLWidgetCall5 call = reinterpret_cast<CuteGLWidgetCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteGLWidgetCall5 cuteCall = reinterpret_cast<CuteGLWidgetCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     GLWidget::mousePressEvent(event);
   }
@@ -1003,10 +1008,10 @@ public:
   //  void GLWidget::mouseReleaseEvent(QMouseEvent *event)
   void mouseReleaseEvent(QMouseEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteGLWidgetCall6 call = reinterpret_cast<CuteGLWidgetCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteGLWidgetCall6 cuteCall = reinterpret_cast<CuteGLWidgetCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     GLWidget::mouseReleaseEvent(event);
   }
@@ -1015,10 +1020,10 @@ public:
   //  void QOpenGLWidget::paintEvent(QPaintEvent *e)
   void paintEvent(QPaintEvent *e) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteGLWidgetCall7 call = reinterpret_cast<CuteGLWidgetCall7>(taken[7]);
-      call(this, e, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteGLWidgetCall7 cuteCall = reinterpret_cast<CuteGLWidgetCall7>(taken[7]);
+      cuteCall(this, e, &cuteHandled);
+      if (cuteHandled) return;
     }
     QOpenGLWidget::paintEvent(e);
   }
@@ -1026,10 +1031,10 @@ public:
   //  void QOpenGLWidget::resizeEvent(QResizeEvent *e)
   void resizeEvent(QResizeEvent *e) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteGLWidgetCall8 call = reinterpret_cast<CuteGLWidgetCall8>(taken[8]);
-      call(this, e, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteGLWidgetCall8 cuteCall = reinterpret_cast<CuteGLWidgetCall8>(taken[8]);
+      cuteCall(this, e, &cuteHandled);
+      if (cuteHandled) return;
     }
     QOpenGLWidget::resizeEvent(e);
   }
@@ -1038,10 +1043,10 @@ public:
   //  bool QOpenGLWidget::event(QEvent *e)
   bool event(QEvent *e) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteGLWidgetCall9 call = reinterpret_cast<CuteGLWidgetCall9>(taken[9]);
-      bool given = call(this, e, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteGLWidgetCall9 cuteCall = reinterpret_cast<CuteGLWidgetCall9>(taken[9]);
+      bool cuteGiven = cuteCall(this, e, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QOpenGLWidget::event(e);
   }
@@ -1051,10 +1056,10 @@ public:
   //      const
   int metric(QPaintDevice::PaintDeviceMetric metric) const override {
     if (taken[10]) {
-      int handled = 0;
-      CuteGLWidgetCall10 call = reinterpret_cast<CuteGLWidgetCall10>(taken[10]);
-      int given = call(this, static_cast<int>(metric), &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteGLWidgetCall10 cuteCall = reinterpret_cast<CuteGLWidgetCall10>(taken[10]);
+      int cuteGiven = cuteCall(this, static_cast<int>(metric), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QOpenGLWidget::metric(metric);
   }
@@ -1062,10 +1067,10 @@ public:
   //  QPaintDevice *QOpenGLWidget::redirected(QPoint *p) const
   QPaintDevice *redirected(QPoint *p) const override {
     if (taken[11]) {
-      int handled = 0;
-      CuteGLWidgetCall11 call = reinterpret_cast<CuteGLWidgetCall11>(taken[11]);
-      void * given = call(this, p, &handled);
-      if (handled) return static_cast<QPaintDevice *>(given);
+      int cuteHandled = 0;
+      CuteGLWidgetCall11 cuteCall = reinterpret_cast<CuteGLWidgetCall11>(taken[11]);
+      void * cuteGiven = cuteCall(this, p, &cuteHandled);
+      if (cuteHandled) return static_cast<QPaintDevice *>(cuteGiven);
     }
     return QOpenGLWidget::redirected(p);
   }
@@ -1073,10 +1078,10 @@ public:
   //  QPaintEngine *QOpenGLWidget::paintEngine() const
   QPaintEngine *paintEngine() const override {
     if (taken[12]) {
-      int handled = 0;
-      CuteGLWidgetCall12 call = reinterpret_cast<CuteGLWidgetCall12>(taken[12]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPaintEngine *>(given);
+      int cuteHandled = 0;
+      CuteGLWidgetCall12 cuteCall = reinterpret_cast<CuteGLWidgetCall12>(taken[12]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPaintEngine *>(cuteGiven);
     }
     return QOpenGLWidget::paintEngine();
   }
@@ -1084,10 +1089,10 @@ public:
   //  int QWidget::devType() const
   int devType() const override {
     if (taken[13]) {
-      int handled = 0;
-      CuteGLWidgetCall13 call = reinterpret_cast<CuteGLWidgetCall13>(taken[13]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteGLWidgetCall13 cuteCall = reinterpret_cast<CuteGLWidgetCall13>(taken[13]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::devType();
   }
@@ -1095,10 +1100,10 @@ public:
   //  void QWidget::setVisible(bool visible)
   void setVisible(bool visible) override {
     if (taken[14]) {
-      int handled = 0;
-      CuteGLWidgetCall14 call = reinterpret_cast<CuteGLWidgetCall14>(taken[14]);
-      call(this, visible, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteGLWidgetCall14 cuteCall = reinterpret_cast<CuteGLWidgetCall14>(taken[14]);
+      cuteCall(this, visible, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::setVisible(visible);
   }
@@ -1106,10 +1111,10 @@ public:
   //  QSize QWidget::sizeHint() const
   QSize sizeHint() const override {
     if (taken[15]) {
-      int handled = 0;
-      CuteGLWidgetCall15 call = reinterpret_cast<CuteGLWidgetCall15>(taken[15]);
-      const QSize * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteGLWidgetCall15 cuteCall = reinterpret_cast<CuteGLWidgetCall15>(taken[15]);
+      const QSize * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QWidget::sizeHint();
   }
@@ -1117,10 +1122,10 @@ public:
   //  QSize QWidget::minimumSizeHint() const
   QSize minimumSizeHint() const override {
     if (taken[16]) {
-      int handled = 0;
-      CuteGLWidgetCall16 call = reinterpret_cast<CuteGLWidgetCall16>(taken[16]);
-      const QSize * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteGLWidgetCall16 cuteCall = reinterpret_cast<CuteGLWidgetCall16>(taken[16]);
+      const QSize * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QWidget::minimumSizeHint();
   }
@@ -1128,10 +1133,10 @@ public:
   //  int QWidget::heightForWidth(int a0) const
   int heightForWidth(int a0) const override {
     if (taken[17]) {
-      int handled = 0;
-      CuteGLWidgetCall17 call = reinterpret_cast<CuteGLWidgetCall17>(taken[17]);
-      int given = call(this, a0, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteGLWidgetCall17 cuteCall = reinterpret_cast<CuteGLWidgetCall17>(taken[17]);
+      int cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::heightForWidth(a0);
   }
@@ -1139,10 +1144,10 @@ public:
   //  bool QWidget::hasHeightForWidth() const
   bool hasHeightForWidth() const override {
     if (taken[18]) {
-      int handled = 0;
-      CuteGLWidgetCall18 call = reinterpret_cast<CuteGLWidgetCall18>(taken[18]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteGLWidgetCall18 cuteCall = reinterpret_cast<CuteGLWidgetCall18>(taken[18]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::hasHeightForWidth();
   }
@@ -1151,10 +1156,10 @@ public:
   //  void QWidget::wheelEvent(QWheelEvent *event)
   void wheelEvent(QWheelEvent *event) override {
     if (taken[19]) {
-      int handled = 0;
-      CuteGLWidgetCall19 call = reinterpret_cast<CuteGLWidgetCall19>(taken[19]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteGLWidgetCall19 cuteCall = reinterpret_cast<CuteGLWidgetCall19>(taken[19]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::wheelEvent(event);
   }
@@ -1163,10 +1168,10 @@ public:
   //  void QWidget::keyPressEvent(QKeyEvent *event)
   void keyPressEvent(QKeyEvent *event) override {
     if (taken[20]) {
-      int handled = 0;
-      CuteGLWidgetCall20 call = reinterpret_cast<CuteGLWidgetCall20>(taken[20]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteGLWidgetCall20 cuteCall = reinterpret_cast<CuteGLWidgetCall20>(taken[20]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::keyPressEvent(event);
   }
@@ -1174,10 +1179,10 @@ public:
   //  void QWidget::keyReleaseEvent(QKeyEvent *event)
   void keyReleaseEvent(QKeyEvent *event) override {
     if (taken[21]) {
-      int handled = 0;
-      CuteGLWidgetCall21 call = reinterpret_cast<CuteGLWidgetCall21>(taken[21]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteGLWidgetCall21 cuteCall = reinterpret_cast<CuteGLWidgetCall21>(taken[21]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::keyReleaseEvent(event);
   }
@@ -1185,10 +1190,10 @@ public:
   //  void QWidget::focusInEvent(QFocusEvent *event)
   void focusInEvent(QFocusEvent *event) override {
     if (taken[22]) {
-      int handled = 0;
-      CuteGLWidgetCall22 call = reinterpret_cast<CuteGLWidgetCall22>(taken[22]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteGLWidgetCall22 cuteCall = reinterpret_cast<CuteGLWidgetCall22>(taken[22]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::focusInEvent(event);
   }
@@ -1196,10 +1201,10 @@ public:
   //  void QWidget::focusOutEvent(QFocusEvent *event)
   void focusOutEvent(QFocusEvent *event) override {
     if (taken[23]) {
-      int handled = 0;
-      CuteGLWidgetCall23 call = reinterpret_cast<CuteGLWidgetCall23>(taken[23]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteGLWidgetCall23 cuteCall = reinterpret_cast<CuteGLWidgetCall23>(taken[23]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::focusOutEvent(event);
   }
@@ -1207,10 +1212,10 @@ public:
   //  void QWidget::enterEvent(QEnterEvent *event)
   void enterEvent(QEnterEvent *event) override {
     if (taken[24]) {
-      int handled = 0;
-      CuteGLWidgetCall24 call = reinterpret_cast<CuteGLWidgetCall24>(taken[24]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteGLWidgetCall24 cuteCall = reinterpret_cast<CuteGLWidgetCall24>(taken[24]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::enterEvent(event);
   }
@@ -1218,10 +1223,10 @@ public:
   //  void QWidget::leaveEvent(QEvent *event)
   void leaveEvent(QEvent *event) override {
     if (taken[25]) {
-      int handled = 0;
-      CuteGLWidgetCall25 call = reinterpret_cast<CuteGLWidgetCall25>(taken[25]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteGLWidgetCall25 cuteCall = reinterpret_cast<CuteGLWidgetCall25>(taken[25]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::leaveEvent(event);
   }
@@ -1229,10 +1234,10 @@ public:
   //  void QWidget::moveEvent(QMoveEvent *event)
   void moveEvent(QMoveEvent *event) override {
     if (taken[26]) {
-      int handled = 0;
-      CuteGLWidgetCall26 call = reinterpret_cast<CuteGLWidgetCall26>(taken[26]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteGLWidgetCall26 cuteCall = reinterpret_cast<CuteGLWidgetCall26>(taken[26]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::moveEvent(event);
   }
@@ -1240,10 +1245,10 @@ public:
   //  void QWidget::closeEvent(QCloseEvent *event)
   void closeEvent(QCloseEvent *event) override {
     if (taken[27]) {
-      int handled = 0;
-      CuteGLWidgetCall27 call = reinterpret_cast<CuteGLWidgetCall27>(taken[27]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteGLWidgetCall27 cuteCall = reinterpret_cast<CuteGLWidgetCall27>(taken[27]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::closeEvent(event);
   }
@@ -1252,10 +1257,10 @@ public:
   //  void QWidget::contextMenuEvent(QContextMenuEvent *event)
   void contextMenuEvent(QContextMenuEvent *event) override {
     if (taken[28]) {
-      int handled = 0;
-      CuteGLWidgetCall28 call = reinterpret_cast<CuteGLWidgetCall28>(taken[28]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteGLWidgetCall28 cuteCall = reinterpret_cast<CuteGLWidgetCall28>(taken[28]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::contextMenuEvent(event);
   }
@@ -1265,10 +1270,10 @@ public:
   //  void QWidget::tabletEvent(QTabletEvent *event)
   void tabletEvent(QTabletEvent *event) override {
     if (taken[29]) {
-      int handled = 0;
-      CuteGLWidgetCall29 call = reinterpret_cast<CuteGLWidgetCall29>(taken[29]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteGLWidgetCall29 cuteCall = reinterpret_cast<CuteGLWidgetCall29>(taken[29]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::tabletEvent(event);
   }
@@ -1278,10 +1283,10 @@ public:
   //  void QWidget::actionEvent(QActionEvent *event)
   void actionEvent(QActionEvent *event) override {
     if (taken[30]) {
-      int handled = 0;
-      CuteGLWidgetCall30 call = reinterpret_cast<CuteGLWidgetCall30>(taken[30]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteGLWidgetCall30 cuteCall = reinterpret_cast<CuteGLWidgetCall30>(taken[30]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::actionEvent(event);
   }
@@ -1291,10 +1296,10 @@ public:
   //  void QWidget::dragEnterEvent(QDragEnterEvent *event)
   void dragEnterEvent(QDragEnterEvent *event) override {
     if (taken[31]) {
-      int handled = 0;
-      CuteGLWidgetCall31 call = reinterpret_cast<CuteGLWidgetCall31>(taken[31]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteGLWidgetCall31 cuteCall = reinterpret_cast<CuteGLWidgetCall31>(taken[31]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::dragEnterEvent(event);
   }
@@ -1304,10 +1309,10 @@ public:
   //  void QWidget::dragMoveEvent(QDragMoveEvent *event)
   void dragMoveEvent(QDragMoveEvent *event) override {
     if (taken[32]) {
-      int handled = 0;
-      CuteGLWidgetCall32 call = reinterpret_cast<CuteGLWidgetCall32>(taken[32]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteGLWidgetCall32 cuteCall = reinterpret_cast<CuteGLWidgetCall32>(taken[32]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::dragMoveEvent(event);
   }
@@ -1317,10 +1322,10 @@ public:
   //  void QWidget::dragLeaveEvent(QDragLeaveEvent *event)
   void dragLeaveEvent(QDragLeaveEvent *event) override {
     if (taken[33]) {
-      int handled = 0;
-      CuteGLWidgetCall33 call = reinterpret_cast<CuteGLWidgetCall33>(taken[33]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteGLWidgetCall33 cuteCall = reinterpret_cast<CuteGLWidgetCall33>(taken[33]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::dragLeaveEvent(event);
   }
@@ -1330,10 +1335,10 @@ public:
   //  void QWidget::dropEvent(QDropEvent *event)
   void dropEvent(QDropEvent *event) override {
     if (taken[34]) {
-      int handled = 0;
-      CuteGLWidgetCall34 call = reinterpret_cast<CuteGLWidgetCall34>(taken[34]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteGLWidgetCall34 cuteCall = reinterpret_cast<CuteGLWidgetCall34>(taken[34]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::dropEvent(event);
   }
@@ -1342,10 +1347,10 @@ public:
   //  void QWidget::showEvent(QShowEvent *event)
   void showEvent(QShowEvent *event) override {
     if (taken[35]) {
-      int handled = 0;
-      CuteGLWidgetCall35 call = reinterpret_cast<CuteGLWidgetCall35>(taken[35]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteGLWidgetCall35 cuteCall = reinterpret_cast<CuteGLWidgetCall35>(taken[35]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::showEvent(event);
   }
@@ -1353,76 +1358,91 @@ public:
   //  void QWidget::hideEvent(QHideEvent *event)
   void hideEvent(QHideEvent *event) override {
     if (taken[36]) {
-      int handled = 0;
-      CuteGLWidgetCall36 call = reinterpret_cast<CuteGLWidgetCall36>(taken[36]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteGLWidgetCall36 cuteCall = reinterpret_cast<CuteGLWidgetCall36>(taken[36]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::hideEvent(event);
   }
 
+  //  bool QWidget::nativeEvent(const QByteArray &eventType, void *message,
+  //      qintptr *result)
+  bool nativeEvent(
+      const QByteArray &eventType,
+      void *message,
+      qintptr *result) override {
+    if (taken[37]) {
+      int cuteHandled = 0;
+      CuteGLWidgetCall37 cuteCall = reinterpret_cast<CuteGLWidgetCall37>(taken[37]);
+      bool cuteGiven = cuteCall(this, &eventType, message, result, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QWidget::nativeEvent(eventType, message, result);
+  }
+
   //  void QWidget::changeEvent(QEvent *a0)
   void changeEvent(QEvent *a0) override {
-    if (taken[37]) {
-      int handled = 0;
-      CuteGLWidgetCall37 call = reinterpret_cast<CuteGLWidgetCall37>(taken[37]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[38]) {
+      int cuteHandled = 0;
+      CuteGLWidgetCall38 cuteCall = reinterpret_cast<CuteGLWidgetCall38>(taken[38]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::changeEvent(a0);
   }
 
   //  void QWidget::initPainter(QPainter *painter) const
   void initPainter(QPainter *painter) const override {
-    if (taken[38]) {
-      int handled = 0;
-      CuteGLWidgetCall38 call = reinterpret_cast<CuteGLWidgetCall38>(taken[38]);
-      call(this, painter, &handled);
-      if (handled) return;
+    if (taken[39]) {
+      int cuteHandled = 0;
+      CuteGLWidgetCall39 cuteCall = reinterpret_cast<CuteGLWidgetCall39>(taken[39]);
+      cuteCall(this, painter, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::initPainter(painter);
   }
 
   //  QPainter *QWidget::sharedPainter() const
   QPainter *sharedPainter() const override {
-    if (taken[39]) {
-      int handled = 0;
-      CuteGLWidgetCall39 call = reinterpret_cast<CuteGLWidgetCall39>(taken[39]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPainter *>(given);
+    if (taken[40]) {
+      int cuteHandled = 0;
+      CuteGLWidgetCall40 cuteCall = reinterpret_cast<CuteGLWidgetCall40>(taken[40]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPainter *>(cuteGiven);
     }
     return QWidget::sharedPainter();
   }
 
   //  void QWidget::inputMethodEvent(QInputMethodEvent *a0)
   void inputMethodEvent(QInputMethodEvent *a0) override {
-    if (taken[40]) {
-      int handled = 0;
-      CuteGLWidgetCall40 call = reinterpret_cast<CuteGLWidgetCall40>(taken[40]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[41]) {
+      int cuteHandled = 0;
+      CuteGLWidgetCall41 cuteCall = reinterpret_cast<CuteGLWidgetCall41>(taken[41]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::inputMethodEvent(a0);
   }
 
   //  QVariant QWidget::inputMethodQuery(Qt::InputMethodQuery a0) const
   QVariant inputMethodQuery(Qt::InputMethodQuery a0) const override {
-    if (taken[41]) {
-      int handled = 0;
-      CuteGLWidgetCall41 call = reinterpret_cast<CuteGLWidgetCall41>(taken[41]);
-      const QVariant * given = call(this, static_cast<int>(a0), &handled);
-      if (handled && given) return *given;
+    if (taken[42]) {
+      int cuteHandled = 0;
+      CuteGLWidgetCall42 cuteCall = reinterpret_cast<CuteGLWidgetCall42>(taken[42]);
+      const QVariant * cuteGiven = cuteCall(this, static_cast<int>(a0), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QWidget::inputMethodQuery(a0);
   }
 
   //  bool QWidget::focusNextPrevChild(bool next)
   bool focusNextPrevChild(bool next) override {
-    if (taken[42]) {
-      int handled = 0;
-      CuteGLWidgetCall42 call = reinterpret_cast<CuteGLWidgetCall42>(taken[42]);
-      bool given = call(this, next, &handled);
-      if (handled) return given;
+    if (taken[43]) {
+      int cuteHandled = 0;
+      CuteGLWidgetCall43 cuteCall = reinterpret_cast<CuteGLWidgetCall43>(taken[43]);
+      bool cuteGiven = cuteCall(this, next, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::focusNextPrevChild(next);
   }
@@ -1430,11 +1450,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[43]) {
-      int handled = 0;
-      CuteGLWidgetCall43 call = reinterpret_cast<CuteGLWidgetCall43>(taken[43]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[44]) {
+      int cuteHandled = 0;
+      CuteGLWidgetCall44 cuteCall = reinterpret_cast<CuteGLWidgetCall44>(taken[44]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -1443,11 +1463,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[44]) {
-      int handled = 0;
-      CuteGLWidgetCall44 call = reinterpret_cast<CuteGLWidgetCall44>(taken[44]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[45]) {
+      int cuteHandled = 0;
+      CuteGLWidgetCall45 cuteCall = reinterpret_cast<CuteGLWidgetCall45>(taken[45]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -1456,11 +1476,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[45]) {
-      int handled = 0;
-      CuteGLWidgetCall45 call = reinterpret_cast<CuteGLWidgetCall45>(taken[45]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[46]) {
+      int cuteHandled = 0;
+      CuteGLWidgetCall46 cuteCall = reinterpret_cast<CuteGLWidgetCall46>(taken[46]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -1469,11 +1489,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[46]) {
-      int handled = 0;
-      CuteGLWidgetCall46 call = reinterpret_cast<CuteGLWidgetCall46>(taken[46]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[47]) {
+      int cuteHandled = 0;
+      CuteGLWidgetCall47 cuteCall = reinterpret_cast<CuteGLWidgetCall47>(taken[47]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -1482,11 +1502,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[47]) {
-      int handled = 0;
-      CuteGLWidgetCall47 call = reinterpret_cast<CuteGLWidgetCall47>(taken[47]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[48]) {
+      int cuteHandled = 0;
+      CuteGLWidgetCall48 cuteCall = reinterpret_cast<CuteGLWidgetCall48>(taken[48]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -1495,11 +1515,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[48]) {
-      int handled = 0;
-      CuteGLWidgetCall48 call = reinterpret_cast<CuteGLWidgetCall48>(taken[48]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[49]) {
+      int cuteHandled = 0;
+      CuteGLWidgetCall49 cuteCall = reinterpret_cast<CuteGLWidgetCall49>(taken[49]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }

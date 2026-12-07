@@ -25,6 +25,7 @@
     "ritual_ZN27QDomDocumentFragmentPrivateC1ERKS_": ["address", "address"],
     "ritual_own_ZN27QDomDocumentFragmentPrivate9cloneNodeEb": [
       "address", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QDomDocumentFragmentPrivate": ["address"]
   }
 }

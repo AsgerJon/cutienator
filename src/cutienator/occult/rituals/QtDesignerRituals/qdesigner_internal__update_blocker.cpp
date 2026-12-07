@@ -49,3 +49,16 @@ bool ritual_get_18qdesigner_internal13UpdateBlocker9m_enabled(
     qdesigner_internal::UpdateBlocker *self) {
   return self->m_enabled;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of qdesigner_internal::UpdateBlocker, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_qdesigner_internal_UpdateBlocker() {
+  return new QMetaType(QMetaType::fromType<qdesigner_internal::UpdateBlocker>());
+}

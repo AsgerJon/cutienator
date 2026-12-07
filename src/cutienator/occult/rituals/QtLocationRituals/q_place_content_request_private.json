@@ -31,6 +31,7 @@
     "ritual_get_27QPlaceContentRequestPrivate5limit": ["int", "address"],
     "ritual_set_27QPlaceContentRequestPrivate5limit": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QPlaceContentRequestPrivate": ["address"]
   }
 }

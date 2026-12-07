@@ -23,6 +23,7 @@
     "ritual_get_20RadialGradientValues8extended": ["bool", "address"],
     "ritual_set_20RadialGradientValues8extended": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_RadialGradientValues": ["address"]
   }
 }

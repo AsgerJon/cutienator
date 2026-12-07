@@ -514,10 +514,15 @@ class QRasterPlatformPixmap(QPlatformPixmap):
     #  bool QRasterPlatformPixmap::fromData(const uchar *buffer, uint len,
     #      const char *format, Qt::ImageConversionFlags flags)
     buffer = self._memoryOf(buffer, ctypes.c_ubyte, False)
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZN21QRasterPlatformPixmap8fromDataEPKhjPKc6QFlagsIN2Qt19Ima'
-        'geConversionFlagEE',
-        buffer[0], len, self._bytesOf(format), flags.value,
+        'geConversionFlagEE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN21QRasterPlatformPixmap8fromDataEPKhjPKc6QFlagsIN2Q'
+          't19ImageConversionFlagEE')
+    return self.uglySide.call(
+        ritual, buffer[0], len, self._bytesOf(format), flags.value,
     )
 
   @overload(QImage, Qt.ImageConversionFlags)

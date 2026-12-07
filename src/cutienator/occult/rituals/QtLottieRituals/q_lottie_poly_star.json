@@ -60,6 +60,7 @@
     ],
     "ritual_own_ZNK15QLottiePolyStar6renderER15QLottieRenderer": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QLottiePolyStar": ["address"]
   }
 }

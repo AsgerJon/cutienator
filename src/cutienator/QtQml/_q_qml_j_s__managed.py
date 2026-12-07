@@ -14,18 +14,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
-
-from ..cute import CuteMixin, MetaCute, WAIT
-from ..occult import Rituals
-from . import QQmlJS
+from ..cute import CuteMixin, MetaCute
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
+  from typing import Never
 
 
 class Managed(CuteMixin, metaclass=MetaCute):
@@ -36,14 +28,12 @@ class Managed(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QQmlJS::Managed yet. It can be made from Python, in 1
-  way; see '__init__'.
+  No function of Qt's QQmlJS::Managed yet. None can be made from Python: one
+  comes out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QQmlJS::Managed::~Managed()': the destructor: Python never removes
-    a C++ QQmlJS::Managed.
   - Qt's 'void *QQmlJS::Managed::operator new(size_t size, MemoryPool
     *pool)': an operator Python has no name for.
   - Qt's 'void QQmlJS::Managed::operator delete(void *a0)': an operator
@@ -54,7 +44,9 @@ class Managed(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  2 of the 7 functions Qt declares: 2 forbidden.
+  4 of the 7 functions Qt declares: 2 forbidden; 2 the compiler refuses code
+  it writes itself for the class, where the file stands, and names no line of
+  the ritual.
 
   What to expect
   --------------
@@ -67,6 +59,9 @@ class Managed(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQmlJS::Managed.
+  - Each name of Qt's QQmlJS::Managed that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -80,12 +75,6 @@ class Managed(CuteMixin, metaclass=MetaCute):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlJS::Managed'
-
-  #  What C++ makes a QQmlJS::Managed of, unasked, where a QQmlJS::Managed is
-  #  taken: the one argument of each constructor Qt does not declare
-  #  'explicit'. A call given one of these where a QQmlJS::Managed is taken
-  #  makes one of it; see 'CuteSpace'.
-  __implicit_from__ = ('QQmlJS.MemoryPool',)
 
   #  Fallback Variables
 
@@ -115,26 +104,18 @@ class Managed(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(WAIT['QQmlJS.MemoryPool'])
-  @overload(NoneType)
-  def __init__(self, pool: Optional[QQmlJS.MemoryPool]) -> None:
+  @staticmethod
+  def __init__(*__, **_) -> Never:
     """
-    Notes what was given, for Qt's 'QQmlJS::Managed::Managed()', which is
-    called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qqmljs-managed.html#Managed
-
-    Parameters
-    ----------
-
-    pool : Optional[QQmlJS.MemoryPool]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    Qt's 'QQmlJS::Managed::Managed()': the compiler refuses code it writes
+    itself for the class, where the file stands, and names no line of the
+    ritual: no matching function for call to 'operator new'.
     """
-    #  QQmlJS::Managed::Managed()
-    self._noteCreation(Managed, lambda: Rituals.callFrom(
-        'QtQml', 'ritual_ZN6QQmlJS7ManagedC1Ev', self._addressOf(pool),
-    ))
+    raise NotImplementedError(
+        "'QQmlJS.Managed.__init__' has no cute function yet. Qt's "
+        "'QQmlJS::Managed::Managed()': the compiler refuses code it writes "
+        "itself for the class, where the file stands, and names no line of "
+        "the ritual: no matching function for call to 'operator new'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

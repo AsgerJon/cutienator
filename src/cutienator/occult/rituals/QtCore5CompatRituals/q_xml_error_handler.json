@@ -16,6 +16,7 @@
     ],
     "ritual_ZNK16QXmlErrorHandler11errorStringEv": ["text", "address"],
     "ritual_take_QXmlErrorHandler": ["bool", "address", "chars", "address"],
-    "ritual_ZN16QXmlErrorHandlerC1Ev": ["address"]
+    "ritual_ZN16QXmlErrorHandlerC1Ev": ["address"],
+    "ritual_meta_type_QXmlErrorHandler": ["address"]
   }
 }

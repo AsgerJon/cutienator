@@ -28,6 +28,9 @@
     "ritual_get_15QKeyCombination11combination": ["int", "address"],
     "ritual_set_15QKeyCombination11combination": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QKeyCombination": ["address"],
+    "ritual_list_meta_type_QKeyCombination": ["address"],
+    "ritual_list_meta_sequence_QKeyCombination": ["address"]
   }
 }

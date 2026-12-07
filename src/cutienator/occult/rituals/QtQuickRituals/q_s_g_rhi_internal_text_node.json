@@ -10,6 +10,7 @@
     ],
     "ritual_take_QSGRhiInternalTextNode": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_meta_type_QSGRhiInternalTextNode": ["address"]
   }
 }

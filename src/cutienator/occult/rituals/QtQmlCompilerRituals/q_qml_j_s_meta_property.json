@@ -226,6 +226,11 @@
       "nothing", "address", "int"
     ],
     "ritual_get_18QQmlJSMetaProperty7m_index": ["int", "address"],
-    "ritual_set_18QQmlJSMetaProperty7m_index": ["nothing", "address", "int"]
+    "ritual_set_18QQmlJSMetaProperty7m_index": ["nothing", "address", "int"],
+    "ritual_meta_type_QQmlJSMetaProperty": ["address"],
+    "ritual_map_meta_type_QHash_QString_QQmlJSMetaProperty": ["address"],
+    "ritual_map_meta_association_QHash_QString_QQmlJSMetaProperty": [
+      "address"
+    ]
   }
 }

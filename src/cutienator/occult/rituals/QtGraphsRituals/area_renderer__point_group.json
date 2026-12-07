@@ -41,6 +41,7 @@
     "ritual_set_12AreaRenderer10PointGroup5hover": [
       "nothing", "address", "bool"
     ],
-    "ritual_ZN12AreaRenderer10PointGroupD1Ev": ["nothing", "address"]
+    "ritual_ZN12AreaRenderer10PointGroupD1Ev": ["nothing", "address"],
+    "ritual_meta_type_AreaRenderer_PointGroup": ["address"]
   }
 }

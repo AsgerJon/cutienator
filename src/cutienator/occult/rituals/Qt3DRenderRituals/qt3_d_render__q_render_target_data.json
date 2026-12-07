@@ -15,6 +15,7 @@
     ],
     "ritual_set_10Qt3DRender17QRenderTargetData9outputIds": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_QRenderTargetData": ["address"]
   }
 }

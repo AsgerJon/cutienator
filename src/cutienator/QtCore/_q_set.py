@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -156,8 +156,9 @@ class QSet(CuteMixin, metaclass=MetaCute):
   def _findKey(element: Any) -> Optional[str]:
     """Gives the name a specialization of a set is kept under, by what it
     holds, as 'QList._findKey' gives it for a list."""
-    if isinstance(element, WAIT):
-      return element.getWaitingName()
+    waited = MetaCute.findPlaceholderName(element)
+    if waited is not None:
+      return waited
     if not isinstance(element, type):
       return None
     qtClass = element.__dict__.get('__qt_class__', None)
@@ -241,8 +242,8 @@ class QSet(CuteMixin, metaclass=MetaCute):
     element : Any
       What the sets hold: a cute class or enum, 'str' for text, 'int' or
       'float' for Qt's 'int' or 'qreal', or the name Qt writes any other
-      number by, as 'quint32'. Or a 'WAIT' for a class that is not
-      brought in yet.
+      number by, as 'quint32'. Or the placeholder a 'WAIT' gives for a
+      class that is not brought in yet.
 
     Raises
     ------
@@ -263,7 +264,7 @@ class QSet(CuteMixin, metaclass=MetaCute):
       return cls._getNumberSpecialization(cls.__number_names__[element])
     if isinstance(element, type) and element in cls.__python_numbers__:
       return cls._getNumberSpecialization(cls.__python_numbers__[element])
-    late = isinstance(element, WAIT)
+    late = MetaCute.findPlaceholderName(element) is not None
     name = cls._findKey(element)
     if name is None:
       raise TypeError(infoSpec % (element,))

@@ -13,6 +13,7 @@
       "nothing", "address"
     ],
     "ritual_ZN23QQuickDialogImplFactoryC1Ev": ["address"],
-    "ritual_ZN23QQuickDialogImplFactoryC1ERKS_": ["address", "address"]
+    "ritual_ZN23QQuickDialogImplFactoryC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QQuickDialogImplFactory": ["address"]
   }
 }

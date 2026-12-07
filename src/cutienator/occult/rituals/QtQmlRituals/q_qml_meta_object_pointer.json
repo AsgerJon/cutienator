@@ -18,6 +18,7 @@
       "address", "address"
     ],
     "ritual_ZNK21QQmlMetaObjectPointer8isSharedEv": ["bool", "address"],
-    "ritual_ZNK21QQmlMetaObjectPointer6isNullEv": ["bool", "address"]
+    "ritual_ZNK21QQmlMetaObjectPointer6isNullEv": ["bool", "address"],
+    "ritual_meta_type_QQmlMetaObjectPointer": ["address"]
   }
 }

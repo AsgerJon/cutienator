@@ -36,6 +36,7 @@
     "ritual_get_14QTextTableCell5table": ["address", "address"],
     "ritual_set_14QTextTableCell5table": ["nothing", "address", "address"],
     "ritual_get_14QTextTableCell8fragment": ["int", "address"],
-    "ritual_set_14QTextTableCell8fragment": ["nothing", "address", "int"]
+    "ritual_set_14QTextTableCell8fragment": ["nothing", "address", "int"],
+    "ritual_meta_type_QTextTableCell": ["address"]
   }
 }

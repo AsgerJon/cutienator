@@ -2485,3 +2485,29 @@ QQmlRefPointer<QQuickCanvasPixmap> *ritual_ZN15QQuickContext2D12createPixmapERK4
 
 #endif  // QT_CONFIG(quick_canvas)
 #endif  // QT_CONFIG(quick_canvas)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(quick_canvas)
+#if QT_CONFIG(quick_canvas)
+
+//  the QMetaType of QList<QQuickContext2D::PaintCommand>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QQuickContext2D__PaintCommand() {
+  return new QMetaType(QMetaType::fromType<QList<QQuickContext2D::PaintCommand>>());
+}
+
+//  the QMetaSequence of QList<QQuickContext2D::PaintCommand>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QQuickContext2D__PaintCommand() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QQuickContext2D::PaintCommand>>());
+}
+
+#endif  // QT_CONFIG(quick_canvas)
+#endif  // QT_CONFIG(quick_canvas)

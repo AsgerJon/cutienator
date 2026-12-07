@@ -9,6 +9,7 @@
       "address", "unsigned short", "unsigned short", "unsigned short",
       "unsigned short", "unsigned short"
     ],
-    "ritual_ZN6QColor2CTD1Ev": ["nothing", "address"]
+    "ritual_ZN6QColor2CTD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QColor_CT": ["address"]
   }
 }

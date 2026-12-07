@@ -12,6 +12,8 @@
       "nothing", "address"
     ],
     "ritual_cast_QScreenPrivate_QScreenData": ["address", "address"],
-    "ritual_ZN14QScreenPrivateC1Ev": ["address"]
+    "ritual_ZN14QScreenPrivateC1Ev": ["address"],
+    "ritual_take_QScreenPrivate": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QScreenPrivate": ["address"]
   }
 }

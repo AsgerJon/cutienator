@@ -61,6 +61,7 @@
     ],
     "ritual_ZneRK29QOpcUaHistoryReadEventRequestS1_": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpcUaHistoryReadEventRequest": ["address"]
   }
 }

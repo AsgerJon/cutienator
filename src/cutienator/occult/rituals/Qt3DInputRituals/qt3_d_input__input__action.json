@@ -32,6 +32,7 @@
     ],
     "ritual_set_9Qt3DInput5Input6Action17m_actionTriggered": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_Qt3DInput_Input_Action": ["address"]
   }
 }

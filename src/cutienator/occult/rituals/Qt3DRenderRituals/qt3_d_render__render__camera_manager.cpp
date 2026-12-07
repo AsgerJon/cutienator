@@ -12,3 +12,16 @@ extern "C" Q_DECL_EXPORT
 Qt3DRender::Render::CameraManager *ritual_ZN10Qt3DRender6Render13CameraManagerC1Ev() {
   return new Qt3DRender::Render::CameraManager();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of Qt3DRender::Render::CameraManager, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_Qt3DRender_Render_CameraManager() {
+  return new QMetaType(QMetaType::fromType<Qt3DRender::Render::CameraManager>());
+}

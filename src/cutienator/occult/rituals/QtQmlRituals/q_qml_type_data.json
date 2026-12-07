@@ -102,6 +102,7 @@
     "ritual_get_12QQmlTypeData12m_namespaces": ["address", "address"],
     "ritual_set_12QQmlTypeData12m_namespaces": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlTypeData": ["address"]
   }
 }

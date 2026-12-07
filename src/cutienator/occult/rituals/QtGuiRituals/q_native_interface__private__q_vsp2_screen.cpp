@@ -31,10 +31,13 @@ typedef void (*CuteQNativeInterface_Private_QVsp2ScreenCall3)(const void *, int,
 #if QT_CONFIG(vsp2) || defined(Q_QDOC)
 typedef bool (*CuteQNativeInterface_Private_QVsp2ScreenCall4)(const void *, int, int *);
 #endif  // QT_CONFIG(vsp2) || defined(Q_QDOC)
+#if QT_CONFIG(vsp2) || defined(Q_QDOC)
+typedef void (*CuteQNativeInterface_Private_QVsp2ScreenCall5)(const void *, void *, int *);
+#endif  // QT_CONFIG(vsp2) || defined(Q_QDOC)
 class CuteQNativeInterface_Private_QVsp2Screen : public QNativeInterface::Private::QVsp2Screen {
 public:
   using QNativeInterface::Private::QVsp2Screen::QVsp2Screen;
-  void *taken[5] = {};
+  void *taken[6] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(vsp2) || defined(Q_QDOC)
@@ -67,6 +70,12 @@ public:
       return true;
     }
 #endif  // QT_CONFIG(vsp2) || defined(Q_QDOC)
+#if QT_CONFIG(vsp2) || defined(Q_QDOC)
+    if (!std::strcmp(key, "_ZN16QNativeInterface7Private11QVsp2Screen16addBlendListenerEPFvvE")) {
+      taken[5] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(vsp2) || defined(Q_QDOC)
     return false;
   }
 
@@ -81,12 +90,12 @@ public:
       uint drmPixelFormat,
       uint bytesPerLine) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQNativeInterface_Private_QVsp2ScreenCall0 call = reinterpret_cast<CuteQNativeInterface_Private_QVsp2ScreenCall0>(taken[0]);
-      int given = call(this, dmabufFd, &size, &position, drmPixelFormat, bytesPerLine, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQNativeInterface_Private_QVsp2ScreenCall0 cuteCall = reinterpret_cast<CuteQNativeInterface_Private_QVsp2ScreenCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, dmabufFd, &size, &position, drmPixelFormat, bytesPerLine, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 #endif  // QT_CONFIG(vsp2) || defined(Q_QDOC)
 
@@ -95,10 +104,10 @@ public:
   //      int dmabufFd)
   void setLayerBuffer(int id, int dmabufFd) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQNativeInterface_Private_QVsp2ScreenCall1 call = reinterpret_cast<CuteQNativeInterface_Private_QVsp2ScreenCall1>(taken[1]);
-      call(this, id, dmabufFd, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQNativeInterface_Private_QVsp2ScreenCall1 cuteCall = reinterpret_cast<CuteQNativeInterface_Private_QVsp2ScreenCall1>(taken[1]);
+      cuteCall(this, id, dmabufFd, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 #endif  // QT_CONFIG(vsp2) || defined(Q_QDOC)
@@ -108,10 +117,10 @@ public:
   //      const QPoint &position)
   void setLayerPosition(int id, const QPoint &position) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQNativeInterface_Private_QVsp2ScreenCall2 call = reinterpret_cast<CuteQNativeInterface_Private_QVsp2ScreenCall2>(taken[2]);
-      call(this, id, &position, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQNativeInterface_Private_QVsp2ScreenCall2 cuteCall = reinterpret_cast<CuteQNativeInterface_Private_QVsp2ScreenCall2>(taken[2]);
+      cuteCall(this, id, &position, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 #endif  // QT_CONFIG(vsp2) || defined(Q_QDOC)
@@ -121,10 +130,10 @@ public:
   //      qreal alpha)
   void setLayerAlpha(int id, qreal alpha) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQNativeInterface_Private_QVsp2ScreenCall3 call = reinterpret_cast<CuteQNativeInterface_Private_QVsp2ScreenCall3>(taken[3]);
-      call(this, id, alpha, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQNativeInterface_Private_QVsp2ScreenCall3 cuteCall = reinterpret_cast<CuteQNativeInterface_Private_QVsp2ScreenCall3>(taken[3]);
+      cuteCall(this, id, alpha, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 #endif  // QT_CONFIG(vsp2) || defined(Q_QDOC)
@@ -133,12 +142,25 @@ public:
   //  bool QNativeInterface::Private::QVsp2Screen::removeLayer(int id)
   bool removeLayer(int id) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQNativeInterface_Private_QVsp2ScreenCall4 call = reinterpret_cast<CuteQNativeInterface_Private_QVsp2ScreenCall4>(taken[4]);
-      bool given = call(this, id, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQNativeInterface_Private_QVsp2ScreenCall4 cuteCall = reinterpret_cast<CuteQNativeInterface_Private_QVsp2ScreenCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, id, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
+  }
+#endif  // QT_CONFIG(vsp2) || defined(Q_QDOC)
+
+#if QT_CONFIG(vsp2) || defined(Q_QDOC)
+  //  void QNativeInterface::Private::QVsp2Screen::addBlendListener(void
+  //      (*)() callback)
+  void addBlendListener(void (*callback)()) override {
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQNativeInterface_Private_QVsp2ScreenCall5 cuteCall = reinterpret_cast<CuteQNativeInterface_Private_QVsp2ScreenCall5>(taken[5]);
+      cuteCall(this, reinterpret_cast<void *>(callback), &cuteHandled);
+      if (cuteHandled) return;
+    }
   }
 #endif  // QT_CONFIG(vsp2) || defined(Q_QDOC)
 };
@@ -224,6 +246,29 @@ bool ritual_take_QNativeInterface_Private_QVsp2Screen(
     const char *key,
     void *call) {
   return static_cast<CuteQNativeInterface_Private_QVsp2Screen *>(self)->take(key, call);
+}
+
+#endif  // QT_CONFIG(vsp2) || defined(Q_QDOC)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(vsp2) || defined(Q_QDOC)
+
+//  QNativeInterface::Private::QVsp2Screen::QVsp2Screen()
+extern "C" Q_DECL_EXPORT
+QNativeInterface::Private::QVsp2Screen *ritual_ZN16QNativeInterface7Private11QVsp2ScreenC1Ev() {
+  return new CuteQNativeInterface_Private_QVsp2Screen();
+}
+
+//  the QMetaType of QNativeInterface::Private::QVsp2Screen, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QNativeInterface_Private_QVsp2Screen() {
+  return new QMetaType(QMetaType::fromType<QNativeInterface::Private::QVsp2Screen>());
 }
 
 #endif  // QT_CONFIG(vsp2) || defined(Q_QDOC)

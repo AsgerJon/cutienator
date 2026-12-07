@@ -214,6 +214,7 @@
     "ritual_ZN21QOpenGLTexturePrivate6createEv": ["bool", "address"],
     "ritual_ZN21QOpenGLTexturePrivate17setCompressedDataEiiiN14QOpenGLTexture11CubeMapFaceEiPKvPK27QOpenGLPixelTransferOptions": [
       "nothing", "address", "int", "int", "int", "int", "int", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpenGLTexturePrivate": ["address"]
   }
 }

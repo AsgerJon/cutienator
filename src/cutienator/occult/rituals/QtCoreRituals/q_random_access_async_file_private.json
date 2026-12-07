@@ -54,6 +54,10 @@
     ],
     "ritual_ZNK29QRandomAccessAsyncFilePrivate10checkValidEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_take_QRandomAccessAsyncFilePrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QRandomAccessAsyncFilePrivate": ["address"]
   }
 }

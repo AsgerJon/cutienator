@@ -9,6 +9,7 @@
     "ritual_get_21QQmlMetaTypeInterface4name": ["address", "address"],
     "ritual_set_21QQmlMetaTypeInterface4name": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlMetaTypeInterface": ["address"]
   }
 }

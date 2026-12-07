@@ -78,3 +78,16 @@ void ritual_set_11QQmlPrivate13CachedQmlUnit24validateLookupSignatures(
     void *value) {
   self->validateLookupSignatures = reinterpret_cast<QV4::CompiledData::LookupValidationFn>(value);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QQmlPrivate::CachedQmlUnit, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlPrivate_CachedQmlUnit() {
+  return new QMetaType(QMetaType::fromType<QQmlPrivate::CachedQmlUnit>());
+}

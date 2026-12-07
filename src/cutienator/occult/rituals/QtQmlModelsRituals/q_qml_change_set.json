@@ -56,6 +56,8 @@
     "ritual_get_13QQmlChangeSet9m_changes": ["address", "address"],
     "ritual_set_13QQmlChangeSet9m_changes": ["nothing", "address", "address"],
     "ritual_get_13QQmlChangeSet12m_difference": ["int", "address"],
-    "ritual_set_13QQmlChangeSet12m_difference": ["nothing", "address", "int"]
+    "ritual_set_13QQmlChangeSet12m_difference": ["nothing", "address", "int"],
+    "ritual_meta_type_QQmlChangeSet": ["address"],
+    "ritual_method_list_QQmlChangeSet": ["address"]
   }
 }

@@ -56,6 +56,7 @@
     ],
     "ritual_take_QDesignerPropertySheetExtension": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_meta_type_QDesignerPropertySheetExtension": ["address"]
   }
 }

@@ -77,6 +77,9 @@ class QPpmHandler(QImageIOHandler):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QPpmHandler.
+  - Qt's QPpmHandler has static functions beside functions of the object at
+    'canRead'. Through an object, as in C++, a call only a static function
+    takes is handed to it, through the class.
   """
 
   #  The enums Qt writes inside QPpmHandler, each a class in here as in C++,
@@ -227,6 +230,21 @@ class QPpmHandler(QImageIOHandler):
         'QtGui', 'ritual_ZN11QPpmHandler7canReadEP9QIODeviceP10QByteArray',
         CuteMixin._addressOf(device), CuteMixin._addressOf(subType),
     )
+
+  @overload(QIODevice)
+  @overload(NoneType)
+  @overload(QIODevice, QByteArray)
+  @overload(QIODevice, NoneType)
+  @overload(NoneType, QByteArray)
+  @overload(NoneType, NoneType)
+  def canRead(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QPpmHandler.canRead(...)', which
+    calls Qt's 'static bool QPpmHandler::canRead(QIODevice *device,
+    QByteArray *subType)'.
+    """
+    return QPpmHandler.canRead(*args, **kwargs)
 
   @overload(QImageIOHandler.ImageOption)
   def option(self, option: QImageIOHandler.ImageOption) -> QVariant:

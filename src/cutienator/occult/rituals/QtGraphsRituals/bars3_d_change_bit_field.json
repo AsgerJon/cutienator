@@ -56,6 +56,7 @@
     "ritual_get_20Bars3DChangeBitField12floorChanged": ["bool", "address"],
     "ritual_set_20Bars3DChangeBitField12floorChanged": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_Bars3DChangeBitField": ["address"]
   }
 }

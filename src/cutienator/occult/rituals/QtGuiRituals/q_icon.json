@@ -85,6 +85,8 @@
     "ritual_ZrsR11QDataStreamR5QIcon": ["address", "address", "address"],
     "ritual_ZN5QIcon8data_ptrEv": ["address", "address"],
     "ritual_get_5QIcon1d": ["address", "address"],
-    "ritual_set_5QIcon1d": ["nothing", "address", "address"]
+    "ritual_set_5QIcon1d": ["nothing", "address", "address"],
+    "ritual_meta_type_QIcon": ["address"],
+    "ritual_method_list_QIcon": ["address"]
   }
 }

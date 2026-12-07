@@ -13,6 +13,10 @@
     ],
     "ritual_set_38QScxmlStaticScxmlServiceFactoryPrivate10metaObject": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QScxmlStaticScxmlServiceFactoryPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QScxmlStaticScxmlServiceFactoryPrivate": ["address"]
   }
 }

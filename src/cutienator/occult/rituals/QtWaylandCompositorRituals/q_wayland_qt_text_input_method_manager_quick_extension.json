@@ -46,6 +46,12 @@
     ],
     "ritual_set_46QWaylandQtTextInputMethodManagerQuickExtension9m_objects": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QWaylandQtTextInputMethodManagerQuickExtension": [
+      "address"
+    ],
+    "ritual_method_list_QWaylandQtTextInputMethodManagerQuickExtension": [
+      "address"
     ]
   }
 }

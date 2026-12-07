@@ -102,14 +102,13 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
   'shaderDescVariableFormatToVertexInputFormat',
   'byteSizePerVertexForVertexInputFormat', 'shaderResourceBindingData',
   'sortedBindingLessThan', 'clampedSubResourceUploadSize',
-  'clampedSubResourceUploadSizeForSourceData', 'runCleanup'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back. The data members of Qt's QRhiImplementation that Python can read are
-  attributes, 13 in all: 'q', 'debugMarkers', 'currentFrameSlot', 'inFrame',
-  'requestedRhiAdapter', 'implType', 'implThread', 'resUpdPoolMap',
-  'lastResUpdIdx', 'resources', 'pendingDeleteResources',
-  'pipelineCreationTimer', 'accumulatedPipelineCreationTime'; see the section
-  'NAMESPACE'.
+  'clampedSubResourceUploadSizeForSourceData', 'runCleanup'. It can be made
+  from Python, in 1 way; see '__init__'. The data members of Qt's
+  QRhiImplementation that Python can read are attributes, 13 in all: 'q',
+  'debugMarkers', 'currentFrameSlot', 'inFrame', 'requestedRhiAdapter',
+  'implType', 'implThread', 'resUpdPoolMap', 'lastResUpdIdx', 'resources',
+  'pendingDeleteResources', 'pipelineCreationTimer',
+  'accumulatedPipelineCreationTime'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -138,11 +137,9 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 94 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the Cute++ class does not fill in every function it leaves
-  open; 1 leans on 'QRhiMetal; 1 leans on 'QRHI_LOG_INFO()', which Qt's
-  source does not mark for use from outside Qt and has no code for that could
-  be taken.
+  2 of the 94 functions Qt declares: 1 leans on 'QRhiMetal; 1 leans on
+  'QRHI_LOG_INFO()', which Qt's source does not mark for use from outside Qt
+  and has no code for that could be taken.
 
   What to expect
   --------------
@@ -156,9 +153,15 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QRhiImplementation.
   - Each name of Qt's QRhiImplementation that has no cute function yet,
-    '__init__', 'addCleanupCallback', 'beginFrame', 'beginOffscreenFrame',
+    'addCleanupCallback', 'beginFrame', 'beginOffscreenFrame',
     'effectiveSampleCount', 'newInstance', holds a function that raises
     'NotImplementedError', and its docstring says why.
+  - A class of a program built on QRhiImplementation writes a function of
+    '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -258,16 +261,6 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
           'QRhi::FrameOpResult '
           'QRhiImplementation::beginOffscreenFrame(QRhiCommandBuffer **, '
           'QRhi::BeginFrameFlags)',
-      ),
-      'setShaderResources': (
-          'void QRhiImplementation::setShaderResources(QRhiCommandBuffer '
-          '*, QRhiShaderResourceBindings *, int, const '
-          'QRhiCommandBuffer::DynamicOffset *)',
-      ),
-      'setVertexInput': (
-          'void QRhiImplementation::setVertexInput(QRhiCommandBuffer *, '
-          'int, int, const QRhiCommandBuffer::VertexInput *, QRhiBuffer *, '
-          'quint32, QRhiCommandBuffer::IndexFormat)',
       ),
   }
 
@@ -450,6 +443,31 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
            (
                ('address', 'address', 'QtGui:QRhiCommandBuffer'),
                ('address', 'address', 'QtGui:QRhiGraphicsPipeline'),
+           )),
+      ),
+      'setShaderResources': (
+          ('_ZN18QRhiImplementation18setShaderResourcesEP17QRhiCommandBuffe'
+           'rP26QRhiShaderResourceBindingsiPKSt4pairIijE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtGui:QRhiCommandBuffer'),
+               ('address', 'address', 'QtGui:QRhiShaderResourceBindings'),
+               ('int', 'number', ''),
+               ('address', 'memory', ''),
+           )),
+      ),
+      'setVertexInput': (
+          ('_ZN18QRhiImplementation14setVertexInputEP17QRhiCommandBufferiiP'
+           'KSt4pairIP10QRhiBufferjES4_jNS0_11IndexFormatE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtGui:QRhiCommandBuffer'),
+               ('int', 'number', ''),
+               ('int', 'number', ''),
+               ('address', 'memory', ''),
+               ('address', 'address', 'QtGui:QRhiBuffer'),
+               ('unsigned int', 'number', ''),
+               ('int', 'enum', 'QtGui:QRhiCommandBuffer.IndexFormat'),
            )),
       ),
       'setViewport': (
@@ -1638,7 +1656,6 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
   @overload(NoneType, QRhiShaderResourceBindings, int, NoneType)
   @overload(NoneType, NoneType, int, int)
   @overload(NoneType, NoneType, int, NoneType)
-  @abstract
   def setShaderResources(
       self,
       cb: Optional[QRhiCommandBuffer],
@@ -1647,15 +1664,20 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       dynamicOffsets: Optional[int],
   ) -> None:
     """
-    Qt's 'void QRhiImplementation::setShaderResources(QRhiCommandBuffer *cb,
-    QRhiShaderResourceBindings *srb, int dynamicOffsetCount, const
-    QRhiCommandBuffer::DynamicOffset *dynamicOffsets)', an abstract method: a
-    class built on QRhiImplementation writes it, and Qt calls what it wrote.
-    worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    Calls Qt's 'void QRhiImplementation::setShaderResources(QRhiCommandBuffer
+    *cb, QRhiShaderResourceBindings *srb, int dynamicOffsetCount, const
+    QRhiCommandBuffer::DynamicOffset *dynamicOffsets)'.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qrhiimplementation.html#setShaderResources
+
+    In Qt it is an abstract method: a class built on QRhiImplementation
+    writes it, and Qt calls what it wrote, in the shape of this function. It
+    is no worktoy '@abstract': 'QRhiGles2', 'QRhiMetal', 'QRhiNull' and
+    'QRhiVulkan', built on QRhiImplementation, write it anew taking other
+    signatures, or none, which that would leave abstract. So a class of a
+    program leaving it unwritten is made, and its C++ object answers Qt with
+    what the type of the answer is made of from nothing.
 
     Parameters
     ----------
@@ -1675,7 +1697,30 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       The address of a 'QRhiCommandBuffer::DynamicOffset', which no cute
       class stands for, as a number: an int, passed on as it is. None is
       passed on as no address.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QRhiImplementation, as 'super().setShaderResources(cb, srb,
+      dynamicOffsetCount, dynamicOffsets)': Qt has no 'setShaderResources' of
+      its own to run.
     """
+    #  void QRhiImplementation::setShaderResources(QRhiCommandBuffer *cb,
+    #      QRhiShaderResourceBindings *srb, int dynamicOffsetCount, const
+    #      QRhiCommandBuffer::DynamicOffset *dynamicOffsets)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QRhiImplementation has no 'setShaderResources' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    self.uglySide.call(
+        'ritual_ZN18QRhiImplementation18setShaderResourcesEP17QRhiCommandBu'
+        'fferP26QRhiShaderResourceBindingsiPKSt4pairIijE',
+        self._addressOf(cb), self._addressOf(srb), dynamicOffsetCount,
+        dynamicOffsets,
+    )
 
   @overload(
       QRhiCommandBuffer, int, int, int, QRhiBuffer, int,
@@ -1745,9 +1790,8 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
       Passed on as it is.
 
     bindings : Optional[int]
-      The address of a 'QRhiCommandBuffer::VertexInput', which no cute class
-      stands for, as a number: an int, passed on as it is. None is passed on
-      as no address.
+      The address Qt hands, a whole number, as a 'c_void_p' of ctypes holds
+      it. None where Qt hands no address.
 
     indexBuf : Optional[QRhiBuffer]
       Passed on as the address of its C++ object. None is passed on as no
@@ -1989,18 +2033,20 @@ class QRhiImplementation(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QRhiImplementation::QRhiImplementation()': the class is abstract,
-    so C++ cannot make one, and the Cute++ class does not fill in every
-    function it leaves open.
+    Notes what was given, for Qt's
+    'QRhiImplementation::QRhiImplementation()', which is called at the first
+    use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qrhiimplementation.html#QRhiImplementation
     """
-    raise NotImplementedError(
-        "'QRhiImplementation.__init__' has no cute function yet. Qt's "
-        "'QRhiImplementation::QRhiImplementation()': the class is abstract, "
-        "so C++ cannot make one, and the Cute++ class does not fill in "
-        "every function it leaves open.")
+    #  QRhiImplementation::QRhiImplementation()
+    self._noteCreation(QRhiImplementation, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN18QRhiImplementationC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

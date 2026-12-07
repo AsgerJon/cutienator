@@ -156,6 +156,7 @@
     "ritual_get_25QQuickDragAttachedPrivate8dragType": ["int", "address"],
     "ritual_set_25QQuickDragAttachedPrivate8dragType": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QQuickDragAttachedPrivate": ["address"]
   }
 }

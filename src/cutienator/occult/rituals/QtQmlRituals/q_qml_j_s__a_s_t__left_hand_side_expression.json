@@ -10,6 +10,7 @@
     ],
     "ritual_own_ZN6QQmlJS3AST22LeftHandSideExpression26leftHandSideExpressionCastEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlJS_AST_LeftHandSideExpression": ["address"]
   }
 }

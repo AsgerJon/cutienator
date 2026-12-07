@@ -465,3 +465,16 @@ void ritual_set_10Qt3DExtras17Qt3DWindowPrivate13m_initialized(
     bool value) {
   self->m_initialized = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of Qt3DExtras::Qt3DWindowPrivate, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_Qt3DExtras_Qt3DWindowPrivate() {
+  return new QMetaType(QMetaType::fromType<Qt3DExtras::Qt3DWindowPrivate>());
+}

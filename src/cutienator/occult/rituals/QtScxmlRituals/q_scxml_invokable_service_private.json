@@ -19,6 +19,10 @@
     ],
     "ritual_set_29QScxmlInvokableServicePrivate18parentStateMachine": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QScxmlInvokableServicePrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QScxmlInvokableServicePrivate": ["address"]
   }
 }

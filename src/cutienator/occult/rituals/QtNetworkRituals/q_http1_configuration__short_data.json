@@ -12,6 +12,7 @@
     "ritual_set_19QHttp1Configuration9ShortData21numConnectionsPerHost": [
       "nothing", "address", "unsigned char"
     ],
-    "ritual_ZN19QHttp1Configuration9ShortDataD1Ev": ["nothing", "address"]
+    "ritual_ZN19QHttp1Configuration9ShortDataD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QHttp1Configuration_ShortData": ["address"]
   }
 }

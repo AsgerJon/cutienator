@@ -17,6 +17,7 @@
     "ritual_ZN3QV411ArrayObject16virtualGetLengthEPKNS_7ManagedE": [
       "long long", "address"
     ],
-    "ritual_ZNK3QV411ArrayObject13toQStringListEv": ["address", "address"]
+    "ritual_ZNK3QV411ArrayObject13toQStringListEv": ["address", "address"],
+    "ritual_meta_type_QV4_ArrayObject": ["address"]
   }
 }

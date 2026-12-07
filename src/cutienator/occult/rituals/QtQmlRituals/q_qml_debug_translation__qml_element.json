@@ -93,6 +93,7 @@
     ],
     "ritual_set_20QQmlDebugTranslation10QmlElement17verticalAlignment": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QQmlDebugTranslation_QmlElement": ["address"]
   }
 }

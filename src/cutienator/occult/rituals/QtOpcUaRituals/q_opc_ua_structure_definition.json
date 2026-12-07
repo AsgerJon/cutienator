@@ -48,6 +48,7 @@
     ],
     "ritual_ZneRK25QOpcUaStructureDefinitionS1_": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpcUaStructureDefinition": ["address"]
   }
 }

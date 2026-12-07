@@ -31,6 +31,7 @@
     "ritual_get_5Http26Stream5state": ["int", "address"],
     "ritual_set_5Http26Stream5state": ["nothing", "address", "int"],
     "ritual_get_5Http26Stream3key": ["text", "address"],
-    "ritual_set_5Http26Stream3key": ["nothing", "address", "text"]
+    "ritual_set_5Http26Stream3key": ["nothing", "address", "text"],
+    "ritual_meta_type_Http2_Stream": ["address"]
   }
 }

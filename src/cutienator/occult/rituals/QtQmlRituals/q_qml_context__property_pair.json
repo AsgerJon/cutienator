@@ -23,6 +23,9 @@
     "ritual_list_at_QQmlContext__PropertyPair": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QQmlContext__PropertyPair": ["nothing", "address"]
+    "ritual_list_drop_QQmlContext__PropertyPair": ["nothing", "address"],
+    "ritual_meta_type_QQmlContext_PropertyPair": ["address"],
+    "ritual_list_meta_type_QQmlContext__PropertyPair": ["address"],
+    "ritual_list_meta_sequence_QQmlContext__PropertyPair": ["address"]
   }
 }

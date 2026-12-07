@@ -55,6 +55,17 @@
     ],
     "ritual_take_QAccessibleTextInterface": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_ZN24QAccessibleTextInterfaceC1Ev": ["address"],
+    "ritual_own_ZNK24QAccessibleTextInterface16textBeforeOffsetEiN11QAccessible16TextBoundaryTypeEPiS2_": [
+      "text", "address", "int", "int", "address", "address"
+    ],
+    "ritual_own_ZNK24QAccessibleTextInterface15textAfterOffsetEiN11QAccessible16TextBoundaryTypeEPiS2_": [
+      "text", "address", "int", "int", "address", "address"
+    ],
+    "ritual_own_ZNK24QAccessibleTextInterface12textAtOffsetEiN11QAccessible16TextBoundaryTypeEPiS2_": [
+      "text", "address", "int", "int", "address", "address"
+    ],
+    "ritual_meta_type_QAccessibleTextInterface": ["address"]
   }
 }

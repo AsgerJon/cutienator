@@ -255,6 +255,70 @@ else:
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QRemoteObjectInternalTypes', 'QRemoteObjectPackets', 'QtPrivate', 'QtRemoteObjects',)
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_q_remote_object_internal_types__class_data',
+       'ClassData'):
+          'QRemoteObjectInternalTypes.ClassData',
+      ('_q_remote_object_internal_types__class_property',
+       'ClassProperty'):
+          'QRemoteObjectInternalTypes.ClassProperty',
+      ('_q_remote_object_internal_types__class_signal',
+       'ClassSignal'):
+          'QRemoteObjectInternalTypes.ClassSignal',
+      ('_q_remote_object_internal_types__class_slot',
+       'ClassSlot'):
+          'QRemoteObjectInternalTypes.ClassSlot',
+      ('_q_remote_object_internal_types__enum_data',
+       'EnumData'):
+          'QRemoteObjectInternalTypes.EnumData',
+      ('_q_remote_object_internal_types__enum_pair',
+       'EnumPair'):
+          'QRemoteObjectInternalTypes.EnumPair',
+      ('_q_remote_object_internal_types__gadget_data',
+       'GadgetData'):
+          'QRemoteObjectInternalTypes.GadgetData',
+      ('_q_remote_object_internal_types__gadget_property',
+       'GadgetProperty'):
+          'QRemoteObjectInternalTypes.GadgetProperty',
+      ('_q_remote_object_node_private',
+       'QRemoteObjectNodePrivate.SourceInfo'):
+          'QRemoteObjectNodePrivate.SourceInfo',
+      ('_q_remote_object_packets__codec_base',
+       'CodecBase'):
+          'QRemoteObjectPackets.CodecBase',
+      ('_q_remote_object_packets__data_stream_packet',
+       'DataStreamPacket'):
+          'QRemoteObjectPackets.DataStreamPacket',
+      ('_q_remote_object_packets__object_info',
+       'ObjectInfo'):
+          'QRemoteObjectPackets.ObjectInfo',
+      ('_q_remote_object_packets__q_a_s_',
+       'QAS_'):
+          'QRemoteObjectPackets.QAS_',
+      ('_q_remote_object_packets__q_data_stream_codec',
+       'QDataStreamCodec'):
+          'QRemoteObjectPackets.QDataStreamCodec',
+      ('_q_remote_object_packets__q_r_o_',
+       'QRO_'):
+          'QRemoteObjectPackets.QRO_',
+      ('_q_remote_object_packets__q_s_q_',
+       'QSQ_'):
+          'QRemoteObjectPackets.QSQ_',
+      ('_q_remote_object_source_base',
+       'QRemoteObjectSourceBase.Private'):
+          'QRemoteObjectSourceBase.Private',
+      ('_qt_private__data_entries', 'DataEntries'): 'QtPrivate.DataEntries',
+      ('_qt_private__index_value_pair',
+       'IndexValuePair'):
+          'QtPrivate.IndexValuePair',
+      ('_qt_private__meta_and_data_entries',
+       'MetaAndDataEntries'):
+          'QtPrivate.MetaAndDataEntries',
+      ('_qt_private__model_index', 'ModelIndex'): 'QtPrivate.ModelIndex',
+  }
 
 
   def __getattr__(name: str) -> Any:

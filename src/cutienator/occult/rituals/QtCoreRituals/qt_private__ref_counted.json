@@ -11,6 +11,7 @@
     "ritual_ZN9QtPrivate10RefCountedC1Ev": ["address"],
     "ritual_ZN9QtPrivate10RefCountedC1ERKS0_": ["address", "address"],
     "ritual_get_9QtPrivate10RefCounted3ref": ["int", "address"],
-    "ritual_set_9QtPrivate10RefCounted3ref": ["nothing", "address", "int"]
+    "ritual_set_9QtPrivate10RefCounted3ref": ["nothing", "address", "int"],
+    "ritual_meta_type_QtPrivate_RefCounted": ["address"]
   }
 }

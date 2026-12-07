@@ -64,6 +64,7 @@
     ],
     "ritual_set_18qdesigner_internal18MorphLayoutCommand12m_layoutBase": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_qdesigner_internal_MorphLayoutCommand": ["address"]
   }
 }

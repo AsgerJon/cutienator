@@ -19,6 +19,7 @@
     "ritual_get_13QSSGSceneDesc8ListView5count": ["long long", "address"],
     "ritual_set_13QSSGSceneDesc8ListView5count": [
       "nothing", "address", "long long"
-    ]
+    ],
+    "ritual_meta_type_QSSGSceneDesc_ListView": ["address"]
   }
 }

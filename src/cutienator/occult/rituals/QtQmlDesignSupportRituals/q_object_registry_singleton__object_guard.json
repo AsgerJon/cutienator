@@ -31,6 +31,7 @@
     ],
     "ritual_ZN24QObjectRegistrySingleton11ObjectGuardD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QObjectRegistrySingleton_ObjectGuard": ["address"]
   }
 }

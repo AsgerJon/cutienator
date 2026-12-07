@@ -44,6 +44,10 @@
     "ritual_own_ZNK15QJalaliCalendar15localeMonthDataEv": [
       "address", "address"
     ],
-    "ritual_ZN15QJalaliCalendarC1Ev": ["address"]
+    "ritual_ZN15QJalaliCalendarC1Ev": ["address"],
+    "ritual_own_ZNK15QJalaliCalendar15dateToJulianDayEiiiPx": [
+      "bool", "address", "int", "int", "int", "address"
+    ],
+    "ritual_meta_type_QJalaliCalendar": ["address"]
   }
 }

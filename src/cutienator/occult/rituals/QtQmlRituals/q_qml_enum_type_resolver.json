@@ -35,6 +35,7 @@
     "ritual_get_20QQmlEnumTypeResolver7imports": ["address", "address"],
     "ritual_set_20QQmlEnumTypeResolver7imports": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlEnumTypeResolver": ["address"]
   }
 }

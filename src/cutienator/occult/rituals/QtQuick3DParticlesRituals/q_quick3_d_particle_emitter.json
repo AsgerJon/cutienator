@@ -422,6 +422,8 @@
     ],
     "ritual_set_23QQuick3DParticleEmitter15m_burstEmitData": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_list_meta_type_QQuick3DParticleEmitter_ptr": ["address"],
+    "ritual_list_meta_sequence_QQuick3DParticleEmitter_ptr": ["address"]
   }
 }

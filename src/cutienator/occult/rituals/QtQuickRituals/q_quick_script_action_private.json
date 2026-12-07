@@ -41,6 +41,7 @@
     "ritual_get_25QQuickScriptActionPrivate9reversing": ["bool", "address"],
     "ritual_set_25QQuickScriptActionPrivate9reversing": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QQuickScriptActionPrivate": ["address"]
   }
 }

@@ -127,18 +127,21 @@ typedef void (*CuteDynamicRoleModelNodeMetaObjectCall0)(const void *, int, int *
 typedef void (*CuteDynamicRoleModelNodeMetaObjectCall1)(const void *, int, int *);
 #endif  // QT_CONFIG(qml_list_model)
 typedef const QVariant * (*CuteDynamicRoleModelNodeMetaObjectCall2)(const void *, int, int *);
-typedef void (*CuteDynamicRoleModelNodeMetaObjectCall3)(const void *, int, int *);
-typedef const QVariant * (*CuteDynamicRoleModelNodeMetaObjectCall4)(const void *, int, const QVariant *, int *);
-typedef void (*CuteDynamicRoleModelNodeMetaObjectCall5)(const void *, int, QMetaPropertyBuilder *, int *);
+typedef int (*CuteDynamicRoleModelNodeMetaObjectCall3)(const void *, QObject *, int, int, void **, int *);
+typedef int (*CuteDynamicRoleModelNodeMetaObjectCall4)(const void *, const char *, const char *, int *);
+typedef void (*CuteDynamicRoleModelNodeMetaObjectCall5)(const void *, int, int *);
+typedef const QVariant * (*CuteDynamicRoleModelNodeMetaObjectCall6)(const void *, int, const QVariant *, int *);
+typedef void (*CuteDynamicRoleModelNodeMetaObjectCall7)(const void *, int, QMetaPropertyBuilder *, int *);
 #if !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0))
-typedef void * (*CuteDynamicRoleModelNodeMetaObjectCall6)(const void *, QObject *, int *);
+typedef void * (*CuteDynamicRoleModelNodeMetaObjectCall8)(const void *, QObject *, int *);
 #endif  // !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0))
-typedef void (*CuteDynamicRoleModelNodeMetaObjectCall7)(const void *, QObject *, int *);
+typedef int (*CuteDynamicRoleModelNodeMetaObjectCall9)(const void *, int, int, void **, int *);
+typedef void (*CuteDynamicRoleModelNodeMetaObjectCall10)(const void *, QObject *, int *);
 class CuteDynamicRoleModelNodeMetaObject : public DynamicRoleModelNodeMetaObject {
 public:
   using DynamicRoleModelNodeMetaObject::DynamicRoleModelNodeMetaObject;
   CuteDynamicRoleModelNodeMetaObject(const DynamicRoleModelNodeMetaObject & other) : DynamicRoleModelNodeMetaObject(other) {}
-  void *taken[8] = {};
+  void *taken[11] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(qml_list_model)
@@ -157,26 +160,38 @@ public:
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18QQmlOpenMetaObject12propertyReadEi")) {
+    if (!std::strcmp(key, "_ZN22QDynamicMetaObjectData8metaCallEP7QObjectN11QMetaObject4CallEiPPv")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18QQmlOpenMetaObject18propertyWriteValueEiRK8QVariant")) {
+    if (!std::strcmp(key, "_ZN26QAbstractDynamicMetaObject14createPropertyEPKcS1_")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN18QQmlOpenMetaObject15propertyCreatedEiR20QMetaPropertyBuilder")) {
+    if (!std::strcmp(key, "_ZN18QQmlOpenMetaObject12propertyReadEi")) {
       taken[5] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN18QQmlOpenMetaObject18propertyWriteValueEiRK8QVariant")) {
+      taken[6] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN18QQmlOpenMetaObject15propertyCreatedEiR20QMetaPropertyBuilder")) {
+      taken[7] = call;
       return true;
     }
 #if !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0))
     if (!std::strcmp(key, "_ZN22QDynamicMetaObjectData19toDynamicMetaObjectEP7QObject")) {
-      taken[6] = call;
+      taken[8] = call;
       return true;
     }
 #endif  // !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0))
+    if (!std::strcmp(key, "_ZN26QAbstractDynamicMetaObject8metaCallEN11QMetaObject4CallEiPPv")) {
+      taken[9] = call;
+      return true;
+    }
     if (!std::strcmp(key, "_ZN22QDynamicMetaObjectData15objectDestroyedEP7QObject")) {
-      taken[7] = call;
+      taken[10] = call;
       return true;
     }
     return false;
@@ -186,10 +201,10 @@ public:
   //  void DynamicRoleModelNodeMetaObject::propertyWrite(int index)
   void propertyWrite(int index) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteDynamicRoleModelNodeMetaObjectCall0 call = reinterpret_cast<CuteDynamicRoleModelNodeMetaObjectCall0>(taken[0]);
-      call(this, index, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteDynamicRoleModelNodeMetaObjectCall0 cuteCall = reinterpret_cast<CuteDynamicRoleModelNodeMetaObjectCall0>(taken[0]);
+      cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return;
     }
     DynamicRoleModelNodeMetaObject::propertyWrite(index);
   }
@@ -199,10 +214,10 @@ public:
   //  void DynamicRoleModelNodeMetaObject::propertyWritten(int index)
   void propertyWritten(int index) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteDynamicRoleModelNodeMetaObjectCall1 call = reinterpret_cast<CuteDynamicRoleModelNodeMetaObjectCall1>(taken[1]);
-      call(this, index, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteDynamicRoleModelNodeMetaObjectCall1 cuteCall = reinterpret_cast<CuteDynamicRoleModelNodeMetaObjectCall1>(taken[1]);
+      cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return;
     }
     DynamicRoleModelNodeMetaObject::propertyWritten(index);
   }
@@ -211,21 +226,49 @@ public:
   //  QVariant QQmlOpenMetaObject::initialValue(int a0)
   QVariant initialValue(int a0) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteDynamicRoleModelNodeMetaObjectCall2 call = reinterpret_cast<CuteDynamicRoleModelNodeMetaObjectCall2>(taken[2]);
-      const QVariant * given = call(this, a0, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteDynamicRoleModelNodeMetaObjectCall2 cuteCall = reinterpret_cast<CuteDynamicRoleModelNodeMetaObjectCall2>(taken[2]);
+      const QVariant * cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QQmlOpenMetaObject::initialValue(a0);
   }
 
+  //  int QQmlOpenMetaObject::metaCall(QObject *o, QMetaObject::Call _c,
+  //      int _id, void **_a)
+  int metaCall(
+      QObject *o,
+      QMetaObject::Call _c,
+      int _id,
+      void **_a) override {
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteDynamicRoleModelNodeMetaObjectCall3 cuteCall = reinterpret_cast<CuteDynamicRoleModelNodeMetaObjectCall3>(taken[3]);
+      int cuteGiven = cuteCall(this, o, static_cast<int>(_c), _id, _a, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QQmlOpenMetaObject::metaCall(o, _c, _id, _a);
+  }
+
+  //  int QQmlOpenMetaObject::createProperty(const char *a0, const char
+  //      *a1)
+  int createProperty(const char *a0, const char *a1) override {
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteDynamicRoleModelNodeMetaObjectCall4 cuteCall = reinterpret_cast<CuteDynamicRoleModelNodeMetaObjectCall4>(taken[4]);
+      int cuteGiven = cuteCall(this, a0, a1, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QQmlOpenMetaObject::createProperty(a0, a1);
+  }
+
   //  void QQmlOpenMetaObject::propertyRead(int a0)
   void propertyRead(int a0) override {
-    if (taken[3]) {
-      int handled = 0;
-      CuteDynamicRoleModelNodeMetaObjectCall3 call = reinterpret_cast<CuteDynamicRoleModelNodeMetaObjectCall3>(taken[3]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteDynamicRoleModelNodeMetaObjectCall5 cuteCall = reinterpret_cast<CuteDynamicRoleModelNodeMetaObjectCall5>(taken[5]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlOpenMetaObject::propertyRead(a0);
   }
@@ -233,11 +276,11 @@ public:
   //  QVariant QQmlOpenMetaObject::propertyWriteValue(int a0, const
   //      QVariant &a1)
   QVariant propertyWriteValue(int a0, const QVariant &a1) override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteDynamicRoleModelNodeMetaObjectCall4 call = reinterpret_cast<CuteDynamicRoleModelNodeMetaObjectCall4>(taken[4]);
-      const QVariant * given = call(this, a0, &a1, &handled);
-      if (handled && given) return *given;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteDynamicRoleModelNodeMetaObjectCall6 cuteCall = reinterpret_cast<CuteDynamicRoleModelNodeMetaObjectCall6>(taken[6]);
+      const QVariant * cuteGiven = cuteCall(this, a0, &a1, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QQmlOpenMetaObject::propertyWriteValue(a0, a1);
   }
@@ -245,11 +288,11 @@ public:
   //  void QQmlOpenMetaObject::propertyCreated(int a0, QMetaPropertyBuilder
   //      &a1)
   void propertyCreated(int a0, QMetaPropertyBuilder &a1) override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteDynamicRoleModelNodeMetaObjectCall5 call = reinterpret_cast<CuteDynamicRoleModelNodeMetaObjectCall5>(taken[5]);
-      call(this, a0, &a1, &handled);
-      if (handled) return;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteDynamicRoleModelNodeMetaObjectCall7 cuteCall = reinterpret_cast<CuteDynamicRoleModelNodeMetaObjectCall7>(taken[7]);
+      cuteCall(this, a0, &a1, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlOpenMetaObject::propertyCreated(a0, a1);
   }
@@ -258,23 +301,35 @@ public:
   //  QMetaObject *QAbstractDynamicMetaObject::toDynamicMetaObject(QObject
   //      *a0)
   QMetaObject *toDynamicMetaObject(QObject *a0) override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteDynamicRoleModelNodeMetaObjectCall6 call = reinterpret_cast<CuteDynamicRoleModelNodeMetaObjectCall6>(taken[6]);
-      void * given = call(this, a0, &handled);
-      if (handled) return static_cast<QMetaObject *>(given);
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteDynamicRoleModelNodeMetaObjectCall8 cuteCall = reinterpret_cast<CuteDynamicRoleModelNodeMetaObjectCall8>(taken[8]);
+      void * cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return static_cast<QMetaObject *>(cuteGiven);
     }
     return QAbstractDynamicMetaObject::toDynamicMetaObject(a0);
   }
 #endif  // !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0))
 
+  //  int QAbstractDynamicMetaObject::metaCall(QMetaObject::Call a0, int
+  //      _id, void **a2)
+  int metaCall(QMetaObject::Call a0, int _id, void **a2) override {
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteDynamicRoleModelNodeMetaObjectCall9 cuteCall = reinterpret_cast<CuteDynamicRoleModelNodeMetaObjectCall9>(taken[9]);
+      int cuteGiven = cuteCall(this, static_cast<int>(a0), _id, a2, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QAbstractDynamicMetaObject::metaCall(a0, _id, a2);
+  }
+
   //  void QDynamicMetaObjectData::objectDestroyed(QObject *a0)
   void objectDestroyed(QObject *a0) override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteDynamicRoleModelNodeMetaObjectCall7 call = reinterpret_cast<CuteDynamicRoleModelNodeMetaObjectCall7>(taken[7]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteDynamicRoleModelNodeMetaObjectCall10 cuteCall = reinterpret_cast<CuteDynamicRoleModelNodeMetaObjectCall10>(taken[10]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QDynamicMetaObjectData::objectDestroyed(a0);
   }

@@ -585,6 +585,75 @@ else:
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('HPack', 'Http2', 'QSsl', 'QTlsPrivate',)
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_h_pack__bit_i_stream', 'BitIStream'): 'HPack.BitIStream',
+      ('_h_pack__bit_o_stream', 'BitOStream'): 'HPack.BitOStream',
+      ('_h_pack__code_entry', 'CodeEntry'): 'HPack.CodeEntry',
+      ('_h_pack__decoder', 'Decoder'): 'HPack.Decoder',
+      ('_h_pack__encoder', 'Encoder'): 'HPack.Encoder',
+      ('_h_pack__field_lookup_table',
+       'FieldLookupTable'):
+          'HPack.FieldLookupTable',
+      ('_h_pack__field_lookup_table',
+       'FieldLookupTable.SearchEntry'):
+          'HPack.FieldLookupTable.SearchEntry',
+      ('_h_pack__header_field', 'HeaderField'): 'HPack.HeaderField',
+      ('_h_pack__huffman_decoder', 'HuffmanDecoder'): 'HPack.HuffmanDecoder',
+      ('_h_pack__prefix_table', 'PrefixTable'): 'HPack.PrefixTable',
+      ('_h_pack__prefix_table_entry',
+       'PrefixTableEntry'):
+          'HPack.PrefixTableEntry',
+      ('_http2__frame', 'Frame'): 'Http2.Frame',
+      ('_http2__frame_reader', 'FrameReader'): 'Http2.FrameReader',
+      ('_http2__frame_writer', 'FrameWriter'): 'Http2.FrameWriter',
+      ('_http2__push_promise', 'PushPromise'): 'Http2.PushPromise',
+      ('_http2__stream', 'Stream'): 'Http2.Stream',
+      ('_q_dtls_client_verifier',
+       'QDtlsClientVerifier.GeneratorParameters'):
+          'QDtlsClientVerifier.GeneratorParameters',
+      ('_q_host_info_cache',
+       'QHostInfoCache.QHostInfoCacheElement'):
+          'QHostInfoCache.QHostInfoCacheElement',
+      ('_q_hsts_cache', 'QHstsCache.HostName'): 'QHstsCache.HostName',
+      ('_q_http1_configuration',
+       'QHttp1Configuration.ShortData'):
+          'QHttp1Configuration.ShortData',
+      ('_q_http1_configuration',
+       'QHttp1Configuration.U'):
+          'QHttp1Configuration.U',
+      ('_q_http2_stream',
+       'QHttp2Stream.Configuration'):
+          'QHttp2Stream.Configuration',
+      ('_q_http_network_connection_private',
+       'QHttpNetworkConnectionPrivate.ParseRedirectResult'):
+          'QHttpNetworkConnectionPrivate.ParseRedirectResult',
+      ('_q_network_access_cache',
+       'QNetworkAccessCache.CacheableObject'):
+          'QNetworkAccessCache.CacheableObject',
+      ('_q_rest_access_manager_private',
+       'QRestAccessManagerPrivate.CallerInfo'):
+          'QRestAccessManagerPrivate.CallerInfo',
+      ('_q_ssl_server_private',
+       'QSslServerPrivate.SocketData'):
+          'QSslServerPrivate.SocketData',
+      ('_q_tls_private__dtls_base', 'DtlsBase'): 'QTlsPrivate.DtlsBase',
+      ('_q_tls_private__dtls_cookie_verifier',
+       'DtlsCookieVerifier'):
+          'QTlsPrivate.DtlsCookieVerifier',
+      ('_q_tls_private__dtls_cryptograph',
+       'DtlsCryptograph'):
+          'QTlsPrivate.DtlsCryptograph',
+      ('_q_tls_private__tls_cryptograph',
+       'TlsCryptograph'):
+          'QTlsPrivate.TlsCryptograph',
+      ('_q_tls_private__tls_key', 'TlsKey'): 'QTlsPrivate.TlsKey',
+      ('_q_tls_private__x509_certificate',
+       'X509Certificate'):
+          'QTlsPrivate.X509Certificate',
+  }
 
 
   def __getattr__(name: str) -> Any:

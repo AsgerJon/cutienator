@@ -60,6 +60,16 @@
     ],
     "ritual_own_ZN18QScxmlCppDataModel5setupERK4QMapI7QString8QVariantE": [
       "bool", "address", "address"
+    ],
+    "ritual_ZN18QScxmlCppDataModelC1EP7QObject": ["address", "address"],
+    "ritual_own_ZN18QScxmlCppDataModel18evaluateAssignmentEiPb": [
+      "nothing", "address", "int", "address"
+    ],
+    "ritual_own_ZN18QScxmlCppDataModel22evaluateInitializationEiPb": [
+      "nothing", "address", "int", "address"
+    ],
+    "ritual_own_ZN18QScxmlCppDataModel15evaluateForeachEiPbPN15QScxmlDataModel15ForeachLoopBodyE": [
+      "nothing", "address", "int", "address", "address"
     ]
   }
 }

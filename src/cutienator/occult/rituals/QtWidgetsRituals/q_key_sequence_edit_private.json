@@ -53,6 +53,7 @@
     ],
     "ritual_set_23QKeySequenceEditPrivate24finishingKeyCombinations": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QKeySequenceEditPrivate": ["address"]
   }
 }

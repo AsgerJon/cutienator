@@ -76,6 +76,9 @@
     ],
     "ritual_set_9QtPrivate39QQuickAttachedPropertyPropagatorPrivate14attachedParent": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QtPrivate_QQuickAttachedPropertyPropagatorPrivate": [
+      "address"
     ]
   }
 }

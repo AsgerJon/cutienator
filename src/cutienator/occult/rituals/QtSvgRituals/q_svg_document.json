@@ -166,6 +166,7 @@
     ],
     "ritual_drop_QSvgDocument__qsp_QSvgAbstractAnimator": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QSvgDocument": ["address"]
   }
 }

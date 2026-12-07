@@ -14,6 +14,7 @@
     ],
     "ritual_ZN9QtPrivate24QCaseSensitiveLatin1HashC1ERKS0_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QtPrivate_QCaseSensitiveLatin1Hash": ["address"]
   }
 }

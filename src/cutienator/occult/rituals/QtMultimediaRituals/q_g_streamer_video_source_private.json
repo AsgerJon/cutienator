@@ -35,6 +35,10 @@
     ],
     "ritual_set_28QGStreamerVideoSourcePrivate14captureSession": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QGStreamerVideoSourcePrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QGStreamerVideoSourcePrivate": ["address"]
   }
 }

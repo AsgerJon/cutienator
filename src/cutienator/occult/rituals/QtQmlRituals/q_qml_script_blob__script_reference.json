@@ -40,6 +40,9 @@
     ],
     "ritual_list_drop_QQmlScriptBlob__ScriptReference": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlScriptBlob_ScriptReference": ["address"],
+    "ritual_list_meta_type_QQmlScriptBlob__ScriptReference": ["address"],
+    "ritual_list_meta_sequence_QQmlScriptBlob__ScriptReference": ["address"]
   }
 }

@@ -56,6 +56,17 @@ else:
       'QKeyEventTransition': '_q_key_event_transition',
       'QMouseEventTransition': '_q_mouse_event_transition',
   }
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_q_state_machine',
+       'QStateMachine.SignalEvent'):
+          'QStateMachine.SignalEvent',
+      ('_q_state_machine',
+       'QStateMachine.WrappedEvent'):
+          'QStateMachine.WrappedEvent',
+  }
 
 
   def __getattr__(name: str) -> Any:

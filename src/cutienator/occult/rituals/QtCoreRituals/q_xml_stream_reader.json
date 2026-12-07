@@ -122,6 +122,7 @@
     ],
     "ritual_ZN16QXmlStreamReader7addDataIvEEvRK10QByteArray": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QXmlStreamReader": ["address"]
   }
 }

@@ -10,6 +10,7 @@
     "ritual_ZNK10QSSGRender8addDebugER6QDebug": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN10QSSGRenderD1Ev": ["nothing", "address"]
+    "ritual_ZN10QSSGRenderD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QSSGRender": ["address"]
   }
 }

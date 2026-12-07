@@ -14,6 +14,7 @@
     "ritual_ZN8QDomAttr8setValueERK7QString": ["nothing", "address", "text"],
     "ritual_ZNK8QDomAttr8nodeTypeEv": ["int", "address"],
     "ritual_ZN8QDomAttrC1EP15QDomAttrPrivate": ["address", "address"],
-    "ritual_ZN8QDomAttrD1Ev": ["nothing", "address"]
+    "ritual_ZN8QDomAttrD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QDomAttr": ["address"]
   }
 }

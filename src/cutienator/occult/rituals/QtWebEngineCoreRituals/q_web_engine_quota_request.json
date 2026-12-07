@@ -19,6 +19,8 @@
       "bool", "address", "address"
     ],
     "ritual_ZN22QWebEngineQuotaRequestD1Ev": ["nothing", "address"],
-    "ritual_ZN22QWebEngineQuotaRequestC1ERKS_": ["address", "address"]
+    "ritual_ZN22QWebEngineQuotaRequestC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QWebEngineQuotaRequest": ["address"],
+    "ritual_method_list_QWebEngineQuotaRequest": ["address"]
   }
 }

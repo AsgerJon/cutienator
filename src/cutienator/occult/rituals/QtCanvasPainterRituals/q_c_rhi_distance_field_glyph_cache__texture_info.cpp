@@ -172,3 +172,30 @@ void ritual_list_drop_QCRhiDistanceFieldGlyphCache__TextureInfo(
     QList<QCRhiDistanceFieldGlyphCache::TextureInfo> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QCRhiDistanceFieldGlyphCache::TextureInfo, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QCRhiDistanceFieldGlyphCache_TextureInfo() {
+  return new QMetaType(QMetaType::fromType<QCRhiDistanceFieldGlyphCache::TextureInfo>());
+}
+
+//  the QMetaType of QList<QCRhiDistanceFieldGlyphCache::TextureInfo>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QCRhiDistanceFieldGlyphCache__TextureInfo() {
+  return new QMetaType(QMetaType::fromType<QList<QCRhiDistanceFieldGlyphCache::TextureInfo>>());
+}
+
+//  the QMetaSequence of QList<QCRhiDistanceFieldGlyphCache::TextureInfo>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QCRhiDistanceFieldGlyphCache__TextureInfo() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QCRhiDistanceFieldGlyphCache::TextureInfo>>());
+}

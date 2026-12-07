@@ -11,6 +11,7 @@
     "ritual_ZNK30QQmlCompositeFilterBasePrivate6q_funcEv": [
       "address", "address"
     ],
-    "ritual_ZN30QQmlCompositeFilterBasePrivateC1Ev": ["address"]
+    "ritual_ZN30QQmlCompositeFilterBasePrivateC1Ev": ["address"],
+    "ritual_meta_type_QQmlCompositeFilterBasePrivate": ["address"]
   }
 }

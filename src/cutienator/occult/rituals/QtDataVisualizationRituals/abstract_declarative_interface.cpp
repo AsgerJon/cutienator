@@ -70,3 +70,16 @@ extern "C" Q_DECL_EXPORT
 AbstractDeclarativeInterface *ritual_ZN28AbstractDeclarativeInterfaceC1Ev() {
   return new CuteAbstractDeclarativeInterface();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of AbstractDeclarativeInterface, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_AbstractDeclarativeInterface() {
+  return new QMetaType(QMetaType::fromType<AbstractDeclarativeInterface>());
+}

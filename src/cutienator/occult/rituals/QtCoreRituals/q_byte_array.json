@@ -618,6 +618,35 @@
       "address", "chars", "long long"
     ],
     "ritual_cute_byte_array_std_string_data": ["chars", "address"],
-    "ritual_cute_byte_array_std_string_size": ["long long", "address"]
+    "ritual_cute_byte_array_std_string_size": ["long long", "address"],
+    "ritual_meta_type_QByteArray": ["address"],
+    "ritual_list_meta_type_QByteArray": ["address"],
+    "ritual_list_meta_sequence_QByteArray": ["address"],
+    "ritual_qset_meta_type_QByteArray": ["address"],
+    "ritual_qset_meta_sequence_QByteArray": ["address"],
+    "ritual_map_meta_type_QHash_QByteArray_QByteArray": ["address"],
+    "ritual_map_meta_association_QHash_QByteArray_QByteArray": ["address"],
+    "ritual_map_meta_type_QMultiHash_quint16_QByteArray": ["address"],
+    "ritual_map_meta_association_QMultiHash_quint16_QByteArray": ["address"],
+    "ritual_map_meta_type_QMultiHash_QByteArray_QByteArray": ["address"],
+    "ritual_map_meta_association_QMultiHash_QByteArray_QByteArray": [
+      "address"
+    ],
+    "ritual_map_meta_type_QMultiMap_QByteArray_QByteArray": ["address"],
+    "ritual_map_meta_association_QMultiMap_QByteArray_QByteArray": [
+      "address"
+    ],
+    "ritual_map_meta_type_QMap_int_QByteArray": ["address"],
+    "ritual_map_meta_association_QMap_int_QByteArray": ["address"],
+    "ritual_map_meta_type_QMap_QByteArray_QByteArray": ["address"],
+    "ritual_map_meta_association_QMap_QByteArray_QByteArray": ["address"],
+    "ritual_map_meta_type_QHash_int_QByteArray": ["address"],
+    "ritual_map_meta_association_QHash_int_QByteArray": ["address"],
+    "ritual_map_meta_type_QHash_QByteArray_bool": ["address"],
+    "ritual_map_meta_association_QHash_QByteArray_bool": ["address"],
+    "ritual_map_meta_type_QHash_QByteArray_int": ["address"],
+    "ritual_map_meta_association_QHash_QByteArray_int": ["address"],
+    "ritual_map_meta_type_QMultiMap_QString_QByteArray": ["address"],
+    "ritual_map_meta_association_QMultiMap_QString_QByteArray": ["address"]
   }
 }

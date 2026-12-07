@@ -19,11 +19,10 @@ from ..QtCore import QObject
 from . import QAbstractTransition
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
-  from ..QtCore import QByteArray, QEvent, QMetaObject
+  from ..QtCore import QBindable, QByteArray, QEvent, QMetaObject
   from . import QState
-  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -136,7 +135,8 @@ class QSignalTransition(QAbstractTransition):
     #  QString QSignalTransition::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtStateMachine', 'ritual_ZN17QSignalTransition2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -310,7 +310,8 @@ class QSignalTransition(QAbstractTransition):
     #  QSignalTransition::QSignalTransition(QState *sourceState)
     self._noteCreation(QSignalTransition, lambda: Rituals.callFrom(
         'QtStateMachine', 'ritual_ZN17QSignalTransitionC1EP6QState',
-        self._addressOf(sourceState)))
+        self._addressOf(sourceState),
+    ))
 
   @overload(QObject, str)
   @overload(QObject, NoneType)
@@ -358,7 +359,8 @@ class QSignalTransition(QAbstractTransition):
         'QtStateMachine',
         'ritual_ZN17QSignalTransitionC1EPK7QObjectPKcP6QState',
         self._addressOf(sender, 'QObject'), self._bytesOf(signal),
-        self._addressOf(sourceState)))
+        self._addressOf(sourceState),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

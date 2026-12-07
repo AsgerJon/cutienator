@@ -7,6 +7,11 @@
     "ritual_ZN28QGrpcWriteMessageInterceptorD1Ev": ["nothing", "address"],
     "ritual_ZN28QGrpcWriteMessageInterceptor14onWriteMessageER24QGrpcInterceptionContextR16QProtobufMessage": [
       "nothing", "address", "address", "address"
-    ]
+    ],
+    "ritual_ZN28QGrpcWriteMessageInterceptorC1Ev": ["address"],
+    "ritual_take_QGrpcWriteMessageInterceptor": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QGrpcWriteMessageInterceptor": ["address"]
   }
 }

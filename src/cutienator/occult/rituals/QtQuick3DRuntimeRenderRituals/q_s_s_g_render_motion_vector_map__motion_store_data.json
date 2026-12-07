@@ -101,6 +101,7 @@
     ],
     "ritual_drop_QSSGRenderMotionVectorMap_MotionStoreData__ssp_QSSGRenderTextureData": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGRenderMotionVectorMap_MotionStoreData": ["address"]
   }
 }

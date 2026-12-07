@@ -28,6 +28,37 @@ else:
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('Qt3DLogic',)
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_qt3_d_logic__logic__callback_job',
+       'CallbackJob'):
+          'Qt3DLogic.Logic.CallbackJob',
+      ('_qt3_d_logic__logic__executor',
+       'Executor'):
+          'Qt3DLogic.Logic.Executor',
+      ('_qt3_d_logic__logic__handler', 'Handler'): 'Qt3DLogic.Logic.Handler',
+      ('_qt3_d_logic__logic__handler_functor',
+       'HandlerFunctor'):
+          'Qt3DLogic.Logic.HandlerFunctor',
+      ('_qt3_d_logic__logic__handler_manager',
+       'HandlerManager'):
+          'Qt3DLogic.Logic.HandlerManager',
+      ('_qt3_d_logic__logic__manager', 'Manager'): 'Qt3DLogic.Logic.Manager',
+      ('_qt3_d_logic__q_frame_action',
+       'QFrameAction'):
+          'Qt3DLogic.QFrameAction',
+      ('_qt3_d_logic__q_frame_action_private',
+       'QFrameActionPrivate'):
+          'Qt3DLogic.QFrameActionPrivate',
+      ('_qt3_d_logic__q_logic_aspect',
+       'QLogicAspect'):
+          'Qt3DLogic.QLogicAspect',
+      ('_qt3_d_logic__q_logic_aspect_private',
+       'QLogicAspectPrivate'):
+          'Qt3DLogic.QLogicAspectPrivate',
+  }
 
 
   def __getattr__(name: str) -> Any:

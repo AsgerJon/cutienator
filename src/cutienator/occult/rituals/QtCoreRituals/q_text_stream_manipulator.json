@@ -21,6 +21,7 @@
     "ritual_get_22QTextStreamManipulator2ch": ["address", "address"],
     "ritual_set_22QTextStreamManipulator2ch": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QTextStreamManipulator": ["address"]
   }
 }

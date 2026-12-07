@@ -31,3 +31,16 @@ QBinaryJsonPrivate::Latin1String::Data *ritual_ZN18QBinaryJsonPrivate12Latin1Str
     const QBinaryJsonPrivate::Latin1String::Data *other) {
   return new QBinaryJsonPrivate::Latin1String::Data(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QBinaryJsonPrivate::Latin1String::Data, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QBinaryJsonPrivate_Latin1String_Data() {
+  return new QMetaType(QMetaType::fromType<QBinaryJsonPrivate::Latin1String::Data>());
+}

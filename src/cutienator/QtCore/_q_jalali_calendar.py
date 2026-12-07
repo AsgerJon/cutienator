@@ -234,9 +234,11 @@ class QJalaliCalendar(QCalendarBackend):
     #  bool QJalaliCalendar::dateToJulianDay(int year, int month, int day,
     #      qint64 *jd) const
     jd = ctypes.c_longlong()
+    ritual = 'ritual_ZNK15QJalaliCalendar15dateToJulianDayEiiiPx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK15QJalaliCalendar15dateToJulianDayEiiiPx'
     given = self.uglySide.call(
-        'ritual_ZNK15QJalaliCalendar15dateToJulianDayEiiiPx',
-        year, month, day, ctypes.addressof(jd),
+        ritual, year, month, day, ctypes.addressof(jd),
     )
     return given, jd.value
 

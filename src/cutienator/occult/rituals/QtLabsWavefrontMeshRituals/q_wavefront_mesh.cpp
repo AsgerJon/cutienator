@@ -20,94 +20,119 @@
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 #if QT_CONFIG(quick_shadereffect)
-typedef void * (*CuteQWavefrontMeshCall0)(const void *, QSGGeometry *, int, int, const QRectF *, const QRectF *, int *);
+typedef bool (*CuteQWavefrontMeshCall0)(const void *, const QList<QByteArray> *, int *, int *);
 #endif  // QT_CONFIG(quick_shadereffect)
 #if QT_CONFIG(quick_shadereffect)
-typedef QString * (*CuteQWavefrontMeshCall1)(const void *, int *);
+typedef void * (*CuteQWavefrontMeshCall1)(const void *, QSGGeometry *, int, int, const QRectF *, const QRectF *, int *);
+#endif  // QT_CONFIG(quick_shadereffect)
+#if QT_CONFIG(quick_shadereffect)
+typedef QString * (*CuteQWavefrontMeshCall2)(const void *, int *);
 #endif  // QT_CONFIG(quick_shadereffect)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQWavefrontMeshCall2)(const void *, QEvent *, int *);
+typedef bool (*CuteQWavefrontMeshCall3)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQWavefrontMeshCall3)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQWavefrontMeshCall4)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQWavefrontMeshCall4)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQWavefrontMeshCall5)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQWavefrontMeshCall5)(const void *, QChildEvent *, int *);
+typedef void (*CuteQWavefrontMeshCall6)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQWavefrontMeshCall6)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQWavefrontMeshCall7)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQWavefrontMeshCall7)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQWavefrontMeshCall8)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQWavefrontMeshCall9)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQWavefrontMesh : public QWavefrontMesh {
 public:
   using QWavefrontMesh::QWavefrontMesh;
-  void *taken[9] = {};
+  void *taken[10] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(quick_shadereffect)
-    if (!std::strcmp(key, "_ZN22QQuickShaderEffectMesh14updateGeometryEP11QSGGeometryiiRK6QRectFS4_")) {
+    if (!std::strcmp(key, "_ZN22QQuickShaderEffectMesh18validateAttributesERK5QListI10QByteArrayEPi")) {
       taken[0] = call;
       return true;
     }
 #endif  // QT_CONFIG(quick_shadereffect)
 #if QT_CONFIG(quick_shadereffect)
-    if (!std::strcmp(key, "_ZNK22QQuickShaderEffectMesh3logEv")) {
+    if (!std::strcmp(key, "_ZN22QQuickShaderEffectMesh14updateGeometryEP11QSGGeometryiiRK6QRectFS4_")) {
       taken[1] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(quick_shadereffect)
+#if QT_CONFIG(quick_shadereffect)
+    if (!std::strcmp(key, "_ZNK22QQuickShaderEffectMesh3logEv")) {
+      taken[2] = call;
       return true;
     }
 #endif  // QT_CONFIG(quick_shadereffect)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[2] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[3] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[4] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[5] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[6] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[7] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[8] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[9] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
     return false;
   }
+
+#if QT_CONFIG(quick_shadereffect)
+  //  bool QWavefrontMesh::validateAttributes(const QList<QByteArray>
+  //      &attributes, int *posIndex)
+  bool validateAttributes(
+      const QList<QByteArray> &attributes,
+      int *posIndex) override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQWavefrontMeshCall0 cuteCall = reinterpret_cast<CuteQWavefrontMeshCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, &attributes, posIndex, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QWavefrontMesh::validateAttributes(attributes, posIndex);
+  }
+#endif  // QT_CONFIG(quick_shadereffect)
 
 #if QT_CONFIG(quick_shadereffect)
   //  QSGGeometry *QWavefrontMesh::updateGeometry(QSGGeometry *geometry,
@@ -119,11 +144,11 @@ public:
       int posIndex,
       const QRectF &srcRect,
       const QRectF &rect) override {
-    if (taken[0]) {
-      int handled = 0;
-      CuteQWavefrontMeshCall0 call = reinterpret_cast<CuteQWavefrontMeshCall0>(taken[0]);
-      void * given = call(this, geometry, attrCount, posIndex, &srcRect, &rect, &handled);
-      if (handled) return static_cast<QSGGeometry *>(given);
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQWavefrontMeshCall1 cuteCall = reinterpret_cast<CuteQWavefrontMeshCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, geometry, attrCount, posIndex, &srcRect, &rect, &cuteHandled);
+      if (cuteHandled) return static_cast<QSGGeometry *>(cuteGiven);
     }
     return QWavefrontMesh::updateGeometry(geometry, attrCount, posIndex, srcRect, rect);
   }
@@ -132,14 +157,14 @@ public:
 #if QT_CONFIG(quick_shadereffect)
   //  QString QWavefrontMesh::log() const
   QString log() const override {
-    if (taken[1]) {
-      int handled = 0;
-      CuteQWavefrontMeshCall1 call = reinterpret_cast<CuteQWavefrontMeshCall1>(taken[1]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQWavefrontMeshCall2 cuteCall = reinterpret_cast<CuteQWavefrontMeshCall2>(taken[2]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QWavefrontMesh::log();
@@ -149,11 +174,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[2]) {
-      int handled = 0;
-      CuteQWavefrontMeshCall2 call = reinterpret_cast<CuteQWavefrontMeshCall2>(taken[2]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQWavefrontMeshCall3 cuteCall = reinterpret_cast<CuteQWavefrontMeshCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -162,11 +187,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[3]) {
-      int handled = 0;
-      CuteQWavefrontMeshCall3 call = reinterpret_cast<CuteQWavefrontMeshCall3>(taken[3]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQWavefrontMeshCall4 cuteCall = reinterpret_cast<CuteQWavefrontMeshCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -175,11 +200,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQWavefrontMeshCall4 call = reinterpret_cast<CuteQWavefrontMeshCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQWavefrontMeshCall5 cuteCall = reinterpret_cast<CuteQWavefrontMeshCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -188,11 +213,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQWavefrontMeshCall5 call = reinterpret_cast<CuteQWavefrontMeshCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQWavefrontMeshCall6 cuteCall = reinterpret_cast<CuteQWavefrontMeshCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -201,11 +226,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQWavefrontMeshCall6 call = reinterpret_cast<CuteQWavefrontMeshCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQWavefrontMeshCall7 cuteCall = reinterpret_cast<CuteQWavefrontMeshCall7>(taken[7]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -214,11 +239,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQWavefrontMeshCall7 call = reinterpret_cast<CuteQWavefrontMeshCall7>(taken[7]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQWavefrontMeshCall8 cuteCall = reinterpret_cast<CuteQWavefrontMeshCall8>(taken[8]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -227,11 +252,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQWavefrontMeshCall8 call = reinterpret_cast<CuteQWavefrontMeshCall8>(taken[8]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQWavefrontMeshCall9 cuteCall = reinterpret_cast<CuteQWavefrontMeshCall9>(taken[9]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -512,4 +537,18 @@ QSGGeometry *ritual_own_ZN14QWavefrontMesh14updateGeometryEP11QSGGeometryiiRK6QR
 extern "C" Q_DECL_EXPORT
 QString *ritual_own_ZNK14QWavefrontMesh3logEv(const QWavefrontMesh *self) {
   return new QString(self->QWavefrontMesh::log());
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  bool QWavefrontMesh::validateAttributes(const QList<QByteArray>
+//      &attributes, int *posIndex)
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZN14QWavefrontMesh18validateAttributesERK5QListI10QByteArrayEPi(
+    QWavefrontMesh *self,
+    const QList<QByteArray> *attributes,
+    int *posIndex) {
+  return self->QWavefrontMesh::validateAttributes(*attributes, posIndex);
 }

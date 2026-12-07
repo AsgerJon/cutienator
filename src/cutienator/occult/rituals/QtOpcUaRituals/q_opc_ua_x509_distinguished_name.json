@@ -20,6 +20,7 @@
     ],
     "ritual_ZN27QOpcUaX509DistinguishedName9typeToOidENS_4TypeE": [
       "text", "int"
-    ]
+    ],
+    "ritual_meta_type_QOpcUaX509DistinguishedName": ["address"]
   }
 }

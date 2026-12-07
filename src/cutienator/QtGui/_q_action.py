@@ -179,8 +179,9 @@ class QAction(QObject):
     """
     #  QString QAction::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN7QAction2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtGui', 'ritual_ZN7QAction2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1049,7 +1050,8 @@ class QAction(QObject):
     #  QAction::QAction(QObject *parent)
     self._noteCreation(QAction, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN7QActionC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(str)
   @overload(str, QObject)
@@ -1073,8 +1075,9 @@ class QAction(QObject):
     """
     #  QAction::QAction(const QString &text, QObject *parent)
     self._noteCreation(QAction, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN7QActionC1ERK7QStringP7QObject', text,
-        self._addressOf(parent, 'QObject')))
+        'QtGui', 'ritual_ZN7QActionC1ERK7QStringP7QObject',
+        text, self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QIcon, str)
   @overload(QIcon, str, QObject)
@@ -1108,7 +1111,8 @@ class QAction(QObject):
     #      *parent)
     self._noteCreation(QAction, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN7QActionC1ERK5QIconRK7QStringP7QObject',
-        self._valueOf(icon), text, self._addressOf(parent, 'QObject')))
+        self._valueOf(icon), text, self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QActionPrivate, QObject)
   @overload(QActionPrivate, NoneType)
@@ -1133,7 +1137,8 @@ class QAction(QObject):
     #  QAction::QAction(QActionPrivate &dd, QObject *parent)
     self._noteCreation(QAction, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN7QActionC1ER14QActionPrivateP7QObject',
-        self._addressOf(dd), self._addressOf(parent, 'QObject')))
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1434,9 +1439,8 @@ QList.createSpecialization(
 )
 
 
-#  Qt's 'QHash<QString, QAction *>': the QHash from text to QAction, which
-#  'QHash[str, QAction]' gives. It is completed here, in the file of the
-#  class of its values.
+#  Qt's 'QHash<QString, QAction *>', which 'QHash[str, QAction]' gives. It is
+#  completed here, in the file of the class whose rituals it has.
 QHash.createSpecialization(
     str, QAction, 'address',
     make='ritual_map_make_QHash_QString_QAction_ptr',

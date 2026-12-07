@@ -95,6 +95,14 @@
     "ritual_list_at_QMediaFormat__AudioCodec": [
       "int", "address", "long long"
     ],
-    "ritual_list_drop_QMediaFormat__AudioCodec": ["nothing", "address"]
+    "ritual_list_drop_QMediaFormat__AudioCodec": ["nothing", "address"],
+    "ritual_meta_type_QMediaFormat": ["address"],
+    "ritual_method_list_QMediaFormat": ["address"],
+    "ritual_list_meta_type_QMediaFormat__FileFormat": ["address"],
+    "ritual_list_meta_sequence_QMediaFormat__FileFormat": ["address"],
+    "ritual_list_meta_type_QMediaFormat__VideoCodec": ["address"],
+    "ritual_list_meta_sequence_QMediaFormat__VideoCodec": ["address"],
+    "ritual_list_meta_type_QMediaFormat__AudioCodec": ["address"],
+    "ritual_list_meta_sequence_QMediaFormat__AudioCodec": ["address"]
   }
 }

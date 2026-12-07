@@ -97,6 +97,7 @@
     "ritual_get_18QSSGMeshBVHBuilder16m_hasIndexBuffer": ["bool", "address"],
     "ritual_set_18QSSGMeshBVHBuilder16m_hasIndexBuffer": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QSSGMeshBVHBuilder": ["address"]
   }
 }

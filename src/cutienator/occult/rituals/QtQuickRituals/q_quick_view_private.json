@@ -67,6 +67,7 @@
     "ritual_get_17QQuickViewPrivate6engine": ["address", "address"],
     "ritual_set_17QQuickViewPrivate6engine": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickViewPrivate": ["address"]
   }
 }

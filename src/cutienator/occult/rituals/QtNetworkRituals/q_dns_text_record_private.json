@@ -11,6 +11,7 @@
     "ritual_get_21QDnsTextRecordPrivate6values": ["address", "address"],
     "ritual_set_21QDnsTextRecordPrivate6values": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QDnsTextRecordPrivate": ["address"]
   }
 }

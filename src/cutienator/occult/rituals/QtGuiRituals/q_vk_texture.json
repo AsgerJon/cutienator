@@ -43,6 +43,7 @@
       "nothing", "address", "unsigned int"
     ],
     "ritual_ZN10QVkTexture6createEv": ["bool", "address"],
-    "ritual_drop_QVkTexture__VkImageView": ["nothing", "address"]
+    "ritual_drop_QVkTexture__VkImageView": ["nothing", "address"],
+    "ritual_meta_type_QVkTexture": ["address"]
   }
 }

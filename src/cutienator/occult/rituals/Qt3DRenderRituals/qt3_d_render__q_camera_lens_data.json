@@ -17,6 +17,7 @@
     "ritual_get_10Qt3DRender15QCameraLensData8exposure": ["float", "address"],
     "ritual_set_10Qt3DRender15QCameraLensData8exposure": [
       "nothing", "address", "float"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_QCameraLensData": ["address"]
   }
 }

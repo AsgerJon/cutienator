@@ -40,7 +40,9 @@ typedef qint64 (*CuteQWaveDecoderCall6)(const void *, int *);
 #if QT_DEPRECATED_SINCE(6, 11)
 typedef qint64 (*CuteQWaveDecoderCall7)(const void *, char *, qint64, int *);
 #endif  // QT_DEPRECATED_SINCE(6, 11)
-typedef bool (*CuteQWaveDecoderCall8)(const void *, int, int *);
+#if QT_DEPRECATED_SINCE(6, 11)
+typedef qint64 (*CuteQWaveDecoderCall8)(const void *, const char *, qint64, int *);
+#endif  // QT_DEPRECATED_SINCE(6, 11)
 typedef bool (*CuteQWaveDecoderCall9)(const void *, int *);
 typedef bool (*CuteQWaveDecoderCall10)(const void *, int *);
 typedef qint64 (*CuteQWaveDecoderCall11)(const void *, int *);
@@ -121,6 +123,12 @@ public:
 #if QT_DEPRECATED_SINCE(6, 11)
     if (!std::strcmp(key, "_ZN9QIODevice8readDataEPcx")) {
       taken[7] = call;
+      return true;
+    }
+#endif  // QT_DEPRECATED_SINCE(6, 11)
+#if QT_DEPRECATED_SINCE(6, 11)
+    if (!std::strcmp(key, "_ZN9QIODevice9writeDataEPKcx")) {
+      taken[8] = call;
       return true;
     }
 #endif  // QT_DEPRECATED_SINCE(6, 11)
@@ -205,10 +213,10 @@ public:
   //  bool QWaveDecoder::open(QIODevice::OpenMode mode)
   bool open(QIODevice::OpenMode mode) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQWaveDecoderCall0 call = reinterpret_cast<CuteQWaveDecoderCall0>(taken[0]);
-      bool given = call(this, static_cast<int>(mode.toInt()), &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWaveDecoderCall0 cuteCall = reinterpret_cast<CuteQWaveDecoderCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, static_cast<int>(mode.toInt()), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWaveDecoder::open(mode);
   }
@@ -218,10 +226,10 @@ public:
   //  void QWaveDecoder::close()
   void close() override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQWaveDecoderCall1 call = reinterpret_cast<CuteQWaveDecoderCall1>(taken[1]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaveDecoderCall1 cuteCall = reinterpret_cast<CuteQWaveDecoderCall1>(taken[1]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWaveDecoder::close();
   }
@@ -231,10 +239,10 @@ public:
   //  bool QWaveDecoder::seek(qint64 pos)
   bool seek(qint64 pos) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQWaveDecoderCall2 call = reinterpret_cast<CuteQWaveDecoderCall2>(taken[2]);
-      bool given = call(this, pos, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWaveDecoderCall2 cuteCall = reinterpret_cast<CuteQWaveDecoderCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, pos, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWaveDecoder::seek(pos);
   }
@@ -244,10 +252,10 @@ public:
   //  qint64 QWaveDecoder::pos() const
   qint64 pos() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQWaveDecoderCall3 call = reinterpret_cast<CuteQWaveDecoderCall3>(taken[3]);
-      qint64 given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWaveDecoderCall3 cuteCall = reinterpret_cast<CuteQWaveDecoderCall3>(taken[3]);
+      qint64 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWaveDecoder::pos();
   }
@@ -257,10 +265,10 @@ public:
   //  qint64 QWaveDecoder::size() const
   qint64 size() const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQWaveDecoderCall4 call = reinterpret_cast<CuteQWaveDecoderCall4>(taken[4]);
-      qint64 given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWaveDecoderCall4 cuteCall = reinterpret_cast<CuteQWaveDecoderCall4>(taken[4]);
+      qint64 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWaveDecoder::size();
   }
@@ -270,10 +278,10 @@ public:
   //  bool QWaveDecoder::isSequential() const
   bool isSequential() const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQWaveDecoderCall5 call = reinterpret_cast<CuteQWaveDecoderCall5>(taken[5]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWaveDecoderCall5 cuteCall = reinterpret_cast<CuteQWaveDecoderCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWaveDecoder::isSequential();
   }
@@ -283,10 +291,10 @@ public:
   //  qint64 QWaveDecoder::bytesAvailable() const
   qint64 bytesAvailable() const override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQWaveDecoderCall6 call = reinterpret_cast<CuteQWaveDecoderCall6>(taken[6]);
-      qint64 given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWaveDecoderCall6 cuteCall = reinterpret_cast<CuteQWaveDecoderCall6>(taken[6]);
+      qint64 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWaveDecoder::bytesAvailable();
   }
@@ -296,22 +304,35 @@ public:
   //  qint64 QWaveDecoder::readData(char *data, qint64 maxlen)
   qint64 readData(char *data, qint64 maxlen) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQWaveDecoderCall7 call = reinterpret_cast<CuteQWaveDecoderCall7>(taken[7]);
-      qint64 given = call(this, data, maxlen, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWaveDecoderCall7 cuteCall = reinterpret_cast<CuteQWaveDecoderCall7>(taken[7]);
+      qint64 cuteGiven = cuteCall(this, data, maxlen, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWaveDecoder::readData(data, maxlen);
+  }
+#endif  // QT_DEPRECATED_SINCE(6, 11)
+
+#if QT_DEPRECATED_SINCE(6, 11)
+  //  qint64 QWaveDecoder::writeData(const char *data, qint64 len)
+  qint64 writeData(const char *data, qint64 len) override {
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQWaveDecoderCall8 cuteCall = reinterpret_cast<CuteQWaveDecoderCall8>(taken[8]);
+      qint64 cuteGiven = cuteCall(this, data, len, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QWaveDecoder::writeData(data, len);
   }
 #endif  // QT_DEPRECATED_SINCE(6, 11)
 
   //  bool QIODevice::atEnd() const
   bool atEnd() const override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQWaveDecoderCall9 call = reinterpret_cast<CuteQWaveDecoderCall9>(taken[9]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWaveDecoderCall9 cuteCall = reinterpret_cast<CuteQWaveDecoderCall9>(taken[9]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::atEnd();
   }
@@ -319,10 +340,10 @@ public:
   //  bool QIODevice::reset()
   bool reset() override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQWaveDecoderCall10 call = reinterpret_cast<CuteQWaveDecoderCall10>(taken[10]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWaveDecoderCall10 cuteCall = reinterpret_cast<CuteQWaveDecoderCall10>(taken[10]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::reset();
   }
@@ -330,10 +351,10 @@ public:
   //  qint64 QIODevice::bytesToWrite() const
   qint64 bytesToWrite() const override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQWaveDecoderCall11 call = reinterpret_cast<CuteQWaveDecoderCall11>(taken[11]);
-      qint64 given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWaveDecoderCall11 cuteCall = reinterpret_cast<CuteQWaveDecoderCall11>(taken[11]);
+      qint64 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::bytesToWrite();
   }
@@ -341,10 +362,10 @@ public:
   //  bool QIODevice::canReadLine() const
   bool canReadLine() const override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQWaveDecoderCall12 call = reinterpret_cast<CuteQWaveDecoderCall12>(taken[12]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWaveDecoderCall12 cuteCall = reinterpret_cast<CuteQWaveDecoderCall12>(taken[12]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::canReadLine();
   }
@@ -352,10 +373,10 @@ public:
   //  bool QIODevice::waitForReadyRead(int msecs)
   bool waitForReadyRead(int msecs) override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQWaveDecoderCall13 call = reinterpret_cast<CuteQWaveDecoderCall13>(taken[13]);
-      bool given = call(this, msecs, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWaveDecoderCall13 cuteCall = reinterpret_cast<CuteQWaveDecoderCall13>(taken[13]);
+      bool cuteGiven = cuteCall(this, msecs, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::waitForReadyRead(msecs);
   }
@@ -363,10 +384,10 @@ public:
   //  bool QIODevice::waitForBytesWritten(int msecs)
   bool waitForBytesWritten(int msecs) override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQWaveDecoderCall14 call = reinterpret_cast<CuteQWaveDecoderCall14>(taken[14]);
-      bool given = call(this, msecs, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWaveDecoderCall14 cuteCall = reinterpret_cast<CuteQWaveDecoderCall14>(taken[14]);
+      bool cuteGiven = cuteCall(this, msecs, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::waitForBytesWritten(msecs);
   }
@@ -374,10 +395,10 @@ public:
   //  qint64 QIODevice::readLineData(char *data, qint64 maxlen)
   qint64 readLineData(char *data, qint64 maxlen) override {
     if (taken[15]) {
-      int handled = 0;
-      CuteQWaveDecoderCall15 call = reinterpret_cast<CuteQWaveDecoderCall15>(taken[15]);
-      qint64 given = call(this, data, maxlen, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWaveDecoderCall15 cuteCall = reinterpret_cast<CuteQWaveDecoderCall15>(taken[15]);
+      qint64 cuteGiven = cuteCall(this, data, maxlen, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::readLineData(data, maxlen);
   }
@@ -385,10 +406,10 @@ public:
   //  qint64 QIODevice::skipData(qint64 maxSize)
   qint64 skipData(qint64 maxSize) override {
     if (taken[16]) {
-      int handled = 0;
-      CuteQWaveDecoderCall16 call = reinterpret_cast<CuteQWaveDecoderCall16>(taken[16]);
-      qint64 given = call(this, maxSize, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWaveDecoderCall16 cuteCall = reinterpret_cast<CuteQWaveDecoderCall16>(taken[16]);
+      qint64 cuteGiven = cuteCall(this, maxSize, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::skipData(maxSize);
   }
@@ -397,10 +418,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[17]) {
-      int handled = 0;
-      CuteQWaveDecoderCall17 call = reinterpret_cast<CuteQWaveDecoderCall17>(taken[17]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWaveDecoderCall17 cuteCall = reinterpret_cast<CuteQWaveDecoderCall17>(taken[17]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -410,10 +431,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[18]) {
-      int handled = 0;
-      CuteQWaveDecoderCall18 call = reinterpret_cast<CuteQWaveDecoderCall18>(taken[18]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWaveDecoderCall18 cuteCall = reinterpret_cast<CuteQWaveDecoderCall18>(taken[18]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -423,10 +444,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[19]) {
-      int handled = 0;
-      CuteQWaveDecoderCall19 call = reinterpret_cast<CuteQWaveDecoderCall19>(taken[19]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaveDecoderCall19 cuteCall = reinterpret_cast<CuteQWaveDecoderCall19>(taken[19]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -436,10 +457,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[20]) {
-      int handled = 0;
-      CuteQWaveDecoderCall20 call = reinterpret_cast<CuteQWaveDecoderCall20>(taken[20]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaveDecoderCall20 cuteCall = reinterpret_cast<CuteQWaveDecoderCall20>(taken[20]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -449,10 +470,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[21]) {
-      int handled = 0;
-      CuteQWaveDecoderCall21 call = reinterpret_cast<CuteQWaveDecoderCall21>(taken[21]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaveDecoderCall21 cuteCall = reinterpret_cast<CuteQWaveDecoderCall21>(taken[21]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -462,10 +483,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[22]) {
-      int handled = 0;
-      CuteQWaveDecoderCall22 call = reinterpret_cast<CuteQWaveDecoderCall22>(taken[22]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaveDecoderCall22 cuteCall = reinterpret_cast<CuteQWaveDecoderCall22>(taken[22]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -475,10 +496,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[23]) {
-      int handled = 0;
-      CuteQWaveDecoderCall23 call = reinterpret_cast<CuteQWaveDecoderCall23>(taken[23]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWaveDecoderCall23 cuteCall = reinterpret_cast<CuteQWaveDecoderCall23>(taken[23]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -890,6 +911,23 @@ int ritual_ZN12QWaveDecoder11qt_metacallEN11QMetaObject4CallEiPPv(
     int a1,
     void **a2) {
   return self->qt_metacall(a0, a1, a2);
+}
+
+#endif  // QT_DEPRECATED_SINCE(6, 11)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_DEPRECATED_SINCE(6, 11)
+
+//  qint64 QWaveDecoder::writeData(const char *data, qint64 len)
+extern "C" Q_DECL_EXPORT
+qint64 ritual_own_ZN12QWaveDecoder9writeDataEPKcx(
+    QWaveDecoder *self,
+    const char *data,
+    qint64 len) {
+  return self->QWaveDecoder::writeData(data, len);
 }
 
 #endif  // QT_DEPRECATED_SINCE(6, 11)

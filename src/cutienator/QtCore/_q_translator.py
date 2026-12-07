@@ -78,6 +78,12 @@ class QTranslator(QObject):
   - Qt tells when it has removed the C++ QTranslator. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
+  - A class of a program built on QTranslator writes a function of
+    '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -140,22 +146,21 @@ class QTranslator(QObject):
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QTranslator'
 
-  #  The functions Qt calls itself that QTranslator is the first to declare
-  #  and that cannot be handed to Python yet, each as Qt declares it. A class
-  #  of a program that writes one of them anew is refused, since Qt would
-  #  never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'translate': (
-          'QString QTranslator::translate(const char *, const char *, '
-          'const char *, int) const',
-      ),
-  }
-
   #  The functions Qt calls itself that QTranslator is the first to declare.
   #  A class of a program built on it can write one anew, and Qt then calls
   #  that. For each name: the key C++ knows the function by, what it gives,
   #  and what it takes.
   __virtual_functions__ = {
+      'translate': (
+          ('_ZNK11QTranslator9translateEPKcS1_S1_i',
+           ('address', 'text', ''),
+           (
+               ('address', 'chars', ''),
+               ('address', 'chars', ''),
+               ('address', 'chars', ''),
+               ('int', 'number', ''),
+           )),
+      ),
       'isEmpty': (
           ('_ZNK11QTranslator7isEmptyEv',
            ('bool', 'number', ''),
@@ -250,8 +255,11 @@ class QTranslator(QObject):
     """
     #  QString QTranslator::translate(const char *context, const char
     #      *sourceText, const char *disambiguation, int n) const
+    ritual = 'ritual_ZNK11QTranslator9translateEPKcS1_S1_i'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK11QTranslator9translateEPKcS1_S1_i'
     return self.uglySide.call(
-        'ritual_ZNK11QTranslator9translateEPKcS1_S1_i',
+        ritual,
         self._bytesOf(context), self._bytesOf(sourceText),
         self._bytesOf(disambiguation), n,
     )

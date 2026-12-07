@@ -41,8 +41,9 @@ class QGrpcInterceptorChainPrivate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QGrpcInterceptorChainPrivate that has a ritual and
-  that Python can call so far, 2 names in all: 'clear', 'hasHandlerFor'. It
-  can be made from Python, in 1 way; see '__init__'.
+  that Python can call so far, 2 names in all: 'clear', 'hasHandlerFor'. None
+  can be made from Python: one comes out of a function of another class that
+  gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,7 +58,7 @@ class QGrpcInterceptorChainPrivate(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 6 functions Qt declares: 1 the compiler refuses code it writes
+  2 of the 6 functions Qt declares: 2 the compiler refuses code it writes
   itself for the class, where the file stands, and names no line of the
   ritual.
 
@@ -74,8 +75,8 @@ class QGrpcInterceptorChainPrivate(CuteMixin, metaclass=MetaCute):
   - A function giving a QGrpcInterceptorChainPrivate back gives a copy the
     ritual made for Python, in a new cute QGrpcInterceptorChainPrivate.
   - Each name of Qt's QGrpcInterceptorChainPrivate that has no cute function
-    yet, 'add', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+    yet, '__init__', 'add', holds a function that raises
+    'NotImplementedError', and its docstring says why.
   """
 
   #  The classes Qt writes inside QGrpcInterceptorChainPrivate, each a class
@@ -331,21 +332,31 @@ class QGrpcInterceptorChainPrivate(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload()
-  def __init__(self) -> None:
+  @staticmethod
+  def __init__(*__, **_) -> Never:
     """
-    Notes what was given, for Qt's
-    'QGrpcInterceptorChainPrivate::QGrpcInterceptorChainPrivate()', which is
-    called at the first use.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qgrpcinterceptorchainprivate.html
+    - Qt's 'QGrpcInterceptorChainPrivate::QGrpcInterceptorChainPrivate(const
+      QGrpcInterceptorChainPrivate &other)': the compiler refuses code it
+      writes itself for the class, where the file stands, and names no line
+      of the ritual: call to deleted constructor of
+      'QGrpcInterceptorChainPrivate::Entry'.
+    - Qt's 'QGrpcInterceptorChainPrivate::QGrpcInterceptorChainPrivate()':
+      the compiler refuses code it writes itself for the class, where the
+      file stands, and names no line of the ritual: call to deleted
+      constructor of 'QGrpcInterceptorChainPrivate::Entry'.
     """
-    #  QGrpcInterceptorChainPrivate::QGrpcInterceptorChainPrivate()
-    self._noteCreation(
-        QGrpcInterceptorChainPrivate, lambda: Rituals.callFrom(
-            'QtGrpc', 'ritual_ZN28QGrpcInterceptorChainPrivateC1Ev',
-        ))
+    raise NotImplementedError(
+        "'QGrpcInterceptorChainPrivate.__init__' has no cute function yet. "
+        "Qt's "
+        "'QGrpcInterceptorChainPrivate::QGrpcInterceptorChainPrivate(const "
+        "QGrpcInterceptorChainPrivate &other)': the compiler refuses code "
+        "it writes itself for the class, where the file stands, and names "
+        "no line of the ritual: call to deleted constructor of "
+        "'QGrpcInterceptorChainPrivate::Entry'. Qt's "
+        "'QGrpcInterceptorChainPrivate::QGrpcInterceptorChainPrivate()': "
+        "the compiler refuses code it writes itself for the class, where "
+        "the file stands, and names no line of the ritual: call to deleted "
+        "constructor of 'QGrpcInterceptorChainPrivate::Entry'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

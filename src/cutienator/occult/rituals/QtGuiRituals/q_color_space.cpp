@@ -433,3 +433,21 @@ QDebug *ritual_Zls6QDebugRK11QColorSpace(
   return new QDebug(operator<<(*dbg, *colorSpace));
 }
 #endif  // !defined(QT_NO_DEBUG_STREAM)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QColorSpace, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QColorSpace() {
+  return new QMetaType(QMetaType::fromType<QColorSpace>());
+}
+
+//  the meta-object moc wrote for QColorSpace, which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QColorSpace() {
+  return &QColorSpace::staticMetaObject;
+}

@@ -20,8 +20,9 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from . import QMetaSequence, QMetaType, QVariant
-  from . import QtMetaContainerPrivate
+  from typing import Never
+
+  from . import QMetaSequence, QMetaType, QVariant, QtMetaContainerPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -130,90 +131,6 @@ class Sequence(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def begin(self) -> QtMetaContainerPrivate.SequentialConstIterator:
-    """
-    Calls Qt's 'ConstIterator QtMetaContainerPrivate::Sequence::begin()
-    const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qtmetacontainerprivate-sequence.html#begin
-
-    Returns
-    -------
-
-    QtMetaContainerPrivate.SequentialConstIterator
-      A new cute QtMetaContainerPrivate::SequentialConstIterator around
-      the copy Qt gave back. Python owns it.
-    """
-    #  ConstIterator QtMetaContainerPrivate::Sequence::begin() const
-    address = self.uglySide.call(
-        'ritual_ZNK22QtMetaContainerPrivate8Sequence5beginEv',
-    )
-    return self._ownConstIterator(address)
-
-  def end(self) -> QtMetaContainerPrivate.SequentialConstIterator:
-    """
-    Calls Qt's 'ConstIterator QtMetaContainerPrivate::Sequence::end()
-    const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qtmetacontainerprivate-sequence.html#end
-
-    Returns
-    -------
-
-    QtMetaContainerPrivate.SequentialConstIterator
-      A new cute QtMetaContainerPrivate::SequentialConstIterator around
-      the copy Qt gave back. Python owns it.
-    """
-    #  ConstIterator QtMetaContainerPrivate::Sequence::end() const
-    address = self.uglySide.call(
-        'ritual_ZNK22QtMetaContainerPrivate8Sequence3endEv',
-    )
-    return self._ownConstIterator(address)
-
-  def constBegin(self) -> QtMetaContainerPrivate.SequentialConstIterator:
-    """
-    Calls Qt's 'ConstIterator QtMetaContainerPrivate::Sequence::constBegin()
-    const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qtmetacontainerprivate-sequence.html#constBegin
-
-    Returns
-    -------
-
-    QtMetaContainerPrivate.SequentialConstIterator
-      A new cute QtMetaContainerPrivate::SequentialConstIterator around
-      the copy Qt gave back. Python owns it.
-    """
-    #  ConstIterator QtMetaContainerPrivate::Sequence::constBegin() const
-    address = self.uglySide.call(
-        'ritual_ZNK22QtMetaContainerPrivate8Sequence10constBeginEv',
-    )
-    return self._ownConstIterator(address)
-
-  def constEnd(self) -> QtMetaContainerPrivate.SequentialConstIterator:
-    """
-    Calls Qt's 'ConstIterator QtMetaContainerPrivate::Sequence::constEnd()
-    const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qtmetacontainerprivate-sequence.html#constEnd
-
-    Returns
-    -------
-
-    QtMetaContainerPrivate.SequentialConstIterator
-      A new cute QtMetaContainerPrivate::SequentialConstIterator around
-      the copy Qt gave back. Python owns it.
-    """
-    #  ConstIterator QtMetaContainerPrivate::Sequence::constEnd() const
-    address = self.uglySide.call(
-        'ritual_ZNK22QtMetaContainerPrivate8Sequence8constEndEv',
-    )
-    return self._ownConstIterator(address)
-
   @overload(int)
   def at(self, idx: int) -> QVariant:
     """
@@ -293,14 +210,6 @@ class Sequence(CuteMixin, metaclass=MetaCute):
         idx, self._valueOf(value),
     )
 
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
   @staticmethod
   def _ownConstIterator(
       address: int,
@@ -347,6 +256,14 @@ class Sequence(CuteMixin, metaclass=MetaCute):
         'ritual_drop_QtMetaContainerPrivate_Sequence__QtMetaContainerPriv'
         'ate_Sequence_Iterator')
     return iterator
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   def __copy__(self) -> Sequence:
     """
@@ -467,46 +384,6 @@ class Sequence(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def mutableBegin(self) -> QtMetaContainerPrivate.SequentialIterator:
-    """
-    Calls Qt's 'Iterator QtMetaContainerPrivate::Sequence::mutableBegin()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qtmetacontainerprivate-sequence.html#mutableBegin
-
-    Returns
-    -------
-
-    QtMetaContainerPrivate.SequentialIterator
-      A new cute QtMetaContainerPrivate::SequentialIterator around the copy
-      Qt gave back. Python owns it.
-    """
-    #  Iterator QtMetaContainerPrivate::Sequence::mutableBegin()
-    address = self.uglySide.call(
-        'ritual_ZN22QtMetaContainerPrivate8Sequence12mutableBeginEv',
-    )
-    return self._ownIterator(address)
-
-  def mutableEnd(self) -> QtMetaContainerPrivate.SequentialIterator:
-    """
-    Calls Qt's 'Iterator QtMetaContainerPrivate::Sequence::mutableEnd()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qtmetacontainerprivate-sequence.html#mutableEnd
-
-    Returns
-    -------
-
-    QtMetaContainerPrivate.SequentialIterator
-      A new cute QtMetaContainerPrivate::SequentialIterator around the copy
-      Qt gave back. Python owns it.
-    """
-    #  Iterator QtMetaContainerPrivate::Sequence::mutableEnd()
-    address = self.uglySide.call(
-        'ritual_ZN22QtMetaContainerPrivate8Sequence10mutableEndEv',
-    )
-    return self._ownIterator(address)
 
   @overload(QVariant)
   def append(self, value: QVariant) -> None:
@@ -632,3 +509,151 @@ class Sequence(CuteMixin, metaclass=MetaCute):
         'ionE',
         position.value,
     )
+
+  def begin(self) -> QtMetaContainerPrivate.SequentialConstIterator:
+    """
+    Calls Qt's 'ConstIterator QtMetaContainerPrivate::Sequence::begin()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmetacontainerprivate-sequence.html#begin
+
+    Returns
+    -------
+
+    QtMetaContainerPrivate.SequentialConstIterator
+      A new cute QtMetaContainerPrivate::SequentialConstIterator around
+      the copy Qt gave back. Python owns it.
+    """
+    #  ConstIterator QtMetaContainerPrivate::Sequence::begin() const
+    address = self.uglySide.call(
+        'ritual_ZNK22QtMetaContainerPrivate8Sequence5beginEv',
+    )
+    iterator = self._ownConstIterator(address)
+    #  Qt's iterator reads its iterable as long as it lives, its
+    #  removal included; see 'CuteMixin._standOn'.
+    iterator._standOn(self)
+    return iterator
+
+  def constBegin(self) -> QtMetaContainerPrivate.SequentialConstIterator:
+    """
+    Calls Qt's 'ConstIterator QtMetaContainerPrivate::Sequence::constBegin()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmetacontainerprivate-sequence.html#constBegin
+
+    Returns
+    -------
+
+    QtMetaContainerPrivate.SequentialConstIterator
+      A new cute QtMetaContainerPrivate::SequentialConstIterator around
+      the copy Qt gave back. Python owns it.
+    """
+    #  ConstIterator QtMetaContainerPrivate::Sequence::constBegin() const
+    address = self.uglySide.call(
+        'ritual_ZNK22QtMetaContainerPrivate8Sequence10constBeginEv',
+    )
+    iterator = self._ownConstIterator(address)
+    #  Qt's iterator reads its iterable as long as it lives, its
+    #  removal included; see 'CuteMixin._standOn'.
+    iterator._standOn(self)
+    return iterator
+
+  def constEnd(self) -> QtMetaContainerPrivate.SequentialConstIterator:
+    """
+    Calls Qt's 'ConstIterator QtMetaContainerPrivate::Sequence::constEnd()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmetacontainerprivate-sequence.html#constEnd
+
+    Returns
+    -------
+
+    QtMetaContainerPrivate.SequentialConstIterator
+      A new cute QtMetaContainerPrivate::SequentialConstIterator around
+      the copy Qt gave back. Python owns it.
+    """
+    #  ConstIterator QtMetaContainerPrivate::Sequence::constEnd() const
+    address = self.uglySide.call(
+        'ritual_ZNK22QtMetaContainerPrivate8Sequence8constEndEv',
+    )
+    iterator = self._ownConstIterator(address)
+    #  Qt's iterator reads its iterable as long as it lives, its
+    #  removal included; see 'CuteMixin._standOn'.
+    iterator._standOn(self)
+    return iterator
+
+  def end(self) -> QtMetaContainerPrivate.SequentialConstIterator:
+    """
+    Calls Qt's 'ConstIterator QtMetaContainerPrivate::Sequence::end()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmetacontainerprivate-sequence.html#end
+
+    Returns
+    -------
+
+    QtMetaContainerPrivate.SequentialConstIterator
+      A new cute QtMetaContainerPrivate::SequentialConstIterator around
+      the copy Qt gave back. Python owns it.
+    """
+    #  ConstIterator QtMetaContainerPrivate::Sequence::end() const
+    address = self.uglySide.call(
+        'ritual_ZNK22QtMetaContainerPrivate8Sequence3endEv',
+    )
+    iterator = self._ownConstIterator(address)
+    #  Qt's iterator reads its iterable as long as it lives, its
+    #  removal included; see 'CuteMixin._standOn'.
+    iterator._standOn(self)
+    return iterator
+
+  def mutableBegin(self) -> QtMetaContainerPrivate.SequentialIterator:
+    """
+    Calls Qt's 'Iterator QtMetaContainerPrivate::Sequence::mutableBegin()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmetacontainerprivate-sequence.html#mutableBegin
+
+    Returns
+    -------
+
+    QtMetaContainerPrivate.SequentialIterator
+      A new cute QtMetaContainerPrivate::SequentialIterator around the copy
+      Qt gave back. Python owns it.
+    """
+    #  Iterator QtMetaContainerPrivate::Sequence::mutableBegin()
+    address = self.uglySide.call(
+        'ritual_ZN22QtMetaContainerPrivate8Sequence12mutableBeginEv',
+    )
+    iterator = self._ownIterator(address)
+    #  Qt's iterator reads its iterable as long as it lives, its
+    #  removal included; see 'CuteMixin._standOn'.
+    iterator._standOn(self)
+    return iterator
+
+  def mutableEnd(self) -> QtMetaContainerPrivate.SequentialIterator:
+    """
+    Calls Qt's 'Iterator QtMetaContainerPrivate::Sequence::mutableEnd()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmetacontainerprivate-sequence.html#mutableEnd
+
+    Returns
+    -------
+
+    QtMetaContainerPrivate.SequentialIterator
+      A new cute QtMetaContainerPrivate::SequentialIterator around the copy
+      Qt gave back. Python owns it.
+    """
+    #  Iterator QtMetaContainerPrivate::Sequence::mutableEnd()
+    address = self.uglySide.call(
+        'ritual_ZN22QtMetaContainerPrivate8Sequence10mutableEndEv',
+    )
+    iterator = self._ownIterator(address)
+    #  Qt's iterator reads its iterable as long as it lives, its
+    #  removal included; see 'CuteMixin._standOn'.
+    iterator._standOn(self)
+    return iterator

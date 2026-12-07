@@ -110,6 +110,7 @@
     ],
     "ritual_set_21QStyleKitStylePrivate26subElementAnimationReaders": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QStyleKitStylePrivate": ["address"]
   }
 }

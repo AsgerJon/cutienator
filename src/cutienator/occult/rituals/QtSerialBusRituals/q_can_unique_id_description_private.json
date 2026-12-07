@@ -37,6 +37,7 @@
     ],
     "ritual_set_30QCanUniqueIdDescriptionPrivate9bitLength": [
       "nothing", "address", "unsigned char"
-    ]
+    ],
+    "ritual_meta_type_QCanUniqueIdDescriptionPrivate": ["address"]
   }
 }

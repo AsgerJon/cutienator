@@ -58,6 +58,8 @@
     ],
     "ritual_set_17QSGTexturePrivate15anisotropyLevel": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_take_QSGTexturePrivate": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QSGTexturePrivate": ["address"]
   }
 }

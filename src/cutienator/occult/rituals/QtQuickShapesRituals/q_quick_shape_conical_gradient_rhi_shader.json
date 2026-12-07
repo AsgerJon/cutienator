@@ -29,6 +29,7 @@
     ],
     "ritual_set_35QQuickShapeConicalGradientRhiShader7m_angle": [
       "nothing", "address", "float"
-    ]
+    ],
+    "ritual_meta_type_QQuickShapeConicalGradientRhiShader": ["address"]
   }
 }

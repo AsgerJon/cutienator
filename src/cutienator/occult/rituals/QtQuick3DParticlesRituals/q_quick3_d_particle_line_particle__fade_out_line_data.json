@@ -61,6 +61,15 @@
     ],
     "ritual_list_drop_QQuick3DParticleLineParticle__FadeOutLineData": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QQuick3DParticleLineParticle_FadeOutLineData": [
+      "address"
+    ],
+    "ritual_list_meta_type_QQuick3DParticleLineParticle__FadeOutLineData": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QQuick3DParticleLineParticle__FadeOutLineData": [
+      "address"
     ]
   }
 }

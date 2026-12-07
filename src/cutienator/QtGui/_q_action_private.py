@@ -96,6 +96,12 @@ class QActionPrivate(QObjectPrivate):
   - Each name of Qt's QActionPrivate that has no cute function yet,
     'redoGrabAlternate', holds a function that raises 'NotImplementedError',
     and its docstring says why.
+  - A class of a program built on QActionPrivate writes a function of
+    '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -146,17 +152,6 @@ class QActionPrivate(QObjectPrivate):
   __take_ritual__ = 'ritual_take_QActionPrivate'
 
   #  The functions Qt calls itself that QActionPrivate is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'contextMatcher': (
-          'QShortcutMap::ContextMatcher QActionPrivate::contextMatcher() '
-          'const',
-      ),
-  }
-
-  #  The functions Qt calls itself that QActionPrivate is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
@@ -164,6 +159,11 @@ class QActionPrivate(QObjectPrivate):
       'destroy': (
           ('_ZN14QActionPrivate7destroyEv',
            ('nothing', 'nothing', ''),
+           ()),
+      ),
+      'contextMatcher': (
+          ('_ZNK14QActionPrivate14contextMatcherEv',
+           ('address', 'memory', ''),
            ()),
       ),
       'menu': (
@@ -499,7 +499,10 @@ class QActionPrivate(QObjectPrivate):
       as a number; None when Qt gave back no address.
     """
     #  QShortcutMap::ContextMatcher QActionPrivate::contextMatcher() const
-    return self.uglySide.call('ritual_ZNK14QActionPrivate14contextMatcherEv')
+    ritual = 'ritual_ZNK14QActionPrivate14contextMatcherEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK14QActionPrivate14contextMatcherEv'
+    return self.uglySide.call(ritual)
 
   def menu(self) -> Optional[QObject]:
     """

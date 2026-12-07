@@ -213,3 +213,15 @@ void ritual_set_20QSGBasicGeometryNode11m_clip_list(
     const QSGClipNode *value) {
   self->m_clip_list = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QSGBasicGeometryNode, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSGBasicGeometryNode() {
+  return new QMetaType(QMetaType::fromType<QSGBasicGeometryNode>());
+}

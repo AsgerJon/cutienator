@@ -15,6 +15,7 @@
     "ritual_get_23QPendingGeoPositionInfo6hasFix": ["bool", "address"],
     "ritual_set_23QPendingGeoPositionInfo6hasFix": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QPendingGeoPositionInfo": ["address"]
   }
 }

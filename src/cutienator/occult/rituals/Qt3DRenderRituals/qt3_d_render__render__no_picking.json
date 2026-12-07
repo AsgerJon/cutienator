@@ -9,6 +9,7 @@
     "ritual_ZN10Qt3DRender6Render9NoPickingD1Ev": ["nothing", "address"],
     "ritual_take_Qt3DRender_Render_NoPicking": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_Render_NoPicking": ["address"]
   }
 }

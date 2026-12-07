@@ -25,11 +25,10 @@ from ..QtQml import QQmlParserStatus
 from ..QtStateMachine import QSignalTransition
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QBindable, QMetaObject
   from ..QtStateMachine import QState
-  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -139,7 +138,8 @@ class TimeoutTransition(QSignalTransition, QQmlParserStatus):
     #  QString TimeoutTransition::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtStateMachineQml', 'ritual_ZN17TimeoutTransition2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -293,7 +293,8 @@ class TimeoutTransition(QSignalTransition, QQmlParserStatus):
     #  TimeoutTransition::TimeoutTransition(QState *parent)
     self._noteCreation(TimeoutTransition, lambda: Rituals.callFrom(
         'QtStateMachineQml', 'ritual_ZN17TimeoutTransitionC1EP6QState',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

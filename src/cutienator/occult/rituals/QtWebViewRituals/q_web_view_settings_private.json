@@ -9,6 +9,7 @@
     "ritual_ZN23QWebViewSettingsPrivateC1Ev": ["address"],
     "ritual_take_QWebViewSettingsPrivate": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_meta_type_QWebViewSettingsPrivate": ["address"]
   }
 }

@@ -39,6 +39,7 @@
     ],
     "ritual_ZN10ListLayout15getRoleOrCreateERK7QStringNS_4Role8DataTypeE": [
       "address", "address", "text", "int"
-    ]
+    ],
+    "ritual_meta_type_ListLayout": ["address"]
   }
 }

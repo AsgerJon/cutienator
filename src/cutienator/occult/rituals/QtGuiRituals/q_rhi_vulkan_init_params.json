@@ -27,6 +27,7 @@
     ],
     "ritual_set_20QRhiVulkanInitParams16deviceExtensions": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QRhiVulkanInitParams": ["address"]
   }
 }

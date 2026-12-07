@@ -31,6 +31,9 @@
     ],
     "ritual_set_12QSpirvShader37SeparateToCombinedImageSamplerMapping19combinedSamplerName": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QSpirvShader_SeparateToCombinedImageSamplerMapping": [
+      "address"
     ]
   }
 }

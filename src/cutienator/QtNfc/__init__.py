@@ -92,6 +92,18 @@ else:
       'QNfcNdefNotifier': '_q_nfc_ndef_notifier',
       'QNfcTagType4NdefFsm': '_q_nfc_tag_type4_ndef_fsm',
   }
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_q_ndef_filter', 'QNdefFilter.Record'): 'QNdefFilter.Record',
+      ('_q_near_field_target',
+       'QNearFieldTarget.RequestId'):
+          'QNearFieldTarget.RequestId',
+      ('_q_near_field_target',
+       'QNearFieldTarget.RequestIdPrivate'):
+          'QNearFieldTarget.RequestIdPrivate',
+  }
 
 
   def __getattr__(name: str) -> Any:

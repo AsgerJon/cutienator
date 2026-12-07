@@ -127,6 +127,25 @@
     ],
     "ritual_own_ZN19QAccessibleLineEdit11replaceTextEiiRK7QString": [
       "nothing", "address", "int", "int", "text"
-    ]
+    ],
+    "ritual_ZN19QAccessibleLineEditC1EP7QWidgetRK7QString": [
+      "address", "address", "text"
+    ],
+    "ritual_own_ZNK19QAccessibleLineEdit10attributesEiPiS0_": [
+      "text", "address", "int", "address", "address"
+    ],
+    "ritual_own_ZNK19QAccessibleLineEdit9selectionEiPiS0_": [
+      "nothing", "address", "int", "address", "address"
+    ],
+    "ritual_own_ZNK19QAccessibleLineEdit16textBeforeOffsetEiN11QAccessible16TextBoundaryTypeEPiS2_": [
+      "text", "address", "int", "int", "address", "address"
+    ],
+    "ritual_own_ZNK19QAccessibleLineEdit15textAfterOffsetEiN11QAccessible16TextBoundaryTypeEPiS2_": [
+      "text", "address", "int", "int", "address", "address"
+    ],
+    "ritual_own_ZNK19QAccessibleLineEdit12textAtOffsetEiN11QAccessible16TextBoundaryTypeEPiS2_": [
+      "text", "address", "int", "int", "address", "address"
+    ],
+    "ritual_meta_type_QAccessibleLineEdit": ["address"]
   }
 }

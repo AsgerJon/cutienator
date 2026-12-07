@@ -20,6 +20,7 @@
     "ritual_ZN13QDirEntryInfo8baseNameEv": ["text", "address"],
     "ritual_ZN13QDirEntryInfo16completeBaseNameEv": ["text", "address"],
     "ritual_ZN13QDirEntryInfo6suffixEv": ["text", "address"],
-    "ritual_ZN13QDirEntryInfo14completeSuffixEv": ["text", "address"]
+    "ritual_ZN13QDirEntryInfo14completeSuffixEv": ["text", "address"],
+    "ritual_meta_type_QDirEntryInfo": ["address"]
   }
 }

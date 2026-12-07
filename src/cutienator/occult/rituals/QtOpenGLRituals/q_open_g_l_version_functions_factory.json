@@ -27,6 +27,7 @@
     "ritual_ZN30QOpenGLVersionFunctionsFactoryC1Ev": ["address"],
     "ritual_ZN30QOpenGLVersionFunctionsFactoryC1ERKS_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpenGLVersionFunctionsFactory": ["address"]
   }
 }

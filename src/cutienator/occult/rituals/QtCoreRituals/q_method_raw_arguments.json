@@ -10,6 +10,7 @@
     "ritual_get_19QMethodRawArguments9arguments": ["address", "address"],
     "ritual_set_19QMethodRawArguments9arguments": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QMethodRawArguments": ["address"]
   }
 }

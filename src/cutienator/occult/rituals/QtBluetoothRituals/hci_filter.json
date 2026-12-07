@@ -15,6 +15,7 @@
     "ritual_get_10hci_filter6opcode": ["unsigned short", "address"],
     "ritual_set_10hci_filter6opcode": [
       "nothing", "address", "unsigned short"
-    ]
+    ],
+    "ritual_meta_type_hci_filter": ["address"]
   }
 }

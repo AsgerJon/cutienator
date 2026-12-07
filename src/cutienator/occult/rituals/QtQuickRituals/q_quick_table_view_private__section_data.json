@@ -23,6 +23,7 @@
     ],
     "ritual_set_22QQuickTableViewPrivate11SectionData9prevIndex": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QQuickTableViewPrivate_SectionData": ["address"]
   }
 }

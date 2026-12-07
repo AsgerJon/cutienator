@@ -14,6 +14,7 @@
     "ritual_take_Qt3DCore_BoundingVolumeJobProcessor": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_ZN8Qt3DCore26BoundingVolumeJobProcessorC1Ev": ["address"]
+    "ritual_ZN8Qt3DCore26BoundingVolumeJobProcessorC1Ev": ["address"],
+    "ritual_meta_type_Qt3DCore_BoundingVolumeJobProcessor": ["address"]
   }
 }

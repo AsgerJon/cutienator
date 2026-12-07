@@ -87,6 +87,7 @@
     "ritual_get_21QAuthenticatorPrivate10userDomain": ["text", "address"],
     "ritual_set_21QAuthenticatorPrivate10userDomain": [
       "nothing", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_QAuthenticatorPrivate": ["address"]
   }
 }

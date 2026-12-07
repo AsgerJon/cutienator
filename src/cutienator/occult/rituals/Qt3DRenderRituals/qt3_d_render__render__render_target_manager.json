@@ -23,6 +23,7 @@
     ],
     "ritual_set_10Qt3DRender6Render19RenderTargetManager26m_renderTargetIdsToCleanup": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_Render_RenderTargetManager": ["address"]
   }
 }

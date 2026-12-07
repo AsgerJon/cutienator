@@ -47,6 +47,7 @@
     ],
     "ritual_set_19QtMultimediaPrivate17QSoundEffectVoice14m_currentFrame": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QtMultimediaPrivate_QSoundEffectVoice": ["address"]
   }
 }

@@ -189,6 +189,9 @@
     "ritual_drop_QCborArray__QCborArray_iterator": ["nothing", "address"],
     "ritual_drop_QCborArray__QCborArray_const_iterator": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QCborArray": ["address"],
+    "ritual_list_meta_type_QCborArray": ["address"],
+    "ritual_list_meta_sequence_QCborArray": ["address"]
   }
 }

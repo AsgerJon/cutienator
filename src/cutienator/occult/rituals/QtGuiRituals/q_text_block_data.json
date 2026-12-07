@@ -24,6 +24,7 @@
     "ritual_get_14QTextBlockData6hidden": ["unsigned int", "address"],
     "ritual_set_14QTextBlockData6hidden": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QTextBlockData": ["address"]
   }
 }

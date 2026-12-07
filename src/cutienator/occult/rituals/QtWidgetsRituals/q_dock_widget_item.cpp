@@ -146,3 +146,21 @@ QSize *ritual_own_ZNK15QDockWidgetItem8sizeHintEv(
 
 #endif  // QT_CONFIG(dockwidget)
 #endif  // QT_CONFIG(dockwidget)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(dockwidget)
+#if QT_CONFIG(dockwidget)
+
+//  the QMetaType of QDockWidgetItem, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QDockWidgetItem() {
+  return new QMetaType(QMetaType::fromType<QDockWidgetItem>());
+}
+
+#endif  // QT_CONFIG(dockwidget)
+#endif  // QT_CONFIG(dockwidget)

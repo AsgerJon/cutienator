@@ -108,6 +108,7 @@
     "ritual_get_9QtPrivate12XmlStringRef6m_size": ["long long", "address"],
     "ritual_set_9QtPrivate12XmlStringRef6m_size": [
       "nothing", "address", "long long"
-    ]
+    ],
+    "ritual_meta_type_QtPrivate_XmlStringRef": ["address"]
   }
 }

@@ -646,6 +646,7 @@
     ],
     "ritual_ZN20QOpenGLTextureHelper27qt_CompressedTextureImage3DEjjjijiiiiiPKv": [
       "nothing", "address", "unsigned int", "unsigned int", "unsigned int", "int", "unsigned int", "int", "int", "int", "int", "int", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpenGLTextureHelper": ["address"]
   }
 }

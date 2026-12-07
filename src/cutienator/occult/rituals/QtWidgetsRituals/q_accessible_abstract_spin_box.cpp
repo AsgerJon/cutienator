@@ -762,6 +762,17 @@ inline QAccessibleInterface *QAccessibleAbstractSpinBox::lineEditIface() const
 }
 #endif  // QT_CONFIG(spinbox)
 #endif  // QT_CONFIG(accessibility)
+
+//  from src/widgets/accessible/rangecontrols.cpp, line 44, as _ZN26QAccessibleAbstractSpinBoxC1EP7QWidget
+#if QT_CONFIG(accessibility)
+#if QT_CONFIG(spinbox)
+inline QAccessibleAbstractSpinBox::QAccessibleAbstractSpinBox(QWidget *w)
+    : QAccessibleWidgetV2(w, QAccessible::SpinBox), lineEdit(nullptr)
+{
+    Q_ASSERT(abstractSpinBox());
+}
+#endif  // QT_CONFIG(spinbox)
+#endif  // QT_CONFIG(accessibility)
 //  -----------------------------------------------------------------------
 
 //  A QAccessibleAbstractSpinBox that Python can take functions over in. Every QAccessibleAbstractSpinBox
@@ -814,139 +825,164 @@ typedef void (*CuteQAccessibleAbstractSpinBoxCall8)(const void *, int, int, int 
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
 #if QT_CONFIG(spinbox)
-typedef int (*CuteQAccessibleAbstractSpinBoxCall9)(const void *, int *);
+typedef QString * (*CuteQAccessibleAbstractSpinBoxCall9)(const void *, int, int *, int *, int *);
 #endif  // QT_CONFIG(spinbox)
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
 #if QT_CONFIG(spinbox)
-typedef const QRect * (*CuteQAccessibleAbstractSpinBoxCall10)(const void *, int, int *);
+typedef int (*CuteQAccessibleAbstractSpinBoxCall10)(const void *, int *);
 #endif  // QT_CONFIG(spinbox)
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
 #if QT_CONFIG(spinbox)
-typedef int (*CuteQAccessibleAbstractSpinBoxCall11)(const void *, int *);
+typedef const QRect * (*CuteQAccessibleAbstractSpinBoxCall11)(const void *, int, int *);
 #endif  // QT_CONFIG(spinbox)
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
 #if QT_CONFIG(spinbox)
-typedef int (*CuteQAccessibleAbstractSpinBoxCall12)(const void *, const QPoint *, int *);
+typedef int (*CuteQAccessibleAbstractSpinBoxCall12)(const void *, int *);
 #endif  // QT_CONFIG(spinbox)
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
 #if QT_CONFIG(spinbox)
-typedef QString * (*CuteQAccessibleAbstractSpinBoxCall13)(const void *, int, int, int *);
+typedef int (*CuteQAccessibleAbstractSpinBoxCall13)(const void *, const QPoint *, int *);
 #endif  // QT_CONFIG(spinbox)
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQAccessibleAbstractSpinBoxCall14)(const void *, int, int *);
+typedef void (*CuteQAccessibleAbstractSpinBoxCall14)(const void *, int, int *, int *, int *);
 #endif  // QT_CONFIG(spinbox)
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQAccessibleAbstractSpinBoxCall15)(const void *, int, int *);
+typedef QString * (*CuteQAccessibleAbstractSpinBoxCall15)(const void *, int, int, int *);
 #endif  // QT_CONFIG(spinbox)
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQAccessibleAbstractSpinBoxCall16)(const void *, int, int, int, int *);
+typedef QString * (*CuteQAccessibleAbstractSpinBoxCall16)(const void *, int, int, int *, int *, int *);
 #endif  // QT_CONFIG(spinbox)
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
 #if QT_CONFIG(spinbox)
-typedef int (*CuteQAccessibleAbstractSpinBoxCall17)(const void *, int *);
+typedef QString * (*CuteQAccessibleAbstractSpinBoxCall17)(const void *, int, int, int *, int *, int *);
 #endif  // QT_CONFIG(spinbox)
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQAccessibleAbstractSpinBoxCall18)(const void *, int, int, int *);
+typedef QString * (*CuteQAccessibleAbstractSpinBoxCall18)(const void *, int, int, int *, int *, int *);
 #endif  // QT_CONFIG(spinbox)
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQAccessibleAbstractSpinBoxCall19)(const void *, int, int, int *);
+typedef void (*CuteQAccessibleAbstractSpinBoxCall19)(const void *, int, int *);
 #endif  // QT_CONFIG(spinbox)
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQAccessibleAbstractSpinBoxCall20)(const void *, int, const QString *, int *);
+typedef void (*CuteQAccessibleAbstractSpinBoxCall20)(const void *, int, int *);
 #endif  // QT_CONFIG(spinbox)
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
 #if QT_CONFIG(spinbox)
-typedef void (*CuteQAccessibleAbstractSpinBoxCall21)(const void *, int, int, const QString *, int *);
+typedef void (*CuteQAccessibleAbstractSpinBoxCall21)(const void *, int, int, int, int *);
 #endif  // QT_CONFIG(spinbox)
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef const QList<QAccessible::Attribute> * (*CuteQAccessibleAbstractSpinBoxCall22)(const void *, int *);
+#if QT_CONFIG(spinbox)
+typedef int (*CuteQAccessibleAbstractSpinBoxCall22)(const void *, int *);
+#endif  // QT_CONFIG(spinbox)
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef const QVariant * (*CuteQAccessibleAbstractSpinBoxCall23)(const void *, int, int *);
+#if QT_CONFIG(spinbox)
+typedef void (*CuteQAccessibleAbstractSpinBoxCall23)(const void *, int, int, int *);
+#endif  // QT_CONFIG(spinbox)
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef bool (*CuteQAccessibleAbstractSpinBoxCall24)(const void *, int *);
+#if QT_CONFIG(spinbox)
+typedef void (*CuteQAccessibleAbstractSpinBoxCall24)(const void *, int, int, int *);
+#endif  // QT_CONFIG(spinbox)
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef void * (*CuteQAccessibleAbstractSpinBoxCall25)(const void *, int *);
+#if QT_CONFIG(spinbox)
+typedef void (*CuteQAccessibleAbstractSpinBoxCall25)(const void *, int, const QString *, int *);
+#endif  // QT_CONFIG(spinbox)
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef int (*CuteQAccessibleAbstractSpinBoxCall26)(const void *, int *);
+#if QT_CONFIG(spinbox)
+typedef void (*CuteQAccessibleAbstractSpinBoxCall26)(const void *, int, int, const QString *, int *);
+#endif  // QT_CONFIG(spinbox)
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef int (*CuteQAccessibleAbstractSpinBoxCall27)(const void *, const QAccessibleInterface *, int *);
+typedef const QList<QAccessible::Attribute> * (*CuteQAccessibleAbstractSpinBoxCall27)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef void * (*CuteQAccessibleAbstractSpinBoxCall28)(const void *, int *);
+typedef const QVariant * (*CuteQAccessibleAbstractSpinBoxCall28)(const void *, int, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef const QRect * (*CuteQAccessibleAbstractSpinBoxCall29)(const void *, int *);
+typedef bool (*CuteQAccessibleAbstractSpinBoxCall29)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
 typedef void * (*CuteQAccessibleAbstractSpinBoxCall30)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef void * (*CuteQAccessibleAbstractSpinBoxCall31)(const void *, int, int *);
+typedef int (*CuteQAccessibleAbstractSpinBoxCall31)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef int (*CuteQAccessibleAbstractSpinBoxCall32)(const void *, int *);
+typedef int (*CuteQAccessibleAbstractSpinBoxCall32)(const void *, const QAccessibleInterface *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef const QColor * (*CuteQAccessibleAbstractSpinBoxCall33)(const void *, int *);
+typedef void * (*CuteQAccessibleAbstractSpinBoxCall33)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef const QColor * (*CuteQAccessibleAbstractSpinBoxCall34)(const void *, int *);
+typedef const QRect * (*CuteQAccessibleAbstractSpinBoxCall34)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef const QList<QString> * (*CuteQAccessibleAbstractSpinBoxCall35)(const void *, int *);
+typedef void * (*CuteQAccessibleAbstractSpinBoxCall35)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef void (*CuteQAccessibleAbstractSpinBoxCall36)(const void *, const QString *, int *);
+typedef void * (*CuteQAccessibleAbstractSpinBoxCall36)(const void *, int, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef const QList<QString> * (*CuteQAccessibleAbstractSpinBoxCall37)(const void *, const QString *, int *);
+typedef int (*CuteQAccessibleAbstractSpinBoxCall37)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef void * (*CuteQAccessibleAbstractSpinBoxCall38)(const void *, int *);
+typedef const QColor * (*CuteQAccessibleAbstractSpinBoxCall38)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef void (*CuteQAccessibleAbstractSpinBoxCall39)(const void *, int, const QString *, int *);
+typedef const QColor * (*CuteQAccessibleAbstractSpinBoxCall39)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef void * (*CuteQAccessibleAbstractSpinBoxCall40)(const void *, int, int, int *);
+typedef const QList<QString> * (*CuteQAccessibleAbstractSpinBoxCall40)(const void *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef void (*CuteQAccessibleAbstractSpinBoxCall41)(const void *, int, void *, int *);
+typedef void (*CuteQAccessibleAbstractSpinBoxCall41)(const void *, const QString *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef QString * (*CuteQAccessibleAbstractSpinBoxCall42)(const void *, const QString *, int *);
+typedef const QList<QString> * (*CuteQAccessibleAbstractSpinBoxCall42)(const void *, const QString *, int *);
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-typedef QString * (*CuteQAccessibleAbstractSpinBoxCall43)(const void *, const QString *, int *);
+typedef void * (*CuteQAccessibleAbstractSpinBoxCall43)(const void *, int *);
+#endif  // QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+typedef void (*CuteQAccessibleAbstractSpinBoxCall44)(const void *, int, const QString *, int *);
+#endif  // QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+typedef void * (*CuteQAccessibleAbstractSpinBoxCall45)(const void *, int, int, int *);
+#endif  // QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+typedef void (*CuteQAccessibleAbstractSpinBoxCall46)(const void *, int, void *, int *);
+#endif  // QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+typedef QString * (*CuteQAccessibleAbstractSpinBoxCall47)(const void *, const QString *, int *);
+#endif  // QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+typedef QString * (*CuteQAccessibleAbstractSpinBoxCall48)(const void *, const QString *, int *);
 #endif  // QT_CONFIG(accessibility)
 class CuteQAccessibleAbstractSpinBox : public QAccessibleAbstractSpinBox {
 public:
   using QAccessibleAbstractSpinBox::QAccessibleAbstractSpinBox;
-  void *taken[44] = {};
+  void *taken[49] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(accessibility)
@@ -1023,7 +1059,7 @@ public:
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
 #if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZNK24QAccessibleTextInterface14cursorPositionEv")) {
+    if (!std::strcmp(key, "_ZNK24QAccessibleTextInterface10attributesEiPiS0_")) {
       taken[9] = call;
       return true;
     }
@@ -1031,7 +1067,7 @@ public:
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
 #if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZNK24QAccessibleTextInterface13characterRectEi")) {
+    if (!std::strcmp(key, "_ZNK24QAccessibleTextInterface14cursorPositionEv")) {
       taken[10] = call;
       return true;
     }
@@ -1039,7 +1075,7 @@ public:
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
 #if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZNK24QAccessibleTextInterface14selectionCountEv")) {
+    if (!std::strcmp(key, "_ZNK24QAccessibleTextInterface13characterRectEi")) {
       taken[11] = call;
       return true;
     }
@@ -1047,7 +1083,7 @@ public:
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
 #if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZNK24QAccessibleTextInterface13offsetAtPointERK6QPoint")) {
+    if (!std::strcmp(key, "_ZNK24QAccessibleTextInterface14selectionCountEv")) {
       taken[12] = call;
       return true;
     }
@@ -1055,7 +1091,7 @@ public:
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
 #if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZNK24QAccessibleTextInterface4textEii")) {
+    if (!std::strcmp(key, "_ZNK24QAccessibleTextInterface13offsetAtPointERK6QPoint")) {
       taken[13] = call;
       return true;
     }
@@ -1063,7 +1099,7 @@ public:
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
 #if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZN24QAccessibleTextInterface15removeSelectionEi")) {
+    if (!std::strcmp(key, "_ZNK24QAccessibleTextInterface9selectionEiPiS0_")) {
       taken[14] = call;
       return true;
     }
@@ -1071,7 +1107,7 @@ public:
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
 #if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZN24QAccessibleTextInterface17setCursorPositionEi")) {
+    if (!std::strcmp(key, "_ZNK24QAccessibleTextInterface4textEii")) {
       taken[15] = call;
       return true;
     }
@@ -1079,7 +1115,7 @@ public:
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
 #if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZN24QAccessibleTextInterface12setSelectionEiii")) {
+    if (!std::strcmp(key, "_ZNK24QAccessibleTextInterface16textBeforeOffsetEiN11QAccessible16TextBoundaryTypeEPiS2_")) {
       taken[16] = call;
       return true;
     }
@@ -1087,7 +1123,7 @@ public:
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
 #if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZNK24QAccessibleTextInterface14characterCountEv")) {
+    if (!std::strcmp(key, "_ZNK24QAccessibleTextInterface15textAfterOffsetEiN11QAccessible16TextBoundaryTypeEPiS2_")) {
       taken[17] = call;
       return true;
     }
@@ -1095,7 +1131,7 @@ public:
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
 #if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZN24QAccessibleTextInterface17scrollToSubstringEii")) {
+    if (!std::strcmp(key, "_ZNK24QAccessibleTextInterface12textAtOffsetEiN11QAccessible16TextBoundaryTypeEPiS2_")) {
       taken[18] = call;
       return true;
     }
@@ -1103,7 +1139,7 @@ public:
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
 #if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZN32QAccessibleEditableTextInterface10deleteTextEii")) {
+    if (!std::strcmp(key, "_ZN24QAccessibleTextInterface15removeSelectionEi")) {
       taken[19] = call;
       return true;
     }
@@ -1111,7 +1147,7 @@ public:
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
 #if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZN32QAccessibleEditableTextInterface10insertTextEiRK7QString")) {
+    if (!std::strcmp(key, "_ZN24QAccessibleTextInterface17setCursorPositionEi")) {
       taken[20] = call;
       return true;
     }
@@ -1119,141 +1155,181 @@ public:
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
 #if QT_CONFIG(spinbox)
-    if (!std::strcmp(key, "_ZN32QAccessibleEditableTextInterface11replaceTextEiiRK7QString")) {
+    if (!std::strcmp(key, "_ZN24QAccessibleTextInterface12setSelectionEiii")) {
       taken[21] = call;
       return true;
     }
 #endif  // QT_CONFIG(spinbox)
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK30QAccessibleAttributesInterface13attributeKeysEv")) {
+#if QT_CONFIG(spinbox)
+    if (!std::strcmp(key, "_ZNK24QAccessibleTextInterface14characterCountEv")) {
       taken[22] = call;
       return true;
     }
+#endif  // QT_CONFIG(spinbox)
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK30QAccessibleAttributesInterface14attributeValueEN11QAccessible9AttributeE")) {
+#if QT_CONFIG(spinbox)
+    if (!std::strcmp(key, "_ZN24QAccessibleTextInterface17scrollToSubstringEii")) {
       taken[23] = call;
       return true;
     }
+#endif  // QT_CONFIG(spinbox)
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK20QAccessibleInterface7isValidEv")) {
+#if QT_CONFIG(spinbox)
+    if (!std::strcmp(key, "_ZN32QAccessibleEditableTextInterface10deleteTextEii")) {
       taken[24] = call;
       return true;
     }
+#endif  // QT_CONFIG(spinbox)
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK20QAccessibleInterface6windowEv")) {
+#if QT_CONFIG(spinbox)
+    if (!std::strcmp(key, "_ZN32QAccessibleEditableTextInterface10insertTextEiRK7QString")) {
       taken[25] = call;
       return true;
     }
+#endif  // QT_CONFIG(spinbox)
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK20QAccessibleInterface10childCountEv")) {
+#if QT_CONFIG(spinbox)
+    if (!std::strcmp(key, "_ZN32QAccessibleEditableTextInterface11replaceTextEiiRK7QString")) {
       taken[26] = call;
       return true;
     }
+#endif  // QT_CONFIG(spinbox)
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK20QAccessibleInterface12indexOfChildEPKS_")) {
+    if (!std::strcmp(key, "_ZNK30QAccessibleAttributesInterface13attributeKeysEv")) {
       taken[27] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK20QAccessibleInterface10focusChildEv")) {
+    if (!std::strcmp(key, "_ZNK30QAccessibleAttributesInterface14attributeValueEN11QAccessible9AttributeE")) {
       taken[28] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK20QAccessibleInterface4rectEv")) {
+    if (!std::strcmp(key, "_ZNK20QAccessibleInterface7isValidEv")) {
       taken[29] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK20QAccessibleInterface6parentEv")) {
+    if (!std::strcmp(key, "_ZNK20QAccessibleInterface6windowEv")) {
       taken[30] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK20QAccessibleInterface5childEi")) {
+    if (!std::strcmp(key, "_ZNK20QAccessibleInterface10childCountEv")) {
       taken[31] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK20QAccessibleInterface4roleEv")) {
+    if (!std::strcmp(key, "_ZNK20QAccessibleInterface12indexOfChildEPKS_")) {
       taken[32] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK20QAccessibleInterface15foregroundColorEv")) {
+    if (!std::strcmp(key, "_ZNK20QAccessibleInterface10focusChildEv")) {
       taken[33] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK20QAccessibleInterface15backgroundColorEv")) {
+    if (!std::strcmp(key, "_ZNK20QAccessibleInterface4rectEv")) {
       taken[34] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK26QAccessibleActionInterface11actionNamesEv")) {
+    if (!std::strcmp(key, "_ZNK20QAccessibleInterface6parentEv")) {
       taken[35] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZN26QAccessibleActionInterface8doActionERK7QString")) {
+    if (!std::strcmp(key, "_ZNK20QAccessibleInterface5childEi")) {
       taken[36] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK26QAccessibleActionInterface20keyBindingsForActionERK7QString")) {
+    if (!std::strcmp(key, "_ZNK20QAccessibleInterface4roleEv")) {
       taken[37] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK20QAccessibleInterface6objectEv")) {
+    if (!std::strcmp(key, "_ZNK20QAccessibleInterface15foregroundColorEv")) {
       taken[38] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZN20QAccessibleInterface7setTextEN11QAccessible4TextERK7QString")) {
+    if (!std::strcmp(key, "_ZNK20QAccessibleInterface15backgroundColorEv")) {
       taken[39] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK20QAccessibleInterface7childAtEii")) {
+    if (!std::strcmp(key, "_ZNK26QAccessibleActionInterface11actionNamesEv")) {
       taken[40] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZN20QAccessibleInterface12virtual_hookEiPv")) {
+    if (!std::strcmp(key, "_ZN26QAccessibleActionInterface8doActionERK7QString")) {
       taken[41] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK26QAccessibleActionInterface19localizedActionNameERK7QString")) {
+    if (!std::strcmp(key, "_ZNK26QAccessibleActionInterface20keyBindingsForActionERK7QString")) {
       taken[42] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
 #if QT_CONFIG(accessibility)
-    if (!std::strcmp(key, "_ZNK26QAccessibleActionInterface26localizedActionDescriptionERK7QString")) {
+    if (!std::strcmp(key, "_ZNK20QAccessibleInterface6objectEv")) {
       taken[43] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+    if (!std::strcmp(key, "_ZN20QAccessibleInterface7setTextEN11QAccessible4TextERK7QString")) {
+      taken[44] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+    if (!std::strcmp(key, "_ZNK20QAccessibleInterface7childAtEii")) {
+      taken[45] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+    if (!std::strcmp(key, "_ZN20QAccessibleInterface12virtual_hookEiPv")) {
+      taken[46] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+    if (!std::strcmp(key, "_ZNK26QAccessibleActionInterface19localizedActionNameERK7QString")) {
+      taken[47] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+    if (!std::strcmp(key, "_ZNK26QAccessibleActionInterface26localizedActionDescriptionERK7QString")) {
+      taken[48] = call;
       return true;
     }
 #endif  // QT_CONFIG(accessibility)
@@ -1404,11 +1480,34 @@ public:
 
 #if QT_CONFIG(accessibility)
 #if QT_CONFIG(spinbox)
-  //  int QAccessibleAbstractSpinBox::cursorPosition() const
-  int cursorPosition() const override {
+  //  QString QAccessibleAbstractSpinBox::attributes(int offset, int
+  //      *startOffset, int *endOffset) const
+  QString attributes(
+      int offset,
+      int *startOffset,
+      int *endOffset) const override {
     if (taken[9]) {
       int cuteHandled = 0;
       CuteQAccessibleAbstractSpinBoxCall9 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall9>(taken[9]);
+      QString * cuteGiven = cuteCall(this, offset, startOffset, endOffset, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
+      }
+    }
+    return QAccessibleAbstractSpinBox::attributes(offset, startOffset, endOffset);
+  }
+#endif  // QT_CONFIG(spinbox)
+#endif  // QT_CONFIG(accessibility)
+
+#if QT_CONFIG(accessibility)
+#if QT_CONFIG(spinbox)
+  //  int QAccessibleAbstractSpinBox::cursorPosition() const
+  int cursorPosition() const override {
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQAccessibleAbstractSpinBoxCall10 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall10>(taken[10]);
       int cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1421,9 +1520,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  QRect QAccessibleAbstractSpinBox::characterRect(int offset) const
   QRect characterRect(int offset) const override {
-    if (taken[10]) {
+    if (taken[11]) {
       int cuteHandled = 0;
-      CuteQAccessibleAbstractSpinBoxCall10 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall10>(taken[10]);
+      CuteQAccessibleAbstractSpinBoxCall11 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall11>(taken[11]);
       const QRect * cuteGiven = cuteCall(this, offset, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -1436,9 +1535,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  int QAccessibleAbstractSpinBox::selectionCount() const
   int selectionCount() const override {
-    if (taken[11]) {
+    if (taken[12]) {
       int cuteHandled = 0;
-      CuteQAccessibleAbstractSpinBoxCall11 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall11>(taken[11]);
+      CuteQAccessibleAbstractSpinBoxCall12 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall12>(taken[12]);
       int cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1452,9 +1551,9 @@ public:
   //  int QAccessibleAbstractSpinBox::offsetAtPoint(const QPoint &point)
   //      const
   int offsetAtPoint(const QPoint &point) const override {
-    if (taken[12]) {
+    if (taken[13]) {
       int cuteHandled = 0;
-      CuteQAccessibleAbstractSpinBoxCall12 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall12>(taken[12]);
+      CuteQAccessibleAbstractSpinBoxCall13 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall13>(taken[13]);
       int cuteGiven = cuteCall(this, &point, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1465,12 +1564,31 @@ public:
 
 #if QT_CONFIG(accessibility)
 #if QT_CONFIG(spinbox)
+  //  void QAccessibleAbstractSpinBox::selection(int selectionIndex, int
+  //      *startOffset, int *endOffset) const
+  void selection(
+      int selectionIndex,
+      int *startOffset,
+      int *endOffset) const override {
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQAccessibleAbstractSpinBoxCall14 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall14>(taken[14]);
+      cuteCall(this, selectionIndex, startOffset, endOffset, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QAccessibleAbstractSpinBox::selection(selectionIndex, startOffset, endOffset);
+  }
+#endif  // QT_CONFIG(spinbox)
+#endif  // QT_CONFIG(accessibility)
+
+#if QT_CONFIG(accessibility)
+#if QT_CONFIG(spinbox)
   //  QString QAccessibleAbstractSpinBox::text(int startOffset, int
   //      endOffset) const
   QString text(int startOffset, int endOffset) const override {
-    if (taken[13]) {
+    if (taken[15]) {
       int cuteHandled = 0;
-      CuteQAccessibleAbstractSpinBoxCall13 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall13>(taken[13]);
+      CuteQAccessibleAbstractSpinBoxCall15 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall15>(taken[15]);
       QString * cuteGiven = cuteCall(this, startOffset, endOffset, &cuteHandled);
       if (cuteHandled && cuteGiven) {
         QString cuteBack(*cuteGiven);
@@ -1485,11 +1603,86 @@ public:
 
 #if QT_CONFIG(accessibility)
 #if QT_CONFIG(spinbox)
+  //  QString QAccessibleAbstractSpinBox::textBeforeOffset(int offset,
+  //      QAccessible::TextBoundaryType boundaryType, int *endOffset, int
+  //      *startOffset) const
+  QString textBeforeOffset(
+      int offset,
+      QAccessible::TextBoundaryType boundaryType,
+      int *endOffset,
+      int *startOffset) const override {
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQAccessibleAbstractSpinBoxCall16 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall16>(taken[16]);
+      QString * cuteGiven = cuteCall(this, offset, static_cast<int>(boundaryType), endOffset, startOffset, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
+      }
+    }
+    return QAccessibleAbstractSpinBox::textBeforeOffset(offset, boundaryType, endOffset, startOffset);
+  }
+#endif  // QT_CONFIG(spinbox)
+#endif  // QT_CONFIG(accessibility)
+
+#if QT_CONFIG(accessibility)
+#if QT_CONFIG(spinbox)
+  //  QString QAccessibleAbstractSpinBox::textAfterOffset(int offset,
+  //      QAccessible::TextBoundaryType boundaryType, int *startOffset, int
+  //      *endOffset) const
+  QString textAfterOffset(
+      int offset,
+      QAccessible::TextBoundaryType boundaryType,
+      int *startOffset,
+      int *endOffset) const override {
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteQAccessibleAbstractSpinBoxCall17 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall17>(taken[17]);
+      QString * cuteGiven = cuteCall(this, offset, static_cast<int>(boundaryType), startOffset, endOffset, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
+      }
+    }
+    return QAccessibleAbstractSpinBox::textAfterOffset(offset, boundaryType, startOffset, endOffset);
+  }
+#endif  // QT_CONFIG(spinbox)
+#endif  // QT_CONFIG(accessibility)
+
+#if QT_CONFIG(accessibility)
+#if QT_CONFIG(spinbox)
+  //  QString QAccessibleAbstractSpinBox::textAtOffset(int offset,
+  //      QAccessible::TextBoundaryType boundaryType, int *startOffset, int
+  //      *endOffset) const
+  QString textAtOffset(
+      int offset,
+      QAccessible::TextBoundaryType boundaryType,
+      int *startOffset,
+      int *endOffset) const override {
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteQAccessibleAbstractSpinBoxCall18 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall18>(taken[18]);
+      QString * cuteGiven = cuteCall(this, offset, static_cast<int>(boundaryType), startOffset, endOffset, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
+      }
+    }
+    return QAccessibleAbstractSpinBox::textAtOffset(offset, boundaryType, startOffset, endOffset);
+  }
+#endif  // QT_CONFIG(spinbox)
+#endif  // QT_CONFIG(accessibility)
+
+#if QT_CONFIG(accessibility)
+#if QT_CONFIG(spinbox)
   //  void QAccessibleAbstractSpinBox::removeSelection(int selectionIndex)
   void removeSelection(int selectionIndex) override {
-    if (taken[14]) {
+    if (taken[19]) {
       int cuteHandled = 0;
-      CuteQAccessibleAbstractSpinBoxCall14 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall14>(taken[14]);
+      CuteQAccessibleAbstractSpinBoxCall19 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall19>(taken[19]);
       cuteCall(this, selectionIndex, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1502,9 +1695,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  void QAccessibleAbstractSpinBox::setCursorPosition(int position)
   void setCursorPosition(int position) override {
-    if (taken[15]) {
+    if (taken[20]) {
       int cuteHandled = 0;
-      CuteQAccessibleAbstractSpinBoxCall15 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall15>(taken[15]);
+      CuteQAccessibleAbstractSpinBoxCall20 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall20>(taken[20]);
       cuteCall(this, position, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1521,9 +1714,9 @@ public:
       int selectionIndex,
       int startOffset,
       int endOffset) override {
-    if (taken[16]) {
+    if (taken[21]) {
       int cuteHandled = 0;
-      CuteQAccessibleAbstractSpinBoxCall16 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall16>(taken[16]);
+      CuteQAccessibleAbstractSpinBoxCall21 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall21>(taken[21]);
       cuteCall(this, selectionIndex, startOffset, endOffset, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1536,9 +1729,9 @@ public:
 #if QT_CONFIG(spinbox)
   //  int QAccessibleAbstractSpinBox::characterCount() const
   int characterCount() const override {
-    if (taken[17]) {
+    if (taken[22]) {
       int cuteHandled = 0;
-      CuteQAccessibleAbstractSpinBoxCall17 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall17>(taken[17]);
+      CuteQAccessibleAbstractSpinBoxCall22 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall22>(taken[22]);
       int cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1552,9 +1745,9 @@ public:
   //  void QAccessibleAbstractSpinBox::scrollToSubstring(int startIndex,
   //      int endIndex)
   void scrollToSubstring(int startIndex, int endIndex) override {
-    if (taken[18]) {
+    if (taken[23]) {
       int cuteHandled = 0;
-      CuteQAccessibleAbstractSpinBoxCall18 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall18>(taken[18]);
+      CuteQAccessibleAbstractSpinBoxCall23 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall23>(taken[23]);
       cuteCall(this, startIndex, endIndex, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1568,9 +1761,9 @@ public:
   //  void QAccessibleAbstractSpinBox::deleteText(int startOffset, int
   //      endOffset)
   void deleteText(int startOffset, int endOffset) override {
-    if (taken[19]) {
+    if (taken[24]) {
       int cuteHandled = 0;
-      CuteQAccessibleAbstractSpinBoxCall19 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall19>(taken[19]);
+      CuteQAccessibleAbstractSpinBoxCall24 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall24>(taken[24]);
       cuteCall(this, startOffset, endOffset, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1584,9 +1777,9 @@ public:
   //  void QAccessibleAbstractSpinBox::insertText(int offset, const QString
   //      &text)
   void insertText(int offset, const QString &text) override {
-    if (taken[20]) {
+    if (taken[25]) {
       int cuteHandled = 0;
-      CuteQAccessibleAbstractSpinBoxCall20 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall20>(taken[20]);
+      CuteQAccessibleAbstractSpinBoxCall25 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall25>(taken[25]);
       cuteCall(this, offset, &text, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1603,9 +1796,9 @@ public:
       int startOffset,
       int endOffset,
       const QString &text) override {
-    if (taken[21]) {
+    if (taken[26]) {
       int cuteHandled = 0;
-      CuteQAccessibleAbstractSpinBoxCall21 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall21>(taken[21]);
+      CuteQAccessibleAbstractSpinBoxCall26 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall26>(taken[26]);
       cuteCall(this, startOffset, endOffset, &text, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1618,9 +1811,9 @@ public:
   //  QList<QAccessible::Attribute> QAccessibleWidgetV2::attributeKeys()
   //      const
   QList<QAccessible::Attribute> attributeKeys() const override {
-    if (taken[22]) {
+    if (taken[27]) {
       int cuteHandled = 0;
-      CuteQAccessibleAbstractSpinBoxCall22 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall22>(taken[22]);
+      CuteQAccessibleAbstractSpinBoxCall27 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall27>(taken[27]);
       const QList<QAccessible::Attribute> * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -1632,9 +1825,9 @@ public:
   //  QVariant QAccessibleWidgetV2::attributeValue(QAccessible::Attribute
   //      key) const
   QVariant attributeValue(QAccessible::Attribute key) const override {
-    if (taken[23]) {
+    if (taken[28]) {
       int cuteHandled = 0;
-      CuteQAccessibleAbstractSpinBoxCall23 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall23>(taken[23]);
+      CuteQAccessibleAbstractSpinBoxCall28 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall28>(taken[28]);
       const QVariant * cuteGiven = cuteCall(this, static_cast<int>(key), &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -1645,9 +1838,9 @@ public:
 #if QT_CONFIG(accessibility)
   //  bool QAccessibleWidget::isValid() const
   bool isValid() const override {
-    if (taken[24]) {
+    if (taken[29]) {
       int cuteHandled = 0;
-      CuteQAccessibleAbstractSpinBoxCall24 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall24>(taken[24]);
+      CuteQAccessibleAbstractSpinBoxCall29 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall29>(taken[29]);
       bool cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1658,9 +1851,9 @@ public:
 #if QT_CONFIG(accessibility)
   //  QWindow *QAccessibleWidget::window() const
   QWindow *window() const override {
-    if (taken[25]) {
+    if (taken[30]) {
       int cuteHandled = 0;
-      CuteQAccessibleAbstractSpinBoxCall25 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall25>(taken[25]);
+      CuteQAccessibleAbstractSpinBoxCall30 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall30>(taken[30]);
       void * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return static_cast<QWindow *>(cuteGiven);
     }
@@ -1671,9 +1864,9 @@ public:
 #if QT_CONFIG(accessibility)
   //  int QAccessibleWidget::childCount() const
   int childCount() const override {
-    if (taken[26]) {
+    if (taken[31]) {
       int cuteHandled = 0;
-      CuteQAccessibleAbstractSpinBoxCall26 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall26>(taken[26]);
+      CuteQAccessibleAbstractSpinBoxCall31 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall31>(taken[31]);
       int cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1685,9 +1878,9 @@ public:
   //  int QAccessibleWidget::indexOfChild(const QAccessibleInterface
   //      *child) const
   int indexOfChild(const QAccessibleInterface *child) const override {
-    if (taken[27]) {
+    if (taken[32]) {
       int cuteHandled = 0;
-      CuteQAccessibleAbstractSpinBoxCall27 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall27>(taken[27]);
+      CuteQAccessibleAbstractSpinBoxCall32 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall32>(taken[32]);
       int cuteGiven = cuteCall(this, child, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1698,9 +1891,9 @@ public:
 #if QT_CONFIG(accessibility)
   //  QAccessibleInterface *QAccessibleWidget::focusChild() const
   QAccessibleInterface *focusChild() const override {
-    if (taken[28]) {
+    if (taken[33]) {
       int cuteHandled = 0;
-      CuteQAccessibleAbstractSpinBoxCall28 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall28>(taken[28]);
+      CuteQAccessibleAbstractSpinBoxCall33 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall33>(taken[33]);
       void * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return static_cast<QAccessibleInterface *>(cuteGiven);
     }
@@ -1711,9 +1904,9 @@ public:
 #if QT_CONFIG(accessibility)
   //  QRect QAccessibleWidget::rect() const
   QRect rect() const override {
-    if (taken[29]) {
+    if (taken[34]) {
       int cuteHandled = 0;
-      CuteQAccessibleAbstractSpinBoxCall29 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall29>(taken[29]);
+      CuteQAccessibleAbstractSpinBoxCall34 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall34>(taken[34]);
       const QRect * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -1724,9 +1917,9 @@ public:
 #if QT_CONFIG(accessibility)
   //  QAccessibleInterface *QAccessibleWidget::parent() const
   QAccessibleInterface *parent() const override {
-    if (taken[30]) {
+    if (taken[35]) {
       int cuteHandled = 0;
-      CuteQAccessibleAbstractSpinBoxCall30 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall30>(taken[30]);
+      CuteQAccessibleAbstractSpinBoxCall35 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall35>(taken[35]);
       void * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return static_cast<QAccessibleInterface *>(cuteGiven);
     }
@@ -1737,9 +1930,9 @@ public:
 #if QT_CONFIG(accessibility)
   //  QAccessibleInterface *QAccessibleWidget::child(int index) const
   QAccessibleInterface *child(int index) const override {
-    if (taken[31]) {
+    if (taken[36]) {
       int cuteHandled = 0;
-      CuteQAccessibleAbstractSpinBoxCall31 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall31>(taken[31]);
+      CuteQAccessibleAbstractSpinBoxCall36 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall36>(taken[36]);
       void * cuteGiven = cuteCall(this, index, &cuteHandled);
       if (cuteHandled) return static_cast<QAccessibleInterface *>(cuteGiven);
     }
@@ -1750,9 +1943,9 @@ public:
 #if QT_CONFIG(accessibility)
   //  QAccessible::Role QAccessibleWidget::role() const
   QAccessible::Role role() const override {
-    if (taken[32]) {
+    if (taken[37]) {
       int cuteHandled = 0;
-      CuteQAccessibleAbstractSpinBoxCall32 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall32>(taken[32]);
+      CuteQAccessibleAbstractSpinBoxCall37 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall37>(taken[37]);
       int cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return static_cast<QAccessible::Role>(cuteGiven);
     }
@@ -1763,9 +1956,9 @@ public:
 #if QT_CONFIG(accessibility)
   //  QColor QAccessibleWidget::foregroundColor() const
   QColor foregroundColor() const override {
-    if (taken[33]) {
+    if (taken[38]) {
       int cuteHandled = 0;
-      CuteQAccessibleAbstractSpinBoxCall33 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall33>(taken[33]);
+      CuteQAccessibleAbstractSpinBoxCall38 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall38>(taken[38]);
       const QColor * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -1776,9 +1969,9 @@ public:
 #if QT_CONFIG(accessibility)
   //  QColor QAccessibleWidget::backgroundColor() const
   QColor backgroundColor() const override {
-    if (taken[34]) {
+    if (taken[39]) {
       int cuteHandled = 0;
-      CuteQAccessibleAbstractSpinBoxCall34 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall34>(taken[34]);
+      CuteQAccessibleAbstractSpinBoxCall39 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall39>(taken[39]);
       const QColor * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -1789,9 +1982,9 @@ public:
 #if QT_CONFIG(accessibility)
   //  QStringList QAccessibleWidget::actionNames() const
   QStringList actionNames() const override {
-    if (taken[35]) {
+    if (taken[40]) {
       int cuteHandled = 0;
-      CuteQAccessibleAbstractSpinBoxCall35 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall35>(taken[35]);
+      CuteQAccessibleAbstractSpinBoxCall40 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall40>(taken[40]);
       const QList<QString> * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -1802,9 +1995,9 @@ public:
 #if QT_CONFIG(accessibility)
   //  void QAccessibleWidget::doAction(const QString &actionName)
   void doAction(const QString &actionName) override {
-    if (taken[36]) {
+    if (taken[41]) {
       int cuteHandled = 0;
-      CuteQAccessibleAbstractSpinBoxCall36 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall36>(taken[36]);
+      CuteQAccessibleAbstractSpinBoxCall41 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall41>(taken[41]);
       cuteCall(this, &actionName, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1817,9 +2010,9 @@ public:
   //      &actionName) const
   QStringList keyBindingsForAction(
       const QString &actionName) const override {
-    if (taken[37]) {
+    if (taken[42]) {
       int cuteHandled = 0;
-      CuteQAccessibleAbstractSpinBoxCall37 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall37>(taken[37]);
+      CuteQAccessibleAbstractSpinBoxCall42 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall42>(taken[42]);
       const QList<QString> * cuteGiven = cuteCall(this, &actionName, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -1830,9 +2023,9 @@ public:
 #if QT_CONFIG(accessibility)
   //  QObject *QAccessibleObject::object() const
   QObject *object() const override {
-    if (taken[38]) {
+    if (taken[43]) {
       int cuteHandled = 0;
-      CuteQAccessibleAbstractSpinBoxCall38 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall38>(taken[38]);
+      CuteQAccessibleAbstractSpinBoxCall43 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall43>(taken[43]);
       void * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return static_cast<QObject *>(cuteGiven);
     }
@@ -1844,9 +2037,9 @@ public:
   //  void QAccessibleObject::setText(QAccessible::Text t, const QString
   //      &text)
   void setText(QAccessible::Text t, const QString &text) override {
-    if (taken[39]) {
+    if (taken[44]) {
       int cuteHandled = 0;
-      CuteQAccessibleAbstractSpinBoxCall39 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall39>(taken[39]);
+      CuteQAccessibleAbstractSpinBoxCall44 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall44>(taken[44]);
       cuteCall(this, static_cast<int>(t), &text, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1857,9 +2050,9 @@ public:
 #if QT_CONFIG(accessibility)
   //  QAccessibleInterface *QAccessibleObject::childAt(int x, int y) const
   QAccessibleInterface *childAt(int x, int y) const override {
-    if (taken[40]) {
+    if (taken[45]) {
       int cuteHandled = 0;
-      CuteQAccessibleAbstractSpinBoxCall40 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall40>(taken[40]);
+      CuteQAccessibleAbstractSpinBoxCall45 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall45>(taken[45]);
       void * cuteGiven = cuteCall(this, x, y, &cuteHandled);
       if (cuteHandled) return static_cast<QAccessibleInterface *>(cuteGiven);
     }
@@ -1870,9 +2063,9 @@ public:
 #if QT_CONFIG(accessibility)
   //  void QAccessibleInterface::virtual_hook(int id, void *data)
   void virtual_hook(int id, void *data) override {
-    if (taken[41]) {
+    if (taken[46]) {
       int cuteHandled = 0;
-      CuteQAccessibleAbstractSpinBoxCall41 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall41>(taken[41]);
+      CuteQAccessibleAbstractSpinBoxCall46 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall46>(taken[46]);
       cuteCall(this, id, data, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1884,9 +2077,9 @@ public:
   //  QString QAccessibleActionInterface::localizedActionName(const QString
   //      &name) const
   QString localizedActionName(const QString &name) const override {
-    if (taken[42]) {
+    if (taken[47]) {
       int cuteHandled = 0;
-      CuteQAccessibleAbstractSpinBoxCall42 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall42>(taken[42]);
+      CuteQAccessibleAbstractSpinBoxCall47 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall47>(taken[47]);
       QString * cuteGiven = cuteCall(this, &name, &cuteHandled);
       if (cuteHandled && cuteGiven) {
         QString cuteBack(*cuteGiven);
@@ -1902,9 +2095,9 @@ public:
   //  QString QAccessibleActionInterface::localizedActionDescription(const
   //      QString &name) const
   QString localizedActionDescription(const QString &name) const override {
-    if (taken[43]) {
+    if (taken[48]) {
       int cuteHandled = 0;
-      CuteQAccessibleAbstractSpinBoxCall43 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall43>(taken[43]);
+      CuteQAccessibleAbstractSpinBoxCall48 cuteCall = reinterpret_cast<CuteQAccessibleAbstractSpinBoxCall48>(taken[48]);
       QString * cuteGiven = cuteCall(this, &name, &cuteHandled);
       if (cuteHandled && cuteGiven) {
         QString cuteBack(*cuteGiven);
@@ -2581,6 +2774,153 @@ void ritual_set_26QAccessibleAbstractSpinBox8lineEdit(
     QAccessibleAbstractSpinBox *self,
     QAccessibleLineEdit *value) {
   self->lineEdit = value;
+}
+
+#endif  // QT_CONFIG(spinbox)
+#endif  // QT_CONFIG(accessibility)
+#endif  // QT_CONFIG(accessibility)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+#if QT_CONFIG(spinbox)
+
+#if QT_CONFIG(accessibility)
+#if QT_CONFIG(lineedit)
+#if QT_CONFIG(spinbox)
+//  QAccessibleAbstractSpinBox::QAccessibleAbstractSpinBox(QWidget *w)
+extern "C" Q_DECL_EXPORT
+QAccessibleAbstractSpinBox *ritual_ZN26QAccessibleAbstractSpinBoxC1EP7QWidget(
+    QWidget *w) {
+  return new CuteQAccessibleAbstractSpinBox(w);
+}
+#endif  // QT_CONFIG(spinbox)
+#endif  // QT_CONFIG(lineedit)
+#endif  // QT_CONFIG(accessibility)
+
+#if QT_CONFIG(accessibility)
+#if QT_CONFIG(lineedit)
+#if QT_CONFIG(spinbox)
+//  QString QAccessibleAbstractSpinBox::attributes(int offset, int
+//      *startOffset, int *endOffset) const
+extern "C" Q_DECL_EXPORT
+QString *ritual_own_ZNK26QAccessibleAbstractSpinBox10attributesEiPiS0_(
+    const QAccessibleAbstractSpinBox *self,
+    int offset,
+    int *startOffset,
+    int *endOffset) {
+  return new QString(
+      self->QAccessibleAbstractSpinBox::attributes(
+          offset,
+          startOffset,
+          endOffset));
+}
+#endif  // QT_CONFIG(spinbox)
+#endif  // QT_CONFIG(lineedit)
+#endif  // QT_CONFIG(accessibility)
+
+#if QT_CONFIG(accessibility)
+#if QT_CONFIG(lineedit)
+#if QT_CONFIG(spinbox)
+//  void QAccessibleAbstractSpinBox::selection(int selectionIndex, int
+//      *startOffset, int *endOffset) const
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZNK26QAccessibleAbstractSpinBox9selectionEiPiS0_(
+    const QAccessibleAbstractSpinBox *self,
+    int selectionIndex,
+    int *startOffset,
+    int *endOffset) {
+  self->QAccessibleAbstractSpinBox::selection(
+      selectionIndex,
+      startOffset,
+      endOffset);
+}
+#endif  // QT_CONFIG(spinbox)
+#endif  // QT_CONFIG(lineedit)
+#endif  // QT_CONFIG(accessibility)
+
+#if QT_CONFIG(accessibility)
+#if QT_CONFIG(lineedit)
+#if QT_CONFIG(spinbox)
+//  QString QAccessibleAbstractSpinBox::textBeforeOffset(int offset,
+//      QAccessible::TextBoundaryType boundaryType, int *endOffset, int
+//      *startOffset) const
+extern "C" Q_DECL_EXPORT
+QString *ritual_own_ZNK26QAccessibleAbstractSpinBox16textBeforeOffsetEiN11QAccessible16TextBoundaryTypeEPiS2_(
+    const QAccessibleAbstractSpinBox *self,
+    int offset,
+    QAccessible::TextBoundaryType boundaryType,
+    int *endOffset,
+    int *startOffset) {
+  return new QString(
+      self->QAccessibleAbstractSpinBox::textBeforeOffset(
+          offset,
+          boundaryType,
+          endOffset,
+          startOffset));
+}
+#endif  // QT_CONFIG(spinbox)
+#endif  // QT_CONFIG(lineedit)
+#endif  // QT_CONFIG(accessibility)
+
+#if QT_CONFIG(accessibility)
+#if QT_CONFIG(lineedit)
+#if QT_CONFIG(spinbox)
+//  QString QAccessibleAbstractSpinBox::textAfterOffset(int offset,
+//      QAccessible::TextBoundaryType boundaryType, int *startOffset, int
+//      *endOffset) const
+extern "C" Q_DECL_EXPORT
+QString *ritual_own_ZNK26QAccessibleAbstractSpinBox15textAfterOffsetEiN11QAccessible16TextBoundaryTypeEPiS2_(
+    const QAccessibleAbstractSpinBox *self,
+    int offset,
+    QAccessible::TextBoundaryType boundaryType,
+    int *startOffset,
+    int *endOffset) {
+  return new QString(
+      self->QAccessibleAbstractSpinBox::textAfterOffset(
+          offset,
+          boundaryType,
+          startOffset,
+          endOffset));
+}
+#endif  // QT_CONFIG(spinbox)
+#endif  // QT_CONFIG(lineedit)
+#endif  // QT_CONFIG(accessibility)
+
+#if QT_CONFIG(accessibility)
+#if QT_CONFIG(lineedit)
+#if QT_CONFIG(spinbox)
+//  QString QAccessibleAbstractSpinBox::textAtOffset(int offset,
+//      QAccessible::TextBoundaryType boundaryType, int *startOffset, int
+//      *endOffset) const
+extern "C" Q_DECL_EXPORT
+QString *ritual_own_ZNK26QAccessibleAbstractSpinBox12textAtOffsetEiN11QAccessible16TextBoundaryTypeEPiS2_(
+    const QAccessibleAbstractSpinBox *self,
+    int offset,
+    QAccessible::TextBoundaryType boundaryType,
+    int *startOffset,
+    int *endOffset) {
+  return new QString(
+      self->QAccessibleAbstractSpinBox::textAtOffset(
+          offset,
+          boundaryType,
+          startOffset,
+          endOffset));
+}
+#endif  // QT_CONFIG(spinbox)
+#endif  // QT_CONFIG(lineedit)
+#endif  // QT_CONFIG(accessibility)
+
+//  the QMetaType of QAccessibleAbstractSpinBox, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QAccessibleAbstractSpinBox() {
+  return new QMetaType(QMetaType::fromType<QAccessibleAbstractSpinBox>());
 }
 
 #endif  // QT_CONFIG(spinbox)

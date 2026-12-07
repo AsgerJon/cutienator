@@ -22,6 +22,7 @@
 struct OwnQGuiApplicationPrivate : QGuiApplicationPrivate {
   using QGuiApplicationPrivate::handleThemeChanged;
   using QGuiApplicationPrivate::basePalette;
+  using QGuiApplicationPrivate::handlePaletteChanged;
   using QGuiApplicationPrivate::notifyDragStarted;
 };
 
@@ -57,19 +58,20 @@ typedef void * (*CuteQGuiApplicationPrivateCall12)(const void *, int *);
 #endif  // !defined(QT_NO_SHORTCUT)
 typedef void (*CuteQGuiApplicationPrivateCall13)(const void *, int *);
 typedef const QPalette * (*CuteQGuiApplicationPrivateCall14)(const void *, int *);
+typedef void (*CuteQGuiApplicationPrivateCall15)(const void *, const char *, int *);
 #if QT_CONFIG(draganddrop)
-typedef void (*CuteQGuiApplicationPrivateCall15)(const void *, const QDrag *, int *);
+typedef void (*CuteQGuiApplicationPrivateCall16)(const void *, const QDrag *, int *);
 #endif  // QT_CONFIG(draganddrop)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQGuiApplicationPrivateCall16)(const void *, QEvent *, QObject *, QPostEventList *, int *);
+typedef bool (*CuteQGuiApplicationPrivateCall17)(const void *, QEvent *, QObject *, QPostEventList *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_DEBUG_STREAM)
-typedef void (*CuteQGuiApplicationPrivateCall17)(const void *, QDebug *, int *);
+typedef void (*CuteQGuiApplicationPrivateCall18)(const void *, QDebug *, int *);
 #endif  // !defined(QT_NO_DEBUG_STREAM)
 class CuteQGuiApplicationPrivate : public QGuiApplicationPrivate {
 public:
   using QGuiApplicationPrivate::QGuiApplicationPrivate;
-  void *taken[18] = {};
+  void *taken[19] = {};
 
   bool take(const char *key, void *call) {
 #if !defined(QT_NO_QOBJECT)
@@ -146,21 +148,25 @@ public:
       taken[14] = call;
       return true;
     }
+    if (!std::strcmp(key, "_ZN22QGuiApplicationPrivate20handlePaletteChangedEPKc")) {
+      taken[15] = call;
+      return true;
+    }
 #if QT_CONFIG(draganddrop)
     if (!std::strcmp(key, "_ZN22QGuiApplicationPrivate17notifyDragStartedEPK5QDrag")) {
-      taken[15] = call;
+      taken[16] = call;
       return true;
     }
 #endif  // QT_CONFIG(draganddrop)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN23QCoreApplicationPrivate13compressEventEP6QEventP7QObjectP14QPostEventList")) {
-      taken[16] = call;
+      taken[17] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_DEBUG_STREAM)
     if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
-      taken[17] = call;
+      taken[18] = call;
       return true;
     }
 #endif  // !defined(QT_NO_DEBUG_STREAM)
@@ -171,10 +177,10 @@ public:
   //  void QGuiApplicationPrivate::createEventDispatcher()
   void createEventDispatcher() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQGuiApplicationPrivateCall0 call = reinterpret_cast<CuteQGuiApplicationPrivateCall0>(taken[0]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGuiApplicationPrivateCall0 cuteCall = reinterpret_cast<CuteQGuiApplicationPrivateCall0>(taken[0]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGuiApplicationPrivate::createEventDispatcher();
   }
@@ -184,10 +190,10 @@ public:
   //  void QGuiApplicationPrivate::eventDispatcherReady()
   void eventDispatcherReady() override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQGuiApplicationPrivateCall1 call = reinterpret_cast<CuteQGuiApplicationPrivateCall1>(taken[1]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGuiApplicationPrivateCall1 cuteCall = reinterpret_cast<CuteQGuiApplicationPrivateCall1>(taken[1]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGuiApplicationPrivate::eventDispatcherReady();
   }
@@ -196,10 +202,10 @@ public:
   //  void QGuiApplicationPrivate::notifyLayoutDirectionChange()
   void notifyLayoutDirectionChange() override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQGuiApplicationPrivateCall2 call = reinterpret_cast<CuteQGuiApplicationPrivateCall2>(taken[2]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGuiApplicationPrivateCall2 cuteCall = reinterpret_cast<CuteQGuiApplicationPrivateCall2>(taken[2]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGuiApplicationPrivate::notifyLayoutDirectionChange();
   }
@@ -208,10 +214,10 @@ public:
   //      *previous)
   void notifyActiveWindowChange(QWindow *previous) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQGuiApplicationPrivateCall3 call = reinterpret_cast<CuteQGuiApplicationPrivateCall3>(taken[3]);
-      call(this, previous, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGuiApplicationPrivateCall3 cuteCall = reinterpret_cast<CuteQGuiApplicationPrivateCall3>(taken[3]);
+      cuteCall(this, previous, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGuiApplicationPrivate::notifyActiveWindowChange(previous);
   }
@@ -221,10 +227,10 @@ public:
   //      *options)
   void addQtOptions(QList<QCommandLineOption> *options) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQGuiApplicationPrivateCall4 call = reinterpret_cast<CuteQGuiApplicationPrivateCall4>(taken[4]);
-      call(this, options, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGuiApplicationPrivateCall4 cuteCall = reinterpret_cast<CuteQGuiApplicationPrivateCall4>(taken[4]);
+      cuteCall(this, options, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGuiApplicationPrivate::addQtOptions(options);
   }
@@ -234,10 +240,10 @@ public:
   //  bool QGuiApplicationPrivate::canQuitAutomatically()
   bool canQuitAutomatically() override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQGuiApplicationPrivateCall5 call = reinterpret_cast<CuteQGuiApplicationPrivateCall5>(taken[5]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGuiApplicationPrivateCall5 cuteCall = reinterpret_cast<CuteQGuiApplicationPrivateCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGuiApplicationPrivate::canQuitAutomatically();
   }
@@ -247,10 +253,10 @@ public:
   //  void QGuiApplicationPrivate::quit()
   void quit() override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQGuiApplicationPrivateCall6 call = reinterpret_cast<CuteQGuiApplicationPrivateCall6>(taken[6]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGuiApplicationPrivateCall6 cuteCall = reinterpret_cast<CuteQGuiApplicationPrivateCall6>(taken[6]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGuiApplicationPrivate::quit();
   }
@@ -259,10 +265,10 @@ public:
   //  Qt::WindowModality QGuiApplicationPrivate::defaultModality() const
   Qt::WindowModality defaultModality() const override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQGuiApplicationPrivateCall7 call = reinterpret_cast<CuteQGuiApplicationPrivateCall7>(taken[7]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<Qt::WindowModality>(given);
+      int cuteHandled = 0;
+      CuteQGuiApplicationPrivateCall7 cuteCall = reinterpret_cast<CuteQGuiApplicationPrivateCall7>(taken[7]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<Qt::WindowModality>(cuteGiven);
     }
     return QGuiApplicationPrivate::defaultModality();
   }
@@ -271,10 +277,10 @@ public:
   //      const
   bool windowNeverBlocked(QWindow *window) const override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQGuiApplicationPrivateCall8 call = reinterpret_cast<CuteQGuiApplicationPrivateCall8>(taken[8]);
-      bool given = call(this, window, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQGuiApplicationPrivateCall8 cuteCall = reinterpret_cast<CuteQGuiApplicationPrivateCall8>(taken[8]);
+      bool cuteGiven = cuteCall(this, window, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGuiApplicationPrivate::windowNeverBlocked(window);
   }
@@ -285,10 +291,10 @@ public:
       QIcon::Mode a0,
       const QPixmap &basePixmap) const override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQGuiApplicationPrivateCall9 call = reinterpret_cast<CuteQGuiApplicationPrivateCall9>(taken[9]);
-      const QPixmap * given = call(this, static_cast<int>(a0), &basePixmap, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQGuiApplicationPrivateCall9 cuteCall = reinterpret_cast<CuteQGuiApplicationPrivateCall9>(taken[9]);
+      const QPixmap * cuteGiven = cuteCall(this, static_cast<int>(a0), &basePixmap, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGuiApplicationPrivate::applyQIconStyleHelper(a0, basePixmap);
   }
@@ -296,10 +302,10 @@ public:
   //  void QGuiApplicationPrivate::notifyWindowIconChanged()
   void notifyWindowIconChanged() override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQGuiApplicationPrivateCall10 call = reinterpret_cast<CuteQGuiApplicationPrivateCall10>(taken[10]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGuiApplicationPrivateCall10 cuteCall = reinterpret_cast<CuteQGuiApplicationPrivateCall10>(taken[10]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGuiApplicationPrivate::notifyWindowIconChanged();
   }
@@ -308,10 +314,10 @@ public:
   //  QActionPrivate *QGuiApplicationPrivate::createActionPrivate() const
   QActionPrivate *createActionPrivate() const override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQGuiApplicationPrivateCall11 call = reinterpret_cast<CuteQGuiApplicationPrivateCall11>(taken[11]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QActionPrivate *>(given);
+      int cuteHandled = 0;
+      CuteQGuiApplicationPrivateCall11 cuteCall = reinterpret_cast<CuteQGuiApplicationPrivateCall11>(taken[11]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QActionPrivate *>(cuteGiven);
     }
     return QGuiApplicationPrivate::createActionPrivate();
   }
@@ -322,10 +328,10 @@ public:
   //      const
   QShortcutPrivate *createShortcutPrivate() const override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQGuiApplicationPrivateCall12 call = reinterpret_cast<CuteQGuiApplicationPrivateCall12>(taken[12]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QShortcutPrivate *>(given);
+      int cuteHandled = 0;
+      CuteQGuiApplicationPrivateCall12 cuteCall = reinterpret_cast<CuteQGuiApplicationPrivateCall12>(taken[12]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QShortcutPrivate *>(cuteGiven);
     }
     return QGuiApplicationPrivate::createShortcutPrivate();
   }
@@ -334,10 +340,10 @@ public:
   //  void QGuiApplicationPrivate::handleThemeChanged()
   void handleThemeChanged() override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQGuiApplicationPrivateCall13 call = reinterpret_cast<CuteQGuiApplicationPrivateCall13>(taken[13]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQGuiApplicationPrivateCall13 cuteCall = reinterpret_cast<CuteQGuiApplicationPrivateCall13>(taken[13]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGuiApplicationPrivate::handleThemeChanged();
   }
@@ -345,22 +351,34 @@ public:
   //  QPalette QGuiApplicationPrivate::basePalette() const
   QPalette basePalette() const override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQGuiApplicationPrivateCall14 call = reinterpret_cast<CuteQGuiApplicationPrivateCall14>(taken[14]);
-      const QPalette * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQGuiApplicationPrivateCall14 cuteCall = reinterpret_cast<CuteQGuiApplicationPrivateCall14>(taken[14]);
+      const QPalette * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGuiApplicationPrivate::basePalette();
+  }
+
+  //  void QGuiApplicationPrivate::handlePaletteChanged(const char
+  //      *className)
+  void handlePaletteChanged(const char *className) override {
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteQGuiApplicationPrivateCall15 cuteCall = reinterpret_cast<CuteQGuiApplicationPrivateCall15>(taken[15]);
+      cuteCall(this, className, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QGuiApplicationPrivate::handlePaletteChanged(className);
   }
 
 #if QT_CONFIG(draganddrop)
   //  void QGuiApplicationPrivate::notifyDragStarted(const QDrag *a0)
   void notifyDragStarted(const QDrag *a0) override {
-    if (taken[15]) {
-      int handled = 0;
-      CuteQGuiApplicationPrivateCall15 call = reinterpret_cast<CuteQGuiApplicationPrivateCall15>(taken[15]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQGuiApplicationPrivateCall16 cuteCall = reinterpret_cast<CuteQGuiApplicationPrivateCall16>(taken[16]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGuiApplicationPrivate::notifyDragStarted(a0);
   }
@@ -373,11 +391,11 @@ public:
       QEvent *event,
       QObject *receiver,
       QPostEventList *postedEvents) override {
-    if (taken[16]) {
-      int handled = 0;
-      CuteQGuiApplicationPrivateCall16 call = reinterpret_cast<CuteQGuiApplicationPrivateCall16>(taken[16]);
-      bool given = call(this, event, receiver, postedEvents, &handled);
-      if (handled) return given;
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteQGuiApplicationPrivateCall17 cuteCall = reinterpret_cast<CuteQGuiApplicationPrivateCall17>(taken[17]);
+      bool cuteGiven = cuteCall(this, event, receiver, postedEvents, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QCoreApplicationPrivate::compressEvent(event, receiver, postedEvents);
   }
@@ -386,11 +404,11 @@ public:
 #if !defined(QT_NO_DEBUG_STREAM)
   //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
   void writeToDebugStream(QDebug &a0) const override {
-    if (taken[17]) {
-      int handled = 0;
-      CuteQGuiApplicationPrivateCall17 call = reinterpret_cast<CuteQGuiApplicationPrivateCall17>(taken[17]);
-      call(this, &a0, &handled);
-      if (handled) return;
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteQGuiApplicationPrivateCall18 cuteCall = reinterpret_cast<CuteQGuiApplicationPrivateCall18>(taken[18]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObjectPrivate::writeToDebugStream(a0);
   }
@@ -1509,4 +1527,25 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QGuiApplicationPrivate__ssp_QColorTrcLut(
     std::shared_ptr<QColorTrcLut> *self) {
   delete self;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  void QGuiApplicationPrivate::handlePaletteChanged(const char *className)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN22QGuiApplicationPrivate20handlePaletteChangedEPKc(
+    QGuiApplicationPrivate *self,
+    const char *className) {
+  static_cast<OwnQGuiApplicationPrivate *>(self)->OwnQGuiApplicationPrivate::handlePaletteChanged(
+      className);
+}
+
+//  the QMetaType of QGuiApplicationPrivate, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QGuiApplicationPrivate() {
+  return new QMetaType(QMetaType::fromType<QGuiApplicationPrivate>());
 }

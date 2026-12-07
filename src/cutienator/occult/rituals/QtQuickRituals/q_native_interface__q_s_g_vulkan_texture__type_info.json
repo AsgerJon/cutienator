@@ -8,6 +8,9 @@
     "ritual_ZN16QNativeInterface16QSGVulkanTexture8TypeInfoC1Ev": ["address"],
     "ritual_ZN16QNativeInterface16QSGVulkanTexture8TypeInfoD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QNativeInterface_QSGVulkanTexture_TypeInfo": [
+      "address"
     ]
   }
 }

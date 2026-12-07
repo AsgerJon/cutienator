@@ -13,6 +13,7 @@
     "ritual_get_15QHighDpiScaling5Point5point": ["address", "address"],
     "ritual_set_15QHighDpiScaling5Point5point": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QHighDpiScaling_Point": ["address"]
   }
 }

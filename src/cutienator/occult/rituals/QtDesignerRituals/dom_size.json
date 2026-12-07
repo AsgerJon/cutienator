@@ -26,6 +26,7 @@
     "ritual_get_7DomSize7m_width": ["int", "address"],
     "ritual_set_7DomSize7m_width": ["nothing", "address", "int"],
     "ritual_get_7DomSize8m_height": ["int", "address"],
-    "ritual_set_7DomSize8m_height": ["nothing", "address", "int"]
+    "ritual_set_7DomSize8m_height": ["nothing", "address", "int"],
+    "ritual_meta_type_DomSize": ["address"]
   }
 }

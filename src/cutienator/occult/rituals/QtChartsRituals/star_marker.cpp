@@ -34,3 +34,19 @@ QPolygonF *ritual_ZN10StarMarker7polygonEdddd(
 }
 
 #endif  // QT_CONFIG(charts_scatter_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(charts_scatter_chart)
+
+//  the QMetaType of StarMarker, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_StarMarker() {
+  return new QMetaType(QMetaType::fromType<StarMarker>());
+}
+
+#endif  // QT_CONFIG(charts_scatter_chart)

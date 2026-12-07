@@ -43,6 +43,9 @@
     ],
     "ritual_set_29QWindowSystemInterfacePrivate21WindowSystemEventList4impl": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QWindowSystemInterfacePrivate_WindowSystemEventList": [
+      "address"
     ]
   }
 }

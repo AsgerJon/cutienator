@@ -29,6 +29,9 @@
     "ritual_list_add_QOpcUaReadItem": ["nothing", "address", "address"],
     "ritual_list_size_QOpcUaReadItem": ["long long", "address"],
     "ritual_list_at_QOpcUaReadItem": ["address", "address", "long long"],
-    "ritual_list_drop_QOpcUaReadItem": ["nothing", "address"]
+    "ritual_list_drop_QOpcUaReadItem": ["nothing", "address"],
+    "ritual_meta_type_QOpcUaReadItem": ["address"],
+    "ritual_list_meta_type_QOpcUaReadItem": ["address"],
+    "ritual_list_meta_sequence_QOpcUaReadItem": ["address"]
   }
 }

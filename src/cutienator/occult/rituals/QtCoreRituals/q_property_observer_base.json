@@ -6,6 +6,7 @@
   "sigils": {
     "ritual_ZN21QPropertyObserverBaseD1Ev": ["nothing", "address"],
     "ritual_ZN21QPropertyObserverBaseC1Ev": ["address"],
-    "ritual_ZN21QPropertyObserverBaseC1ERKS_": ["address", "address"]
+    "ritual_ZN21QPropertyObserverBaseC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QPropertyObserverBase": ["address"]
   }
 }

@@ -99,6 +99,7 @@
     "ritual_get_26QSSGUserShaderAugmentation7defines": ["address", "address"],
     "ritual_set_26QSSGUserShaderAugmentation7defines": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGUserShaderAugmentation": ["address"]
   }
 }

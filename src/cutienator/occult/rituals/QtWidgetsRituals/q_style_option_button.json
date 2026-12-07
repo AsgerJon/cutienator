@@ -20,6 +20,7 @@
     "ritual_get_18QStyleOptionButton8iconSize": ["address", "address"],
     "ritual_set_18QStyleOptionButton8iconSize": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QStyleOptionButton": ["address"]
   }
 }

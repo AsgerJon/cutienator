@@ -45,6 +45,7 @@
     ],
     "ritual_set_19QStorageInfoPrivate9MountInfo5mntid": [
       "nothing", "address", "unsigned long long"
-    ]
+    ],
+    "ritual_meta_type_QStorageInfoPrivate_MountInfo": ["address"]
   }
 }

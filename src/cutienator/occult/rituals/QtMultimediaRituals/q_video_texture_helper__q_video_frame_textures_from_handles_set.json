@@ -19,6 +19,9 @@
     ],
     "ritual_ZN19QVideoTextureHelper33QVideoFrameTexturesFromHandlesSetC1EOSt5arrayISt10unique_ptrI11QRhiTextureSt14default_deleteIS3_EELm3EES2_I26QVideoFrameTexturesHandlesS4_IS9_EE": [
       "address", "address", "address"
+    ],
+    "ritual_meta_type_QVideoTextureHelper_QVideoFrameTexturesFromHandlesSet": [
+      "address"
     ]
   }
 }

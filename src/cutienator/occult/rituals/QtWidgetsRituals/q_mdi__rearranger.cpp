@@ -170,3 +170,35 @@ QMdi::Rearranger *ritual_ZN4QMdi10RearrangerC1Ev() {
 
 #endif  // QT_CONFIG(mdiarea)
 #endif  // QT_CONFIG(mdiarea)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(mdiarea)
+#if QT_CONFIG(mdiarea)
+
+//  the QMetaType of QMdi::Rearranger, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QMdi_Rearranger() {
+  return new QMetaType(QMetaType::fromType<QMdi::Rearranger>());
+}
+
+//  the QMetaType of QList<QMdi::Rearranger *>, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QMdi__Rearranger_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QMdi::Rearranger *>>());
+}
+
+//  the QMetaSequence of QList<QMdi::Rearranger *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QMdi__Rearranger_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QMdi::Rearranger *>>());
+}
+
+#endif  // QT_CONFIG(mdiarea)
+#endif  // QT_CONFIG(mdiarea)

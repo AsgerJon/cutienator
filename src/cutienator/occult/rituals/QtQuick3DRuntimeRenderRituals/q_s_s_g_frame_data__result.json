@@ -15,6 +15,7 @@
     "ritual_get_13QSSGFrameData6Result6buffer": ["address", "address"],
     "ritual_set_13QSSGFrameData6Result6buffer": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGFrameData_Result": ["address"]
   }
 }

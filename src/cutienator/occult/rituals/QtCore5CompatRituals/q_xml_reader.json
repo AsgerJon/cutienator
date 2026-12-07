@@ -53,6 +53,8 @@
     "ritual_ZN10QXmlReader5parseEPK15QXmlInputSource": [
       "bool", "address", "address"
     ],
-    "ritual_take_QXmlReader": ["bool", "address", "chars", "address"]
+    "ritual_take_QXmlReader": ["bool", "address", "chars", "address"],
+    "ritual_ZN10QXmlReaderC1Ev": ["address"],
+    "ritual_meta_type_QXmlReader": ["address"]
   }
 }

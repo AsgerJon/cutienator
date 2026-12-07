@@ -9,6 +9,7 @@
     "ritual_ZN16QSvgCssAnimationD1Ev": ["nothing", "address"],
     "ritual_ZNK16QSvgCssAnimation13animationTypeEv": ["int", "address"],
     "ritual_take_QSvgCssAnimation": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK16QSvgCssAnimation13animationTypeEv": ["int", "address"]
+    "ritual_own_ZNK16QSvgCssAnimation13animationTypeEv": ["int", "address"],
+    "ritual_meta_type_QSvgCssAnimation": ["address"]
   }
 }

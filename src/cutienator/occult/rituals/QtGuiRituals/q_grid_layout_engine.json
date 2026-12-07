@@ -214,6 +214,7 @@
     "ritual_get_17QGridLayoutEngine10q_descents": ["address", "address"],
     "ritual_set_17QGridLayoutEngine10q_descents": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QGridLayoutEngine": ["address"]
   }
 }

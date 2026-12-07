@@ -10,6 +10,7 @@
     ],
     "ritual_ZN21QQuickShortcutContextD1Ev": ["nothing", "address"],
     "ritual_ZN21QQuickShortcutContextC1Ev": ["address"],
-    "ritual_ZN21QQuickShortcutContextC1ERKS_": ["address", "address"]
+    "ritual_ZN21QQuickShortcutContextC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QQuickShortcutContext": ["address"]
   }
 }

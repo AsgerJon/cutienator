@@ -13,6 +13,7 @@
     ],
     "ritual_ZN10QtTaskTree9GroupItem12GroupHandlerD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QtTaskTree_GroupItem_GroupHandler": ["address"]
   }
 }

@@ -47,6 +47,7 @@
       "text", "address", "int"
     ],
     "ritual_own_ZNK22QAccessibleApplication4roleEv": ["int", "address"],
-    "ritual_own_ZNK22QAccessibleApplication5stateEv": ["address", "address"]
+    "ritual_own_ZNK22QAccessibleApplication5stateEv": ["address", "address"],
+    "ritual_meta_type_QAccessibleApplication": ["address"]
   }
 }

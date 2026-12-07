@@ -78,6 +78,8 @@
     "ritual_get_14QSensorPrivate19efficientBufferSize": ["int", "address"],
     "ritual_set_14QSensorPrivate19efficientBufferSize": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_take_QSensorPrivate": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QSensorPrivate": ["address"]
   }
 }

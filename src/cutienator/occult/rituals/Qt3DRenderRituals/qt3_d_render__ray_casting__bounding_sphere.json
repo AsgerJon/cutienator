@@ -15,6 +15,7 @@
     "ritual_ZN10Qt3DRender10RayCasting14BoundingSphereC1Ev": ["address"],
     "ritual_ZN10Qt3DRender10RayCasting14BoundingSphereD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_RayCasting_BoundingSphere": ["address"]
   }
 }

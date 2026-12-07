@@ -78,6 +78,7 @@
     ],
     "ritual_ZN30QQuickMenuItemIconLabelPrivate25updateOrSyncShortcutLabelEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickMenuItemIconLabelPrivate": ["address"]
   }
 }

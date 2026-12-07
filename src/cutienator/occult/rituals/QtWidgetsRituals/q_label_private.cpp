@@ -1474,3 +1474,19 @@ void ritual_set_13QLabelPrivate5buddy(QLabelPrivate *self, QWidget *value) {
 #endif  // !defined(QT_NO_SHORTCUT)
 
 #endif  // QT_CONFIG(label)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(label)
+
+//  the QMetaType of QLabelPrivate, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QLabelPrivate() {
+  return new QMetaType(QMetaType::fromType<QLabelPrivate>());
+}
+
+#endif  // QT_CONFIG(label)

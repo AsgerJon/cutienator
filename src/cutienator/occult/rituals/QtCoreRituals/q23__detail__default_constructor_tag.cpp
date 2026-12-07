@@ -31,3 +31,16 @@ q23::detail::default_constructor_tag *ritual_ZN3q236detail23default_constructor_
     const q23::detail::default_constructor_tag *other) {
   return new q23::detail::default_constructor_tag(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of q23::detail::default_constructor_tag, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_q23_detail_default_constructor_tag() {
+  return new QMetaType(QMetaType::fromType<q23::detail::default_constructor_tag>());
+}

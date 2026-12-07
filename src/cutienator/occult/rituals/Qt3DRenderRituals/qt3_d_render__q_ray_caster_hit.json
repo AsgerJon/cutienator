@@ -50,6 +50,10 @@
     "ritual_list_at_Qt3DRender__QRayCasterHit": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_Qt3DRender__QRayCasterHit": ["nothing", "address"]
+    "ritual_list_drop_Qt3DRender__QRayCasterHit": ["nothing", "address"],
+    "ritual_meta_type_Qt3DRender_QRayCasterHit": ["address"],
+    "ritual_method_list_Qt3DRender_QRayCasterHit": ["address"],
+    "ritual_list_meta_type_Qt3DRender__QRayCasterHit": ["address"],
+    "ritual_list_meta_sequence_Qt3DRender__QRayCasterHit": ["address"]
   }
 }

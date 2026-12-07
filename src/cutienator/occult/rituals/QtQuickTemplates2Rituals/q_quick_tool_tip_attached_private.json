@@ -94,6 +94,7 @@
     "ritual_get_28QQuickToolTipAttachedPrivate6policy": ["int", "address"],
     "ritual_set_28QQuickToolTipAttachedPrivate6policy": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QQuickToolTipAttachedPrivate": ["address"]
   }
 }

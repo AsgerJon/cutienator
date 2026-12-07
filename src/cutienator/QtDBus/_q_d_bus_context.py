@@ -267,7 +267,8 @@ class QDBusContext(CuteMixin, metaclass=MetaCute):
     """
     #  QDBusContext::QDBusContext()
     self._noteCreation(QDBusContext, lambda: Rituals.callFrom(
-        'QtDBus', 'ritual_ZN12QDBusContextC1Ev'))
+        'QtDBus', 'ritual_ZN12QDBusContextC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QDBusContext) -> None:
@@ -287,7 +288,8 @@ class QDBusContext(CuteMixin, metaclass=MetaCute):
     #  QDBusContext::QDBusContext(const QDBusContext &other)
     self._noteCreation(QDBusContext, lambda: Rituals.callFrom(
         'QtDBus', 'ritual_ZN12QDBusContextC1ERKS_',
-        self._valueOf(other, 'QDBusContext')))
+        self._valueOf(other, 'QDBusContext'),
+    ))
 
   def _servedCall(self, name: str) -> Any:
     """

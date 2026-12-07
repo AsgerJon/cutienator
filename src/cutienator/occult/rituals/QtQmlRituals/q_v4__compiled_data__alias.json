@@ -49,6 +49,7 @@
     ],
     "ritual_set_3QV412CompiledData5Alias19m_referenceLocation": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_CompiledData_Alias": ["address"]
   }
 }

@@ -305,3 +305,19 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_9QSqlField3val(QSqlField *self, const QVariant *value) {
   self->val = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  the QMetaType of QSqlField, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSqlField() {
+  return new QMetaType(QMetaType::fromType<QSqlField>());
+}
+
+//  the meta-object moc wrote for QSqlField, which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QSqlField() {
+  return &QSqlField::staticMetaObject;
+}

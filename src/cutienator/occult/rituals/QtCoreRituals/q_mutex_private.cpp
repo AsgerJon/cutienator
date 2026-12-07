@@ -13,6 +13,12 @@
 //  too: Qt builds them only in qmutex_unix.cpp, which it compiles only
 //  where it uses no futex, so no library of Qt on Linux, macOS or
 //  Windows offers them, and each such system compiles them out.
+//  Edited by hand on 2026-12-07: 'ritual_meta_type_QMutexPrivate' taken out,
+//  which the finishing class run of 2026-12-07 added (MetaTypeExpert): the
+//  linker refuses the QMetaType Qt's template 'QMetaType::fromType' makes of
+//  QMutexPrivate, as it needs 'QMutexPrivate::QMutexPrivate()', which no
+//  library of Qt offers, and refuses it at no ritual alone, so Summon left
+//  the whole file out. A retake adds it again; take it out again by hand.
 #include <QtCore/qglobal.h>
 #include <QtCore/private/qglobal_p.h>
 #if QT_CONFIG(thread)
@@ -174,4 +180,14 @@ void ritual_ZN13QMutexPrivate6wakeUpEv(QMutexPrivate *self) {
 }
 
 #endif  // !defined(QT_ALWAYS_USE_FUTEX)
+#endif  // QT_CONFIG(thread)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(thread)
+
 #endif  // QT_CONFIG(thread)

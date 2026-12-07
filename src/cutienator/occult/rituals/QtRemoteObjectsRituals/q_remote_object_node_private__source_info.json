@@ -29,6 +29,7 @@
     ],
     "ritual_set_24QRemoteObjectNodePrivate10SourceInfo15objectSignature": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QRemoteObjectNodePrivate_SourceInfo": ["address"]
   }
 }

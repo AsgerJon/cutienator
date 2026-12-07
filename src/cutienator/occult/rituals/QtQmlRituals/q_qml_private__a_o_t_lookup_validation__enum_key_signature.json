@@ -24,6 +24,9 @@
     ],
     "ritual_set_11QQmlPrivate19AOTLookupValidation16EnumKeySignature6isFlag": [
       "nothing", "address", "bool"
+    ],
+    "ritual_meta_type_QQmlPrivate_AOTLookupValidation_EnumKeySignature": [
+      "address"
     ]
   }
 }

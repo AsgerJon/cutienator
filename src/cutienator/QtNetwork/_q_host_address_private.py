@@ -75,6 +75,9 @@ class QHostAddressPrivate(QSharedData):
     is as in C++.
   - A function giving a QHostAddressPrivate back gives a copy the ritual made
     for Python, in a new cute QHostAddressPrivate.
+  - Qt's QHostAddressPrivate has static functions beside functions of the
+    object at 'classify'. Through an object, as in C++, a call only a static
+    function takes is handed to it, through the class.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -189,6 +192,20 @@ class QHostAddressPrivate(QSharedData):
         'ritual_ZN19QHostAddressPrivate8classifyERK12QHostAddress',
         CuteMixin._valueOf(address),
     ))
+
+  @overload(QHostAddress)
+  def classify(
+      self,
+      *args: object,
+      **kwargs: object,
+  ) -> AddressClassification:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QHostAddressPrivate.classify(...)',
+    which calls Qt's 'static AddressClassification
+    QHostAddressPrivate::classify(const QHostAddress &address)'.
+    """
+    return QHostAddressPrivate.classify(*args, **kwargs)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

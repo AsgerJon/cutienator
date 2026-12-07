@@ -26,6 +26,7 @@
       "nothing", "address"
     ],
     "ritual_cute_unhandled_exception_kind": ["int", "address"],
-    "ritual_cute_unhandled_exception_what": ["text", "address"]
+    "ritual_cute_unhandled_exception_what": ["text", "address"],
+    "ritual_meta_type_QUnhandledException": ["address"]
   }
 }

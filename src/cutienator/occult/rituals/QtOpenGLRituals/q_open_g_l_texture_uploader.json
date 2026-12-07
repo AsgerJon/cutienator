@@ -10,6 +10,7 @@
     ],
     "ritual_ZN22QOpenGLTextureUploaderD1Ev": ["nothing", "address"],
     "ritual_ZN22QOpenGLTextureUploaderC1Ev": ["address"],
-    "ritual_ZN22QOpenGLTextureUploaderC1ERKS_": ["address", "address"]
+    "ritual_ZN22QOpenGLTextureUploaderC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QOpenGLTextureUploader": ["address"]
   }
 }

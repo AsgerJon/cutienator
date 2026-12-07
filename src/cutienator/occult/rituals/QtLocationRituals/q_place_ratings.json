@@ -24,6 +24,8 @@
       "nothing", "address", "double"
     ],
     "ritual_ZNK13QPlaceRatings7isEmptyEv": ["bool", "address"],
-    "ritual_ZNK13QPlaceRatings7isEqualERKS_": ["bool", "address", "address"]
+    "ritual_ZNK13QPlaceRatings7isEqualERKS_": ["bool", "address", "address"],
+    "ritual_meta_type_QPlaceRatings": ["address"],
+    "ritual_method_list_QPlaceRatings": ["address"]
   }
 }

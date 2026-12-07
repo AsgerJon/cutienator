@@ -257,6 +257,7 @@
     "ritual_get_21QSGDefaultPainterNode14m_dirtyTexture": ["bool", "address"],
     "ritual_set_21QSGDefaultPainterNode14m_dirtyTexture": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QSGDefaultPainterNode": ["address"]
   }
 }

@@ -433,10 +433,17 @@ class QQuickShapeRadialGradientRhiShader(CuteMixin, metaclass=MetaCute):
     #      &state, int binding, QSGTexture **texture, QSGMaterial
     #      *newMaterial, QSGMaterial *oldMaterial)
     texture = self._memoryOf(texture, ctypes.c_void_p, True)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN34QQuickShapeRadialGradientRhiShader18updateSampledImageE'
         'RN17QSGMaterialShader11RenderStateEiPP10QSGTextureP11QSGMaterialS7'
-        '_',
+        '_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN34QQuickShapeRadialGradientRhiShader18updateSampled'
+          'ImageERN17QSGMaterialShader11RenderStateEiPP10QSGTextureP11QSGMa'
+          'terialS7_')
+    self.uglySide.call(
+        ritual,
         self._addressOf(state), binding, texture[0],
         self._addressOf(newMaterial), self._addressOf(oldMaterial),
     )

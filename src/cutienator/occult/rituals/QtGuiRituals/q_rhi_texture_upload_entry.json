@@ -36,6 +36,7 @@
     "ritual_get_22QRhiTextureUploadEntry6m_desc": ["address", "address"],
     "ritual_set_22QRhiTextureUploadEntry6m_desc": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QRhiTextureUploadEntry": ["address"]
   }
 }

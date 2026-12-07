@@ -23,6 +23,7 @@
     "ritual_ZN3QV49BitVector6setBitEi": ["nothing", "address", "int"],
     "ritual_ZN3QV49BitVector8clearBitEi": ["nothing", "address", "int"],
     "ritual_ZN3QV49BitVectorD1Ev": ["nothing", "address"],
-    "ritual_ZN3QV49BitVectorC1ERKS0_": ["address", "address"]
+    "ritual_ZN3QV49BitVectorC1ERKS0_": ["address", "address"],
+    "ritual_meta_type_QV4_BitVector": ["address"]
   }
 }

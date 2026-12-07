@@ -27,6 +27,9 @@
     "ritual_get_12QLoggingRule5flags": ["int", "address"],
     "ritual_set_12QLoggingRule5flags": ["nothing", "address", "int"],
     "ritual_get_12QLoggingRule7enabled": ["bool", "address"],
-    "ritual_set_12QLoggingRule7enabled": ["nothing", "address", "bool"]
+    "ritual_set_12QLoggingRule7enabled": ["nothing", "address", "bool"],
+    "ritual_meta_type_QLoggingRule": ["address"],
+    "ritual_list_meta_type_QLoggingRule": ["address"],
+    "ritual_list_meta_sequence_QLoggingRule": ["address"]
   }
 }

@@ -20,6 +20,7 @@
     "ritual_get_11QNdefFilter6Record7maximum": ["unsigned int", "address"],
     "ritual_set_11QNdefFilter6Record7maximum": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QNdefFilter_Record": ["address"]
   }
 }

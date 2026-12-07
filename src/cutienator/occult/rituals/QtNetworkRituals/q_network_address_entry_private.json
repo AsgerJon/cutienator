@@ -49,6 +49,7 @@
     ],
     "ritual_set_27QNetworkAddressEntryPrivate14dnsEligibility": [
       "nothing", "address", "signed char"
-    ]
+    ],
+    "ritual_meta_type_QNetworkAddressEntryPrivate": ["address"]
   }
 }

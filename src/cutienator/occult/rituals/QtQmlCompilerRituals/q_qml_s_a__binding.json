@@ -43,6 +43,9 @@
     "ritual_list_add_QQmlSA__Binding": ["nothing", "address", "address"],
     "ritual_list_size_QQmlSA__Binding": ["long long", "address"],
     "ritual_list_at_QQmlSA__Binding": ["address", "address", "long long"],
-    "ritual_list_drop_QQmlSA__Binding": ["nothing", "address"]
+    "ritual_list_drop_QQmlSA__Binding": ["nothing", "address"],
+    "ritual_meta_type_QQmlSA_Binding": ["address"],
+    "ritual_list_meta_type_QQmlSA__Binding": ["address"],
+    "ritual_list_meta_sequence_QQmlSA__Binding": ["address"]
   }
 }

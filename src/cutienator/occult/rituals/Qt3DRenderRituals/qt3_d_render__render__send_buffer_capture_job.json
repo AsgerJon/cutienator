@@ -20,6 +20,7 @@
     ],
     "ritual_ZN10Qt3DRender6Render20SendBufferCaptureJob10addRequestESt4pairIN8Qt3DCore7QNodeIdE10QByteArrayE": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_Render_SendBufferCaptureJob": ["address"]
   }
 }

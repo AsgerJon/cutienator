@@ -73,6 +73,10 @@
     ],
     "ritual_set_8Qt3DCore32QSystemInformationServicePrivate17m_commandDebugger": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_Qt3DCore_QSystemInformationServicePrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_Qt3DCore_QSystemInformationServicePrivate": ["address"]
   }
 }

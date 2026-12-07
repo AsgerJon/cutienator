@@ -37,6 +37,7 @@
     "ritual_get_19QActionGroupPrivate7current": ["address", "address"],
     "ritual_set_19QActionGroupPrivate7current": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QActionGroupPrivate": ["address"]
   }
 }

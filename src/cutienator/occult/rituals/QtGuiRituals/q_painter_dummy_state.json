@@ -19,6 +19,7 @@
     "ritual_get_18QPainterDummyState9transform": ["address", "address"],
     "ritual_set_18QPainterDummyState9transform": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QPainterDummyState": ["address"]
   }
 }

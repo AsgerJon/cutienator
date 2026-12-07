@@ -102,6 +102,10 @@
     "ritual_list_at_QFontDatabase__WritingSystem": [
       "int", "address", "long long"
     ],
-    "ritual_list_drop_QFontDatabase__WritingSystem": ["nothing", "address"]
+    "ritual_list_drop_QFontDatabase__WritingSystem": ["nothing", "address"],
+    "ritual_meta_type_QFontDatabase": ["address"],
+    "ritual_method_list_QFontDatabase": ["address"],
+    "ritual_list_meta_type_QFontDatabase__WritingSystem": ["address"],
+    "ritual_list_meta_sequence_QFontDatabase__WritingSystem": ["address"]
   }
 }

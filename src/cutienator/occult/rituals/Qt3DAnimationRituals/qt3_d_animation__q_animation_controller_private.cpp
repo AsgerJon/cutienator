@@ -11,6 +11,7 @@
 #include <Qt3DAnimation/qanimationcontroller.h>
 #include <Qt3DAnimation/qanimationgroup.h>
 #include <Qt3DAnimation/private/qanimationcontroller_p.h>
+#include <cstring>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -105,10 +106,45 @@ inline float QAnimationControllerPrivate::scaledPosition(float position) const
 }  // namespace Qt3DAnimation
 //  -----------------------------------------------------------------------
 
+//  A Qt3DAnimation::QAnimationControllerPrivate that Python can take functions over in. Every Qt3DAnimation::QAnimationControllerPrivate
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQt3DAnimation_QAnimationControllerPrivateCall0)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+class CuteQt3DAnimation_QAnimationControllerPrivate : public Qt3DAnimation::QAnimationControllerPrivate {
+public:
+  using Qt3DAnimation::QAnimationControllerPrivate::QAnimationControllerPrivate;
+  void *taken[1] = {};
+
+  bool take(const char *key, void *call) {
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[0] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+    return false;
+  }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQt3DAnimation_QAnimationControllerPrivateCall0 cuteCall = reinterpret_cast<CuteQt3DAnimation_QAnimationControllerPrivateCall0>(taken[0]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+};
+
 //  Qt3DAnimation::QAnimationControllerPrivate::QAnimationControllerPrivate()
 extern "C" Q_DECL_EXPORT
 Qt3DAnimation::QAnimationControllerPrivate *ritual_ZN13Qt3DAnimation27QAnimationControllerPrivateC1Ev() {
-  return new Qt3DAnimation::QAnimationControllerPrivate();
+  return new CuteQt3DAnimation_QAnimationControllerPrivate();
 }
 
 //  void Qt3DAnimation::QAnimationControllerPrivate::updatePosition(float
@@ -326,4 +362,28 @@ void ritual_set_13Qt3DAnimation27QAnimationControllerPrivate11m_recursive(
     Qt3DAnimation::QAnimationControllerPrivate *self,
     bool value) {
   self->m_recursive = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  a Python function taken by a
+//      CuteQt3DAnimation_QAnimationControllerPrivate, for the function named
+//      by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_Qt3DAnimation_QAnimationControllerPrivate(
+    Qt3DAnimation::QAnimationControllerPrivate *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQt3DAnimation_QAnimationControllerPrivate *>(self)->take(key, call);
+}
+
+//  the QMetaType of Qt3DAnimation::QAnimationControllerPrivate, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_Qt3DAnimation_QAnimationControllerPrivate() {
+  return new QMetaType(QMetaType::fromType<Qt3DAnimation::QAnimationControllerPrivate>());
 }

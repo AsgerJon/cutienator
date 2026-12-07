@@ -54,6 +54,7 @@
     "ritual_ZN5QTimeD1Ev": ["nothing", "address"],
     "ritual_ZN5QTimeC1ERKS_": ["address", "address"],
     "ritual_get_5QTime3mds": ["int", "address"],
-    "ritual_set_5QTime3mds": ["nothing", "address", "int"]
+    "ritual_set_5QTime3mds": ["nothing", "address", "int"],
+    "ritual_meta_type_QTime": ["address"]
   }
 }

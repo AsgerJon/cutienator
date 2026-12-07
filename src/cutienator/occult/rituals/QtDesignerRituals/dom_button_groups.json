@@ -26,6 +26,7 @@
     "ritual_get_15DomButtonGroups13m_buttonGroup": ["address", "address"],
     "ritual_set_15DomButtonGroups13m_buttonGroup": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_DomButtonGroups": ["address"]
   }
 }

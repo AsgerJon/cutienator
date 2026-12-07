@@ -25,6 +25,7 @@
     "ritual_get_21QGeoCoordinatePrivate3alt": ["double", "address"],
     "ritual_set_21QGeoCoordinatePrivate3alt": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_meta_type_QGeoCoordinatePrivate": ["address"]
   }
 }

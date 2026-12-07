@@ -76,6 +76,11 @@
     "ritual_qset_at_QQmlJS__SourceLocation": [
       "address", "address", "long long"
     ],
-    "ritual_qset_drop_QQmlJS__SourceLocation": ["nothing", "address"]
+    "ritual_qset_drop_QQmlJS__SourceLocation": ["nothing", "address"],
+    "ritual_meta_type_QQmlJS_SourceLocation": ["address"],
+    "ritual_list_meta_type_QQmlJS__SourceLocation": ["address"],
+    "ritual_list_meta_sequence_QQmlJS__SourceLocation": ["address"],
+    "ritual_qset_meta_type_QQmlJS__SourceLocation": ["address"],
+    "ritual_qset_meta_sequence_QQmlJS__SourceLocation": ["address"]
   }
 }

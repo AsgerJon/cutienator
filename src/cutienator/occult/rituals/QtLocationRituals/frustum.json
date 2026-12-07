@@ -25,6 +25,7 @@
     "ritual_get_7Frustum15bottomRightNear": ["address", "address"],
     "ritual_set_7Frustum15bottomRightNear": ["nothing", "address", "address"],
     "ritual_get_7Frustum14bottomRightFar": ["address", "address"],
-    "ritual_set_7Frustum14bottomRightFar": ["nothing", "address", "address"]
+    "ritual_set_7Frustum14bottomRightFar": ["nothing", "address", "address"],
+    "ritual_meta_type_Frustum": ["address"]
   }
 }

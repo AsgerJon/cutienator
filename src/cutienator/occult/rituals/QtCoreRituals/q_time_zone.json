@@ -113,6 +113,7 @@
     "ritual_cute_offset_data_list_add": ["nothing", "address", "address"],
     "ritual_cute_offset_data_list_size": ["long long", "address"],
     "ritual_cute_offset_data_list_at": ["address", "address", "long long"],
-    "ritual_cute_offset_data_list_drop": ["nothing", "address"]
+    "ritual_cute_offset_data_list_drop": ["nothing", "address"],
+    "ritual_meta_type_QTimeZone": ["address"]
   }
 }

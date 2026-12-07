@@ -129,3 +129,36 @@ void ritual_ZN15QTextHtmlParser18ExternalStyleSheetD1Ev(
 
 #endif  // QT_CONFIG(cssparser)
 #endif  // !defined(QT_NO_TEXTHTMLPARSER)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if !defined(QT_NO_TEXTHTMLPARSER)
+#if QT_CONFIG(cssparser)
+
+//  the QMetaType of QTextHtmlParser::ExternalStyleSheet, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QTextHtmlParser_ExternalStyleSheet() {
+  return new QMetaType(QMetaType::fromType<QTextHtmlParser::ExternalStyleSheet>());
+}
+
+//  the QMetaType of QList<QTextHtmlParser::ExternalStyleSheet>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QTextHtmlParser__ExternalStyleSheet() {
+  return new QMetaType(QMetaType::fromType<QList<QTextHtmlParser::ExternalStyleSheet>>());
+}
+
+//  the QMetaSequence of QList<QTextHtmlParser::ExternalStyleSheet>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QTextHtmlParser__ExternalStyleSheet() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QTextHtmlParser::ExternalStyleSheet>>());
+}
+
+#endif  // QT_CONFIG(cssparser)
+#endif  // !defined(QT_NO_TEXTHTMLPARSER)

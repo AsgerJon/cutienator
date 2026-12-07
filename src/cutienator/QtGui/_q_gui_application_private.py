@@ -140,6 +140,12 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
   - Each name of Qt's QGuiApplicationPrivate that has no cute function yet,
     'updateFilteredScreenOrientation', holds a function that raises
     'NotImplementedError', and its docstring says why.
+  - A class of a program built on QGuiApplicationPrivate writes a function of
+    '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   #  The classes Qt writes inside QGuiApplicationPrivate, each a class in
@@ -2811,16 +2817,6 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
   __take_ritual__ = 'ritual_take_QGuiApplicationPrivate'
 
   #  The functions Qt calls itself that QGuiApplicationPrivate is the first
-  #  to declare and that cannot be handed to Python yet, each as Qt declares
-  #  it. A class of a program that writes one of them anew is refused, since
-  #  Qt would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'handlePaletteChanged': (
-          'void QGuiApplicationPrivate::handlePaletteChanged(const char *)',
-      ),
-  }
-
-  #  The functions Qt calls itself that QGuiApplicationPrivate is the first
   #  to declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
@@ -2882,6 +2878,13 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
           ('_ZNK22QGuiApplicationPrivate11basePaletteEv',
            ('address', 'value', 'QtGui:QPalette'),
            ()),
+      ),
+      'handlePaletteChanged': (
+          ('_ZN22QGuiApplicationPrivate20handlePaletteChangedEPKc',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'chars', ''),
+           )),
       ),
       'notifyDragStarted': (
           ('_ZN22QGuiApplicationPrivate17notifyDragStartedEPK5QDrag',
@@ -3855,10 +3858,11 @@ class QGuiApplicationPrivate(QCoreApplicationPrivate):
     """
     #  void QGuiApplicationPrivate::handlePaletteChanged(const char
     #      *className)
-    self.uglySide.call(
-        'ritual_ZN22QGuiApplicationPrivate20handlePaletteChangedEPKc',
-        self._bytesOf(className),
-    )
+    ritual = 'ritual_ZN22QGuiApplicationPrivate20handlePaletteChangedEPKc'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN22QGuiApplicationPrivate20handlePaletteChangedEPKc')
+    self.uglySide.call(ritual, self._bytesOf(className))
 
   @overload(QDrag)
   @overload(NoneType)

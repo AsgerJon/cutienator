@@ -13,6 +13,10 @@
     ],
     "ritual_set_20QAudioDecoderPrivate13unresolvedUrl": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QAudioDecoderPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QAudioDecoderPrivate": ["address"]
   }
 }

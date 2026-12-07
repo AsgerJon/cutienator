@@ -11,6 +11,7 @@
     "ritual_ZN19QAbstractFileEngine15ExtensionOptionC1Ev": ["address"],
     "ritual_ZN19QAbstractFileEngine15ExtensionOptionC1ERKS0_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QAbstractFileEngine_ExtensionOption": ["address"]
   }
 }

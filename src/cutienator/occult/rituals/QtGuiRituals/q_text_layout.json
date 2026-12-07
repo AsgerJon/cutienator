@@ -97,6 +97,7 @@
       "nothing", "address"
     ],
     "ritual_get_11QTextLayout1d": ["address", "address"],
-    "ritual_set_11QTextLayout1d": ["nothing", "address", "address"]
+    "ritual_set_11QTextLayout1d": ["nothing", "address", "address"],
+    "ritual_meta_type_QTextLayout": ["address"]
   }
 }

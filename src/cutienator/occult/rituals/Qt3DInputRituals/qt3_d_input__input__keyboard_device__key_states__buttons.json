@@ -880,6 +880,9 @@
     ],
     "ritual_ZN9Qt3DInput5Input14KeyboardDevice9KeyStates7ButtonsD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_Qt3DInput_Input_KeyboardDevice_KeyStates_Buttons": [
+      "address"
     ]
   }
 }

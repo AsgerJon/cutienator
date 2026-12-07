@@ -21,6 +21,11 @@
       "nothing", "address", "address"
     ],
     "ritual_get_16ProxyReplicaInfo9direction": ["int", "address"],
-    "ritual_set_16ProxyReplicaInfo9direction": ["nothing", "address", "int"]
+    "ritual_set_16ProxyReplicaInfo9direction": ["nothing", "address", "int"],
+    "ritual_meta_type_ProxyReplicaInfo": ["address"],
+    "ritual_map_meta_type_QHash_QString_ProxyReplicaInfo_ptr": ["address"],
+    "ritual_map_meta_association_QHash_QString_ProxyReplicaInfo_ptr": [
+      "address"
+    ]
   }
 }

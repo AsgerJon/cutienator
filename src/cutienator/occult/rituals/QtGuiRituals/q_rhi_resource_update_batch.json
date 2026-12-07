@@ -58,6 +58,7 @@
     "ritual_get_23QRhiResourceUpdateBatch1d": ["address", "address"],
     "ritual_set_23QRhiResourceUpdateBatch1d": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QRhiResourceUpdateBatch": ["address"]
   }
 }

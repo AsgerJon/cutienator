@@ -36,6 +36,7 @@
     ],
     "ritual_own_ZNK25QNullRenderPassDescriptor16serializedFormatEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QNullRenderPassDescriptor": ["address"]
   }
 }

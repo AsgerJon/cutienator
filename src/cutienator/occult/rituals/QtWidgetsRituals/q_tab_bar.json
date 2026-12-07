@@ -218,6 +218,8 @@
     "ritual_qset_add_QTabBar_ptr": ["nothing", "address", "address"],
     "ritual_qset_size_QTabBar_ptr": ["long long", "address"],
     "ritual_qset_at_QTabBar_ptr": ["address", "address", "long long"],
-    "ritual_qset_drop_QTabBar_ptr": ["nothing", "address"]
+    "ritual_qset_drop_QTabBar_ptr": ["nothing", "address"],
+    "ritual_qset_meta_type_QTabBar_ptr": ["address"],
+    "ritual_qset_meta_sequence_QTabBar_ptr": ["address"]
   }
 }

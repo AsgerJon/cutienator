@@ -11,6 +11,7 @@
     "ritual_get_15QJsonParseError6offset": ["int", "address"],
     "ritual_set_15QJsonParseError6offset": ["nothing", "address", "int"],
     "ritual_get_15QJsonParseError5error": ["int", "address"],
-    "ritual_set_15QJsonParseError5error": ["nothing", "address", "int"]
+    "ritual_set_15QJsonParseError5error": ["nothing", "address", "int"],
+    "ritual_meta_type_QJsonParseError": ["address"]
   }
 }

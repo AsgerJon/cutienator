@@ -38,6 +38,9 @@
     ],
     "ritual_set_17QBluetoothAddress9m_address": [
       "nothing", "address", "unsigned long long"
-    ]
+    ],
+    "ritual_meta_type_QBluetoothAddress": ["address"],
+    "ritual_list_meta_type_QBluetoothAddress": ["address"],
+    "ritual_list_meta_sequence_QBluetoothAddress": ["address"]
   }
 }

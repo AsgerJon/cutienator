@@ -24,6 +24,7 @@
     ],
     "ritual_cute_opc_ua_san_entry_count": ["long long", "address"],
     "ritual_cute_opc_ua_san_entry_type": ["int", "address", "long long"],
-    "ritual_cute_opc_ua_san_entry_value": ["text", "address", "long long"]
+    "ritual_cute_opc_ua_san_entry_value": ["text", "address", "long long"],
+    "ritual_meta_type_QOpcUaX509ExtensionSubjectAlternativeName": ["address"]
   }
 }

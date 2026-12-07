@@ -36,6 +36,7 @@
     "ritual_get_8Qt3DCore17QAspectJobPrivate9m_jobName": ["text", "address"],
     "ritual_set_8Qt3DCore17QAspectJobPrivate9m_jobName": [
       "nothing", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_Qt3DCore_QAspectJobPrivate": ["address"]
   }
 }

@@ -24,3 +24,15 @@ QtPrivate::wrap_char *ritual_ZN9QtPrivate9wrap_charC1ERKS0_(
     const QtPrivate::wrap_char *other) {
   return new QtPrivate::wrap_char(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QtPrivate::wrap_char, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QtPrivate_wrap_char() {
+  return new QMetaType(QMetaType::fromType<QtPrivate::wrap_char>());
+}

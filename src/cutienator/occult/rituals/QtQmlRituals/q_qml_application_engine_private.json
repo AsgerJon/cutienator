@@ -67,6 +67,10 @@
     ],
     "ritual_set_28QQmlApplicationEnginePrivate13isInitialized": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_take_QQmlApplicationEnginePrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QQmlApplicationEnginePrivate": ["address"]
   }
 }

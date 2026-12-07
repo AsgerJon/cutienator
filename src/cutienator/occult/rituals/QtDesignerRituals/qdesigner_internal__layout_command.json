@@ -61,6 +61,7 @@
     ],
     "ritual_set_18qdesigner_internal13LayoutCommand8m_layout": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_qdesigner_internal_LayoutCommand": ["address"]
   }
 }

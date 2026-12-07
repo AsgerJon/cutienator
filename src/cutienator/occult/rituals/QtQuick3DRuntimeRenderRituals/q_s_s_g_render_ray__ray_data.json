@@ -15,6 +15,7 @@
     "ritual_get_13QSSGRenderRay7RayData15directionInvers": [
       "address", "address"
     ],
-    "ritual_get_13QSSGRenderRay7RayData9direction": ["address", "address"]
+    "ritual_get_13QSSGRenderRay7RayData9direction": ["address", "address"],
+    "ritual_meta_type_QSSGRenderRay_RayData": ["address"]
   }
 }

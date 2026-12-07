@@ -24,6 +24,13 @@
     ],
     "ritual_list_drop_QSGBatchRenderer__RhiVisualizer__DrawCall": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QSGBatchRenderer_RhiVisualizer_DrawCall": ["address"],
+    "ritual_list_meta_type_QSGBatchRenderer__RhiVisualizer__DrawCall": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QSGBatchRenderer__RhiVisualizer__DrawCall": [
+      "address"
     ]
   }
 }

@@ -36,6 +36,11 @@
     ],
     "ritual_ZN23QQuickMultiPointHandler9PointDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QQuickMultiPointHandler_PointData": ["address"],
+    "ritual_list_meta_type_QQuickMultiPointHandler__PointData": ["address"],
+    "ritual_list_meta_sequence_QQuickMultiPointHandler__PointData": [
+      "address"
     ]
   }
 }

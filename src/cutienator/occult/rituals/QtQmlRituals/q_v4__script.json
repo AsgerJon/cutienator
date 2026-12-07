@@ -61,6 +61,7 @@
       "nothing", "address", "bool"
     ],
     "ritual_get_3QV46Script8m_parsed": ["bool", "address"],
-    "ritual_set_3QV46Script8m_parsed": ["nothing", "address", "bool"]
+    "ritual_set_3QV46Script8m_parsed": ["nothing", "address", "bool"],
+    "ritual_meta_type_QV4_Script": ["address"]
   }
 }

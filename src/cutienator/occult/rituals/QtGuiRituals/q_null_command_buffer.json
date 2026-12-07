@@ -13,6 +13,7 @@
     "ritual_take_QNullCommandBuffer": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_own_ZN18QNullCommandBuffer7destroyEv": ["nothing", "address"]
+    "ritual_own_ZN18QNullCommandBuffer7destroyEv": ["nothing", "address"],
+    "ritual_meta_type_QNullCommandBuffer": ["address"]
   }
 }

@@ -48,6 +48,8 @@
     "ritual_list_at_Qt3DRender__QFilterKey_ptr": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_Qt3DRender__QFilterKey_ptr": ["nothing", "address"]
+    "ritual_list_drop_Qt3DRender__QFilterKey_ptr": ["nothing", "address"],
+    "ritual_list_meta_type_Qt3DRender__QFilterKey_ptr": ["address"],
+    "ritual_list_meta_sequence_Qt3DRender__QFilterKey_ptr": ["address"]
   }
 }

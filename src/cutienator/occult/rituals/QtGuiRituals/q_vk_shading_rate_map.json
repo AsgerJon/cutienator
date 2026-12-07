@@ -21,6 +21,7 @@
     "ritual_get_17QVkShadingRateMap7texture": ["address", "address"],
     "ritual_set_17QVkShadingRateMap7texture": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QVkShadingRateMap": ["address"]
   }
 }

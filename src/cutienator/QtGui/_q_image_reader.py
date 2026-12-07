@@ -88,6 +88,9 @@ class QImageReader(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QImageReader.
+  - Qt's QImageReader has static functions beside functions of the object at
+    'imageFormat'. Through an object, as in C++, a call only a static
+    function takes is handed to it, through the class.
   """
 
   #  The enums Qt writes inside QImageReader, each a class in here as in C++,
@@ -484,6 +487,20 @@ class QImageReader(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
+
+  @overload(str)
+  @overload(QIODevice)
+  @overload(NoneType)
+  def imageFormat(self, *args: object, **kwargs: object) -> QByteArray:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QImageReader.imageFormat(...)',
+    which calls one of:
+    - Qt's 'static QByteArray QImageReader::imageFormat(const QString
+      &fileName)'
+    - Qt's 'static QByteArray QImageReader::imageFormat(QIODevice *device)'
+    """
+    return QImageReader.imageFormat(*args, **kwargs)
 
   def textKeys(self) -> QStringList:
     """

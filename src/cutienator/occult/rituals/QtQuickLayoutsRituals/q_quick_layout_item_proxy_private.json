@@ -116,6 +116,7 @@
     ],
     "ritual_set_28QQuickLayoutItemProxyPrivate31m_expectProxyBottomMarginChange": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QQuickLayoutItemProxyPrivate": ["address"]
   }
 }

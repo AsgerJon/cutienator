@@ -102,6 +102,7 @@
     "ritual_get_23QScatter3DSeriesPrivate7m_axisZ": ["address", "address"],
     "ritual_set_23QScatter3DSeriesPrivate7m_axisZ": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QScatter3DSeriesPrivate": ["address"]
   }
 }

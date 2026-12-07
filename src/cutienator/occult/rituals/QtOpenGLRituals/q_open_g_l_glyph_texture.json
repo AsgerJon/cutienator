@@ -36,6 +36,7 @@
     "ritual_get_19QOpenGLGlyphTexture8m_height": ["int", "address"],
     "ritual_set_19QOpenGLGlyphTexture8m_height": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QOpenGLGlyphTexture": ["address"]
   }
 }

@@ -10,6 +10,7 @@
     "ritual_get_16QStyleHintReturn7version": ["int", "address"],
     "ritual_set_16QStyleHintReturn7version": ["nothing", "address", "int"],
     "ritual_get_16QStyleHintReturn4type": ["int", "address"],
-    "ritual_set_16QStyleHintReturn4type": ["nothing", "address", "int"]
+    "ritual_set_16QStyleHintReturn4type": ["nothing", "address", "int"],
+    "ritual_meta_type_QStyleHintReturn": ["address"]
   }
 }

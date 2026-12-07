@@ -75,3 +75,19 @@ void ritual_set_8qfixed2d1y(qfixed2d *self, qfixed value) {
 }
 
 #endif  // (!(defined QFIXED_IS_26_6)) && (!(defined QFIXED_IS_32_32)) && (!(defined QFIXED_IS_16_16))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if (!(defined QFIXED_IS_26_6)) && (!(defined QFIXED_IS_32_32)) && (!(defined QFIXED_IS_16_16))
+
+//  the QMetaType of qfixed2d, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_qfixed2d() {
+  return new QMetaType(QMetaType::fromType<qfixed2d>());
+}
+
+#endif  // (!(defined QFIXED_IS_26_6)) && (!(defined QFIXED_IS_32_32)) && (!(defined QFIXED_IS_16_16))

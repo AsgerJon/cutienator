@@ -41,6 +41,7 @@
     ],
     "ritual_set_23QOAuth1SignaturePrivate10parameters": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QOAuth1SignaturePrivate": ["address"]
   }
 }

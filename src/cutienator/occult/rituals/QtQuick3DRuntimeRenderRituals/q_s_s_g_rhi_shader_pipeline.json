@@ -253,6 +253,7 @@
     ],
     "ritual_set_21QSSGRhiShaderPipeline21m_motionVectorTexture": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGRhiShaderPipeline": ["address"]
   }
 }

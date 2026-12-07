@@ -35,6 +35,10 @@
     "ritual_get_31QAbstractEventDispatcherPrivate4isV2": ["bool", "address"],
     "ritual_set_31QAbstractEventDispatcherPrivate4isV2": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_take_QAbstractEventDispatcherPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QAbstractEventDispatcherPrivate": ["address"]
   }
 }

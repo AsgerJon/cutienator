@@ -120,6 +120,10 @@ class QQuickControlPrivate(QQuickItemPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQuickControlPrivate.
+  - Qt's QQuickControlPrivate has static functions beside functions of the
+    object at 'addImplicitSizeListener', 'removeImplicitSizeListener'.
+    Through an object, as in C++, a call only a static function takes is
+    handed to it, through the class.
   """
 
   #  The enums Qt writes inside QQuickControlPrivate, each a class in here as
@@ -2916,6 +2920,24 @@ class QQuickControlPrivate(QQuickItemPrivate):
         'QQuickItemChangeListener'), changes.value,
     )
 
+  @overload(
+      QQuickItem, QQuickItemChangeListener, QQuickItemPrivate.ChangeTypes,
+  )
+  @overload(QQuickItem, NoneType, QQuickItemPrivate.ChangeTypes)
+  @overload(
+      NoneType, QQuickItemChangeListener, QQuickItemPrivate.ChangeTypes,
+  )
+  @overload(NoneType, NoneType, QQuickItemPrivate.ChangeTypes)
+  def addImplicitSizeListener(self, *args: object, **kwargs: object) -> None:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'QQuickControlPrivate.addImplicitSizeListener(...)', which calls Qt's
+    'static void QQuickControlPrivate::addImplicitSizeListener(QQuickItem
+    *item, QQuickItemChangeListener *listener, ChangeTypes changes)'.
+    """
+    return QQuickControlPrivate.addImplicitSizeListener(*args, **kwargs)
+
   @overload(QQuickItem, QQuickItemPrivate.ChangeTypes)
   @overload(NoneType, QQuickItemPrivate.ChangeTypes)
   def removeImplicitSizeListener(
@@ -2995,6 +3017,28 @@ class QQuickControlPrivate(QQuickItemPrivate):
         CuteMixin._addressOf(item), CuteMixin._addressOf(listener,
         'QQuickItemChangeListener'), changes.value,
     )
+
+  @overload(
+      QQuickItem, QQuickItemChangeListener, QQuickItemPrivate.ChangeTypes,
+  )
+  @overload(QQuickItem, NoneType, QQuickItemPrivate.ChangeTypes)
+  @overload(
+      NoneType, QQuickItemChangeListener, QQuickItemPrivate.ChangeTypes,
+  )
+  @overload(NoneType, NoneType, QQuickItemPrivate.ChangeTypes)
+  def removeImplicitSizeListener(
+      self,
+      *args: object,
+      **kwargs: object,
+  ) -> None:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'QQuickControlPrivate.removeImplicitSizeListener(...)', which calls Qt's
+    'static void QQuickControlPrivate::removeImplicitSizeListener(QQuickItem
+    *item, QQuickItemChangeListener *listener, ChangeTypes changes)'.
+    """
+    return QQuickControlPrivate.removeImplicitSizeListener(*args, **kwargs)
 
   @overload(QQuickItem)
   @overload(NoneType)

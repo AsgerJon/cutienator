@@ -51,6 +51,9 @@
     ],
     "ritual_ZNK11QNdefRecord12isRecordTypeI25QNdefNfcSmartPosterRecordEEbv": [
       "bool", "address"
-    ]
+    ],
+    "ritual_meta_type_QNdefRecord": ["address"],
+    "ritual_list_meta_type_QNdefRecord": ["address"],
+    "ritual_list_meta_sequence_QNdefRecord": ["address"]
   }
 }

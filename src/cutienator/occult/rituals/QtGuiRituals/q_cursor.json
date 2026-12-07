@@ -49,6 +49,9 @@
     "ritual_list_add_QCursor": ["nothing", "address", "address"],
     "ritual_list_size_QCursor": ["long long", "address"],
     "ritual_list_at_QCursor": ["address", "address", "long long"],
-    "ritual_list_drop_QCursor": ["nothing", "address"]
+    "ritual_list_drop_QCursor": ["nothing", "address"],
+    "ritual_meta_type_QCursor": ["address"],
+    "ritual_list_meta_type_QCursor": ["address"],
+    "ritual_list_meta_sequence_QCursor": ["address"]
   }
 }

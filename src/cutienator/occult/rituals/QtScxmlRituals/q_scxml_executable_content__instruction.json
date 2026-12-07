@@ -11,6 +11,7 @@
     "ritual_ZN23QScxmlExecutableContent11InstructionC1Ev": ["address"],
     "ritual_ZN23QScxmlExecutableContent11InstructionC1ERKS0_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QScxmlExecutableContent_Instruction": ["address"]
   }
 }

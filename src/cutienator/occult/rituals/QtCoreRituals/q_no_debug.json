@@ -26,6 +26,7 @@
       "address", "address", "address"
     ],
     "ritual_ZN8QNoDebugC1Ev": ["address"],
-    "ritual_ZN8QNoDebugC1ERKS_": ["address", "address"]
+    "ritual_ZN8QNoDebugC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QNoDebug": ["address"]
   }
 }

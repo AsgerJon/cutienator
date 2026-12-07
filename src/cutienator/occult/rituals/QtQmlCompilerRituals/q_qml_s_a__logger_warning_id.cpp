@@ -60,3 +60,15 @@ QString *ritual_get_6QQmlSA15LoggerWarningId6m_name(
     QQmlSA::LoggerWarningId *self) {
   return new QString(self->m_name.toString());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QQmlSA::LoggerWarningId, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlSA_LoggerWarningId() {
+  return new QMetaType(QMetaType::fromType<QQmlSA::LoggerWarningId>());
+}

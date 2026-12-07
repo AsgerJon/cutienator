@@ -50,6 +50,13 @@
     ],
     "ritual_list_drop_QCanSignalDescription__MultiplexValueRange": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QCanSignalDescription_MultiplexValueRange": ["address"],
+    "ritual_list_meta_type_QCanSignalDescription__MultiplexValueRange": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QCanSignalDescription__MultiplexValueRange": [
+      "address"
     ]
   }
 }

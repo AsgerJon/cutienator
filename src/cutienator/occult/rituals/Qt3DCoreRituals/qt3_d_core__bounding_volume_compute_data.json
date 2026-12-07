@@ -50,6 +50,7 @@
     ],
     "ritual_set_8Qt3DCore25BoundingVolumeComputeData11vertexCount": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_Qt3DCore_BoundingVolumeComputeData": ["address"]
   }
 }

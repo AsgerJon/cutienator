@@ -100,6 +100,7 @@
       "nothing", "address", "address"
     ],
     "ritual_get_20QMetaPropertyBuilder6_index": ["int", "address"],
-    "ritual_set_20QMetaPropertyBuilder6_index": ["nothing", "address", "int"]
+    "ritual_set_20QMetaPropertyBuilder6_index": ["nothing", "address", "int"],
+    "ritual_meta_type_QMetaPropertyBuilder": ["address"]
   }
 }

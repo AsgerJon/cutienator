@@ -155,6 +155,7 @@
     ],
     "ritual_set_18qdesigner_internal16LayoutProperties24m_gridColumnMinimumWidth": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_qdesigner_internal_LayoutProperties": ["address"]
   }
 }

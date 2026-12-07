@@ -16,10 +16,11 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
+from ..occult import Rituals
 from . import QCalendarBackend
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QCalendarLocale
 
@@ -38,15 +39,7 @@ class QHijriCalendar(QCalendarBackend):
   Every function of Qt's QHijriCalendar that has a ritual and that Python can
   call so far, 8 names in all: 'daysInMonth', 'maximumDaysInMonth',
   'daysInYear', 'isLunar', 'isLuniSolar', 'isSolar', 'localeMonthIndexData',
-  'localeMonthData'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
-
-  What has no ritual
-  ------------------
-
-  1 of the 9 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the Cute++ class does not fill in every function it leaves
-  open.
+  'localeMonthData'. It can be made from Python, in 1 way; see '__init__'.
 
   What to expect
   --------------
@@ -59,9 +52,6 @@ class QHijriCalendar(QCalendarBackend):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QHijriCalendar.
-  - Each name of Qt's QHijriCalendar that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -242,18 +232,18 @@ class QHijriCalendar(QCalendarBackend):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QHijriCalendar::QHijriCalendar()': the class is abstract, so C++
-    cannot make one, and the Cute++ class does not fill in every function it
-    leaves open.
+    Notes what was given, for Qt's 'QHijriCalendar::QHijriCalendar()', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qhijricalendar.html#QHijriCalendar
     """
-    raise NotImplementedError(
-        "'QHijriCalendar.__init__' has no cute function yet. Qt's "
-        "'QHijriCalendar::QHijriCalendar()': the class is abstract, so C++ "
-        "cannot make one, and the Cute++ class does not fill in every "
-        "function it leaves open.")
+    #  QHijriCalendar::QHijriCalendar()
+    self._noteCreation(QHijriCalendar, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QHijriCalendarC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -86,6 +86,7 @@
       "nothing", "address", "address"
     ],
     "ritual_get_12QFontPrivate6scFont": ["address", "address"],
-    "ritual_set_12QFontPrivate6scFont": ["nothing", "address", "address"]
+    "ritual_set_12QFontPrivate6scFont": ["nothing", "address", "address"],
+    "ritual_meta_type_QFontPrivate": ["address"]
   }
 }

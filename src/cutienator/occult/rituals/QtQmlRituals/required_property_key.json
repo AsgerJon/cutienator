@@ -19,6 +19,7 @@
     "ritual_get_19RequiredPropertyKey4data": ["address", "address"],
     "ritual_set_19RequiredPropertyKey4data": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_RequiredPropertyKey": ["address"]
   }
 }

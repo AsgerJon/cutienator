@@ -46,6 +46,7 @@
     ],
     "ritual_set_21QSqlQueryModelPrivate16nestedResetLevel": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QSqlQueryModelPrivate": ["address"]
   }
 }

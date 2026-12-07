@@ -173,3 +173,35 @@ void ritual_map_drop_QMap_QString_QPlaceAttribute(
     QMap<QString, QPlaceAttribute> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QPlaceAttribute, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QPlaceAttribute() {
+  return new QMetaType(QMetaType::fromType<QPlaceAttribute>());
+}
+
+//  the meta-object moc wrote for QPlaceAttribute, which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QPlaceAttribute() {
+  return &QPlaceAttribute::staticMetaObject;
+}
+
+//  the QMetaType of QMap<QString, QPlaceAttribute>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QMap_QString_QPlaceAttribute() {
+  return new QMetaType(QMetaType::fromType<QMap<QString, QPlaceAttribute>>());
+}
+
+//  the QMetaAssociation of QMap<QString, QPlaceAttribute>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QMap_QString_QPlaceAttribute() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QMap<QString, QPlaceAttribute>>());
+}

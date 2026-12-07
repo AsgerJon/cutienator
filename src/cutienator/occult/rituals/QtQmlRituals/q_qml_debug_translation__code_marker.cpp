@@ -119,3 +119,20 @@ void ritual_set_20QQmlDebugTranslation10CodeMarker6column(
 }
 
 #endif  // QT_CONFIG(qml_debug)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(qml_debug)
+
+//  the QMetaType of QQmlDebugTranslation::CodeMarker, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlDebugTranslation_CodeMarker() {
+  return new QMetaType(QMetaType::fromType<QQmlDebugTranslation::CodeMarker>());
+}
+
+#endif  // QT_CONFIG(qml_debug)

@@ -59,6 +59,9 @@
     "ritual_get_10QTextBlock1p": ["address", "address"],
     "ritual_set_10QTextBlock1p": ["nothing", "address", "address"],
     "ritual_get_10QTextBlock1n": ["int", "address"],
-    "ritual_set_10QTextBlock1n": ["nothing", "address", "int"]
+    "ritual_set_10QTextBlock1n": ["nothing", "address", "int"],
+    "ritual_meta_type_QTextBlock": ["address"],
+    "ritual_list_meta_type_QTextBlock": ["address"],
+    "ritual_list_meta_sequence_QTextBlock": ["address"]
   }
 }

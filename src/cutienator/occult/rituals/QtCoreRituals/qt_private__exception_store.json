@@ -31,6 +31,7 @@
     "ritual_ZN9QtPrivate14ExceptionStoreC1ERKS0_": ["address", "address"],
     "ritual_cute_exception_store_exception": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QtPrivate_ExceptionStore": ["address"]
   }
 }

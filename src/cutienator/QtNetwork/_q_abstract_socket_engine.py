@@ -114,6 +114,12 @@ class QAbstractSocketEngine(QObject):
   - Each name of Qt's QAbstractSocketEngine that has no cute function yet,
     '__init__', 'createSocketEngine', holds a function that raises
     'NotImplementedError', and its docstring says why.
+  - A class of a program built on QAbstractSocketEngine writes a function of
+    '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   #  The enums Qt writes inside QAbstractSocketEngine, each a class in here
@@ -174,37 +180,6 @@ class QAbstractSocketEngine(QObject):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractSocketEngine'
-
-  #  The functions Qt calls itself that QAbstractSocketEngine is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'read': (
-          'qint64 QAbstractSocketEngine::read(char *, qint64)',
-      ),
-      'write': (
-          'qint64 QAbstractSocketEngine::write(const char *, qint64)',
-      ),
-      'readDatagram': (
-          'qint64 QAbstractSocketEngine::readDatagram(char *, qint64, '
-          'QIpPacketHeader *, PacketHeaderOptions)',
-      ),
-      'writeDatagram': (
-          'qint64 QAbstractSocketEngine::writeDatagram(const char *, '
-          'qint64, const QIpPacketHeader &)',
-      ),
-      'waitForRead': (
-          'bool QAbstractSocketEngine::waitForRead(QDeadlineTimer, bool *)',
-      ),
-      'waitForWrite': (
-          'bool QAbstractSocketEngine::waitForWrite(QDeadlineTimer, bool *)',
-      ),
-      'waitForReadOrWrite': (
-          'bool QAbstractSocketEngine::waitForReadOrWrite(bool *, bool *, '
-          'bool, bool, QDeadlineTimer, bool *)',
-      ),
-  }
 
   #  The functions Qt calls itself that QAbstractSocketEngine is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
@@ -284,6 +259,22 @@ class QAbstractSocketEngine(QObject):
            ('long long', 'number', ''),
            ()),
       ),
+      'read': (
+          ('_ZN21QAbstractSocketEngine4readEPcx',
+           ('long long', 'number', ''),
+           (
+               ('address', 'buffer', '1'),
+               ('long long', 'number', ''),
+           )),
+      ),
+      'write': (
+          ('_ZN21QAbstractSocketEngine5writeEPKcx',
+           ('long long', 'number', ''),
+           (
+               ('address', 'bytes', '1'),
+               ('long long', 'length', ''),
+           )),
+      ),
       'joinMulticastGroup': (
           ('_ZN21QAbstractSocketEngine18joinMulticastGroupERK12QHostAddress'
            'RK17QNetworkInterface',
@@ -325,6 +316,28 @@ class QAbstractSocketEngine(QObject):
            ('long long', 'number', ''),
            ()),
       ),
+      'readDatagram': (
+          ('_ZN21QAbstractSocketEngine12readDatagramEPcxP15QIpPacketHeader6'
+           'QFlagsINS_18PacketHeaderOptionEE',
+           ('long long', 'number', ''),
+           (
+               ('address', 'buffer', '1'),
+               ('long long', 'number', ''),
+               ('address', 'address', 'QtNetwork:QIpPacketHeader'),
+               ('int', 'flags',
+                'QtNetwork:QAbstractSocketEngine.PacketHeaderOption'),
+           )),
+      ),
+      'writeDatagram': (
+          ('_ZN21QAbstractSocketEngine13writeDatagramEPKcxRK15QIpPacketHead'
+           'er',
+           ('long long', 'number', ''),
+           (
+               ('address', 'bytes', '1'),
+               ('long long', 'length', ''),
+               ('address', 'value', 'QtNetwork:QIpPacketHeader'),
+           )),
+      ),
       'bytesToWrite': (
           ('_ZNK21QAbstractSocketEngine12bytesToWriteEv',
            ('long long', 'number', ''),
@@ -345,6 +358,35 @@ class QAbstractSocketEngine(QObject):
                ('int', 'enum',
                 'QtNetwork:QAbstractSocketEngine.SocketOption'),
                ('int', 'number', ''),
+           )),
+      ),
+      'waitForRead': (
+          ('_ZN21QAbstractSocketEngine11waitForReadE14QDeadlineTimerPb',
+           ('bool', 'number', ''),
+           (
+               ('address', 'value', 'QtCore:QDeadlineTimer'),
+               ('address', 'number given back', 'bool'),
+           )),
+      ),
+      'waitForWrite': (
+          ('_ZN21QAbstractSocketEngine12waitForWriteE14QDeadlineTimerPb',
+           ('bool', 'number', ''),
+           (
+               ('address', 'value', 'QtCore:QDeadlineTimer'),
+               ('address', 'number given back', 'bool'),
+           )),
+      ),
+      'waitForReadOrWrite': (
+          ('_ZN21QAbstractSocketEngine18waitForReadOrWriteEPbS0_bb14QDeadli'
+           'neTimerS0_',
+           ('bool', 'number', ''),
+           (
+               ('address', 'number given back', 'bool'),
+               ('address', 'number given back', 'bool'),
+               ('bool', 'number', ''),
+               ('bool', 'number', ''),
+               ('address', 'value', 'QtCore:QDeadlineTimer'),
+               ('address', 'number given back', 'bool'),
            )),
       ),
       'isReadNotificationEnabled': (
@@ -1287,7 +1329,7 @@ class QAbstractSocketEngine(QObject):
 
   @overload(object, int)
   @abstract
-  def read(self, data: object, maxlen: int) -> int:
+  def read(self, data: Optional[memoryview], maxlen: int) -> int:
     """
     Qt's 'qint64 QAbstractSocketEngine::read(char *data, qint64 maxlen)', an
     abstract method: a class built on QAbstractSocketEngine writes it, and Qt
@@ -1299,22 +1341,26 @@ class QAbstractSocketEngine(QObject):
     Parameters
     ----------
 
-    data : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+    data : Optional[memoryview]
+      The memory Qt lends to be filled: a writable memoryview of as many
+      bytes as 'maxlen' says, as 'data[:3] = b"abc"' fills it. What it holds
+      is written into Qt's memory as the method returns, and the view is
+      released: kept after the call it raises 'ValueError', and a view made
+      of it and kept, as 'data[2:]', has the call refused with 'BufferError'.
+      None where Qt hands no memory.
 
     maxlen : int
-      Passed on as it is.
+      How many bytes 'data' holds.
     """
 
   @overload(bytes)
+  @abstract
   def write(self, data: bytes) -> int:
     """
-    Calls Qt's 'qint64 QAbstractSocketEngine::write(const char *data, qint64
-    len)'.
+    Qt's 'qint64 QAbstractSocketEngine::write(const char *data, qint64 len)',
+    an abstract method: a class built on QAbstractSocketEngine writes it, and
+    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
+    that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qabstractsocketengine.html#write
 
@@ -1322,13 +1368,8 @@ class QAbstractSocketEngine(QObject):
     ----------
 
     data : bytes
-      Passed on as Qt takes them: where the bytes begin, and how many there
-      are.
+      The bytes Qt hands, a copy of all of them.
     """
-    #  qint64 QAbstractSocketEngine::write(const char *data, qint64 len)
-    return self.uglySide.call(
-        'ritual_ZN21QAbstractSocketEngine5writeEPKcx', data, len(data),
-    )
 
   @overload(QHostAddress, QNetworkInterface)
   @abstract
@@ -1388,25 +1429,32 @@ class QAbstractSocketEngine(QObject):
       Python's own.
     """
 
+  @overload(object, int)
+  @overload(object, int, QIpPacketHeader)
+  @overload(object, int, NoneType)
   @overload(object, int, QIpPacketHeader, PacketHeaderOptions)
   @overload(object, int, NoneType, PacketHeaderOptions)
-  @abstract
   def readDatagram(
       self,
       data: object,
       maxlen: int,
-      header: Optional[QIpPacketHeader],
-      a3: PacketHeaderOptions,
+      header: Optional[QIpPacketHeader] = None,
+      a3: PacketHeaderOptions = PacketHeaderOptions.WantNone,
   ) -> int:
     """
-    Qt's 'qint64 QAbstractSocketEngine::readDatagram(char *data, qint64
-    maxlen, QIpPacketHeader *header, PacketHeaderOptions a3)', an abstract
-    method: a class built on QAbstractSocketEngine writes it, and Qt calls
-    what it wrote. worktoy's '@abstract' makes no object of a class that
-    leaves it unwritten.
+    Calls Qt's 'qint64 QAbstractSocketEngine::readDatagram(char *data, qint64
+    maxlen, QIpPacketHeader *header, PacketHeaderOptions a3)'.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractsocketengine.html#readDatagram
+
+    In Qt it is an abstract method: a class built on QAbstractSocketEngine
+    writes it, and Qt calls what it wrote, in the shape of this function. It
+    is no worktoy '@abstract': 'QHttpSocketEngine', built on
+    QAbstractSocketEngine, writes it anew taking other signatures, or none,
+    which that would leave abstract. So a class of a program leaving it
+    unwritten is made, and its C++ object answers Qt with what the type of
+    the answer is made of from nothing.
 
     Parameters
     ----------
@@ -1423,11 +1471,33 @@ class QAbstractSocketEngine(QObject):
 
     header : Optional[QIpPacketHeader]
       Passed on as the address of its C++ object. None is passed on as no
-      object.
+      object. May be left out, as in Qt: it is then None.
 
     a3 : PacketHeaderOptions
-      Passed on as its number.
+      Passed on as its number. May be left out, as in Qt: it is then
+      PacketHeaderOptions.WantNone.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractSocketEngine, as 'super().readDatagram(data, maxlen, header,
+      a3)': Qt has no 'readDatagram' of its own to run.
     """
+    #  qint64 QAbstractSocketEngine::readDatagram(char *data, qint64 maxlen,
+    #      QIpPacketHeader *header, PacketHeaderOptions a3)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractSocketEngine has no 'readDatagram' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
+    data = self._memoryOf(data, ctypes.c_char, True)
+    return self.uglySide.call(
+        'ritual_ZN21QAbstractSocketEngine12readDatagramEPcxP15QIpPacketHead'
+        'er6QFlagsINS_18PacketHeaderOptionEE',
+        data[0], maxlen, self._addressOf(header), a3.value,
+    )
 
   @overload(bytes, QIpPacketHeader)
   def writeDatagram(self, data: bytes, header: QIpPacketHeader) -> int:
@@ -1437,6 +1507,14 @@ class QAbstractSocketEngine(QObject):
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractsocketengine.html#writeDatagram
+
+    In Qt it is an abstract method: a class built on QAbstractSocketEngine
+    writes it, and Qt calls what it wrote, in the shape of this function. It
+    is no worktoy '@abstract': 'QHttpSocketEngine', built on
+    QAbstractSocketEngine, writes it anew taking other signatures, or none,
+    which that would leave abstract. So a class of a program leaving it
+    unwritten is made, and its C++ object answers Qt with what the type of
+    the answer is made of from nothing.
 
     Parameters
     ----------
@@ -1448,9 +1526,22 @@ class QAbstractSocketEngine(QObject):
     header : QIpPacketHeader
       Passed on as a value: Qt reads the C++ QIpPacketHeader, which stays
       Python's own.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractSocketEngine, as 'super().writeDatagram(data, header)': Qt has
+      no 'writeDatagram' of its own to run.
     """
     #  qint64 QAbstractSocketEngine::writeDatagram(const char *data, qint64
     #      len, const QIpPacketHeader &header)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractSocketEngine has no 'writeDatagram' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
     return self.uglySide.call(
         'ritual_ZN21QAbstractSocketEngine13writeDatagramEPKcxRK15QIpPacketH'
         'eader',
@@ -1466,6 +1557,14 @@ class QAbstractSocketEngine(QObject):
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractsocketengine.html#waitForRead
 
+    In Qt it is an abstract method: a class built on QAbstractSocketEngine
+    writes it, and Qt calls what it wrote, in the shape of this function. It
+    is no worktoy '@abstract': 'QHttpSocketEngine', built on
+    QAbstractSocketEngine, writes it anew taking other signatures, or none,
+    which that would leave abstract. So a class of a program leaving it
+    unwritten is made, and its C++ object answers Qt with what the type of
+    the answer is made of from nothing.
+
     Parameters
     ----------
 
@@ -1478,9 +1577,22 @@ class QAbstractSocketEngine(QObject):
 
     Tuple[bool, bool]
       What Qt gave back. Then what Qt left in 'timedOut'.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractSocketEngine, as 'super().waitForRead(deadline)': Qt has no
+      'waitForRead' of its own to run.
     """
     #  bool QAbstractSocketEngine::waitForRead(QDeadlineTimer deadline, bool
     #      *timedOut)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractSocketEngine has no 'waitForRead' of its
+      own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
     timedOut = ctypes.c_bool()
     given = self.uglySide.call(
         'ritual_ZN21QAbstractSocketEngine11waitForReadE14QDeadlineTimerPb',
@@ -1497,6 +1609,14 @@ class QAbstractSocketEngine(QObject):
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractsocketengine.html#waitForWrite
 
+    In Qt it is an abstract method: a class built on QAbstractSocketEngine
+    writes it, and Qt calls what it wrote, in the shape of this function. It
+    is no worktoy '@abstract': 'QHttpSocketEngine', built on
+    QAbstractSocketEngine, writes it anew taking other signatures, or none,
+    which that would leave abstract. So a class of a program leaving it
+    unwritten is made, and its C++ object answers Qt with what the type of
+    the answer is made of from nothing.
+
     Parameters
     ----------
 
@@ -1509,9 +1629,22 @@ class QAbstractSocketEngine(QObject):
 
     Tuple[bool, bool]
       What Qt gave back. Then what Qt left in 'timedOut'.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractSocketEngine, as 'super().waitForWrite(deadline)': Qt has no
+      'waitForWrite' of its own to run.
     """
     #  bool QAbstractSocketEngine::waitForWrite(QDeadlineTimer deadline, bool
     #      *timedOut)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractSocketEngine has no 'waitForWrite' of
+      its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
     timedOut = ctypes.c_bool()
     given = self.uglySide.call(
         'ritual_ZN21QAbstractSocketEngine12waitForWriteE14QDeadlineTimerPb',
@@ -1534,6 +1667,14 @@ class QAbstractSocketEngine(QObject):
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractsocketengine.html#waitForReadOrWrite
 
+    In Qt it is an abstract method: a class built on QAbstractSocketEngine
+    writes it, and Qt calls what it wrote, in the shape of this function. It
+    is no worktoy '@abstract': 'QHttpSocketEngine', built on
+    QAbstractSocketEngine, writes it anew taking other signatures, or none,
+    which that would leave abstract. So a class of a program leaving it
+    unwritten is made, and its C++ object answers Qt with what the type of
+    the answer is made of from nothing.
+
     Parameters
     ----------
 
@@ -1553,10 +1694,24 @@ class QAbstractSocketEngine(QObject):
     Tuple[bool, bool, bool, bool]
       What Qt gave back. Then what Qt left in 'readyToRead', 'readyToWrite'
       and 'timedOut'.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QAbstractSocketEngine, as 'super().waitForReadOrWrite(checkRead,
+      checkWrite, deadline)': Qt has no 'waitForReadOrWrite' of its own to
+      run.
     """
     #  bool QAbstractSocketEngine::waitForReadOrWrite(bool *readyToRead, bool
     #      *readyToWrite, bool checkRead, bool checkWrite, QDeadlineTimer
     #      deadline, bool *timedOut)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QAbstractSocketEngine has no 'waitForReadOrWrite'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
     readyToRead = ctypes.c_bool()
     readyToWrite = ctypes.c_bool()
     timedOut = ctypes.c_bool()

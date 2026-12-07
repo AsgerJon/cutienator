@@ -17,6 +17,7 @@
     "ritual_get_19QStyleOptionComplex17activeSubControls": ["int", "address"],
     "ritual_set_19QStyleOptionComplex17activeSubControls": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QStyleOptionComplex": ["address"]
   }
 }

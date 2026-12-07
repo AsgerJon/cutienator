@@ -213,6 +213,7 @@
     ],
     "ritual_own_ZN19QBlitterPaintEngine6strokeERK11QVectorPathRK4QPen": [
       "nothing", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QBlitterPaintEngine": ["address"]
   }
 }

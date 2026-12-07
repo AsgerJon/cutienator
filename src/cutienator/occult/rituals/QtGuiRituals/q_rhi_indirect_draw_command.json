@@ -31,6 +31,7 @@
     ],
     "ritual_set_23QRhiIndirectDrawCommand13firstInstance": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QRhiIndirectDrawCommand": ["address"]
   }
 }

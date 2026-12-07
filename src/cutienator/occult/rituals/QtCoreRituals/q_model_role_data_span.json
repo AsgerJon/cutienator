@@ -37,6 +37,7 @@
     "ritual_get_18QModelRoleDataSpan5m_len": ["long long", "address"],
     "ritual_set_18QModelRoleDataSpan5m_len": [
       "nothing", "address", "long long"
-    ]
+    ],
+    "ritual_meta_type_QModelRoleDataSpan": ["address"]
   }
 }

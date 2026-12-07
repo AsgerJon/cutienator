@@ -17,6 +17,7 @@ from unittest import mock
 
 from worktoy.dispatch import Dispatcher, overload
 from worktoy.mcls import BaseObject
+from worktoy.waitaminute import TypeException
 from worktoy.work_test import BaseTest
 
 from cutienator.cute import CuteMixin, CuteSpace
@@ -193,6 +194,9 @@ class TestCuteCuteMixin(BaseTest):
     fake = types.ModuleType('cutienator.QtFake')
     fake.Base, fake.Device, fake.Mode = _Base, _Device, _Mode
     fake.Value, fake.RealWatched, fake.helper = _Value, _RealWatched, len
+    #  Where each class is, as the package of a part says it: the made-up
+    #  classes are put on the module itself.
+    fake.__class_files__ = dict()
     for patcher in (
         mock.patch.object(Rituals, 'callFrom', callFrom),
         mock.patch.object(Rituals, 'createCall', createCall),
@@ -854,10 +858,10 @@ class TestCuteCuteMixin(BaseTest):
           back('f', gives, given)
 
   def test_maps_handed_over_and_back(self) -> None:
-    """The kind of a map found by its pattern, keys and values; a map
-    handed over as the cute map at the address; a cute map, or a dict
-    the kind takes, handed back by its address; anything else
-    refused."""
+    """The kind of a map found by its pattern, keys and values, and one
+    no file completes refused where it is first used; a map handed over
+    as the cute map at the address; a cute map, or a dict the kind
+    takes, handed back by its address; anything else refused."""
     from cutienator.QtCore import QHash, QMap
     patcher = mock.patch.object(QMap, '__map_specializations__', dict())
     patcher.start()
@@ -869,7 +873,7 @@ class TestCuteCuteMixin(BaseTest):
     where = 'QMap|str|QtFake:Value'
     self.assertIs(CuteMixin._findMapSpecialization(where), kind)
     with self.assertRaises(TypeError):
-      CuteMixin._findMapSpecialization('QHash|int|QtFake:Value')
+      CuteMixin._findMapSpecialization('QHash|int|QtFake:Value')()
     self.assertIs(QHash, CuteMixin._findNamed('QtCore:QHash'))
     made = kind()
     with mock.patch.object(kind, '_cuteAt', return_value=made):
@@ -966,6 +970,42 @@ class TestCuteCuteMixin(BaseTest):
     del inner
     gc.collect()
     self.assertIsNone(watching())
+
+  def test_an_object_standing_on_another(self) -> None:
+    """An object standing on another holds it, and its C++ object is
+    removed first, also when the Ugly of the other goes first; told so
+    before its C++ object is made, it is told as it is made."""
+    under = self._made(_Value)
+    underAt = under.uglySide.getAddress()
+    over = self._made(_Value)
+    overAt = over.uglySide.getAddress()
+    over._standOn(under)
+    self.assertEqual(over.__stands_on__, (under,))
+    late = _Value()
+    late._standOn(under)
+    lateAt = self._address()
+    late._noteCreation(_Value, lambda: lateAt)
+    self.assertEqual(late.uglySide.getAddress(), lateAt)
+    watching = weakref.ref(under)
+    del under
+    gc.collect()
+    self.assertIsNotNone(watching())
+    watching().uglySide.__delete_watch__()
+    self.assertNotIn(_DELETE, self.calls.names())
+    del over, late
+    gc.collect()
+    self.assertIsNone(watching())
+    removed = [args for name, *args in self.calls.seen if name == _DELETE]
+    self.assertEqual(sorted(removed[:2]), sorted([[overAt], [lateAt]]))
+    self.assertEqual(removed[2:], [[underAt]])
+
+  def test_standing_on_refused(self) -> None:
+    """Only a cute object is stood on, and only by one Python owns."""
+    value = self._made(_Value)
+    with self.assertRaises(TypeException):
+      value._standOn(value.uglySide)
+    with self.assertRaises(RuntimeError):
+      self._made(_Base)._standOn(value)
 
   def test_a_new_object_owning_a_copy(self) -> None:
     """A value class owns the copy, removed by its delete ritual;

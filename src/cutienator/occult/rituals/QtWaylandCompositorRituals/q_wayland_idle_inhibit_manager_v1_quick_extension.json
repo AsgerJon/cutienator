@@ -44,6 +44,12 @@
     ],
     "ritual_set_42QWaylandIdleInhibitManagerV1QuickExtension9m_objects": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QWaylandIdleInhibitManagerV1QuickExtension": [
+      "address"
+    ],
+    "ritual_method_list_QWaylandIdleInhibitManagerV1QuickExtension": [
+      "address"
     ]
   }
 }

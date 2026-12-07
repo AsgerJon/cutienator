@@ -9,6 +9,7 @@
       "address", "address", "int"
     ],
     "ritual_ZN20QCoreAudioDeviceInfoD1Ev": ["nothing", "address"],
-    "ritual_ZN20QCoreAudioDeviceInfoC1ERKS_": ["address", "address"]
+    "ritual_ZN20QCoreAudioDeviceInfoC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QCoreAudioDeviceInfo": ["address"]
   }
 }

@@ -17,6 +17,7 @@
     ],
     "ritual_ZN3QV48Compiler17ControlFlowUnwindC1ERKS1_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_Compiler_ControlFlowUnwind": ["address"]
   }
 }

@@ -23,6 +23,9 @@
     "ritual_list_at_QQmlAbstractUrlInterceptor_ptr": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QQmlAbstractUrlInterceptor_ptr": ["nothing", "address"]
+    "ritual_list_drop_QQmlAbstractUrlInterceptor_ptr": ["nothing", "address"],
+    "ritual_meta_type_QQmlAbstractUrlInterceptor": ["address"],
+    "ritual_list_meta_type_QQmlAbstractUrlInterceptor_ptr": ["address"],
+    "ritual_list_meta_sequence_QQmlAbstractUrlInterceptor_ptr": ["address"]
   }
 }

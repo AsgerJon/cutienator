@@ -23,6 +23,7 @@
     "ritual_get_12QBarDataItem7m_value": ["float", "address"],
     "ritual_set_12QBarDataItem7m_value": ["nothing", "address", "float"],
     "ritual_get_12QBarDataItem7m_angle": ["float", "address"],
-    "ritual_set_12QBarDataItem7m_angle": ["nothing", "address", "float"]
+    "ritual_set_12QBarDataItem7m_angle": ["nothing", "address", "float"],
+    "ritual_meta_type_QBarDataItem": ["address"]
   }
 }

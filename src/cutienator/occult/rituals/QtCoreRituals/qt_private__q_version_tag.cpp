@@ -68,3 +68,21 @@ void ritual_set_9QtPrivate11QVersionTag7version(
 
 #endif  // !defined(QVERSIONTAGGING_H)
 #endif  // QT_CONFIG(version_tagging)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(version_tagging)
+#if !defined(QVERSIONTAGGING_H)
+
+//  the QMetaType of QtPrivate::QVersionTag, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QtPrivate_QVersionTag() {
+  return new QMetaType(QMetaType::fromType<QtPrivate::QVersionTag>());
+}
+
+#endif  // !defined(QVERSIONTAGGING_H)
+#endif  // QT_CONFIG(version_tagging)

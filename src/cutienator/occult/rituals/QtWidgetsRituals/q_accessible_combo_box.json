@@ -61,6 +61,7 @@
     ],
     "ritual_own_ZNK19QAccessibleComboBox20keyBindingsForActionERK7QString": [
       "address", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_QAccessibleComboBox": ["address"]
   }
 }

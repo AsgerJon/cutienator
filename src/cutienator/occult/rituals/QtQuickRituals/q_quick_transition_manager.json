@@ -32,6 +32,7 @@
     "ritual_get_23QQuickTransitionManager1d": ["address", "address"],
     "ritual_set_23QQuickTransitionManager1d": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickTransitionManager": ["address"]
   }
 }

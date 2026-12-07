@@ -15,6 +15,7 @@
     "ritual_get_11L2CapHeader9channelId": ["unsigned short", "address"],
     "ritual_set_11L2CapHeader9channelId": [
       "nothing", "address", "unsigned short"
-    ]
+    ],
+    "ritual_meta_type_L2CapHeader": ["address"]
   }
 }

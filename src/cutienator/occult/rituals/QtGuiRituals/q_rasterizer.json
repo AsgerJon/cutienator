@@ -20,6 +20,7 @@
     ],
     "ritual_ZN11QRasterizer13rasterizeLineERK7QPointFS2_db": [
       "nothing", "address", "address", "address", "double", "bool"
-    ]
+    ],
+    "ritual_meta_type_QRasterizer": ["address"]
   }
 }

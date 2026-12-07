@@ -53,6 +53,7 @@
     ],
     "ritual_set_38QAbstract3DSeriesThemeOverrideBitField30multiHighlightGradientOverride": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QAbstract3DSeriesThemeOverrideBitField": ["address"]
   }
 }

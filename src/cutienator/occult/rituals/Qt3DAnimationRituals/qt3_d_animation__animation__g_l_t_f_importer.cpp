@@ -1367,3 +1367,16 @@ bool ritual_ZN13Qt3DAnimation9Animation12GLTFImporter15processJSONNodeERK11QJson
     const QJsonObject *json) {
   return self->processJSONNode(*json);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of Qt3DAnimation::Animation::GLTFImporter, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_Qt3DAnimation_Animation_GLTFImporter() {
+  return new QMetaType(QMetaType::fromType<Qt3DAnimation::Animation::GLTFImporter>());
+}

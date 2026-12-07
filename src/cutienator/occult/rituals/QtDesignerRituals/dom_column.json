@@ -27,6 +27,9 @@
       "nothing", "address", "unsigned int"
     ],
     "ritual_get_9DomColumn10m_property": ["address", "address"],
-    "ritual_set_9DomColumn10m_property": ["nothing", "address", "address"]
+    "ritual_set_9DomColumn10m_property": ["nothing", "address", "address"],
+    "ritual_meta_type_DomColumn": ["address"],
+    "ritual_list_meta_type_DomColumn_ptr": ["address"],
+    "ritual_list_meta_sequence_DomColumn_ptr": ["address"]
   }
 }

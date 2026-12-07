@@ -70,6 +70,10 @@
     "ritual_get_19QMediaPlayerPrivate11videoOutput": ["address", "address"],
     "ritual_set_19QMediaPlayerPrivate11videoOutput": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QMediaPlayerPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QMediaPlayerPrivate": ["address"]
   }
 }

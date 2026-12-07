@@ -131,3 +131,36 @@ void ritual_list_drop_QFileSystemModelPrivate__Fetching(
 
 #endif  // QT_CONFIG(filesystemmodel)
 #endif  // QT_CONFIG(filesystemmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(filesystemmodel)
+#if QT_CONFIG(filesystemmodel)
+
+//  the QMetaType of QFileSystemModelPrivate::Fetching, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QFileSystemModelPrivate_Fetching() {
+  return new QMetaType(QMetaType::fromType<QFileSystemModelPrivate::Fetching>());
+}
+
+//  the QMetaType of QList<QFileSystemModelPrivate::Fetching>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QFileSystemModelPrivate__Fetching() {
+  return new QMetaType(QMetaType::fromType<QList<QFileSystemModelPrivate::Fetching>>());
+}
+
+//  the QMetaSequence of QList<QFileSystemModelPrivate::Fetching>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QFileSystemModelPrivate__Fetching() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QFileSystemModelPrivate::Fetching>>());
+}
+
+#endif  // QT_CONFIG(filesystemmodel)
+#endif  // QT_CONFIG(filesystemmodel)

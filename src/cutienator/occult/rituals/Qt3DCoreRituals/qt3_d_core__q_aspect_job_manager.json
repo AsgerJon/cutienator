@@ -58,6 +58,9 @@
     ],
     "ritual_own_ZN8Qt3DCore17QAspectJobManager11enqueueJobsERKSt6vectorI14QSharedPointerINS_10QAspectJobEESaIS4_EE": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN8Qt3DCore17QAspectJobManager24waitForPerThreadFunctionEPFvPvES1_": [
+      "nothing", "address", "address", "address"
     ]
   }
 }

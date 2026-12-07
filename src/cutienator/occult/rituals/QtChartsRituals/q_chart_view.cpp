@@ -115,58 +115,62 @@ typedef void (*CuteQChartViewCall25)(const void *, QPainter *, const QRectF *, i
 #if QT_CONFIG(graphicsview)
 typedef void (*CuteQChartViewCall26)(const void *, QPainter *, const QRectF *, int *);
 #endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef void (*CuteQChartViewCall27)(const void *, QPainter *, int, QGraphicsItem **, const QStyleOptionGraphicsItem *, int *);
+#endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(scrollarea)
-typedef const QSize * (*CuteQChartViewCall27)(const void *, int *);
+typedef const QSize * (*CuteQChartViewCall28)(const void *, int *);
 #endif  // QT_CONFIG(scrollarea)
 #if !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(scrollarea)
-typedef bool (*CuteQChartViewCall28)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQChartViewCall29)(const void *, QObject *, QEvent *, int *);
 #endif  // QT_CONFIG(scrollarea)
 #endif  // !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(scrollarea)
-typedef const QSize * (*CuteQChartViewCall29)(const void *, int *);
+typedef const QSize * (*CuteQChartViewCall30)(const void *, int *);
 #endif  // QT_CONFIG(scrollarea)
-typedef void (*CuteQChartViewCall30)(const void *, QEvent *, int *);
-typedef void (*CuteQChartViewCall31)(const void *, QStyleOptionFrame *, int *);
-typedef int (*CuteQChartViewCall32)(const void *, int *);
-typedef void (*CuteQChartViewCall33)(const void *, bool, int *);
-typedef int (*CuteQChartViewCall34)(const void *, int, int *);
-typedef bool (*CuteQChartViewCall35)(const void *, int *);
-typedef void * (*CuteQChartViewCall36)(const void *, int *);
-typedef void (*CuteQChartViewCall37)(const void *, QEnterEvent *, int *);
-typedef void (*CuteQChartViewCall38)(const void *, QEvent *, int *);
-typedef void (*CuteQChartViewCall39)(const void *, QMoveEvent *, int *);
-typedef void (*CuteQChartViewCall40)(const void *, QCloseEvent *, int *);
+typedef void (*CuteQChartViewCall31)(const void *, QEvent *, int *);
+typedef void (*CuteQChartViewCall32)(const void *, QStyleOptionFrame *, int *);
+typedef int (*CuteQChartViewCall33)(const void *, int *);
+typedef void (*CuteQChartViewCall34)(const void *, bool, int *);
+typedef int (*CuteQChartViewCall35)(const void *, int, int *);
+typedef bool (*CuteQChartViewCall36)(const void *, int *);
+typedef void * (*CuteQChartViewCall37)(const void *, int *);
+typedef void (*CuteQChartViewCall38)(const void *, QEnterEvent *, int *);
+typedef void (*CuteQChartViewCall39)(const void *, QEvent *, int *);
+typedef void (*CuteQChartViewCall40)(const void *, QMoveEvent *, int *);
+typedef void (*CuteQChartViewCall41)(const void *, QCloseEvent *, int *);
 #if QT_CONFIG(tabletevent)
-typedef void (*CuteQChartViewCall41)(const void *, QTabletEvent *, int *);
+typedef void (*CuteQChartViewCall42)(const void *, QTabletEvent *, int *);
 #endif  // QT_CONFIG(tabletevent)
 #if !defined(QT_NO_ACTION)
-typedef void (*CuteQChartViewCall42)(const void *, QActionEvent *, int *);
+typedef void (*CuteQChartViewCall43)(const void *, QActionEvent *, int *);
 #endif  // !defined(QT_NO_ACTION)
-typedef void (*CuteQChartViewCall43)(const void *, QHideEvent *, int *);
-typedef int (*CuteQChartViewCall44)(const void *, int, int *);
-typedef void (*CuteQChartViewCall45)(const void *, QPainter *, int *);
-typedef void * (*CuteQChartViewCall46)(const void *, QPoint *, int *);
-typedef void * (*CuteQChartViewCall47)(const void *, int *);
+typedef void (*CuteQChartViewCall44)(const void *, QHideEvent *, int *);
+typedef bool (*CuteQChartViewCall45)(const void *, const QByteArray *, void *, qintptr *, int *);
+typedef int (*CuteQChartViewCall46)(const void *, int, int *);
+typedef void (*CuteQChartViewCall47)(const void *, QPainter *, int *);
+typedef void * (*CuteQChartViewCall48)(const void *, QPoint *, int *);
+typedef void * (*CuteQChartViewCall49)(const void *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQChartViewCall48)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQChartViewCall50)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQChartViewCall49)(const void *, QChildEvent *, int *);
+typedef void (*CuteQChartViewCall51)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQChartViewCall50)(const void *, QEvent *, int *);
+typedef void (*CuteQChartViewCall52)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQChartViewCall51)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQChartViewCall53)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQChartViewCall52)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQChartViewCall54)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 class CuteQChartView : public QChartView {
 public:
   using QChartView::QChartView;
-  void *taken[53] = {};
+  void *taken[55] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN7QWidget11resizeEventEP12QResizeEvent")) {
@@ -343,129 +347,139 @@ public:
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZN13QGraphicsView9drawItemsEP8QPainteriPP13QGraphicsItemPK24QStyleOptionGraphicsItem")) {
+      taken[27] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(scrollarea)
     if (!std::strcmp(key, "_ZNK7QWidget15minimumSizeHintEv")) {
-      taken[27] = call;
+      taken[28] = call;
       return true;
     }
 #endif  // QT_CONFIG(scrollarea)
 #if !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(scrollarea)
     if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[28] = call;
+      taken[29] = call;
       return true;
     }
 #endif  // QT_CONFIG(scrollarea)
 #endif  // !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(scrollarea)
     if (!std::strcmp(key, "_ZNK19QAbstractScrollArea16viewportSizeHintEv")) {
-      taken[29] = call;
+      taken[30] = call;
       return true;
     }
 #endif  // QT_CONFIG(scrollarea)
     if (!std::strcmp(key, "_ZN7QWidget11changeEventEP6QEvent")) {
-      taken[30] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZNK6QFrame15initStyleOptionEP17QStyleOptionFrame")) {
       taken[31] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice7devTypeEv")) {
+    if (!std::strcmp(key, "_ZNK6QFrame15initStyleOptionEP17QStyleOptionFrame")) {
       taken[32] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget10setVisibleEb")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice7devTypeEv")) {
       taken[33] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK7QWidget14heightForWidthEi")) {
+    if (!std::strcmp(key, "_ZN7QWidget10setVisibleEb")) {
       taken[34] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK7QWidget17hasHeightForWidthEv")) {
+    if (!std::strcmp(key, "_ZNK7QWidget14heightForWidthEi")) {
       taken[35] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice11paintEngineEv")) {
+    if (!std::strcmp(key, "_ZNK7QWidget17hasHeightForWidthEv")) {
       taken[36] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget10enterEventEP11QEnterEvent")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice11paintEngineEv")) {
       taken[37] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget10leaveEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget10enterEventEP11QEnterEvent")) {
       taken[38] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget9moveEventEP10QMoveEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget10leaveEventEP6QEvent")) {
       taken[39] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget10closeEventEP11QCloseEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget9moveEventEP10QMoveEvent")) {
       taken[40] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN7QWidget10closeEventEP11QCloseEvent")) {
+      taken[41] = call;
       return true;
     }
 #if QT_CONFIG(tabletevent)
     if (!std::strcmp(key, "_ZN7QWidget11tabletEventEP12QTabletEvent")) {
-      taken[41] = call;
+      taken[42] = call;
       return true;
     }
 #endif  // QT_CONFIG(tabletevent)
 #if !defined(QT_NO_ACTION)
     if (!std::strcmp(key, "_ZN7QWidget11actionEventEP12QActionEvent")) {
-      taken[42] = call;
+      taken[43] = call;
       return true;
     }
 #endif  // !defined(QT_NO_ACTION)
     if (!std::strcmp(key, "_ZN7QWidget9hideEventEP10QHideEvent")) {
-      taken[43] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice6metricENS_17PaintDeviceMetricE")) {
       taken[44] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice11initPainterEP8QPainter")) {
+    if (!std::strcmp(key, "_ZN7QWidget11nativeEventERK10QByteArrayPvPx")) {
       taken[45] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice10redirectedEP6QPoint")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice6metricENS_17PaintDeviceMetricE")) {
       taken[46] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice13sharedPainterEv")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice11initPainterEP8QPainter")) {
       taken[47] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK12QPaintDevice10redirectedEP6QPoint")) {
+      taken[48] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK12QPaintDevice13sharedPainterEv")) {
+      taken[49] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
-      taken[48] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
-      taken[49] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[50] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[51] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[52] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+      taken[53] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[54] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -475,10 +489,10 @@ public:
   //  void QChartView::resizeEvent(QResizeEvent *event)
   void resizeEvent(QResizeEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQChartViewCall0 call = reinterpret_cast<CuteQChartViewCall0>(taken[0]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQChartViewCall0 cuteCall = reinterpret_cast<CuteQChartViewCall0>(taken[0]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QChartView::resizeEvent(event);
   }
@@ -486,10 +500,10 @@ public:
   //  void QChartView::mousePressEvent(QMouseEvent *event)
   void mousePressEvent(QMouseEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQChartViewCall1 call = reinterpret_cast<CuteQChartViewCall1>(taken[1]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQChartViewCall1 cuteCall = reinterpret_cast<CuteQChartViewCall1>(taken[1]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QChartView::mousePressEvent(event);
   }
@@ -497,10 +511,10 @@ public:
   //  void QChartView::mouseMoveEvent(QMouseEvent *event)
   void mouseMoveEvent(QMouseEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQChartViewCall2 call = reinterpret_cast<CuteQChartViewCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQChartViewCall2 cuteCall = reinterpret_cast<CuteQChartViewCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QChartView::mouseMoveEvent(event);
   }
@@ -508,10 +522,10 @@ public:
   //  void QChartView::mouseReleaseEvent(QMouseEvent *event)
   void mouseReleaseEvent(QMouseEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQChartViewCall3 call = reinterpret_cast<CuteQChartViewCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQChartViewCall3 cuteCall = reinterpret_cast<CuteQChartViewCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QChartView::mouseReleaseEvent(event);
   }
@@ -520,10 +534,10 @@ public:
   //  QSize QGraphicsView::sizeHint() const
   QSize sizeHint() const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQChartViewCall4 call = reinterpret_cast<CuteQChartViewCall4>(taken[4]);
-      const QSize * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQChartViewCall4 cuteCall = reinterpret_cast<CuteQChartViewCall4>(taken[4]);
+      const QSize * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGraphicsView::sizeHint();
   }
@@ -534,10 +548,10 @@ public:
   //      const
   QVariant inputMethodQuery(Qt::InputMethodQuery query) const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQChartViewCall5 call = reinterpret_cast<CuteQChartViewCall5>(taken[5]);
-      const QVariant * given = call(this, static_cast<int>(query), &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQChartViewCall5 cuteCall = reinterpret_cast<CuteQChartViewCall5>(taken[5]);
+      const QVariant * cuteGiven = cuteCall(this, static_cast<int>(query), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGraphicsView::inputMethodQuery(query);
   }
@@ -548,10 +562,10 @@ public:
   //  void QGraphicsView::setupViewport(QWidget *widget)
   void setupViewport(QWidget *widget) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQChartViewCall6 call = reinterpret_cast<CuteQChartViewCall6>(taken[6]);
-      call(this, widget, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQChartViewCall6 cuteCall = reinterpret_cast<CuteQChartViewCall6>(taken[6]);
+      cuteCall(this, widget, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsView::setupViewport(widget);
   }
@@ -563,10 +577,10 @@ public:
   //  bool QGraphicsView::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQChartViewCall7 call = reinterpret_cast<CuteQChartViewCall7>(taken[7]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQChartViewCall7 cuteCall = reinterpret_cast<CuteQChartViewCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsView::event(event);
   }
@@ -578,10 +592,10 @@ public:
   //  bool QGraphicsView::viewportEvent(QEvent *event)
   bool viewportEvent(QEvent *event) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQChartViewCall8 call = reinterpret_cast<CuteQChartViewCall8>(taken[8]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQChartViewCall8 cuteCall = reinterpret_cast<CuteQChartViewCall8>(taken[8]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsView::viewportEvent(event);
   }
@@ -593,10 +607,10 @@ public:
   //  void QGraphicsView::contextMenuEvent(QContextMenuEvent *event)
   void contextMenuEvent(QContextMenuEvent *event) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQChartViewCall9 call = reinterpret_cast<CuteQChartViewCall9>(taken[9]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQChartViewCall9 cuteCall = reinterpret_cast<CuteQChartViewCall9>(taken[9]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsView::contextMenuEvent(event);
   }
@@ -608,10 +622,10 @@ public:
   //  void QGraphicsView::dragEnterEvent(QDragEnterEvent *event)
   void dragEnterEvent(QDragEnterEvent *event) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQChartViewCall10 call = reinterpret_cast<CuteQChartViewCall10>(taken[10]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQChartViewCall10 cuteCall = reinterpret_cast<CuteQChartViewCall10>(taken[10]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsView::dragEnterEvent(event);
   }
@@ -623,10 +637,10 @@ public:
   //  void QGraphicsView::dragLeaveEvent(QDragLeaveEvent *event)
   void dragLeaveEvent(QDragLeaveEvent *event) override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQChartViewCall11 call = reinterpret_cast<CuteQChartViewCall11>(taken[11]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQChartViewCall11 cuteCall = reinterpret_cast<CuteQChartViewCall11>(taken[11]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsView::dragLeaveEvent(event);
   }
@@ -638,10 +652,10 @@ public:
   //  void QGraphicsView::dragMoveEvent(QDragMoveEvent *event)
   void dragMoveEvent(QDragMoveEvent *event) override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQChartViewCall12 call = reinterpret_cast<CuteQChartViewCall12>(taken[12]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQChartViewCall12 cuteCall = reinterpret_cast<CuteQChartViewCall12>(taken[12]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsView::dragMoveEvent(event);
   }
@@ -653,10 +667,10 @@ public:
   //  void QGraphicsView::dropEvent(QDropEvent *event)
   void dropEvent(QDropEvent *event) override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQChartViewCall13 call = reinterpret_cast<CuteQChartViewCall13>(taken[13]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQChartViewCall13 cuteCall = reinterpret_cast<CuteQChartViewCall13>(taken[13]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsView::dropEvent(event);
   }
@@ -667,10 +681,10 @@ public:
   //  void QGraphicsView::focusInEvent(QFocusEvent *event)
   void focusInEvent(QFocusEvent *event) override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQChartViewCall14 call = reinterpret_cast<CuteQChartViewCall14>(taken[14]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQChartViewCall14 cuteCall = reinterpret_cast<CuteQChartViewCall14>(taken[14]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsView::focusInEvent(event);
   }
@@ -680,10 +694,10 @@ public:
   //  bool QGraphicsView::focusNextPrevChild(bool next)
   bool focusNextPrevChild(bool next) override {
     if (taken[15]) {
-      int handled = 0;
-      CuteQChartViewCall15 call = reinterpret_cast<CuteQChartViewCall15>(taken[15]);
-      bool given = call(this, next, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQChartViewCall15 cuteCall = reinterpret_cast<CuteQChartViewCall15>(taken[15]);
+      bool cuteGiven = cuteCall(this, next, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsView::focusNextPrevChild(next);
   }
@@ -693,10 +707,10 @@ public:
   //  void QGraphicsView::focusOutEvent(QFocusEvent *event)
   void focusOutEvent(QFocusEvent *event) override {
     if (taken[16]) {
-      int handled = 0;
-      CuteQChartViewCall16 call = reinterpret_cast<CuteQChartViewCall16>(taken[16]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQChartViewCall16 cuteCall = reinterpret_cast<CuteQChartViewCall16>(taken[16]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsView::focusOutEvent(event);
   }
@@ -706,10 +720,10 @@ public:
   //  void QGraphicsView::keyPressEvent(QKeyEvent *event)
   void keyPressEvent(QKeyEvent *event) override {
     if (taken[17]) {
-      int handled = 0;
-      CuteQChartViewCall17 call = reinterpret_cast<CuteQChartViewCall17>(taken[17]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQChartViewCall17 cuteCall = reinterpret_cast<CuteQChartViewCall17>(taken[17]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsView::keyPressEvent(event);
   }
@@ -719,10 +733,10 @@ public:
   //  void QGraphicsView::keyReleaseEvent(QKeyEvent *event)
   void keyReleaseEvent(QKeyEvent *event) override {
     if (taken[18]) {
-      int handled = 0;
-      CuteQChartViewCall18 call = reinterpret_cast<CuteQChartViewCall18>(taken[18]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQChartViewCall18 cuteCall = reinterpret_cast<CuteQChartViewCall18>(taken[18]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsView::keyReleaseEvent(event);
   }
@@ -732,10 +746,10 @@ public:
   //  void QGraphicsView::mouseDoubleClickEvent(QMouseEvent *event)
   void mouseDoubleClickEvent(QMouseEvent *event) override {
     if (taken[19]) {
-      int handled = 0;
-      CuteQChartViewCall19 call = reinterpret_cast<CuteQChartViewCall19>(taken[19]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQChartViewCall19 cuteCall = reinterpret_cast<CuteQChartViewCall19>(taken[19]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsView::mouseDoubleClickEvent(event);
   }
@@ -746,10 +760,10 @@ public:
   //  void QGraphicsView::wheelEvent(QWheelEvent *event)
   void wheelEvent(QWheelEvent *event) override {
     if (taken[20]) {
-      int handled = 0;
-      CuteQChartViewCall20 call = reinterpret_cast<CuteQChartViewCall20>(taken[20]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQChartViewCall20 cuteCall = reinterpret_cast<CuteQChartViewCall20>(taken[20]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsView::wheelEvent(event);
   }
@@ -760,10 +774,10 @@ public:
   //  void QGraphicsView::paintEvent(QPaintEvent *event)
   void paintEvent(QPaintEvent *event) override {
     if (taken[21]) {
-      int handled = 0;
-      CuteQChartViewCall21 call = reinterpret_cast<CuteQChartViewCall21>(taken[21]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQChartViewCall21 cuteCall = reinterpret_cast<CuteQChartViewCall21>(taken[21]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsView::paintEvent(event);
   }
@@ -774,10 +788,10 @@ public:
   //  void QGraphicsView::scrollContentsBy(int dx, int dy)
   void scrollContentsBy(int dx, int dy) override {
     if (taken[22]) {
-      int handled = 0;
-      CuteQChartViewCall22 call = reinterpret_cast<CuteQChartViewCall22>(taken[22]);
-      call(this, dx, dy, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQChartViewCall22 cuteCall = reinterpret_cast<CuteQChartViewCall22>(taken[22]);
+      cuteCall(this, dx, dy, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsView::scrollContentsBy(dx, dy);
   }
@@ -788,10 +802,10 @@ public:
   //  void QGraphicsView::showEvent(QShowEvent *event)
   void showEvent(QShowEvent *event) override {
     if (taken[23]) {
-      int handled = 0;
-      CuteQChartViewCall23 call = reinterpret_cast<CuteQChartViewCall23>(taken[23]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQChartViewCall23 cuteCall = reinterpret_cast<CuteQChartViewCall23>(taken[23]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsView::showEvent(event);
   }
@@ -801,10 +815,10 @@ public:
   //  void QGraphicsView::inputMethodEvent(QInputMethodEvent *event)
   void inputMethodEvent(QInputMethodEvent *event) override {
     if (taken[24]) {
-      int handled = 0;
-      CuteQChartViewCall24 call = reinterpret_cast<CuteQChartViewCall24>(taken[24]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQChartViewCall24 cuteCall = reinterpret_cast<CuteQChartViewCall24>(taken[24]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsView::inputMethodEvent(event);
   }
@@ -815,10 +829,10 @@ public:
   //      &rect)
   void drawBackground(QPainter *painter, const QRectF &rect) override {
     if (taken[25]) {
-      int handled = 0;
-      CuteQChartViewCall25 call = reinterpret_cast<CuteQChartViewCall25>(taken[25]);
-      call(this, painter, &rect, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQChartViewCall25 cuteCall = reinterpret_cast<CuteQChartViewCall25>(taken[25]);
+      cuteCall(this, painter, &rect, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsView::drawBackground(painter, rect);
   }
@@ -829,23 +843,41 @@ public:
   //      &rect)
   void drawForeground(QPainter *painter, const QRectF &rect) override {
     if (taken[26]) {
-      int handled = 0;
-      CuteQChartViewCall26 call = reinterpret_cast<CuteQChartViewCall26>(taken[26]);
-      call(this, painter, &rect, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQChartViewCall26 cuteCall = reinterpret_cast<CuteQChartViewCall26>(taken[26]);
+      cuteCall(this, painter, &rect, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsView::drawForeground(painter, rect);
+  }
+#endif  // QT_CONFIG(graphicsview)
+
+#if QT_CONFIG(graphicsview)
+  //  void QGraphicsView::drawItems(QPainter *painter, int numItems,
+  //      QGraphicsItem **items, const QStyleOptionGraphicsItem *options)
+  void drawItems(
+      QPainter *painter,
+      int numItems,
+      QGraphicsItem **items,
+      const QStyleOptionGraphicsItem *options) override {
+    if (taken[27]) {
+      int cuteHandled = 0;
+      CuteQChartViewCall27 cuteCall = reinterpret_cast<CuteQChartViewCall27>(taken[27]);
+      cuteCall(this, painter, numItems, items, options, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QGraphicsView::drawItems(painter, numItems, items, options);
   }
 #endif  // QT_CONFIG(graphicsview)
 
 #if QT_CONFIG(scrollarea)
   //  QSize QAbstractScrollArea::minimumSizeHint() const
   QSize minimumSizeHint() const override {
-    if (taken[27]) {
-      int handled = 0;
-      CuteQChartViewCall27 call = reinterpret_cast<CuteQChartViewCall27>(taken[27]);
-      const QSize * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[28]) {
+      int cuteHandled = 0;
+      CuteQChartViewCall28 cuteCall = reinterpret_cast<CuteQChartViewCall28>(taken[28]);
+      const QSize * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QAbstractScrollArea::minimumSizeHint();
   }
@@ -855,11 +887,11 @@ public:
 #if QT_CONFIG(scrollarea)
   //  bool QAbstractScrollArea::eventFilter(QObject *a0, QEvent *a1)
   bool eventFilter(QObject *a0, QEvent *a1) override {
-    if (taken[28]) {
-      int handled = 0;
-      CuteQChartViewCall28 call = reinterpret_cast<CuteQChartViewCall28>(taken[28]);
-      bool given = call(this, a0, a1, &handled);
-      if (handled) return given;
+    if (taken[29]) {
+      int cuteHandled = 0;
+      CuteQChartViewCall29 cuteCall = reinterpret_cast<CuteQChartViewCall29>(taken[29]);
+      bool cuteGiven = cuteCall(this, a0, a1, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractScrollArea::eventFilter(a0, a1);
   }
@@ -869,11 +901,11 @@ public:
 #if QT_CONFIG(scrollarea)
   //  QSize QAbstractScrollArea::viewportSizeHint() const
   QSize viewportSizeHint() const override {
-    if (taken[29]) {
-      int handled = 0;
-      CuteQChartViewCall29 call = reinterpret_cast<CuteQChartViewCall29>(taken[29]);
-      const QSize * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[30]) {
+      int cuteHandled = 0;
+      CuteQChartViewCall30 cuteCall = reinterpret_cast<CuteQChartViewCall30>(taken[30]);
+      const QSize * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QAbstractScrollArea::viewportSizeHint();
   }
@@ -881,121 +913,121 @@ public:
 
   //  void QFrame::changeEvent(QEvent *a0)
   void changeEvent(QEvent *a0) override {
-    if (taken[30]) {
-      int handled = 0;
-      CuteQChartViewCall30 call = reinterpret_cast<CuteQChartViewCall30>(taken[30]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[31]) {
+      int cuteHandled = 0;
+      CuteQChartViewCall31 cuteCall = reinterpret_cast<CuteQChartViewCall31>(taken[31]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QFrame::changeEvent(a0);
   }
 
   //  void QFrame::initStyleOption(QStyleOptionFrame *option) const
   void initStyleOption(QStyleOptionFrame *option) const override {
-    if (taken[31]) {
-      int handled = 0;
-      CuteQChartViewCall31 call = reinterpret_cast<CuteQChartViewCall31>(taken[31]);
-      call(this, option, &handled);
-      if (handled) return;
+    if (taken[32]) {
+      int cuteHandled = 0;
+      CuteQChartViewCall32 cuteCall = reinterpret_cast<CuteQChartViewCall32>(taken[32]);
+      cuteCall(this, option, &cuteHandled);
+      if (cuteHandled) return;
     }
     QFrame::initStyleOption(option);
   }
 
   //  int QWidget::devType() const
   int devType() const override {
-    if (taken[32]) {
-      int handled = 0;
-      CuteQChartViewCall32 call = reinterpret_cast<CuteQChartViewCall32>(taken[32]);
-      int given = call(this, &handled);
-      if (handled) return given;
+    if (taken[33]) {
+      int cuteHandled = 0;
+      CuteQChartViewCall33 cuteCall = reinterpret_cast<CuteQChartViewCall33>(taken[33]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::devType();
   }
 
   //  void QWidget::setVisible(bool visible)
   void setVisible(bool visible) override {
-    if (taken[33]) {
-      int handled = 0;
-      CuteQChartViewCall33 call = reinterpret_cast<CuteQChartViewCall33>(taken[33]);
-      call(this, visible, &handled);
-      if (handled) return;
+    if (taken[34]) {
+      int cuteHandled = 0;
+      CuteQChartViewCall34 cuteCall = reinterpret_cast<CuteQChartViewCall34>(taken[34]);
+      cuteCall(this, visible, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::setVisible(visible);
   }
 
   //  int QWidget::heightForWidth(int a0) const
   int heightForWidth(int a0) const override {
-    if (taken[34]) {
-      int handled = 0;
-      CuteQChartViewCall34 call = reinterpret_cast<CuteQChartViewCall34>(taken[34]);
-      int given = call(this, a0, &handled);
-      if (handled) return given;
+    if (taken[35]) {
+      int cuteHandled = 0;
+      CuteQChartViewCall35 cuteCall = reinterpret_cast<CuteQChartViewCall35>(taken[35]);
+      int cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::heightForWidth(a0);
   }
 
   //  bool QWidget::hasHeightForWidth() const
   bool hasHeightForWidth() const override {
-    if (taken[35]) {
-      int handled = 0;
-      CuteQChartViewCall35 call = reinterpret_cast<CuteQChartViewCall35>(taken[35]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[36]) {
+      int cuteHandled = 0;
+      CuteQChartViewCall36 cuteCall = reinterpret_cast<CuteQChartViewCall36>(taken[36]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::hasHeightForWidth();
   }
 
   //  QPaintEngine *QWidget::paintEngine() const
   QPaintEngine *paintEngine() const override {
-    if (taken[36]) {
-      int handled = 0;
-      CuteQChartViewCall36 call = reinterpret_cast<CuteQChartViewCall36>(taken[36]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPaintEngine *>(given);
+    if (taken[37]) {
+      int cuteHandled = 0;
+      CuteQChartViewCall37 cuteCall = reinterpret_cast<CuteQChartViewCall37>(taken[37]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPaintEngine *>(cuteGiven);
     }
     return QWidget::paintEngine();
   }
 
   //  void QWidget::enterEvent(QEnterEvent *event)
   void enterEvent(QEnterEvent *event) override {
-    if (taken[37]) {
-      int handled = 0;
-      CuteQChartViewCall37 call = reinterpret_cast<CuteQChartViewCall37>(taken[37]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[38]) {
+      int cuteHandled = 0;
+      CuteQChartViewCall38 cuteCall = reinterpret_cast<CuteQChartViewCall38>(taken[38]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::enterEvent(event);
   }
 
   //  void QWidget::leaveEvent(QEvent *event)
   void leaveEvent(QEvent *event) override {
-    if (taken[38]) {
-      int handled = 0;
-      CuteQChartViewCall38 call = reinterpret_cast<CuteQChartViewCall38>(taken[38]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[39]) {
+      int cuteHandled = 0;
+      CuteQChartViewCall39 cuteCall = reinterpret_cast<CuteQChartViewCall39>(taken[39]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::leaveEvent(event);
   }
 
   //  void QWidget::moveEvent(QMoveEvent *event)
   void moveEvent(QMoveEvent *event) override {
-    if (taken[39]) {
-      int handled = 0;
-      CuteQChartViewCall39 call = reinterpret_cast<CuteQChartViewCall39>(taken[39]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[40]) {
+      int cuteHandled = 0;
+      CuteQChartViewCall40 cuteCall = reinterpret_cast<CuteQChartViewCall40>(taken[40]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::moveEvent(event);
   }
 
   //  void QWidget::closeEvent(QCloseEvent *event)
   void closeEvent(QCloseEvent *event) override {
-    if (taken[40]) {
-      int handled = 0;
-      CuteQChartViewCall40 call = reinterpret_cast<CuteQChartViewCall40>(taken[40]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[41]) {
+      int cuteHandled = 0;
+      CuteQChartViewCall41 cuteCall = reinterpret_cast<CuteQChartViewCall41>(taken[41]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::closeEvent(event);
   }
@@ -1003,11 +1035,11 @@ public:
 #if QT_CONFIG(tabletevent)
   //  void QWidget::tabletEvent(QTabletEvent *event)
   void tabletEvent(QTabletEvent *event) override {
-    if (taken[41]) {
-      int handled = 0;
-      CuteQChartViewCall41 call = reinterpret_cast<CuteQChartViewCall41>(taken[41]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[42]) {
+      int cuteHandled = 0;
+      CuteQChartViewCall42 cuteCall = reinterpret_cast<CuteQChartViewCall42>(taken[42]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::tabletEvent(event);
   }
@@ -1016,11 +1048,11 @@ public:
 #if !defined(QT_NO_ACTION)
   //  void QWidget::actionEvent(QActionEvent *event)
   void actionEvent(QActionEvent *event) override {
-    if (taken[42]) {
-      int handled = 0;
-      CuteQChartViewCall42 call = reinterpret_cast<CuteQChartViewCall42>(taken[42]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[43]) {
+      int cuteHandled = 0;
+      CuteQChartViewCall43 cuteCall = reinterpret_cast<CuteQChartViewCall43>(taken[43]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::actionEvent(event);
   }
@@ -1028,55 +1060,70 @@ public:
 
   //  void QWidget::hideEvent(QHideEvent *event)
   void hideEvent(QHideEvent *event) override {
-    if (taken[43]) {
-      int handled = 0;
-      CuteQChartViewCall43 call = reinterpret_cast<CuteQChartViewCall43>(taken[43]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[44]) {
+      int cuteHandled = 0;
+      CuteQChartViewCall44 cuteCall = reinterpret_cast<CuteQChartViewCall44>(taken[44]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::hideEvent(event);
   }
 
+  //  bool QWidget::nativeEvent(const QByteArray &eventType, void *message,
+  //      qintptr *result)
+  bool nativeEvent(
+      const QByteArray &eventType,
+      void *message,
+      qintptr *result) override {
+    if (taken[45]) {
+      int cuteHandled = 0;
+      CuteQChartViewCall45 cuteCall = reinterpret_cast<CuteQChartViewCall45>(taken[45]);
+      bool cuteGiven = cuteCall(this, &eventType, message, result, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QWidget::nativeEvent(eventType, message, result);
+  }
+
   //  int QWidget::metric(PaintDeviceMetric a0) const
   int metric(QPaintDevice::PaintDeviceMetric a0) const override {
-    if (taken[44]) {
-      int handled = 0;
-      CuteQChartViewCall44 call = reinterpret_cast<CuteQChartViewCall44>(taken[44]);
-      int given = call(this, static_cast<int>(a0), &handled);
-      if (handled) return given;
+    if (taken[46]) {
+      int cuteHandled = 0;
+      CuteQChartViewCall46 cuteCall = reinterpret_cast<CuteQChartViewCall46>(taken[46]);
+      int cuteGiven = cuteCall(this, static_cast<int>(a0), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::metric(a0);
   }
 
   //  void QWidget::initPainter(QPainter *painter) const
   void initPainter(QPainter *painter) const override {
-    if (taken[45]) {
-      int handled = 0;
-      CuteQChartViewCall45 call = reinterpret_cast<CuteQChartViewCall45>(taken[45]);
-      call(this, painter, &handled);
-      if (handled) return;
+    if (taken[47]) {
+      int cuteHandled = 0;
+      CuteQChartViewCall47 cuteCall = reinterpret_cast<CuteQChartViewCall47>(taken[47]);
+      cuteCall(this, painter, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::initPainter(painter);
   }
 
   //  QPaintDevice *QWidget::redirected(QPoint *offset) const
   QPaintDevice *redirected(QPoint *offset) const override {
-    if (taken[46]) {
-      int handled = 0;
-      CuteQChartViewCall46 call = reinterpret_cast<CuteQChartViewCall46>(taken[46]);
-      void * given = call(this, offset, &handled);
-      if (handled) return static_cast<QPaintDevice *>(given);
+    if (taken[48]) {
+      int cuteHandled = 0;
+      CuteQChartViewCall48 cuteCall = reinterpret_cast<CuteQChartViewCall48>(taken[48]);
+      void * cuteGiven = cuteCall(this, offset, &cuteHandled);
+      if (cuteHandled) return static_cast<QPaintDevice *>(cuteGiven);
     }
     return QWidget::redirected(offset);
   }
 
   //  QPainter *QWidget::sharedPainter() const
   QPainter *sharedPainter() const override {
-    if (taken[47]) {
-      int handled = 0;
-      CuteQChartViewCall47 call = reinterpret_cast<CuteQChartViewCall47>(taken[47]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPainter *>(given);
+    if (taken[49]) {
+      int cuteHandled = 0;
+      CuteQChartViewCall49 cuteCall = reinterpret_cast<CuteQChartViewCall49>(taken[49]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPainter *>(cuteGiven);
     }
     return QWidget::sharedPainter();
   }
@@ -1084,11 +1131,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[48]) {
-      int handled = 0;
-      CuteQChartViewCall48 call = reinterpret_cast<CuteQChartViewCall48>(taken[48]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[50]) {
+      int cuteHandled = 0;
+      CuteQChartViewCall50 cuteCall = reinterpret_cast<CuteQChartViewCall50>(taken[50]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -1097,11 +1144,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[49]) {
-      int handled = 0;
-      CuteQChartViewCall49 call = reinterpret_cast<CuteQChartViewCall49>(taken[49]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[51]) {
+      int cuteHandled = 0;
+      CuteQChartViewCall51 cuteCall = reinterpret_cast<CuteQChartViewCall51>(taken[51]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -1110,11 +1157,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[50]) {
-      int handled = 0;
-      CuteQChartViewCall50 call = reinterpret_cast<CuteQChartViewCall50>(taken[50]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[52]) {
+      int cuteHandled = 0;
+      CuteQChartViewCall52 cuteCall = reinterpret_cast<CuteQChartViewCall52>(taken[52]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -1123,11 +1170,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[51]) {
-      int handled = 0;
-      CuteQChartViewCall51 call = reinterpret_cast<CuteQChartViewCall51>(taken[51]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[53]) {
+      int cuteHandled = 0;
+      CuteQChartViewCall53 cuteCall = reinterpret_cast<CuteQChartViewCall53>(taken[53]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -1136,11 +1183,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[52]) {
-      int handled = 0;
-      CuteQChartViewCall52 call = reinterpret_cast<CuteQChartViewCall52>(taken[52]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[54]) {
+      int cuteHandled = 0;
+      CuteQChartViewCall54 cuteCall = reinterpret_cast<CuteQChartViewCall54>(taken[54]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }

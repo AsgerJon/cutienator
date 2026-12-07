@@ -58,6 +58,7 @@
       "bool", "address", "address"
     ],
     "ritual_ZeqRK19QHttp2ConfigurationS1_": ["bool", "address", "address"],
-    "ritual_ZneRK19QHttp2ConfigurationS1_": ["bool", "address", "address"]
+    "ritual_ZneRK19QHttp2ConfigurationS1_": ["bool", "address", "address"],
+    "ritual_meta_type_QHttp2Configuration": ["address"]
   }
 }

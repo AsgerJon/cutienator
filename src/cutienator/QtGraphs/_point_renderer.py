@@ -114,6 +114,9 @@ class PointRenderer(QQuickItem):
     'updateLegendData', 'updateLineSeries', 'updateScatterSeries',
     'updateSplineSeries', holds a function that raises 'NotImplementedError',
     and its docstring says why.
+  - Qt's PointRenderer has static functions beside functions of the object at
+    'paintSnapshot'. Through an object, as in C++, a call only a static
+    function takes is handed to it, through the class.
   """
 
   #  The classes Qt writes inside PointRenderer, each a class in here as in
@@ -1245,6 +1248,17 @@ class PointRenderer(QQuickItem):
         'ritual_ZNK13PointRenderer13paintSnapshotEv',
     )
     return QList[PointRenderer.PointPaintData]._cuteOwning(address)
+
+  @overload(QList[PointPaintData], QCanvasPainter)
+  @overload(QList[PointPaintData], NoneType)
+  def paintSnapshot(self, *args: object, **kwargs: object) -> None:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'PointRenderer.paintSnapshot(...)',
+    which calls Qt's 'static void PointRenderer::paintSnapshot(const
+    PaintSnapshot &snapshot, QCanvasPainter *p)'.
+    """
+    return PointRenderer.paintSnapshot(*args, **kwargs)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

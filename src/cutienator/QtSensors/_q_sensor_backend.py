@@ -19,7 +19,7 @@ from ..QtCore import QObject
 from . import QSensor
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from ..QtCore import QMetaObject
   from . import QSensorReading

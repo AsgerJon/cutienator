@@ -293,6 +293,9 @@
     ],
     "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices7samples": [
       "nothing", "address", "int"
+    ],
+    "ritual_meta_type_QSSGRhiShaderPipeline_CommonUniformIndices": [
+      "address"
     ]
   }
 }

@@ -65,6 +65,13 @@
     ],
     "ritual_map_drop_QHash_QSSGRhiShaderResourceBindingList_QRhiShaderResourceBindings_ptr": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QSSGRhiShaderResourceBindingList": ["address"],
+    "ritual_map_meta_type_QHash_QSSGRhiShaderResourceBindingList_QRhiShaderResourceBindings_ptr": [
+      "address"
+    ],
+    "ritual_map_meta_association_QHash_QSSGRhiShaderResourceBindingList_QRhiShaderResourceBindings_ptr": [
+      "address"
     ]
   }
 }

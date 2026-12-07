@@ -85,6 +85,7 @@
       "address", "address"
     ],
     "ritual_take_QRhiCommandBuffer": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK17QRhiCommandBuffer12resourceTypeEv": ["int", "address"]
+    "ritual_own_ZNK17QRhiCommandBuffer12resourceTypeEv": ["int", "address"],
+    "ritual_meta_type_QRhiCommandBuffer": ["address"]
   }
 }

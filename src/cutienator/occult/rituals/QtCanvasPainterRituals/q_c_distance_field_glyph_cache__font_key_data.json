@@ -10,6 +10,7 @@
     ],
     "ritual_set_25QCDistanceFieldGlyphCache11FontKeyData16prevTextureState": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QCDistanceFieldGlyphCache_FontKeyData": ["address"]
   }
 }

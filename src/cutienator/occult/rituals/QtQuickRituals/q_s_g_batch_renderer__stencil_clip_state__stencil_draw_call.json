@@ -55,6 +55,9 @@
     ],
     "ritual_set_16QSGBatchRenderer16StencilClipState15StencilDrawCall10ubufOffset": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_meta_type_QSGBatchRenderer_StencilClipState_StencilDrawCall": [
+      "address"
     ]
   }
 }

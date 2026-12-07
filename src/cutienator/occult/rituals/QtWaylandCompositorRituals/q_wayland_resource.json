@@ -16,6 +16,8 @@
     "ritual_get_16QWaylandResource10m_resource": ["address", "address"],
     "ritual_set_16QWaylandResource10m_resource": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QWaylandResource": ["address"],
+    "ritual_method_list_QWaylandResource": ["address"]
   }
 }

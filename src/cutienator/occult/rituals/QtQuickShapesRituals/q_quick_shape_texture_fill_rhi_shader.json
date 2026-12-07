@@ -29,6 +29,7 @@
     ],
     "ritual_set_31QQuickShapeTextureFillRhiShader12m_boundsSize": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickShapeTextureFillRhiShader": ["address"]
   }
 }

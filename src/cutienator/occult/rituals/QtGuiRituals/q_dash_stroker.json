@@ -57,6 +57,7 @@
     "ritual_get_12QDashStroker13m_miter_limit": ["double", "address"],
     "ritual_set_12QDashStroker13m_miter_limit": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_meta_type_QDashStroker": ["address"]
   }
 }

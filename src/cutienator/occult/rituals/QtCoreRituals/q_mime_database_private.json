@@ -23,6 +23,7 @@
     "ritual_get_20QMimeDatabasePrivate11m_lastCheck": ["address", "address"],
     "ritual_set_20QMimeDatabasePrivate11m_lastCheck": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QMimeDatabasePrivate": ["address"]
   }
 }

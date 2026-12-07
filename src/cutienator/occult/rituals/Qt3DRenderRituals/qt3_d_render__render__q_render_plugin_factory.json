@@ -15,6 +15,7 @@
     "ritual_ZN10Qt3DRender6Render20QRenderPluginFactoryC1Ev": ["address"],
     "ritual_ZN10Qt3DRender6Render20QRenderPluginFactoryC1ERKS1_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_Render_QRenderPluginFactory": ["address"]
   }
 }

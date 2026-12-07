@@ -428,6 +428,7 @@
     "ritual_get_18QQuickPopupPrivate6window": ["address", "address"],
     "ritual_set_18QQuickPopupPrivate6window": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickPopupPrivate": ["address"]
   }
 }

@@ -6,6 +6,7 @@
   ],
   "sigils": {
     "ritual_ZN24QPulseAudioDevicePrivateD1Ev": ["nothing", "address"],
-    "ritual_ZN24QPulseAudioDevicePrivateC1ERKS_": ["address", "address"]
+    "ritual_ZN24QPulseAudioDevicePrivateC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QPulseAudioDevicePrivate": ["address"]
   }
 }

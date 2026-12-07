@@ -9,6 +9,7 @@
       "address", "unsigned int", "address"
     ],
     "ritual_ZN13QSSGSceneDesc7TextureD1Ev": ["nothing", "address"],
-    "ritual_ZN13QSSGSceneDesc7TextureC1ERKS0_": ["address", "address"]
+    "ritual_ZN13QSSGSceneDesc7TextureC1ERKS0_": ["address", "address"],
+    "ritual_meta_type_QSSGSceneDesc_Texture": ["address"]
   }
 }

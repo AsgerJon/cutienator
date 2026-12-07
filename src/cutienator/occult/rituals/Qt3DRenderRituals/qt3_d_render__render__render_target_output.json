@@ -47,6 +47,7 @@
     ],
     "ritual_set_10Qt3DRender6Render18RenderTargetOutput16m_attachmentData": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_Render_RenderTargetOutput": ["address"]
   }
 }

@@ -29,6 +29,9 @@
     ],
     "ritual_set_19QSSGLayerRenderData22GlobalRenderProperties20isClipDepthZeroToOne": [
       "nothing", "address", "bool"
+    ],
+    "ritual_meta_type_QSSGLayerRenderData_GlobalRenderProperties": [
+      "address"
     ]
   }
 }

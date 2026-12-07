@@ -55,6 +55,10 @@
     "ritual_get_25QQuickTextDocumentPrivate8encoding": ["address", "address"],
     "ritual_set_25QQuickTextDocumentPrivate8encoding": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QQuickTextDocumentPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QQuickTextDocumentPrivate": ["address"]
   }
 }

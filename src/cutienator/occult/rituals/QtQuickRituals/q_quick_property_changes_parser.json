@@ -14,6 +14,12 @@
     "ritual_ZN27QQuickPropertyChangesParser13applyBindingsEP7QObjectRK14QQmlRefPointerIN3QV425ExecutableCompilationUnitEERK5QListIPKNS3_12CompiledData7BindingEE": [
       "nothing", "address", "address", "address", "address"
     ],
-    "ritual_ZN27QQuickPropertyChangesParserD1Ev": ["nothing", "address"]
+    "ritual_ZN27QQuickPropertyChangesParserD1Ev": ["nothing", "address"],
+    "ritual_own_ZN27QQuickPropertyChangesParser14verifyBindingsERK14QQmlRefPointerIN3QV412CompiledData15CompilationUnitEERK5QListIPKNS2_7BindingEE": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_take_QQuickPropertyChangesParser": [
+      "bool", "address", "chars", "address"
+    ]
   }
 }

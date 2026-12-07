@@ -176,6 +176,13 @@
     ],
     "ritual_set_24QQuickShapeCurveRenderer14m_removedPaths": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_own_ZN24QQuickShapeCurveRenderer9beginSyncEiPb": [
+      "nothing", "address", "int", "address"
+    ],
+    "ritual_own_ZN24QQuickShapeCurveRenderer16setAsyncCallbackEPFvPvES0_": [
+      "nothing", "address", "address", "address"
+    ],
+    "ritual_meta_type_QQuickShapeCurveRenderer": ["address"]
   }
 }

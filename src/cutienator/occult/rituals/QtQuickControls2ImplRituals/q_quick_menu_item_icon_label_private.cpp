@@ -1209,3 +1209,16 @@ void ritual_ZN30QQuickMenuItemIconLabelPrivate25updateOrSyncShortcutLabelEv(
   self->updateOrSyncShortcutLabel();
 }
 #endif  // QT_CONFIG(shortcut)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QQuickMenuItemIconLabelPrivate, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQuickMenuItemIconLabelPrivate() {
+  return new QMetaType(QMetaType::fromType<QQuickMenuItemIconLabelPrivate>());
+}

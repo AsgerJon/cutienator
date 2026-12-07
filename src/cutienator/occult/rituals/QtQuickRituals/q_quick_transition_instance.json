@@ -26,6 +26,7 @@
     "ritual_ZN24QQuickTransitionInstanceC1EP16QQuickTransitionP21QAbstractAnimationJob": [
       "address", "address", "address"
     ],
-    "ritual_ZN24QQuickTransitionInstanceC1ERKS_": ["address", "address"]
+    "ritual_ZN24QQuickTransitionInstanceC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QQuickTransitionInstance": ["address"]
   }
 }

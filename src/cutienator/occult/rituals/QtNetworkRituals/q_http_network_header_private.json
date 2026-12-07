@@ -42,6 +42,7 @@
     "ritual_get_25QHttpNetworkHeaderPrivate6parser": ["address", "address"],
     "ritual_set_25QHttpNetworkHeaderPrivate6parser": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QHttpNetworkHeaderPrivate": ["address"]
   }
 }

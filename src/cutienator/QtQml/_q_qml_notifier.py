@@ -75,6 +75,9 @@ class QQmlNotifier(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QQmlNotifier back gives a copy the ritual made for
     Python, in a new cute QQmlNotifier.
+  - Qt's QQmlNotifier has static functions beside functions of the object at
+    'notify'. Through an object, as in C++, a call only a static function
+    takes is handed to it, through the class.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -286,6 +289,17 @@ class QQmlNotifier(CuteMixin, metaclass=MetaCute):
         'QtQml', 'ritual_ZN12QQmlNotifier6notifyEP8QQmlDatai',
         CuteMixin._addressOf(ddata), notifierIndex,
     )
+
+  @overload(QQmlData, int)
+  @overload(NoneType, int)
+  def notify(self, *args: object, **kwargs: object) -> None:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QQmlNotifier.notify(...)', which
+    calls Qt's 'static void QQmlNotifier::notify(QQmlData *ddata, int
+    notifierIndex)'.
+    """
+    return QQmlNotifier.notify(*args, **kwargs)
 
   @overload(QQmlNotifierEndpoint)
   @overload(NoneType)

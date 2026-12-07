@@ -36,6 +36,7 @@
       "address", "address", "address"
     ],
     "ritual_ZN3QV413CppStackFrameD1Ev": ["nothing", "address"],
-    "ritual_ZN3QV413CppStackFrameC1ERKS0_": ["address", "address"]
+    "ritual_ZN3QV413CppStackFrameC1ERKS0_": ["address", "address"],
+    "ritual_meta_type_QV4_CppStackFrame": ["address"]
   }
 }

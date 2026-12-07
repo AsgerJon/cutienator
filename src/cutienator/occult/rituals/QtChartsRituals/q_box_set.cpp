@@ -478,3 +478,26 @@ void ritual_list_drop_QBoxSet_ptr(QList<QBoxSet *> *self) {
 }
 
 #endif  // QT_CONFIG(charts_boxplot_chart)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(charts_boxplot_chart)
+
+//  the QMetaType of QList<QBoxSet *>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QBoxSet_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QBoxSet *>>());
+}
+
+//  the QMetaSequence of QList<QBoxSet *>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QBoxSet_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QBoxSet *>>());
+}
+
+#endif  // QT_CONFIG(charts_boxplot_chart)

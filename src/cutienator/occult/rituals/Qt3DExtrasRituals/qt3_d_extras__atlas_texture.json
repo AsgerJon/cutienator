@@ -15,6 +15,7 @@
     "ritual_get_10Qt3DExtras12AtlasTexture7padding": ["int", "address"],
     "ritual_set_10Qt3DExtras12AtlasTexture7padding": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_Qt3DExtras_AtlasTexture": ["address"]
   }
 }

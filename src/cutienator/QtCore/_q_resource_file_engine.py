@@ -17,12 +17,13 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from . import QAbstractFileEngine, QFileDevice, QIODeviceBase
+from . import QAbstractFileEngine, QDirListing, QFileDevice, QIODeviceBase
+from . import QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QDateTime
+  from . import QAbstractFileEngineIterator, QDateTime
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -41,11 +42,11 @@ class QResourceFileEngine(QAbstractFileEngine):
   -----------
 
   Every function of Qt's QResourceFileEngine that has a ritual and that
-  Python can call so far, 17 names in all: 'd_func', 'setFileName', 'open',
+  Python can call so far, 18 names in all: 'd_func', 'setFileName', 'open',
   'close', 'flush', 'size', 'pos', 'atEnd', 'seek', 'read', 'caseSensitive',
-  'fileFlags', 'fileName', 'ownerId', 'fileTime', 'extension',
-  'supportsExtension'. None can be made from Python: one comes out of a
-  function of another class that gives one back.
+  'fileFlags', 'fileName', 'ownerId', 'fileTime', 'beginEntryList',
+  'extension', 'supportsExtension'. None can be made from Python: one comes
+  out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,10 +56,6 @@ class QResourceFileEngine(QAbstractFileEngine):
     *QResourceFileEngine::d_func()' takes.
   - Qt's 'QResourceFileEngine::~QResourceFileEngine()': the destructor:
     Python never removes a C++ QResourceFileEngine.
-  - Qt's 'IteratorUniquePtr QResourceFileEngine::beginEntryList(const QString
-    &path, QDirListing::IteratorFlags filters, const QStringList
-    &filterNames)': names the enum 'QDirListing::IteratorFlag', whose class
-    cannot be named here.
 
   What has no ritual
   ------------------
@@ -495,6 +492,54 @@ class QResourceFileEngine(QAbstractFileEngine):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN19QResourceFileEngine4readEPcx'
     return self.uglySide.call(ritual, data[0], maxlen)
+
+  @overload(str, QDirListing.IteratorFlags, QStringList)
+  def beginEntryList(
+      self,
+      path: str,
+      filters: QDirListing.IteratorFlags,
+      filterNames: QStringList,
+  ) -> Optional[QAbstractFileEngineIterator]:
+    """
+    Calls Qt's 'IteratorUniquePtr QResourceFileEngine::beginEntryList(const
+    QString &path, QDirListing::IteratorFlags filters, const QStringList
+    &filterNames)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qresourcefileengine.html#beginEntryList
+
+    Parameters
+    ----------
+
+    path : str
+      Passed on as it is: a QString is made of it for the call.
+
+    filters : QDirListing.IteratorFlags
+      Passed on as its number.
+
+    filterNames : QStringList
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    Optional[QAbstractFileEngineIterator]
+      The object Qt gave out of its
+      std::unique_ptr<QAbstractFileEngineIterator>, which Python owns from
+      here on; None when there was none.
+    """
+    #  IteratorUniquePtr QResourceFileEngine::beginEntryList(const QString
+    #      &path, QDirListing::IteratorFlags filters, const QStringList
+    #      &filterNames)
+    address = self.uglySide.call(
+        'ritual_ZN19QResourceFileEngine14beginEntryListERK7QString6QFlagsIN'
+        '11QDirListing12IteratorFlagEERK5QListIS0_E',
+        path, filters.value, self._valueOf(filterNames),
+    )
+    from . import QAbstractFileEngineIterator
+    return QAbstractFileEngineIterator._cuteTaken(address)
 
   @overload(QAbstractFileEngine.Extension)
   @overload(

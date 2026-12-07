@@ -36,6 +36,7 @@
     "ritual_ZNK21QGraphicsFrameCapture11isCapturingEv": ["bool", "address"],
     "ritual_ZNK21QGraphicsFrameCapture11openCaptureEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QGraphicsFrameCapture": ["address"]
   }
 }

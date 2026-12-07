@@ -44,6 +44,7 @@
     "ritual_get_6QQmlJS3AST4Type18rAngleBracketToken": ["address", "address"],
     "ritual_set_6QQmlJS3AST4Type18rAngleBracketToken": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlJS_AST_Type": ["address"]
   }
 }

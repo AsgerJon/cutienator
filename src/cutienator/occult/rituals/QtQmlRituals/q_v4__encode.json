@@ -26,6 +26,7 @@
     "ritual_get_3QV46Encode3val": ["unsigned long long", "address"],
     "ritual_set_3QV46Encode3val": [
       "nothing", "address", "unsigned long long"
-    ]
+    ],
+    "ritual_meta_type_QV4_Encode": ["address"]
   }
 }

@@ -78,6 +78,7 @@
     ],
     "ritual_Zls6QDebugRK18QCanvasGridPattern": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QCanvasGridPattern": ["address"]
   }
 }

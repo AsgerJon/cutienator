@@ -103,6 +103,7 @@
     ],
     "ritual_set_15QCalendarLocale18m_narrowMonth_size": [
       "nothing", "address", "unsigned char"
-    ]
+    ],
+    "ritual_meta_type_QCalendarLocale": ["address"]
   }
 }

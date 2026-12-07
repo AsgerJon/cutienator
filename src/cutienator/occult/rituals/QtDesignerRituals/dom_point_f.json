@@ -28,6 +28,7 @@
     "ritual_get_9DomPointF3m_x": ["double", "address"],
     "ritual_set_9DomPointF3m_x": ["nothing", "address", "double"],
     "ritual_get_9DomPointF3m_y": ["double", "address"],
-    "ritual_set_9DomPointF3m_y": ["nothing", "address", "double"]
+    "ritual_set_9DomPointF3m_y": ["nothing", "address", "double"],
+    "ritual_meta_type_DomPointF": ["address"]
   }
 }

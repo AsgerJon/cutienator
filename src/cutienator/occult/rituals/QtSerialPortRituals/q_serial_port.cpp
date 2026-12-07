@@ -15,6 +15,7 @@
 struct OwnQSerialPort : QSerialPort {
   using QSerialPort::readData;
   using QSerialPort::readLineData;
+  using QSerialPort::writeData;
 };
 
 //  A QSerialPort that Python can take functions over in. Every QSerialPort
@@ -30,37 +31,38 @@ typedef bool (*CuteQSerialPortCall6)(const void *, int, int *);
 typedef bool (*CuteQSerialPortCall7)(const void *, int, int *);
 typedef qint64 (*CuteQSerialPortCall8)(const void *, char *, qint64, int *);
 typedef qint64 (*CuteQSerialPortCall9)(const void *, char *, qint64, int *);
-typedef qint64 (*CuteQSerialPortCall10)(const void *, int *);
+typedef qint64 (*CuteQSerialPortCall10)(const void *, const char *, qint64, int *);
 typedef qint64 (*CuteQSerialPortCall11)(const void *, int *);
-typedef bool (*CuteQSerialPortCall12)(const void *, qint64, int *);
-typedef bool (*CuteQSerialPortCall13)(const void *, int *);
+typedef qint64 (*CuteQSerialPortCall12)(const void *, int *);
+typedef bool (*CuteQSerialPortCall13)(const void *, qint64, int *);
 typedef bool (*CuteQSerialPortCall14)(const void *, int *);
-typedef qint64 (*CuteQSerialPortCall15)(const void *, qint64, int *);
+typedef bool (*CuteQSerialPortCall15)(const void *, int *);
+typedef qint64 (*CuteQSerialPortCall16)(const void *, qint64, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQSerialPortCall16)(const void *, QEvent *, int *);
+typedef bool (*CuteQSerialPortCall17)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQSerialPortCall17)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQSerialPortCall18)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQSerialPortCall18)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQSerialPortCall19)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQSerialPortCall19)(const void *, QChildEvent *, int *);
+typedef void (*CuteQSerialPortCall20)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQSerialPortCall20)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQSerialPortCall21)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQSerialPortCall21)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQSerialPortCall22)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQSerialPortCall23)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQSerialPort : public QSerialPort {
 public:
   using QSerialPort::QSerialPort;
-  void *taken[23] = {};
+  void *taken[24] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN9QIODevice4openE6QFlagsIN13QIODeviceBase12OpenModeFlagEE")) {
@@ -103,69 +105,73 @@ public:
       taken[9] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK9QIODevice3posEv")) {
+    if (!std::strcmp(key, "_ZN9QIODevice9writeDataEPKcx")) {
       taken[10] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK9QIODevice4sizeEv")) {
+    if (!std::strcmp(key, "_ZNK9QIODevice3posEv")) {
       taken[11] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice4seekEx")) {
+    if (!std::strcmp(key, "_ZNK9QIODevice4sizeEv")) {
       taken[12] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK9QIODevice5atEndEv")) {
+    if (!std::strcmp(key, "_ZN9QIODevice4seekEx")) {
       taken[13] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice5resetEv")) {
+    if (!std::strcmp(key, "_ZNK9QIODevice5atEndEv")) {
       taken[14] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice8skipDataEx")) {
+    if (!std::strcmp(key, "_ZN9QIODevice5resetEv")) {
       taken[15] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN9QIODevice8skipDataEx")) {
+      taken[16] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[16] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[17] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[18] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[19] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[20] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[21] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[22] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[23] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -175,10 +181,10 @@ public:
   //  bool QSerialPort::open(OpenMode mode)
   bool open(QIODeviceBase::OpenMode mode) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQSerialPortCall0 call = reinterpret_cast<CuteQSerialPortCall0>(taken[0]);
-      bool given = call(this, static_cast<int>(mode.toInt()), &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSerialPortCall0 cuteCall = reinterpret_cast<CuteQSerialPortCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, static_cast<int>(mode.toInt()), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSerialPort::open(mode);
   }
@@ -186,10 +192,10 @@ public:
   //  void QSerialPort::close()
   void close() override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQSerialPortCall1 call = reinterpret_cast<CuteQSerialPortCall1>(taken[1]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSerialPortCall1 cuteCall = reinterpret_cast<CuteQSerialPortCall1>(taken[1]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSerialPort::close();
   }
@@ -197,10 +203,10 @@ public:
   //  bool QSerialPort::isSequential() const
   bool isSequential() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQSerialPortCall2 call = reinterpret_cast<CuteQSerialPortCall2>(taken[2]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSerialPortCall2 cuteCall = reinterpret_cast<CuteQSerialPortCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSerialPort::isSequential();
   }
@@ -208,10 +214,10 @@ public:
   //  qint64 QSerialPort::bytesAvailable() const
   qint64 bytesAvailable() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQSerialPortCall3 call = reinterpret_cast<CuteQSerialPortCall3>(taken[3]);
-      qint64 given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSerialPortCall3 cuteCall = reinterpret_cast<CuteQSerialPortCall3>(taken[3]);
+      qint64 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSerialPort::bytesAvailable();
   }
@@ -219,10 +225,10 @@ public:
   //  qint64 QSerialPort::bytesToWrite() const
   qint64 bytesToWrite() const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQSerialPortCall4 call = reinterpret_cast<CuteQSerialPortCall4>(taken[4]);
-      qint64 given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSerialPortCall4 cuteCall = reinterpret_cast<CuteQSerialPortCall4>(taken[4]);
+      qint64 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSerialPort::bytesToWrite();
   }
@@ -230,10 +236,10 @@ public:
   //  bool QSerialPort::canReadLine() const
   bool canReadLine() const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQSerialPortCall5 call = reinterpret_cast<CuteQSerialPortCall5>(taken[5]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSerialPortCall5 cuteCall = reinterpret_cast<CuteQSerialPortCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSerialPort::canReadLine();
   }
@@ -241,10 +247,10 @@ public:
   //  bool QSerialPort::waitForReadyRead(int msecs)
   bool waitForReadyRead(int msecs) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQSerialPortCall6 call = reinterpret_cast<CuteQSerialPortCall6>(taken[6]);
-      bool given = call(this, msecs, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSerialPortCall6 cuteCall = reinterpret_cast<CuteQSerialPortCall6>(taken[6]);
+      bool cuteGiven = cuteCall(this, msecs, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSerialPort::waitForReadyRead(msecs);
   }
@@ -252,10 +258,10 @@ public:
   //  bool QSerialPort::waitForBytesWritten(int msecs)
   bool waitForBytesWritten(int msecs) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQSerialPortCall7 call = reinterpret_cast<CuteQSerialPortCall7>(taken[7]);
-      bool given = call(this, msecs, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSerialPortCall7 cuteCall = reinterpret_cast<CuteQSerialPortCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, msecs, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSerialPort::waitForBytesWritten(msecs);
   }
@@ -263,10 +269,10 @@ public:
   //  qint64 QSerialPort::readData(char *data, qint64 maxSize)
   qint64 readData(char *data, qint64 maxSize) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQSerialPortCall8 call = reinterpret_cast<CuteQSerialPortCall8>(taken[8]);
-      qint64 given = call(this, data, maxSize, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSerialPortCall8 cuteCall = reinterpret_cast<CuteQSerialPortCall8>(taken[8]);
+      qint64 cuteGiven = cuteCall(this, data, maxSize, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSerialPort::readData(data, maxSize);
   }
@@ -274,76 +280,87 @@ public:
   //  qint64 QSerialPort::readLineData(char *data, qint64 maxSize)
   qint64 readLineData(char *data, qint64 maxSize) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQSerialPortCall9 call = reinterpret_cast<CuteQSerialPortCall9>(taken[9]);
-      qint64 given = call(this, data, maxSize, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSerialPortCall9 cuteCall = reinterpret_cast<CuteQSerialPortCall9>(taken[9]);
+      qint64 cuteGiven = cuteCall(this, data, maxSize, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSerialPort::readLineData(data, maxSize);
   }
 
+  //  qint64 QSerialPort::writeData(const char *data, qint64 maxSize)
+  qint64 writeData(const char *data, qint64 maxSize) override {
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQSerialPortCall10 cuteCall = reinterpret_cast<CuteQSerialPortCall10>(taken[10]);
+      qint64 cuteGiven = cuteCall(this, data, maxSize, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QSerialPort::writeData(data, maxSize);
+  }
+
   //  qint64 QIODevice::pos() const
   qint64 pos() const override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQSerialPortCall10 call = reinterpret_cast<CuteQSerialPortCall10>(taken[10]);
-      qint64 given = call(this, &handled);
-      if (handled) return given;
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQSerialPortCall11 cuteCall = reinterpret_cast<CuteQSerialPortCall11>(taken[11]);
+      qint64 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::pos();
   }
 
   //  qint64 QIODevice::size() const
   qint64 size() const override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteQSerialPortCall11 call = reinterpret_cast<CuteQSerialPortCall11>(taken[11]);
-      qint64 given = call(this, &handled);
-      if (handled) return given;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQSerialPortCall12 cuteCall = reinterpret_cast<CuteQSerialPortCall12>(taken[12]);
+      qint64 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::size();
   }
 
   //  bool QIODevice::seek(qint64 pos)
   bool seek(qint64 pos) override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQSerialPortCall12 call = reinterpret_cast<CuteQSerialPortCall12>(taken[12]);
-      bool given = call(this, pos, &handled);
-      if (handled) return given;
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQSerialPortCall13 cuteCall = reinterpret_cast<CuteQSerialPortCall13>(taken[13]);
+      bool cuteGiven = cuteCall(this, pos, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::seek(pos);
   }
 
   //  bool QIODevice::atEnd() const
   bool atEnd() const override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteQSerialPortCall13 call = reinterpret_cast<CuteQSerialPortCall13>(taken[13]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQSerialPortCall14 cuteCall = reinterpret_cast<CuteQSerialPortCall14>(taken[14]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::atEnd();
   }
 
   //  bool QIODevice::reset()
   bool reset() override {
-    if (taken[14]) {
-      int handled = 0;
-      CuteQSerialPortCall14 call = reinterpret_cast<CuteQSerialPortCall14>(taken[14]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteQSerialPortCall15 cuteCall = reinterpret_cast<CuteQSerialPortCall15>(taken[15]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::reset();
   }
 
   //  qint64 QIODevice::skipData(qint64 maxSize)
   qint64 skipData(qint64 maxSize) override {
-    if (taken[15]) {
-      int handled = 0;
-      CuteQSerialPortCall15 call = reinterpret_cast<CuteQSerialPortCall15>(taken[15]);
-      qint64 given = call(this, maxSize, &handled);
-      if (handled) return given;
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQSerialPortCall16 cuteCall = reinterpret_cast<CuteQSerialPortCall16>(taken[16]);
+      qint64 cuteGiven = cuteCall(this, maxSize, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::skipData(maxSize);
   }
@@ -351,11 +368,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[16]) {
-      int handled = 0;
-      CuteQSerialPortCall16 call = reinterpret_cast<CuteQSerialPortCall16>(taken[16]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteQSerialPortCall17 cuteCall = reinterpret_cast<CuteQSerialPortCall17>(taken[17]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -364,11 +381,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[17]) {
-      int handled = 0;
-      CuteQSerialPortCall17 call = reinterpret_cast<CuteQSerialPortCall17>(taken[17]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteQSerialPortCall18 cuteCall = reinterpret_cast<CuteQSerialPortCall18>(taken[18]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -377,11 +394,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[18]) {
-      int handled = 0;
-      CuteQSerialPortCall18 call = reinterpret_cast<CuteQSerialPortCall18>(taken[18]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[19]) {
+      int cuteHandled = 0;
+      CuteQSerialPortCall19 cuteCall = reinterpret_cast<CuteQSerialPortCall19>(taken[19]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -390,11 +407,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[19]) {
-      int handled = 0;
-      CuteQSerialPortCall19 call = reinterpret_cast<CuteQSerialPortCall19>(taken[19]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[20]) {
+      int cuteHandled = 0;
+      CuteQSerialPortCall20 cuteCall = reinterpret_cast<CuteQSerialPortCall20>(taken[20]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -403,11 +420,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[20]) {
-      int handled = 0;
-      CuteQSerialPortCall20 call = reinterpret_cast<CuteQSerialPortCall20>(taken[20]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[21]) {
+      int cuteHandled = 0;
+      CuteQSerialPortCall21 cuteCall = reinterpret_cast<CuteQSerialPortCall21>(taken[21]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -416,11 +433,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[21]) {
-      int handled = 0;
-      CuteQSerialPortCall21 call = reinterpret_cast<CuteQSerialPortCall21>(taken[21]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[22]) {
+      int cuteHandled = 0;
+      CuteQSerialPortCall22 cuteCall = reinterpret_cast<CuteQSerialPortCall22>(taken[22]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -429,11 +446,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[22]) {
-      int handled = 0;
-      CuteQSerialPortCall22 call = reinterpret_cast<CuteQSerialPortCall22>(taken[22]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[23]) {
+      int cuteHandled = 0;
+      CuteQSerialPortCall23 cuteCall = reinterpret_cast<CuteQSerialPortCall23>(taken[23]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -1131,4 +1148,19 @@ void ritual_drop_QSerialPort__QBindable_QSerialPort_SerialPortError(
 extern "C" Q_DECL_EXPORT
 void ritual_drop_QSerialPort__QBindable_bool(QBindable<bool> *self) {
   delete self;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  qint64 QSerialPort::writeData(const char *data, qint64 maxSize)
+extern "C" Q_DECL_EXPORT
+qint64 ritual_own_ZN11QSerialPort9writeDataEPKcx(
+    QSerialPort *self,
+    const char *data,
+    qint64 maxSize) {
+  return static_cast<OwnQSerialPort *>(self)->OwnQSerialPort::writeData(
+      data,
+      maxSize);
 }

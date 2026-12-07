@@ -19,6 +19,9 @@
     ],
     "ritual_set_39QSSGShaderParticleMaterialKeyProperties13OffsetVisitor8m_offset": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_meta_type_QSSGShaderParticleMaterialKeyProperties_OffsetVisitor": [
+      "address"
     ]
   }
 }

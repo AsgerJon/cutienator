@@ -25,8 +25,8 @@ from . import QtPrivate
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Callable, Never, Optional, Tuple
 
-  from . import (QException, QFutureInterfaceBasePrivate, QMutex, QObject,
-                 QRunnable, QThreadPool, QVariant)
+  from . import QException, QMutex, QRunnable, QThreadPool
+  from . import QFutureInterfaceBasePrivate, QObject, QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;

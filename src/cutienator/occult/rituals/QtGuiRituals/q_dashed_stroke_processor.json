@@ -23,6 +23,7 @@
     "ritual_get_22QDashedStrokeProcessor11m_inv_scale": ["double", "address"],
     "ritual_set_22QDashedStrokeProcessor11m_inv_scale": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_meta_type_QDashedStrokeProcessor": ["address"]
   }
 }

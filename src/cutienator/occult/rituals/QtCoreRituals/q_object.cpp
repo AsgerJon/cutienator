@@ -1238,3 +1238,92 @@ void ritual_map_drop_QHash_QObject_ptr_bool(QHash<QObject *, bool> *self) {
 }
 
 #endif  // !defined(QT_NO_QOBJECT)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if !defined(QT_NO_QOBJECT)
+
+//  the QMetaType of QList<QObject *>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QObject_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QObject *>>());
+}
+
+//  the QMetaSequence of QList<QObject *>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QObject_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QObject *>>());
+}
+
+//  the QMetaType of QSet<QObject *>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_qset_meta_type_QObject_ptr() {
+  return new QMetaType(QMetaType::fromType<QSet<QObject *>>());
+}
+
+//  the QMetaSequence of QSet<QObject *>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_qset_meta_sequence_QObject_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QSet<QObject *>>());
+}
+
+//  the QMetaType of QHash<QObject *, bool>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_QObject_ptr_bool() {
+  return new QMetaType(QMetaType::fromType<QHash<QObject *, bool>>());
+}
+
+//  the QMetaAssociation of QHash<QObject *, bool>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_QObject_ptr_bool() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<QObject *, bool>>());
+}
+
+//  the QMetaType of QHash<QString, QObject *>, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_QString_QObject_ptr() {
+  return new QMetaType(QMetaType::fromType<QHash<QString, QObject *>>());
+}
+
+//  the QMetaAssociation of QHash<QString, QObject *>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_QString_QObject_ptr() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<QString, QObject *>>());
+}
+
+//  the QMetaType of QHash<int, QObject *>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_int_QObject_ptr() {
+  return new QMetaType(QMetaType::fromType<QHash<int, QObject *>>());
+}
+
+//  the QMetaAssociation of QHash<int, QObject *>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_int_QObject_ptr() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<int, QObject *>>());
+}
+
+//  the QMetaType of QMap<int, QObject *>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QMap_int_QObject_ptr() {
+  return new QMetaType(QMetaType::fromType<QMap<int, QObject *>>());
+}
+
+//  the QMetaAssociation of QMap<int, QObject *>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QMap_int_QObject_ptr() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QMap<int, QObject *>>());
+}
+
+#endif  // !defined(QT_NO_QOBJECT)

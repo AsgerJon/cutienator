@@ -80,6 +80,9 @@
     ],
     "ritual_ZN28QSvgAbstractAnimatedProperty12appendEasingESt10unique_ptrI19QSvgEasingInterfaceSt14default_deleteIS1_EE": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSvgAbstractAnimatedProperty": ["address"],
+    "ritual_list_meta_type_QSvgAbstractAnimatedProperty_ptr": ["address"],
+    "ritual_list_meta_sequence_QSvgAbstractAnimatedProperty_ptr": ["address"]
   }
 }

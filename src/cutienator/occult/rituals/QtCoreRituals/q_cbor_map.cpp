@@ -1077,3 +1077,42 @@ void ritual_map_drop_QMultiHash_QString_QCborMap(
     QMultiHash<QString, QCborMap> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QCborMap, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QCborMap() {
+  return new QMetaType(QMetaType::fromType<QCborMap>());
+}
+
+//  the QMetaType of QList<QCborMap>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QCborMap() {
+  return new QMetaType(QMetaType::fromType<QList<QCborMap>>());
+}
+
+//  the QMetaSequence of QList<QCborMap>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QCborMap() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QCborMap>>());
+}
+
+//  the QMetaType of QMultiHash<QString, QCborMap>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QMultiHash_QString_QCborMap() {
+  return new QMetaType(QMetaType::fromType<QMultiHash<QString, QCborMap>>());
+}
+
+//  the QMetaAssociation of QMultiHash<QString, QCborMap>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QMultiHash_QString_QCborMap() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QMultiHash<QString, QCborMap>>());
+}

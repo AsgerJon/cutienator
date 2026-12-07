@@ -11,8 +11,8 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from typing import TYPE_CHECKING
-
 from worktoy.core.sentinels import ARGS
+
 from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
@@ -141,7 +141,8 @@ class QDBusAbstractInterface(QDBusAbstractInterfaceBase):
     #      n)
     return Rituals.callFrom(
         'QtDBus', 'ritual_ZN22QDBusAbstractInterface2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -500,8 +501,10 @@ class QDBusAbstractInterface(QDBusAbstractInterfaceBase):
     self._noteCreation(QDBusAbstractInterface, lambda: Rituals.callFrom(
         'QtDBus',
         'ritual_ZN22QDBusAbstractInterfaceC1ERK7QStringS2_PKcRK15QDBusConne'
-        'ctionP7QObject', service, path, self._bytesOf(interface),
-        self._valueOf(connection), self._addressOf(parent, 'QObject')))
+        'ctionP7QObject',
+        service, path, self._bytesOf(interface), self._valueOf(connection),
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QDBusAbstractInterfacePrivate, QObject)
   @overload(QDBusAbstractInterfacePrivate, NoneType)
@@ -535,8 +538,9 @@ class QDBusAbstractInterface(QDBusAbstractInterfaceBase):
     self._noteCreation(QDBusAbstractInterface, lambda: Rituals.callFrom(
         'QtDBus',
         'ritual_ZN22QDBusAbstractInterfaceC1ER29QDBusAbstractInterfacePriva'
-        'teP7QObject', self._addressOf(d),
-        self._addressOf(parent, 'QObject')))
+        'teP7QObject',
+        self._addressOf(d), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

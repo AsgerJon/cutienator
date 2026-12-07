@@ -41,6 +41,13 @@
     ],
     "ritual_set_23QXmlStreamReaderPrivate17BufferAndEncoding8encoding": [
       "nothing", "address", "int"
+    ],
+    "ritual_meta_type_QXmlStreamReaderPrivate_BufferAndEncoding": ["address"],
+    "ritual_list_meta_type_QXmlStreamReaderPrivate__BufferAndEncoding": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QXmlStreamReaderPrivate__BufferAndEncoding": [
+      "address"
     ]
   }
 }

@@ -97,6 +97,7 @@
     ],
     "ritual_set_28QSSGRhiGraphicsPipelineState14shaderPipeline": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGRhiGraphicsPipelineState": ["address"]
   }
 }

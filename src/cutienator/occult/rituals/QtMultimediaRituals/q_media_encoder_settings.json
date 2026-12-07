@@ -111,6 +111,7 @@
     "ritual_get_21QMediaEncoderSettings14m_videoBitRate": ["int", "address"],
     "ritual_set_21QMediaEncoderSettings14m_videoBitRate": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QMediaEncoderSettings": ["address"]
   }
 }

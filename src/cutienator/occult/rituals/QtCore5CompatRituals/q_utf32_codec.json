@@ -24,6 +24,10 @@
     ],
     "ritual_get_11QUtf32Codec1e": ["int", "address"],
     "ritual_set_11QUtf32Codec1e": ["nothing", "address", "int"],
-    "ritual_own_ZNK11QUtf32Codec7aliasesEv": ["address", "address"]
+    "ritual_own_ZNK11QUtf32Codec7aliasesEv": ["address", "address"],
+    "ritual_own_ZNK11QUtf32Codec16convertToUnicodeEPKciPN20QStringConverterBase5StateE": [
+      "text", "address", "chars", "int", "address"
+    ],
+    "ritual_meta_type_QUtf32Codec": ["address"]
   }
 }

@@ -72,6 +72,7 @@
       "address", "address", "address"
     ],
     "ritual_get_10QJsonValue5value": ["address", "address"],
-    "ritual_set_10QJsonValue5value": ["nothing", "address", "address"]
+    "ritual_set_10QJsonValue5value": ["nothing", "address", "address"],
+    "ritual_meta_type_QJsonValue": ["address"]
   }
 }

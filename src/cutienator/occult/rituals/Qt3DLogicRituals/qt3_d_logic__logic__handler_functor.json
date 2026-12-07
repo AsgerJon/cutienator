@@ -35,6 +35,7 @@
     ],
     "ritual_own_ZNK9Qt3DLogic5Logic14HandlerFunctor6createEN8Qt3DCore7QNodeIdE": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DLogic_Logic_HandlerFunctor": ["address"]
   }
 }

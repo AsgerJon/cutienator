@@ -56,6 +56,9 @@
     "ritual_own_ZN14QWavefrontMesh14updateGeometryEP11QSGGeometryiiRK6QRectFS4_": [
       "address", "address", "address", "int", "int", "address", "address"
     ],
-    "ritual_own_ZNK14QWavefrontMesh3logEv": ["text", "address"]
+    "ritual_own_ZNK14QWavefrontMesh3logEv": ["text", "address"],
+    "ritual_own_ZN14QWavefrontMesh18validateAttributesERK5QListI10QByteArrayEPi": [
+      "bool", "address", "address", "address"
+    ]
   }
 }

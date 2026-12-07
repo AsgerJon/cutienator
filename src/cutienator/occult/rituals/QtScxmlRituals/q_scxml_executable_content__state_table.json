@@ -92,6 +92,7 @@
     ],
     "ritual_set_23QScxmlExecutableContent10StateTable9arraySize": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QScxmlExecutableContent_StateTable": ["address"]
   }
 }

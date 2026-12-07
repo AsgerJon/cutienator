@@ -19,6 +19,7 @@
     "ritual_get_9Qt3DInput20QKeyboardHandlerData5focus": ["bool", "address"],
     "ritual_set_9Qt3DInput20QKeyboardHandlerData5focus": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_Qt3DInput_QKeyboardHandlerData": ["address"]
   }
 }

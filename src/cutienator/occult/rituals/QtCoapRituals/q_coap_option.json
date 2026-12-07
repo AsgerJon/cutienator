@@ -35,6 +35,9 @@
     "ritual_list_at_QCoapOption": ["address", "address", "long long"],
     "ritual_list_drop_QCoapOption": ["nothing", "address"],
     "ritual_get_11QCoapOption5d_ptr": ["address", "address"],
-    "ritual_set_11QCoapOption5d_ptr": ["nothing", "address", "address"]
+    "ritual_set_11QCoapOption5d_ptr": ["nothing", "address", "address"],
+    "ritual_meta_type_QCoapOption": ["address"],
+    "ritual_list_meta_type_QCoapOption": ["address"],
+    "ritual_list_meta_sequence_QCoapOption": ["address"]
   }
 }

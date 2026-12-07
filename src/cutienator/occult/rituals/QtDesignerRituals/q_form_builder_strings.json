@@ -8,6 +8,7 @@
     "ritual_ZN19QFormBuilderStringsC1Ev": ["address"],
     "ritual_ZN19QFormBuilderStrings8instanceEv": ["address"],
     "ritual_ZN19QFormBuilderStringsD1Ev": ["nothing", "address"],
-    "ritual_ZN19QFormBuilderStringsC1ERKS_": ["address", "address"]
+    "ritual_ZN19QFormBuilderStringsC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QFormBuilderStrings": ["address"]
   }
 }

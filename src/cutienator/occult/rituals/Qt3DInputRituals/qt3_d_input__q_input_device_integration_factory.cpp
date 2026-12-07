@@ -33,3 +33,16 @@ Qt3DInput::QInputDeviceIntegrationFactory *ritual_ZN9Qt3DInput30QInputDeviceInte
     const Qt3DInput::QInputDeviceIntegrationFactory *other) {
   return new Qt3DInput::QInputDeviceIntegrationFactory(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of Qt3DInput::QInputDeviceIntegrationFactory, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_Qt3DInput_QInputDeviceIntegrationFactory() {
+  return new QMetaType(QMetaType::fromType<Qt3DInput::QInputDeviceIntegrationFactory>());
+}

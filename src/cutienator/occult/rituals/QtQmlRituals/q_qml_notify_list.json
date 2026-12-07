@@ -27,6 +27,7 @@
     ],
     "ritual_set_14QQmlNotifyList12notifiesSize": [
       "nothing", "address", "unsigned short"
-    ]
+    ],
+    "ritual_meta_type_QQmlNotifyList": ["address"]
   }
 }

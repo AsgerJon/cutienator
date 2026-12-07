@@ -87,6 +87,9 @@ class QMimeMagicRule(CuteMixin, metaclass=MetaCute):
   - Each name of Qt's QMimeMagicRule that has no cute function yet,
     'matchNumber', holds a function that raises 'NotImplementedError', and
     its docstring says why.
+  - Qt's QMimeMagicRule has static functions beside functions of the object
+    at 'type'. Through an object, as in C++, a call only a static function
+    takes is handed to it, through the class.
   """
 
   #  The enums Qt writes inside QMimeMagicRule, each a class in here as in
@@ -365,6 +368,15 @@ class QMimeMagicRule(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN14QMimeMagicRule4typeERK10QByteArray',
         CuteMixin._valueOf(type),
     ))
+
+  @overload(QByteArray)
+  def type(self, *args: object, **kwargs: object) -> Type:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QMimeMagicRule.type(...)', which
+    calls Qt's 'static Type QMimeMagicRule::type(const QByteArray &type)'.
+    """
+    return QMimeMagicRule.type(*args, **kwargs)
 
   def value(self) -> QByteArray:
     """

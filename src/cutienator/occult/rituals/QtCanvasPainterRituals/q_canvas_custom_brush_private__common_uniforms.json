@@ -83,6 +83,7 @@
     ],
     "ritual_set_25QCanvasCustomBrushPrivate14CommonUniforms7unused3": [
       "nothing", "address", "float"
-    ]
+    ],
+    "ritual_meta_type_QCanvasCustomBrushPrivate_CommonUniforms": ["address"]
   }
 }

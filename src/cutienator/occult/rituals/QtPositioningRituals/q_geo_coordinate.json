@@ -77,6 +77,12 @@
     "ritual_list_at_QList_QGeoCoordinate": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QList_QGeoCoordinate": ["nothing", "address"]
+    "ritual_list_drop_QList_QGeoCoordinate": ["nothing", "address"],
+    "ritual_meta_type_QGeoCoordinate": ["address"],
+    "ritual_method_list_QGeoCoordinate": ["address"],
+    "ritual_list_meta_type_QGeoCoordinate": ["address"],
+    "ritual_list_meta_sequence_QGeoCoordinate": ["address"],
+    "ritual_list_meta_type_QList_QGeoCoordinate": ["address"],
+    "ritual_list_meta_sequence_QList_QGeoCoordinate": ["address"]
   }
 }

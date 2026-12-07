@@ -8,6 +8,7 @@
     "ritual_ZN22QQuick3DXrActionMapper10HapticDataC1Ev": ["address"],
     "ritual_ZN22QQuick3DXrActionMapper10HapticDataD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuick3DXrActionMapper_HapticData": ["address"]
   }
 }

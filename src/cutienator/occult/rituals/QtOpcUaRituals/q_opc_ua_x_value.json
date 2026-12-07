@@ -14,6 +14,7 @@
     "ritual_ZNK12QOpcUaXValue1xEv": ["double", "address"],
     "ritual_ZN12QOpcUaXValue4setXEd": ["nothing", "address", "double"],
     "ritual_ZNK12QOpcUaXValue5valueEv": ["float", "address"],
-    "ritual_ZN12QOpcUaXValue8setValueEf": ["nothing", "address", "float"]
+    "ritual_ZN12QOpcUaXValue8setValueEf": ["nothing", "address", "float"],
+    "ritual_meta_type_QOpcUaXValue": ["address"]
   }
 }

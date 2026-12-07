@@ -24,6 +24,7 @@
     "ritual_ZN3QV412CompiledData14TemplateObjectC1Ev": ["address"],
     "ritual_ZN3QV412CompiledData14TemplateObjectC1ERKS1_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_CompiledData_TemplateObject": ["address"]
   }
 }

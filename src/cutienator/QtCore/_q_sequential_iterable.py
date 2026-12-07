@@ -19,6 +19,8 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never
+
   from . import QMetaSequence, QMetaType, QVariant
   from . import QSequentialConstIterator, QSequentialIterator
 else:
@@ -113,79 +115,6 @@ class QSequentialIterable(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def begin(self) -> QSequentialConstIterator:
-    """
-    Calls Qt's 'const_iterator QSequentialIterable::begin() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsequentialiterable.html#begin
-
-    Returns
-    -------
-
-    QSequentialConstIterator
-      A new cute QSequentialConstIterator around the copy Qt gave back.
-      Python owns it.
-    """
-    #  const_iterator QSequentialIterable::begin() const
-    address = self.uglySide.call('ritual_ZNK19QSequentialIterable5beginEv')
-    return self._ownConstIterator(address)
-
-  def end(self) -> QSequentialConstIterator:
-    """
-    Calls Qt's 'const_iterator QSequentialIterable::end() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsequentialiterable.html#end
-
-    Returns
-    -------
-
-    QSequentialConstIterator
-      A new cute QSequentialConstIterator around the copy Qt gave back.
-      Python owns it.
-    """
-    #  const_iterator QSequentialIterable::end() const
-    address = self.uglySide.call('ritual_ZNK19QSequentialIterable3endEv')
-    return self._ownConstIterator(address)
-
-  def constBegin(self) -> QSequentialConstIterator:
-    """
-    Calls Qt's 'const_iterator QSequentialIterable::constBegin() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qsequentialiterable.html#constBegin
-
-    Returns
-    -------
-
-    QSequentialConstIterator
-      A new cute QSequentialConstIterator around the copy Qt gave back.
-      Python owns it.
-    """
-    #  const_iterator QSequentialIterable::constBegin() const
-    address = self.uglySide.call(
-        'ritual_ZNK19QSequentialIterable10constBeginEv',
-    )
-    return self._ownConstIterator(address)
-
-  def constEnd(self) -> QSequentialConstIterator:
-    """
-    Calls Qt's 'const_iterator QSequentialIterable::constEnd() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsequentialiterable.html#constEnd
-
-    Returns
-    -------
-
-    QSequentialConstIterator
-      A new cute QSequentialConstIterator around the copy Qt gave back.
-      Python owns it.
-    """
-    #  const_iterator QSequentialIterable::constEnd() const
-    address = self.uglySide.call(
-        'ritual_ZNK19QSequentialIterable8constEndEv',
-    )
-    return self._ownConstIterator(address)
-
   @overload(int)
   def at(self, idx: int) -> QVariant:
     """
@@ -242,18 +171,6 @@ class QSequentialIterable(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK19QSequentialIterable22canRandomAccessIterateEv',
     )
 
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
   @staticmethod
   def _ownConstIterator(address: int) -> QSequentialConstIterator:
     """
@@ -284,6 +201,18 @@ class QSequentialIterable(CuteMixin, metaclass=MetaCute):
     iterator.uglySide.setDeleteRitual(
         'ritual_drop_QSequentialIterable__QSequentialIterable_iterator')
     return iterator
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -367,46 +296,6 @@ class QSequentialIterable(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def mutableBegin(self) -> QSequentialIterator:
-    """
-    Calls Qt's 'iterator QSequentialIterable::mutableBegin()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qsequentialiterable.html#mutableBegin
-
-    Returns
-    -------
-
-    QSequentialIterator
-      A new cute QSequentialIterator around the copy Qt gave back. Python
-      owns it.
-    """
-    #  iterator QSequentialIterable::mutableBegin()
-    address = self.uglySide.call(
-        'ritual_ZN19QSequentialIterable12mutableBeginEv',
-    )
-    return self._ownIterator(address)
-
-  def mutableEnd(self) -> QSequentialIterator:
-    """
-    Calls Qt's 'iterator QSequentialIterable::mutableEnd()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qsequentialiterable.html#mutableEnd
-
-    Returns
-    -------
-
-    QSequentialIterator
-      A new cute QSequentialIterator around the copy Qt gave back. Python
-      owns it.
-    """
-    #  iterator QSequentialIterable::mutableEnd()
-    address = self.uglySide.call(
-        'ritual_ZN19QSequentialIterable10mutableEndEv',
-    )
-    return self._ownIterator(address)
-
   @overload(int, QVariant)
   def set(self, idx: int, value: QVariant) -> None:
     """
@@ -483,3 +372,140 @@ class QSequentialIterable(CuteMixin, metaclass=MetaCute):
         'ritual_ZN19QSequentialIterable11removeValueENS_8PositionE',
         position.value,
     )
+
+  def begin(self) -> QSequentialConstIterator:
+    """
+    Calls Qt's 'const_iterator QSequentialIterable::begin() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsequentialiterable.html#begin
+
+    Returns
+    -------
+
+    QSequentialConstIterator
+      A new cute QSequentialConstIterator around the copy Qt gave back.
+      Python owns it.
+    """
+    #  const_iterator QSequentialIterable::begin() const
+    address = self.uglySide.call('ritual_ZNK19QSequentialIterable5beginEv')
+    iterator = self._ownConstIterator(address)
+    #  Qt's iterator reads its iterable as long as it lives, its
+    #  removal included; see 'CuteMixin._standOn'.
+    iterator._standOn(self)
+    return iterator
+
+  def constBegin(self) -> QSequentialConstIterator:
+    """
+    Calls Qt's 'const_iterator QSequentialIterable::constBegin() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsequentialiterable.html#constBegin
+
+    Returns
+    -------
+
+    QSequentialConstIterator
+      A new cute QSequentialConstIterator around the copy Qt gave back.
+      Python owns it.
+    """
+    #  const_iterator QSequentialIterable::constBegin() const
+    address = self.uglySide.call(
+        'ritual_ZNK19QSequentialIterable10constBeginEv',
+    )
+    iterator = self._ownConstIterator(address)
+    #  Qt's iterator reads its iterable as long as it lives, its
+    #  removal included; see 'CuteMixin._standOn'.
+    iterator._standOn(self)
+    return iterator
+
+  def constEnd(self) -> QSequentialConstIterator:
+    """
+    Calls Qt's 'const_iterator QSequentialIterable::constEnd() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsequentialiterable.html#constEnd
+
+    Returns
+    -------
+
+    QSequentialConstIterator
+      A new cute QSequentialConstIterator around the copy Qt gave back.
+      Python owns it.
+    """
+    #  const_iterator QSequentialIterable::constEnd() const
+    address = self.uglySide.call(
+        'ritual_ZNK19QSequentialIterable8constEndEv',
+    )
+    iterator = self._ownConstIterator(address)
+    #  Qt's iterator reads its iterable as long as it lives, its
+    #  removal included; see 'CuteMixin._standOn'.
+    iterator._standOn(self)
+    return iterator
+
+  def end(self) -> QSequentialConstIterator:
+    """
+    Calls Qt's 'const_iterator QSequentialIterable::end() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qsequentialiterable.html#end
+
+    Returns
+    -------
+
+    QSequentialConstIterator
+      A new cute QSequentialConstIterator around the copy Qt gave back.
+      Python owns it.
+    """
+    #  const_iterator QSequentialIterable::end() const
+    address = self.uglySide.call('ritual_ZNK19QSequentialIterable3endEv')
+    iterator = self._ownConstIterator(address)
+    #  Qt's iterator reads its iterable as long as it lives, its
+    #  removal included; see 'CuteMixin._standOn'.
+    iterator._standOn(self)
+    return iterator
+
+  def mutableBegin(self) -> QSequentialIterator:
+    """
+    Calls Qt's 'iterator QSequentialIterable::mutableBegin()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsequentialiterable.html#mutableBegin
+
+    Returns
+    -------
+
+    QSequentialIterator
+      A new cute QSequentialIterator around the copy Qt gave back. Python
+      owns it.
+    """
+    #  iterator QSequentialIterable::mutableBegin()
+    address = self.uglySide.call(
+        'ritual_ZN19QSequentialIterable12mutableBeginEv',
+    )
+    iterator = self._ownIterator(address)
+    #  Qt's iterator reads its iterable as long as it lives, its
+    #  removal included; see 'CuteMixin._standOn'.
+    iterator._standOn(self)
+    return iterator
+
+  def mutableEnd(self) -> QSequentialIterator:
+    """
+    Calls Qt's 'iterator QSequentialIterable::mutableEnd()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qsequentialiterable.html#mutableEnd
+
+    Returns
+    -------
+
+    QSequentialIterator
+      A new cute QSequentialIterator around the copy Qt gave back. Python
+      owns it.
+    """
+    #  iterator QSequentialIterable::mutableEnd()
+    address = self.uglySide.call(
+        'ritual_ZN19QSequentialIterable10mutableEndEv',
+    )
+    iterator = self._ownIterator(address)
+    #  Qt's iterator reads its iterable as long as it lives, its
+    #  removal included; see 'CuteMixin._standOn'.
+    iterator._standOn(self)
+    return iterator

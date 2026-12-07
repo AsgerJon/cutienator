@@ -23,6 +23,7 @@
     ],
     "ritual_set_15QQmlTypePrivate21QQmlSingletonTypeData13extMetaObject": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlTypePrivate_QQmlSingletonTypeData": ["address"]
   }
 }

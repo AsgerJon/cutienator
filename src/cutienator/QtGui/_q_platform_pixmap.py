@@ -85,6 +85,12 @@ class QPlatformPixmap(QSharedData):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QPlatformPixmap.
+  - A class of a program built on QPlatformPixmap writes a function of
+    '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   #  The enums Qt writes inside QPlatformPixmap, each a class in here as in
@@ -164,21 +170,6 @@ class QPlatformPixmap(QSharedData):
   __take_ritual__ = 'ritual_take_QPlatformPixmap'
 
   #  The functions Qt calls itself that QPlatformPixmap is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'fromFile': (
-          'bool QPlatformPixmap::fromFile(const QString &, const char *, '
-          'Qt::ImageConversionFlags)',
-      ),
-      'fromData': (
-          'bool QPlatformPixmap::fromData(const uchar *, uint, const char '
-          '*, Qt::ImageConversionFlags)',
-      ),
-  }
-
-  #  The functions Qt calls itself that QPlatformPixmap is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
@@ -220,6 +211,27 @@ class QPlatformPixmap(QSharedData):
            ('nothing', 'nothing', ''),
            (
                ('address', 'address', 'QtGui:QImageReader'),
+               ('int', 'flags', 'QtCore:Qt.ImageConversionFlag'),
+           )),
+      ),
+      'fromFile': (
+          ('_ZN15QPlatformPixmap8fromFileERK7QStringPKc6QFlagsIN2Qt19ImageC'
+           'onversionFlagEE',
+           ('bool', 'number', ''),
+           (
+               ('address', 'text', ''),
+               ('address', 'chars', ''),
+               ('int', 'flags', 'QtCore:Qt.ImageConversionFlag'),
+           )),
+      ),
+      'fromData': (
+          ('_ZN15QPlatformPixmap8fromDataEPKhjPKc6QFlagsIN2Qt19ImageConvers'
+           'ionFlagEE',
+           ('bool', 'number', ''),
+           (
+               ('address', 'bytes', '1'),
+               ('unsigned int', 'number', ''),
+               ('address', 'chars', ''),
                ('int', 'flags', 'QtCore:Qt.ImageConversionFlag'),
            )),
       ),
@@ -1084,10 +1096,15 @@ class QPlatformPixmap(QSharedData):
     """
     #  bool QPlatformPixmap::fromFile(const QString &filename, const char
     #      *format, Qt::ImageConversionFlags flags)
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZN15QPlatformPixmap8fromFileERK7QStringPKc6QFlagsIN2Qt19Ima'
-        'geConversionFlagEE',
-        filename, self._bytesOf(format), flags.value,
+        'geConversionFlagEE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN15QPlatformPixmap8fromFileERK7QStringPKc6QFlagsIN2Q'
+          't19ImageConversionFlagEE')
+    return self.uglySide.call(
+        ritual, filename, self._bytesOf(format), flags.value,
     )
 
   @overload(object, int, str, Qt.ImageConversionFlags)
@@ -1127,10 +1144,15 @@ class QPlatformPixmap(QSharedData):
     #  bool QPlatformPixmap::fromData(const uchar *buffer, uint len, const
     #      char *format, Qt::ImageConversionFlags flags)
     buffer = self._memoryOf(buffer, ctypes.c_ubyte, False)
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZN15QPlatformPixmap8fromDataEPKhjPKc6QFlagsIN2Qt19ImageConv'
-        'ersionFlagEE',
-        buffer[0], len, self._bytesOf(format), flags.value,
+        'ersionFlagEE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN15QPlatformPixmap8fromDataEPKhjPKc6QFlagsIN2Qt19Ima'
+          'geConversionFlagEE')
+    return self.uglySide.call(
+        ritual, buffer[0], len, self._bytesOf(format), flags.value,
     )
 
   @overload(THIS, QRect)

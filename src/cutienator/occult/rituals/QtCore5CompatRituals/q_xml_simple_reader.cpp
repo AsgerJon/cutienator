@@ -7,309 +7,341 @@
 //  A QXmlSimpleReader that Python can take functions over in. Every QXmlSimpleReader
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
-typedef void (*CuteQXmlSimpleReaderCall0)(const void *, const QString *, bool, int *);
-typedef bool (*CuteQXmlSimpleReaderCall1)(const void *, const QString *, int *);
-typedef void (*CuteQXmlSimpleReaderCall2)(const void *, const QString *, void *, int *);
-typedef bool (*CuteQXmlSimpleReaderCall3)(const void *, const QString *, int *);
-typedef void (*CuteQXmlSimpleReaderCall4)(const void *, QXmlEntityResolver *, int *);
-typedef void * (*CuteQXmlSimpleReaderCall5)(const void *, int *);
-typedef void (*CuteQXmlSimpleReaderCall6)(const void *, QXmlDTDHandler *, int *);
+typedef bool (*CuteQXmlSimpleReaderCall0)(const void *, const QString *, bool *, int *);
+typedef void (*CuteQXmlSimpleReaderCall1)(const void *, const QString *, bool, int *);
+typedef bool (*CuteQXmlSimpleReaderCall2)(const void *, const QString *, int *);
+typedef void * (*CuteQXmlSimpleReaderCall3)(const void *, const QString *, bool *, int *);
+typedef void (*CuteQXmlSimpleReaderCall4)(const void *, const QString *, void *, int *);
+typedef bool (*CuteQXmlSimpleReaderCall5)(const void *, const QString *, int *);
+typedef void (*CuteQXmlSimpleReaderCall6)(const void *, QXmlEntityResolver *, int *);
 typedef void * (*CuteQXmlSimpleReaderCall7)(const void *, int *);
-typedef void (*CuteQXmlSimpleReaderCall8)(const void *, QXmlContentHandler *, int *);
+typedef void (*CuteQXmlSimpleReaderCall8)(const void *, QXmlDTDHandler *, int *);
 typedef void * (*CuteQXmlSimpleReaderCall9)(const void *, int *);
-typedef void (*CuteQXmlSimpleReaderCall10)(const void *, QXmlErrorHandler *, int *);
+typedef void (*CuteQXmlSimpleReaderCall10)(const void *, QXmlContentHandler *, int *);
 typedef void * (*CuteQXmlSimpleReaderCall11)(const void *, int *);
-typedef void (*CuteQXmlSimpleReaderCall12)(const void *, QXmlLexicalHandler *, int *);
+typedef void (*CuteQXmlSimpleReaderCall12)(const void *, QXmlErrorHandler *, int *);
 typedef void * (*CuteQXmlSimpleReaderCall13)(const void *, int *);
-typedef void (*CuteQXmlSimpleReaderCall14)(const void *, QXmlDeclHandler *, int *);
+typedef void (*CuteQXmlSimpleReaderCall14)(const void *, QXmlLexicalHandler *, int *);
 typedef void * (*CuteQXmlSimpleReaderCall15)(const void *, int *);
-typedef bool (*CuteQXmlSimpleReaderCall16)(const void *, const QXmlInputSource *, int *);
-typedef bool (*CuteQXmlSimpleReaderCall17)(const void *, const QXmlInputSource *, int *);
-typedef bool (*CuteQXmlSimpleReaderCall18)(const void *, const QXmlInputSource *, bool, int *);
-typedef bool (*CuteQXmlSimpleReaderCall19)(const void *, int *);
+typedef void (*CuteQXmlSimpleReaderCall16)(const void *, QXmlDeclHandler *, int *);
+typedef void * (*CuteQXmlSimpleReaderCall17)(const void *, int *);
+typedef bool (*CuteQXmlSimpleReaderCall18)(const void *, const QXmlInputSource *, int *);
+typedef bool (*CuteQXmlSimpleReaderCall19)(const void *, const QXmlInputSource *, int *);
+typedef bool (*CuteQXmlSimpleReaderCall20)(const void *, const QXmlInputSource *, bool, int *);
+typedef bool (*CuteQXmlSimpleReaderCall21)(const void *, int *);
 class CuteQXmlSimpleReader : public QXmlSimpleReader {
 public:
   using QXmlSimpleReader::QXmlSimpleReader;
-  void *taken[20] = {};
+  void *taken[22] = {};
 
   bool take(const char *key, void *call) {
-    if (!std::strcmp(key, "_ZN10QXmlReader10setFeatureERK7QStringb")) {
+    if (!std::strcmp(key, "_ZNK10QXmlReader7featureERK7QStringPb")) {
       taken[0] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK10QXmlReader10hasFeatureERK7QString")) {
+    if (!std::strcmp(key, "_ZN10QXmlReader10setFeatureERK7QStringb")) {
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10QXmlReader11setPropertyERK7QStringPv")) {
+    if (!std::strcmp(key, "_ZNK10QXmlReader10hasFeatureERK7QString")) {
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK10QXmlReader11hasPropertyERK7QString")) {
+    if (!std::strcmp(key, "_ZNK10QXmlReader8propertyERK7QStringPb")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10QXmlReader17setEntityResolverEP18QXmlEntityResolver")) {
+    if (!std::strcmp(key, "_ZN10QXmlReader11setPropertyERK7QStringPv")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK10QXmlReader14entityResolverEv")) {
+    if (!std::strcmp(key, "_ZNK10QXmlReader11hasPropertyERK7QString")) {
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10QXmlReader13setDTDHandlerEP14QXmlDTDHandler")) {
+    if (!std::strcmp(key, "_ZN10QXmlReader17setEntityResolverEP18QXmlEntityResolver")) {
       taken[6] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK10QXmlReader10DTDHandlerEv")) {
+    if (!std::strcmp(key, "_ZNK10QXmlReader14entityResolverEv")) {
       taken[7] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10QXmlReader17setContentHandlerEP18QXmlContentHandler")) {
+    if (!std::strcmp(key, "_ZN10QXmlReader13setDTDHandlerEP14QXmlDTDHandler")) {
       taken[8] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK10QXmlReader14contentHandlerEv")) {
+    if (!std::strcmp(key, "_ZNK10QXmlReader10DTDHandlerEv")) {
       taken[9] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10QXmlReader15setErrorHandlerEP16QXmlErrorHandler")) {
+    if (!std::strcmp(key, "_ZN10QXmlReader17setContentHandlerEP18QXmlContentHandler")) {
       taken[10] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK10QXmlReader12errorHandlerEv")) {
+    if (!std::strcmp(key, "_ZNK10QXmlReader14contentHandlerEv")) {
       taken[11] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10QXmlReader17setLexicalHandlerEP18QXmlLexicalHandler")) {
+    if (!std::strcmp(key, "_ZN10QXmlReader15setErrorHandlerEP16QXmlErrorHandler")) {
       taken[12] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK10QXmlReader14lexicalHandlerEv")) {
+    if (!std::strcmp(key, "_ZNK10QXmlReader12errorHandlerEv")) {
       taken[13] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10QXmlReader14setDeclHandlerEP15QXmlDeclHandler")) {
+    if (!std::strcmp(key, "_ZN10QXmlReader17setLexicalHandlerEP18QXmlLexicalHandler")) {
       taken[14] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK10QXmlReader11declHandlerEv")) {
+    if (!std::strcmp(key, "_ZNK10QXmlReader14lexicalHandlerEv")) {
       taken[15] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10QXmlReader5parseERK15QXmlInputSource")) {
+    if (!std::strcmp(key, "_ZN10QXmlReader14setDeclHandlerEP15QXmlDeclHandler")) {
       taken[16] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10QXmlReader5parseEPK15QXmlInputSource")) {
+    if (!std::strcmp(key, "_ZNK10QXmlReader11declHandlerEv")) {
       taken[17] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QXmlSimpleReader5parseEPK15QXmlInputSourceb")) {
+    if (!std::strcmp(key, "_ZN10QXmlReader5parseERK15QXmlInputSource")) {
       taken[18] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QXmlSimpleReader13parseContinueEv")) {
+    if (!std::strcmp(key, "_ZN10QXmlReader5parseEPK15QXmlInputSource")) {
       taken[19] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN16QXmlSimpleReader5parseEPK15QXmlInputSourceb")) {
+      taken[20] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN16QXmlSimpleReader13parseContinueEv")) {
+      taken[21] = call;
       return true;
     }
     return false;
   }
 
+  //  bool QXmlSimpleReader::feature(const QString &name, bool *ok) const
+  bool feature(const QString &name, bool *ok) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQXmlSimpleReaderCall0 cuteCall = reinterpret_cast<CuteQXmlSimpleReaderCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, &name, ok, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QXmlSimpleReader::feature(name, ok);
+  }
+
   //  void QXmlSimpleReader::setFeature(const QString &name, bool value)
   void setFeature(const QString &name, bool value) override {
-    if (taken[0]) {
-      int handled = 0;
-      CuteQXmlSimpleReaderCall0 call = reinterpret_cast<CuteQXmlSimpleReaderCall0>(taken[0]);
-      call(this, &name, value, &handled);
-      if (handled) return;
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQXmlSimpleReaderCall1 cuteCall = reinterpret_cast<CuteQXmlSimpleReaderCall1>(taken[1]);
+      cuteCall(this, &name, value, &cuteHandled);
+      if (cuteHandled) return;
     }
     QXmlSimpleReader::setFeature(name, value);
   }
 
   //  bool QXmlSimpleReader::hasFeature(const QString &name) const
   bool hasFeature(const QString &name) const override {
-    if (taken[1]) {
-      int handled = 0;
-      CuteQXmlSimpleReaderCall1 call = reinterpret_cast<CuteQXmlSimpleReaderCall1>(taken[1]);
-      bool given = call(this, &name, &handled);
-      if (handled) return given;
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQXmlSimpleReaderCall2 cuteCall = reinterpret_cast<CuteQXmlSimpleReaderCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, &name, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QXmlSimpleReader::hasFeature(name);
   }
 
+  //  void *QXmlSimpleReader::property(const QString &name, bool *ok) const
+  void *property(const QString &name, bool *ok) const override {
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQXmlSimpleReaderCall3 cuteCall = reinterpret_cast<CuteQXmlSimpleReaderCall3>(taken[3]);
+      void * cuteGiven = cuteCall(this, &name, ok, &cuteHandled);
+      if (cuteHandled) return static_cast<void *>(cuteGiven);
+    }
+    return QXmlSimpleReader::property(name, ok);
+  }
+
   //  void QXmlSimpleReader::setProperty(const QString &name, void *value)
   void setProperty(const QString &name, void *value) override {
-    if (taken[2]) {
-      int handled = 0;
-      CuteQXmlSimpleReaderCall2 call = reinterpret_cast<CuteQXmlSimpleReaderCall2>(taken[2]);
-      call(this, &name, value, &handled);
-      if (handled) return;
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQXmlSimpleReaderCall4 cuteCall = reinterpret_cast<CuteQXmlSimpleReaderCall4>(taken[4]);
+      cuteCall(this, &name, value, &cuteHandled);
+      if (cuteHandled) return;
     }
     QXmlSimpleReader::setProperty(name, value);
   }
 
   //  bool QXmlSimpleReader::hasProperty(const QString &name) const
   bool hasProperty(const QString &name) const override {
-    if (taken[3]) {
-      int handled = 0;
-      CuteQXmlSimpleReaderCall3 call = reinterpret_cast<CuteQXmlSimpleReaderCall3>(taken[3]);
-      bool given = call(this, &name, &handled);
-      if (handled) return given;
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQXmlSimpleReaderCall5 cuteCall = reinterpret_cast<CuteQXmlSimpleReaderCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, &name, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QXmlSimpleReader::hasProperty(name);
   }
 
   //  void QXmlSimpleReader::setEntityResolver(QXmlEntityResolver *handler)
   void setEntityResolver(QXmlEntityResolver *handler) override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQXmlSimpleReaderCall4 call = reinterpret_cast<CuteQXmlSimpleReaderCall4>(taken[4]);
-      call(this, handler, &handled);
-      if (handled) return;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQXmlSimpleReaderCall6 cuteCall = reinterpret_cast<CuteQXmlSimpleReaderCall6>(taken[6]);
+      cuteCall(this, handler, &cuteHandled);
+      if (cuteHandled) return;
     }
     QXmlSimpleReader::setEntityResolver(handler);
   }
 
   //  QXmlEntityResolver *QXmlSimpleReader::entityResolver() const
   QXmlEntityResolver *entityResolver() const override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQXmlSimpleReaderCall5 call = reinterpret_cast<CuteQXmlSimpleReaderCall5>(taken[5]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QXmlEntityResolver *>(given);
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQXmlSimpleReaderCall7 cuteCall = reinterpret_cast<CuteQXmlSimpleReaderCall7>(taken[7]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QXmlEntityResolver *>(cuteGiven);
     }
     return QXmlSimpleReader::entityResolver();
   }
 
   //  void QXmlSimpleReader::setDTDHandler(QXmlDTDHandler *handler)
   void setDTDHandler(QXmlDTDHandler *handler) override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQXmlSimpleReaderCall6 call = reinterpret_cast<CuteQXmlSimpleReaderCall6>(taken[6]);
-      call(this, handler, &handled);
-      if (handled) return;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQXmlSimpleReaderCall8 cuteCall = reinterpret_cast<CuteQXmlSimpleReaderCall8>(taken[8]);
+      cuteCall(this, handler, &cuteHandled);
+      if (cuteHandled) return;
     }
     QXmlSimpleReader::setDTDHandler(handler);
   }
 
   //  QXmlDTDHandler *QXmlSimpleReader::DTDHandler() const
   QXmlDTDHandler *DTDHandler() const override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQXmlSimpleReaderCall7 call = reinterpret_cast<CuteQXmlSimpleReaderCall7>(taken[7]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QXmlDTDHandler *>(given);
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQXmlSimpleReaderCall9 cuteCall = reinterpret_cast<CuteQXmlSimpleReaderCall9>(taken[9]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QXmlDTDHandler *>(cuteGiven);
     }
     return QXmlSimpleReader::DTDHandler();
   }
 
   //  void QXmlSimpleReader::setContentHandler(QXmlContentHandler *handler)
   void setContentHandler(QXmlContentHandler *handler) override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQXmlSimpleReaderCall8 call = reinterpret_cast<CuteQXmlSimpleReaderCall8>(taken[8]);
-      call(this, handler, &handled);
-      if (handled) return;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQXmlSimpleReaderCall10 cuteCall = reinterpret_cast<CuteQXmlSimpleReaderCall10>(taken[10]);
+      cuteCall(this, handler, &cuteHandled);
+      if (cuteHandled) return;
     }
     QXmlSimpleReader::setContentHandler(handler);
   }
 
   //  QXmlContentHandler *QXmlSimpleReader::contentHandler() const
   QXmlContentHandler *contentHandler() const override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQXmlSimpleReaderCall9 call = reinterpret_cast<CuteQXmlSimpleReaderCall9>(taken[9]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QXmlContentHandler *>(given);
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQXmlSimpleReaderCall11 cuteCall = reinterpret_cast<CuteQXmlSimpleReaderCall11>(taken[11]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QXmlContentHandler *>(cuteGiven);
     }
     return QXmlSimpleReader::contentHandler();
   }
 
   //  void QXmlSimpleReader::setErrorHandler(QXmlErrorHandler *handler)
   void setErrorHandler(QXmlErrorHandler *handler) override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQXmlSimpleReaderCall10 call = reinterpret_cast<CuteQXmlSimpleReaderCall10>(taken[10]);
-      call(this, handler, &handled);
-      if (handled) return;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQXmlSimpleReaderCall12 cuteCall = reinterpret_cast<CuteQXmlSimpleReaderCall12>(taken[12]);
+      cuteCall(this, handler, &cuteHandled);
+      if (cuteHandled) return;
     }
     QXmlSimpleReader::setErrorHandler(handler);
   }
 
   //  QXmlErrorHandler *QXmlSimpleReader::errorHandler() const
   QXmlErrorHandler *errorHandler() const override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteQXmlSimpleReaderCall11 call = reinterpret_cast<CuteQXmlSimpleReaderCall11>(taken[11]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QXmlErrorHandler *>(given);
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQXmlSimpleReaderCall13 cuteCall = reinterpret_cast<CuteQXmlSimpleReaderCall13>(taken[13]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QXmlErrorHandler *>(cuteGiven);
     }
     return QXmlSimpleReader::errorHandler();
   }
 
   //  void QXmlSimpleReader::setLexicalHandler(QXmlLexicalHandler *handler)
   void setLexicalHandler(QXmlLexicalHandler *handler) override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQXmlSimpleReaderCall12 call = reinterpret_cast<CuteQXmlSimpleReaderCall12>(taken[12]);
-      call(this, handler, &handled);
-      if (handled) return;
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQXmlSimpleReaderCall14 cuteCall = reinterpret_cast<CuteQXmlSimpleReaderCall14>(taken[14]);
+      cuteCall(this, handler, &cuteHandled);
+      if (cuteHandled) return;
     }
     QXmlSimpleReader::setLexicalHandler(handler);
   }
 
   //  QXmlLexicalHandler *QXmlSimpleReader::lexicalHandler() const
   QXmlLexicalHandler *lexicalHandler() const override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteQXmlSimpleReaderCall13 call = reinterpret_cast<CuteQXmlSimpleReaderCall13>(taken[13]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QXmlLexicalHandler *>(given);
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteQXmlSimpleReaderCall15 cuteCall = reinterpret_cast<CuteQXmlSimpleReaderCall15>(taken[15]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QXmlLexicalHandler *>(cuteGiven);
     }
     return QXmlSimpleReader::lexicalHandler();
   }
 
   //  void QXmlSimpleReader::setDeclHandler(QXmlDeclHandler *handler)
   void setDeclHandler(QXmlDeclHandler *handler) override {
-    if (taken[14]) {
-      int handled = 0;
-      CuteQXmlSimpleReaderCall14 call = reinterpret_cast<CuteQXmlSimpleReaderCall14>(taken[14]);
-      call(this, handler, &handled);
-      if (handled) return;
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQXmlSimpleReaderCall16 cuteCall = reinterpret_cast<CuteQXmlSimpleReaderCall16>(taken[16]);
+      cuteCall(this, handler, &cuteHandled);
+      if (cuteHandled) return;
     }
     QXmlSimpleReader::setDeclHandler(handler);
   }
 
   //  QXmlDeclHandler *QXmlSimpleReader::declHandler() const
   QXmlDeclHandler *declHandler() const override {
-    if (taken[15]) {
-      int handled = 0;
-      CuteQXmlSimpleReaderCall15 call = reinterpret_cast<CuteQXmlSimpleReaderCall15>(taken[15]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QXmlDeclHandler *>(given);
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteQXmlSimpleReaderCall17 cuteCall = reinterpret_cast<CuteQXmlSimpleReaderCall17>(taken[17]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QXmlDeclHandler *>(cuteGiven);
     }
     return QXmlSimpleReader::declHandler();
   }
 
   //  bool QXmlSimpleReader::parse(const QXmlInputSource &input)
   bool parse(const QXmlInputSource &input) override {
-    if (taken[16]) {
-      int handled = 0;
-      CuteQXmlSimpleReaderCall16 call = reinterpret_cast<CuteQXmlSimpleReaderCall16>(taken[16]);
-      bool given = call(this, &input, &handled);
-      if (handled) return given;
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteQXmlSimpleReaderCall18 cuteCall = reinterpret_cast<CuteQXmlSimpleReaderCall18>(taken[18]);
+      bool cuteGiven = cuteCall(this, &input, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QXmlSimpleReader::parse(input);
   }
 
   //  bool QXmlSimpleReader::parse(const QXmlInputSource *input)
   bool parse(const QXmlInputSource *input) override {
-    if (taken[17]) {
-      int handled = 0;
-      CuteQXmlSimpleReaderCall17 call = reinterpret_cast<CuteQXmlSimpleReaderCall17>(taken[17]);
-      bool given = call(this, input, &handled);
-      if (handled) return given;
+    if (taken[19]) {
+      int cuteHandled = 0;
+      CuteQXmlSimpleReaderCall19 cuteCall = reinterpret_cast<CuteQXmlSimpleReaderCall19>(taken[19]);
+      bool cuteGiven = cuteCall(this, input, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QXmlSimpleReader::parse(input);
   }
@@ -317,22 +349,22 @@ public:
   //  bool QXmlSimpleReader::parse(const QXmlInputSource *input, bool
   //      incremental)
   bool parse(const QXmlInputSource *input, bool incremental) override {
-    if (taken[18]) {
-      int handled = 0;
-      CuteQXmlSimpleReaderCall18 call = reinterpret_cast<CuteQXmlSimpleReaderCall18>(taken[18]);
-      bool given = call(this, input, incremental, &handled);
-      if (handled) return given;
+    if (taken[20]) {
+      int cuteHandled = 0;
+      CuteQXmlSimpleReaderCall20 cuteCall = reinterpret_cast<CuteQXmlSimpleReaderCall20>(taken[20]);
+      bool cuteGiven = cuteCall(this, input, incremental, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QXmlSimpleReader::parse(input, incremental);
   }
 
   //  bool QXmlSimpleReader::parseContinue()
   bool parseContinue() override {
-    if (taken[19]) {
-      int handled = 0;
-      CuteQXmlSimpleReaderCall19 call = reinterpret_cast<CuteQXmlSimpleReaderCall19>(taken[19]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[21]) {
+      int cuteHandled = 0;
+      CuteQXmlSimpleReaderCall21 cuteCall = reinterpret_cast<CuteQXmlSimpleReaderCall21>(taken[21]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QXmlSimpleReader::parseContinue();
   }
@@ -703,4 +735,34 @@ extern "C" Q_DECL_EXPORT
 bool ritual_own_ZN16QXmlSimpleReader13parseContinueEv(
     QXmlSimpleReader *self) {
   return self->QXmlSimpleReader::parseContinue();
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  bool QXmlSimpleReader::feature(const QString &name, bool *ok) const
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZNK16QXmlSimpleReader7featureERK7QStringPb(
+    const QXmlSimpleReader *self,
+    const QString *name,
+    bool *ok) {
+  return self->QXmlSimpleReader::feature(*name, ok);
+}
+
+//  void *QXmlSimpleReader::property(const QString &name, bool *ok) const
+extern "C" Q_DECL_EXPORT
+void *ritual_own_ZNK16QXmlSimpleReader8propertyERK7QStringPb(
+    const QXmlSimpleReader *self,
+    const QString *name,
+    bool *ok) {
+  return self->QXmlSimpleReader::property(*name, ok);
+}
+
+//  the QMetaType of QXmlSimpleReader, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QXmlSimpleReader() {
+  return new QMetaType(QMetaType::fromType<QXmlSimpleReader>());
 }

@@ -26,6 +26,7 @@
     ],
     "ritual_ZN18QWidgetLineControl13MaskInputDataD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QWidgetLineControl_MaskInputData": ["address"]
   }
 }

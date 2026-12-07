@@ -26,6 +26,7 @@
     "ritual_get_16QDateTimePrivate9ZoneState5valid": ["bool", "address"],
     "ritual_set_16QDateTimePrivate9ZoneState5valid": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QDateTimePrivate_ZoneState": ["address"]
   }
 }

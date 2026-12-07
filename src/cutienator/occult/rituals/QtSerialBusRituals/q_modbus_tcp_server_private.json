@@ -28,6 +28,7 @@
     ],
     "ritual_set_23QModbusTcpServerPrivate11m_tcpServer": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QModbusTcpServerPrivate": ["address"]
   }
 }

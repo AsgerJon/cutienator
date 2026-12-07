@@ -10,6 +10,8 @@
     ],
     "ritual_ZN20QHistoryStateForeignD1Ev": ["nothing", "address"],
     "ritual_ZN20QHistoryStateForeignC1Ev": ["address"],
-    "ritual_ZN20QHistoryStateForeignC1ERKS_": ["address", "address"]
+    "ritual_ZN20QHistoryStateForeignC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QHistoryStateForeign": ["address"],
+    "ritual_method_list_QHistoryStateForeign": ["address"]
   }
 }

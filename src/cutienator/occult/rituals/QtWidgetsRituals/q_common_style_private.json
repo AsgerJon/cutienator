@@ -92,6 +92,7 @@
     "ritual_get_19QCommonStylePrivate12animationFps": ["int", "address"],
     "ritual_set_19QCommonStylePrivate12animationFps": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QCommonStylePrivate": ["address"]
   }
 }

@@ -195,3 +195,15 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_13QElapsedTimer2t2(QElapsedTimer *self, qint64 value) {
   self->t2 = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QElapsedTimer, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QElapsedTimer() {
+  return new QMetaType(QMetaType::fromType<QElapsedTimer>());
+}

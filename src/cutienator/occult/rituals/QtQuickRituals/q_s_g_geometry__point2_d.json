@@ -13,6 +13,7 @@
     "ritual_get_11QSGGeometry7Point2D1x": ["float", "address"],
     "ritual_set_11QSGGeometry7Point2D1x": ["nothing", "address", "float"],
     "ritual_get_11QSGGeometry7Point2D1y": ["float", "address"],
-    "ritual_set_11QSGGeometry7Point2D1y": ["nothing", "address", "float"]
+    "ritual_set_11QSGGeometry7Point2D1y": ["nothing", "address", "float"],
+    "ritual_meta_type_QSGGeometry_Point2D": ["address"]
   }
 }

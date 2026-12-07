@@ -29,6 +29,8 @@
     "ritual_get_17QOpcUaNodePrivate8m_client": ["address", "address"],
     "ritual_set_17QOpcUaNodePrivate8m_client": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QOpcUaNodePrivate": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QOpcUaNodePrivate": ["address"]
   }
 }

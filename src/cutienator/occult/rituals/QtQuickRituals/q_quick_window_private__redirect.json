@@ -23,6 +23,7 @@
     ],
     "ritual_set_19QQuickWindowPrivate8Redirect17renderTargetDirty": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QQuickWindowPrivate_Redirect": ["address"]
   }
 }

@@ -56,6 +56,7 @@
     "ritual_ZN3QV411PropertyKeyC1Ev": ["address"],
     "ritual_ZN3QV411PropertyKeyC1ERKS0_": ["address", "address"],
     "ritual_get_3QV411PropertyKey3val": ["address", "address"],
-    "ritual_set_3QV411PropertyKey3val": ["nothing", "address", "address"]
+    "ritual_set_3QV411PropertyKey3val": ["nothing", "address", "address"],
+    "ritual_meta_type_QV4_PropertyKey": ["address"]
   }
 }

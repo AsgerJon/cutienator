@@ -19,6 +19,7 @@
     "ritual_get_21QQmlFilterBasePrivate14m_filterColumn": ["int", "address"],
     "ritual_set_21QQmlFilterBasePrivate14m_filterColumn": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QQmlFilterBasePrivate": ["address"]
   }
 }

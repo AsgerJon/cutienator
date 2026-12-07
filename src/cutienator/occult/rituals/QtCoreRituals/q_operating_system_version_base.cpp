@@ -472,3 +472,16 @@ QOperatingSystemVersionBase *ritual_cute_os_version_current_impl() {
       QOperatingSystemVersionBase::current_impl());
 }
 #endif  // CUTIENATOR_HAS_CURRENT_IMPL
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QOperatingSystemVersionBase, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QOperatingSystemVersionBase() {
+  return new QMetaType(QMetaType::fromType<QOperatingSystemVersionBase>());
+}

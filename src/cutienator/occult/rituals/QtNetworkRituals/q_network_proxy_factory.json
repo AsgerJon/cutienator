@@ -20,6 +20,11 @@
     ],
     "ritual_ZN20QNetworkProxyFactory19systemProxyForQueryERK18QNetworkProxyQuery": [
       "address", "address"
-    ]
+    ],
+    "ritual_ZN20QNetworkProxyFactoryC1Ev": ["address"],
+    "ritual_take_QNetworkProxyFactory": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QNetworkProxyFactory": ["address"]
   }
 }

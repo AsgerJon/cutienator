@@ -26,6 +26,9 @@
     "ritual_get_18QQmlJSDocumentEdit13m_replacement": ["text", "address"],
     "ritual_set_18QQmlJSDocumentEdit13m_replacement": [
       "nothing", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_QQmlJSDocumentEdit": ["address"],
+    "ritual_list_meta_type_QQmlJSDocumentEdit": ["address"],
+    "ritual_list_meta_sequence_QQmlJSDocumentEdit": ["address"]
   }
 }

@@ -147,6 +147,9 @@
     "ritual_own_ZN13QNetworkReply29ignoreSslErrorsImplementationERK5QListI9QSslErrorE": [
       "nothing", "address", "address"
     ],
-    "ritual_cute_network_reply_raw_header_pairs": ["address", "address"]
+    "ritual_cute_network_reply_raw_header_pairs": ["address", "address"],
+    "ritual_own_ZN13QNetworkReply9writeDataEPKcx": [
+      "long long", "address", "chars", "long long"
+    ]
   }
 }

@@ -32,6 +32,7 @@
     ],
     "ritual_set_6QQmlSA19PropertyPassBuilder13m_passManager": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlSA_PropertyPassBuilder": ["address"]
   }
 }

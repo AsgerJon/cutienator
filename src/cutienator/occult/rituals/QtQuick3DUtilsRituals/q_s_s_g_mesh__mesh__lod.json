@@ -22,6 +22,9 @@
     "ritual_list_add_QSSGMesh__Mesh__Lod": ["nothing", "address", "address"],
     "ritual_list_size_QSSGMesh__Mesh__Lod": ["long long", "address"],
     "ritual_list_at_QSSGMesh__Mesh__Lod": ["address", "address", "long long"],
-    "ritual_list_drop_QSSGMesh__Mesh__Lod": ["nothing", "address"]
+    "ritual_list_drop_QSSGMesh__Mesh__Lod": ["nothing", "address"],
+    "ritual_meta_type_QSSGMesh_Mesh_Lod": ["address"],
+    "ritual_list_meta_type_QSSGMesh__Mesh__Lod": ["address"],
+    "ritual_list_meta_sequence_QSSGMesh__Mesh__Lod": ["address"]
   }
 }

@@ -81,6 +81,7 @@
     "ritual_get_28QAccessibleTableCornerButton4view": ["address", "address"],
     "ritual_set_28QAccessibleTableCornerButton4view": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QAccessibleTableCornerButton": ["address"]
   }
 }

@@ -40,6 +40,7 @@
     ],
     "ritual_ZN3QV411ProxyObject21virtualSetPrototypeOfEPNS_7ManagedEPKNS_6ObjectE": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_ProxyObject": ["address"]
   }
 }

@@ -118,6 +118,7 @@
     "ritual_get_27QQuickShapeSoftwareRenderer4m_sp": ["address", "address"],
     "ritual_set_27QQuickShapeSoftwareRenderer4m_sp": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickShapeSoftwareRenderer": ["address"]
   }
 }

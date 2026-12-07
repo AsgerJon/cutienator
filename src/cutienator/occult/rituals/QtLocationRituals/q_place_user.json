@@ -29,6 +29,10 @@
     "ritual_ZN10QPlaceUser7setNameERK7QString": [
       "nothing", "address", "text"
     ],
-    "ritual_ZNK10QPlaceUser7isEqualERKS_": ["bool", "address", "address"]
+    "ritual_ZNK10QPlaceUser7isEqualERKS_": ["bool", "address", "address"],
+    "ritual_meta_type_QPlaceUser": ["address"],
+    "ritual_method_list_QPlaceUser": ["address"],
+    "ritual_map_meta_type_QMap_QString_QPlaceUser": ["address"],
+    "ritual_map_meta_association_QMap_QString_QPlaceUser": ["address"]
   }
 }

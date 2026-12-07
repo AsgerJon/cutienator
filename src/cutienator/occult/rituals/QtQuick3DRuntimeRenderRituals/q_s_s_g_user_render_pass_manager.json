@@ -103,6 +103,7 @@
     ],
     "ritual_drop_QSSGUserRenderPassManager__ssp_QSSGRhiRenderableTextureV2": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGUserRenderPassManager": ["address"]
   }
 }

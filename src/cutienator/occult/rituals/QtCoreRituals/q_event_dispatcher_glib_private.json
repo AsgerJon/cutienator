@@ -47,6 +47,10 @@
     ],
     "ritual_set_27QEventDispatcherGlibPrivate12wakeUpCalled": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_take_QEventDispatcherGlibPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QEventDispatcherGlibPrivate": ["address"]
   }
 }

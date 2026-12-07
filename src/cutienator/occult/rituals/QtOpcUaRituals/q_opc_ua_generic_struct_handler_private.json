@@ -142,6 +142,7 @@
     ],
     "ritual_set_33QOpcUaGenericStructHandlerPrivate17m_abstractTypeIds": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpcUaGenericStructHandlerPrivate": ["address"]
   }
 }

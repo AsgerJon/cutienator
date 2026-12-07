@@ -21,13 +21,13 @@ from ..QtCore import QMap, QObject
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
 
-  from ..QtCore import QMetaObject, QVariant
+  from ..QtCore import QBindable, QMetaObject, QVariant
   from . import QScxmlDataModelPrivate, QScxmlEvent, QScxmlStateMachine
-  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
+  QScxmlDataModelPrivate = WAIT['QScxmlDataModelPrivate']
   QScxmlEvent = WAIT['QScxmlEvent']
   QScxmlStateMachine = WAIT['QScxmlStateMachine']
   QVariant = WAIT['QVariant']
@@ -107,9 +107,8 @@ class QScxmlDataModel(QObject):
     -----------
 
     Every function of Qt's QScxmlDataModel::ForeachLoopBody that has a ritual
-    and that Python can call so far, 1 name in all: 'run'. None can be made
-    from Python: one comes out of a function of another class that gives one
-    back.
+    and that Python can call so far, 1 name in all: 'run'. It can be made
+    from Python, in 1 way; see '__init__'.
 
     What has a ritual and is left out, and why
     ------------------------------------------
@@ -121,9 +120,7 @@ class QScxmlDataModel(QObject):
     What has no ritual
     ------------------
 
-    3 of the 5 functions Qt declares: 2 forbidden; 1 the class is abstract,
-    so C++ cannot make one, and the Cute++ class does not fill in every
-    function it leaves open.
+    2 of the 5 functions Qt declares: 2 forbidden.
 
     What to expect
     --------------
@@ -136,9 +133,13 @@ class QScxmlDataModel(QObject):
       has it, and is passed on as nothing. Whether Qt can do with nothing
       there is as in C++.
     - Python never removes the C++ QScxmlDataModel::ForeachLoopBody.
-    - Each name of Qt's QScxmlDataModel::ForeachLoopBody that has no cute
-      function yet, '__init__', holds a function that raises
-      'NotImplementedError', and its docstring says why.
+    - A class of a program built on QScxmlDataModel::ForeachLoopBody writes a
+      function of '__virtual_functions__' in the shape of the cute function
+      of its name. Where Qt hands text as C has it, it is handed a 'str';
+      where Qt hands memory, an address as a whole number, bytes as 'bytes',
+      or memory to fill as a memoryview for the call alone; a number Qt takes
+      back through its address it gives back after its result. See
+      'CuteMixin._turnHanded'.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -161,6 +162,25 @@ class QScxmlDataModel(QObject):
     __virtual_left_out__ = {
         'run': (
             'void QScxmlDataModel::ForeachLoopBody::run(bool *)',
+        ),
+    }
+
+    #  A C++ QScxmlDataModel::ForeachLoopBody Python makes is of a Cute++
+    #  class, in which Python can take functions over. This ritual hands one
+    #  over; see 'CuteMixin._takeOver'.
+    __take_ritual__ = 'ritual_take_QScxmlDataModel_ForeachLoopBody'
+
+    #  The functions Qt calls itself that QScxmlDataModel::ForeachLoopBody is
+    #  the first to declare. A class of a program built on it can write one
+    #  anew, and Qt then calls that. For each name: the key C++ knows the
+    #  function by, what it gives, and what it takes.
+    __virtual_functions__ = {
+        'run': (
+            ('_ZN15QScxmlDataModel15ForeachLoopBody3runEPb',
+             ('nothing', 'nothing', ''),
+             (
+                 ('address', 'number given back', 'bool'),
+             )),
         ),
     }
 
@@ -192,18 +212,21 @@ class QScxmlDataModel(QObject):
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @staticmethod
-    def __init__(*__, **_) -> Never:
+    @overload()
+    def __init__(self) -> None:
       """
-      Qt's 'QScxmlDataModel::ForeachLoopBody::ForeachLoopBody()': the class
-      is abstract, so C++ cannot make one, and the Cute++ class does not fill
-      in every function it leaves open.
+      Notes what was given, for Qt's
+      'QScxmlDataModel::ForeachLoopBody::ForeachLoopBody()', which is called
+      at the first use.
+
+      Qt's own words:
+      https://doc.qt.io/qt-6/qscxmldatamodel-foreachloopbody.html
       """
-      raise NotImplementedError(
-          "'QScxmlDataModel.ForeachLoopBody.__init__' has no cute function "
-          "yet. Qt's 'QScxmlDataModel::ForeachLoopBody::ForeachLoopBody()': "
-          "the class is abstract, so C++ cannot make one, and the Cute++ "
-          "class does not fill in every function it leaves open.")
+      #  QScxmlDataModel::ForeachLoopBody::ForeachLoopBody()
+      self._noteCreation(
+          QScxmlDataModel.ForeachLoopBody, lambda: Rituals.callFrom(
+              'QtScxml', 'ritual_ZN15QScxmlDataModel15ForeachLoopBodyC1Ev',
+          ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -225,9 +248,13 @@ class QScxmlDataModel(QObject):
     #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+    @abstract
     def run(self) -> bool:
       """
-      Calls Qt's 'void QScxmlDataModel::ForeachLoopBody::run(bool *ok)'.
+      Qt's 'void QScxmlDataModel::ForeachLoopBody::run(bool *ok)', an
+      abstract method: a class built on QScxmlDataModel.ForeachLoopBody
+      writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+      object of a class that leaves it unwritten.
 
       Qt's own words:
       https://doc.qt.io/qt-6/qscxmldatamodel-foreachloopbody.html#run
@@ -236,15 +263,9 @@ class QScxmlDataModel(QObject):
       -------
 
       bool
-        What Qt left in 'ok', in that order.
+        The number Qt takes back for 'ok', written nowhere where Qt hands no
+        place for it.
       """
-      #  void QScxmlDataModel::ForeachLoopBody::run(bool *ok)
-      ok = ctypes.c_bool()
-      self.uglySide.call(
-          'ritual_ZN15QScxmlDataModel15ForeachLoopBody3runEPb',
-          ctypes.addressof(ok),
-      )
-      return ok.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -290,7 +311,8 @@ class QScxmlDataModel(QObject):
     #  QString QScxmlDataModel::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtScxml', 'ritual_ZN15QScxmlDataModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(str)
@@ -320,7 +342,8 @@ class QScxmlDataModel(QObject):
     address = Rituals.callFrom(
         'QtScxml',
         'ritual_ZN15QScxmlDataModel20createScxmlDataModelERK7QString',
-        pluginKey)
+        pluginKey,
+    )
     return QScxmlDataModel._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -390,7 +413,65 @@ class QScxmlDataModel(QObject):
           ('_ZN15QScxmlDataModel5setupERK4QMapI7QString8QVariantE',
            ('bool', 'number', ''),
            (
-               ('address', 'map', 'QMap|str|QtCore:QVariant'),
+               ('address', 'map', 'QMap|text|QtCore:QVariant'),
+           )),
+      ),
+      'evaluateToString': (
+          ('_ZN15QScxmlDataModel16evaluateToStringEiPb',
+           ('address', 'text', ''),
+           (
+               ('int', 'number', ''),
+               ('address', 'number given back', 'bool'),
+           )),
+      ),
+      'evaluateToBool': (
+          ('_ZN15QScxmlDataModel14evaluateToBoolEiPb',
+           ('bool', 'number', ''),
+           (
+               ('int', 'number', ''),
+               ('address', 'number given back', 'bool'),
+           )),
+      ),
+      'evaluateToVariant': (
+          ('_ZN15QScxmlDataModel17evaluateToVariantEiPb',
+           ('address', 'value', 'QtCore:QVariant'),
+           (
+               ('int', 'number', ''),
+               ('address', 'number given back', 'bool'),
+           )),
+      ),
+      'evaluateToVoid': (
+          ('_ZN15QScxmlDataModel14evaluateToVoidEiPb',
+           ('nothing', 'nothing', ''),
+           (
+               ('int', 'number', ''),
+               ('address', 'number given back', 'bool'),
+           )),
+      ),
+      'evaluateAssignment': (
+          ('_ZN15QScxmlDataModel18evaluateAssignmentEiPb',
+           ('nothing', 'nothing', ''),
+           (
+               ('int', 'number', ''),
+               ('address', 'number given back', 'bool'),
+           )),
+      ),
+      'evaluateInitialization': (
+          ('_ZN15QScxmlDataModel22evaluateInitializationEiPb',
+           ('nothing', 'nothing', ''),
+           (
+               ('int', 'number', ''),
+               ('address', 'number given back', 'bool'),
+           )),
+      ),
+      'evaluateForeach': (
+          ('_ZN15QScxmlDataModel15evaluateForeachEiPbPNS_15ForeachLoopBodyE',
+           ('nothing', 'nothing', ''),
+           (
+               ('int', 'number', ''),
+               ('address', 'number given back', 'bool'),
+               ('address', 'address',
+                'QtScxml:QScxmlDataModel.ForeachLoopBody'),
            )),
       ),
       'setScxmlEvent': (
@@ -611,25 +692,64 @@ class QScxmlDataModel(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(QObject)
+  @overload(NoneType)
+  def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    - Qt's 'QScxmlDataModel::QScxmlDataModel(QObject *parent)': the class is
-      abstract, so C++ cannot make one, and the Cute++ class does not fill in
-      every function it leaves open.
-    - Qt's 'QScxmlDataModel::QScxmlDataModel(QScxmlDataModelPrivate &dd,
-      QObject *parent)': the class is abstract, so C++ cannot make one, and
-      the Cute++ class does not fill in every function it leaves open.
+    Notes what was given, for Qt's 'QScxmlDataModel::QScxmlDataModel(QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmldatamodel.html#QScxmlDataModel
+
+    Parameters
+    ----------
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QScxmlDataModel.__init__' has no cute function yet. Qt's "
-        "'QScxmlDataModel::QScxmlDataModel(QObject *parent)': the class is "
-        "abstract, so C++ cannot make one, and the Cute++ class does not "
-        "fill in every function it leaves open. Qt's "
-        "'QScxmlDataModel::QScxmlDataModel(QScxmlDataModelPrivate &dd, "
-        "QObject *parent)': the class is abstract, so C++ cannot make one, "
-        "and the Cute++ class does not fill in every function it leaves "
-        "open.")
+    #  QScxmlDataModel::QScxmlDataModel(QObject *parent)
+    self._noteCreation(QScxmlDataModel, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN15QScxmlDataModelC1EP7QObject',
+        self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QScxmlDataModelPrivate)
+  @overload(QScxmlDataModelPrivate, QObject)
+  @overload(QScxmlDataModelPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QScxmlDataModelPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QScxmlDataModel::QScxmlDataModel(QScxmlDataModelPrivate &dd, QObject
+    *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmldatamodel.html#QScxmlDataModel
+
+    Parameters
+    ----------
+
+    dd : QScxmlDataModelPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QScxmlDataModel::QScxmlDataModel(QScxmlDataModelPrivate &dd, QObject
+    #      *parent)
+    self._noteCreation(QScxmlDataModel, lambda: Rituals.callFrom(
+        'QtScxml',
+        'ritual_ZN15QScxmlDataModelC1ER22QScxmlDataModelPrivateP7QObject',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -690,11 +810,14 @@ class QScxmlDataModel(QObject):
     """
 
   @overload(int)
+  @abstract
   def evaluateToString(self, id: int) -> Tuple[str, bool]:
     """
-    Calls Qt's 'QString
+    Qt's 'QString
     QScxmlDataModel::evaluateToString(QScxmlExecutableContent::EvaluatorId
-    id, bool *ok)'.
+    id, bool *ok)', an abstract method: a class built on QScxmlDataModel
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qscxmldatamodel.html#evaluateToString
@@ -709,23 +832,19 @@ class QScxmlDataModel(QObject):
     -------
 
     Tuple[str, bool]
-      The text Qt gave back. Then what Qt left in 'ok'.
+      The result Qt takes, then the number Qt takes back for 'ok', written
+      nowhere where Qt hands no place for it.
     """
-    #  QString QScxmlDataModel::evaluateToString(QScxmlExecutableContent::
-    #      EvaluatorId id, bool *ok)
-    ok = ctypes.c_bool()
-    given = self.uglySide.call(
-        'ritual_ZN15QScxmlDataModel16evaluateToStringEiPb',
-        id, ctypes.addressof(ok),
-    )
-    return given, ok.value
 
   @overload(int)
+  @abstract
   def evaluateToBool(self, id: int) -> Tuple[bool, bool]:
     """
-    Calls Qt's 'bool
+    Qt's 'bool
     QScxmlDataModel::evaluateToBool(QScxmlExecutableContent::EvaluatorId id,
-    bool *ok)'.
+    bool *ok)', an abstract method: a class built on QScxmlDataModel writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qscxmldatamodel.html#evaluateToBool
@@ -740,23 +859,19 @@ class QScxmlDataModel(QObject):
     -------
 
     Tuple[bool, bool]
-      What Qt gave back. Then what Qt left in 'ok'.
+      The result Qt takes, then the number Qt takes back for 'ok', written
+      nowhere where Qt hands no place for it.
     """
-    #  bool QScxmlDataModel::evaluateToBool(QScxmlExecutableContent::
-    #      EvaluatorId id, bool *ok)
-    ok = ctypes.c_bool()
-    given = self.uglySide.call(
-        'ritual_ZN15QScxmlDataModel14evaluateToBoolEiPb',
-        id, ctypes.addressof(ok),
-    )
-    return given, ok.value
 
   @overload(int)
+  @abstract
   def evaluateToVariant(self, id: int) -> Tuple[QVariant, bool]:
     """
-    Calls Qt's 'QVariant
+    Qt's 'QVariant
     QScxmlDataModel::evaluateToVariant(QScxmlExecutableContent::EvaluatorId
-    id, bool *ok)'.
+    id, bool *ok)', an abstract method: a class built on QScxmlDataModel
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qscxmldatamodel.html#evaluateToVariant
@@ -771,26 +886,19 @@ class QScxmlDataModel(QObject):
     -------
 
     Tuple[QVariant, bool]
-      A new cute QVariant around the copy Qt gave back. Python owns it. Then
-      what Qt left in 'ok'.
+      The result Qt takes, then the number Qt takes back for 'ok', written
+      nowhere where Qt hands no place for it.
     """
-    #  QVariant QScxmlDataModel::evaluateToVariant(QScxmlExecutableContent::
-    #      EvaluatorId id, bool *ok)
-    ok = ctypes.c_bool()
-    address = self.uglySide.call(
-        'ritual_ZN15QScxmlDataModel17evaluateToVariantEiPb',
-        id, ctypes.addressof(ok),
-    )
-    from ..QtCore import QVariant
-    given = QVariant._cuteOwning(address)
-    return given, ok.value
 
   @overload(int)
+  @abstract
   def evaluateToVoid(self, id: int) -> bool:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QScxmlDataModel::evaluateToVoid(QScxmlExecutableContent::EvaluatorId id,
-    bool *ok)'.
+    bool *ok)', an abstract method: a class built on QScxmlDataModel writes
+    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
+    a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qscxmldatamodel.html#evaluateToVoid
@@ -805,23 +913,19 @@ class QScxmlDataModel(QObject):
     -------
 
     bool
-      What Qt left in 'ok', in that order.
+      The number Qt takes back for 'ok', written nowhere where Qt hands no
+      place for it.
     """
-    #  void QScxmlDataModel::evaluateToVoid(QScxmlExecutableContent::
-    #      EvaluatorId id, bool *ok)
-    ok = ctypes.c_bool()
-    self.uglySide.call(
-        'ritual_ZN15QScxmlDataModel14evaluateToVoidEiPb',
-        id, ctypes.addressof(ok),
-    )
-    return ok.value
 
   @overload(int)
+  @abstract
   def evaluateAssignment(self, id: int) -> bool:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QScxmlDataModel::evaluateAssignment(QScxmlExecutableContent::EvaluatorId
-    id, bool *ok)'.
+    id, bool *ok)', an abstract method: a class built on QScxmlDataModel
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qscxmldatamodel.html#evaluateAssignment
@@ -836,23 +940,19 @@ class QScxmlDataModel(QObject):
     -------
 
     bool
-      What Qt left in 'ok', in that order.
+      The number Qt takes back for 'ok', written nowhere where Qt hands no
+      place for it.
     """
-    #  void QScxmlDataModel::evaluateAssignment(QScxmlExecutableContent::
-    #      EvaluatorId id, bool *ok)
-    ok = ctypes.c_bool()
-    self.uglySide.call(
-        'ritual_ZN15QScxmlDataModel18evaluateAssignmentEiPb',
-        id, ctypes.addressof(ok),
-    )
-    return ok.value
 
   @overload(int)
+  @abstract
   def evaluateInitialization(self, id: int) -> bool:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QScxmlDataModel::evaluateInitialization(QScxmlExecutableContent::
-    EvaluatorId id, bool *ok)'.
+    EvaluatorId id, bool *ok)', an abstract method: a class built on
+    QScxmlDataModel writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qscxmldatamodel.html#evaluateInitialization
@@ -867,28 +967,24 @@ class QScxmlDataModel(QObject):
     -------
 
     bool
-      What Qt left in 'ok', in that order.
+      The number Qt takes back for 'ok', written nowhere where Qt hands no
+      place for it.
     """
-    #  void QScxmlDataModel::evaluateInitialization(QScxmlExecutableContent::
-    #      EvaluatorId id, bool *ok)
-    ok = ctypes.c_bool()
-    self.uglySide.call(
-        'ritual_ZN15QScxmlDataModel22evaluateInitializationEiPb',
-        id, ctypes.addressof(ok),
-    )
-    return ok.value
 
   @overload(int, ForeachLoopBody)
   @overload(int, NoneType)
+  @abstract
   def evaluateForeach(
       self,
       id: int,
       body: Optional[ForeachLoopBody],
   ) -> bool:
     """
-    Calls Qt's 'void
+    Qt's 'void
     QScxmlDataModel::evaluateForeach(QScxmlExecutableContent::EvaluatorId id,
-    bool *ok, ForeachLoopBody *body)'.
+    bool *ok, ForeachLoopBody *body)', an abstract method: a class built on
+    QScxmlDataModel writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qscxmldatamodel.html#evaluateForeach
@@ -907,17 +1003,9 @@ class QScxmlDataModel(QObject):
     -------
 
     bool
-      What Qt left in 'ok', in that order.
+      The number Qt takes back for 'ok', written nowhere where Qt hands no
+      place for it.
     """
-    #  void QScxmlDataModel::evaluateForeach(QScxmlExecutableContent::
-    #      EvaluatorId id, bool *ok, ForeachLoopBody *body)
-    ok = ctypes.c_bool()
-    self.uglySide.call(
-        'ritual_ZN15QScxmlDataModel15evaluateForeachEiPbPNS_15ForeachLoopBo'
-        'dyE',
-        id, ctypes.addressof(ok), self._addressOf(body),
-    )
-    return ok.value
 
   @overload(QScxmlStateMachine)
   @overload(NoneType)

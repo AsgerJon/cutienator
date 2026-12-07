@@ -38,6 +38,10 @@
     "ritual_list_at_QPlaceContactDetail": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QPlaceContactDetail": ["nothing", "address"]
+    "ritual_list_drop_QPlaceContactDetail": ["nothing", "address"],
+    "ritual_meta_type_QPlaceContactDetail": ["address"],
+    "ritual_method_list_QPlaceContactDetail": ["address"],
+    "ritual_list_meta_type_QPlaceContactDetail": ["address"],
+    "ritual_list_meta_sequence_QPlaceContactDetail": ["address"]
   }
 }

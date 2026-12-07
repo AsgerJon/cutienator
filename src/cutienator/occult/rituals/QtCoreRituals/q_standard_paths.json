@@ -36,6 +36,9 @@
     ],
     "ritual_list_drop_QStandardPaths__StandardLocation": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_method_list_QStandardPaths": ["address"],
+    "ritual_list_meta_type_QStandardPaths__StandardLocation": ["address"],
+    "ritual_list_meta_sequence_QStandardPaths__StandardLocation": ["address"]
   }
 }

@@ -28,6 +28,7 @@
     "ritual_own_ZN21QTapGestureRecognizer5resetEP8QGesture": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN21QTapGestureRecognizerC1ERKS_": ["address", "address"]
+    "ritual_ZN21QTapGestureRecognizerC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QTapGestureRecognizer": ["address"]
   }
 }

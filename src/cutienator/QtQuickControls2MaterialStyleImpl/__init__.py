@@ -42,6 +42,11 @@ else:
       'QQuickMaterialTextContainer': '_q_quick_material_text_container',
       'QQuickMaterialPlaceholderText': '_q_quick_material_placeholder_text',
   }
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+  }
 
 
   def __getattr__(name: str) -> Any:

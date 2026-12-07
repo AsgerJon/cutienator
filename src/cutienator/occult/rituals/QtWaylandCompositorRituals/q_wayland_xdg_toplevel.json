@@ -134,6 +134,8 @@
     "ritual_list_at_QWaylandXdgToplevel__State": [
       "unsigned int", "address", "long long"
     ],
-    "ritual_list_drop_QWaylandXdgToplevel__State": ["nothing", "address"]
+    "ritual_list_drop_QWaylandXdgToplevel__State": ["nothing", "address"],
+    "ritual_list_meta_type_QWaylandXdgToplevel__State": ["address"],
+    "ritual_list_meta_sequence_QWaylandXdgToplevel__State": ["address"]
   }
 }

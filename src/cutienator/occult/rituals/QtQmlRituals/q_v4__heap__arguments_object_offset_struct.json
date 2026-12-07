@@ -29,6 +29,7 @@
     ],
     "ritual_set_3QV44Heap27ArgumentsObjectOffsetStruct6mapped": [
       "nothing", "address", "unsigned long long"
-    ]
+    ],
+    "ritual_meta_type_QV4_Heap_ArgumentsObjectOffsetStruct": ["address"]
   }
 }

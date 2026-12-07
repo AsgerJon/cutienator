@@ -26,6 +26,7 @@
     "ritual_get_16QSGBatchRenderer7DrawSet10indexCount": ["int", "address"],
     "ritual_set_16QSGBatchRenderer7DrawSet10indexCount": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QSGBatchRenderer_DrawSet": ["address"]
   }
 }

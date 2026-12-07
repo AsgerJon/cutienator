@@ -38,6 +38,9 @@
     "ritual_list_add_QPlaceCategory": ["nothing", "address", "address"],
     "ritual_list_size_QPlaceCategory": ["long long", "address"],
     "ritual_list_at_QPlaceCategory": ["address", "address", "long long"],
-    "ritual_list_drop_QPlaceCategory": ["nothing", "address"]
+    "ritual_list_drop_QPlaceCategory": ["nothing", "address"],
+    "ritual_meta_type_QPlaceCategory": ["address"],
+    "ritual_list_meta_type_QPlaceCategory": ["address"],
+    "ritual_list_meta_sequence_QPlaceCategory": ["address"]
   }
 }

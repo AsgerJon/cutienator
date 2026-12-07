@@ -13,6 +13,7 @@
     "ritual_ZN5QFlagD1Ev": ["nothing", "address"],
     "ritual_ZN5QFlagC1ERKS_": ["address", "address"],
     "ritual_get_5QFlag1i": ["int", "address"],
-    "ritual_set_5QFlag1i": ["nothing", "address", "int"]
+    "ritual_set_5QFlag1i": ["nothing", "address", "int"],
+    "ritual_meta_type_QFlag": ["address"]
   }
 }

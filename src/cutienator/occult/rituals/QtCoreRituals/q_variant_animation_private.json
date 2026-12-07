@@ -89,6 +89,7 @@
     ],
     "ritual_set_24QVariantAnimationPrivate12interpolator": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QVariantAnimationPrivate": ["address"]
   }
 }

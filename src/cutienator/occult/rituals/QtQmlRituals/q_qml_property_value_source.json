@@ -12,6 +12,7 @@
     ],
     "ritual_take_QQmlPropertyValueSource": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlPropertyValueSource": ["address"]
   }
 }

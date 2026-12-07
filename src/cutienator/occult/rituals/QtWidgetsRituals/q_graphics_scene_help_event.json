@@ -23,6 +23,7 @@
     "ritual_ZNK23QGraphicsSceneHelpEvent6d_funcEv": ["address", "address"],
     "ritual_take_QGraphicsSceneHelpEvent": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_meta_type_QGraphicsSceneHelpEvent": ["address"]
   }
 }

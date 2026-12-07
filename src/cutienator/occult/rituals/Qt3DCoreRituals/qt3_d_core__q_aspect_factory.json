@@ -25,6 +25,7 @@
     ],
     "ritual_ZNK8Qt3DCore14QAspectFactory10aspectNameEPNS_15QAbstractAspectE": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DCore_QAspectFactory": ["address"]
   }
 }

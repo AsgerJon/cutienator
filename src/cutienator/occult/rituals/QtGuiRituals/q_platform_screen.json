@@ -120,6 +120,10 @@
     "ritual_own_ZNK15QPlatformScreen15virtualSiblingsEv": [
       "address", "address"
     ],
-    "ritual_own_ZNK15QPlatformScreen5modesEv": ["address", "address"]
+    "ritual_own_ZNK15QPlatformScreen5modesEv": ["address", "address"],
+    "ritual_meta_type_QPlatformScreen": ["address"],
+    "ritual_method_list_QPlatformScreen": ["address"],
+    "ritual_list_meta_type_QPlatformScreen_ptr": ["address"],
+    "ritual_list_meta_sequence_QPlatformScreen_ptr": ["address"]
   }
 }

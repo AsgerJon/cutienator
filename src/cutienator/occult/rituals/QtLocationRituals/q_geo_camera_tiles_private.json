@@ -107,6 +107,7 @@
     "ritual_get_22QGeoCameraTilesPrivate7m_tiles": ["address", "address"],
     "ritual_set_22QGeoCameraTilesPrivate7m_tiles": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QGeoCameraTilesPrivate": ["address"]
   }
 }

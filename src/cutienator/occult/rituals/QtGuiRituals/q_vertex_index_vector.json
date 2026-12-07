@@ -26,6 +26,7 @@
     "ritual_get_18QVertexIndexVector9indices16": ["address", "address"],
     "ritual_set_18QVertexIndexVector9indices16": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QVertexIndexVector": ["address"]
   }
 }

@@ -21,6 +21,7 @@
       "nothing", "address", "address"
     ],
     "ritual_get_10DrawHelper8fillRect": ["address", "address"],
-    "ritual_set_10DrawHelper8fillRect": ["nothing", "address", "address"]
+    "ritual_set_10DrawHelper8fillRect": ["nothing", "address", "address"],
+    "ritual_meta_type_DrawHelper": ["address"]
   }
 }

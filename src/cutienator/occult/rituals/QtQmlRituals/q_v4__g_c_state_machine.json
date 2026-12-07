@@ -27,6 +27,7 @@
     "ritual_get_3QV414GCStateMachine14collectTimings": ["bool", "address"],
     "ritual_set_3QV414GCStateMachine14collectTimings": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_method_list_QV4_GCStateMachine": ["address"]
   }
 }

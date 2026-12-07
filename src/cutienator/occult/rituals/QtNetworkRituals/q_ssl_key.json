@@ -31,6 +31,7 @@
     ],
     "ritual_ZNK7QSslKey6handleEv": ["address", "address"],
     "ritual_ZNK7QSslKeyeqERKS_": ["bool", "address", "address"],
-    "ritual_ZNK7QSslKeyneERKS_": ["bool", "address", "address"]
+    "ritual_ZNK7QSslKeyneERKS_": ["bool", "address", "address"],
+    "ritual_meta_type_QSslKey": ["address"]
   }
 }

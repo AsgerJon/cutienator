@@ -30,3 +30,16 @@ Qt::OrderedUniqueRange_t *ritual_ZN2Qt20OrderedUniqueRange_tC1ERKS0_(
     const Qt::OrderedUniqueRange_t *other) {
   return new Qt::OrderedUniqueRange_t(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of Qt::OrderedUniqueRange_t, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_Qt_OrderedUniqueRange_t() {
+  return new QMetaType(QMetaType::fromType<Qt::OrderedUniqueRange_t>());
+}

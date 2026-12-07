@@ -42,6 +42,11 @@ else:
       'QSSGAssetImportManager': '_q_s_s_g_asset_import_manager',
       'QSSGAssetImporter': '_q_s_s_g_asset_importer',
   }
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+  }
 
 
   def __getattr__(name: str) -> Any:

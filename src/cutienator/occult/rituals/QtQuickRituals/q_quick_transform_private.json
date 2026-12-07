@@ -14,6 +14,10 @@
     "ritual_get_22QQuickTransformPrivate5items": ["address", "address"],
     "ritual_set_22QQuickTransformPrivate5items": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QQuickTransformPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QQuickTransformPrivate": ["address"]
   }
 }

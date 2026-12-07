@@ -16,10 +16,11 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
+from ..occult import Rituals
 from . import QCalendarBackend, QLocale
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QCalendarLocale
 
@@ -38,15 +39,8 @@ class QRomanCalendar(QCalendarBackend):
   Every function of Qt's QRomanCalendar that has a ritual and that Python can
   call so far, 9 names in all: 'daysInMonth', 'minimumDaysInMonth',
   'isLunar', 'isLuniSolar', 'isSolar', 'monthName', 'standaloneMonthName',
-  'localeMonthIndexData', 'localeMonthData'. None can be made from Python:
-  one comes out of a function of another class that gives one back.
-
-  What has no ritual
-  ------------------
-
-  1 of the 10 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the Cute++ class does not fill in every function it leaves
-  open.
+  'localeMonthIndexData', 'localeMonthData'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What to expect
   --------------
@@ -59,9 +53,6 @@ class QRomanCalendar(QCalendarBackend):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QRomanCalendar.
-  - Each name of Qt's QRomanCalendar that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -321,18 +312,18 @@ class QRomanCalendar(QCalendarBackend):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QRomanCalendar::QRomanCalendar()': the class is abstract, so C++
-    cannot make one, and the Cute++ class does not fill in every function it
-    leaves open.
+    Notes what was given, for Qt's 'QRomanCalendar::QRomanCalendar()', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qromancalendar.html#QRomanCalendar
     """
-    raise NotImplementedError(
-        "'QRomanCalendar.__init__' has no cute function yet. Qt's "
-        "'QRomanCalendar::QRomanCalendar()': the class is abstract, so C++ "
-        "cannot make one, and the Cute++ class does not fill in every "
-        "function it leaves open.")
+    #  QRomanCalendar::QRomanCalendar()
+    self._noteCreation(QRomanCalendar, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN14QRomanCalendarC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

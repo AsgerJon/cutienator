@@ -153,6 +153,9 @@
     ],
     "ritual_set_26QSGDistanceFieldGlyphCache18m_populatingGlyphs": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSGDistanceFieldGlyphCache": ["address"],
+    "ritual_list_meta_type_QSGDistanceFieldGlyphCache_ptr": ["address"],
+    "ritual_list_meta_sequence_QSGDistanceFieldGlyphCache_ptr": ["address"]
   }
 }

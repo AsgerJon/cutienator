@@ -1683,3 +1683,21 @@ void ritual_drop_QFontDialogPrivate__qsp_QFontDialogOptions(
 
 #endif  // QT_CONFIG(fontdialog)
 #endif  // QT_CONFIG(fontdialog)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(fontdialog)
+#if QT_CONFIG(fontdialog)
+
+//  the QMetaType of QFontDialogPrivate, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QFontDialogPrivate() {
+  return new QMetaType(QMetaType::fromType<QFontDialogPrivate>());
+}
+
+#endif  // QT_CONFIG(fontdialog)
+#endif  // QT_CONFIG(fontdialog)

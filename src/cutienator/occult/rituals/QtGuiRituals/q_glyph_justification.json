@@ -21,6 +21,7 @@
     ],
     "ritual_set_19QGlyphJustification10space_18d6": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QGlyphJustification": ["address"]
   }
 }

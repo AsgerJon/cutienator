@@ -49,6 +49,11 @@
     "ritual_map_get_QMap_quint16_QDBusVariant": [
       "address", "address", "unsigned short"
     ],
-    "ritual_map_drop_QMap_quint16_QDBusVariant": ["nothing", "address"]
+    "ritual_map_drop_QMap_quint16_QDBusVariant": ["nothing", "address"],
+    "ritual_meta_type_QDBusVariant": ["address"],
+    "ritual_map_meta_type_QMap_quint16_QDBusVariant": ["address"],
+    "ritual_map_meta_association_QMap_quint16_QDBusVariant": ["address"],
+    "ritual_map_meta_type_QMap_QString_QDBusVariant": ["address"],
+    "ritual_map_meta_association_QMap_QString_QDBusVariant": ["address"]
   }
 }

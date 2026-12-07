@@ -511,3 +511,15 @@ QString *ritual_cute_any_string_view_arg(
   return new QString(
       QtPrivate::argToQString(*self, size_t(count), bases.data()));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QAnyStringView, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QAnyStringView() {
+  return new QMetaType(QMetaType::fromType<QAnyStringView>());
+}

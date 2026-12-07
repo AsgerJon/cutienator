@@ -78,6 +78,7 @@
     "ritual_ZN4QCss13StyleSelectorC1Ev": ["address"],
     "ritual_own_ZNK4QCss13StyleSelector7nodeIdsENS0_7NodePtrE": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QCss_StyleSelector": ["address"]
   }
 }

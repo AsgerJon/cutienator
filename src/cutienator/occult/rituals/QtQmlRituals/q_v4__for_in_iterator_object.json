@@ -20,6 +20,7 @@
     ],
     "ritual_ZNK3QV419ForInIteratorObject12nextPropertyEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_ForInIteratorObject": ["address"]
   }
 }

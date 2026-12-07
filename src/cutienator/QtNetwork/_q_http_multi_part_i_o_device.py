@@ -433,6 +433,7 @@ class QHttpMultiPartIODevice(QIODevice):
     """
     #  qint64 QHttpMultiPartIODevice::writeData(const char *data, qint64
     #      maxSize)
-    return self.uglySide.call(
-        'ritual_ZN22QHttpMultiPartIODevice9writeDataEPKcx', data, len(data),
-    )
+    ritual = 'ritual_ZN22QHttpMultiPartIODevice9writeDataEPKcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN22QHttpMultiPartIODevice9writeDataEPKcx'
+    return self.uglySide.call(ritual, data, len(data))

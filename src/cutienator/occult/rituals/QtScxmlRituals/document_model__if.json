@@ -20,6 +20,7 @@
     "ritual_get_13DocumentModel2If10conditions": ["address", "address"],
     "ritual_set_13DocumentModel2If10conditions": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_DocumentModel_If": ["address"]
   }
 }

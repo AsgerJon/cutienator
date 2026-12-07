@@ -96,6 +96,7 @@
     ],
     "ritual_drop_QAudioEnginePrivate__ssp_QSpatialAudioPrivate_QSpatialAudioPlaybackState": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QAudioEnginePrivate": ["address"]
   }
 }

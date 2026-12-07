@@ -96,6 +96,7 @@
     ],
     "ritual_ZN12QDomDocument10setContentIvEENS_11ParseResultERK10QByteArray6QFlagsINS_11ParseOptionEE": [
       "address", "address", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QDomDocument": ["address"]
   }
 }

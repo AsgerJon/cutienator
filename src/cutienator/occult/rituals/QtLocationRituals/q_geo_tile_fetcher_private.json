@@ -23,6 +23,10 @@
     "ritual_get_22QGeoTileFetcherPrivate7invmap_": ["address", "address"],
     "ritual_set_22QGeoTileFetcherPrivate7invmap_": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QGeoTileFetcherPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QGeoTileFetcherPrivate": ["address"]
   }
 }

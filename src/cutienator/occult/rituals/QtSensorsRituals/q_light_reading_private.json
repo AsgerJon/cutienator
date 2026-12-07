@@ -9,6 +9,7 @@
     "ritual_ZN20QLightReadingPrivateD1Ev": ["nothing", "address"],
     "ritual_ZN20QLightReadingPrivateC1ERKS_": ["address", "address"],
     "ritual_get_20QLightReadingPrivate3lux": ["double", "address"],
-    "ritual_set_20QLightReadingPrivate3lux": ["nothing", "address", "double"]
+    "ritual_set_20QLightReadingPrivate3lux": ["nothing", "address", "double"],
+    "ritual_meta_type_QLightReadingPrivate": ["address"]
   }
 }

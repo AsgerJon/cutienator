@@ -35,6 +35,7 @@
     ],
     "ritual_set_10QRhiVulkan14BufferReadback12stagingAlloc": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QRhiVulkan_BufferReadback": ["address"]
   }
 }

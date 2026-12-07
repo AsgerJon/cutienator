@@ -11,6 +11,7 @@
     "ritual_get_20QConicalGradientData5angle": ["double", "address"],
     "ritual_set_20QConicalGradientData5angle": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_meta_type_QConicalGradientData": ["address"]
   }
 }

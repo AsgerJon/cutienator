@@ -576,6 +576,8 @@
     ],
     "ritual_listed_ZN8QPainter19drawPixmapFragmentsEPKNS_14PixmapFragmentEiRK7QPixmap6QFlagsINS_18PixmapFragmentHintEE": [
       "nothing", "address", "address", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QPainter": ["address"],
+    "ritual_method_list_QPainter": ["address"]
   }
 }

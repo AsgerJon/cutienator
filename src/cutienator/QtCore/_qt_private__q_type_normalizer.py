@@ -369,14 +369,6 @@ class QTypeNormalizer(CuteMixin, metaclass=MetaCute):
     #  writes the data member int QtPrivate::QTypeNormalizer::len
     self.uglySide.call('ritual_set_9QtPrivate15QTypeNormalizer3len', value)
 
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
   @staticmethod
   def _runOnTypeText(text: str, call: object) -> tuple:
     """
@@ -410,6 +402,14 @@ class QTypeNormalizer(CuteMixin, metaclass=MetaCute):
     given = call(ctypes.addressof(begin), start + len(data))
     moved = begin.value - start
     return given, data[moved:].decode()
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   def __copy__(self) -> QTypeNormalizer:
     """
@@ -787,4 +787,3 @@ class QTypeNormalizer(CuteMixin, metaclass=MetaCute):
       )
 
     return QTypeNormalizer._runOnTypeText(x, call)
-

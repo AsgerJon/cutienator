@@ -17,6 +17,7 @@
     "ritual_ZNK3QV46Symbol17descriptiveStringEv": ["text", "address"],
     "ritual_ZN3QV46Symbol6createEPNS_15ExecutionEngineERK7QString": [
       "address", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_QV4_Symbol": ["address"]
   }
 }

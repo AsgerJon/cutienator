@@ -76,6 +76,7 @@
     "ritual_own_ZNK11QGnomeTheme16motionPreferenceEv": ["int", "address"],
     "ritual_own_ZNK11QGnomeTheme28createPlatformSystemTrayIconEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QGnomeTheme": ["address"]
   }
 }

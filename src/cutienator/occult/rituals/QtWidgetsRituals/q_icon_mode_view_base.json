@@ -142,6 +142,7 @@
     ],
     "ritual_set_17QIconModeViewBase18interSectingVector": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QIconModeViewBase": ["address"]
   }
 }

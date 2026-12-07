@@ -93,6 +93,10 @@
     "ritual_list_at_QTextFormat": ["address", "address", "long long"],
     "ritual_list_drop_QTextFormat": ["nothing", "address"],
     "ritual_get_11QTextFormat11format_type": ["int", "address"],
-    "ritual_set_11QTextFormat11format_type": ["nothing", "address", "int"]
+    "ritual_set_11QTextFormat11format_type": ["nothing", "address", "int"],
+    "ritual_meta_type_QTextFormat": ["address"],
+    "ritual_method_list_QTextFormat": ["address"],
+    "ritual_list_meta_type_QTextFormat": ["address"],
+    "ritual_list_meta_sequence_QTextFormat": ["address"]
   }
 }

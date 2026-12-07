@@ -114,6 +114,9 @@
       "long long", "address", "address", "long long"
     ],
     "ritual_get_16QBluetoothSocket5d_ptr": ["address", "address"],
-    "ritual_set_16QBluetoothSocket5d_ptr": ["nothing", "address", "address"]
+    "ritual_set_16QBluetoothSocket5d_ptr": ["nothing", "address", "address"],
+    "ritual_own_ZN16QBluetoothSocket9writeDataEPKcx": [
+      "long long", "address", "chars", "long long"
+    ]
   }
 }

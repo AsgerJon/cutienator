@@ -44,6 +44,11 @@
     ],
     "ritual_ZN25QQmlTreeModelToTableModel8TreeItemD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QQmlTreeModelToTableModel_TreeItem": ["address"],
+    "ritual_list_meta_type_QQmlTreeModelToTableModel__TreeItem": ["address"],
+    "ritual_list_meta_sequence_QQmlTreeModelToTableModel__TreeItem": [
+      "address"
     ]
   }
 }

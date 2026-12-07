@@ -8,6 +8,7 @@
     ],
     "ritual_ZN15QDBusLockerBaseD1Ev": ["nothing", "address"],
     "ritual_ZN15QDBusLockerBaseC1Ev": ["address"],
-    "ritual_ZN15QDBusLockerBaseC1ERKS_": ["address", "address"]
+    "ritual_ZN15QDBusLockerBaseC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QDBusLockerBase": ["address"]
   }
 }

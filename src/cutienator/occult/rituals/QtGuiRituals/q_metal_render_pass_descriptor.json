@@ -50,6 +50,7 @@
     ],
     "ritual_set_26QMetalRenderPassDescriptor20serializedFormatData": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QMetalRenderPassDescriptor": ["address"]
   }
 }

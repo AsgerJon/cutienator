@@ -536,10 +536,11 @@ class QuickInputNodeFactory(Qt3DCore.QAbstractNodeFactory):
     """
     #  Qt3DCore::QNode *Qt3DInput::QuickInputNodeFactory::createNode(const
     #      char *type)
-    address = self.uglySide.call(
-        'ritual_ZN9Qt3DInput21QuickInputNodeFactory10createNodeEPKc',
-        self._bytesOf(type),
-    )
+    ritual = 'ritual_ZN9Qt3DInput21QuickInputNodeFactory10createNodeEPKc'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN9Qt3DInput21QuickInputNodeFactory10createNodeEPKc')
+    address = self.uglySide.call(ritual, self._bytesOf(type))
     return Qt3DCore.QNode._cuteAt(address)
 
   @overload(str, str, int, int)

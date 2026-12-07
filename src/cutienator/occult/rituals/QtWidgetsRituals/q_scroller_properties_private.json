@@ -126,6 +126,7 @@
     "ritual_get_26QScrollerPropertiesPrivate9frameRate": ["int", "address"],
     "ritual_set_26QScrollerPropertiesPrivate9frameRate": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QScrollerPropertiesPrivate": ["address"]
   }
 }

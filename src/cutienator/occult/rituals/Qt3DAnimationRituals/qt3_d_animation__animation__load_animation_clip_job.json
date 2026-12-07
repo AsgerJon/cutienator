@@ -25,6 +25,9 @@
     ],
     "ritual_ZN13Qt3DAnimation9Animation20LoadAnimationClipJob22addDirtyAnimationClipsERK5QListIN8Qt3DCore7QHandleINS0_13AnimationClipEEEE": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_Qt3DAnimation_Animation_LoadAnimationClipJob": [
+      "address"
     ]
   }
 }

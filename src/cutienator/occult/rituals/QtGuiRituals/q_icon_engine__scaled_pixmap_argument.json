@@ -38,6 +38,7 @@
     ],
     "ritual_set_11QIconEngine20ScaledPixmapArgument6pixmap": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QIconEngine_ScaledPixmapArgument": ["address"]
   }
 }

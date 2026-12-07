@@ -76,6 +76,7 @@
     ],
     "ritual_drop_QGrpcCallOptions__std_optional_QtGrpc_CompressionAlgorithm": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QGrpcCallOptions": ["address"]
   }
 }

@@ -6,6 +6,7 @@
   ],
   "sigils": {
     "ritual_ZN13QEdidVendorIdD1Ev": ["nothing", "address"],
-    "ritual_ZN13QEdidVendorIdC1ERKS_": ["address", "address"]
+    "ritual_ZN13QEdidVendorIdC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QEdidVendorId": ["address"]
   }
 }

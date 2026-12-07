@@ -22,6 +22,9 @@
     "ritual_get_14QDBusMenuEvent11m_timestamp": ["unsigned int", "address"],
     "ritual_set_14QDBusMenuEvent11m_timestamp": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QDBusMenuEvent": ["address"],
+    "ritual_list_meta_type_QDBusMenuEvent": ["address"],
+    "ritual_list_meta_sequence_QDBusMenuEvent": ["address"]
   }
 }

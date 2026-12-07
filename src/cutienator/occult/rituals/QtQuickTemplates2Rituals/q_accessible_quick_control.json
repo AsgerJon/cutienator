@@ -20,6 +20,7 @@
     ],
     "ritual_drop_QAccessibleQuickControl__QList_QAccessible_Attribute": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QAccessibleQuickControl": ["address"]
   }
 }

@@ -154,6 +154,7 @@
     ],
     "ritual_ZN3QV413DatePrototype15timezoneUpdatedEPNS_15ExecutionEngineE": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_DatePrototype": ["address"]
   }
 }

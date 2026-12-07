@@ -167,3 +167,32 @@ void ritual_list_drop_QSslCipher(QList<QSslCipher> *self) {
 }
 
 #endif  // !defined(QT_NO_SSL)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if !defined(QT_NO_SSL)
+
+//  the QMetaType of QSslCipher, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSslCipher() {
+  return new QMetaType(QMetaType::fromType<QSslCipher>());
+}
+
+//  the QMetaType of QList<QSslCipher>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QSslCipher() {
+  return new QMetaType(QMetaType::fromType<QList<QSslCipher>>());
+}
+
+//  the QMetaSequence of QList<QSslCipher>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QSslCipher() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QSslCipher>>());
+}
+
+#endif  // !defined(QT_NO_SSL)

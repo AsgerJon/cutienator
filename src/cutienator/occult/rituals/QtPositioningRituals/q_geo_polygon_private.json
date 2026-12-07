@@ -70,6 +70,7 @@
     "ritual_get_18QGeoPolygonPrivate11m_holesList": ["address", "address"],
     "ritual_set_18QGeoPolygonPrivate11m_holesList": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QGeoPolygonPrivate": ["address"]
   }
 }

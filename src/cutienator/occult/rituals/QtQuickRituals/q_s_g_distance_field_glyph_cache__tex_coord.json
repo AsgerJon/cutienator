@@ -53,6 +53,7 @@
     ],
     "ritual_set_26QSGDistanceFieldGlyphCache8TexCoord7yMargin": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_meta_type_QSGDistanceFieldGlyphCache_TexCoord": ["address"]
   }
 }

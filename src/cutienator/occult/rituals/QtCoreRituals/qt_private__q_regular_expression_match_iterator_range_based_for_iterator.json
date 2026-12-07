@@ -61,6 +61,9 @@
     ],
     "ritual_set_9QtPrivate52QRegularExpressionMatchIteratorRangeBasedForIterator7m_atEnd": [
       "nothing", "address", "bool"
+    ],
+    "ritual_meta_type_QtPrivate_QRegularExpressionMatchIteratorRangeBasedForIterator": [
+      "address"
     ]
   }
 }

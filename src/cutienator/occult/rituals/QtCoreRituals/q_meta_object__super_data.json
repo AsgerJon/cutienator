@@ -17,6 +17,7 @@
     "ritual_set_11QMetaObject9SuperData6direct": [
       "nothing", "address", "address"
     ],
-    "ritual_cute_super_data_meta_object": ["address", "address"]
+    "ritual_cute_super_data_meta_object": ["address", "address"],
+    "ritual_meta_type_QMetaObject_SuperData": ["address"]
   }
 }

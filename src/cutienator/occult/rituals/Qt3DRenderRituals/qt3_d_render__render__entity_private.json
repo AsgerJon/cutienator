@@ -29,6 +29,7 @@
     ],
     "ritual_own_ZN10Qt3DRender6Render13EntityPrivate16componentRemovedEPN8Qt3DCore5QNodeE": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_Render_EntityPrivate": ["address"]
   }
 }

@@ -204,6 +204,7 @@
     "ritual_get_20QQuickSideBarPrivate13showSeparator": ["bool", "address"],
     "ritual_set_20QQuickSideBarPrivate13showSeparator": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QQuickSideBarPrivate": ["address"]
   }
 }

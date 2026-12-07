@@ -4,6 +4,7 @@ says which cute classes the part has, and in which file each is."""
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
+import ast
 import os
 import textwrap
 from typing import TYPE_CHECKING
@@ -14,8 +15,12 @@ from . import DependencyTree, NamespaceGenerator, TopEnumGenerator
 from ._class_generator import ClassGenerator
 from .class_tables import LISTED_FIRST
 
+#  The width of a line of code; an entry of '__late_names__' longer than
+#  that takes three lines.
+_WIDTH = 77
+
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Dict, List, Optional, Tuple
+  from typing import Dict, List, Optional, Set, Tuple
 
   Key = Tuple[str, str]
   Entries = Tuple[Tuple[str, str], ...]
@@ -60,17 +65,26 @@ class PackageGenerator:
     '__getattr__' of the module that brings in that file the first time
     the name is asked for, as 'from cutienator.QtWidgets import
     QWidget', and keeps what it gave.
+  - Under 'else:' too, '__late_names__', the name each class of the
+    part goes by where it is not the name of its class statement, as
+    'Qt3DCore.QEntity' for 'QEntity'; see 'getLateNames'. Python brings
+    in the package before any file in it, so 'MetaCute.getLateName'
+    finds it there before the body of any class of the part runs.
 
   What to expect
   --------------
 
   - The names come in this order: first those of 'LISTED_FIRST', which
-    no generator of classes writes; then each cute class Qt writes in
-    no class, in the order the tree makes them; then the names of the
-    lists. A class Qt writes inside another is not listed: it is found
-    through the class around it.
+    no generator of classes writes; then each name the package of the
+    folder of 'ClassGenerator.setKeptFolder' lists whose class file
+    there a hand wrote whole, as 'QFuture'; then each cute class Qt
+    writes in no class, in the order the tree makes them; then the
+    names of the lists. A class Qt writes inside another is not listed:
+    it is found through the class around it.
   - The docstring of a package written before is kept as it is, since
-    a person may have chosen its example. A new package gets one.
+    a person may have chosen its example; so is that of the package of
+    the folder of 'ClassGenerator.setKeptFolder', where the folder of
+    this one has none yet. A new package gets one.
   - 'getStaleFiles' names each file of a class in the folder that the
     package no longer lists. Nothing is removed.
   - The getters decide and write nothing. Only 'write' touches a file,
@@ -276,11 +290,16 @@ class PackageGenerator:
     if self.__package_entries__ is not None:
       return self.__package_entries__
     entries = [*LISTED_FIRST.get(self.getPartName(), ())]
+    for entry in self.getKeptEntries():
+      if entry not in entries:
+        entries.append(entry)
     generators = [
         self._createClassGenerator(name) for name in self.getClassNames()]
     for generator in generators:
       className = generator.getClassName()
-      entries.append((className, generator.getFileStem(className)))
+      entry = (className, generator.getFileStem(className))
+      if entry not in entries:
+        entries.append(entry)
     #  A kind of list Qt gave a name is found in the file of its class.
     for generator in generators:
       stem = generator.getFileStem(generator.getClassName())
@@ -292,18 +311,178 @@ class PackageGenerator:
     self.__package_entries__ = (*entries,)
     return self.__package_entries__
 
+  def _getKeptPackageFile(self) -> Optional[str]:
+    """Gives the path of the package of the part in the folder of
+    'ClassGenerator.setKeptFolder', where there is one; else None."""
+    folder = ClassGenerator.getKeptFolder()
+    if folder is None:
+      return None
+    path = os.path.join(folder, self.getPartName(), '__init__.py')
+    return path if os.path.isfile(path) else None
+
+  def getKeptEntries(self) -> Tuple[Tuple[str, str], ...]:
+    """
+    Gives each name the package of the part in the folder of
+    'ClassGenerator.setKeptFolder' lists in its '__class_files__' whose
+    class file there a hand wrote whole, its first comment naming no
+    generator, as ('QFuture', '_q_future'), in the order listed there:
+    no generator writes these, and the package lists them all the same.
+    Nothing where no folder is set or it has no package of the part.
+    """
+    path = self._getKeptPackageFile()
+    if path is None:
+      return ()
+    with open(path) as file:
+      text = file.read()
+    listed = dict()  # type: Dict[str, str]
+    for node in ast.walk(ast.parse(text, path)):
+      if isinstance(node, ast.Assign) and any(
+          getattr(one, 'id', None) == '__class_files__'
+          for one in node.targets):
+        listed = ast.literal_eval(node.value)
+    folder = os.path.dirname(path)
+    found = []  # type: List[Tuple[str, str]]
+    for name, stem in listed.items():
+      classFile = os.path.join(folder, '%s.py' % stem)
+      if not os.path.isfile(classFile):
+        continue
+      with open(classFile) as file:
+        writer, _ = ClassGenerator.readHeading(file.read())
+      if writer == 'hand':
+        found.append((name, stem))
+    return (*found,)
+
+  def getLateNames(self) -> Dict[Key, str]:
+    """
+    Gives the name each cute class of the part goes by where it is not
+    the name of its class statement, by the stem of its file and its
+    qualified name, in alphabetical order:
+    {('_qt3_d_core__q_entity', 'QEntity'): 'Qt3DCore.QEntity'}. The
+    package writes it as '__late_names__', and 'MetaCute.getLateName'
+    reads it there.
+
+    A class goes by the name a 'WAIT' names it by: the name Qt has for
+    it with dots for '::', and where another part of Qt has a class of
+    that name too, its part before a colon, as 'QtCharts:QBarSeries'.
+    That is what its body says, in '__qt_class__' and '__qt_part__',
+    as ClassText writes them. A class written inside another goes by
+    the dotted name of both, as 'QFont.Tag', and so does a class of a
+    namespace, as 'Qt3DCore.QEntity'. The file a hand wrote whole in
+    the folder of 'ClassGenerator.setKeptFolder' is read for its
+    classes instead; see 'getKeptEntries'.
+    """
+    tree, partName = self.getDependencyTree(), self.getPartName()
+    shared, viewer = tree.getSharedNames(), self._createViewer()
+    kept, keptNames = self._getKeptLateNames()
+    found = dict(keptNames)  # type: Dict[Key, str]
+    for part, name in self.getCuteNames():
+      if part != partName:
+        continue
+      stem = viewer.getFileStem(name)
+      if stem in kept:
+        continue
+      cuteName = viewer.getCuteName(name)
+      lateName = name.replace('::', '.')
+      if name in shared:
+        lateName = '%s:%s' % (partName, lateName)
+      if lateName != cuteName.getPythonName():
+        found[stem, cuteName.getLocalName()] = lateName
+    return {key: found[key] for key in sorted(found)}
+
+  def _getKeptLateNames(self) -> Tuple[Set[str], Dict[Key, str]]:
+    """Gives the stem of each file a hand wrote whole, as
+    'getKeptEntries' names them, and the name each class of those files
+    goes by where it is not the name of its class statement, read from
+    the bodies; see 'getLateNames'."""
+    path = self._getKeptPackageFile()
+    if path is None:
+      return set(), dict()
+    folder = os.path.dirname(path)
+    stems, found = set(), dict()  # type: Set[str], Dict[Key, str]
+    for _, stem in self.getKeptEntries():
+      stems.add(stem)
+      classFile = os.path.join(folder, '%s.py' % stem)
+      with open(classFile) as file:
+        body = ast.parse(file.read(), classFile).body
+      for qualName, lateName in self._readLateNames(body, ()):
+        found[stem, qualName] = lateName
+    return stems, found
+
+  @classmethod
+  def _readLateNames(
+      cls,
+      body: List[ast.stmt],
+      outer: Tuple[str, ...],
+  ) -> List[Tuple[str, str]]:
+    """Gives the qualified name and the late name of each class a
+    body of a file writes, however deep, whose own '__qt_class__' and
+    '__qt_part__' say a late name other than the name of its class
+    statement."""
+    found = []  # type: List[Tuple[str, str]]
+    for node in body:
+      if isinstance(node, ast.If):
+        found.extend(cls._readLateNames(node.body, outer))
+        found.extend(cls._readLateNames(node.orelse, outer))
+      if not isinstance(node, ast.ClassDef):
+        continue
+      qualName = (*outer, node.name)
+      said = dict()  # type: Dict[str, str]
+      for line in node.body:
+        if isinstance(line, ast.Assign) and len(line.targets) == 1:
+          target, value = line.targets[0], line.value
+          if isinstance(target, ast.Name) and isinstance(
+              value, ast.Constant) and isinstance(value.value, str):
+            said[target.id] = value.value
+      if '__qt_class__' in said:
+        lateName = said['__qt_class__'].replace('::', '.')
+        if '__qt_part__' in said:
+          lateName = '%s:%s' % (said['__qt_part__'], lateName)
+        if lateName != node.name:
+          found.append(('.'.join(qualName), lateName))
+      found.extend(cls._readLateNames(node.body, qualName))
+    return found
+
+  @staticmethod
+  def writeLateNames(lateNames: Dict[Key, str]) -> List[str]:
+    """
+    Gives the lines of the package that bind '__late_names__', under
+    'else:': the name each class of the part goes by, as 'getLateNames'
+    gives it. An entry too long for one line takes three.
+    """
+    lines = [
+        '  #  The name each class of the part goes by where it is not the',
+        '  #  name of its class statement, by its file and its qualified',
+        "  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.",
+        '  __late_names__ = {',
+    ]
+    for (stem, qualName), lateName in lateNames.items():
+      line = "      ('%s', '%s'): '%s'," % (stem, qualName, lateName)
+      if len(line) <= _WIDTH:
+        lines.append(line)
+        continue
+      lines.extend((
+          "      ('%s'," % stem,
+          "       '%s'):" % qualName,
+          "          '%s'," % lateName,
+      ))
+    lines.append('  }')
+    return lines
+
   def getHeading(self) -> List[str]:
     """
     Gives the lines at the top of the file, its docstring through the
     line 'from __future__ import annotations'.
 
     The heading of a package written before is kept as it is, since a
-    person may have chosen its example. A new package gets one naming
-    its first two classes.
+    person may have chosen its example; so is that of the package of
+    the folder of 'ClassGenerator.setKeptFolder', where the folder of
+    this one has none yet. A new package gets one naming its first two
+    classes.
     """
     marker = 'from __future__ import annotations'
-    packageFile = self.getPackageFile()
-    if os.path.isfile(packageFile):
+    for packageFile in (self.getPackageFile(), self._getKeptPackageFile()):
+      if packageFile is None or not os.path.isfile(packageFile):
+        continue
       with open(packageFile) as file:
         held = file.read()
       if marker in held:
@@ -370,6 +549,7 @@ class PackageGenerator:
           '  #  The namespaces of the part, each a package of its own.',
           '  __space_packages__ = (%s)' % ''.join(
               "'%s', " % name for name in spaces).rstrip()))
+    lines.extend(self.writeLateNames(self.getLateNames()))
     lines.extend((
         '', '',
         '  def __getattr__(name: str) -> Any:',

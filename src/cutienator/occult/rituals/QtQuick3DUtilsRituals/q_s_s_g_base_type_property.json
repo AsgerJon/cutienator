@@ -37,6 +37,9 @@
     "ritual_list_at_QSSGBaseTypeProperty": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QSSGBaseTypeProperty": ["nothing", "address"]
+    "ritual_list_drop_QSSGBaseTypeProperty": ["nothing", "address"],
+    "ritual_meta_type_QSSGBaseTypeProperty": ["address"],
+    "ritual_list_meta_type_QSSGBaseTypeProperty": ["address"],
+    "ritual_list_meta_sequence_QSSGBaseTypeProperty": ["address"]
   }
 }

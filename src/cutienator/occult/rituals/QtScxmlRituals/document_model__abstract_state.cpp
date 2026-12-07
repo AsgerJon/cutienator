@@ -173,3 +173,30 @@ void ritual_list_drop_DocumentModel__AbstractState_ptr(
     QList<DocumentModel::AbstractState *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of DocumentModel::AbstractState, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_DocumentModel_AbstractState() {
+  return new QMetaType(QMetaType::fromType<DocumentModel::AbstractState>());
+}
+
+//  the QMetaType of QList<DocumentModel::AbstractState *>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_DocumentModel__AbstractState_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<DocumentModel::AbstractState *>>());
+}
+
+//  the QMetaSequence of QList<DocumentModel::AbstractState *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_DocumentModel__AbstractState_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<DocumentModel::AbstractState *>>());
+}

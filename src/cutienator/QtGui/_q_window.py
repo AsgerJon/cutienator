@@ -21,7 +21,7 @@ from ..QtCore import Qt, QList, QObject
 from . import QSurface
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Optional, Tuple
+  from typing import Any, Never, Optional, Tuple
 
   from ..QtCore import QByteArray, QEvent, QMargins, QMetaObject, QPoint
   from ..QtCore import QPointF, QRect, QSize
@@ -434,6 +434,15 @@ class QWindow(QObject, QSurface):
            ('nothing', 'nothing', ''),
            (
                ('address', 'address', 'QtGui:QTabletEvent'),
+           )),
+      ),
+      'nativeEvent': (
+          ('_ZN7QWindow11nativeEventERK10QByteArrayPvPx',
+           ('bool', 'number', ''),
+           (
+               ('address', 'value', 'QtCore:QByteArray'),
+               ('address', 'memory', ''),
+               ('address', 'number given back', 'long long'),
            )),
       ),
   }
@@ -3291,8 +3300,11 @@ class QWindow(QObject, QSurface):
     #      qintptr *result)
     message = self._memoryOf(message, None, True)
     result = ctypes.c_longlong()
+    ritual = 'ritual_ZN7QWindow11nativeEventERK10QByteArrayPvPx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN7QWindow11nativeEventERK10QByteArrayPvPx'
     given = self.uglySide.call(
-        'ritual_ZN7QWindow11nativeEventERK10QByteArrayPvPx',
+        ritual,
         self._valueOf(eventType), message[0], ctypes.addressof(result),
     )
     return given, result.value

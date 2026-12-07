@@ -58,6 +58,7 @@
     "ritual_get_19QQmlJSFixSuggestion16m_autoApplicable": ["bool", "address"],
     "ritual_set_19QQmlJSFixSuggestion16m_autoApplicable": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QQmlJSFixSuggestion": ["address"]
   }
 }

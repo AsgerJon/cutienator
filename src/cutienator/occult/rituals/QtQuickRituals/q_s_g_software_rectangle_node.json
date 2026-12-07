@@ -36,6 +36,7 @@
     "ritual_get_24QSGSoftwareRectangleNode7m_color": ["address", "address"],
     "ritual_set_24QSGSoftwareRectangleNode7m_color": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSGSoftwareRectangleNode": ["address"]
   }
 }

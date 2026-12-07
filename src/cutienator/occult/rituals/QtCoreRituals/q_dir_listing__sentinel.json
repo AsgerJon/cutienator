@@ -8,6 +8,7 @@
     "ritual_ZneN11QDirListing8sentinelES0_": ["bool", "address", "address"],
     "ritual_ZN11QDirListing8sentinelD1Ev": ["nothing", "address"],
     "ritual_ZN11QDirListing8sentinelC1Ev": ["address"],
-    "ritual_ZN11QDirListing8sentinelC1ERKS0_": ["address", "address"]
+    "ritual_ZN11QDirListing8sentinelC1ERKS0_": ["address", "address"],
+    "ritual_meta_type_QDirListing_sentinel": ["address"]
   }
 }

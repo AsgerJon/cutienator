@@ -77,6 +77,8 @@
       "address", "address", "long long"
     ],
     "ritual_list_drop_Qt3DRender__QSceneImporter_ptr": ["nothing", "address"],
-    "ritual_ZN10Qt3DRender14QSceneImporterC1Ev": ["address"]
+    "ritual_ZN10Qt3DRender14QSceneImporterC1Ev": ["address"],
+    "ritual_list_meta_type_Qt3DRender__QSceneImporter_ptr": ["address"],
+    "ritual_list_meta_sequence_Qt3DRender__QSceneImporter_ptr": ["address"]
   }
 }

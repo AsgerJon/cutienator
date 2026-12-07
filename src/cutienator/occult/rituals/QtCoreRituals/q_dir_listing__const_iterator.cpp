@@ -129,3 +129,16 @@ void ritual_set_11QDirListing14const_iterator8dirEntry(
     const QDirListing::DirEntry *value) {
   self->dirEntry = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QDirListing::const_iterator, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QDirListing_const_iterator() {
+  return new QMetaType(QMetaType::fromType<QDirListing::const_iterator>());
+}

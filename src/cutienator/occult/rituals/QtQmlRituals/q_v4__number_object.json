@@ -11,6 +11,7 @@
     "ritual_ZN3QV412NumberObject16defaultPrototypeEPNS_15ExecutionEngineE": [
       "address", "address"
     ],
-    "ritual_ZNK3QV412NumberObject5valueEv": ["double", "address"]
+    "ritual_ZNK3QV412NumberObject5valueEv": ["double", "address"],
+    "ritual_meta_type_QV4_NumberObject": ["address"]
   }
 }

@@ -98,6 +98,7 @@
     "ritual_set_33QHeightMapSurfaceDataProxyPrivate12m_autoScaleY": [
       "nothing", "address", "bool"
     ],
-    "ritual_ZN33QHeightMapSurfaceDataProxyPrivateC1Ev": ["address"]
+    "ritual_ZN33QHeightMapSurfaceDataProxyPrivateC1Ev": ["address"],
+    "ritual_meta_type_QHeightMapSurfaceDataProxyPrivate": ["address"]
   }
 }

@@ -40,6 +40,11 @@
     ],
     "ritual_list_drop_QGraphicsItemPrivate__ExtraStruct": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QGraphicsItemPrivate_ExtraStruct": ["address"],
+    "ritual_list_meta_type_QGraphicsItemPrivate__ExtraStruct": ["address"],
+    "ritual_list_meta_sequence_QGraphicsItemPrivate__ExtraStruct": [
+      "address"
     ]
   }
 }

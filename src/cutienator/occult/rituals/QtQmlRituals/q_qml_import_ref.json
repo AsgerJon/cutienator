@@ -13,6 +13,7 @@
     "ritual_get_13QQmlImportRef11scriptIndex": ["int", "address"],
     "ritual_set_13QQmlImportRef11scriptIndex": ["nothing", "address", "int"],
     "ritual_get_13QQmlImportRef11m_qualifier": ["text", "address"],
-    "ritual_set_13QQmlImportRef11m_qualifier": ["nothing", "address", "text"]
+    "ritual_set_13QQmlImportRef11m_qualifier": ["nothing", "address", "text"],
+    "ritual_meta_type_QQmlImportRef": ["address"]
   }
 }

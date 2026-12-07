@@ -17,6 +17,7 @@
     ],
     "ritual_set_25QQmlListMetaTypeInterface9valueType": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlListMetaTypeInterface": ["address"]
   }
 }

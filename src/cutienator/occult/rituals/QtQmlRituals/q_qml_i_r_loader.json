@@ -19,6 +19,7 @@
     "ritual_get_12QQmlIRLoader6output": ["address", "address"],
     "ritual_set_12QQmlIRLoader6output": ["nothing", "address", "address"],
     "ritual_get_12QQmlIRLoader4pool": ["address", "address"],
-    "ritual_set_12QQmlIRLoader4pool": ["nothing", "address", "address"]
+    "ritual_set_12QQmlIRLoader4pool": ["nothing", "address", "address"],
+    "ritual_meta_type_QQmlIRLoader": ["address"]
   }
 }

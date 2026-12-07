@@ -38,6 +38,7 @@
     "ritual_set_15QSvgFeComposite3m_k": ["nothing", "address", "address"],
     "ritual_own_ZNK15QSvgFeComposite5applyERK4QMapI7QString6QImageEP8QPainterRK6QRectFSA_N5QtSvg9UnitTypesESC_": [
       "address", "address", "address", "address", "address", "address", "unsigned int", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QSvgFeComposite": ["address"]
   }
 }

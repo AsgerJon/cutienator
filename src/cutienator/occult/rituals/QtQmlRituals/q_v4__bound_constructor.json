@@ -12,6 +12,7 @@
     "ritual_ZNK3QV416BoundConstructor1dEv": ["address", "address"],
     "ritual_ZN3QV416BoundConstructor24virtualCallAsConstructorEPKNS_14FunctionObjectEPKNS_5ValueEiS6_": [
       "unsigned long long", "address", "address", "int", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_BoundConstructor": ["address"]
   }
 }

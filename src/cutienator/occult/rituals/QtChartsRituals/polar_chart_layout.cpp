@@ -47,21 +47,24 @@ typedef void * (*CutePolarChartLayoutCall15)(const void *, int, int *);
 typedef void (*CutePolarChartLayoutCall16)(const void *, int, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CutePolarChartLayoutCall17)(const void *, int *);
+typedef void (*CutePolarChartLayoutCall17)(const void *, qreal *, qreal *, qreal *, qreal *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
 typedef void (*CutePolarChartLayoutCall18)(const void *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CutePolarChartLayoutCall19)(const void *, QEvent *, int *);
+typedef void (*CutePolarChartLayoutCall19)(const void *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CutePolarChartLayoutCall20)(const void *, int *);
+typedef void (*CutePolarChartLayoutCall20)(const void *, QEvent *, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef bool (*CutePolarChartLayoutCall21)(const void *, int *);
 #endif  // QT_CONFIG(graphicsview)
 class CutePolarChartLayout : public PolarChartLayout {
 public:
   using PolarChartLayout::PolarChartLayout;
-  void *taken[21] = {};
+  void *taken[22] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK19AbstractChartLayout20calculateAxisMinimumERK6QRectFRK5QListIP16ChartAxisElementE")) {
@@ -143,26 +146,32 @@ public:
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN15QGraphicsLayout10invalidateEv")) {
+    if (!std::strcmp(key, "_ZNK19QGraphicsLayoutItem18getContentsMarginsEPdS0_S0_S0_")) {
       taken[17] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN19QGraphicsLayoutItem14updateGeometryEv")) {
+    if (!std::strcmp(key, "_ZN15QGraphicsLayout10invalidateEv")) {
       taken[18] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN15QGraphicsLayout11widgetEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN19QGraphicsLayoutItem14updateGeometryEv")) {
       taken[19] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK19QGraphicsLayoutItem7isEmptyEv")) {
+    if (!std::strcmp(key, "_ZN15QGraphicsLayout11widgetEventEP6QEvent")) {
       taken[20] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZNK19QGraphicsLayoutItem7isEmptyEv")) {
+      taken[21] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
@@ -399,11 +408,29 @@ public:
 #endif  // QT_CONFIG(graphicsview)
 
 #if QT_CONFIG(graphicsview)
-  //  void QGraphicsLayout::invalidate()
-  void invalidate() override {
+  //  void QGraphicsLayout::getContentsMargins(qreal *left, qreal *top,
+  //      qreal *right, qreal *bottom) const
+  void getContentsMargins(
+      qreal *left,
+      qreal *top,
+      qreal *right,
+      qreal *bottom) const override {
     if (taken[17]) {
       int cuteHandled = 0;
       CutePolarChartLayoutCall17 cuteCall = reinterpret_cast<CutePolarChartLayoutCall17>(taken[17]);
+      cuteCall(this, left, top, right, bottom, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QGraphicsLayout::getContentsMargins(left, top, right, bottom);
+  }
+#endif  // QT_CONFIG(graphicsview)
+
+#if QT_CONFIG(graphicsview)
+  //  void QGraphicsLayout::invalidate()
+  void invalidate() override {
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CutePolarChartLayoutCall18 cuteCall = reinterpret_cast<CutePolarChartLayoutCall18>(taken[18]);
       cuteCall(this, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -414,9 +441,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsLayout::updateGeometry()
   void updateGeometry() override {
-    if (taken[18]) {
+    if (taken[19]) {
       int cuteHandled = 0;
-      CutePolarChartLayoutCall18 cuteCall = reinterpret_cast<CutePolarChartLayoutCall18>(taken[18]);
+      CutePolarChartLayoutCall19 cuteCall = reinterpret_cast<CutePolarChartLayoutCall19>(taken[19]);
       cuteCall(this, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -427,9 +454,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsLayout::widgetEvent(QEvent *e)
   void widgetEvent(QEvent *e) override {
-    if (taken[19]) {
+    if (taken[20]) {
       int cuteHandled = 0;
-      CutePolarChartLayoutCall19 cuteCall = reinterpret_cast<CutePolarChartLayoutCall19>(taken[19]);
+      CutePolarChartLayoutCall20 cuteCall = reinterpret_cast<CutePolarChartLayoutCall20>(taken[20]);
       cuteCall(this, e, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -440,9 +467,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  bool QGraphicsLayoutItem::isEmpty() const
   bool isEmpty() const override {
-    if (taken[20]) {
+    if (taken[21]) {
       int cuteHandled = 0;
-      CutePolarChartLayoutCall20 cuteCall = reinterpret_cast<CutePolarChartLayoutCall20>(taken[20]);
+      CutePolarChartLayoutCall21 cuteCall = reinterpret_cast<CutePolarChartLayoutCall21>(taken[21]);
       bool cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -525,4 +552,16 @@ QRectF *ritual_own_ZNK16PolarChartLayout21calculateAxisGeometryERK6QRectFRK5QLis
           *geometry,
           *axes,
           update));
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of PolarChartLayout, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_PolarChartLayout() {
+  return new QMetaType(QMetaType::fromType<PolarChartLayout>());
 }

@@ -78,3 +78,19 @@ void ritual_set_22QStyleOptionRubberBand6opaque(
 }
 
 #endif  // QT_CONFIG(rubberband)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(rubberband)
+
+//  the QMetaType of QStyleOptionRubberBand, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QStyleOptionRubberBand() {
+  return new QMetaType(QMetaType::fromType<QStyleOptionRubberBand>());
+}
+
+#endif  // QT_CONFIG(rubberband)

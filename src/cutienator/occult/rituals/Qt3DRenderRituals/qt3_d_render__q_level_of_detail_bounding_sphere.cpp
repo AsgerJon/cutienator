@@ -76,3 +76,23 @@ bool ritual_ZNK10Qt3DRender28QLevelOfDetailBoundingSphereneERKS0_(
     const Qt3DRender::QLevelOfDetailBoundingSphere *other) {
   return self->operator!=(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of Qt3DRender::QLevelOfDetailBoundingSphere, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_Qt3DRender_QLevelOfDetailBoundingSphere() {
+  return new QMetaType(QMetaType::fromType<Qt3DRender::QLevelOfDetailBoundingSphere>());
+}
+
+//  the meta-object moc wrote for Qt3DRender::QLevelOfDetailBoundingSphere,
+//      which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_Qt3DRender_QLevelOfDetailBoundingSphere() {
+  return &Qt3DRender::QLevelOfDetailBoundingSphere::staticMetaObject;
+}

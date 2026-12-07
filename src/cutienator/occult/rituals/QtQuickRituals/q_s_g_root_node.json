@@ -13,6 +13,7 @@
     "ritual_get_11QSGRootNode11m_renderers": ["address", "address"],
     "ritual_set_11QSGRootNode11m_renderers": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSGRootNode": ["address"]
   }
 }

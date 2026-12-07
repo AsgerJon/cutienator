@@ -138,6 +138,8 @@
     "ritual_list_at_QWaylandSurface_ptr": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QWaylandSurface_ptr": ["nothing", "address"]
+    "ritual_list_drop_QWaylandSurface_ptr": ["nothing", "address"],
+    "ritual_list_meta_type_QWaylandSurface_ptr": ["address"],
+    "ritual_list_meta_sequence_QWaylandSurface_ptr": ["address"]
   }
 }

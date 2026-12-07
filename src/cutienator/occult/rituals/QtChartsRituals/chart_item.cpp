@@ -141,3 +141,22 @@ void ritual_set_9ChartItem8m_series(
     QAbstractSeriesPrivate *value) {
   self->m_series = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QList<ChartItem *>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_ChartItem_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<ChartItem *>>());
+}
+
+//  the QMetaSequence of QList<ChartItem *>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_ChartItem_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<ChartItem *>>());
+}

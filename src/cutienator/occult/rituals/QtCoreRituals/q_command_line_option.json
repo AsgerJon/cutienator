@@ -50,6 +50,9 @@
     "ritual_list_add_QCommandLineOption": ["nothing", "address", "address"],
     "ritual_list_size_QCommandLineOption": ["long long", "address"],
     "ritual_list_at_QCommandLineOption": ["address", "address", "long long"],
-    "ritual_list_drop_QCommandLineOption": ["nothing", "address"]
+    "ritual_list_drop_QCommandLineOption": ["nothing", "address"],
+    "ritual_meta_type_QCommandLineOption": ["address"],
+    "ritual_list_meta_type_QCommandLineOption": ["address"],
+    "ritual_list_meta_sequence_QCommandLineOption": ["address"]
   }
 }

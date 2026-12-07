@@ -124,6 +124,9 @@ class QQmlComponentPrivate(QObjectPrivate):
     'beginCreate', 'compilationUnit', 'fromTypeData', 'incubateObject',
     'setCompilationUnit', 'setCreationContext', holds a function that raises
     'NotImplementedError', and its docstring says why.
+  - Qt's QQmlComponentPrivate has static functions beside functions of the
+    object at 'setInitialProperties'. Through an object, as in C++, a call
+    only a static function takes is handed to it, through the class.
   """
 
   #  The enums Qt writes inside QQmlComponentPrivate, each a class in here as
@@ -1179,6 +1182,147 @@ class QQmlComponentPrivate(QObjectPrivate):
         'QMapI7QString8QVariantE',
         self._addressOf(object, 'QObject'), self._valueOf(properties),
     )
+
+  @overload(
+      WAIT['QV4.ExecutionEngine'], WAIT['QV4.QmlContext'], WAIT['QV4.Value'],
+      WAIT['QV4.Value'], RequiredProperties, QObject, QQmlObjectCreator,
+  )
+  @overload(
+      WAIT['QV4.ExecutionEngine'], WAIT['QV4.QmlContext'], WAIT['QV4.Value'],
+      WAIT['QV4.Value'], RequiredProperties, QObject, NoneType,
+  )
+  @overload(
+      WAIT['QV4.ExecutionEngine'], WAIT['QV4.QmlContext'], WAIT['QV4.Value'],
+      WAIT['QV4.Value'], RequiredProperties, NoneType, QQmlObjectCreator,
+  )
+  @overload(
+      WAIT['QV4.ExecutionEngine'], WAIT['QV4.QmlContext'], WAIT['QV4.Value'],
+      WAIT['QV4.Value'], RequiredProperties, NoneType, NoneType,
+  )
+  @overload(
+      WAIT['QV4.ExecutionEngine'], WAIT['QV4.QmlContext'], WAIT['QV4.Value'],
+      WAIT['QV4.Value'], NoneType, QObject, QQmlObjectCreator,
+  )
+  @overload(
+      WAIT['QV4.ExecutionEngine'], WAIT['QV4.QmlContext'], WAIT['QV4.Value'],
+      WAIT['QV4.Value'], NoneType, QObject, NoneType,
+  )
+  @overload(
+      WAIT['QV4.ExecutionEngine'], WAIT['QV4.QmlContext'], WAIT['QV4.Value'],
+      WAIT['QV4.Value'], NoneType, NoneType, QQmlObjectCreator,
+  )
+  @overload(
+      WAIT['QV4.ExecutionEngine'], WAIT['QV4.QmlContext'], WAIT['QV4.Value'],
+      WAIT['QV4.Value'], NoneType, NoneType, NoneType,
+  )
+  @overload(
+      WAIT['QV4.ExecutionEngine'], NoneType, WAIT['QV4.Value'],
+      WAIT['QV4.Value'], RequiredProperties, QObject, QQmlObjectCreator,
+  )
+  @overload(
+      WAIT['QV4.ExecutionEngine'], NoneType, WAIT['QV4.Value'],
+      WAIT['QV4.Value'], RequiredProperties, QObject, NoneType,
+  )
+  @overload(
+      WAIT['QV4.ExecutionEngine'], NoneType, WAIT['QV4.Value'],
+      WAIT['QV4.Value'], RequiredProperties, NoneType, QQmlObjectCreator,
+  )
+  @overload(
+      WAIT['QV4.ExecutionEngine'], NoneType, WAIT['QV4.Value'],
+      WAIT['QV4.Value'], RequiredProperties, NoneType, NoneType,
+  )
+  @overload(
+      WAIT['QV4.ExecutionEngine'], NoneType, WAIT['QV4.Value'],
+      WAIT['QV4.Value'], NoneType, QObject, QQmlObjectCreator,
+  )
+  @overload(
+      WAIT['QV4.ExecutionEngine'], NoneType, WAIT['QV4.Value'],
+      WAIT['QV4.Value'], NoneType, QObject, NoneType,
+  )
+  @overload(
+      WAIT['QV4.ExecutionEngine'], NoneType, WAIT['QV4.Value'],
+      WAIT['QV4.Value'], NoneType, NoneType, QQmlObjectCreator,
+  )
+  @overload(
+      WAIT['QV4.ExecutionEngine'], NoneType, WAIT['QV4.Value'],
+      WAIT['QV4.Value'], NoneType, NoneType, NoneType,
+  )
+  @overload(
+      NoneType, WAIT['QV4.QmlContext'], WAIT['QV4.Value'], WAIT['QV4.Value'],
+      RequiredProperties, QObject, QQmlObjectCreator,
+  )
+  @overload(
+      NoneType, WAIT['QV4.QmlContext'], WAIT['QV4.Value'], WAIT['QV4.Value'],
+      RequiredProperties, QObject, NoneType,
+  )
+  @overload(
+      NoneType, WAIT['QV4.QmlContext'], WAIT['QV4.Value'], WAIT['QV4.Value'],
+      RequiredProperties, NoneType, QQmlObjectCreator,
+  )
+  @overload(
+      NoneType, WAIT['QV4.QmlContext'], WAIT['QV4.Value'], WAIT['QV4.Value'],
+      RequiredProperties, NoneType, NoneType,
+  )
+  @overload(
+      NoneType, WAIT['QV4.QmlContext'], WAIT['QV4.Value'], WAIT['QV4.Value'],
+      NoneType, QObject, QQmlObjectCreator,
+  )
+  @overload(
+      NoneType, WAIT['QV4.QmlContext'], WAIT['QV4.Value'], WAIT['QV4.Value'],
+      NoneType, QObject, NoneType,
+  )
+  @overload(
+      NoneType, WAIT['QV4.QmlContext'], WAIT['QV4.Value'], WAIT['QV4.Value'],
+      NoneType, NoneType, QQmlObjectCreator,
+  )
+  @overload(
+      NoneType, WAIT['QV4.QmlContext'], WAIT['QV4.Value'], WAIT['QV4.Value'],
+      NoneType, NoneType, NoneType,
+  )
+  @overload(
+      NoneType, NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'],
+      RequiredProperties, QObject, QQmlObjectCreator,
+  )
+  @overload(
+      NoneType, NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'],
+      RequiredProperties, QObject, NoneType,
+  )
+  @overload(
+      NoneType, NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'],
+      RequiredProperties, NoneType, QQmlObjectCreator,
+  )
+  @overload(
+      NoneType, NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'],
+      RequiredProperties, NoneType, NoneType,
+  )
+  @overload(
+      NoneType, NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'], NoneType,
+      QObject, QQmlObjectCreator,
+  )
+  @overload(
+      NoneType, NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'], NoneType,
+      QObject, NoneType,
+  )
+  @overload(
+      NoneType, NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'], NoneType,
+      NoneType, QQmlObjectCreator,
+  )
+  @overload(
+      NoneType, NoneType, WAIT['QV4.Value'], WAIT['QV4.Value'], NoneType,
+      NoneType, NoneType,
+  )
+  def setInitialProperties(self, *args: object, **kwargs: object) -> None:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'QQmlComponentPrivate.setInitialProperties(...)', which calls Qt's
+    'static void
+    QQmlComponentPrivate::setInitialProperties(QV4::ExecutionEngine *engine,
+    QV4::QmlContext *qmlContext, const QV4::Value &o, const QV4::Value &v,
+    RequiredProperties *requiredProperties, QObject *createdComponent, const
+    QQmlObjectCreator *creator)'.
+    """
+    return QQmlComponentPrivate.setInitialProperties(*args, **kwargs)
 
   @staticmethod
   @overload(RequiredPropertyInfo)

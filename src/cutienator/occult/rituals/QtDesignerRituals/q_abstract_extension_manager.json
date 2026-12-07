@@ -17,6 +17,7 @@
     "ritual_take_QAbstractExtensionManager": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_ZN25QAbstractExtensionManagerC1Ev": ["address"]
+    "ritual_ZN25QAbstractExtensionManagerC1Ev": ["address"],
+    "ritual_meta_type_QAbstractExtensionManager": ["address"]
   }
 }

@@ -144,6 +144,8 @@
     "ritual_get_21QWidgetRepaintManager10perfFrames": ["int", "address"],
     "ritual_set_21QWidgetRepaintManager10perfFrames": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QWidgetRepaintManager": ["address"],
+    "ritual_method_list_QWidgetRepaintManager": ["address"]
   }
 }

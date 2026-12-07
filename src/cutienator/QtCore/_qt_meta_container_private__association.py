@@ -20,8 +20,9 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from . import QMetaAssociation, QMetaType, QVariant
-  from . import QtMetaContainerPrivate
+  from typing import Never
+
+  from . import QMetaAssociation, QMetaType, QVariant, QtMetaContainerPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -117,160 +118,6 @@ class Association(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def begin(self) -> QtMetaContainerPrivate.AssociativeConstIterator:
-    """
-    Calls Qt's 'ConstIterator QtMetaContainerPrivate::Association::begin()
-    const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qtmetacontainerprivate-association.html#begin
-
-    Returns
-    -------
-
-    QtMetaContainerPrivate.AssociativeConstIterator
-      A new cute QtMetaContainerPrivate::AssociativeConstIterator around the
-      copy Qt gave back. Python owns it.
-    """
-    #  ConstIterator QtMetaContainerPrivate::Association::begin() const
-    address = self.uglySide.call(
-        'ritual_ZNK22QtMetaContainerPrivate11Association5beginEv',
-    )
-    return self._ownConstIterator(address)
-
-  def end(self) -> QtMetaContainerPrivate.AssociativeConstIterator:
-    """
-    Calls Qt's 'ConstIterator QtMetaContainerPrivate::Association::end()
-    const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qtmetacontainerprivate-association.html#end
-
-    Returns
-    -------
-
-    QtMetaContainerPrivate.AssociativeConstIterator
-      A new cute QtMetaContainerPrivate::AssociativeConstIterator around the
-      copy Qt gave back. Python owns it.
-    """
-    #  ConstIterator QtMetaContainerPrivate::Association::end() const
-    address = self.uglySide.call(
-        'ritual_ZNK22QtMetaContainerPrivate11Association3endEv',
-    )
-    return self._ownConstIterator(address)
-
-  def constBegin(self) -> QtMetaContainerPrivate.AssociativeConstIterator:
-    """
-    Calls Qt's 'ConstIterator
-    QtMetaContainerPrivate::Association::constBegin() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qtmetacontainerprivate-association.html#constBegin
-
-    Returns
-    -------
-
-    QtMetaContainerPrivate.AssociativeConstIterator
-      A new cute QtMetaContainerPrivate::AssociativeConstIterator around the
-      copy Qt gave back. Python owns it.
-    """
-    #  ConstIterator QtMetaContainerPrivate::Association::constBegin() const
-    address = self.uglySide.call(
-        'ritual_ZNK22QtMetaContainerPrivate11Association10constBeginEv',
-    )
-    return self._ownConstIterator(address)
-
-  def constEnd(self) -> QtMetaContainerPrivate.AssociativeConstIterator:
-    """
-    Calls Qt's 'ConstIterator QtMetaContainerPrivate::Association::constEnd()
-    const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qtmetacontainerprivate-association.html#constEnd
-
-    Returns
-    -------
-
-    QtMetaContainerPrivate.AssociativeConstIterator
-      A new cute QtMetaContainerPrivate::AssociativeConstIterator around the
-      copy Qt gave back. Python owns it.
-    """
-    #  ConstIterator QtMetaContainerPrivate::Association::constEnd() const
-    address = self.uglySide.call(
-        'ritual_ZNK22QtMetaContainerPrivate11Association8constEndEv',
-    )
-    return self._ownConstIterator(address)
-
-  @overload(QVariant)
-  def find(
-      self,
-      key: QVariant,
-  ) -> QtMetaContainerPrivate.AssociativeConstIterator:
-    """
-    Calls Qt's 'ConstIterator QtMetaContainerPrivate::Association::find(const
-    QVariant &key) const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qtmetacontainerprivate-association.html#find
-
-    Parameters
-    ----------
-
-    key : QVariant
-      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
-      own.
-
-    Returns
-    -------
-
-    QtMetaContainerPrivate.AssociativeConstIterator
-      A new cute QtMetaContainerPrivate::AssociativeConstIterator around the
-      copy Qt gave back. Python owns it.
-    """
-    #  ConstIterator QtMetaContainerPrivate::Association::find(const
-    #      QVariant &key) const
-    address = self.uglySide.call(
-        'ritual_ZNK22QtMetaContainerPrivate11Association4findERK8QVariant',
-        self._valueOf(key),
-    )
-    return self._ownConstIterator(address)
-
-  @overload(QVariant)
-  def constFind(
-      self,
-      key: QVariant,
-  ) -> QtMetaContainerPrivate.AssociativeConstIterator:
-    """
-    Calls Qt's 'ConstIterator
-    QtMetaContainerPrivate::Association::constFind(const QVariant &key)
-    const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qtmetacontainerprivate-association.html#constFind
-
-    Parameters
-    ----------
-
-    key : QVariant
-      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
-      own.
-
-    Returns
-    -------
-
-    QtMetaContainerPrivate.AssociativeConstIterator
-      A new cute QtMetaContainerPrivate::AssociativeConstIterator around the
-      copy Qt gave back. Python owns it.
-    """
-    #  ConstIterator QtMetaContainerPrivate::Association::constFind(const
-    #      QVariant &key) const
-    address = self.uglySide.call(
-        'ritual_ZNK22QtMetaContainerPrivate11Association9constFindERK8QVar'
-        'iant',
-        self._valueOf(key),
-    )
-    return self._ownConstIterator(address)
 
   @overload(QVariant)
   def containsKey(self, key: QVariant) -> bool:
@@ -580,6 +427,184 @@ class Association(CuteMixin, metaclass=MetaCute):
         self._valueOf(key),
     )
 
+  def begin(self) -> QtMetaContainerPrivate.AssociativeConstIterator:
+    """
+    Calls Qt's 'ConstIterator QtMetaContainerPrivate::Association::begin()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmetacontainerprivate-association.html#begin
+
+    Returns
+    -------
+
+    QtMetaContainerPrivate.AssociativeConstIterator
+      A new cute QtMetaContainerPrivate::AssociativeConstIterator around the
+      copy Qt gave back. Python owns it.
+    """
+    #  ConstIterator QtMetaContainerPrivate::Association::begin() const
+    address = self.uglySide.call(
+        'ritual_ZNK22QtMetaContainerPrivate11Association5beginEv',
+    )
+    iterator = self._ownConstIterator(address)
+    #  Qt's iterator reads its iterable as long as it lives, its
+    #  removal included; see 'CuteMixin._standOn'.
+    iterator._standOn(self)
+    return iterator
+
+  def constBegin(self) -> QtMetaContainerPrivate.AssociativeConstIterator:
+    """
+    Calls Qt's 'ConstIterator
+    QtMetaContainerPrivate::Association::constBegin() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmetacontainerprivate-association.html#constBegin
+
+    Returns
+    -------
+
+    QtMetaContainerPrivate.AssociativeConstIterator
+      A new cute QtMetaContainerPrivate::AssociativeConstIterator around the
+      copy Qt gave back. Python owns it.
+    """
+    #  ConstIterator QtMetaContainerPrivate::Association::constBegin() const
+    address = self.uglySide.call(
+        'ritual_ZNK22QtMetaContainerPrivate11Association10constBeginEv',
+    )
+    iterator = self._ownConstIterator(address)
+    #  Qt's iterator reads its iterable as long as it lives, its
+    #  removal included; see 'CuteMixin._standOn'.
+    iterator._standOn(self)
+    return iterator
+
+  def constEnd(self) -> QtMetaContainerPrivate.AssociativeConstIterator:
+    """
+    Calls Qt's 'ConstIterator QtMetaContainerPrivate::Association::constEnd()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmetacontainerprivate-association.html#constEnd
+
+    Returns
+    -------
+
+    QtMetaContainerPrivate.AssociativeConstIterator
+      A new cute QtMetaContainerPrivate::AssociativeConstIterator around the
+      copy Qt gave back. Python owns it.
+    """
+    #  ConstIterator QtMetaContainerPrivate::Association::constEnd() const
+    address = self.uglySide.call(
+        'ritual_ZNK22QtMetaContainerPrivate11Association8constEndEv',
+    )
+    iterator = self._ownConstIterator(address)
+    #  Qt's iterator reads its iterable as long as it lives, its
+    #  removal included; see 'CuteMixin._standOn'.
+    iterator._standOn(self)
+    return iterator
+
+  @overload(QVariant)
+  def constFind(
+      self,
+      key: QVariant,
+  ) -> QtMetaContainerPrivate.AssociativeConstIterator:
+    """
+    Calls Qt's 'ConstIterator
+    QtMetaContainerPrivate::Association::constFind(const QVariant &key)
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmetacontainerprivate-association.html#constFind
+
+    Parameters
+    ----------
+
+    key : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    QtMetaContainerPrivate.AssociativeConstIterator
+      A new cute QtMetaContainerPrivate::AssociativeConstIterator around the
+      copy Qt gave back. Python owns it.
+    """
+    #  ConstIterator QtMetaContainerPrivate::Association::constFind(const
+    #      QVariant &key) const
+    address = self.uglySide.call(
+        'ritual_ZNK22QtMetaContainerPrivate11Association9constFindERK8QVar'
+        'iant',
+        self._valueOf(key),
+    )
+    iterator = self._ownConstIterator(address)
+    #  Qt's iterator reads its iterable as long as it lives, its
+    #  removal included; see 'CuteMixin._standOn'.
+    iterator._standOn(self)
+    return iterator
+
+  def end(self) -> QtMetaContainerPrivate.AssociativeConstIterator:
+    """
+    Calls Qt's 'ConstIterator QtMetaContainerPrivate::Association::end()
+    const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmetacontainerprivate-association.html#end
+
+    Returns
+    -------
+
+    QtMetaContainerPrivate.AssociativeConstIterator
+      A new cute QtMetaContainerPrivate::AssociativeConstIterator around the
+      copy Qt gave back. Python owns it.
+    """
+    #  ConstIterator QtMetaContainerPrivate::Association::end() const
+    address = self.uglySide.call(
+        'ritual_ZNK22QtMetaContainerPrivate11Association3endEv',
+    )
+    iterator = self._ownConstIterator(address)
+    #  Qt's iterator reads its iterable as long as it lives, its
+    #  removal included; see 'CuteMixin._standOn'.
+    iterator._standOn(self)
+    return iterator
+
+  @overload(QVariant)
+  def find(
+      self,
+      key: QVariant,
+  ) -> QtMetaContainerPrivate.AssociativeConstIterator:
+    """
+    Calls Qt's 'ConstIterator QtMetaContainerPrivate::Association::find(const
+    QVariant &key) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qtmetacontainerprivate-association.html#find
+
+    Parameters
+    ----------
+
+    key : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    QtMetaContainerPrivate.AssociativeConstIterator
+      A new cute QtMetaContainerPrivate::AssociativeConstIterator around the
+      copy Qt gave back. Python owns it.
+    """
+    #  ConstIterator QtMetaContainerPrivate::Association::find(const
+    #      QVariant &key) const
+    address = self.uglySide.call(
+        'ritual_ZNK22QtMetaContainerPrivate11Association4findERK8QVariant',
+        self._valueOf(key),
+    )
+    iterator = self._ownConstIterator(address)
+    #  Qt's iterator reads its iterable as long as it lives, its
+    #  removal included; see 'CuteMixin._standOn'.
+    iterator._standOn(self)
+    return iterator
+
   def mutableBegin(self) -> QtMetaContainerPrivate.AssociativeIterator:
     """
     Calls Qt's 'Iterator
@@ -599,7 +624,11 @@ class Association(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call(
         'ritual_ZN22QtMetaContainerPrivate11Association12mutableBeginEv',
     )
-    return self._ownIterator(address)
+    iterator = self._ownIterator(address)
+    #  Qt's iterator reads its iterable as long as it lives, its
+    #  removal included; see 'CuteMixin._standOn'.
+    iterator._standOn(self)
+    return iterator
 
   def mutableEnd(self) -> QtMetaContainerPrivate.AssociativeIterator:
     """
@@ -619,7 +648,11 @@ class Association(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call(
         'ritual_ZN22QtMetaContainerPrivate11Association10mutableEndEv',
     )
-    return self._ownIterator(address)
+    iterator = self._ownIterator(address)
+    #  Qt's iterator reads its iterable as long as it lives, its
+    #  removal included; see 'CuteMixin._standOn'.
+    iterator._standOn(self)
+    return iterator
 
   @overload(QVariant)
   def mutableFind(
@@ -654,4 +687,8 @@ class Association(CuteMixin, metaclass=MetaCute):
         'ariant',
         self._valueOf(key),
     )
-    return self._ownIterator(address)
+    iterator = self._ownIterator(address)
+    #  Qt's iterator reads its iterable as long as it lives, its
+    #  removal included; see 'CuteMixin._standOn'.
+    iterator._standOn(self)
+    return iterator

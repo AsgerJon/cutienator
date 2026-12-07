@@ -16,6 +16,7 @@
       "nothing", "address", "int"
     ],
     "ritual_get_17QTextFragmentData6format": ["int", "address"],
-    "ritual_set_17QTextFragmentData6format": ["nothing", "address", "int"]
+    "ritual_set_17QTextFragmentData6format": ["nothing", "address", "int"],
+    "ritual_meta_type_QTextFragmentData": ["address"]
   }
 }

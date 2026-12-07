@@ -83,6 +83,7 @@
     "ritual_get_18QSSGRenderGeometry8m_bounds": ["address", "address"],
     "ritual_set_18QSSGRenderGeometry8m_bounds": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGRenderGeometry": ["address"]
   }
 }

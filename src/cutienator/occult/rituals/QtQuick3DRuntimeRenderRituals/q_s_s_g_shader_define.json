@@ -16,6 +16,9 @@
     "ritual_list_add_QSSGShaderDefine": ["nothing", "address", "address"],
     "ritual_list_size_QSSGShaderDefine": ["long long", "address"],
     "ritual_list_at_QSSGShaderDefine": ["address", "address", "long long"],
-    "ritual_list_drop_QSSGShaderDefine": ["nothing", "address"]
+    "ritual_list_drop_QSSGShaderDefine": ["nothing", "address"],
+    "ritual_meta_type_QSSGShaderDefine": ["address"],
+    "ritual_list_meta_type_QSSGShaderDefine": ["address"],
+    "ritual_list_meta_sequence_QSSGShaderDefine": ["address"]
   }
 }

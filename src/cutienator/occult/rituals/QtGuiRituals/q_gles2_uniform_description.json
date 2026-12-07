@@ -33,6 +33,7 @@
     "ritual_get_24QGles2UniformDescription8arrayDim": ["int", "address"],
     "ritual_set_24QGles2UniformDescription8arrayDim": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QGles2UniformDescription": ["address"]
   }
 }

@@ -15,6 +15,7 @@
     "ritual_get_21QSystemSemaphoreWin329semaphore": ["address", "address"],
     "ritual_set_21QSystemSemaphoreWin329semaphore": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSystemSemaphoreWin32": ["address"]
   }
 }

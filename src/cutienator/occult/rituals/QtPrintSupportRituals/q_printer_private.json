@@ -93,6 +93,7 @@
     "ritual_get_15QPrinterPrivate12m_properties": ["address", "address"],
     "ritual_set_15QPrinterPrivate12m_properties": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QPrinterPrivate": ["address"]
   }
 }

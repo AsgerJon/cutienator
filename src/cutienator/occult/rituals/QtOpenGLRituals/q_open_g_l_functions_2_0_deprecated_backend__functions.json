@@ -229,6 +229,9 @@
     ],
     "ritual_set_38QOpenGLFunctions_2_0_DeprecatedBackend9Functions14VertexAttrib1d": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QOpenGLFunctions_2_0_DeprecatedBackend_Functions": [
+      "address"
     ]
   }
 }

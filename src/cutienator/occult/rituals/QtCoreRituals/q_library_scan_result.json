@@ -15,6 +15,7 @@
     "ritual_get_18QLibraryScanResult6length": ["long long", "address"],
     "ritual_set_18QLibraryScanResult6length": [
       "nothing", "address", "long long"
-    ]
+    ],
+    "ritual_meta_type_QLibraryScanResult": ["address"]
   }
 }

@@ -43,3 +43,16 @@ void ritual_ZN10QtTaskTree8Iterator8LazyListD1Ev(
     QtTaskTree::Iterator::LazyList *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QtTaskTree::Iterator::LazyList, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QtTaskTree_Iterator_LazyList() {
+  return new QMetaType(QMetaType::fromType<QtTaskTree::Iterator::LazyList>());
+}

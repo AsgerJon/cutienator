@@ -43,6 +43,7 @@
     ],
     "ritual_set_27QRhiVulkanQueueSubmitParams21presentWaitSemaphores": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QRhiVulkanQueueSubmitParams": ["address"]
   }
 }

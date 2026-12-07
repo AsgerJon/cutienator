@@ -512,3 +512,35 @@ void ritual_map_drop_QHash_QNetworkRequest__Attribute_QVariant(
     QHash<QNetworkRequest::Attribute, QVariant> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QNetworkRequest, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QNetworkRequest() {
+  return new QMetaType(QMetaType::fromType<QNetworkRequest>());
+}
+
+//  the meta-object moc wrote for QNetworkRequest, which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QNetworkRequest() {
+  return &QNetworkRequest::staticMetaObject;
+}
+
+//  the QMetaType of QHash<QNetworkRequest::Attribute, QVariant>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_QNetworkRequest__Attribute_QVariant() {
+  return new QMetaType(QMetaType::fromType<QHash<QNetworkRequest::Attribute, QVariant>>());
+}
+
+//  the QMetaAssociation of QHash<QNetworkRequest::Attribute, QVariant>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_QNetworkRequest__Attribute_QVariant() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<QNetworkRequest::Attribute, QVariant>>());
+}

@@ -295,3 +295,29 @@ void ritual_qset_drop_QQmlSA__PropertyPass_ptr(
     QSet<QQmlSA::PropertyPass *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QQmlSA::PropertyPass, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlSA_PropertyPass() {
+  return new QMetaType(QMetaType::fromType<QQmlSA::PropertyPass>());
+}
+
+//  the QMetaType of QSet<QQmlSA::PropertyPass *>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_qset_meta_type_QQmlSA__PropertyPass_ptr() {
+  return new QMetaType(QMetaType::fromType<QSet<QQmlSA::PropertyPass *>>());
+}
+
+//  the QMetaSequence of QSet<QQmlSA::PropertyPass *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_qset_meta_sequence_QQmlSA__PropertyPass_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QSet<QQmlSA::PropertyPass *>>());
+}

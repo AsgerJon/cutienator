@@ -26,6 +26,7 @@
     ],
     "ritual_ZN10QSemaphore17try_acquire_untilINSt6chrono3_V212steady_clockENS1_8durationIlSt5ratioILl1ELl1000000000EEEEEEbRKNS1_10time_pointIT_T0_EE": [
       "bool", "address", "long long"
-    ]
+    ],
+    "ritual_meta_type_QSemaphore": ["address"]
   }
 }

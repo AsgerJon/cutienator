@@ -24,6 +24,7 @@
     ],
     "ritual_set_18QMetalRenderBuffer19lastActiveFrameSlot": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QMetalRenderBuffer": ["address"]
   }
 }

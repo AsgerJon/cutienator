@@ -23,6 +23,7 @@
     "ritual_get_16QMetaStringTable9m_entries": ["address", "address"],
     "ritual_set_16QMetaStringTable9m_entries": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QMetaStringTable": ["address"]
   }
 }

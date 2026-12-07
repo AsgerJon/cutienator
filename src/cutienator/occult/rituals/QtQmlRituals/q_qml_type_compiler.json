@@ -104,6 +104,7 @@
     "ritual_get_16QQmlTypeCompiler8typeData": ["address", "address"],
     "ritual_set_16QQmlTypeCompiler8typeData": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlTypeCompiler": ["address"]
   }
 }

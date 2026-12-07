@@ -14,6 +14,7 @@
     ],
     "ritual_take_Qt3DRender_QBufferCapturePrivate": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_QBufferCapturePrivate": ["address"]
   }
 }

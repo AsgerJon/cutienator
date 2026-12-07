@@ -24,6 +24,9 @@
     "ritual_get_13QStaticPlugin11rawMetaData": ["address", "address"],
     "ritual_set_13QStaticPlugin11rawMetaData": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QStaticPlugin": ["address"],
+    "ritual_list_meta_type_QStaticPlugin": ["address"],
+    "ritual_list_meta_sequence_QStaticPlugin": ["address"]
   }
 }

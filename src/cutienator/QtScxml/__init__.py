@@ -109,6 +109,169 @@ else:
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('DocumentModel', 'QScxmlExecutableContent', 'QScxmlInternal',)
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_document_model__abstract_state',
+       'AbstractState'):
+          'DocumentModel.AbstractState',
+      ('_document_model__assign', 'Assign'): 'DocumentModel.Assign',
+      ('_document_model__cancel', 'Cancel'): 'DocumentModel.Cancel',
+      ('_document_model__data_element',
+       'DataElement'):
+          'DocumentModel.DataElement',
+      ('_document_model__done_data', 'DoneData'): 'DocumentModel.DoneData',
+      ('_document_model__foreach', 'Foreach'): 'DocumentModel.Foreach',
+      ('_document_model__history_state',
+       'HistoryState'):
+          'DocumentModel.HistoryState',
+      ('_document_model__if', 'If'): 'DocumentModel.If',
+      ('_document_model__instruction',
+       'Instruction'):
+          'DocumentModel.Instruction',
+      ('_document_model__invoke', 'Invoke'): 'DocumentModel.Invoke',
+      ('_document_model__log', 'Log'): 'DocumentModel.Log',
+      ('_document_model__node', 'Node'): 'DocumentModel.Node',
+      ('_document_model__node_visitor',
+       'NodeVisitor'):
+          'DocumentModel.NodeVisitor',
+      ('_document_model__param', 'Param'): 'DocumentModel.Param',
+      ('_document_model__raise', 'Raise'): 'DocumentModel.Raise',
+      ('_document_model__script', 'Script'): 'DocumentModel.Script',
+      ('_document_model__scxml', 'Scxml'): 'DocumentModel.Scxml',
+      ('_document_model__scxml_document',
+       'ScxmlDocument'):
+          'DocumentModel.ScxmlDocument',
+      ('_document_model__send', 'Send'): 'DocumentModel.Send',
+      ('_document_model__state', 'State'): 'DocumentModel.State',
+      ('_document_model__state_container',
+       'StateContainer'):
+          'DocumentModel.StateContainer',
+      ('_document_model__state_or_transition',
+       'StateOrTransition'):
+          'DocumentModel.StateOrTransition',
+      ('_document_model__transition',
+       'Transition'):
+          'DocumentModel.Transition',
+      ('_document_model__xml_location',
+       'XmlLocation'):
+          'DocumentModel.XmlLocation',
+      ('_q_scxml_compiler',
+       'QScxmlCompiler.Loader'):
+          'QScxmlCompiler.Loader',
+      ('_q_scxml_compiler_private',
+       'QScxmlCompilerPrivate.DefaultLoader'):
+          'QScxmlCompilerPrivate.DefaultLoader',
+      ('_q_scxml_compiler_private',
+       'QScxmlCompilerPrivate.ParserState'):
+          'QScxmlCompilerPrivate.ParserState',
+      ('_q_scxml_data_model',
+       'QScxmlDataModel.ForeachLoopBody'):
+          'QScxmlDataModel.ForeachLoopBody',
+      ('_q_scxml_executable_content__assign',
+       'Assign'):
+          'QScxmlExecutableContent.Assign',
+      ('_q_scxml_executable_content__assignment_info',
+       'AssignmentInfo'):
+          'QScxmlExecutableContent.AssignmentInfo',
+      ('_q_scxml_executable_content__cancel',
+       'Cancel'):
+          'QScxmlExecutableContent.Cancel',
+      ('_q_scxml_executable_content__done_data',
+       'DoneData'):
+          'QScxmlExecutableContent.DoneData',
+      ('_q_scxml_executable_content__evaluator_info',
+       'EvaluatorInfo'):
+          'QScxmlExecutableContent.EvaluatorInfo',
+      ('_q_scxml_executable_content__foreach',
+       'Foreach'):
+          'QScxmlExecutableContent.Foreach',
+      ('_q_scxml_executable_content__foreach_info',
+       'ForeachInfo'):
+          'QScxmlExecutableContent.ForeachInfo',
+      ('_q_scxml_executable_content__if',
+       'If'):
+          'QScxmlExecutableContent.If',
+      ('_q_scxml_executable_content__initialize',
+       'Initialize'):
+          'QScxmlExecutableContent.Initialize',
+      ('_q_scxml_executable_content__instruction',
+       'Instruction'):
+          'QScxmlExecutableContent.Instruction',
+      ('_q_scxml_executable_content__instruction_sequence',
+       'InstructionSequence'):
+          'QScxmlExecutableContent.InstructionSequence',
+      ('_q_scxml_executable_content__instruction_sequences',
+       'InstructionSequences'):
+          'QScxmlExecutableContent.InstructionSequences',
+      ('_q_scxml_executable_content__invoke_info',
+       'InvokeInfo'):
+          'QScxmlExecutableContent.InvokeInfo',
+      ('_q_scxml_executable_content__java_script',
+       'JavaScript'):
+          'QScxmlExecutableContent.JavaScript',
+      ('_q_scxml_executable_content__log',
+       'Log'):
+          'QScxmlExecutableContent.Log',
+      ('_q_scxml_executable_content__parameter_info',
+       'ParameterInfo'):
+          'QScxmlExecutableContent.ParameterInfo',
+      ('_q_scxml_executable_content__raise',
+       'Raise'):
+          'QScxmlExecutableContent.Raise',
+      ('_q_scxml_executable_content__send',
+       'Send'):
+          'QScxmlExecutableContent.Send',
+      ('_q_scxml_executable_content__state_table',
+       'StateTable'):
+          'QScxmlExecutableContent.StateTable',
+      ('_q_scxml_executable_content__state_table',
+       'StateTable.Array'):
+          'QScxmlExecutableContent.StateTable.Array',
+      ('_q_scxml_executable_content__state_table',
+       'StateTable.Array.const_iterator'):
+          'QScxmlExecutableContent.StateTable.Array.const_iterator',
+      ('_q_scxml_executable_content__state_table',
+       'StateTable.State'):
+          'QScxmlExecutableContent.StateTable.State',
+      ('_q_scxml_executable_content__state_table',
+       'StateTable.Transition'):
+          'QScxmlExecutableContent.StateTable.Transition',
+      ('_q_scxml_internal__event_loop_hook',
+       'EventLoopHook'):
+          'QScxmlInternal.EventLoopHook',
+      ('_q_scxml_internal__generated_table_data',
+       'GeneratedTableData'):
+          'QScxmlInternal.GeneratedTableData',
+      ('_q_scxml_internal__generated_table_data',
+       'GeneratedTableData.DataModelInfo'):
+          'QScxmlInternal.GeneratedTableData.DataModelInfo',
+      ('_q_scxml_internal__generated_table_data',
+       'GeneratedTableData.MetaDataInfo'):
+          'QScxmlInternal.GeneratedTableData.MetaDataInfo',
+      ('_q_scxml_internal__scxml_event_router',
+       'ScxmlEventRouter'):
+          'QScxmlInternal.ScxmlEventRouter',
+      ('_q_scxml_internal__state_machine_info_proxy',
+       'StateMachineInfoProxy'):
+          'QScxmlInternal.StateMachineInfoProxy',
+      ('_q_scxml_state_machine_private',
+       'QScxmlStateMachinePrivate.HistoryContent'):
+          'QScxmlStateMachinePrivate.HistoryContent',
+      ('_q_scxml_state_machine_private',
+       'QScxmlStateMachinePrivate.InvokedService'):
+          'QScxmlStateMachinePrivate.InvokedService',
+      ('_q_scxml_state_machine_private',
+       'QScxmlStateMachinePrivate.OrderedSet'):
+          'QScxmlStateMachinePrivate.OrderedSet',
+      ('_q_scxml_state_machine_private',
+       'QScxmlStateMachinePrivate.ParserData'):
+          'QScxmlStateMachinePrivate.ParserData',
+      ('_q_scxml_state_machine_private',
+       'QScxmlStateMachinePrivate.Queue'):
+          'QScxmlStateMachinePrivate.Queue',
+  }
 
 
   def __getattr__(name: str) -> Any:

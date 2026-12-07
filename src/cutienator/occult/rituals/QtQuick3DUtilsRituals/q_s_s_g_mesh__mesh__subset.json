@@ -40,6 +40,9 @@
     "ritual_list_at_QSSGMesh__Mesh__Subset": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QSSGMesh__Mesh__Subset": ["nothing", "address"]
+    "ritual_list_drop_QSSGMesh__Mesh__Subset": ["nothing", "address"],
+    "ritual_meta_type_QSSGMesh_Mesh_Subset": ["address"],
+    "ritual_list_meta_type_QSSGMesh__Mesh__Subset": ["address"],
+    "ritual_list_meta_sequence_QSSGMesh__Mesh__Subset": ["address"]
   }
 }

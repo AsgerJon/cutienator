@@ -15,6 +15,7 @@
     "ritual_get_4QCss13StyleSelector7NodePtr2id": ["int", "address"],
     "ritual_set_4QCss13StyleSelector7NodePtr2id": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QCss_StyleSelector_NodePtr": ["address"]
   }
 }

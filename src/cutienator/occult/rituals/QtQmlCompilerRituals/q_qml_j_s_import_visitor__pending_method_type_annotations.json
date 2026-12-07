@@ -31,6 +31,15 @@
     ],
     "ritual_ZN19QQmlJSImportVisitor28PendingMethodTypeAnnotationsD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QQmlJSImportVisitor_PendingMethodTypeAnnotations": [
+      "address"
+    ],
+    "ritual_list_meta_type_QQmlJSImportVisitor__PendingMethodTypeAnnotations": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QQmlJSImportVisitor__PendingMethodTypeAnnotations": [
+      "address"
     ]
   }
 }

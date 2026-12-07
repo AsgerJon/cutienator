@@ -39,6 +39,7 @@
     "ritual_get_23QSqlCachedResultPrivate5atEnd": ["bool", "address"],
     "ritual_set_23QSqlCachedResultPrivate5atEnd": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QSqlCachedResultPrivate": ["address"]
   }
 }

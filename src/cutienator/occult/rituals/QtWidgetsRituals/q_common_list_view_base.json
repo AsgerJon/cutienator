@@ -196,6 +196,7 @@
     ],
     "ritual_own_ZNK19QCommonListViewBase21verticalScrollToValueEiN17QAbstractItemView10ScrollHintEbbRK5QRectS4_": [
       "int", "address", "int", "int", "bool", "bool", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QCommonListViewBase": ["address"]
   }
 }

@@ -18,6 +18,7 @@
     "ritual_get_20QPlaceContentPrivate4data": ["address", "address"],
     "ritual_set_20QPlaceContentPrivate4data": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QPlaceContentPrivate": ["address"]
   }
 }

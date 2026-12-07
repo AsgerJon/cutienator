@@ -40,3 +40,20 @@ q23::detail::swap_adl_tests::tag *ritual_ZN3q236detail14swap_adl_tests3tagC1ERKS
 }
 
 #endif  // !(defined(_MSC_VER) && _MSC_VER <= 1900)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if !(defined(_MSC_VER) && _MSC_VER <= 1900)
+
+//  the QMetaType of q23::detail::swap_adl_tests::tag, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_q23_detail_swap_adl_tests_tag() {
+  return new QMetaType(QMetaType::fromType<q23::detail::swap_adl_tests::tag>());
+}
+
+#endif  // !(defined(_MSC_VER) && _MSC_VER <= 1900)

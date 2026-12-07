@@ -35,6 +35,7 @@
     "ritual_get_15QStaticTextItem11usesRawFont": ["char", "address"],
     "ritual_set_15QStaticTextItem11usesRawFont": [
       "nothing", "address", "char"
-    ]
+    ],
+    "ritual_meta_type_QStaticTextItem": ["address"]
   }
 }

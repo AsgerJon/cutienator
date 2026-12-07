@@ -15,6 +15,10 @@
     ],
     "ritual_set_22QSGPlainTexturePrivate20m_last_mipmap_filter": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_take_QSGPlainTexturePrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QSGPlainTexturePrivate": ["address"]
   }
 }

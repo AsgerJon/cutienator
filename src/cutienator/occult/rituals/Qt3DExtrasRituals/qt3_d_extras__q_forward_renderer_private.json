@@ -53,6 +53,7 @@
     ],
     "ritual_set_10Qt3DExtras23QForwardRendererPrivate14m_debugOverlay": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DExtras_QForwardRendererPrivate": ["address"]
   }
 }

@@ -96,6 +96,10 @@
     "ritual_get_22QPointingDevicePrivate13toolProximity": ["bool", "address"],
     "ritual_set_22QPointingDevicePrivate13toolProximity": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_take_QPointingDevicePrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QPointingDevicePrivate": ["address"]
   }
 }

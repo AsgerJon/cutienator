@@ -23,6 +23,10 @@
     ],
     "ritual_set_10Qt3DRender25QGraphicsApiFilterPrivate6m_data": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_Qt3DRender_QGraphicsApiFilterPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_Qt3DRender_QGraphicsApiFilterPrivate": ["address"]
   }
 }

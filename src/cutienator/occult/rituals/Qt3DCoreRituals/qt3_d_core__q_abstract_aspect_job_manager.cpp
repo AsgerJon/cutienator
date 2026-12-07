@@ -16,31 +16,32 @@
 typedef void (*CuteQt3DCore_QAbstractAspectJobManagerCall0)(const void *, int *);
 typedef void (*CuteQt3DCore_QAbstractAspectJobManagerCall1)(const void *, const std::vector<Qt3DCore::QAspectJobPtr> *, int *);
 typedef int (*CuteQt3DCore_QAbstractAspectJobManagerCall2)(const void *, int *);
+typedef void (*CuteQt3DCore_QAbstractAspectJobManagerCall3)(const void *, void *, void *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQt3DCore_QAbstractAspectJobManagerCall3)(const void *, QEvent *, int *);
+typedef bool (*CuteQt3DCore_QAbstractAspectJobManagerCall4)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQt3DCore_QAbstractAspectJobManagerCall4)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQt3DCore_QAbstractAspectJobManagerCall5)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQt3DCore_QAbstractAspectJobManagerCall5)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQt3DCore_QAbstractAspectJobManagerCall6)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQt3DCore_QAbstractAspectJobManagerCall6)(const void *, QChildEvent *, int *);
+typedef void (*CuteQt3DCore_QAbstractAspectJobManagerCall7)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQt3DCore_QAbstractAspectJobManagerCall7)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQt3DCore_QAbstractAspectJobManagerCall8)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQt3DCore_QAbstractAspectJobManagerCall8)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQt3DCore_QAbstractAspectJobManagerCall9)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQt3DCore_QAbstractAspectJobManagerCall10)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQt3DCore_QAbstractAspectJobManager : public Qt3DCore::QAbstractAspectJobManager {
 public:
   using Qt3DCore::QAbstractAspectJobManager::QAbstractAspectJobManager;
-  void *taken[10] = {};
+  void *taken[11] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN8Qt3DCore25QAbstractAspectJobManager10initializeEv")) {
@@ -55,45 +56,49 @@ public:
       taken[2] = call;
       return true;
     }
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN8Qt3DCore25QAbstractAspectJobManager24waitForPerThreadFunctionEPFvPvES1_")) {
       taken[3] = call;
       return true;
     }
-#endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
       taken[4] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[5] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[6] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[7] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[8] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[9] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[10] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -103,10 +108,10 @@ public:
   //  void Qt3DCore::QAbstractAspectJobManager::initialize()
   void initialize() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQt3DCore_QAbstractAspectJobManagerCall0 call = reinterpret_cast<CuteQt3DCore_QAbstractAspectJobManagerCall0>(taken[0]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DCore_QAbstractAspectJobManagerCall0 cuteCall = reinterpret_cast<CuteQt3DCore_QAbstractAspectJobManagerCall0>(taken[0]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     Qt3DCore::QAbstractAspectJobManager::initialize();
   }
@@ -116,32 +121,45 @@ public:
   void enqueueJobs(
       const std::vector<Qt3DCore::QAspectJobPtr> &jobQueue) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQt3DCore_QAbstractAspectJobManagerCall1 call = reinterpret_cast<CuteQt3DCore_QAbstractAspectJobManagerCall1>(taken[1]);
-      call(this, &jobQueue, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQt3DCore_QAbstractAspectJobManagerCall1 cuteCall = reinterpret_cast<CuteQt3DCore_QAbstractAspectJobManagerCall1>(taken[1]);
+      cuteCall(this, &jobQueue, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  int Qt3DCore::QAbstractAspectJobManager::waitForAllJobs()
   int waitForAllJobs() override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQt3DCore_QAbstractAspectJobManagerCall2 call = reinterpret_cast<CuteQt3DCore_QAbstractAspectJobManagerCall2>(taken[2]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQt3DCore_QAbstractAspectJobManagerCall2 cuteCall = reinterpret_cast<CuteQt3DCore_QAbstractAspectJobManagerCall2>(taken[2]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return int();
+  }
+
+  //  void Qt3DCore::QAbstractAspectJobManager::waitForPerThreadFunction(Jo
+  //      bFunction func, void *arg)
+  void waitForPerThreadFunction(
+      Qt3DCore::QAbstractAspectJobManager::JobFunction func,
+      void *arg) override {
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQt3DCore_QAbstractAspectJobManagerCall3 cuteCall = reinterpret_cast<CuteQt3DCore_QAbstractAspectJobManagerCall3>(taken[3]);
+      cuteCall(this, reinterpret_cast<void *>(func), arg, &cuteHandled);
+      if (cuteHandled) return;
+    }
   }
 
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[3]) {
-      int handled = 0;
-      CuteQt3DCore_QAbstractAspectJobManagerCall3 call = reinterpret_cast<CuteQt3DCore_QAbstractAspectJobManagerCall3>(taken[3]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQt3DCore_QAbstractAspectJobManagerCall4 cuteCall = reinterpret_cast<CuteQt3DCore_QAbstractAspectJobManagerCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -150,11 +168,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQt3DCore_QAbstractAspectJobManagerCall4 call = reinterpret_cast<CuteQt3DCore_QAbstractAspectJobManagerCall4>(taken[4]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQt3DCore_QAbstractAspectJobManagerCall5 cuteCall = reinterpret_cast<CuteQt3DCore_QAbstractAspectJobManagerCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -163,11 +181,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQt3DCore_QAbstractAspectJobManagerCall5 call = reinterpret_cast<CuteQt3DCore_QAbstractAspectJobManagerCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQt3DCore_QAbstractAspectJobManagerCall6 cuteCall = reinterpret_cast<CuteQt3DCore_QAbstractAspectJobManagerCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -176,11 +194,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQt3DCore_QAbstractAspectJobManagerCall6 call = reinterpret_cast<CuteQt3DCore_QAbstractAspectJobManagerCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQt3DCore_QAbstractAspectJobManagerCall7 cuteCall = reinterpret_cast<CuteQt3DCore_QAbstractAspectJobManagerCall7>(taken[7]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -189,11 +207,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQt3DCore_QAbstractAspectJobManagerCall7 call = reinterpret_cast<CuteQt3DCore_QAbstractAspectJobManagerCall7>(taken[7]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQt3DCore_QAbstractAspectJobManagerCall8 cuteCall = reinterpret_cast<CuteQt3DCore_QAbstractAspectJobManagerCall8>(taken[8]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -202,11 +220,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQt3DCore_QAbstractAspectJobManagerCall8 call = reinterpret_cast<CuteQt3DCore_QAbstractAspectJobManagerCall8>(taken[8]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQt3DCore_QAbstractAspectJobManagerCall9 cuteCall = reinterpret_cast<CuteQt3DCore_QAbstractAspectJobManagerCall9>(taken[9]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -215,11 +233,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQt3DCore_QAbstractAspectJobManagerCall9 call = reinterpret_cast<CuteQt3DCore_QAbstractAspectJobManagerCall9>(taken[9]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQt3DCore_QAbstractAspectJobManagerCall10 cuteCall = reinterpret_cast<CuteQt3DCore_QAbstractAspectJobManagerCall10>(taken[10]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -369,4 +387,16 @@ extern "C" Q_DECL_EXPORT
 void ritual_own_ZN8Qt3DCore25QAbstractAspectJobManager10initializeEv(
     Qt3DCore::QAbstractAspectJobManager *self) {
   self->Qt3DCore::QAbstractAspectJobManager::initialize();
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  Qt3DCore::QAbstractAspectJobManager::QAbstractAspectJobManager(QObject
+//      *p)
+extern "C" Q_DECL_EXPORT
+Qt3DCore::QAbstractAspectJobManager *ritual_ZN8Qt3DCore25QAbstractAspectJobManagerC1EP7QObject(
+    QObject *p) {
+  return new CuteQt3DCore_QAbstractAspectJobManager(p);
 }

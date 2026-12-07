@@ -61,6 +61,11 @@
     "ritual_list_at_QList_QDoubleVector2D": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QList_QDoubleVector2D": ["nothing", "address"]
+    "ritual_list_drop_QList_QDoubleVector2D": ["nothing", "address"],
+    "ritual_meta_type_QDoubleVector2D": ["address"],
+    "ritual_list_meta_type_QDoubleVector2D": ["address"],
+    "ritual_list_meta_sequence_QDoubleVector2D": ["address"],
+    "ritual_list_meta_type_QList_QDoubleVector2D": ["address"],
+    "ritual_list_meta_sequence_QList_QDoubleVector2D": ["address"]
   }
 }

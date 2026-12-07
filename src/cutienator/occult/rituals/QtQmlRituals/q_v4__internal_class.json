@@ -19,6 +19,7 @@
     ],
     "ritual_ZN3QV413InternalClassaSEPNS_4Heap13InternalClassE": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_InternalClass": ["address"]
   }
 }

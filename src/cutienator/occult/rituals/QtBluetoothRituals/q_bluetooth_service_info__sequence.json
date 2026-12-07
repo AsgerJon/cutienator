@@ -12,6 +12,7 @@
     "ritual_ZN21QBluetoothServiceInfo8SequenceD1Ev": ["nothing", "address"],
     "ritual_ZN21QBluetoothServiceInfo8SequenceC1ERKS0_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QBluetoothServiceInfo_Sequence": ["address"]
   }
 }

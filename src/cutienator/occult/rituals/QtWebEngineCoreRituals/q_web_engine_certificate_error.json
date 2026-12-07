@@ -34,6 +34,8 @@
     ],
     "ritual_ZN26QWebEngineCertificateErrorC1ERK14QSharedPointerIN15QtWebEngineCore26CertificateErrorControllerEE": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QWebEngineCertificateError": ["address"],
+    "ritual_method_list_QWebEngineCertificateError": ["address"]
   }
 }

@@ -16,6 +16,7 @@
     "ritual_get_11QQuaternion4Axis1y": ["float", "address"],
     "ritual_set_11QQuaternion4Axis1y": ["nothing", "address", "float"],
     "ritual_get_11QQuaternion4Axis1z": ["float", "address"],
-    "ritual_set_11QQuaternion4Axis1z": ["nothing", "address", "float"]
+    "ritual_set_11QQuaternion4Axis1z": ["nothing", "address", "float"],
+    "ritual_meta_type_QQuaternion_Axis": ["address"]
   }
 }

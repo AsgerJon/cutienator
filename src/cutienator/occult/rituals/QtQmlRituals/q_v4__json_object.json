@@ -34,6 +34,7 @@
     ],
     "ritual_ZN3QV410JsonObject11toJsonArrayEPKNS_6ObjectER4QSetINS_10ObjectItemEE": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_JsonObject": ["address"]
   }
 }

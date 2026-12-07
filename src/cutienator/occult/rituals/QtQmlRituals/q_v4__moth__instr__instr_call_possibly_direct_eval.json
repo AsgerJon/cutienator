@@ -23,6 +23,9 @@
     ],
     "ritual_set_3QV44Moth5Instr28instr_CallPossiblyDirectEval4argv": [
       "nothing", "address", "int"
+    ],
+    "ritual_meta_type_QV4_Moth_Instr_instr_CallPossiblyDirectEval": [
+      "address"
     ]
   }
 }

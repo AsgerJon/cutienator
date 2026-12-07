@@ -44,6 +44,7 @@
     "ritual_get_23QStyleOptionProgressBar11bottomToTop": ["bool", "address"],
     "ritual_set_23QStyleOptionProgressBar11bottomToTop": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QStyleOptionProgressBar": ["address"]
   }
 }

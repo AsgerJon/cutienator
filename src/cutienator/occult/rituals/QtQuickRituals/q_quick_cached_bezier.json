@@ -25,6 +25,7 @@
     "ritual_get_18QQuickCachedBezier1p": ["double", "address"],
     "ritual_set_18QQuickCachedBezier1p": ["nothing", "address", "double"],
     "ritual_get_18QQuickCachedBezier7isValid": ["bool", "address"],
-    "ritual_set_18QQuickCachedBezier7isValid": ["nothing", "address", "bool"]
+    "ritual_set_18QQuickCachedBezier7isValid": ["nothing", "address", "bool"],
+    "ritual_meta_type_QQuickCachedBezier": ["address"]
   }
 }

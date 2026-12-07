@@ -15,6 +15,7 @@
     "ritual_get_10QVkTexture10UsageState5stage": ["unsigned int", "address"],
     "ritual_set_10QVkTexture10UsageState5stage": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QVkTexture_UsageState": ["address"]
   }
 }

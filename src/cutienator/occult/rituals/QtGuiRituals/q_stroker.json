@@ -62,6 +62,7 @@
     "ritual_get_8QStroker8m_back2Y": ["double", "address"],
     "ritual_set_8QStroker8m_back2Y": ["nothing", "address", "double"],
     "ritual_get_8QStroker11m_forceOpen": ["bool", "address"],
-    "ritual_set_8QStroker11m_forceOpen": ["nothing", "address", "bool"]
+    "ritual_set_8QStroker11m_forceOpen": ["nothing", "address", "bool"],
+    "ritual_meta_type_QStroker": ["address"]
   }
 }

@@ -48,6 +48,11 @@
     ],
     "ritual_list_drop_QScxmlExecutableContent__ForeachInfo": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QScxmlExecutableContent_ForeachInfo": ["address"],
+    "ritual_list_meta_type_QScxmlExecutableContent__ForeachInfo": ["address"],
+    "ritual_list_meta_sequence_QScxmlExecutableContent__ForeachInfo": [
+      "address"
     ]
   }
 }

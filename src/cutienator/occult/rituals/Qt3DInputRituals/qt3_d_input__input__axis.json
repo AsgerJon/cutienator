@@ -28,6 +28,7 @@
     "ritual_get_9Qt3DInput5Input4Axis11m_axisValue": ["float", "address"],
     "ritual_set_9Qt3DInput5Input4Axis11m_axisValue": [
       "nothing", "address", "float"
-    ]
+    ],
+    "ritual_meta_type_Qt3DInput_Input_Axis": ["address"]
   }
 }

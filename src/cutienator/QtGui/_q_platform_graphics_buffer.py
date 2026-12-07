@@ -86,6 +86,12 @@ class QPlatformGraphicsBuffer(QObject):
   - Qt tells when it has removed the C++ QPlatformGraphicsBuffer. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
+  - A class of a program built on QPlatformGraphicsBuffer writes a function
+    of '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   #  The enums Qt writes inside QPlatformGraphicsBuffer, each a class in here
@@ -180,17 +186,6 @@ class QPlatformGraphicsBuffer(QObject):
   __take_ritual__ = 'ritual_take_QPlatformGraphicsBuffer'
 
   #  The functions Qt calls itself that QPlatformGraphicsBuffer is the first
-  #  to declare and that cannot be handed to Python yet, each as Qt declares
-  #  it. A class of a program that writes one of them anew is refused, since
-  #  Qt would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'data': (
-          'const uchar *QPlatformGraphicsBuffer::data() const',
-          'uchar *QPlatformGraphicsBuffer::data()',
-      ),
-  }
-
-  #  The functions Qt calls itself that QPlatformGraphicsBuffer is the first
   #  to declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
@@ -201,6 +196,11 @@ class QPlatformGraphicsBuffer(QObject):
            (
                ('address', 'value', 'QtCore:QRect'),
            )),
+      ),
+      'data': (
+          ('_ZNK23QPlatformGraphicsBuffer4dataEv',
+           ('address', 'memory', ''),
+           ()),
       ),
       'bytesPerLine': (
           ('_ZNK23QPlatformGraphicsBuffer12bytesPerLineEv',

@@ -61,6 +61,7 @@
     ],
     "ritual_set_15QCDebugCounters24cachedPathVertexDataSize": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QCDebugCounters": ["address"]
   }
 }

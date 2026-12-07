@@ -91,6 +91,7 @@
     ],
     "ritual_set_27QQmlTypeLoaderQmldirContent12m_hasContent": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QQmlTypeLoaderQmldirContent": ["address"]
   }
 }

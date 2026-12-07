@@ -24,6 +24,10 @@
       "address", "address", "address", "int", "address"
     ],
     "ritual_ZN11QCP949CodecC1Ev": ["address"],
-    "ritual_own_ZNK11QCP949Codec7aliasesEv": ["address", "address"]
+    "ritual_own_ZNK11QCP949Codec7aliasesEv": ["address", "address"],
+    "ritual_own_ZNK11QCP949Codec16convertToUnicodeEPKciPN20QStringConverterBase5StateE": [
+      "text", "address", "chars", "int", "address"
+    ],
+    "ritual_meta_type_QCP949Codec": ["address"]
   }
 }

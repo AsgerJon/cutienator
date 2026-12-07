@@ -8,6 +8,7 @@
     "ritual_get_7QRegion11QRegionData6qt_rgn": ["address", "address"],
     "ritual_set_7QRegion11QRegionData6qt_rgn": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QRegion_QRegionData": ["address"]
   }
 }

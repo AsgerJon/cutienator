@@ -53,6 +53,7 @@
     "ritual_get_20QGeoRectanglePrivate11bottomRight": ["address", "address"],
     "ritual_set_20QGeoRectanglePrivate11bottomRight": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QGeoRectanglePrivate": ["address"]
   }
 }

@@ -34,6 +34,7 @@
     ],
     "ritual_set_28QAccessibleAnnouncementEvent12m_politeness": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QAccessibleAnnouncementEvent": ["address"]
   }
 }

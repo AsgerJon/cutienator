@@ -53,6 +53,7 @@
     ],
     "ritual_set_18QQuick3DInstancing18InstanceTableEntry12instanceData": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuick3DInstancing_InstanceTableEntry": ["address"]
   }
 }

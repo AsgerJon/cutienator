@@ -145,6 +145,9 @@
     ],
     "ritual_set_15DomCustomWidget24m_propertyspecifications": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_DomCustomWidget": ["address"],
+    "ritual_list_meta_type_DomCustomWidget_ptr": ["address"],
+    "ritual_list_meta_sequence_DomCustomWidget_ptr": ["address"]
   }
 }

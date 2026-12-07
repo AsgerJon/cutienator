@@ -32,6 +32,7 @@
     "ritual_get_9QSSGPlane1n": ["address", "address"],
     "ritual_set_9QSSGPlane1n": ["nothing", "address", "address"],
     "ritual_get_9QSSGPlane1d": ["float", "address"],
-    "ritual_set_9QSSGPlane1d": ["nothing", "address", "float"]
+    "ritual_set_9QSSGPlane1d": ["nothing", "address", "float"],
+    "ritual_meta_type_QSSGPlane": ["address"]
   }
 }

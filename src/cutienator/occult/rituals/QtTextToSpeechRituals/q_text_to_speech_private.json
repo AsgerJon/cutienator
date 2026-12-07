@@ -75,6 +75,10 @@
     "ritual_get_20QTextToSpeechPrivate12m_storedRate": ["double", "address"],
     "ritual_set_20QTextToSpeechPrivate12m_storedRate": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_take_QTextToSpeechPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QTextToSpeechPrivate": ["address"]
   }
 }

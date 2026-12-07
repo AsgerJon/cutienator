@@ -71,6 +71,7 @@
     "ritual_set_15QPainterPrivate10colorBrush": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN15QPainterPrivate14checkEmulationEv": ["nothing", "address"]
+    "ritual_ZN15QPainterPrivate14checkEmulationEv": ["nothing", "address"],
+    "ritual_meta_type_QPainterPrivate": ["address"]
   }
 }

@@ -22,6 +22,9 @@
     ],
     "ritual_ZN10Qt3DRender6Render12PickingUtils30EntityCollisionGathererFunctorC1ERKS2_": [
       "address", "address"
+    ],
+    "ritual_meta_type_Qt3DRender_Render_PickingUtils_EntityCollisionGathererFunctor": [
+      "address"
     ]
   }
 }

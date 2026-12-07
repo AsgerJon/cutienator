@@ -14,6 +14,7 @@
     "ritual_set_8FontFile10indexValue": ["nothing", "address", "int"],
     "ritual_get_8FontFile13instanceIndex": ["int", "address"],
     "ritual_set_8FontFile13instanceIndex": ["nothing", "address", "int"],
-    "ritual_get_8FontFile4data": ["address", "address"]
+    "ritual_get_8FontFile4data": ["address", "address"],
+    "ritual_meta_type_FontFile": ["address"]
   }
 }

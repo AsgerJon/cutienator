@@ -112,6 +112,7 @@
     ],
     "ritual_own_ZN19QGeoPathPrivateBase7setPathERK5QListI14QGeoCoordinateE": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QGeoPathPrivateBase": ["address"]
   }
 }

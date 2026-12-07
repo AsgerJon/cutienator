@@ -19,6 +19,7 @@
     ],
     "ritual_set_9Qt3DInput18QLogicalDeviceData7axisIds": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DInput_QLogicalDeviceData": ["address"]
   }
 }

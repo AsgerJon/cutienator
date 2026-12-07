@@ -69,6 +69,7 @@
     ],
     "ritual_set_31QGeoRoutingManagerEnginePrivate17measurementSystem": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QGeoRoutingManagerEnginePrivate": ["address"]
   }
 }

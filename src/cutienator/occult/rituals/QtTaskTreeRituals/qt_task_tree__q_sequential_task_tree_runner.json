@@ -30,6 +30,7 @@
     ],
     "ritual_ZN10QtTaskTree25QSequentialTaskTreeRunner11enqueueImplERKNS_5GroupERKSt8functionIFvRNS_9QTaskTreeEEERKS4_IFvRKS5_NS_8DoneWithEEE6QFlagsINS_12CallDoneFlagEE": [
       "nothing", "address", "address", "address", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QtTaskTree_QSequentialTaskTreeRunner": ["address"]
   }
 }

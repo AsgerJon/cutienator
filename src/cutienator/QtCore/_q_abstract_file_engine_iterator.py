@@ -21,7 +21,7 @@ from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
-from . import QDir, QStringList
+from . import QDir, QDirListing, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from . import QFileInfo
@@ -38,23 +38,16 @@ class QAbstractFileEngineIterator(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QAbstractFileEngineIterator that has a ritual and
   that Python can call so far, 7 names in all: 'advance', 'path',
   'nameFilters', 'filters', 'currentFileName', 'currentFileInfo',
-  'currentFilePath'. It can be made from Python, in 1 way; see '__init__'.
+  'currentFilePath'. It can be made from Python, in 2 ways; see '__init__'.
   The data members of Qt's QAbstractFileEngineIterator that Python can read
-  are attributes, 4 in all: 'm_fileInfo', 'm_filters', 'm_nameFilters',
-  'm_path'; see the section 'NAMESPACE'.
+  are attributes, 5 in all: 'm_fileInfo', 'm_filters', 'm_listingFilters',
+  'm_nameFilters', 'm_path'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'QAbstractFileEngineIterator::QAbstractFileEngineIterator(const
-    QString &path, QDirListing::IteratorFlags filters, const QStringList
-    &nameFilters)': names the enum 'QDirListing::IteratorFlag', whose class
-    cannot be named here.
   - Qt's 'QAbstractFileEngineIterator::~QAbstractFileEngineIterator()': the
     destructor: Python never removes a C++ QAbstractFileEngineIterator.
-  - Qt's 'reads the data member QDirListing::IteratorFlags
-    QAbstractFileEngineIterator::m_listingFilters': gives the enum
-    'QDirListing::IteratorFlag', whose class cannot be named here.
 
   What has no ritual
   ------------------
@@ -130,6 +123,7 @@ class QAbstractFileEngineIterator(CuteMixin, metaclass=MetaCute):
   #  be changed has no function writing it, and writing it is refused.
   m_fileInfo = Field()
   m_filters = Field()
+  m_listingFilters = Field()
   m_nameFilters = Field()
   m_path = Field()
 
@@ -165,6 +159,18 @@ class QAbstractFileEngineIterator(CuteMixin, metaclass=MetaCute):
     #      QAbstractFileEngineIterator::m_filters
     return QDir.Filters(self.uglySide.call(
         'ritual_get_27QAbstractFileEngineIterator9m_filters',
+    ))
+
+  @m_listingFilters.GET
+  def _getM_listingFilters(self) -> QDirListing.IteratorFlags:
+    """
+    Reads Qt's data member 'QDirListing::IteratorFlags
+    QAbstractFileEngineIterator::m_listingFilters'.
+    """
+    #  reads the data member QDirListing::IteratorFlags
+    #      QAbstractFileEngineIterator::m_listingFilters
+    return QDirListing.IteratorFlags(self.uglySide.call(
+        'ritual_get_27QAbstractFileEngineIterator16m_listingFilters',
     ))
 
   @m_nameFilters.GET
@@ -346,6 +352,23 @@ class QAbstractFileEngineIterator(CuteMixin, metaclass=MetaCute):
         'ritual_set_27QAbstractFileEngineIterator9m_filters', value.value,
     )
 
+  @m_listingFilters.SET
+  def _setM_listingFilters(self, value: QDirListing.IteratorFlags) -> None:
+    """
+    Writes Qt's data member 'QDirListing::IteratorFlags
+    QAbstractFileEngineIterator::m_listingFilters'. Anything but what the
+    member holds is refused with 'TypeException'.
+    """
+    if not isinstance(value, QDirListing.IteratorFlags):
+      raise TypeException(
+          'm_listingFilters', value, QDirListing.IteratorFlags)
+    #  writes the data member QDirListing::IteratorFlags
+    #      QAbstractFileEngineIterator::m_listingFilters
+    self.uglySide.call(
+        'ritual_set_27QAbstractFileEngineIterator16m_listingFilters',
+        value.value,
+    )
+
   @m_nameFilters.SET
   def _setM_nameFilters(self, value: QStringList) -> None:
     """
@@ -425,6 +448,46 @@ class QAbstractFileEngineIterator(CuteMixin, metaclass=MetaCute):
         'QtCore',
         'ritual_ZN27QAbstractFileEngineIteratorC1ERK7QString6QFlagsIN4QDir6'
         'FilterEERK5QListIS0_E',
+        path, filters.value, self._valueOf(nameFilters),
+    ))
+
+  @overload(str, QDirListing.IteratorFlags, QStringList)
+  def __init__(
+      self,
+      path: str,
+      filters: QDirListing.IteratorFlags,
+      nameFilters: QStringList,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QAbstractFileEngineIterator::QAbstractFileEngineIterator(const QString
+    &path, QDirListing::IteratorFlags filters, const QStringList
+    &nameFilters)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractfileengineiterator.html
+
+    Parameters
+    ----------
+
+    path : str
+      Passed on as it is: a QString is made of it for the call.
+
+    filters : QDirListing.IteratorFlags
+      Passed on as its number.
+
+    nameFilters : QStringList
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+    """
+    #  QAbstractFileEngineIterator::QAbstractFileEngineIterator(const QString
+    #      &path, QDirListing::IteratorFlags filters, const QStringList
+    #      &nameFilters)
+    self._noteCreation(QAbstractFileEngineIterator, lambda: Rituals.callFrom(
+        'QtCore',
+        'ritual_ZN27QAbstractFileEngineIteratorC1ERK7QString6QFlagsIN11QDir'
+        'Listing12IteratorFlagEERK5QListIS0_E',
         path, filters.value, self._valueOf(nameFilters),
     ))
 

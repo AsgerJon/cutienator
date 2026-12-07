@@ -93,6 +93,9 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QFileInfo back gives a copy the ritual made for
     Python, in a new cute QFileInfo.
+  - Qt's QFileInfo has static functions beside functions of the object at
+    'exists'. Through an object, as in C++, a call only a static function
+    takes is handed to it, through the class.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -151,6 +154,15 @@ class QFileInfo(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN9QFileInfo6existsERK7QString', file,
     )
+
+  @overload(str)
+  def exists(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QFileInfo.exists(...)', which calls
+    Qt's 'static bool QFileInfo::exists(const QString &file)'.
+    """
+    return QFileInfo.exists(*args, **kwargs)
 
   def filePath(self) -> str:
     """

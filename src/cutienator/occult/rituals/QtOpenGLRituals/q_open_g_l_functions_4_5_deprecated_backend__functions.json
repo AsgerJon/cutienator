@@ -85,6 +85,9 @@
     ],
     "ritual_set_38QOpenGLFunctions_4_5_DeprecatedBackend9Functions9GetnMapdv": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QOpenGLFunctions_4_5_DeprecatedBackend_Functions": [
+      "address"
     ]
   }
 }

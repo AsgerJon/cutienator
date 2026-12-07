@@ -10,6 +10,7 @@
     "ritual_ZNK12QQmlRefCount5countEv": ["int", "address"],
     "ritual_ZN12QQmlRefCountD1Ev": ["nothing", "address"],
     "ritual_get_12QQmlRefCount8refCount": ["address", "address"],
-    "ritual_set_12QQmlRefCount8refCount": ["nothing", "address", "address"]
+    "ritual_set_12QQmlRefCount8refCount": ["nothing", "address", "address"],
+    "ritual_meta_type_QQmlRefCount": ["address"]
   }
 }

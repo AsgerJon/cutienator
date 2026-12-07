@@ -49,6 +49,7 @@
     ],
     "ritual_ZN21QReadWriteLockPrivate15recursiveUnlockEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QReadWriteLockPrivate": ["address"]
   }
 }

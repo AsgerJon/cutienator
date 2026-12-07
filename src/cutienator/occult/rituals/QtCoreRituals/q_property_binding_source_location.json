@@ -35,6 +35,7 @@
     ],
     "ritual_set_30QPropertyBindingSourceLocation6column": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QPropertyBindingSourceLocation": ["address"]
   }
 }

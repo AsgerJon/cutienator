@@ -322,6 +322,11 @@
     "ritual_list_add_QGraphicsWidget_ptr": ["nothing", "address", "address"],
     "ritual_list_size_QGraphicsWidget_ptr": ["long long", "address"],
     "ritual_list_at_QGraphicsWidget_ptr": ["address", "address", "long long"],
-    "ritual_list_drop_QGraphicsWidget_ptr": ["nothing", "address"]
+    "ritual_list_drop_QGraphicsWidget_ptr": ["nothing", "address"],
+    "ritual_own_ZNK15QGraphicsWidget18getContentsMarginsEPdS0_S0_S0_": [
+      "nothing", "address", "address", "address", "address", "address"
+    ],
+    "ritual_list_meta_type_QGraphicsWidget_ptr": ["address"],
+    "ritual_list_meta_sequence_QGraphicsWidget_ptr": ["address"]
   }
 }

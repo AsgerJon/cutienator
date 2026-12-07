@@ -29,6 +29,7 @@
     ],
     "ritual_set_8QSSGMesh15RuntimeMeshData15TargetAttribute6stride": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QSSGMesh_RuntimeMeshData_TargetAttribute": ["address"]
   }
 }

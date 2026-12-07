@@ -13,6 +13,7 @@
     ],
     "ritual_ZN3QV49MapObject14virtualDestroyEPNS_4Heap4BaseE": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_MapObject": ["address"]
   }
 }

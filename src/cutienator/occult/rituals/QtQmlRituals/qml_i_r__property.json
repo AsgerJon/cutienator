@@ -9,6 +9,7 @@
     "ritual_ZN5QmlIR8PropertyC1Ev": ["address"],
     "ritual_ZN5QmlIR8PropertyC1ERKS0_": ["address", "address"],
     "ritual_get_5QmlIR8Property4next": ["address", "address"],
-    "ritual_set_5QmlIR8Property4next": ["nothing", "address", "address"]
+    "ritual_set_5QmlIR8Property4next": ["nothing", "address", "address"],
+    "ritual_meta_type_QmlIR_Property": ["address"]
   }
 }

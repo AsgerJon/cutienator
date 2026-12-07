@@ -26,6 +26,7 @@
 #include <QtCore/qdebug.h>
 #include <QtCore/private/qtools_p.h>
 #include <memory>
+#include <cstring>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -215,10 +216,45 @@ inline void QNetworkDiskCachePrivate::prepareLayout()
 }
 //  -----------------------------------------------------------------------
 
+//  A QNetworkDiskCachePrivate that Python can take functions over in. Every QNetworkDiskCachePrivate
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQNetworkDiskCachePrivateCall0)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+class CuteQNetworkDiskCachePrivate : public QNetworkDiskCachePrivate {
+public:
+  using QNetworkDiskCachePrivate::QNetworkDiskCachePrivate;
+  void *taken[1] = {};
+
+  bool take(const char *key, void *call) {
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[0] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+    return false;
+  }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQNetworkDiskCachePrivateCall0 cuteCall = reinterpret_cast<CuteQNetworkDiskCachePrivateCall0>(taken[0]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+};
+
 //  QNetworkDiskCachePrivate::QNetworkDiskCachePrivate()
 extern "C" Q_DECL_EXPORT
 QNetworkDiskCachePrivate *ritual_ZN24QNetworkDiskCachePrivateC1Ev() {
-  return new QNetworkDiskCachePrivate();
+  return new CuteQNetworkDiskCachePrivate();
 }
 
 //  QString QNetworkDiskCachePrivate::uniqueFileName(const QUrl &url)
@@ -373,6 +409,35 @@ void ritual_set_24QNetworkDiskCachePrivate9inserting(
     QNetworkDiskCachePrivate *self,
     const QHash<QIODevice *, QCacheItem *> *value) {
   self->inserting = *value;
+}
+
+#endif  // QT_CONFIG(networkdiskcache)
+#endif  // QT_CONFIG(networkdiskcache)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(networkdiskcache)
+#if QT_CONFIG(networkdiskcache)
+
+//  a Python function taken by a CuteQNetworkDiskCachePrivate, for the
+//      function named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QNetworkDiskCachePrivate(
+    QNetworkDiskCachePrivate *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQNetworkDiskCachePrivate *>(self)->take(key, call);
+}
+
+//  the QMetaType of QNetworkDiskCachePrivate, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QNetworkDiskCachePrivate() {
+  return new QMetaType(QMetaType::fromType<QNetworkDiskCachePrivate>());
 }
 
 #endif  // QT_CONFIG(networkdiskcache)

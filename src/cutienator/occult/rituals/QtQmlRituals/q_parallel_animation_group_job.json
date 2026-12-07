@@ -61,6 +61,7 @@
     ],
     "ritual_set_26QParallelAnimationGroupJob21m_previousCurrentTime": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QParallelAnimationGroupJob": ["address"]
   }
 }

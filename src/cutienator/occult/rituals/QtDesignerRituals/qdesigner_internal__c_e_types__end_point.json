@@ -34,6 +34,7 @@
     ],
     "ritual_set_18qdesigner_internal7CETypes8EndPoint4type": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_qdesigner_internal_CETypes_EndPoint": ["address"]
   }
 }

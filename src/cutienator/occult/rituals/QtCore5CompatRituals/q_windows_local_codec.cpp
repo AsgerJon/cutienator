@@ -72,49 +72,79 @@ inline int QWindowsLocalCodec::mibEnum() const
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 #if QT_CONFIG(textcodec)
-typedef const QByteArray * (*CuteQWindowsLocalCodecCall0)(const void *, const QChar *, int, QTextCodec::ConverterState *, int *);
+typedef QString * (*CuteQWindowsLocalCodecCall0)(const void *, const char *, int, QTextCodec::ConverterState *, int *);
 #endif  // QT_CONFIG(textcodec)
 #if QT_CONFIG(textcodec)
-typedef const QByteArray * (*CuteQWindowsLocalCodecCall1)(const void *, int *);
+typedef const QByteArray * (*CuteQWindowsLocalCodecCall1)(const void *, const QChar *, int, QTextCodec::ConverterState *, int *);
 #endif  // QT_CONFIG(textcodec)
 #if QT_CONFIG(textcodec)
-typedef int (*CuteQWindowsLocalCodecCall2)(const void *, int *);
+typedef const QByteArray * (*CuteQWindowsLocalCodecCall2)(const void *, int *);
 #endif  // QT_CONFIG(textcodec)
 #if QT_CONFIG(textcodec)
-typedef const QList<QByteArray> * (*CuteQWindowsLocalCodecCall3)(const void *, int *);
+typedef int (*CuteQWindowsLocalCodecCall3)(const void *, int *);
+#endif  // QT_CONFIG(textcodec)
+#if QT_CONFIG(textcodec)
+typedef const QList<QByteArray> * (*CuteQWindowsLocalCodecCall4)(const void *, int *);
 #endif  // QT_CONFIG(textcodec)
 class CuteQWindowsLocalCodec : public QWindowsLocalCodec {
 public:
   using QWindowsLocalCodec::QWindowsLocalCodec;
-  void *taken[4] = {};
+  void *taken[5] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(textcodec)
-    if (!std::strcmp(key, "_ZNK10QTextCodec18convertFromUnicodeEPK5QChariPN20QStringConverterBase5StateE")) {
+    if (!std::strcmp(key, "_ZNK10QTextCodec16convertToUnicodeEPKciPN20QStringConverterBase5StateE")) {
       taken[0] = call;
       return true;
     }
 #endif  // QT_CONFIG(textcodec)
 #if QT_CONFIG(textcodec)
-    if (!std::strcmp(key, "_ZNK10QTextCodec4nameEv")) {
+    if (!std::strcmp(key, "_ZNK10QTextCodec18convertFromUnicodeEPK5QChariPN20QStringConverterBase5StateE")) {
       taken[1] = call;
       return true;
     }
 #endif  // QT_CONFIG(textcodec)
 #if QT_CONFIG(textcodec)
-    if (!std::strcmp(key, "_ZNK10QTextCodec7mibEnumEv")) {
+    if (!std::strcmp(key, "_ZNK10QTextCodec4nameEv")) {
       taken[2] = call;
       return true;
     }
 #endif  // QT_CONFIG(textcodec)
 #if QT_CONFIG(textcodec)
-    if (!std::strcmp(key, "_ZNK10QTextCodec7aliasesEv")) {
+    if (!std::strcmp(key, "_ZNK10QTextCodec7mibEnumEv")) {
       taken[3] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(textcodec)
+#if QT_CONFIG(textcodec)
+    if (!std::strcmp(key, "_ZNK10QTextCodec7aliasesEv")) {
+      taken[4] = call;
       return true;
     }
 #endif  // QT_CONFIG(textcodec)
     return false;
   }
+
+#if QT_CONFIG(textcodec)
+  //  QString QWindowsLocalCodec::convertToUnicode(const char *a0, int a1,
+  //      ConverterState *a2) const
+  QString convertToUnicode(
+      const char *a0,
+      int a1,
+      QTextCodec::ConverterState *a2) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQWindowsLocalCodecCall0 cuteCall = reinterpret_cast<CuteQWindowsLocalCodecCall0>(taken[0]);
+      QString * cuteGiven = cuteCall(this, a0, a1, a2, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
+      }
+    }
+    return QWindowsLocalCodec::convertToUnicode(a0, a1, a2);
+  }
+#endif  // QT_CONFIG(textcodec)
 
 #if QT_CONFIG(textcodec)
   //  QByteArray QWindowsLocalCodec::convertFromUnicode(const QChar *a0,
@@ -123,9 +153,9 @@ public:
       const QChar *a0,
       int a1,
       QTextCodec::ConverterState *a2) const override {
-    if (taken[0]) {
+    if (taken[1]) {
       int cuteHandled = 0;
-      CuteQWindowsLocalCodecCall0 cuteCall = reinterpret_cast<CuteQWindowsLocalCodecCall0>(taken[0]);
+      CuteQWindowsLocalCodecCall1 cuteCall = reinterpret_cast<CuteQWindowsLocalCodecCall1>(taken[1]);
       const QByteArray * cuteGiven = cuteCall(this, a0, a1, a2, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -136,9 +166,9 @@ public:
 #if QT_CONFIG(textcodec)
   //  QByteArray QWindowsLocalCodec::name() const
   QByteArray name() const override {
-    if (taken[1]) {
+    if (taken[2]) {
       int cuteHandled = 0;
-      CuteQWindowsLocalCodecCall1 cuteCall = reinterpret_cast<CuteQWindowsLocalCodecCall1>(taken[1]);
+      CuteQWindowsLocalCodecCall2 cuteCall = reinterpret_cast<CuteQWindowsLocalCodecCall2>(taken[2]);
       const QByteArray * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -149,9 +179,9 @@ public:
 #if QT_CONFIG(textcodec)
   //  int QWindowsLocalCodec::mibEnum() const
   int mibEnum() const override {
-    if (taken[2]) {
+    if (taken[3]) {
       int cuteHandled = 0;
-      CuteQWindowsLocalCodecCall2 cuteCall = reinterpret_cast<CuteQWindowsLocalCodecCall2>(taken[2]);
+      CuteQWindowsLocalCodecCall3 cuteCall = reinterpret_cast<CuteQWindowsLocalCodecCall3>(taken[3]);
       int cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -162,9 +192,9 @@ public:
 #if QT_CONFIG(textcodec)
   //  QList<QByteArray> QTextCodec::aliases() const
   QList<QByteArray> aliases() const override {
-    if (taken[3]) {
+    if (taken[4]) {
       int cuteHandled = 0;
-      CuteQWindowsLocalCodecCall3 cuteCall = reinterpret_cast<CuteQWindowsLocalCodecCall3>(taken[3]);
+      CuteQWindowsLocalCodecCall4 cuteCall = reinterpret_cast<CuteQWindowsLocalCodecCall4>(taken[4]);
       const QList<QByteArray> * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -258,6 +288,35 @@ extern "C" Q_DECL_EXPORT
 int ritual_own_ZNK18QWindowsLocalCodec7mibEnumEv(
     const QWindowsLocalCodec *self) {
   return self->QWindowsLocalCodec::mibEnum();
+}
+
+#endif  // QT_CONFIG(textcodec)
+#endif  // QT_CONFIG(textcodec) && defined(Q_OS_WIN) && !QT_CONFIG(icu)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(textcodec) && defined(Q_OS_WIN) && !QT_CONFIG(icu)
+#if QT_CONFIG(textcodec)
+
+//  QString QWindowsLocalCodec::convertToUnicode(const char *a0, int a1,
+//      ConverterState *a2) const
+extern "C" Q_DECL_EXPORT
+QString *ritual_own_ZNK18QWindowsLocalCodec16convertToUnicodeEPKciPN20QStringConverterBase5StateE(
+    const QWindowsLocalCodec *self,
+    const char *a0,
+    int a1,
+    QTextCodec::ConverterState *a2) {
+  return new QString(self->QWindowsLocalCodec::convertToUnicode(a0, a1, a2));
+}
+
+//  the QMetaType of QWindowsLocalCodec, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QWindowsLocalCodec() {
+  return new QMetaType(QMetaType::fromType<QWindowsLocalCodec>());
 }
 
 #endif  // QT_CONFIG(textcodec)

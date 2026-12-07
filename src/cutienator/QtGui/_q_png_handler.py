@@ -84,6 +84,9 @@ class QPngHandler(QImageIOHandler):
   - Each name of Qt's QPngHandler that has no cute function yet, '__init__',
     holds a function that raises 'NotImplementedError', and its docstring
     says why.
+  - Qt's QPngHandler has static functions beside functions of the object at
+    'canRead'. Through an object, as in C++, a call only a static function
+    takes is handed to it, through the class.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -163,6 +166,16 @@ class QPngHandler(QImageIOHandler):
         'QtGui', 'ritual_ZN11QPngHandler7canReadEP9QIODevice',
         CuteMixin._addressOf(device),
     )
+
+  @overload(QIODevice)
+  @overload(NoneType)
+  def canRead(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QPngHandler.canRead(...)', which
+    calls Qt's 'static bool QPngHandler::canRead(QIODevice *device)'.
+    """
+    return QPngHandler.canRead(*args, **kwargs)
 
   @overload(QImageIOHandler.ImageOption)
   def option(self, option: QImageIOHandler.ImageOption) -> QVariant:

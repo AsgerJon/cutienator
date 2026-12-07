@@ -22,6 +22,7 @@
 #include <QtDBus/private/qdbusconnection_p.h>  // for qDBusParametersForMethod
 #include <QtDBus/private/qdbusmetatype_p.h>
 #include <algorithm>
+#include <cstring>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -51,6 +52,41 @@ inline void QDBusAbstractAdaptorPrivate::saveIntrospectionXml(QDBusAbstractAdapt
 #endif  // !defined(QT_NO_DBUS)
 //  -----------------------------------------------------------------------
 
+//  A QDBusAbstractAdaptorPrivate that Python can take functions over in. Every QDBusAbstractAdaptorPrivate
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQDBusAbstractAdaptorPrivateCall0)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+class CuteQDBusAbstractAdaptorPrivate : public QDBusAbstractAdaptorPrivate {
+public:
+  using QDBusAbstractAdaptorPrivate::QDBusAbstractAdaptorPrivate;
+  void *taken[1] = {};
+
+  bool take(const char *key, void *call) {
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[0] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+    return false;
+  }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQDBusAbstractAdaptorPrivateCall0 cuteCall = reinterpret_cast<CuteQDBusAbstractAdaptorPrivateCall0>(taken[0]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+};
+
 //  QDBusAbstractAdaptor *QDBusAbstractAdaptorPrivate::q_func()
 extern "C" Q_DECL_EXPORT
 QDBusAbstractAdaptor *ritual_ZN27QDBusAbstractAdaptorPrivate6q_funcEv(
@@ -68,7 +104,7 @@ const QDBusAbstractAdaptor *ritual_ZNK27QDBusAbstractAdaptorPrivate6q_funcEv(
 //  QDBusAbstractAdaptorPrivate::QDBusAbstractAdaptorPrivate()
 extern "C" Q_DECL_EXPORT
 QDBusAbstractAdaptorPrivate *ritual_ZN27QDBusAbstractAdaptorPrivateC1Ev() {
-  return new QDBusAbstractAdaptorPrivate();
+  return new CuteQDBusAbstractAdaptorPrivate();
 }
 
 #if !defined(QT_NO_DBUS)
@@ -131,6 +167,33 @@ void ritual_set_27QDBusAbstractAdaptorPrivate16autoRelaySignals(
     QDBusAbstractAdaptorPrivate *self,
     bool value) {
   self->autoRelaySignals = value;
+}
+
+#endif  // !defined(QT_NO_DBUS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if !defined(QT_NO_DBUS)
+
+//  a Python function taken by a CuteQDBusAbstractAdaptorPrivate, for the
+//      function named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QDBusAbstractAdaptorPrivate(
+    QDBusAbstractAdaptorPrivate *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQDBusAbstractAdaptorPrivate *>(self)->take(key, call);
+}
+
+//  the QMetaType of QDBusAbstractAdaptorPrivate, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QDBusAbstractAdaptorPrivate() {
+  return new QMetaType(QMetaType::fromType<QDBusAbstractAdaptorPrivate>());
 }
 
 #endif  // !defined(QT_NO_DBUS)

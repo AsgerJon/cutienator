@@ -193,6 +193,9 @@
     ],
     "ritual_set_38QOpenGLFunctions_3_3_DeprecatedBackend9Functions10VertexP2ui": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QOpenGLFunctions_3_3_DeprecatedBackend_Functions": [
+      "address"
     ]
   }
 }

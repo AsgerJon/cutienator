@@ -141,6 +141,17 @@ else:
       'QPhysicsCommandSetMassAndInertiaMatrix': '_q_physics_command_set_mass_and_inertia_matrix',
       'QPhysicsCommandSetMassAndInertiaTensor': '_q_physics_command_set_mass_and_inertia_tensor',
   }
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_q_physics_world',
+       'QPhysicsWorld.BodyContact'):
+          'QPhysicsWorld.BodyContact',
+      ('_q_physics_world',
+       'QPhysicsWorld.DebugModelHolder'):
+          'QPhysicsWorld.DebugModelHolder',
+  }
 
 
   def __getattr__(name: str) -> Any:

@@ -5,12 +5,48 @@
 #include <Qt3DRender/Qt3DRender>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <Qt3DRender/private/qpickevent_p.h>
+#include <cstring>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  A Qt3DRender::QPickEventPrivate that Python can take functions over in. Every Qt3DRender::QPickEventPrivate
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQt3DRender_QPickEventPrivateCall0)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+class CuteQt3DRender_QPickEventPrivate : public Qt3DRender::QPickEventPrivate {
+public:
+  using Qt3DRender::QPickEventPrivate::QPickEventPrivate;
+  void *taken[1] = {};
+
+  bool take(const char *key, void *call) {
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[0] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+    return false;
+  }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQt3DRender_QPickEventPrivateCall0 cuteCall = reinterpret_cast<CuteQt3DRender_QPickEventPrivateCall0>(taken[0]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+};
 
 //  Qt3DRender::QPickEventPrivate::QPickEventPrivate()
 extern "C" Q_DECL_EXPORT
 Qt3DRender::QPickEventPrivate *ritual_ZN10Qt3DRender17QPickEventPrivateC1Ev() {
-  return new Qt3DRender::QPickEventPrivate();
+  return new CuteQt3DRender_QPickEventPrivate();
 }
 
 //  QPickEventPrivate *Qt3DRender::QPickEventPrivate::get(QPickEvent *object)
@@ -203,4 +239,27 @@ void ritual_set_10Qt3DRender17QPickEventPrivate10m_viewport(
     Qt3DRender::QPickEventPrivate *self,
     Qt3DRender::QViewport *value) {
   self->m_viewport = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  a Python function taken by a CuteQt3DRender_QPickEventPrivate, for the
+//      function named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_Qt3DRender_QPickEventPrivate(
+    Qt3DRender::QPickEventPrivate *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQt3DRender_QPickEventPrivate *>(self)->take(key, call);
+}
+
+//  the QMetaType of Qt3DRender::QPickEventPrivate, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_Qt3DRender_QPickEventPrivate() {
+  return new QMetaType(QMetaType::fromType<Qt3DRender::QPickEventPrivate>());
 }

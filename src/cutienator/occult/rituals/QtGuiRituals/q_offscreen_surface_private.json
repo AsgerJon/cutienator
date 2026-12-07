@@ -41,6 +41,10 @@
     "ritual_get_24QOffscreenSurfacePrivate4size": ["address", "address"],
     "ritual_set_24QOffscreenSurfacePrivate4size": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QOffscreenSurfacePrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QOffscreenSurfacePrivate": ["address"]
   }
 }

@@ -38,6 +38,7 @@
     "ritual_get_20QPrivateLinearBuffer3buf": ["address", "address"],
     "ritual_set_20QPrivateLinearBuffer3buf": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QPrivateLinearBuffer": ["address"]
   }
 }

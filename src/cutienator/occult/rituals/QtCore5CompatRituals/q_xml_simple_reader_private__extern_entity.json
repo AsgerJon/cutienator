@@ -29,6 +29,7 @@
     ],
     "ritual_ZN23QXmlSimpleReaderPrivate12ExternEntityD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QXmlSimpleReaderPrivate_ExternEntity": ["address"]
   }
 }

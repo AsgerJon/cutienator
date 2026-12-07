@@ -19,6 +19,7 @@
     ],
     "ritual_get_18qdesigner_internal13UpdateBlocker9m_enabled": [
       "bool", "address"
-    ]
+    ],
+    "ritual_meta_type_qdesigner_internal_UpdateBlocker": ["address"]
   }
 }

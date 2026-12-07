@@ -26,6 +26,7 @@
     ],
     "ritual_set_14GradientHolder24m_multiHighlightGradient": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_GradientHolder": ["address"]
   }
 }

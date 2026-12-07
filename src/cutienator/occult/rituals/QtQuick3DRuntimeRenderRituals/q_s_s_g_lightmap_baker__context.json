@@ -7,6 +7,7 @@
   "sigils": {
     "ritual_ZN17QSSGLightmapBaker7ContextD1Ev": ["nothing", "address"],
     "ritual_ZN17QSSGLightmapBaker7ContextC1Ev": ["address"],
-    "ritual_ZN17QSSGLightmapBaker7ContextC1ERKS0_": ["address", "address"]
+    "ritual_ZN17QSSGLightmapBaker7ContextC1ERKS0_": ["address", "address"],
+    "ritual_meta_type_QSSGLightmapBaker_Context": ["address"]
   }
 }

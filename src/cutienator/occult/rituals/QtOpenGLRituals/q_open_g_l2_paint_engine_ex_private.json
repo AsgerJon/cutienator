@@ -301,6 +301,7 @@
     ],
     "ritual_ZN28QOpenGL2PaintEngineExPrivate17cleanupVectorPathEP14QPaintEngineExPv": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpenGL2PaintEngineExPrivate": ["address"]
   }
 }

@@ -20,6 +20,7 @@
     ],
     "ritual_set_11QSGGeometry12AttributeSet10attributes": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSGGeometry_AttributeSet": ["address"]
   }
 }

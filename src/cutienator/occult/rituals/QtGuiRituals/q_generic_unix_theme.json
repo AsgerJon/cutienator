@@ -49,6 +49,7 @@
     ],
     "ritual_own_ZNK17QGenericUnixTheme28createPlatformSystemTrayIconEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QGenericUnixTheme": ["address"]
   }
 }

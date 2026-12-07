@@ -13,6 +13,8 @@
     ],
     "ritual_ZN21QAbstractStateForeignD1Ev": ["nothing", "address"],
     "ritual_ZN21QAbstractStateForeignC1Ev": ["address"],
-    "ritual_ZN21QAbstractStateForeignC1ERKS_": ["address", "address"]
+    "ritual_ZN21QAbstractStateForeignC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QAbstractStateForeign": ["address"],
+    "ritual_method_list_QAbstractStateForeign": ["address"]
   }
 }

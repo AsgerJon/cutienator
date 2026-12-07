@@ -22,6 +22,7 @@
     ],
     "ritual_set_27QAccessibleStateChangeEvent15m_changedStates": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QAccessibleStateChangeEvent": ["address"]
   }
 }

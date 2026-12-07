@@ -26,6 +26,10 @@
     ],
     "ritual_set_34QWaylandCompositorExtensionPrivate11initialized": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_take_QWaylandCompositorExtensionPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QWaylandCompositorExtensionPrivate": ["address"]
   }
 }

@@ -21,6 +21,7 @@
     "ritual_ZN7QCmyk32D1Ev": ["nothing", "address"],
     "ritual_ZN7QCmyk32C1ERKS_": ["address", "address"],
     "ritual_get_7QCmyk326m_cmyk": ["unsigned int", "address"],
-    "ritual_set_7QCmyk326m_cmyk": ["nothing", "address", "unsigned int"]
+    "ritual_set_7QCmyk326m_cmyk": ["nothing", "address", "unsigned int"],
+    "ritual_meta_type_QCmyk32": ["address"]
   }
 }

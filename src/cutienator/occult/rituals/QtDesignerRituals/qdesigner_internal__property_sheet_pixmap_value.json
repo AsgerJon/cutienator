@@ -40,6 +40,9 @@
     ],
     "ritual_set_18qdesigner_internal24PropertySheetPixmapValue6m_path": [
       "nothing", "address", "text"
+    ],
+    "ritual_meta_type_qdesigner_internal_PropertySheetPixmapValue": [
+      "address"
     ]
   }
 }

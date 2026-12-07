@@ -502,3 +502,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_3QV46VTable8metacall(QV4::VTable *self, void *value) {
   self->metacall = reinterpret_cast<QV4::VTable::Metacall>(value);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QV4::VTable, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QV4_VTable() {
+  return new QMetaType(QMetaType::fromType<QV4::VTable>());
+}
+
+//  the QMetaType of QList<QV4::VTable>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QV4__VTable() {
+  return new QMetaType(QMetaType::fromType<QList<QV4::VTable>>());
+}

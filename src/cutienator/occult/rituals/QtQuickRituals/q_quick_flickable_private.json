@@ -303,6 +303,7 @@
     ],
     "ritual_set_22QQuickFlickablePrivate18m_scrollEventTimer": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickFlickablePrivate": ["address"]
   }
 }

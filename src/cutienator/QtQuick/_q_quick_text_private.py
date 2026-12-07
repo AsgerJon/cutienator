@@ -116,6 +116,9 @@ class QQuickTextPrivate(QQuickImplicitSizeItemPrivate):
   - Each name of Qt's QQuickTextPrivate that has no cute function yet,
     'links', holds a function that raises 'NotImplementedError', and its
     docstring says why.
+  - Qt's QQuickTextPrivate has static functions beside functions of the
+    object at 'anchorAt'. Through an object, as in C++, a call only a static
+    function takes is handed to it, through the class.
   """
 
   #  The enums Qt writes inside QQuickTextPrivate, each a class in here as in
@@ -1429,6 +1432,17 @@ class QQuickTextPrivate(QQuickImplicitSizeItemPrivate):
         'ritual_ZNK17QQuickTextPrivate8anchorAtERK7QPointF',
         self._valueOf(pos, 'QPointF'),
     )
+
+  @overload(QTextLayout, QPointF)
+  @overload(NoneType, QPointF)
+  def anchorAt(self, *args: object, **kwargs: object) -> str:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QQuickTextPrivate.anchorAt(...)',
+    which calls Qt's 'static QString QQuickTextPrivate::anchorAt(const
+    QTextLayout *layout, const QPointF &mousePos)'.
+    """
+    return QQuickTextPrivate.anchorAt(*args, **kwargs)
 
   @staticmethod
   @overload(QQuickText)

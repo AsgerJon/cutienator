@@ -10,6 +10,7 @@
     ],
     "ritual_get_9QtPrivate21BindingFunctionVTable4size": [
       "long long", "address"
-    ]
+    ],
+    "ritual_meta_type_QtPrivate_BindingFunctionVTable": ["address"]
   }
 }

@@ -31,6 +31,7 @@
     "ritual_set_12AreaRenderer11SeriesStyle11borderWidth": [
       "nothing", "address", "double"
     ],
-    "ritual_ZN12AreaRenderer11SeriesStyleD1Ev": ["nothing", "address"]
+    "ritual_ZN12AreaRenderer11SeriesStyleD1Ev": ["nothing", "address"],
+    "ritual_meta_type_AreaRenderer_SeriesStyle": ["address"]
   }
 }

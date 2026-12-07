@@ -39,6 +39,7 @@
       "nothing", "address", "address"
     ],
     "ritual_get_13QChartPrivate6m_type": ["int", "address"],
-    "ritual_set_13QChartPrivate6m_type": ["nothing", "address", "int"]
+    "ritual_set_13QChartPrivate6m_type": ["nothing", "address", "int"],
+    "ritual_meta_type_QChartPrivate": ["address"]
   }
 }

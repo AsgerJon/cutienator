@@ -455,14 +455,6 @@ class QHttpServerConfiguration(CuteMixin, metaclass=MetaCute):
         maxBodySize,
     )
 
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
   def _readSubnetList(self, ritualName: str) -> List[Tuple[Any, int]]:
     """
     Copies out the subnets of the span Qt's 'whitelist' or 'blacklist'
@@ -541,6 +533,14 @@ class QHttpServerConfiguration(CuteMixin, metaclass=MetaCute):
         ritualName, ctypes.addressof(addressArray),
         ctypes.addressof(netmaskArray), count,
     )
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   def __copy__(self) -> QHttpServerConfiguration:
     """

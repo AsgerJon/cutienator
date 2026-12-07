@@ -42,6 +42,7 @@
     ],
     "ritual_own_ZNK14QLottieEllipse6renderER15QLottieRenderer": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QLottieEllipse": ["address"]
   }
 }

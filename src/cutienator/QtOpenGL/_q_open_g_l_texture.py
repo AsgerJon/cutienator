@@ -3117,6 +3117,7 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
     )
     return (baseLevel.value, maxLevel.value)
 
+
 #  Qt's 'QMultiHash<QOpenGLContext *, QOpenGLTexture *>', which
 #  'QMultiHash[QOpenGLContext, QOpenGLTexture]' gives. It is completed here,
 #  in the file of the class whose rituals it has.

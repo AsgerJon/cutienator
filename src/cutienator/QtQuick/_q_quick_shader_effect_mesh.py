@@ -23,15 +23,16 @@ from ..occult import Rituals
 from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
-  from ..QtCore import QByteArray, QMetaObject, QRectF
+  from ..QtCore import QByteArray, QMetaObject, QObjectPrivate, QRectF
   from . import QSGGeometry
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+  QObjectPrivate = WAIT['QObjectPrivate']
   QRectF = WAIT['QRectF']
   QSGGeometry = WAIT['QSGGeometry']
 
@@ -53,9 +54,8 @@ class QQuickShaderEffectMesh(QObject):
 
   Every function of Qt's QQuickShaderEffectMesh that has a ritual and that
   Python can call so far, 6 names in all: 'metaObject', 'tr',
-  'validateAttributes', 'updateGeometry', 'log', 'geometryChanged'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  'validateAttributes', 'updateGeometry', 'log', 'geometryChanged'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,9 +70,7 @@ class QQuickShaderEffectMesh(QObject):
   What has no ritual
   ------------------
 
-  4 of the 13 functions Qt declares: 2 not a gap; 2 the class is abstract, so
-  C++ cannot make one, and the Cute++ class does not fill in every function
-  it leaves open.
+  2 of the 13 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -88,9 +86,12 @@ class QQuickShaderEffectMesh(QObject):
   - Qt tells when it has removed the C++ QQuickShaderEffectMesh. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuickShaderEffectMesh that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - A class of a program built on QQuickShaderEffectMesh writes a function of
+    '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   #  The enums Qt writes inside QQuickShaderEffectMesh, each a class in here
@@ -164,27 +165,31 @@ class QQuickShaderEffectMesh(QObject):
   #  makes each a 'Signal'.
   __qt_signals__ = ('geometryChanged',)
 
+  #  What C++ makes a QQuickShaderEffectMesh of, unasked, where a
+  #  QQuickShaderEffectMesh is taken: the one argument of each constructor Qt
+  #  does not declare 'explicit'. A call given one of these where a
+  #  QQuickShaderEffectMesh is taken makes one of it; see 'CuteSpace'.
+  __implicit_from__ = ('QObject', 'QObjectPrivate',)
+
   #  A C++ QQuickShaderEffectMesh Python makes is of a Cute++ class, in which
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QQuickShaderEffectMesh'
 
   #  The functions Qt calls itself that QQuickShaderEffectMesh is the first
-  #  to declare and that cannot be handed to Python yet, each as Qt declares
-  #  it. A class of a program that writes one of them anew is refused, since
-  #  Qt would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'validateAttributes': (
-          'bool QQuickShaderEffectMesh::validateAttributes(const '
-          'QList<QByteArray> &, int *)',
-      ),
-  }
-
-  #  The functions Qt calls itself that QQuickShaderEffectMesh is the first
   #  to declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
   __virtual_functions__ = {
+      'validateAttributes': (
+          ('_ZN22QQuickShaderEffectMesh18validateAttributesERK5QListI10QByt'
+           'eArrayEPi',
+           ('bool', 'number', ''),
+           (
+               ('address', 'list', 'QList|QtCore:QByteArray'),
+               ('address', 'number given back', 'int'),
+           )),
+      ),
       'updateGeometry': (
           ('_ZN22QQuickShaderEffectMesh14updateGeometryEP11QSGGeometryiiRK6'
            'QRectFS4_',
@@ -272,25 +277,66 @@ class QQuickShaderEffectMesh(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(QObject)
+  @overload(NoneType)
+  def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    - Qt's 'QQuickShaderEffectMesh::QQuickShaderEffectMesh(QObject *parent)':
-      the class is abstract, so C++ cannot make one, and the Cute++ class
-      does not fill in every function it leaves open.
-    - Qt's 'QQuickShaderEffectMesh::QQuickShaderEffectMesh(QObjectPrivate
-      &dd, QObject *parent)': the class is abstract, so C++ cannot make one,
-      and the Cute++ class does not fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'QQuickShaderEffectMesh::QQuickShaderEffectMesh(QObject *parent)', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickshadereffectmesh.html#QQuickShaderEffectMesh
+
+    Parameters
+    ----------
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QQuickShaderEffectMesh.__init__' has no cute function yet. Qt's "
-        "'QQuickShaderEffectMesh::QQuickShaderEffectMesh(QObject *parent)': "
-        "the class is abstract, so C++ cannot make one, and the Cute++ "
-        "class does not fill in every function it leaves open. Qt's "
-        "'QQuickShaderEffectMesh::QQuickShaderEffectMesh(QObjectPrivate "
-        "&dd, QObject *parent)': the class is abstract, so C++ cannot make "
-        "one, and the Cute++ class does not fill in every function it "
-        "leaves open.")
+    #  QQuickShaderEffectMesh::QQuickShaderEffectMesh(QObject *parent)
+    self._noteCreation(QQuickShaderEffectMesh, lambda: Rituals.callFrom(
+        'QtQuick', 'ritual_ZN22QQuickShaderEffectMeshC1EP7QObject',
+        self._addressOf(parent, 'QObject'),
+    ))
+
+  @overload(QObjectPrivate)
+  @overload(QObjectPrivate, QObject)
+  @overload(QObjectPrivate, NoneType)
+  def __init__(
+      self,
+      dd: QObjectPrivate,
+      parent: Optional[QObject] = None,
+  ) -> None:
+    """
+    Notes what was given, for Qt's
+    'QQuickShaderEffectMesh::QQuickShaderEffectMesh(QObjectPrivate &dd,
+    QObject *parent)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquickshadereffectmesh.html#QQuickShaderEffectMesh
+
+    Parameters
+    ----------
+
+    dd : QObjectPrivate
+      Passed on as the address of its C++ object, which Qt reads and may
+      change: the change is seen in the object.
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+    """
+    #  QQuickShaderEffectMesh::QQuickShaderEffectMesh(QObjectPrivate &dd,
+    #      QObject *parent)
+    self._noteCreation(QQuickShaderEffectMesh, lambda: Rituals.callFrom(
+        'QtQuick',
+        'ritual_ZN22QQuickShaderEffectMeshC1ER14QObjectPrivateP7QObject',
+        self._addressOf(dd, 'QObjectPrivate'), self._addressOf(parent,
+        'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -324,6 +370,14 @@ class QQuickShaderEffectMesh(QObject):
     Qt's own words:
     https://doc.qt.io/qt-6/qquickshadereffectmesh.html#validateAttributes
 
+    In Qt it is an abstract method: a class built on QQuickShaderEffectMesh
+    writes it, and Qt calls what it wrote, in the shape of this function. It
+    is no worktoy '@abstract': 'QQuickBorderImageMesh', 'QQuickGridMesh' and
+    'QWavefrontMesh', built on QQuickShaderEffectMesh, write it anew taking
+    other signatures, or none, which that would leave abstract. So a class of
+    a program leaving it unwritten is made, and its C++ object answers Qt
+    with what the type of the answer is made of from nothing.
+
     Parameters
     ----------
 
@@ -337,9 +391,23 @@ class QQuickShaderEffectMesh(QObject):
 
     Tuple[bool, int]
       What Qt gave back. Then what Qt left in 'posIndex'.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QQuickShaderEffectMesh, as 'super().validateAttributes(attributes)': Qt
+      has no 'validateAttributes' of its own to run.
     """
     #  bool QQuickShaderEffectMesh::validateAttributes(const
     #      QList<QByteArray> &attributes, int *posIndex)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QQuickShaderEffectMesh has no
+      'validateAttributes' of its own: it is an abstract method, which
+      '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
     posIndex = ctypes.c_int()
     given = self.uglySide.call(
         'ritual_ZN22QQuickShaderEffectMesh18validateAttributesERK5QListI10Q'

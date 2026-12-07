@@ -21,6 +21,7 @@
     ],
     "ritual_ZN15QSvgStaticStyle14appendPropertyESt10unique_ptrI17QSvgStylePropertySt14default_deleteIS1_EE": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSvgStaticStyle": ["address"]
   }
 }

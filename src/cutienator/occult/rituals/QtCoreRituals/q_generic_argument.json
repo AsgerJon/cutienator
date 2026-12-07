@@ -12,6 +12,7 @@
     "ritual_get_16QGenericArgument5_data": ["address", "address"],
     "ritual_set_16QGenericArgument5_data": ["nothing", "address", "address"],
     "ritual_get_16QGenericArgument5_name": ["chars", "address"],
-    "ritual_set_16QGenericArgument5_name": ["nothing", "address", "chars"]
+    "ritual_set_16QGenericArgument5_name": ["nothing", "address", "chars"],
+    "ritual_meta_type_QGenericArgument": ["address"]
   }
 }

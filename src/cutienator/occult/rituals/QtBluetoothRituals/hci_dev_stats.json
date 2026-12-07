@@ -47,6 +47,7 @@
     "ritual_get_13hci_dev_stats7byte_tx": ["unsigned int", "address"],
     "ritual_set_13hci_dev_stats7byte_tx": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_hci_dev_stats": ["address"]
   }
 }

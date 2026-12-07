@@ -31,6 +31,7 @@
     "ritual_get_15QVkRenderBuffer10generation": ["unsigned int", "address"],
     "ritual_set_15QVkRenderBuffer10generation": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QVkRenderBuffer": ["address"]
   }
 }

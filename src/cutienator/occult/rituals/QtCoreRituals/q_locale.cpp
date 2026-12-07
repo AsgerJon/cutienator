@@ -1379,3 +1379,47 @@ extern "C" Q_DECL_EXPORT
 void ritual_cute_day_of_week_list_drop(QList<Qt::DayOfWeek> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QLocale, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QLocale() {
+  return new QMetaType(QMetaType::fromType<QLocale>());
+}
+
+//  the meta-object moc wrote for QLocale, which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QLocale() {
+  return &QLocale::staticMetaObject;
+}
+
+//  the QMetaType of QList<QLocale>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QLocale() {
+  return new QMetaType(QMetaType::fromType<QList<QLocale>>());
+}
+
+//  the QMetaSequence of QList<QLocale>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QLocale() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QLocale>>());
+}
+
+//  the QMetaType of QList<QLocale::Country>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QLocale__Country() {
+  return new QMetaType(QMetaType::fromType<QList<QLocale::Country>>());
+}
+
+//  the QMetaSequence of QList<QLocale::Country>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QLocale__Country() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QLocale::Country>>());
+}

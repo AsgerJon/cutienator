@@ -22,7 +22,7 @@ from ..occult import Rituals
 from . import QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any
+  from typing import Any, Never
 
 
 class ResultStoreBase(CuteMixin, metaclass=MetaCute):

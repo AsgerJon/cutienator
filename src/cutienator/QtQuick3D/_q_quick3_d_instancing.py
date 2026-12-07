@@ -11,7 +11,7 @@ import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 from worktoy.keenum import Kee
 from worktoy.waitaminute import TypeException
@@ -21,7 +21,7 @@ from ..occult import Rituals
 from . import QQuick3DObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
   from ..QtCore import QByteArray, QMetaObject
   from ..QtGui import QColor, QQuaternion, QVector3D, QVector4D
@@ -65,8 +65,8 @@ class QQuick3DInstancing(QQuick3DObject):
   'depthSortingEnabledChanged', 'shadowBoundsMinimumChanged',
   'shadowBoundsMaximumChanged', 'getInstanceBuffer', 'markDirty',
   'calculateTableEntry', 'calculateTableEntryFromQuaternion',
-  'updateSpatialNode', 'getInstanceEntry'. None can be made from Python: one
-  comes out of a function of another class that gives one back.
+  'updateSpatialNode', 'getInstanceEntry'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -86,9 +86,7 @@ class QQuick3DInstancing(QQuick3DObject):
   What has no ritual
   ------------------
 
-  3 of the 40 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the Cute++ class does not fill in every function
-  it leaves open.
+  2 of the 40 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -104,9 +102,12 @@ class QQuick3DInstancing(QQuick3DObject):
   - Qt tells when it has removed the C++ QQuick3DInstancing. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQuick3DInstancing that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - A class of a program built on QQuick3DInstancing writes a function of
+    '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   #  The enums Qt writes inside QQuick3DInstancing, each a class in here as
@@ -763,12 +764,16 @@ class QQuick3DInstancing(QQuick3DObject):
   __take_ritual__ = 'ritual_take_QQuick3DInstancing'
 
   #  The functions Qt calls itself that QQuick3DInstancing is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  declare. A class of a program built on it can write one anew, and Qt
+  #  then calls that. For each name: the key C++ knows the function by, what
+  #  it gives, and what it takes.
+  __virtual_functions__ = {
       'getInstanceBuffer': (
-          'QByteArray QQuick3DInstancing::getInstanceBuffer(int *)',
+          ('_ZN18QQuick3DInstancing17getInstanceBufferEPi',
+           ('address', 'value', 'QtCore:QByteArray'),
+           (
+               ('address', 'number given back', 'int'),
+           )),
       ),
   }
 
@@ -1011,18 +1016,30 @@ class QQuick3DInstancing(QQuick3DObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(QQuick3DObject)
+  @overload(NoneType)
+  def __init__(self, parent: Optional[QQuick3DObject] = None) -> None:
     """
-    Qt's 'QQuick3DInstancing::QQuick3DInstancing(QQuick3DObject *parent)':
-    the class is abstract, so C++ cannot make one, and the Cute++ class does
-    not fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'QQuick3DInstancing::QQuick3DInstancing(QQuick3DObject *parent)', which
+    is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qquick3dinstancing.html#QQuick3DInstancing
+
+    Parameters
+    ----------
+
+    parent : Optional[QQuick3DObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QQuick3DInstancing.__init__' has no cute function yet. Qt's "
-        "'QQuick3DInstancing::QQuick3DInstancing(QQuick3DObject *parent)': "
-        "the class is abstract, so C++ cannot make one, and the Cute++ "
-        "class does not fill in every function it leaves open.")
+    #  QQuick3DInstancing::QQuick3DInstancing(QQuick3DObject *parent)
+    self._noteCreation(QQuick3DInstancing, lambda: Rituals.callFrom(
+        'QtQuick3D', 'ritual_ZN18QQuick3DInstancingC1EP14QQuick3DObject',
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1304,10 +1321,13 @@ class QQuick3DInstancing(QQuick3DObject):
         'ritual_ZN18QQuick3DInstancing26shadowBoundsMaximumChangedEv',
     )
 
+  @abstract
   def getInstanceBuffer(self) -> Tuple[QByteArray, int]:
     """
-    Calls Qt's 'QByteArray QQuick3DInstancing::getInstanceBuffer(int
-    *instanceCount)'.
+    Qt's 'QByteArray QQuick3DInstancing::getInstanceBuffer(int
+    *instanceCount)', an abstract method: a class built on QQuick3DInstancing
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qquick3dinstancing.html#getInstanceBuffer
@@ -1316,18 +1336,9 @@ class QQuick3DInstancing(QQuick3DObject):
     -------
 
     Tuple[QByteArray, int]
-      A new cute QByteArray around the copy Qt gave back. Python owns it.
-      Then what Qt left in 'instanceCount'.
+      The result Qt takes, then the number Qt takes back for 'instanceCount',
+      written nowhere where Qt hands no place for it.
     """
-    #  QByteArray QQuick3DInstancing::getInstanceBuffer(int *instanceCount)
-    instanceCount = ctypes.c_int()
-    address = self.uglySide.call(
-        'ritual_ZN18QQuick3DInstancing17getInstanceBufferEPi',
-        ctypes.addressof(instanceCount),
-    )
-    from ..QtCore import QByteArray
-    given = QByteArray._cuteOwning(address)
-    return given, instanceCount.value
 
   def markDirty(self) -> None:
     """

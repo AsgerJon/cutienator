@@ -112,6 +112,7 @@
     ],
     "ritual_set_32QSGSoftwareRenderableNodeUpdater9m_hasClip": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QSGSoftwareRenderableNodeUpdater": ["address"]
   }
 }

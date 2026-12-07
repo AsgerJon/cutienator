@@ -645,3 +645,13 @@ QJSPrimitiveValue *ritual_cute_operate_on_integers_DivOperators_bool_bool(
   return new QJSPrimitiveValue(QJSPrimitiveValue::operateOnIntegers<
       QJSPrimitiveValue::DivOperators, bool, bool>(*lhs, *rhs));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  the QMetaType of QJSPrimitiveValue, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QJSPrimitiveValue() {
+  return new QMetaType(QMetaType::fromType<QJSPrimitiveValue>());
+}

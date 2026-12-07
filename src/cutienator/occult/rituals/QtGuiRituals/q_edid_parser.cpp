@@ -219,3 +219,19 @@ void ritual_set_11QEdidParser9useTables(QEdidParser *self, bool value) {
 }
 
 #endif  // (QT_CONFIG(eglfs) || QT_CONFIG(xcb) || QT_CONFIG(direct2d) || defined(Q_OS_WIN))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if (QT_CONFIG(eglfs) || QT_CONFIG(xcb) || QT_CONFIG(direct2d) || defined(Q_OS_WIN))
+
+//  the QMetaType of QEdidParser, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QEdidParser() {
+  return new QMetaType(QMetaType::fromType<QEdidParser>());
+}
+
+#endif  // (QT_CONFIG(eglfs) || QT_CONFIG(xcb) || QT_CONFIG(direct2d) || defined(Q_OS_WIN))

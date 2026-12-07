@@ -39,6 +39,7 @@
     "ritual_get_8Operator11funcSolidFP": ["address", "address"],
     "ritual_set_8Operator11funcSolidFP": ["nothing", "address", "address"],
     "ritual_get_8Operator6funcFP": ["address", "address"],
-    "ritual_set_8Operator6funcFP": ["nothing", "address", "address"]
+    "ritual_set_8Operator6funcFP": ["nothing", "address", "address"],
+    "ritual_meta_type_Operator": ["address"]
   }
 }

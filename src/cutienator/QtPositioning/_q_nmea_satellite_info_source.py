@@ -634,10 +634,15 @@ class QNmeaSatelliteInfoSource(QGeoSatelliteInfoSource):
     #  QGeoSatelliteInfo::SatelliteSystem
     #      QNmeaSatelliteInfoSource::parseSatellitesInUseFromNmea(const char
     #      *data, int size, QList<int> &pnrsInUse)
-    given = QGeoSatelliteInfo.SatelliteSystem(self.uglySide.call(
+    ritual = (
         'ritual_ZN24QNmeaSatelliteInfoSource28parseSatellitesInUseFromNmeaE'
-        'PKciR5QListIiE',
-        data, len(data), self._valueOf(pnrsInUse),
+        'PKciR5QListIiE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN24QNmeaSatelliteInfoSource28parseSatellitesInUseFro'
+          'mNmeaEPKciR5QListIiE')
+    given = QGeoSatelliteInfo.SatelliteSystem(self.uglySide.call(
+        ritual, data, len(data), self._valueOf(pnrsInUse),
     ))
     return given, pnrsInUse
 

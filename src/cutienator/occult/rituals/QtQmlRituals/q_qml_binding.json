@@ -108,6 +108,7 @@
     ],
     "ritual_own_ZN11QQmlBinding8doUpdateERKN24QQmlJavaScriptExpression13DeleteWatcherE6QFlagsIN16QQmlPropertyData9WriteFlagEERN3QV45ScopeE": [
       "nothing", "address", "address", "int", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlBinding": ["address"]
   }
 }

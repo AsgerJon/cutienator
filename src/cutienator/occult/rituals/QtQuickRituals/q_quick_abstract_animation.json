@@ -144,6 +144,8 @@
     "ritual_list_drop_QQuickAbstractAnimation_ptr": ["nothing", "address"],
     "ritual_own_ZN23QQuickAbstractAnimation10transitionER5QListI17QQuickStateActionERS0_I12QQmlPropertyENS_19TransitionDirectionEP7QObject": [
       "address", "address", "address", "address", "int", "address"
-    ]
+    ],
+    "ritual_list_meta_type_QQuickAbstractAnimation_ptr": ["address"],
+    "ritual_list_meta_sequence_QQuickAbstractAnimation_ptr": ["address"]
   }
 }

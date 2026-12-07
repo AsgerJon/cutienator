@@ -16,6 +16,7 @@
     "ritual_get_18QTemporaryFileName6length": ["long long", "address"],
     "ritual_set_18QTemporaryFileName6length": [
       "nothing", "address", "long long"
-    ]
+    ],
+    "ritual_meta_type_QTemporaryFileName": ["address"]
   }
 }

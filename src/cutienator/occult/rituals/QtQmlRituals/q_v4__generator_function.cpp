@@ -44,3 +44,15 @@ QV4::Heap::FunctionObject *ritual_ZN3QV417GeneratorFunction6createEPNS_16Executi
     QV4::Function *function) {
   return QV4::GeneratorFunction::create(scope, function);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QV4::GeneratorFunction, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QV4_GeneratorFunction() {
+  return new QMetaType(QMetaType::fromType<QV4::GeneratorFunction>());
+}

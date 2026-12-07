@@ -146,6 +146,11 @@
     "ritual_list_add_QMetaObject": ["nothing", "address", "address"],
     "ritual_list_size_QMetaObject": ["long long", "address"],
     "ritual_list_at_QMetaObject": ["address", "address", "long long"],
-    "ritual_list_drop_QMetaObject": ["nothing", "address"]
+    "ritual_list_drop_QMetaObject": ["nothing", "address"],
+    "ritual_meta_type_QMetaObject": ["address"],
+    "ritual_list_meta_type_QMetaObject": ["address"],
+    "ritual_list_meta_sequence_QMetaObject": ["address"],
+    "ritual_map_meta_type_QHash_QString_QMetaObject_ptr": ["address"],
+    "ritual_map_meta_association_QHash_QString_QMetaObject_ptr": ["address"]
   }
 }

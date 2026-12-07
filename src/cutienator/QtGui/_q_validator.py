@@ -138,8 +138,9 @@ class QValidator(QObject):
     """
     #  QString QValidator::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN10QValidator2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtGui', 'ritual_ZN10QValidator2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -319,7 +320,6 @@ class QValidator(QObject):
     self._noteCreation(QValidator, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN10QValidatorC1EP7QObject',
         self._addressOf(parent, 'QObject')))
-
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

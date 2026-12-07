@@ -78,6 +78,7 @@
     ],
     "ritual_set_19QSSGRhiContextStats18dynamicDataSources": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGRhiContextStats": ["address"]
   }
 }

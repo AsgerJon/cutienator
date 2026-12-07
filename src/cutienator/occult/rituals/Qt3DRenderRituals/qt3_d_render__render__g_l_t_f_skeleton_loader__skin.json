@@ -23,6 +23,7 @@
     ],
     "ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader4SkinD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_Render_GLTFSkeletonLoader_Skin": ["address"]
   }
 }

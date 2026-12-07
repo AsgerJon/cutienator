@@ -7,6 +7,7 @@
   "sigils": {
     "ritual_ZN12QJsonPrivate7VariantD1Ev": ["nothing", "address"],
     "ritual_ZN12QJsonPrivate7VariantC1Ev": ["address"],
-    "ritual_ZN12QJsonPrivate7VariantC1ERKS0_": ["address", "address"]
+    "ritual_ZN12QJsonPrivate7VariantC1ERKS0_": ["address", "address"],
+    "ritual_meta_type_QJsonPrivate_Variant": ["address"]
   }
 }

@@ -241,6 +241,7 @@
     ],
     "ritual_set_32QSGSoftwareInternalRectangleNode24m_isBottomRightRadiusSet": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QSGSoftwareInternalRectangleNode": ["address"]
   }
 }

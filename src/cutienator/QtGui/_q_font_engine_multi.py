@@ -335,9 +335,15 @@ class QFontEngineMulti(QFontEngine):
     #  int QFontEngineMulti::stringToCMap(const QChar *str, int len,
     #      QGlyphLayout *glyphs, int *nglyphs, ShaperFlags flags) const
     nglyphs = ctypes.c_int()
-    given = self.uglySide.call(
+    ritual = (
         'ritual_ZNK16QFontEngineMulti12stringToCMapEPK5QChariP12QGlyphLayou'
-        'tPi6QFlagsIN11QFontEngine10ShaperFlagEE',
+        'tPi6QFlagsIN11QFontEngine10ShaperFlagEE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK16QFontEngineMulti12stringToCMapEPK5QChariP12QGlyp'
+          'hLayoutPi6QFlagsIN11QFontEngine10ShaperFlagEE')
+    given = self.uglySide.call(
+        ritual,
         self._addressOf(str), len, self._addressOf(glyphs, 'QGlyphLayout'),
         ctypes.addressof(nglyphs), flags.value,
     )
@@ -1113,8 +1119,11 @@ class QFontEngineMulti(QFontEngine):
     #      *leftBearing, qreal *rightBearing)
     leftBearing = ctypes.c_double()
     rightBearing = ctypes.c_double()
+    ritual = 'ritual_ZN16QFontEngineMulti16getGlyphBearingsEjPdS0_'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN16QFontEngineMulti16getGlyphBearingsEjPdS0_'
     self.uglySide.call(
-        'ritual_ZN16QFontEngineMulti16getGlyphBearingsEjPdS0_',
+        ritual,
         glyph, ctypes.addressof(leftBearing), ctypes.addressof(rightBearing),
     )
     return leftBearing.value, rightBearing.value

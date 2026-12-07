@@ -42,6 +42,13 @@
     ],
     "ritual_list_drop_QQmlImports__CompositeSingletonReference": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QQmlImports_CompositeSingletonReference": ["address"],
+    "ritual_list_meta_type_QQmlImports__CompositeSingletonReference": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QQmlImports__CompositeSingletonReference": [
+      "address"
     ]
   }
 }

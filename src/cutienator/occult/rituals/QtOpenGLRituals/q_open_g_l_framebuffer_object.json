@@ -90,6 +90,7 @@
     ],
     "ritual_drop_QOpenGLFramebufferObject__QList_GLuint": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpenGLFramebufferObject": ["address"]
   }
 }

@@ -131,6 +131,7 @@
       "nothing", "address", "unsigned int"
     ],
     "ritual_get_11QSGGeometry12m_line_width": ["float", "address"],
-    "ritual_set_11QSGGeometry12m_line_width": ["nothing", "address", "float"]
+    "ritual_set_11QSGGeometry12m_line_width": ["nothing", "address", "float"],
+    "ritual_meta_type_QSGGeometry": ["address"]
   }
 }

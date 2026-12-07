@@ -13,6 +13,7 @@
       "nothing", "address", "long long"
     ],
     "ritual_get_16QCborParserError5error": ["address", "address"],
-    "ritual_set_16QCborParserError5error": ["nothing", "address", "address"]
+    "ritual_set_16QCborParserError5error": ["nothing", "address", "address"],
+    "ritual_meta_type_QCborParserError": ["address"]
   }
 }

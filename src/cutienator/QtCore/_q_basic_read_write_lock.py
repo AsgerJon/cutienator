@@ -17,7 +17,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional, Tuple, Union
+  from typing import Never, Optional, Tuple, Union
 
   from . import QDeadlineTimer, QReadWriteLockPrivate
 else:

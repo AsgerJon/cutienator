@@ -25,6 +25,7 @@
     ],
     "ritual_set_21QPlatformSurfaceEvent18m_surfaceEventType": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QPlatformSurfaceEvent": ["address"]
   }
 }

@@ -19,6 +19,7 @@
     "ritual_get_20QSSGRhiShaderUniform11maybeExists": ["bool", "address"],
     "ritual_set_20QSSGRhiShaderUniform11maybeExists": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QSSGRhiShaderUniform": ["address"]
   }
 }

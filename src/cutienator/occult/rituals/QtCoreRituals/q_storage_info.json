@@ -43,6 +43,9 @@
     "ritual_list_add_QStorageInfo": ["nothing", "address", "address"],
     "ritual_list_size_QStorageInfo": ["long long", "address"],
     "ritual_list_at_QStorageInfo": ["address", "address", "long long"],
-    "ritual_list_drop_QStorageInfo": ["nothing", "address"]
+    "ritual_list_drop_QStorageInfo": ["nothing", "address"],
+    "ritual_meta_type_QStorageInfo": ["address"],
+    "ritual_list_meta_type_QStorageInfo": ["address"],
+    "ritual_list_meta_sequence_QStorageInfo": ["address"]
   }
 }

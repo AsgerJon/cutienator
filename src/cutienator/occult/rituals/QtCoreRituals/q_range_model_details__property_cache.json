@@ -16,6 +16,7 @@
     ],
     "ritual_set_18QRangeModelDetails13PropertyCache10properties": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QRangeModelDetails_PropertyCache": ["address"]
   }
 }

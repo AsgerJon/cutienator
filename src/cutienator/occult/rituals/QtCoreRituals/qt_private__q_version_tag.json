@@ -16,6 +16,7 @@
     ],
     "ritual_set_9QtPrivate11QVersionTag7version": [
       "nothing", "address", "unsigned long long"
-    ]
+    ],
+    "ritual_meta_type_QtPrivate_QVersionTag": ["address"]
   }
 }

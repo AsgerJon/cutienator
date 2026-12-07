@@ -46,6 +46,7 @@
     ],
     "ritual_set_19QRasterBackingStore15m_requestedSize": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QRasterBackingStore": ["address"]
   }
 }

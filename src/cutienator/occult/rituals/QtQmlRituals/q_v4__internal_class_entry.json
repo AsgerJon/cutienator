@@ -22,6 +22,7 @@
     "ritual_get_3QV418InternalClassEntry10attributes": ["address", "address"],
     "ritual_set_3QV418InternalClassEntry10attributes": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_InternalClassEntry": ["address"]
   }
 }

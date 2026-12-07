@@ -24,7 +24,7 @@ from ..occult import Rituals
 from ..QtCore import QHash, QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Dict, Mapping, Optional, Sequence, Tuple
+  from typing import Dict, Mapping, Never, Optional, Sequence, Tuple
 
   from ..QtCore import QByteArray, QDebug
   from . import QShaderCode, QShaderDescription, QShaderKey

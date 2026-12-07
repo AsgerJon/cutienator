@@ -63,6 +63,7 @@
       "nothing", "address", "long long"
     ],
     "ritual_get_11QRingBuffer14basicBlockSize": ["int", "address"],
-    "ritual_set_11QRingBuffer14basicBlockSize": ["nothing", "address", "int"]
+    "ritual_set_11QRingBuffer14basicBlockSize": ["nothing", "address", "int"],
+    "ritual_meta_type_QRingBuffer": ["address"]
   }
 }

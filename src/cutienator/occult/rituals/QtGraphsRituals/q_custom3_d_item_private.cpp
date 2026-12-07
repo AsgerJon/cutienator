@@ -18,6 +18,7 @@
 #include <QtCore/qfileinfo.h>
 #include <QtGraphs/private/qcustom3ditem_p.h>
 #include <QtGraphs/private/qgraphs3dlogging_p.h>
+#include <cstring>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -90,6 +91,41 @@ inline void QCustom3DItemPrivate::resetDirtyBits()
 }
 //  -----------------------------------------------------------------------
 
+//  A QCustom3DItemPrivate that Python can take functions over in. Every QCustom3DItemPrivate
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQCustom3DItemPrivateCall0)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+class CuteQCustom3DItemPrivate : public QCustom3DItemPrivate {
+public:
+  using QCustom3DItemPrivate::QCustom3DItemPrivate;
+  void *taken[1] = {};
+
+  bool take(const char *key, void *call) {
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[0] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+    return false;
+  }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQCustom3DItemPrivateCall0 cuteCall = reinterpret_cast<CuteQCustom3DItemPrivateCall0>(taken[0]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+};
+
 //  QCustom3DItem *QCustom3DItemPrivate::q_func()
 extern "C" Q_DECL_EXPORT
 QCustom3DItem *ritual_ZN20QCustom3DItemPrivate6q_funcEv(
@@ -107,7 +143,7 @@ const QCustom3DItem *ritual_ZNK20QCustom3DItemPrivate6q_funcEv(
 //  QCustom3DItemPrivate::QCustom3DItemPrivate()
 extern "C" Q_DECL_EXPORT
 QCustom3DItemPrivate *ritual_ZN20QCustom3DItemPrivateC1Ev() {
-  return new QCustom3DItemPrivate();
+  return new CuteQCustom3DItemPrivate();
 }
 
 //  QCustom3DItemPrivate::QCustom3DItemPrivate(const QString &meshFile,
@@ -118,7 +154,11 @@ QCustom3DItemPrivate *ritual_ZN20QCustom3DItemPrivateC1ERK7QString9QVector3DS3_R
     const QVector3D *position,
     const QVector3D *scaling,
     const QQuaternion *rotation) {
-  return new QCustom3DItemPrivate(*meshFile, *position, *scaling, *rotation);
+  return new CuteQCustom3DItemPrivate(
+      *meshFile,
+      *position,
+      *scaling,
+      *rotation);
 }
 
 //  QCustom3DItemPrivate::~QCustom3DItemPrivate()
@@ -366,6 +406,32 @@ void ritual_set_20QCustom3DItemPrivate11m_dirtyBits(
     QCustom3DItemPrivate *self,
     const QCustomItemDirtyBitField *value) {
   self->m_dirtyBits = *value;
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))
+
+//  a Python function taken by a CuteQCustom3DItemPrivate, for the function
+//      named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QCustom3DItemPrivate(
+    QCustom3DItemPrivate *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQCustom3DItemPrivate *>(self)->take(key, call);
+}
+
+//  the QMetaType of QCustom3DItemPrivate, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QCustom3DItemPrivate() {
+  return new QMetaType(QMetaType::fromType<QCustom3DItemPrivate>());
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d)))

@@ -20,14 +20,13 @@ from ..occult import Rituals
 from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QBindable, QMetaObject
   from . import QDnsDomainNameRecord, QDnsHostAddressRecord
   from . import QDnsLookupPrivate, QDnsMailExchangeRecord, QDnsServiceRecord
   from . import QDnsTextRecord, QDnsTlsAssociationRecord, QHostAddress
   from . import QSslConfiguration
-  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -187,7 +186,8 @@ class QDnsLookup(QObject):
     #  QString QDnsLookup::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtNetwork', 'ritual_ZN10QDnsLookup2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(Protocol)
@@ -208,7 +208,8 @@ class QDnsLookup(QObject):
     return Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN10QDnsLookup19isProtocolSupportedENS_8ProtocolE',
-        protocol.value)
+        protocol.value,
+    )
 
   @staticmethod
   @overload(Protocol)
@@ -230,7 +231,8 @@ class QDnsLookup(QObject):
     return Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN10QDnsLookup22defaultPortForProtocolENS_8ProtocolE',
-        protocol.value)
+        protocol.value,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -793,7 +795,8 @@ class QDnsLookup(QObject):
     #  QDnsLookup::QDnsLookup(QObject *parent)
     self._noteCreation(QDnsLookup, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN10QDnsLookupC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(Type, str)
   @overload(Type, str, QObject)
@@ -827,7 +830,8 @@ class QDnsLookup(QObject):
     #      *parent)
     self._noteCreation(QDnsLookup, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN10QDnsLookupC1ENS_4TypeERK7QStringP7QObject',
-        type.value, name, self._addressOf(parent, 'QObject')))
+        type.value, name, self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(Type, str, QHostAddress)
   @overload(Type, str, QHostAddress, QObject)
@@ -868,8 +872,10 @@ class QDnsLookup(QObject):
     self._noteCreation(QDnsLookup, lambda: Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN10QDnsLookupC1ENS_4TypeERK7QStringRK12QHostAddressP7QObje'
-        'ct', type.value, name, self._valueOf(nameserver),
-        self._addressOf(parent, 'QObject')))
+        'ct',
+        type.value, name, self._valueOf(nameserver), self._addressOf(parent,
+        'QObject'),
+    ))
 
   @overload(Type, str, QHostAddress, int)
   @overload(Type, str, QHostAddress, int, QObject)
@@ -914,8 +920,10 @@ class QDnsLookup(QObject):
     self._noteCreation(QDnsLookup, lambda: Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN10QDnsLookupC1ENS_4TypeERK7QStringRK12QHostAddresstP7QObj'
-        'ect', type.value, name, self._valueOf(nameserver), port,
-        self._addressOf(parent, 'QObject')))
+        'ect',
+        type.value, name, self._valueOf(nameserver), port,
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(Type, str, Protocol, QHostAddress)
   @overload(Type, str, Protocol, QHostAddress, int)
@@ -966,8 +974,10 @@ class QDnsLookup(QObject):
     self._noteCreation(QDnsLookup, lambda: Rituals.callFrom(
         'QtNetwork',
         'ritual_ZN10QDnsLookupC1ENS_4TypeERK7QStringNS_8ProtocolERK12QHostA'
-        'ddresstP7QObject', type.value, name, protocol.value,
-        self._valueOf(nameserver), port, self._addressOf(parent, 'QObject')))
+        'ddresstP7QObject',
+        type.value, name, protocol.value, self._valueOf(nameserver), port,
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

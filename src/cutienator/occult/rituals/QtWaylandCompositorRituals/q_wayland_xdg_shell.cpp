@@ -154,3 +154,21 @@ extern "C" Q_DECL_EXPORT
 void ritual_own_ZN16QWaylandXdgShell10initializeEv(QWaylandXdgShell *self) {
   self->QWaylandXdgShell::initialize();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QWaylandXdgShell, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QWaylandXdgShell() {
+  return new QMetaType(QMetaType::fromType<QWaylandXdgShell>());
+}
+
+//  the meta-object moc wrote for QWaylandXdgShell, which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QWaylandXdgShell() {
+  return &QWaylandXdgShell::staticMetaObject;
+}

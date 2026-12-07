@@ -23,11 +23,10 @@ from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QBindable, QMetaObject
   from . import QGeoCoordinate
-  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -134,7 +133,8 @@ class QGeoCoordinateObject(QObject):
     #  QString QGeoCoordinateObject::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtPositioning', 'ritual_ZN20QGeoCoordinateObject2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def _qt_property_m_coordinate_offset() -> int:
@@ -149,7 +149,8 @@ class QGeoCoordinateObject(QObject):
     return Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN20QGeoCoordinateObject32_qt_property_m_coordinate_offsetE'
-        'v')
+        'v',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -394,7 +395,8 @@ class QGeoCoordinateObject(QObject):
     #  QGeoCoordinateObject::QGeoCoordinateObject(QObject *parent)
     self._noteCreation(QGeoCoordinateObject, lambda: Rituals.callFrom(
         'QtPositioning', 'ritual_ZN20QGeoCoordinateObjectC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QGeoCoordinate)
   @overload(QGeoCoordinate, QObject)
@@ -428,7 +430,8 @@ class QGeoCoordinateObject(QObject):
     self._noteCreation(QGeoCoordinateObject, lambda: Rituals.callFrom(
         'QtPositioning',
         'ritual_ZN20QGeoCoordinateObjectC1ERK14QGeoCoordinateP7QObject',
-        self._valueOf(c), self._addressOf(parent, 'QObject')))
+        self._valueOf(c), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

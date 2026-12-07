@@ -30,6 +30,7 @@
       "address", "address"
     ],
     "ritual_get_18QDomImplementation4impl": ["address", "address"],
-    "ritual_set_18QDomImplementation4impl": ["nothing", "address", "address"]
+    "ritual_set_18QDomImplementation4impl": ["nothing", "address", "address"],
+    "ritual_meta_type_QDomImplementation": ["address"]
   }
 }

@@ -16,6 +16,7 @@
     ],
     "ritual_ZN21QMicrophonePermission4swapERS_": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QMicrophonePermission": ["address"]
   }
 }

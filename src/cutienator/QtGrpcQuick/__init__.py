@@ -51,6 +51,14 @@ else:
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QtGrpcQuickPrivate',)
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_qt_grpc_quick_private__q_qml_grpc_call_options',
+       'QQmlGrpcCallOptions'):
+          'QtGrpcQuickPrivate.QQmlGrpcCallOptions',
+  }
 
 
   def __getattr__(name: str) -> Any:

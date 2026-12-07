@@ -78,6 +78,7 @@
     ],
     "ritual_set_27QQuickSpriteSequencePrivate11m_sheetSize": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickSpriteSequencePrivate": ["address"]
   }
 }

@@ -19,6 +19,7 @@
     ],
     "ritual_set_19QSSGRhiContextStats8DrawInfo18vertexOrIndexCount": [
       "nothing", "address", "unsigned long long"
-    ]
+    ],
+    "ritual_meta_type_QSSGRhiContextStats_DrawInfo": ["address"]
   }
 }

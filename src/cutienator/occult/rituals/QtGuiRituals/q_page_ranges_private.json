@@ -14,6 +14,7 @@
     "ritual_get_18QPageRangesPrivate9intervals": ["address", "address"],
     "ritual_set_18QPageRangesPrivate9intervals": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QPageRangesPrivate": ["address"]
   }
 }

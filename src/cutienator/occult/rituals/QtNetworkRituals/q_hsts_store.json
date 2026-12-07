@@ -28,6 +28,7 @@
     "ritual_get_10QHstsStore16observedPolicies": ["address", "address"],
     "ritual_set_10QHstsStore16observedPolicies": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QHstsStore": ["address"]
   }
 }

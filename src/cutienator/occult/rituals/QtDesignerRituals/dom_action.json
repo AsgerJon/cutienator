@@ -53,6 +53,9 @@
     "ritual_get_9DomAction10m_property": ["address", "address"],
     "ritual_set_9DomAction10m_property": ["nothing", "address", "address"],
     "ritual_get_9DomAction11m_attribute": ["address", "address"],
-    "ritual_set_9DomAction11m_attribute": ["nothing", "address", "address"]
+    "ritual_set_9DomAction11m_attribute": ["nothing", "address", "address"],
+    "ritual_meta_type_DomAction": ["address"],
+    "ritual_list_meta_type_DomAction_ptr": ["address"],
+    "ritual_list_meta_sequence_DomAction_ptr": ["address"]
   }
 }

@@ -16,6 +16,7 @@
       "bool", "address", "address", "float"
     ],
     "ritual_ZN19QSSGClippingFrustumD1Ev": ["nothing", "address"],
-    "ritual_ZN19QSSGClippingFrustumC1ERKS_": ["address", "address"]
+    "ritual_ZN19QSSGClippingFrustumC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QSSGClippingFrustum": ["address"]
   }
 }

@@ -38,6 +38,7 @@
     "ritual_get_14QObjectPrivate9ExtraData6parent": ["address", "address"],
     "ritual_set_14QObjectPrivate9ExtraData6parent": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QObjectPrivate_ExtraData": ["address"]
   }
 }

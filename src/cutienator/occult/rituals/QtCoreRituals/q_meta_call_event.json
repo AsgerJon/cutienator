@@ -22,6 +22,7 @@
     "ritual_take_QMetaCallEvent": ["bool", "address", "chars", "address"],
     "ritual_own_ZN14QMetaCallEvent13placeMetaCallEP7QObject": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QMetaCallEvent": ["address"]
   }
 }

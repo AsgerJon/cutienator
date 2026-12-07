@@ -13,6 +13,7 @@
     "ritual_get_16QStackTextEngine11_layoutData": ["address", "address"],
     "ritual_set_16QStackTextEngine11_layoutData": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QStackTextEngine": ["address"]
   }
 }

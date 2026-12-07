@@ -14,6 +14,7 @@
     "ritual_ZN22QVulkanDefaultInstance7cleanupEv": ["nothing"],
     "ritual_ZN22QVulkanDefaultInstanceD1Ev": ["nothing", "address"],
     "ritual_ZN22QVulkanDefaultInstanceC1Ev": ["address"],
-    "ritual_ZN22QVulkanDefaultInstanceC1ERKS_": ["address", "address"]
+    "ritual_ZN22QVulkanDefaultInstanceC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QVulkanDefaultInstance": ["address"]
   }
 }

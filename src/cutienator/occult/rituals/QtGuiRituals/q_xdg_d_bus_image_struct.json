@@ -23,6 +23,9 @@
     "ritual_get_19QXdgDBusImageStruct4data": ["address", "address"],
     "ritual_set_19QXdgDBusImageStruct4data": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QXdgDBusImageStruct": ["address"],
+    "ritual_list_meta_type_QXdgDBusImageStruct": ["address"],
+    "ritual_list_meta_sequence_QXdgDBusImageStruct": ["address"]
   }
 }

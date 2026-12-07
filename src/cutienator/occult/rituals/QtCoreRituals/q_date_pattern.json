@@ -53,6 +53,7 @@
     "ritual_get_12QDatePattern10m_baseYear": ["address", "address"],
     "ritual_set_12QDatePattern10m_baseYear": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QDatePattern": ["address"]
   }
 }

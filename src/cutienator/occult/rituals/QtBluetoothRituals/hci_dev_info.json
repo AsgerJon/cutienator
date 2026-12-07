@@ -43,6 +43,7 @@
     "ritual_get_12hci_dev_info8sco_pkts": ["unsigned short", "address"],
     "ritual_set_12hci_dev_info8sco_pkts": [
       "nothing", "address", "unsigned short"
-    ]
+    ],
+    "ritual_meta_type_hci_dev_info": ["address"]
   }
 }

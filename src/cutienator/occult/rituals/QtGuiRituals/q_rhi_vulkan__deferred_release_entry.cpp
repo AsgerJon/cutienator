@@ -115,3 +115,34 @@ void ritual_list_drop_QRhiVulkan__DeferredReleaseEntry(
 }
 
 #endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(vulkan)
+
+//  the QMetaType of QRhiVulkan::DeferredReleaseEntry, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QRhiVulkan_DeferredReleaseEntry() {
+  return new QMetaType(QMetaType::fromType<QRhiVulkan::DeferredReleaseEntry>());
+}
+
+//  the QMetaType of QList<QRhiVulkan::DeferredReleaseEntry>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QRhiVulkan__DeferredReleaseEntry() {
+  return new QMetaType(QMetaType::fromType<QList<QRhiVulkan::DeferredReleaseEntry>>());
+}
+
+//  the QMetaSequence of QList<QRhiVulkan::DeferredReleaseEntry>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QRhiVulkan__DeferredReleaseEntry() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QRhiVulkan::DeferredReleaseEntry>>());
+}
+
+#endif  // QT_CONFIG(vulkan)

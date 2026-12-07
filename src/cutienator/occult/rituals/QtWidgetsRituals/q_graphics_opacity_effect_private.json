@@ -42,6 +42,10 @@
     ],
     "ritual_set_29QGraphicsOpacityEffectPrivate14hasOpacityMask": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_take_QGraphicsOpacityEffectPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QGraphicsOpacityEffectPrivate": ["address"]
   }
 }

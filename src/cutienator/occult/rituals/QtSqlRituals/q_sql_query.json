@@ -79,6 +79,8 @@
     "ritual_ZN9QSqlQuery6finishEv": ["nothing", "address"],
     "ritual_ZN9QSqlQuery10nextResultEv": ["bool", "address"],
     "ritual_get_9QSqlQuery1d": ["address", "address"],
-    "ritual_set_9QSqlQuery1d": ["nothing", "address", "address"]
+    "ritual_set_9QSqlQuery1d": ["nothing", "address", "address"],
+    "ritual_meta_type_QSqlQuery": ["address"],
+    "ritual_method_list_QSqlQuery": ["address"]
   }
 }

@@ -62,6 +62,7 @@
     ],
     "ritual_ZNK13QJsonValueRef7toValueEv": ["address", "address"],
     "ritual_ZN13QJsonValueRef6detachEv": ["nothing", "address"],
-    "ritual_ZN13QJsonValueRefD1Ev": ["nothing", "address"]
+    "ritual_ZN13QJsonValueRefD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QJsonValueRef": ["address"]
   }
 }

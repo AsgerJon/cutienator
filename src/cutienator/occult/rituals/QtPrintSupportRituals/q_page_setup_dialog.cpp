@@ -105,33 +105,34 @@ typedef void (*CuteQPageSetupDialogCall35)(const void *, QDragLeaveEvent *, int 
 typedef void (*CuteQPageSetupDialogCall36)(const void *, QDropEvent *, int *);
 #endif  // QT_CONFIG(draganddrop)
 typedef void (*CuteQPageSetupDialogCall37)(const void *, QHideEvent *, int *);
-typedef void (*CuteQPageSetupDialogCall38)(const void *, QEvent *, int *);
-typedef int (*CuteQPageSetupDialogCall39)(const void *, int, int *);
-typedef void (*CuteQPageSetupDialogCall40)(const void *, QPainter *, int *);
-typedef void * (*CuteQPageSetupDialogCall41)(const void *, QPoint *, int *);
-typedef void * (*CuteQPageSetupDialogCall42)(const void *, int *);
-typedef void (*CuteQPageSetupDialogCall43)(const void *, QInputMethodEvent *, int *);
-typedef const QVariant * (*CuteQPageSetupDialogCall44)(const void *, int, int *);
-typedef bool (*CuteQPageSetupDialogCall45)(const void *, bool, int *);
+typedef bool (*CuteQPageSetupDialogCall38)(const void *, const QByteArray *, void *, qintptr *, int *);
+typedef void (*CuteQPageSetupDialogCall39)(const void *, QEvent *, int *);
+typedef int (*CuteQPageSetupDialogCall40)(const void *, int, int *);
+typedef void (*CuteQPageSetupDialogCall41)(const void *, QPainter *, int *);
+typedef void * (*CuteQPageSetupDialogCall42)(const void *, QPoint *, int *);
+typedef void * (*CuteQPageSetupDialogCall43)(const void *, int *);
+typedef void (*CuteQPageSetupDialogCall44)(const void *, QInputMethodEvent *, int *);
+typedef const QVariant * (*CuteQPageSetupDialogCall45)(const void *, int, int *);
+typedef bool (*CuteQPageSetupDialogCall46)(const void *, bool, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPageSetupDialogCall46)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQPageSetupDialogCall47)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPageSetupDialogCall47)(const void *, QChildEvent *, int *);
+typedef void (*CuteQPageSetupDialogCall48)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPageSetupDialogCall48)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPageSetupDialogCall49)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQPageSetupDialogCall49)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQPageSetupDialogCall50)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQPageSetupDialogCall51)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQPageSetupDialog : public QPageSetupDialog {
 public:
   using QPageSetupDialog::QPageSetupDialog;
-  void *taken[51] = {};
+  void *taken[52] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(dialog)
@@ -338,65 +339,69 @@ public:
       taken[37] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget11changeEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget11nativeEventERK10QByteArrayPvPx")) {
       taken[38] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice6metricENS_17PaintDeviceMetricE")) {
+    if (!std::strcmp(key, "_ZN7QWidget11changeEventEP6QEvent")) {
       taken[39] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice11initPainterEP8QPainter")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice6metricENS_17PaintDeviceMetricE")) {
       taken[40] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice10redirectedEP6QPoint")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice11initPainterEP8QPainter")) {
       taken[41] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice13sharedPainterEv")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice10redirectedEP6QPoint")) {
       taken[42] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget16inputMethodEventEP17QInputMethodEvent")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice13sharedPainterEv")) {
       taken[43] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK7QWidget16inputMethodQueryEN2Qt16InputMethodQueryE")) {
+    if (!std::strcmp(key, "_ZN7QWidget16inputMethodEventEP17QInputMethodEvent")) {
       taken[44] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget18focusNextPrevChildEb")) {
+    if (!std::strcmp(key, "_ZNK7QWidget16inputMethodQueryEN2Qt16InputMethodQueryE")) {
       taken[45] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN7QWidget18focusNextPrevChildEb")) {
+      taken[46] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
-      taken[46] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[47] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[48] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[49] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[50] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[51] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -408,10 +413,10 @@ public:
   //  int QPageSetupDialog::exec()
   int exec() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall0 call = reinterpret_cast<CuteQPageSetupDialogCall0>(taken[0]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall0 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QPageSetupDialog::exec();
   }
@@ -423,10 +428,10 @@ public:
   //  void QPageSetupDialog::done(int result)
   void done(int result) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall1 call = reinterpret_cast<CuteQPageSetupDialogCall1>(taken[1]);
-      call(this, result, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall1 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall1>(taken[1]);
+      cuteCall(this, result, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPageSetupDialog::done(result);
   }
@@ -437,10 +442,10 @@ public:
   //  void QDialog::setVisible(bool visible)
   void setVisible(bool visible) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall2 call = reinterpret_cast<CuteQPageSetupDialogCall2>(taken[2]);
-      call(this, visible, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall2 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall2>(taken[2]);
+      cuteCall(this, visible, &cuteHandled);
+      if (cuteHandled) return;
     }
     QDialog::setVisible(visible);
   }
@@ -450,10 +455,10 @@ public:
   //  QSize QDialog::sizeHint() const
   QSize sizeHint() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall3 call = reinterpret_cast<CuteQPageSetupDialogCall3>(taken[3]);
-      const QSize * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall3 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall3>(taken[3]);
+      const QSize * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QDialog::sizeHint();
   }
@@ -463,10 +468,10 @@ public:
   //  QSize QDialog::minimumSizeHint() const
   QSize minimumSizeHint() const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall4 call = reinterpret_cast<CuteQPageSetupDialogCall4>(taken[4]);
-      const QSize * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall4 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall4>(taken[4]);
+      const QSize * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QDialog::minimumSizeHint();
   }
@@ -476,10 +481,10 @@ public:
   //  void QDialog::open()
   void open() override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall5 call = reinterpret_cast<CuteQPageSetupDialogCall5>(taken[5]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall5 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall5>(taken[5]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QDialog::open();
   }
@@ -489,10 +494,10 @@ public:
   //  void QDialog::accept()
   void accept() override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall6 call = reinterpret_cast<CuteQPageSetupDialogCall6>(taken[6]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall6 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall6>(taken[6]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QDialog::accept();
   }
@@ -502,10 +507,10 @@ public:
   //  void QDialog::reject()
   void reject() override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall7 call = reinterpret_cast<CuteQPageSetupDialogCall7>(taken[7]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall7 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall7>(taken[7]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QDialog::reject();
   }
@@ -515,10 +520,10 @@ public:
   //  void QDialog::keyPressEvent(QKeyEvent *a0)
   void keyPressEvent(QKeyEvent *a0) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall8 call = reinterpret_cast<CuteQPageSetupDialogCall8>(taken[8]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall8 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall8>(taken[8]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QDialog::keyPressEvent(a0);
   }
@@ -528,10 +533,10 @@ public:
   //  void QDialog::closeEvent(QCloseEvent *a0)
   void closeEvent(QCloseEvent *a0) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall9 call = reinterpret_cast<CuteQPageSetupDialogCall9>(taken[9]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall9 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall9>(taken[9]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QDialog::closeEvent(a0);
   }
@@ -541,10 +546,10 @@ public:
   //  void QDialog::showEvent(QShowEvent *a0)
   void showEvent(QShowEvent *a0) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall10 call = reinterpret_cast<CuteQPageSetupDialogCall10>(taken[10]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall10 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall10>(taken[10]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QDialog::showEvent(a0);
   }
@@ -554,10 +559,10 @@ public:
   //  void QDialog::resizeEvent(QResizeEvent *a0)
   void resizeEvent(QResizeEvent *a0) override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall11 call = reinterpret_cast<CuteQPageSetupDialogCall11>(taken[11]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall11 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall11>(taken[11]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QDialog::resizeEvent(a0);
   }
@@ -568,10 +573,10 @@ public:
   //  void QDialog::contextMenuEvent(QContextMenuEvent *a0)
   void contextMenuEvent(QContextMenuEvent *a0) override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall12 call = reinterpret_cast<CuteQPageSetupDialogCall12>(taken[12]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall12 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall12>(taken[12]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QDialog::contextMenuEvent(a0);
   }
@@ -583,10 +588,10 @@ public:
   //  bool QDialog::eventFilter(QObject *a0, QEvent *a1)
   bool eventFilter(QObject *a0, QEvent *a1) override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall13 call = reinterpret_cast<CuteQPageSetupDialogCall13>(taken[13]);
-      bool given = call(this, a0, a1, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall13 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall13>(taken[13]);
+      bool cuteGiven = cuteCall(this, a0, a1, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QDialog::eventFilter(a0, a1);
   }
@@ -596,10 +601,10 @@ public:
   //  int QWidget::devType() const
   int devType() const override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall14 call = reinterpret_cast<CuteQPageSetupDialogCall14>(taken[14]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall14 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall14>(taken[14]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::devType();
   }
@@ -607,10 +612,10 @@ public:
   //  int QWidget::heightForWidth(int a0) const
   int heightForWidth(int a0) const override {
     if (taken[15]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall15 call = reinterpret_cast<CuteQPageSetupDialogCall15>(taken[15]);
-      int given = call(this, a0, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall15 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall15>(taken[15]);
+      int cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::heightForWidth(a0);
   }
@@ -618,10 +623,10 @@ public:
   //  bool QWidget::hasHeightForWidth() const
   bool hasHeightForWidth() const override {
     if (taken[16]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall16 call = reinterpret_cast<CuteQPageSetupDialogCall16>(taken[16]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall16 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall16>(taken[16]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::hasHeightForWidth();
   }
@@ -629,10 +634,10 @@ public:
   //  QPaintEngine *QWidget::paintEngine() const
   QPaintEngine *paintEngine() const override {
     if (taken[17]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall17 call = reinterpret_cast<CuteQPageSetupDialogCall17>(taken[17]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPaintEngine *>(given);
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall17 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall17>(taken[17]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPaintEngine *>(cuteGiven);
     }
     return QWidget::paintEngine();
   }
@@ -641,10 +646,10 @@ public:
   //  bool QWidget::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[18]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall18 call = reinterpret_cast<CuteQPageSetupDialogCall18>(taken[18]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall18 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall18>(taken[18]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::event(event);
   }
@@ -653,10 +658,10 @@ public:
   //  void QWidget::mousePressEvent(QMouseEvent *event)
   void mousePressEvent(QMouseEvent *event) override {
     if (taken[19]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall19 call = reinterpret_cast<CuteQPageSetupDialogCall19>(taken[19]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall19 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall19>(taken[19]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::mousePressEvent(event);
   }
@@ -664,10 +669,10 @@ public:
   //  void QWidget::mouseReleaseEvent(QMouseEvent *event)
   void mouseReleaseEvent(QMouseEvent *event) override {
     if (taken[20]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall20 call = reinterpret_cast<CuteQPageSetupDialogCall20>(taken[20]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall20 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall20>(taken[20]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::mouseReleaseEvent(event);
   }
@@ -675,10 +680,10 @@ public:
   //  void QWidget::mouseDoubleClickEvent(QMouseEvent *event)
   void mouseDoubleClickEvent(QMouseEvent *event) override {
     if (taken[21]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall21 call = reinterpret_cast<CuteQPageSetupDialogCall21>(taken[21]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall21 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall21>(taken[21]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::mouseDoubleClickEvent(event);
   }
@@ -686,10 +691,10 @@ public:
   //  void QWidget::mouseMoveEvent(QMouseEvent *event)
   void mouseMoveEvent(QMouseEvent *event) override {
     if (taken[22]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall22 call = reinterpret_cast<CuteQPageSetupDialogCall22>(taken[22]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall22 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall22>(taken[22]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::mouseMoveEvent(event);
   }
@@ -698,10 +703,10 @@ public:
   //  void QWidget::wheelEvent(QWheelEvent *event)
   void wheelEvent(QWheelEvent *event) override {
     if (taken[23]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall23 call = reinterpret_cast<CuteQPageSetupDialogCall23>(taken[23]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall23 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall23>(taken[23]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::wheelEvent(event);
   }
@@ -710,10 +715,10 @@ public:
   //  void QWidget::keyReleaseEvent(QKeyEvent *event)
   void keyReleaseEvent(QKeyEvent *event) override {
     if (taken[24]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall24 call = reinterpret_cast<CuteQPageSetupDialogCall24>(taken[24]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall24 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall24>(taken[24]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::keyReleaseEvent(event);
   }
@@ -721,10 +726,10 @@ public:
   //  void QWidget::focusInEvent(QFocusEvent *event)
   void focusInEvent(QFocusEvent *event) override {
     if (taken[25]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall25 call = reinterpret_cast<CuteQPageSetupDialogCall25>(taken[25]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall25 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall25>(taken[25]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::focusInEvent(event);
   }
@@ -732,10 +737,10 @@ public:
   //  void QWidget::focusOutEvent(QFocusEvent *event)
   void focusOutEvent(QFocusEvent *event) override {
     if (taken[26]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall26 call = reinterpret_cast<CuteQPageSetupDialogCall26>(taken[26]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall26 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall26>(taken[26]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::focusOutEvent(event);
   }
@@ -743,10 +748,10 @@ public:
   //  void QWidget::enterEvent(QEnterEvent *event)
   void enterEvent(QEnterEvent *event) override {
     if (taken[27]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall27 call = reinterpret_cast<CuteQPageSetupDialogCall27>(taken[27]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall27 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall27>(taken[27]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::enterEvent(event);
   }
@@ -754,10 +759,10 @@ public:
   //  void QWidget::leaveEvent(QEvent *event)
   void leaveEvent(QEvent *event) override {
     if (taken[28]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall28 call = reinterpret_cast<CuteQPageSetupDialogCall28>(taken[28]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall28 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall28>(taken[28]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::leaveEvent(event);
   }
@@ -765,10 +770,10 @@ public:
   //  void QWidget::paintEvent(QPaintEvent *event)
   void paintEvent(QPaintEvent *event) override {
     if (taken[29]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall29 call = reinterpret_cast<CuteQPageSetupDialogCall29>(taken[29]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall29 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall29>(taken[29]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::paintEvent(event);
   }
@@ -776,10 +781,10 @@ public:
   //  void QWidget::moveEvent(QMoveEvent *event)
   void moveEvent(QMoveEvent *event) override {
     if (taken[30]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall30 call = reinterpret_cast<CuteQPageSetupDialogCall30>(taken[30]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall30 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall30>(taken[30]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::moveEvent(event);
   }
@@ -788,10 +793,10 @@ public:
   //  void QWidget::tabletEvent(QTabletEvent *event)
   void tabletEvent(QTabletEvent *event) override {
     if (taken[31]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall31 call = reinterpret_cast<CuteQPageSetupDialogCall31>(taken[31]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall31 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall31>(taken[31]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::tabletEvent(event);
   }
@@ -801,10 +806,10 @@ public:
   //  void QWidget::actionEvent(QActionEvent *event)
   void actionEvent(QActionEvent *event) override {
     if (taken[32]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall32 call = reinterpret_cast<CuteQPageSetupDialogCall32>(taken[32]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall32 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall32>(taken[32]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::actionEvent(event);
   }
@@ -814,10 +819,10 @@ public:
   //  void QWidget::dragEnterEvent(QDragEnterEvent *event)
   void dragEnterEvent(QDragEnterEvent *event) override {
     if (taken[33]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall33 call = reinterpret_cast<CuteQPageSetupDialogCall33>(taken[33]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall33 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall33>(taken[33]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::dragEnterEvent(event);
   }
@@ -827,10 +832,10 @@ public:
   //  void QWidget::dragMoveEvent(QDragMoveEvent *event)
   void dragMoveEvent(QDragMoveEvent *event) override {
     if (taken[34]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall34 call = reinterpret_cast<CuteQPageSetupDialogCall34>(taken[34]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall34 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall34>(taken[34]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::dragMoveEvent(event);
   }
@@ -840,10 +845,10 @@ public:
   //  void QWidget::dragLeaveEvent(QDragLeaveEvent *event)
   void dragLeaveEvent(QDragLeaveEvent *event) override {
     if (taken[35]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall35 call = reinterpret_cast<CuteQPageSetupDialogCall35>(taken[35]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall35 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall35>(taken[35]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::dragLeaveEvent(event);
   }
@@ -853,10 +858,10 @@ public:
   //  void QWidget::dropEvent(QDropEvent *event)
   void dropEvent(QDropEvent *event) override {
     if (taken[36]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall36 call = reinterpret_cast<CuteQPageSetupDialogCall36>(taken[36]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall36 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall36>(taken[36]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::dropEvent(event);
   }
@@ -865,98 +870,113 @@ public:
   //  void QWidget::hideEvent(QHideEvent *event)
   void hideEvent(QHideEvent *event) override {
     if (taken[37]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall37 call = reinterpret_cast<CuteQPageSetupDialogCall37>(taken[37]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall37 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall37>(taken[37]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::hideEvent(event);
   }
 
+  //  bool QWidget::nativeEvent(const QByteArray &eventType, void *message,
+  //      qintptr *result)
+  bool nativeEvent(
+      const QByteArray &eventType,
+      void *message,
+      qintptr *result) override {
+    if (taken[38]) {
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall38 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall38>(taken[38]);
+      bool cuteGiven = cuteCall(this, &eventType, message, result, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QWidget::nativeEvent(eventType, message, result);
+  }
+
   //  void QWidget::changeEvent(QEvent *a0)
   void changeEvent(QEvent *a0) override {
-    if (taken[38]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall38 call = reinterpret_cast<CuteQPageSetupDialogCall38>(taken[38]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[39]) {
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall39 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall39>(taken[39]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::changeEvent(a0);
   }
 
   //  int QWidget::metric(PaintDeviceMetric a0) const
   int metric(QPaintDevice::PaintDeviceMetric a0) const override {
-    if (taken[39]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall39 call = reinterpret_cast<CuteQPageSetupDialogCall39>(taken[39]);
-      int given = call(this, static_cast<int>(a0), &handled);
-      if (handled) return given;
+    if (taken[40]) {
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall40 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall40>(taken[40]);
+      int cuteGiven = cuteCall(this, static_cast<int>(a0), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::metric(a0);
   }
 
   //  void QWidget::initPainter(QPainter *painter) const
   void initPainter(QPainter *painter) const override {
-    if (taken[40]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall40 call = reinterpret_cast<CuteQPageSetupDialogCall40>(taken[40]);
-      call(this, painter, &handled);
-      if (handled) return;
+    if (taken[41]) {
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall41 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall41>(taken[41]);
+      cuteCall(this, painter, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::initPainter(painter);
   }
 
   //  QPaintDevice *QWidget::redirected(QPoint *offset) const
   QPaintDevice *redirected(QPoint *offset) const override {
-    if (taken[41]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall41 call = reinterpret_cast<CuteQPageSetupDialogCall41>(taken[41]);
-      void * given = call(this, offset, &handled);
-      if (handled) return static_cast<QPaintDevice *>(given);
+    if (taken[42]) {
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall42 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall42>(taken[42]);
+      void * cuteGiven = cuteCall(this, offset, &cuteHandled);
+      if (cuteHandled) return static_cast<QPaintDevice *>(cuteGiven);
     }
     return QWidget::redirected(offset);
   }
 
   //  QPainter *QWidget::sharedPainter() const
   QPainter *sharedPainter() const override {
-    if (taken[42]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall42 call = reinterpret_cast<CuteQPageSetupDialogCall42>(taken[42]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPainter *>(given);
+    if (taken[43]) {
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall43 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall43>(taken[43]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPainter *>(cuteGiven);
     }
     return QWidget::sharedPainter();
   }
 
   //  void QWidget::inputMethodEvent(QInputMethodEvent *a0)
   void inputMethodEvent(QInputMethodEvent *a0) override {
-    if (taken[43]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall43 call = reinterpret_cast<CuteQPageSetupDialogCall43>(taken[43]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[44]) {
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall44 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall44>(taken[44]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::inputMethodEvent(a0);
   }
 
   //  QVariant QWidget::inputMethodQuery(Qt::InputMethodQuery a0) const
   QVariant inputMethodQuery(Qt::InputMethodQuery a0) const override {
-    if (taken[44]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall44 call = reinterpret_cast<CuteQPageSetupDialogCall44>(taken[44]);
-      const QVariant * given = call(this, static_cast<int>(a0), &handled);
-      if (handled && given) return *given;
+    if (taken[45]) {
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall45 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall45>(taken[45]);
+      const QVariant * cuteGiven = cuteCall(this, static_cast<int>(a0), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QWidget::inputMethodQuery(a0);
   }
 
   //  bool QWidget::focusNextPrevChild(bool next)
   bool focusNextPrevChild(bool next) override {
-    if (taken[45]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall45 call = reinterpret_cast<CuteQPageSetupDialogCall45>(taken[45]);
-      bool given = call(this, next, &handled);
-      if (handled) return given;
+    if (taken[46]) {
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall46 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall46>(taken[46]);
+      bool cuteGiven = cuteCall(this, next, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::focusNextPrevChild(next);
   }
@@ -964,11 +984,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[46]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall46 call = reinterpret_cast<CuteQPageSetupDialogCall46>(taken[46]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[47]) {
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall47 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall47>(taken[47]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -977,11 +997,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[47]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall47 call = reinterpret_cast<CuteQPageSetupDialogCall47>(taken[47]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[48]) {
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall48 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall48>(taken[48]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -990,11 +1010,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[48]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall48 call = reinterpret_cast<CuteQPageSetupDialogCall48>(taken[48]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[49]) {
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall49 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall49>(taken[49]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -1003,11 +1023,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[49]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall49 call = reinterpret_cast<CuteQPageSetupDialogCall49>(taken[49]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[50]) {
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall50 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall50>(taken[50]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -1016,11 +1036,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[50]) {
-      int handled = 0;
-      CuteQPageSetupDialogCall50 call = reinterpret_cast<CuteQPageSetupDialogCall50>(taken[50]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[51]) {
+      int cuteHandled = 0;
+      CuteQPageSetupDialogCall51 cuteCall = reinterpret_cast<CuteQPageSetupDialogCall51>(taken[51]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }

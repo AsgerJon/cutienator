@@ -429,6 +429,7 @@
     ],
     "ritual_set_18QHeaderViewPrivate20cascadingSectionSize": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QHeaderViewPrivate": ["address"]
   }
 }

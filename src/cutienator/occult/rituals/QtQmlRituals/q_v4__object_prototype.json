@@ -106,6 +106,7 @@
     ],
     "ritual_ZN3QV415ObjectPrototype19getOwnPropertyNamesEPNS_15ExecutionEngineERKNS_5ValueE": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_ObjectPrototype": ["address"]
   }
 }

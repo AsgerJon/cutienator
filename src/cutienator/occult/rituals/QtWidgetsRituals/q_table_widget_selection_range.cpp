@@ -208,3 +208,36 @@ void ritual_set_26QTableWidgetSelectionRange7m_right(
 
 #endif  // QT_CONFIG(tablewidget)
 #endif  // QT_CONFIG(tablewidget)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(tablewidget)
+#if QT_CONFIG(tablewidget)
+
+//  the QMetaType of QTableWidgetSelectionRange, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QTableWidgetSelectionRange() {
+  return new QMetaType(QMetaType::fromType<QTableWidgetSelectionRange>());
+}
+
+//  the QMetaType of QList<QTableWidgetSelectionRange>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QTableWidgetSelectionRange() {
+  return new QMetaType(QMetaType::fromType<QList<QTableWidgetSelectionRange>>());
+}
+
+//  the QMetaSequence of QList<QTableWidgetSelectionRange>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QTableWidgetSelectionRange() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QTableWidgetSelectionRange>>());
+}
+
+#endif  // QT_CONFIG(tablewidget)
+#endif  // QT_CONFIG(tablewidget)

@@ -97,6 +97,10 @@
     ],
     "ritual_set_19QOpcUaClientPrivate30m_namespaceArrayUpdateInterval": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_take_QOpcUaClientPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QOpcUaClientPrivate": ["address"]
   }
 }

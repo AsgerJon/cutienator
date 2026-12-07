@@ -7,6 +7,7 @@
     "ritual_ZN16QXmlStreamReader21PrivateConstructorTagC1Ev": ["address"],
     "ritual_ZN16QXmlStreamReader21PrivateConstructorTagD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QXmlStreamReader_PrivateConstructorTag": ["address"]
   }
 }

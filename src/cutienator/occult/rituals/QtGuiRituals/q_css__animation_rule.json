@@ -20,6 +20,9 @@
     "ritual_list_add_QCss__AnimationRule": ["nothing", "address", "address"],
     "ritual_list_size_QCss__AnimationRule": ["long long", "address"],
     "ritual_list_at_QCss__AnimationRule": ["address", "address", "long long"],
-    "ritual_list_drop_QCss__AnimationRule": ["nothing", "address"]
+    "ritual_list_drop_QCss__AnimationRule": ["nothing", "address"],
+    "ritual_meta_type_QCss_AnimationRule": ["address"],
+    "ritual_list_meta_type_QCss__AnimationRule": ["address"],
+    "ritual_list_meta_sequence_QCss__AnimationRule": ["address"]
   }
 }

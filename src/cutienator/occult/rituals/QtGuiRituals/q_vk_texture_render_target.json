@@ -54,6 +54,7 @@
     "ritual_set_22QVkTextureRenderTarget19lastActiveFrameSlot": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN22QVkTextureRenderTarget6createEv": ["bool", "address"]
+    "ritual_ZN22QVkTextureRenderTarget6createEv": ["bool", "address"],
+    "ritual_meta_type_QVkTextureRenderTarget": ["address"]
   }
 }

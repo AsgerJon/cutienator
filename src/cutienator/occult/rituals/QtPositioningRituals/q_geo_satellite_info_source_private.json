@@ -15,6 +15,10 @@
     ],
     "ritual_set_30QGeoSatelliteInfoSourcePrivate12providerName": [
       "nothing", "address", "text"
-    ]
+    ],
+    "ritual_take_QGeoSatelliteInfoSourcePrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QGeoSatelliteInfoSourcePrivate": ["address"]
   }
 }

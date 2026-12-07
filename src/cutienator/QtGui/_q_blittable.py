@@ -79,6 +79,12 @@ class QBlittable(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QBlittable.
+  - A class of a program built on QBlittable writes a function of
+    '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   #  The enums Qt writes inside QBlittable, each a class in here as in C++,
@@ -119,18 +125,6 @@ class QBlittable(CuteMixin, metaclass=MetaCute):
   #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QBlittable'
-
-  #  The functions Qt calls itself that QBlittable is the first to declare
-  #  and that cannot be handed to Python yet, each as Qt declares it. A class
-  #  of a program that writes one of them anew is refused, since Qt would
-  #  never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'drawCachedGlyphs': (
-          'bool QBlittable::drawCachedGlyphs(const QPaintEngineState *, '
-          'QFontEngine::GlyphFormat, int, const glyph_t *, const '
-          'QFixedPoint *, QFontEngine *)',
-      ),
-  }
 
   #  The functions Qt calls itself that QBlittable is the first to declare. A
   #  class of a program built on it can write one anew, and Qt then calls
@@ -174,6 +168,19 @@ class QBlittable(CuteMixin, metaclass=MetaCute):
                ('address', 'value', 'QtCore:QRectF'),
                ('int', 'enum', 'QtGui:QPainter.CompositionMode'),
                ('double', 'number', ''),
+           )),
+      ),
+      'drawCachedGlyphs': (
+          ('_ZN10QBlittable16drawCachedGlyphsEPK17QPaintEngineStateN11QFont'
+           'Engine11GlyphFormatEiPKjPK11QFixedPointPS3_',
+           ('bool', 'number', ''),
+           (
+               ('address', 'address', 'QtGui:QPaintEngineState'),
+               ('int', 'enum', 'QtGui:QFontEngine.GlyphFormat'),
+               ('int', 'number', ''),
+               ('address', 'memory', ''),
+               ('address', 'address', 'QtGui:QFixedPoint'),
+               ('address', 'address', 'QtGui:QFontEngine'),
            )),
       ),
       'doLock': (

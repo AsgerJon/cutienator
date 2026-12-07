@@ -44,6 +44,7 @@
     "ritual_get_24QHttpServerRequestFilter8m_config": ["address", "address"],
     "ritual_set_24QHttpServerRequestFilter8m_config": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QHttpServerRequestFilter": ["address"]
   }
 }

@@ -82,6 +82,7 @@
     ],
     "ritual_ZN20QStandardItemPrivate12sortChildrenEiN2Qt9SortOrderE": [
       "nothing", "address", "int", "int"
-    ]
+    ],
+    "ritual_meta_type_QStandardItemPrivate": ["address"]
   }
 }

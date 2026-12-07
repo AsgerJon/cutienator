@@ -51,6 +51,7 @@
     "ritual_get_20QSSGRenderPickResult15m_instanceIndex": ["int", "address"],
     "ritual_set_20QSSGRenderPickResult15m_instanceIndex": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QSSGRenderPickResult": ["address"]
   }
 }

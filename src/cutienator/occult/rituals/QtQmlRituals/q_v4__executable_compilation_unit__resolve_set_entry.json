@@ -25,6 +25,9 @@
     ],
     "ritual_ZN3QV425ExecutableCompilationUnit15ResolveSetEntryD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QV4_ExecutableCompilationUnit_ResolveSetEntry": [
+      "address"
     ]
   }
 }

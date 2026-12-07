@@ -46,6 +46,10 @@
     ],
     "ritual_set_33QWaylandInputMethodControlPrivate7enabled": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_take_QWaylandInputMethodControlPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QWaylandInputMethodControlPrivate": ["address"]
   }
 }

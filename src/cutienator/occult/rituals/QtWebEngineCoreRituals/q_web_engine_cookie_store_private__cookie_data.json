@@ -39,6 +39,13 @@
     ],
     "ritual_ZN28QWebEngineCookieStorePrivate10CookieDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QWebEngineCookieStorePrivate_CookieData": ["address"],
+    "ritual_list_meta_type_QWebEngineCookieStorePrivate__CookieData": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QWebEngineCookieStorePrivate__CookieData": [
+      "address"
     ]
   }
 }

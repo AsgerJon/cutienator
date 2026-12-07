@@ -20,6 +20,7 @@
     "ritual_ZNK9QSqlError4typeEv": ["int", "address"],
     "ritual_ZNK9QSqlError15nativeErrorCodeEv": ["text", "address"],
     "ritual_ZNK9QSqlError4textEv": ["text", "address"],
-    "ritual_ZNK9QSqlError7isValidEv": ["bool", "address"]
+    "ritual_ZNK9QSqlError7isValidEv": ["bool", "address"],
+    "ritual_meta_type_QSqlError": ["address"]
   }
 }

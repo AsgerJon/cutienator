@@ -28,6 +28,7 @@
     ],
     "ritual_ZN4QMdi16MinOverlapPlacerD1Ev": ["nothing", "address"],
     "ritual_ZN4QMdi16MinOverlapPlacerC1Ev": ["address"],
-    "ritual_ZN4QMdi16MinOverlapPlacerC1ERKS0_": ["address", "address"]
+    "ritual_ZN4QMdi16MinOverlapPlacerC1ERKS0_": ["address", "address"],
+    "ritual_meta_type_QMdi_MinOverlapPlacer": ["address"]
   }
 }

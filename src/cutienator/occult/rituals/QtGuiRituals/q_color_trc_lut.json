@@ -75,6 +75,7 @@
     ],
     "ritual_get_QColorTrcLut__ssp_QColorTrcLut": ["address", "address"],
     "ritual_share_QColorTrcLut__ssp_QColorTrcLut": ["address", "address"],
-    "ritual_drop_QColorTrcLut__ssp_QColorTrcLut": ["nothing", "address"]
+    "ritual_drop_QColorTrcLut__ssp_QColorTrcLut": ["nothing", "address"],
+    "ritual_meta_type_QColorTrcLut": ["address"]
   }
 }

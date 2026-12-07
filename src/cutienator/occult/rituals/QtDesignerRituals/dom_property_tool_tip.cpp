@@ -139,3 +139,29 @@ void ritual_set_18DomPropertyToolTip15m_has_attr_name(
     bool value) {
   self->m_has_attr_name = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of DomPropertyToolTip, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_DomPropertyToolTip() {
+  return new QMetaType(QMetaType::fromType<DomPropertyToolTip>());
+}
+
+//  the QMetaType of QList<DomPropertyToolTip *>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_DomPropertyToolTip_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<DomPropertyToolTip *>>());
+}
+
+//  the QMetaSequence of QList<DomPropertyToolTip *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_DomPropertyToolTip_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<DomPropertyToolTip *>>());
+}

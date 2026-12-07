@@ -157,6 +157,21 @@
     "ritual_cute_accessible_relations_size": ["long long", "address"],
     "ritual_cute_accessible_relation_at": [
       "address", "address", "long long", "address"
+    ],
+    "ritual_meta_type_QAccessibleInterface": ["address"],
+    "ritual_list_meta_type_QAccessibleInterface_ptr": ["address"],
+    "ritual_list_meta_sequence_QAccessibleInterface_ptr": ["address"],
+    "ritual_map_meta_type_QHash_quint32_QAccessibleInterface_ptr": [
+      "address"
+    ],
+    "ritual_map_meta_association_QHash_quint32_QAccessibleInterface_ptr": [
+      "address"
+    ],
+    "ritual_map_meta_type_QHash_QAccessibleInterface_ptr_quint32": [
+      "address"
+    ],
+    "ritual_map_meta_association_QHash_QAccessibleInterface_ptr_quint32": [
+      "address"
     ]
   }
 }

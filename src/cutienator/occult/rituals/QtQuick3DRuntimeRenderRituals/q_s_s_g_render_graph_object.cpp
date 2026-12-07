@@ -234,3 +234,43 @@ void ritual_qset_drop_QSSGRenderGraphObject_ptr(
     QSet<QSSGRenderGraphObject *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QSSGRenderGraphObject, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSSGRenderGraphObject() {
+  return new QMetaType(QMetaType::fromType<QSSGRenderGraphObject>());
+}
+
+//  the QMetaType of QList<QSSGRenderGraphObject *>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QSSGRenderGraphObject_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QSSGRenderGraphObject *>>());
+}
+
+//  the QMetaSequence of QList<QSSGRenderGraphObject *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QSSGRenderGraphObject_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QSSGRenderGraphObject *>>());
+}
+
+//  the QMetaType of QSet<QSSGRenderGraphObject *>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_qset_meta_type_QSSGRenderGraphObject_ptr() {
+  return new QMetaType(QMetaType::fromType<QSet<QSSGRenderGraphObject *>>());
+}
+
+//  the QMetaSequence of QSet<QSSGRenderGraphObject *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_qset_meta_sequence_QSSGRenderGraphObject_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QSet<QSSGRenderGraphObject *>>());
+}

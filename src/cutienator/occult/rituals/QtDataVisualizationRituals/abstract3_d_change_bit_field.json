@@ -295,6 +295,7 @@
     ],
     "ritual_set_24Abstract3DChangeBitField13marginChanged": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_Abstract3DChangeBitField": ["address"]
   }
 }

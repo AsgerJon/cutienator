@@ -113,6 +113,8 @@
     ],
     "ritual_cute_screen_native_xcb": ["address", "address"],
     "ritual_cute_screen_native_vsp2": ["address", "address"],
-    "ritual_cute_screen_native_web_os": ["address", "address"]
+    "ritual_cute_screen_native_web_os": ["address", "address"],
+    "ritual_list_meta_type_QScreen_ptr": ["address"],
+    "ritual_list_meta_sequence_QScreen_ptr": ["address"]
   }
 }

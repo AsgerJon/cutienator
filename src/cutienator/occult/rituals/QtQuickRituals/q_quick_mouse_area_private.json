@@ -130,6 +130,7 @@
     "ritual_get_22QQuickMouseAreaPrivate9lastFlags": ["int", "address"],
     "ritual_set_22QQuickMouseAreaPrivate9lastFlags": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QQuickMouseAreaPrivate": ["address"]
   }
 }

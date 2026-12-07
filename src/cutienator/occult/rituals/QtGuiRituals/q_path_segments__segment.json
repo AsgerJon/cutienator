@@ -23,6 +23,7 @@
     "ritual_get_13QPathSegments7Segment6bounds": ["address", "address"],
     "ritual_set_13QPathSegments7Segment6bounds": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QPathSegments_Segment": ["address"]
   }
 }

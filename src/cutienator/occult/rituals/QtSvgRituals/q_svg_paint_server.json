@@ -11,6 +11,7 @@
     ],
     "ritual_ZNK15QSvgPaintServer4typeEv": ["signed char", "address"],
     "ritual_take_QSvgPaintServer": ["bool", "address", "chars", "address"],
-    "ritual_ZN15QSvgPaintServerC1Ev": ["address"]
+    "ritual_ZN15QSvgPaintServerC1Ev": ["address"],
+    "ritual_meta_type_QSvgPaintServer": ["address"]
   }
 }

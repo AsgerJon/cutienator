@@ -19,6 +19,7 @@
     ],
     "ritual_set_27QSSGPickResultProcessResult17m_wasPickConsumed": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QSSGPickResultProcessResult": ["address"]
   }
 }

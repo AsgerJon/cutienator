@@ -84,6 +84,13 @@
     ],
     "ritual_ZN19QQuickGraphsScatter12ScatterModelD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QQuickGraphsScatter_ScatterModel": ["address"],
+    "ritual_list_meta_type_QQuickGraphsScatter__ScatterModel_ptr": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QQuickGraphsScatter__ScatterModel_ptr": [
+      "address"
     ]
   }
 }

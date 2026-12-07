@@ -21,6 +21,7 @@
     ],
     "ritual_set_24QQuickStackLayoutPrivate20explicitCurrentIndex": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QQuickStackLayoutPrivate": ["address"]
   }
 }

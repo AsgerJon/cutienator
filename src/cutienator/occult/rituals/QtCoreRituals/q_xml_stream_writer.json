@@ -106,6 +106,7 @@
     "ritual_ZNK16QXmlStreamWriter5errorEv": ["int", "address"],
     "ritual_ZNK16QXmlStreamWriter8hasErrorEv": ["bool", "address"],
     "ritual_ZN16QXmlStreamWriter6d_funcEv": ["address", "address"],
-    "ritual_ZNK16QXmlStreamWriter6d_funcEv": ["address", "address"]
+    "ritual_ZNK16QXmlStreamWriter6d_funcEv": ["address", "address"],
+    "ritual_meta_type_QXmlStreamWriter": ["address"]
   }
 }

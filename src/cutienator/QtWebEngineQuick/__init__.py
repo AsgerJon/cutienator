@@ -187,6 +187,20 @@ else:
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QtWebEngineCore',)
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_qt_web_engine_core__autofill_popup_event_filter',
+       'AutofillPopupEventFilter'):
+          'QtWebEngineCore.AutofillPopupEventFilter',
+      ('_qt_web_engine_core__render_widget_host_view_qt_delegate_quick_accessible',
+       'RenderWidgetHostViewQtDelegateQuickAccessible'):
+          'QtWebEngineCore.RenderWidgetHostViewQtDelegateQuickAccessible',
+      ('_qt_web_engine_core__u_i_delegates_manager',
+       'UIDelegatesManager'):
+          'QtWebEngineCore.UIDelegatesManager',
+  }
 
 
   def __getattr__(name: str) -> Any:

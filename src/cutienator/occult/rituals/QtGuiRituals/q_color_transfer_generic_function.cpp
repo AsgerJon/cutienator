@@ -142,3 +142,16 @@ void ritual_set_29QColorTransferGenericFunction12m_fromLinear(
     void *value) {
   self->m_fromLinear = reinterpret_cast<QColorTransferGenericFunction::ConverterPtr>(value);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QColorTransferGenericFunction, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QColorTransferGenericFunction() {
+  return new QMetaType(QMetaType::fromType<QColorTransferGenericFunction>());
+}

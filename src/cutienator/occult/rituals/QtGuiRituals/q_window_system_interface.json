@@ -379,6 +379,7 @@
     "ritual_ZN22QWindowSystemInterfaceC1ERKS_": ["address", "address"],
     "ritual_ZN22QWindowSystemInterface22handleExtendedKeyEventEP7QWindowmPK12QInputDeviceN6QEvent4TypeEi6QFlagsIN2Qt16KeyboardModifierEEjjjRK7QStringbt": [
       "bool", "address", "unsigned long", "address", "int", "int", "int", "unsigned int", "unsigned int", "unsigned int", "text", "bool", "unsigned short"
-    ]
+    ],
+    "ritual_meta_type_QWindowSystemInterface": ["address"]
   }
 }

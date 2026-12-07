@@ -38,6 +38,7 @@
     "ritual_get_9Qt3DInput5Input11AxisSetting8m_smooth": ["bool", "address"],
     "ritual_set_9Qt3DInput5Input11AxisSetting8m_smooth": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_Qt3DInput_Input_AxisSetting": ["address"]
   }
 }

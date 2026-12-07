@@ -28,6 +28,10 @@
     "ritual_get_21QHttpMultiPartPrivate6device": ["address", "address"],
     "ritual_set_21QHttpMultiPartPrivate6device": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QHttpMultiPartPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QHttpMultiPartPrivate": ["address"]
   }
 }

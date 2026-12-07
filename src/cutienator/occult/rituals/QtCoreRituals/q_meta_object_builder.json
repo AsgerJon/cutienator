@@ -145,6 +145,7 @@
     ],
     "ritual_ZNK18QMetaObjectBuilder12toMetaObjectEv": ["address", "address"],
     "ritual_get_18QMetaObjectBuilder1d": ["address", "address"],
-    "ritual_set_18QMetaObjectBuilder1d": ["nothing", "address", "address"]
+    "ritual_set_18QMetaObjectBuilder1d": ["nothing", "address", "address"],
+    "ritual_meta_type_QMetaObjectBuilder": ["address"]
   }
 }

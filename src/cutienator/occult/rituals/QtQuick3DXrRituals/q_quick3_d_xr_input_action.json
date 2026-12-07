@@ -149,6 +149,12 @@
     ],
     "ritual_map_drop_QMultiHash_QString_QQuick3DXrInputAction_ptr": [
       "nothing", "address"
+    ],
+    "ritual_map_meta_type_QMultiHash_quint32_QQuick3DXrInputAction_ptr": [
+      "address"
+    ],
+    "ritual_map_meta_type_QMultiHash_QString_QQuick3DXrInputAction_ptr": [
+      "address"
     ]
   }
 }

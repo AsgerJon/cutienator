@@ -37,6 +37,8 @@
       "nothing", "address", "double"
     ],
     "ritual_ZN21QQmlMarginsFValueTypeD1Ev": ["nothing", "address"],
-    "ritual_ZN21QQmlMarginsFValueTypeC1ERKS_": ["address", "address"]
+    "ritual_ZN21QQmlMarginsFValueTypeC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QQmlMarginsFValueType": ["address"],
+    "ritual_method_list_QQmlMarginsFValueType": ["address"]
   }
 }

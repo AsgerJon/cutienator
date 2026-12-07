@@ -59,6 +59,7 @@
     "ritual_get_6QSizeF2wd": ["double", "address"],
     "ritual_set_6QSizeF2wd": ["nothing", "address", "double"],
     "ritual_get_6QSizeF2ht": ["double", "address"],
-    "ritual_set_6QSizeF2ht": ["nothing", "address", "double"]
+    "ritual_set_6QSizeF2ht": ["nothing", "address", "double"],
+    "ritual_meta_type_QSizeF": ["address"]
   }
 }

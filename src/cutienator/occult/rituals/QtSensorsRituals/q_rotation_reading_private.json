@@ -19,6 +19,7 @@
     "ritual_get_23QRotationReadingPrivate1z": ["double", "address"],
     "ritual_set_23QRotationReadingPrivate1z": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_meta_type_QRotationReadingPrivate": ["address"]
   }
 }

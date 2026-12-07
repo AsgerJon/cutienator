@@ -16,6 +16,7 @@
     "ritual_get_13QProcEnvValue9byteValue": ["address", "address"],
     "ritual_set_13QProcEnvValue9byteValue": ["nothing", "address", "address"],
     "ritual_get_13QProcEnvValue11stringValue": ["text", "address"],
-    "ritual_set_13QProcEnvValue11stringValue": ["nothing", "address", "text"]
+    "ritual_set_13QProcEnvValue11stringValue": ["nothing", "address", "text"],
+    "ritual_meta_type_QProcEnvValue": ["address"]
   }
 }

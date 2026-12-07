@@ -135,3 +135,29 @@ void ritual_map_drop_QHash_QPixmapStyle__ControlPixmap_QPixmapStylePixmap(
     QHash<QPixmapStyle::ControlPixmap, QPixmapStylePixmap> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QPixmapStylePixmap, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QPixmapStylePixmap() {
+  return new QMetaType(QMetaType::fromType<QPixmapStylePixmap>());
+}
+
+//  the QMetaType of QHash<QPixmapStyle::ControlPixmap, QPixmapStylePixmap>,
+//      as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_QPixmapStyle__ControlPixmap_QPixmapStylePixmap() {
+  return new QMetaType(QMetaType::fromType<QHash<QPixmapStyle::ControlPixmap, QPixmapStylePixmap>>());
+}
+
+//  the QMetaAssociation of QHash<QPixmapStyle::ControlPixmap,
+//      QPixmapStylePixmap>, as QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_QPixmapStyle__ControlPixmap_QPixmapStylePixmap() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<QPixmapStyle::ControlPixmap, QPixmapStylePixmap>>());
+}

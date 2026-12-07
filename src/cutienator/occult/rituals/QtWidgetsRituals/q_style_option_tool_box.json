@@ -24,6 +24,7 @@
     "ritual_get_19QStyleOptionToolBox16selectedPosition": ["int", "address"],
     "ritual_set_19QStyleOptionToolBox16selectedPosition": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QStyleOptionToolBox": ["address"]
   }
 }

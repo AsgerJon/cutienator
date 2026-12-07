@@ -31,6 +31,7 @@
     ],
     "ritual_own_ZNK21QAccessibleMainWindow7childAtEii": [
       "address", "address", "int", "int"
-    ]
+    ],
+    "ritual_meta_type_QAccessibleMainWindow": ["address"]
   }
 }

@@ -641,6 +641,62 @@ else:
       'TriangleMarker': '_triangle_marker',
       'AreaBoundItem': '_area_bound_item',
   }
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_legend_layout',
+       'LegendLayout.LegendWidthStruct'):
+          'LegendLayout.LegendWidthStruct',
+      ('_q_abstract_axis', 'QAbstractAxis'): 'QtCharts:QAbstractAxis',
+      ('_q_abstract_axis_private',
+       'QAbstractAxisPrivate'):
+          'QtCharts:QAbstractAxisPrivate',
+      ('_q_abstract_series', 'QAbstractSeries'): 'QtCharts:QAbstractSeries',
+      ('_q_area_series', 'QAreaSeries'): 'QtCharts:QAreaSeries',
+      ('_q_bar_category_axis',
+       'QBarCategoryAxis'):
+          'QtCharts:QBarCategoryAxis',
+      ('_q_bar_category_axis_private',
+       'QBarCategoryAxisPrivate'):
+          'QtCharts:QBarCategoryAxisPrivate',
+      ('_q_bar_model_mapper', 'QBarModelMapper'): 'QtCharts:QBarModelMapper',
+      ('_q_bar_model_mapper_private',
+       'QBarModelMapperPrivate'):
+          'QtCharts:QBarModelMapperPrivate',
+      ('_q_bar_series', 'QBarSeries'): 'QtCharts:QBarSeries',
+      ('_q_bar_set', 'QBarSet'): 'QtCharts:QBarSet',
+      ('_q_bar_set_private', 'QBarSetPrivate'): 'QtCharts:QBarSetPrivate',
+      ('_q_date_time_axis', 'QDateTimeAxis'): 'QtCharts:QDateTimeAxis',
+      ('_q_date_time_axis_private',
+       'QDateTimeAxisPrivate'):
+          'QtCharts:QDateTimeAxisPrivate',
+      ('_q_line_series', 'QLineSeries'): 'QtCharts:QLineSeries',
+      ('_q_log_value_axis', 'QLogValueAxis'): 'QtCharts:QLogValueAxis',
+      ('_q_log_value_axis_private',
+       'QLogValueAxisPrivate'):
+          'QtCharts:QLogValueAxisPrivate',
+      ('_q_pie_model_mapper', 'QPieModelMapper'): 'QtCharts:QPieModelMapper',
+      ('_q_pie_model_mapper_private',
+       'QPieModelMapperPrivate'):
+          'QtCharts:QPieModelMapperPrivate',
+      ('_q_pie_series', 'QPieSeries'): 'QtCharts:QPieSeries',
+      ('_q_pie_slice', 'QPieSlice'): 'QtCharts:QPieSlice',
+      ('_q_pie_slice_private',
+       'QPieSlicePrivate'):
+          'QtCharts:QPieSlicePrivate',
+      ('_q_scatter_series', 'QScatterSeries'): 'QtCharts:QScatterSeries',
+      ('_q_spline_series', 'QSplineSeries'): 'QtCharts:QSplineSeries',
+      ('_q_value_axis', 'QValueAxis'): 'QtCharts:QValueAxis',
+      ('_q_value_axis_private',
+       'QValueAxisPrivate'):
+          'QtCharts:QValueAxisPrivate',
+      ('_q_x_y_model_mapper', 'QXYModelMapper'): 'QtCharts:QXYModelMapper',
+      ('_q_x_y_model_mapper_private',
+       'QXYModelMapperPrivate'):
+          'QtCharts:QXYModelMapperPrivate',
+      ('_q_x_y_series', 'QXYSeries'): 'QtCharts:QXYSeries',
+  }
 
 
   def __getattr__(name: str) -> Any:

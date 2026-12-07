@@ -38,6 +38,7 @@
     ],
     "ritual_set_32QQmlSortFilterProxyModelLessThan11proxy_model": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlSortFilterProxyModelLessThan": ["address"]
   }
 }

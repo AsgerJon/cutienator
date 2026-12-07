@@ -20,6 +20,7 @@
     "ritual_get_10Qt3DRender6Render9WaitFence6m_data": ["address", "address"],
     "ritual_set_10Qt3DRender6Render9WaitFence6m_data": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_Render_WaitFence": ["address"]
   }
 }

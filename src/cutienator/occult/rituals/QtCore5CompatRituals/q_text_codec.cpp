@@ -25,12 +25,15 @@ typedef const QList<QByteArray> * (*CuteQTextCodecCall1)(const void *, int *);
 typedef int (*CuteQTextCodecCall2)(const void *, int *);
 #endif  // QT_CONFIG(textcodec)
 #if QT_CONFIG(textcodec)
-typedef const QByteArray * (*CuteQTextCodecCall3)(const void *, const QChar *, int, QTextCodec::ConverterState *, int *);
+typedef QString * (*CuteQTextCodecCall3)(const void *, const char *, int, QTextCodec::ConverterState *, int *);
+#endif  // QT_CONFIG(textcodec)
+#if QT_CONFIG(textcodec)
+typedef const QByteArray * (*CuteQTextCodecCall4)(const void *, const QChar *, int, QTextCodec::ConverterState *, int *);
 #endif  // QT_CONFIG(textcodec)
 class CuteQTextCodec : public QTextCodec {
 public:
   using QTextCodec::QTextCodec;
-  void *taken[4] = {};
+  void *taken[5] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(textcodec)
@@ -52,8 +55,14 @@ public:
     }
 #endif  // QT_CONFIG(textcodec)
 #if QT_CONFIG(textcodec)
-    if (!std::strcmp(key, "_ZNK10QTextCodec18convertFromUnicodeEPK5QChariPN20QStringConverterBase5StateE")) {
+    if (!std::strcmp(key, "_ZNK10QTextCodec16convertToUnicodeEPKciPN20QStringConverterBase5StateE")) {
       taken[3] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(textcodec)
+#if QT_CONFIG(textcodec)
+    if (!std::strcmp(key, "_ZNK10QTextCodec18convertFromUnicodeEPK5QChariPN20QStringConverterBase5StateE")) {
+      taken[4] = call;
       return true;
     }
 #endif  // QT_CONFIG(textcodec)
@@ -100,15 +109,36 @@ public:
 #endif  // QT_CONFIG(textcodec)
 
 #if QT_CONFIG(textcodec)
+  //  QString QTextCodec::convertToUnicode(const char *in, int length,
+  //      ConverterState *state) const
+  QString convertToUnicode(
+      const char *in,
+      int length,
+      QTextCodec::ConverterState *state) const override {
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQTextCodecCall3 cuteCall = reinterpret_cast<CuteQTextCodecCall3>(taken[3]);
+      QString * cuteGiven = cuteCall(this, in, length, state, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
+      }
+    }
+    return QString();
+  }
+#endif  // QT_CONFIG(textcodec)
+
+#if QT_CONFIG(textcodec)
   //  QByteArray QTextCodec::convertFromUnicode(const QChar *in, int
   //      length, ConverterState *state) const
   QByteArray convertFromUnicode(
       const QChar *in,
       int length,
       QTextCodec::ConverterState *state) const override {
-    if (taken[3]) {
+    if (taken[4]) {
       int cuteHandled = 0;
-      CuteQTextCodecCall3 cuteCall = reinterpret_cast<CuteQTextCodecCall3>(taken[3]);
+      CuteQTextCodecCall4 cuteCall = reinterpret_cast<CuteQTextCodecCall4>(taken[4]);
       const QByteArray * cuteGiven = cuteCall(this, in, length, state, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -487,6 +517,57 @@ extern "C" Q_DECL_EXPORT
 void ritual_map_drop_QHash_QByteArray_QTextCodec_ptr(
     QHash<QByteArray, QTextCodec *> *self) {
   delete self;
+}
+
+#endif  // QT_CONFIG(textcodec)
+#endif  // QT_CONFIG(textcodec)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(textcodec)
+#if QT_CONFIG(textcodec)
+
+//  QTextCodec::QTextCodec()
+extern "C" Q_DECL_EXPORT
+QTextCodec *ritual_ZN10QTextCodecC1Ev() {
+  return new CuteQTextCodec();
+}
+
+//  the QMetaType of QTextCodec, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QTextCodec() {
+  return new QMetaType(QMetaType::fromType<QTextCodec>());
+}
+
+//  the QMetaType of QList<QTextCodec *>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QTextCodec_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QTextCodec *>>());
+}
+
+//  the QMetaSequence of QList<QTextCodec *>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QTextCodec_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QTextCodec *>>());
+}
+
+//  the QMetaType of QHash<QByteArray, QTextCodec *>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_QByteArray_QTextCodec_ptr() {
+  return new QMetaType(QMetaType::fromType<QHash<QByteArray, QTextCodec *>>());
+}
+
+//  the QMetaAssociation of QHash<QByteArray, QTextCodec *>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_QByteArray_QTextCodec_ptr() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<QByteArray, QTextCodec *>>());
 }
 
 #endif  // QT_CONFIG(textcodec)

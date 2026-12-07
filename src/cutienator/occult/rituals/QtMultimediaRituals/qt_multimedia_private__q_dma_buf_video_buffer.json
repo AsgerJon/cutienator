@@ -49,6 +49,7 @@
     ],
     "ritual_set_19QtMultimediaPrivate18QDmaBufVideoBuffer9m_mapMode": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QtMultimediaPrivate_QDmaBufVideoBuffer": ["address"]
   }
 }

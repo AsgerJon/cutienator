@@ -22,6 +22,7 @@
     "ritual_get_10QFontCache3Key5multi": ["unsigned char", "address"],
     "ritual_set_10QFontCache3Key5multi": [
       "nothing", "address", "unsigned char"
-    ]
+    ],
+    "ritual_meta_type_QFontCache_Key": ["address"]
   }
 }

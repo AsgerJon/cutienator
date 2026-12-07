@@ -95,6 +95,7 @@
     ],
     "ritual_set_10Qt3DExtras30QPerVertexColorMaterialPrivate11m_filterKey": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DExtras_QPerVertexColorMaterialPrivate": ["address"]
   }
 }

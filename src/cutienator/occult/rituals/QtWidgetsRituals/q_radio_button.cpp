@@ -119,32 +119,33 @@ typedef void (*CuteQRadioButtonCall35)(const void *, QDropEvent *, int *);
 #endif  // QT_CONFIG(draganddrop)
 typedef void (*CuteQRadioButtonCall36)(const void *, QShowEvent *, int *);
 typedef void (*CuteQRadioButtonCall37)(const void *, QHideEvent *, int *);
-typedef int (*CuteQRadioButtonCall38)(const void *, int, int *);
-typedef void (*CuteQRadioButtonCall39)(const void *, QPainter *, int *);
-typedef void * (*CuteQRadioButtonCall40)(const void *, QPoint *, int *);
-typedef void * (*CuteQRadioButtonCall41)(const void *, int *);
-typedef void (*CuteQRadioButtonCall42)(const void *, QInputMethodEvent *, int *);
-typedef const QVariant * (*CuteQRadioButtonCall43)(const void *, int, int *);
-typedef bool (*CuteQRadioButtonCall44)(const void *, bool, int *);
+typedef bool (*CuteQRadioButtonCall38)(const void *, const QByteArray *, void *, qintptr *, int *);
+typedef int (*CuteQRadioButtonCall39)(const void *, int, int *);
+typedef void (*CuteQRadioButtonCall40)(const void *, QPainter *, int *);
+typedef void * (*CuteQRadioButtonCall41)(const void *, QPoint *, int *);
+typedef void * (*CuteQRadioButtonCall42)(const void *, int *);
+typedef void (*CuteQRadioButtonCall43)(const void *, QInputMethodEvent *, int *);
+typedef const QVariant * (*CuteQRadioButtonCall44)(const void *, int, int *);
+typedef bool (*CuteQRadioButtonCall45)(const void *, bool, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQRadioButtonCall45)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQRadioButtonCall46)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQRadioButtonCall46)(const void *, QChildEvent *, int *);
+typedef void (*CuteQRadioButtonCall47)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQRadioButtonCall47)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQRadioButtonCall48)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQRadioButtonCall48)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQRadioButtonCall49)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQRadioButtonCall50)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQRadioButton : public QRadioButton {
 public:
   using QRadioButton::QRadioButton;
-  void *taken[50] = {};
+  void *taken[51] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(radiobutton)
@@ -355,61 +356,65 @@ public:
       taken[37] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice6metricENS_17PaintDeviceMetricE")) {
+    if (!std::strcmp(key, "_ZN7QWidget11nativeEventERK10QByteArrayPvPx")) {
       taken[38] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice11initPainterEP8QPainter")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice6metricENS_17PaintDeviceMetricE")) {
       taken[39] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice10redirectedEP6QPoint")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice11initPainterEP8QPainter")) {
       taken[40] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice13sharedPainterEv")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice10redirectedEP6QPoint")) {
       taken[41] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget16inputMethodEventEP17QInputMethodEvent")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice13sharedPainterEv")) {
       taken[42] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK7QWidget16inputMethodQueryEN2Qt16InputMethodQueryE")) {
+    if (!std::strcmp(key, "_ZN7QWidget16inputMethodEventEP17QInputMethodEvent")) {
       taken[43] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget18focusNextPrevChildEb")) {
+    if (!std::strcmp(key, "_ZNK7QWidget16inputMethodQueryEN2Qt16InputMethodQueryE")) {
       taken[44] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN7QWidget18focusNextPrevChildEb")) {
+      taken[45] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[45] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[46] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[47] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[48] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[49] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[50] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -420,10 +425,10 @@ public:
   //  QSize QRadioButton::sizeHint() const
   QSize sizeHint() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQRadioButtonCall0 call = reinterpret_cast<CuteQRadioButtonCall0>(taken[0]);
-      const QSize * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQRadioButtonCall0 cuteCall = reinterpret_cast<CuteQRadioButtonCall0>(taken[0]);
+      const QSize * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QRadioButton::sizeHint();
   }
@@ -433,10 +438,10 @@ public:
   //  QSize QRadioButton::minimumSizeHint() const
   QSize minimumSizeHint() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQRadioButtonCall1 call = reinterpret_cast<CuteQRadioButtonCall1>(taken[1]);
-      const QSize * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQRadioButtonCall1 cuteCall = reinterpret_cast<CuteQRadioButtonCall1>(taken[1]);
+      const QSize * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QRadioButton::minimumSizeHint();
   }
@@ -447,10 +452,10 @@ public:
   //  bool QRadioButton::event(QEvent *e)
   bool event(QEvent *e) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQRadioButtonCall2 call = reinterpret_cast<CuteQRadioButtonCall2>(taken[2]);
-      bool given = call(this, e, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQRadioButtonCall2 cuteCall = reinterpret_cast<CuteQRadioButtonCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, e, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QRadioButton::event(e);
   }
@@ -462,10 +467,10 @@ public:
   //  bool QRadioButton::hitButton(const QPoint &a0) const
   bool hitButton(const QPoint &a0) const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQRadioButtonCall3 call = reinterpret_cast<CuteQRadioButtonCall3>(taken[3]);
-      bool given = call(this, &a0, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQRadioButtonCall3 cuteCall = reinterpret_cast<CuteQRadioButtonCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QRadioButton::hitButton(a0);
   }
@@ -476,10 +481,10 @@ public:
   //  void QRadioButton::paintEvent(QPaintEvent *a0)
   void paintEvent(QPaintEvent *a0) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQRadioButtonCall4 call = reinterpret_cast<CuteQRadioButtonCall4>(taken[4]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRadioButtonCall4 cuteCall = reinterpret_cast<CuteQRadioButtonCall4>(taken[4]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QRadioButton::paintEvent(a0);
   }
@@ -489,10 +494,10 @@ public:
   //  void QRadioButton::mouseMoveEvent(QMouseEvent *a0)
   void mouseMoveEvent(QMouseEvent *a0) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQRadioButtonCall5 call = reinterpret_cast<CuteQRadioButtonCall5>(taken[5]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRadioButtonCall5 cuteCall = reinterpret_cast<CuteQRadioButtonCall5>(taken[5]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QRadioButton::mouseMoveEvent(a0);
   }
@@ -502,10 +507,10 @@ public:
   //  void QRadioButton::initStyleOption(QStyleOptionButton *button) const
   void initStyleOption(QStyleOptionButton *button) const override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQRadioButtonCall6 call = reinterpret_cast<CuteQRadioButtonCall6>(taken[6]);
-      call(this, button, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRadioButtonCall6 cuteCall = reinterpret_cast<CuteQRadioButtonCall6>(taken[6]);
+      cuteCall(this, button, &cuteHandled);
+      if (cuteHandled) return;
     }
     QRadioButton::initStyleOption(button);
   }
@@ -515,10 +520,10 @@ public:
   //  void QAbstractButton::checkStateSet()
   void checkStateSet() override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQRadioButtonCall7 call = reinterpret_cast<CuteQRadioButtonCall7>(taken[7]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRadioButtonCall7 cuteCall = reinterpret_cast<CuteQRadioButtonCall7>(taken[7]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractButton::checkStateSet();
   }
@@ -528,10 +533,10 @@ public:
   //  void QAbstractButton::nextCheckState()
   void nextCheckState() override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQRadioButtonCall8 call = reinterpret_cast<CuteQRadioButtonCall8>(taken[8]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRadioButtonCall8 cuteCall = reinterpret_cast<CuteQRadioButtonCall8>(taken[8]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractButton::nextCheckState();
   }
@@ -541,10 +546,10 @@ public:
   //  void QAbstractButton::keyPressEvent(QKeyEvent *e)
   void keyPressEvent(QKeyEvent *e) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQRadioButtonCall9 call = reinterpret_cast<CuteQRadioButtonCall9>(taken[9]);
-      call(this, e, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRadioButtonCall9 cuteCall = reinterpret_cast<CuteQRadioButtonCall9>(taken[9]);
+      cuteCall(this, e, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractButton::keyPressEvent(e);
   }
@@ -554,10 +559,10 @@ public:
   //  void QAbstractButton::keyReleaseEvent(QKeyEvent *e)
   void keyReleaseEvent(QKeyEvent *e) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQRadioButtonCall10 call = reinterpret_cast<CuteQRadioButtonCall10>(taken[10]);
-      call(this, e, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRadioButtonCall10 cuteCall = reinterpret_cast<CuteQRadioButtonCall10>(taken[10]);
+      cuteCall(this, e, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractButton::keyReleaseEvent(e);
   }
@@ -567,10 +572,10 @@ public:
   //  void QAbstractButton::mousePressEvent(QMouseEvent *e)
   void mousePressEvent(QMouseEvent *e) override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQRadioButtonCall11 call = reinterpret_cast<CuteQRadioButtonCall11>(taken[11]);
-      call(this, e, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRadioButtonCall11 cuteCall = reinterpret_cast<CuteQRadioButtonCall11>(taken[11]);
+      cuteCall(this, e, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractButton::mousePressEvent(e);
   }
@@ -580,10 +585,10 @@ public:
   //  void QAbstractButton::mouseReleaseEvent(QMouseEvent *e)
   void mouseReleaseEvent(QMouseEvent *e) override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQRadioButtonCall12 call = reinterpret_cast<CuteQRadioButtonCall12>(taken[12]);
-      call(this, e, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRadioButtonCall12 cuteCall = reinterpret_cast<CuteQRadioButtonCall12>(taken[12]);
+      cuteCall(this, e, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractButton::mouseReleaseEvent(e);
   }
@@ -593,10 +598,10 @@ public:
   //  void QAbstractButton::focusInEvent(QFocusEvent *e)
   void focusInEvent(QFocusEvent *e) override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQRadioButtonCall13 call = reinterpret_cast<CuteQRadioButtonCall13>(taken[13]);
-      call(this, e, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRadioButtonCall13 cuteCall = reinterpret_cast<CuteQRadioButtonCall13>(taken[13]);
+      cuteCall(this, e, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractButton::focusInEvent(e);
   }
@@ -606,10 +611,10 @@ public:
   //  void QAbstractButton::focusOutEvent(QFocusEvent *e)
   void focusOutEvent(QFocusEvent *e) override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQRadioButtonCall14 call = reinterpret_cast<CuteQRadioButtonCall14>(taken[14]);
-      call(this, e, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRadioButtonCall14 cuteCall = reinterpret_cast<CuteQRadioButtonCall14>(taken[14]);
+      cuteCall(this, e, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractButton::focusOutEvent(e);
   }
@@ -619,10 +624,10 @@ public:
   //  void QAbstractButton::changeEvent(QEvent *e)
   void changeEvent(QEvent *e) override {
     if (taken[15]) {
-      int handled = 0;
-      CuteQRadioButtonCall15 call = reinterpret_cast<CuteQRadioButtonCall15>(taken[15]);
-      call(this, e, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRadioButtonCall15 cuteCall = reinterpret_cast<CuteQRadioButtonCall15>(taken[15]);
+      cuteCall(this, e, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractButton::changeEvent(e);
   }
@@ -633,10 +638,10 @@ public:
   //  void QAbstractButton::timerEvent(QTimerEvent *e)
   void timerEvent(QTimerEvent *e) override {
     if (taken[16]) {
-      int handled = 0;
-      CuteQRadioButtonCall16 call = reinterpret_cast<CuteQRadioButtonCall16>(taken[16]);
-      call(this, e, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRadioButtonCall16 cuteCall = reinterpret_cast<CuteQRadioButtonCall16>(taken[16]);
+      cuteCall(this, e, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstractButton::timerEvent(e);
   }
@@ -646,10 +651,10 @@ public:
   //  int QWidget::devType() const
   int devType() const override {
     if (taken[17]) {
-      int handled = 0;
-      CuteQRadioButtonCall17 call = reinterpret_cast<CuteQRadioButtonCall17>(taken[17]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQRadioButtonCall17 cuteCall = reinterpret_cast<CuteQRadioButtonCall17>(taken[17]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::devType();
   }
@@ -657,10 +662,10 @@ public:
   //  void QWidget::setVisible(bool visible)
   void setVisible(bool visible) override {
     if (taken[18]) {
-      int handled = 0;
-      CuteQRadioButtonCall18 call = reinterpret_cast<CuteQRadioButtonCall18>(taken[18]);
-      call(this, visible, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRadioButtonCall18 cuteCall = reinterpret_cast<CuteQRadioButtonCall18>(taken[18]);
+      cuteCall(this, visible, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::setVisible(visible);
   }
@@ -668,10 +673,10 @@ public:
   //  int QWidget::heightForWidth(int a0) const
   int heightForWidth(int a0) const override {
     if (taken[19]) {
-      int handled = 0;
-      CuteQRadioButtonCall19 call = reinterpret_cast<CuteQRadioButtonCall19>(taken[19]);
-      int given = call(this, a0, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQRadioButtonCall19 cuteCall = reinterpret_cast<CuteQRadioButtonCall19>(taken[19]);
+      int cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::heightForWidth(a0);
   }
@@ -679,10 +684,10 @@ public:
   //  bool QWidget::hasHeightForWidth() const
   bool hasHeightForWidth() const override {
     if (taken[20]) {
-      int handled = 0;
-      CuteQRadioButtonCall20 call = reinterpret_cast<CuteQRadioButtonCall20>(taken[20]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQRadioButtonCall20 cuteCall = reinterpret_cast<CuteQRadioButtonCall20>(taken[20]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::hasHeightForWidth();
   }
@@ -690,10 +695,10 @@ public:
   //  QPaintEngine *QWidget::paintEngine() const
   QPaintEngine *paintEngine() const override {
     if (taken[21]) {
-      int handled = 0;
-      CuteQRadioButtonCall21 call = reinterpret_cast<CuteQRadioButtonCall21>(taken[21]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPaintEngine *>(given);
+      int cuteHandled = 0;
+      CuteQRadioButtonCall21 cuteCall = reinterpret_cast<CuteQRadioButtonCall21>(taken[21]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPaintEngine *>(cuteGiven);
     }
     return QWidget::paintEngine();
   }
@@ -701,10 +706,10 @@ public:
   //  void QWidget::mouseDoubleClickEvent(QMouseEvent *event)
   void mouseDoubleClickEvent(QMouseEvent *event) override {
     if (taken[22]) {
-      int handled = 0;
-      CuteQRadioButtonCall22 call = reinterpret_cast<CuteQRadioButtonCall22>(taken[22]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRadioButtonCall22 cuteCall = reinterpret_cast<CuteQRadioButtonCall22>(taken[22]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::mouseDoubleClickEvent(event);
   }
@@ -713,10 +718,10 @@ public:
   //  void QWidget::wheelEvent(QWheelEvent *event)
   void wheelEvent(QWheelEvent *event) override {
     if (taken[23]) {
-      int handled = 0;
-      CuteQRadioButtonCall23 call = reinterpret_cast<CuteQRadioButtonCall23>(taken[23]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRadioButtonCall23 cuteCall = reinterpret_cast<CuteQRadioButtonCall23>(taken[23]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::wheelEvent(event);
   }
@@ -725,10 +730,10 @@ public:
   //  void QWidget::enterEvent(QEnterEvent *event)
   void enterEvent(QEnterEvent *event) override {
     if (taken[24]) {
-      int handled = 0;
-      CuteQRadioButtonCall24 call = reinterpret_cast<CuteQRadioButtonCall24>(taken[24]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRadioButtonCall24 cuteCall = reinterpret_cast<CuteQRadioButtonCall24>(taken[24]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::enterEvent(event);
   }
@@ -736,10 +741,10 @@ public:
   //  void QWidget::leaveEvent(QEvent *event)
   void leaveEvent(QEvent *event) override {
     if (taken[25]) {
-      int handled = 0;
-      CuteQRadioButtonCall25 call = reinterpret_cast<CuteQRadioButtonCall25>(taken[25]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRadioButtonCall25 cuteCall = reinterpret_cast<CuteQRadioButtonCall25>(taken[25]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::leaveEvent(event);
   }
@@ -747,10 +752,10 @@ public:
   //  void QWidget::moveEvent(QMoveEvent *event)
   void moveEvent(QMoveEvent *event) override {
     if (taken[26]) {
-      int handled = 0;
-      CuteQRadioButtonCall26 call = reinterpret_cast<CuteQRadioButtonCall26>(taken[26]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRadioButtonCall26 cuteCall = reinterpret_cast<CuteQRadioButtonCall26>(taken[26]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::moveEvent(event);
   }
@@ -758,10 +763,10 @@ public:
   //  void QWidget::resizeEvent(QResizeEvent *event)
   void resizeEvent(QResizeEvent *event) override {
     if (taken[27]) {
-      int handled = 0;
-      CuteQRadioButtonCall27 call = reinterpret_cast<CuteQRadioButtonCall27>(taken[27]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRadioButtonCall27 cuteCall = reinterpret_cast<CuteQRadioButtonCall27>(taken[27]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::resizeEvent(event);
   }
@@ -769,10 +774,10 @@ public:
   //  void QWidget::closeEvent(QCloseEvent *event)
   void closeEvent(QCloseEvent *event) override {
     if (taken[28]) {
-      int handled = 0;
-      CuteQRadioButtonCall28 call = reinterpret_cast<CuteQRadioButtonCall28>(taken[28]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRadioButtonCall28 cuteCall = reinterpret_cast<CuteQRadioButtonCall28>(taken[28]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::closeEvent(event);
   }
@@ -781,10 +786,10 @@ public:
   //  void QWidget::contextMenuEvent(QContextMenuEvent *event)
   void contextMenuEvent(QContextMenuEvent *event) override {
     if (taken[29]) {
-      int handled = 0;
-      CuteQRadioButtonCall29 call = reinterpret_cast<CuteQRadioButtonCall29>(taken[29]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRadioButtonCall29 cuteCall = reinterpret_cast<CuteQRadioButtonCall29>(taken[29]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::contextMenuEvent(event);
   }
@@ -794,10 +799,10 @@ public:
   //  void QWidget::tabletEvent(QTabletEvent *event)
   void tabletEvent(QTabletEvent *event) override {
     if (taken[30]) {
-      int handled = 0;
-      CuteQRadioButtonCall30 call = reinterpret_cast<CuteQRadioButtonCall30>(taken[30]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRadioButtonCall30 cuteCall = reinterpret_cast<CuteQRadioButtonCall30>(taken[30]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::tabletEvent(event);
   }
@@ -807,10 +812,10 @@ public:
   //  void QWidget::actionEvent(QActionEvent *event)
   void actionEvent(QActionEvent *event) override {
     if (taken[31]) {
-      int handled = 0;
-      CuteQRadioButtonCall31 call = reinterpret_cast<CuteQRadioButtonCall31>(taken[31]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRadioButtonCall31 cuteCall = reinterpret_cast<CuteQRadioButtonCall31>(taken[31]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::actionEvent(event);
   }
@@ -820,10 +825,10 @@ public:
   //  void QWidget::dragEnterEvent(QDragEnterEvent *event)
   void dragEnterEvent(QDragEnterEvent *event) override {
     if (taken[32]) {
-      int handled = 0;
-      CuteQRadioButtonCall32 call = reinterpret_cast<CuteQRadioButtonCall32>(taken[32]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRadioButtonCall32 cuteCall = reinterpret_cast<CuteQRadioButtonCall32>(taken[32]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::dragEnterEvent(event);
   }
@@ -833,10 +838,10 @@ public:
   //  void QWidget::dragMoveEvent(QDragMoveEvent *event)
   void dragMoveEvent(QDragMoveEvent *event) override {
     if (taken[33]) {
-      int handled = 0;
-      CuteQRadioButtonCall33 call = reinterpret_cast<CuteQRadioButtonCall33>(taken[33]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRadioButtonCall33 cuteCall = reinterpret_cast<CuteQRadioButtonCall33>(taken[33]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::dragMoveEvent(event);
   }
@@ -846,10 +851,10 @@ public:
   //  void QWidget::dragLeaveEvent(QDragLeaveEvent *event)
   void dragLeaveEvent(QDragLeaveEvent *event) override {
     if (taken[34]) {
-      int handled = 0;
-      CuteQRadioButtonCall34 call = reinterpret_cast<CuteQRadioButtonCall34>(taken[34]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRadioButtonCall34 cuteCall = reinterpret_cast<CuteQRadioButtonCall34>(taken[34]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::dragLeaveEvent(event);
   }
@@ -859,10 +864,10 @@ public:
   //  void QWidget::dropEvent(QDropEvent *event)
   void dropEvent(QDropEvent *event) override {
     if (taken[35]) {
-      int handled = 0;
-      CuteQRadioButtonCall35 call = reinterpret_cast<CuteQRadioButtonCall35>(taken[35]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRadioButtonCall35 cuteCall = reinterpret_cast<CuteQRadioButtonCall35>(taken[35]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::dropEvent(event);
   }
@@ -871,10 +876,10 @@ public:
   //  void QWidget::showEvent(QShowEvent *event)
   void showEvent(QShowEvent *event) override {
     if (taken[36]) {
-      int handled = 0;
-      CuteQRadioButtonCall36 call = reinterpret_cast<CuteQRadioButtonCall36>(taken[36]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRadioButtonCall36 cuteCall = reinterpret_cast<CuteQRadioButtonCall36>(taken[36]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::showEvent(event);
   }
@@ -882,87 +887,102 @@ public:
   //  void QWidget::hideEvent(QHideEvent *event)
   void hideEvent(QHideEvent *event) override {
     if (taken[37]) {
-      int handled = 0;
-      CuteQRadioButtonCall37 call = reinterpret_cast<CuteQRadioButtonCall37>(taken[37]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRadioButtonCall37 cuteCall = reinterpret_cast<CuteQRadioButtonCall37>(taken[37]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::hideEvent(event);
   }
 
+  //  bool QWidget::nativeEvent(const QByteArray &eventType, void *message,
+  //      qintptr *result)
+  bool nativeEvent(
+      const QByteArray &eventType,
+      void *message,
+      qintptr *result) override {
+    if (taken[38]) {
+      int cuteHandled = 0;
+      CuteQRadioButtonCall38 cuteCall = reinterpret_cast<CuteQRadioButtonCall38>(taken[38]);
+      bool cuteGiven = cuteCall(this, &eventType, message, result, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QWidget::nativeEvent(eventType, message, result);
+  }
+
   //  int QWidget::metric(PaintDeviceMetric a0) const
   int metric(QPaintDevice::PaintDeviceMetric a0) const override {
-    if (taken[38]) {
-      int handled = 0;
-      CuteQRadioButtonCall38 call = reinterpret_cast<CuteQRadioButtonCall38>(taken[38]);
-      int given = call(this, static_cast<int>(a0), &handled);
-      if (handled) return given;
+    if (taken[39]) {
+      int cuteHandled = 0;
+      CuteQRadioButtonCall39 cuteCall = reinterpret_cast<CuteQRadioButtonCall39>(taken[39]);
+      int cuteGiven = cuteCall(this, static_cast<int>(a0), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::metric(a0);
   }
 
   //  void QWidget::initPainter(QPainter *painter) const
   void initPainter(QPainter *painter) const override {
-    if (taken[39]) {
-      int handled = 0;
-      CuteQRadioButtonCall39 call = reinterpret_cast<CuteQRadioButtonCall39>(taken[39]);
-      call(this, painter, &handled);
-      if (handled) return;
+    if (taken[40]) {
+      int cuteHandled = 0;
+      CuteQRadioButtonCall40 cuteCall = reinterpret_cast<CuteQRadioButtonCall40>(taken[40]);
+      cuteCall(this, painter, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::initPainter(painter);
   }
 
   //  QPaintDevice *QWidget::redirected(QPoint *offset) const
   QPaintDevice *redirected(QPoint *offset) const override {
-    if (taken[40]) {
-      int handled = 0;
-      CuteQRadioButtonCall40 call = reinterpret_cast<CuteQRadioButtonCall40>(taken[40]);
-      void * given = call(this, offset, &handled);
-      if (handled) return static_cast<QPaintDevice *>(given);
+    if (taken[41]) {
+      int cuteHandled = 0;
+      CuteQRadioButtonCall41 cuteCall = reinterpret_cast<CuteQRadioButtonCall41>(taken[41]);
+      void * cuteGiven = cuteCall(this, offset, &cuteHandled);
+      if (cuteHandled) return static_cast<QPaintDevice *>(cuteGiven);
     }
     return QWidget::redirected(offset);
   }
 
   //  QPainter *QWidget::sharedPainter() const
   QPainter *sharedPainter() const override {
-    if (taken[41]) {
-      int handled = 0;
-      CuteQRadioButtonCall41 call = reinterpret_cast<CuteQRadioButtonCall41>(taken[41]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPainter *>(given);
+    if (taken[42]) {
+      int cuteHandled = 0;
+      CuteQRadioButtonCall42 cuteCall = reinterpret_cast<CuteQRadioButtonCall42>(taken[42]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPainter *>(cuteGiven);
     }
     return QWidget::sharedPainter();
   }
 
   //  void QWidget::inputMethodEvent(QInputMethodEvent *a0)
   void inputMethodEvent(QInputMethodEvent *a0) override {
-    if (taken[42]) {
-      int handled = 0;
-      CuteQRadioButtonCall42 call = reinterpret_cast<CuteQRadioButtonCall42>(taken[42]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[43]) {
+      int cuteHandled = 0;
+      CuteQRadioButtonCall43 cuteCall = reinterpret_cast<CuteQRadioButtonCall43>(taken[43]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::inputMethodEvent(a0);
   }
 
   //  QVariant QWidget::inputMethodQuery(Qt::InputMethodQuery a0) const
   QVariant inputMethodQuery(Qt::InputMethodQuery a0) const override {
-    if (taken[43]) {
-      int handled = 0;
-      CuteQRadioButtonCall43 call = reinterpret_cast<CuteQRadioButtonCall43>(taken[43]);
-      const QVariant * given = call(this, static_cast<int>(a0), &handled);
-      if (handled && given) return *given;
+    if (taken[44]) {
+      int cuteHandled = 0;
+      CuteQRadioButtonCall44 cuteCall = reinterpret_cast<CuteQRadioButtonCall44>(taken[44]);
+      const QVariant * cuteGiven = cuteCall(this, static_cast<int>(a0), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QWidget::inputMethodQuery(a0);
   }
 
   //  bool QWidget::focusNextPrevChild(bool next)
   bool focusNextPrevChild(bool next) override {
-    if (taken[44]) {
-      int handled = 0;
-      CuteQRadioButtonCall44 call = reinterpret_cast<CuteQRadioButtonCall44>(taken[44]);
-      bool given = call(this, next, &handled);
-      if (handled) return given;
+    if (taken[45]) {
+      int cuteHandled = 0;
+      CuteQRadioButtonCall45 cuteCall = reinterpret_cast<CuteQRadioButtonCall45>(taken[45]);
+      bool cuteGiven = cuteCall(this, next, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::focusNextPrevChild(next);
   }
@@ -970,11 +990,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[45]) {
-      int handled = 0;
-      CuteQRadioButtonCall45 call = reinterpret_cast<CuteQRadioButtonCall45>(taken[45]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[46]) {
+      int cuteHandled = 0;
+      CuteQRadioButtonCall46 cuteCall = reinterpret_cast<CuteQRadioButtonCall46>(taken[46]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -983,11 +1003,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[46]) {
-      int handled = 0;
-      CuteQRadioButtonCall46 call = reinterpret_cast<CuteQRadioButtonCall46>(taken[46]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[47]) {
+      int cuteHandled = 0;
+      CuteQRadioButtonCall47 cuteCall = reinterpret_cast<CuteQRadioButtonCall47>(taken[47]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -996,11 +1016,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[47]) {
-      int handled = 0;
-      CuteQRadioButtonCall47 call = reinterpret_cast<CuteQRadioButtonCall47>(taken[47]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[48]) {
+      int cuteHandled = 0;
+      CuteQRadioButtonCall48 cuteCall = reinterpret_cast<CuteQRadioButtonCall48>(taken[48]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -1009,11 +1029,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[48]) {
-      int handled = 0;
-      CuteQRadioButtonCall48 call = reinterpret_cast<CuteQRadioButtonCall48>(taken[48]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[49]) {
+      int cuteHandled = 0;
+      CuteQRadioButtonCall49 cuteCall = reinterpret_cast<CuteQRadioButtonCall49>(taken[49]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -1022,11 +1042,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[49]) {
-      int handled = 0;
-      CuteQRadioButtonCall49 call = reinterpret_cast<CuteQRadioButtonCall49>(taken[49]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[50]) {
+      int cuteHandled = 0;
+      CuteQRadioButtonCall50 cuteCall = reinterpret_cast<CuteQRadioButtonCall50>(taken[50]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }

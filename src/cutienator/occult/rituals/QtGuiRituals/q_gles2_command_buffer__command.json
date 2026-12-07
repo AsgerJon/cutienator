@@ -11,6 +11,7 @@
     "ritual_get_19QGles2CommandBuffer7Command3cmd": ["int", "address"],
     "ritual_set_19QGles2CommandBuffer7Command3cmd": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QGles2CommandBuffer_Command": ["address"]
   }
 }

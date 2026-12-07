@@ -81,6 +81,13 @@ class QAbstractDynamicMetaObject(QDynamicMetaObjectData, QMetaObject):
     is as in C++.
   - A function giving a QAbstractDynamicMetaObject back gives a copy the
     ritual made for Python, in a new cute QAbstractDynamicMetaObject.
+  - A class of a program built on QAbstractDynamicMetaObject writes a
+    function of '__virtual_functions__' in the shape of the cute function of
+    its name. Where Qt hands text as C has it, it is handed a 'str'; where Qt
+    hands memory, an address as a whole number, bytes as 'bytes', or memory
+    to fill as a memoryview for the call alone; a number Qt takes back
+    through its address it gives back after its result. See
+    'CuteMixin._turnHanded'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -109,18 +116,27 @@ class QAbstractDynamicMetaObject(QDynamicMetaObjectData, QMetaObject):
   __take_ritual__ = 'ritual_take_QAbstractDynamicMetaObject'
 
   #  The functions Qt calls itself that QAbstractDynamicMetaObject is the
-  #  first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  first to declare. A class of a program built on it can write one anew,
+  #  and Qt then calls that. For each name: the key C++ knows the function
+  #  by, what it gives, and what it takes.
+  __virtual_functions__ = {
       'createProperty': (
-          'int QAbstractDynamicMetaObject::createProperty(const char *, '
-          'const char *)',
+          ('_ZN26QAbstractDynamicMetaObject14createPropertyEPKcS1_',
+           ('int', 'number', ''),
+           (
+               ('address', 'chars', ''),
+               ('address', 'chars', ''),
+           )),
       ),
       'metaCall': (
-          'int QAbstractDynamicMetaObject::metaCall(QMetaObject::Call, '
-          'int, void **)',
+          ('_ZN26QAbstractDynamicMetaObject8metaCallEN11QMetaObject4CallEiP'
+           'Pv',
+           ('int', 'number', ''),
+           (
+               ('int', 'enum', 'QtCore:QMetaObject.Call'),
+               ('int', 'number', ''),
+               ('address', 'memory', ''),
+           )),
       ),
   }
 
@@ -292,9 +308,12 @@ class QAbstractDynamicMetaObject(QDynamicMetaObjectData, QMetaObject):
     """
     #  int QAbstractDynamicMetaObject::createProperty(const char *a0, const
     #      char *a1)
+    ritual = 'ritual_ZN26QAbstractDynamicMetaObject14createPropertyEPKcS1_'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN26QAbstractDynamicMetaObject14createPropertyEPKcS1_')
     return self._callAs(
-        'QAbstractDynamicMetaObject',
-        'ritual_ZN26QAbstractDynamicMetaObject14createPropertyEPKcS1_',
+        'QAbstractDynamicMetaObject', ritual,
         self._bytesOf(a0), self._bytesOf(a1),
     )
 
@@ -337,10 +356,15 @@ class QAbstractDynamicMetaObject(QDynamicMetaObjectData, QMetaObject):
     #  int QAbstractDynamicMetaObject::metaCall(QObject *a0,
     #      QMetaObject::Call c, int _id, void **a)
     a = self._memoryOf(a, ctypes.c_void_p, True)
-    return self._callAs(
-        'QAbstractDynamicMetaObject',
+    ritual = (
         'ritual_ZN26QAbstractDynamicMetaObject8metaCallEP7QObjectN11QMetaOb'
-        'ject4CallEiPPv',
+        'ject4CallEiPPv')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN26QAbstractDynamicMetaObject8metaCallEP7QObjectN11Q'
+          'MetaObject4CallEiPPv')
+    return self._callAs(
+        'QAbstractDynamicMetaObject', ritual,
         self._addressOf(a0, 'QObject'), c.value, _id, a[0],
     )
 
@@ -372,9 +396,13 @@ class QAbstractDynamicMetaObject(QDynamicMetaObjectData, QMetaObject):
     #  int QAbstractDynamicMetaObject::metaCall(QMetaObject::Call a0, int
     #      _id, void **a2)
     a2 = self._memoryOf(a2, ctypes.c_void_p, True)
-    return self._callAs(
-        'QAbstractDynamicMetaObject',
+    ritual = (
         'ritual_ZN26QAbstractDynamicMetaObject8metaCallEN11QMetaObject4Call'
-        'EiPPv',
-        a0.value, _id, a2[0],
+        'EiPPv')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN26QAbstractDynamicMetaObject8metaCallEN11QMetaObjec'
+          't4CallEiPPv')
+    return self._callAs(
+        'QAbstractDynamicMetaObject', ritual, a0.value, _id, a2[0],
     )

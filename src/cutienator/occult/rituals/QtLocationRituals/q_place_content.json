@@ -91,6 +91,17 @@
     ],
     "ritual_map_has_QMap_QPlaceContent__Type_int": ["bool", "address", "int"],
     "ritual_map_get_QMap_QPlaceContent__Type_int": ["int", "address", "int"],
-    "ritual_map_drop_QMap_QPlaceContent__Type_int": ["nothing", "address"]
+    "ritual_map_drop_QMap_QPlaceContent__Type_int": ["nothing", "address"],
+    "ritual_meta_type_QPlaceContent": ["address"],
+    "ritual_list_meta_type_QPlaceContent__DataTag": ["address"],
+    "ritual_list_meta_sequence_QPlaceContent__DataTag": ["address"],
+    "ritual_map_meta_type_QMap_int_QPlaceContent": ["address"],
+    "ritual_map_meta_association_QMap_int_QPlaceContent": ["address"],
+    "ritual_map_meta_type_QMap_QPlaceContent__DataTag_QVariant": ["address"],
+    "ritual_map_meta_association_QMap_QPlaceContent__DataTag_QVariant": [
+      "address"
+    ],
+    "ritual_map_meta_type_QMap_QPlaceContent__Type_int": ["address"],
+    "ritual_map_meta_association_QMap_QPlaceContent__Type_int": ["address"]
   }
 }

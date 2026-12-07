@@ -33,6 +33,8 @@
     "ritual_ZN14QAuthenticator6detachEv": ["nothing", "address"],
     "ritual_ZN14QAuthenticator5clearEv": ["nothing", "address"],
     "ritual_get_14QAuthenticator1d": ["address", "address"],
-    "ritual_set_14QAuthenticator1d": ["nothing", "address", "address"]
+    "ritual_set_14QAuthenticator1d": ["nothing", "address", "address"],
+    "ritual_meta_type_QAuthenticator": ["address"],
+    "ritual_method_list_QAuthenticator": ["address"]
   }
 }

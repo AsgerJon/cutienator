@@ -11,6 +11,7 @@
     "ritual_ZNK3QV421ResolveElementWrapper11d_uncheckedEv": [
       "address", "address"
     ],
-    "ritual_ZNK3QV421ResolveElementWrapper1dEv": ["address", "address"]
+    "ritual_ZNK3QV421ResolveElementWrapper1dEv": ["address", "address"],
+    "ritual_meta_type_QV4_ResolveElementWrapper": ["address"]
   }
 }

@@ -19,6 +19,9 @@
     ],
     "ritual_set_29QWindowSystemInterfacePrivate34WindowDevicePixelRatioChangedEvent6window": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QWindowSystemInterfacePrivate_WindowDevicePixelRatioChangedEvent": [
+      "address"
     ]
   }
 }

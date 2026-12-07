@@ -96,6 +96,9 @@
     ],
     "ritual_cute_alternative_names_has": ["bool", "address", "int"],
     "ritual_cute_alternative_names_get": ["text", "address", "int"],
-    "ritual_cute_alternative_names_drop": ["nothing", "address"]
+    "ritual_cute_alternative_names_drop": ["nothing", "address"],
+    "ritual_meta_type_QSslCertificate": ["address"],
+    "ritual_list_meta_type_QSslCertificate": ["address"],
+    "ritual_list_meta_sequence_QSslCertificate": ["address"]
   }
 }

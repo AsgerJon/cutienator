@@ -38,6 +38,7 @@
     ],
     "ritual_set_10Qt3DRender6Render15TechniqueFilter15m_parameterPack": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_Render_TechniqueFilter": ["address"]
   }
 }

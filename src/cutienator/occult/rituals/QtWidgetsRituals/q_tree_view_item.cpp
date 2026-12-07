@@ -191,3 +191,34 @@ void ritual_list_drop_QTreeViewItem(QList<QTreeViewItem> *self) {
 
 #endif  // QT_CONFIG(treeview)
 #endif  // QT_CONFIG(treeview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(treeview)
+#if QT_CONFIG(treeview)
+
+//  the QMetaType of QTreeViewItem, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QTreeViewItem() {
+  return new QMetaType(QMetaType::fromType<QTreeViewItem>());
+}
+
+//  the QMetaType of QList<QTreeViewItem>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QTreeViewItem() {
+  return new QMetaType(QMetaType::fromType<QList<QTreeViewItem>>());
+}
+
+//  the QMetaSequence of QList<QTreeViewItem>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QTreeViewItem() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QTreeViewItem>>());
+}
+
+#endif  // QT_CONFIG(treeview)
+#endif  // QT_CONFIG(treeview)

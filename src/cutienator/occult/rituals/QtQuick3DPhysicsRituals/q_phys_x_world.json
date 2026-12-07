@@ -17,6 +17,7 @@
     "ritual_get_11QPhysXWorld5scene": ["address", "address"],
     "ritual_set_11QPhysXWorld5scene": ["nothing", "address", "address"],
     "ritual_get_11QPhysXWorld9isRunning": ["bool", "address"],
-    "ritual_set_11QPhysXWorld9isRunning": ["nothing", "address", "bool"]
+    "ritual_set_11QPhysXWorld9isRunning": ["nothing", "address", "bool"],
+    "ritual_meta_type_QPhysXWorld": ["address"]
   }
 }

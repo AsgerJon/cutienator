@@ -35,6 +35,11 @@
     ],
     "ritual_list_drop_QQuickStatePrivate__OperationGuard": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QQuickStatePrivate_OperationGuard": ["address"],
+    "ritual_list_meta_type_QQuickStatePrivate__OperationGuard": ["address"],
+    "ritual_list_meta_sequence_QQuickStatePrivate__OperationGuard": [
+      "address"
     ]
   }
 }

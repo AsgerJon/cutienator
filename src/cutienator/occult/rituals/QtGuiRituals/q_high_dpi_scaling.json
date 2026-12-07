@@ -61,6 +61,8 @@
     ],
     "ritual_ZN15QHighDpiScaling6factorI15QPlatformScreenEEdPT_": [
       "double", "address"
-    ]
+    ],
+    "ritual_meta_type_QHighDpiScaling": ["address"],
+    "ritual_method_list_QHighDpiScaling": ["address"]
   }
 }

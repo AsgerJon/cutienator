@@ -35,6 +35,7 @@
     ],
     "ritual_take_QDesignerMetaEnumInterface": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_meta_type_QDesignerMetaEnumInterface": ["address"]
   }
 }

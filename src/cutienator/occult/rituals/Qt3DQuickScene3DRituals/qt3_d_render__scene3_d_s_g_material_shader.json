@@ -11,6 +11,10 @@
     ],
     "ritual_ZN10Qt3DRender23Scene3DSGMaterialShader18updateSampledImageERN17QSGMaterialShader11RenderStateEiPP10QSGTextureP11QSGMaterialS8_": [
       "nothing", "address", "address", "int", "address", "address", "address"
-    ]
+    ],
+    "ritual_take_Qt3DRender_Scene3DSGMaterialShader": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_Qt3DRender_Scene3DSGMaterialShader": ["address"]
   }
 }

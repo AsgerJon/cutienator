@@ -29,6 +29,9 @@
     "ritual_list_at_QDnsHostAddressRecord": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QDnsHostAddressRecord": ["nothing", "address"]
+    "ritual_list_drop_QDnsHostAddressRecord": ["nothing", "address"],
+    "ritual_meta_type_QDnsHostAddressRecord": ["address"],
+    "ritual_list_meta_type_QDnsHostAddressRecord": ["address"],
+    "ritual_list_meta_sequence_QDnsHostAddressRecord": ["address"]
   }
 }

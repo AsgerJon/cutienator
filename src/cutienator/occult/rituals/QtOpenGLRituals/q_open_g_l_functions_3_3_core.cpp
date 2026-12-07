@@ -3764,3 +3764,22 @@ void ritual_set_25QOpenGLFunctions_3_3_Core10d_3_3_Core(
 
 #endif  // !defined(QT_NO_OPENGL) && !QT_CONFIG(opengles2)
 #endif  // !QT_CONFIG(opengles2)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if !QT_CONFIG(opengles2)
+#if !defined(QT_NO_OPENGL) && !QT_CONFIG(opengles2)
+
+//  the QMetaType of QOpenGLFunctions_3_3_Core, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QOpenGLFunctions_3_3_Core() {
+  return new QMetaType(QMetaType::fromType<QOpenGLFunctions_3_3_Core>());
+}
+
+#endif  // !defined(QT_NO_OPENGL) && !QT_CONFIG(opengles2)
+#endif  // !QT_CONFIG(opengles2)

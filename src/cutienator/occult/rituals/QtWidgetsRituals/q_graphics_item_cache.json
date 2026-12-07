@@ -26,6 +26,7 @@
     "ritual_get_18QGraphicsItemCache10allExposed": ["bool", "address"],
     "ritual_set_18QGraphicsItemCache10allExposed": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QGraphicsItemCache": ["address"]
   }
 }

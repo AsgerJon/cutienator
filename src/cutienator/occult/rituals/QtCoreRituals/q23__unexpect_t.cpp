@@ -29,3 +29,15 @@ q23::unexpect_t *ritual_ZN3q2310unexpect_tC1ERKS0_(
     const q23::unexpect_t *other) {
   return new q23::unexpect_t(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of q23::unexpect_t, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_q23_unexpect_t() {
+  return new QMetaType(QMetaType::fromType<q23::unexpect_t>());
+}

@@ -64,6 +64,7 @@
     ],
     "ritual_drop_QSSGRenderModelData__ssp_QSSGGlobalRenderNodeData": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGRenderModelData": ["address"]
   }
 }

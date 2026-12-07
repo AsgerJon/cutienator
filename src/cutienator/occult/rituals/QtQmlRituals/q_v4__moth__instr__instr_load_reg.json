@@ -11,6 +11,7 @@
     "ritual_get_3QV44Moth5Instr13instr_LoadReg3reg": ["int", "address"],
     "ritual_set_3QV44Moth5Instr13instr_LoadReg3reg": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QV4_Moth_Instr_instr_LoadReg": ["address"]
   }
 }

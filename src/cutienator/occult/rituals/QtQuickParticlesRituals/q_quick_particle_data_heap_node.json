@@ -24,6 +24,9 @@
     "ritual_get_26QQuickParticleDataHeapNode4data": ["address", "address"],
     "ritual_set_26QQuickParticleDataHeapNode4data": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickParticleDataHeapNode": ["address"],
+    "ritual_list_meta_type_QQuickParticleDataHeapNode": ["address"],
+    "ritual_list_meta_sequence_QQuickParticleDataHeapNode": ["address"]
   }
 }

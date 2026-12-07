@@ -14,6 +14,7 @@
     "ritual_get_16QPlatformSurface9m_surface": ["address", "address"],
     "ritual_set_16QPlatformSurface9m_surface": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QPlatformSurface": ["address"]
   }
 }

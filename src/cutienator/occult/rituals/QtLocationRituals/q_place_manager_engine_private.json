@@ -21,6 +21,7 @@
     "ritual_get_26QPlaceManagerEnginePrivate7manager": ["address", "address"],
     "ritual_set_26QPlaceManagerEnginePrivate7manager": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QPlaceManagerEnginePrivate": ["address"]
   }
 }

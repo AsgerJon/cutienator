@@ -25,6 +25,7 @@
     ],
     "ritual_set_24QCapturableWindowPrivate2id": [
       "nothing", "address", "unsigned long long"
-    ]
+    ],
+    "ritual_meta_type_QCapturableWindowPrivate": ["address"]
   }
 }

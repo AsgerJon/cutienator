@@ -77,6 +77,10 @@
     ],
     "ritual_set_34QQuickKeyNavigationAttachedPrivate7backtab": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QQuickKeyNavigationAttachedPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QQuickKeyNavigationAttachedPrivate": ["address"]
   }
 }

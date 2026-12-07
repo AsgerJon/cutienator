@@ -81,6 +81,7 @@
     "ritual_get_14QLayoutPrivate4rect": ["address", "address"],
     "ritual_set_14QLayoutPrivate4rect": ["nothing", "address", "address"],
     "ritual_get_14QLayoutPrivate7menubar": ["address", "address"],
-    "ritual_set_14QLayoutPrivate7menubar": ["nothing", "address", "address"]
+    "ritual_set_14QLayoutPrivate7menubar": ["nothing", "address", "address"],
+    "ritual_meta_type_QLayoutPrivate": ["address"]
   }
 }

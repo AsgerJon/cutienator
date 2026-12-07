@@ -32,6 +32,7 @@
     ],
     "ritual_ZN10Qt3DRender6Render13RayCastingJob12dispatchHitsEPNS0_9RayCasterERKSt6vectorINS_10RayCasting21QCollisionQueryResult3HitESaIS7_EE": [
       "nothing", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_Render_RayCastingJob": ["address"]
   }
 }

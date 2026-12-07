@@ -148,6 +148,11 @@
       "nothing", "address", "address"
     ],
     "ritual_get_16QSGRenderContext4m_sg": ["address", "address"],
-    "ritual_set_16QSGRenderContext4m_sg": ["nothing", "address", "address"]
+    "ritual_set_16QSGRenderContext4m_sg": ["nothing", "address", "address"],
+    "ritual_own_ZN16QSGRenderContext14beginNextFrameEP11QSGRendererRK15QSGRenderTargetPFvPvES7_S5_": [
+      "nothing", "address", "address", "address", "address", "address", "address"
+    ],
+    "ritual_qset_meta_type_QSGRenderContext_ptr": ["address"],
+    "ritual_qset_meta_sequence_QSGRenderContext_ptr": ["address"]
   }
 }

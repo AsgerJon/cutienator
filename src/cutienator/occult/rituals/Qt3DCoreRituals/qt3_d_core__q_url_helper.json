@@ -10,6 +10,7 @@
     ],
     "ritual_ZN8Qt3DCore10QUrlHelperD1Ev": ["nothing", "address"],
     "ritual_ZN8Qt3DCore10QUrlHelperC1Ev": ["address"],
-    "ritual_ZN8Qt3DCore10QUrlHelperC1ERKS0_": ["address", "address"]
+    "ritual_ZN8Qt3DCore10QUrlHelperC1ERKS0_": ["address", "address"],
+    "ritual_meta_type_Qt3DCore_QUrlHelper": ["address"]
   }
 }

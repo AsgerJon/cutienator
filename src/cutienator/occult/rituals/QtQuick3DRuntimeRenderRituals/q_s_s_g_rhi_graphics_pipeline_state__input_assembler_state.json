@@ -28,6 +28,9 @@
     ],
     "ritual_ZN28QSSGRhiGraphicsPipelineState19InputAssemblerStateD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QSSGRhiGraphicsPipelineState_InputAssemblerState": [
+      "address"
     ]
   }
 }

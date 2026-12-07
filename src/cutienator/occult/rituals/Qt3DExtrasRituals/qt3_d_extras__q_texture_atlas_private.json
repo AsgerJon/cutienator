@@ -50,6 +50,7 @@
     ],
     "ritual_drop_Qt3DExtras_QTextureAtlasPrivate__qsp_Qt3DExtras_QTextureAtlasData": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DExtras_QTextureAtlasPrivate": ["address"]
   }
 }

@@ -208,6 +208,7 @@
     "ritual_cute_future_set_continuation_context": [
       "nothing", "address", "address", "address", "address", "address",
       "address", "unsigned char"
-    ]
+    ],
+    "ritual_meta_type_QFutureInterfaceBase": ["address"]
   }
 }

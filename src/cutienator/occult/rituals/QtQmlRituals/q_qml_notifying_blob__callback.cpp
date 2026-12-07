@@ -165,3 +165,30 @@ void ritual_list_drop_QQmlNotifyingBlob__Callback_ptr(
     QList<QQmlNotifyingBlob::Callback *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QQmlNotifyingBlob::Callback, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlNotifyingBlob_Callback() {
+  return new QMetaType(QMetaType::fromType<QQmlNotifyingBlob::Callback>());
+}
+
+//  the QMetaType of QList<QQmlNotifyingBlob::Callback *>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QQmlNotifyingBlob__Callback_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QQmlNotifyingBlob::Callback *>>());
+}
+
+//  the QMetaSequence of QList<QQmlNotifyingBlob::Callback *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QQmlNotifyingBlob__Callback_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QQmlNotifyingBlob::Callback *>>());
+}

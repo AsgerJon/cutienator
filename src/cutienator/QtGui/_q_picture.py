@@ -89,6 +89,12 @@ class QPicture(QPaintDevice):
   - Each name of Qt's QPicture that has no cute function yet, 'data_ptr',
     holds a function that raises 'NotImplementedError', and its docstring
     says why.
+  - A class of a program built on QPicture writes a function of
+    '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -114,13 +120,18 @@ class QPicture(QPaintDevice):
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QPicture'
 
-  #  The functions Qt calls itself that QPicture is the first to declare and
-  #  that cannot be handed to Python yet, each as Qt declares it. A class of
-  #  a program that writes one of them anew is refused, since Qt would never
-  #  call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  The functions Qt calls itself that QPicture is the first to declare. A
+  #  class of a program built on it can write one anew, and Qt then calls
+  #  that. For each name: the key C++ knows the function by, what it gives,
+  #  and what it takes.
+  __virtual_functions__ = {
       'setData': (
-          'void QPicture::setData(const char *, uint)',
+          ('_ZN8QPicture7setDataEPKcj',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'bytes', '1'),
+               ('unsigned int', 'length', ''),
+           )),
       ),
   }
 
@@ -273,7 +284,10 @@ class QPicture(QPaintDevice):
       are.
     """
     #  void QPicture::setData(const char *data, uint size)
-    self.uglySide.call('ritual_ZN8QPicture7setDataEPKcj', data, len(data))
+    ritual = 'ritual_ZN8QPicture7setDataEPKcj'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN8QPicture7setDataEPKcj'
+    self.uglySide.call(ritual, data, len(data))
 
   @overload(QRect)
   def setBoundingRect(self, r: QRect) -> None:

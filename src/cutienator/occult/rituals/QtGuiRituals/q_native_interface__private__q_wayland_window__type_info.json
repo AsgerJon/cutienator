@@ -10,6 +10,9 @@
     ],
     "ritual_ZN16QNativeInterface7Private14QWaylandWindow8TypeInfoD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QNativeInterface_Private_QWaylandWindow_TypeInfo": [
+      "address"
     ]
   }
 }

@@ -44,6 +44,7 @@
     ],
     "ritual_ZN21QCanvasLinearGradientC1ERK12QCanvasBrush": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QCanvasLinearGradient": ["address"]
   }
 }

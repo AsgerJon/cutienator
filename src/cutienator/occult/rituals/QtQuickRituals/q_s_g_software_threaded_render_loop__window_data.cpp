@@ -148,3 +148,34 @@ void ritual_ZN29QSGSoftwareThreadedRenderLoop10WindowDataD1Ev(
 }
 
 #endif  // QT_CONFIG(thread)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(thread)
+
+//  the QMetaType of QSGSoftwareThreadedRenderLoop::WindowData, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSGSoftwareThreadedRenderLoop_WindowData() {
+  return new QMetaType(QMetaType::fromType<QSGSoftwareThreadedRenderLoop::WindowData>());
+}
+
+//  the QMetaType of QList<QSGSoftwareThreadedRenderLoop::WindowData>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QSGSoftwareThreadedRenderLoop__WindowData() {
+  return new QMetaType(QMetaType::fromType<QList<QSGSoftwareThreadedRenderLoop::WindowData>>());
+}
+
+//  the QMetaSequence of QList<QSGSoftwareThreadedRenderLoop::WindowData>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QSGSoftwareThreadedRenderLoop__WindowData() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QSGSoftwareThreadedRenderLoop::WindowData>>());
+}
+
+#endif  // QT_CONFIG(thread)

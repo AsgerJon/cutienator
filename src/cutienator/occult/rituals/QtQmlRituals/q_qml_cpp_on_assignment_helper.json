@@ -13,6 +13,7 @@
     ],
     "ritual_ZN25QQmlCppOnAssignmentHelperD1Ev": ["nothing", "address"],
     "ritual_ZN25QQmlCppOnAssignmentHelperC1Ev": ["address"],
-    "ritual_ZN25QQmlCppOnAssignmentHelperC1ERKS_": ["address", "address"]
+    "ritual_ZN25QQmlCppOnAssignmentHelperC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QQmlCppOnAssignmentHelper": ["address"]
   }
 }

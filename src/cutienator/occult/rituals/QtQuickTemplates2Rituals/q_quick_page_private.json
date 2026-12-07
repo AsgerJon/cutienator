@@ -59,6 +59,7 @@
     ],
     "ritual_set_17QQuickPagePrivate34emittingImplicitSizeChangedSignals": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QQuickPagePrivate": ["address"]
   }
 }

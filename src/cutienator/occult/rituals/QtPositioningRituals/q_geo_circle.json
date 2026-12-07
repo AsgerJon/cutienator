@@ -35,6 +35,8 @@
     ],
     "ritual_ZrsR11QDataStreamR10QGeoCircle": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QGeoCircle": ["address"],
+    "ritual_method_list_QGeoCircle": ["address"]
   }
 }

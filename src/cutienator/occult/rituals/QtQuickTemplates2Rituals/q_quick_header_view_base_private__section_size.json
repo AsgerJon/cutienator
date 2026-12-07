@@ -20,6 +20,7 @@
     ],
     "ritual_ZN27QQuickHeaderViewBasePrivate11SectionSizeD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickHeaderViewBasePrivate_SectionSize": ["address"]
   }
 }

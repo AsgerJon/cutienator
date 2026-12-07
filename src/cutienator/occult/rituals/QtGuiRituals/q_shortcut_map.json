@@ -53,6 +53,7 @@
     ],
     "ritual_drop_QShortcutMap__QList_const_QShortcutEntry": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QShortcutMap": ["address"]
   }
 }

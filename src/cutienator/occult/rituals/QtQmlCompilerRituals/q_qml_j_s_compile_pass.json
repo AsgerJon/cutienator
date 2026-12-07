@@ -866,6 +866,7 @@
     ],
     "ritual_ZN17QQmlJSCompilePassC1EPKN3QV48Compiler15JSUnitGeneratorEPK18QQmlJSTypeResolverP12QQmlJSLoggerRK8QFlatMapIiNS_10BasicBlockESt4lessIiE5QListIiESE_ISB_EERKSA_IiNS_21InstructionAnnotationESD_SF_SE_ISK_EE": [
       "address", "address", "address", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlJSCompilePass": ["address"]
   }
 }

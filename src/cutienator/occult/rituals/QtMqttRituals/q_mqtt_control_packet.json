@@ -45,6 +45,7 @@
     "ritual_get_18QMqttControlPacket9m_payload": ["address", "address"],
     "ritual_set_18QMqttControlPacket9m_payload": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QMqttControlPacket": ["address"]
   }
 }

@@ -24,6 +24,7 @@
       "bool", "address", "text", "text"
     ],
     "ritual_ZN20QXmlStreamAttributesD1Ev": ["nothing", "address"],
-    "ritual_ZN20QXmlStreamAttributesC1ERKS_": ["address", "address"]
+    "ritual_ZN20QXmlStreamAttributesC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QXmlStreamAttributes": ["address"]
   }
 }

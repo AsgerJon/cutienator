@@ -26,6 +26,9 @@
     ],
     "ritual_list_drop_QRhiGles2__DeferredReleaseEntry": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QRhiGles2_DeferredReleaseEntry": ["address"],
+    "ritual_list_meta_type_QRhiGles2__DeferredReleaseEntry": ["address"],
+    "ritual_list_meta_sequence_QRhiGles2__DeferredReleaseEntry": ["address"]
   }
 }

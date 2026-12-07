@@ -26,6 +26,7 @@
     ],
     "ritual_set_10Qt3DRender24QStencilOperationPrivate6m_back": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_QStencilOperationPrivate": ["address"]
   }
 }

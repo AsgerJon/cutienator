@@ -15,6 +15,7 @@
     "ritual_get_11BMP_FILEHDR11bfReserved2": ["short", "address"],
     "ritual_set_11BMP_FILEHDR11bfReserved2": ["nothing", "address", "short"],
     "ritual_get_11BMP_FILEHDR9bfOffBits": ["int", "address"],
-    "ritual_set_11BMP_FILEHDR9bfOffBits": ["nothing", "address", "int"]
+    "ritual_set_11BMP_FILEHDR9bfOffBits": ["nothing", "address", "int"],
+    "ritual_meta_type_BMP_FILEHDR": ["address"]
   }
 }

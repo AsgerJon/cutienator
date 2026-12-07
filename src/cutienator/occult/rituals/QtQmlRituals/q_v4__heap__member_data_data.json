@@ -7,6 +7,7 @@
   "sigils": {
     "ritual_ZN3QV44Heap14MemberDataDataD1Ev": ["nothing", "address"],
     "ritual_ZN3QV44Heap14MemberDataDataC1Ev": ["address"],
-    "ritual_ZN3QV44Heap14MemberDataDataC1ERKS1_": ["address", "address"]
+    "ritual_ZN3QV44Heap14MemberDataDataC1ERKS1_": ["address", "address"],
+    "ritual_meta_type_QV4_Heap_MemberDataData": ["address"]
   }
 }

@@ -36,6 +36,7 @@
     ],
     "ritual_set_5HPack7Decoder17maxHeaderListSize": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_HPack_Decoder": ["address"]
   }
 }

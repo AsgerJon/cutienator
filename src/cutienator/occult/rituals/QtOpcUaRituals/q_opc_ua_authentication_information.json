@@ -33,6 +33,8 @@
     ],
     "ritual_ZNK31QOpcUaAuthenticationInformation18authenticationTypeEv": [
       "int", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpcUaAuthenticationInformation": ["address"],
+    "ritual_method_list_QOpcUaAuthenticationInformation": ["address"]
   }
 }

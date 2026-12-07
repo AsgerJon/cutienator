@@ -969,6 +969,16 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
     #  bool QTimeZone::isUtcOrFixedOffset() const
     return self.uglySide.call('ritual_ZNK9QTimeZone18isUtcOrFixedOffsetEv')
 
+  @overload(Qt.TimeSpec)
+  def isUtcOrFixedOffset(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QTimeZone.isUtcOrFixedOffset(...)',
+    which calls Qt's 'static bool QTimeZone::isUtcOrFixedOffset(Qt::TimeSpec
+    spec)'.
+    """
+    return QTimeZone.isUtcOrFixedOffset(*args, **kwargs)
+
   @staticmethod
   def systemTimeZoneId() -> QByteArray:
     """

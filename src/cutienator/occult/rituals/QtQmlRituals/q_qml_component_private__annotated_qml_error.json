@@ -42,6 +42,13 @@
     ],
     "ritual_list_drop_QQmlComponentPrivate__AnnotatedQmlError": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QQmlComponentPrivate_AnnotatedQmlError": ["address"],
+    "ritual_list_meta_type_QQmlComponentPrivate__AnnotatedQmlError": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QQmlComponentPrivate__AnnotatedQmlError": [
+      "address"
     ]
   }
 }

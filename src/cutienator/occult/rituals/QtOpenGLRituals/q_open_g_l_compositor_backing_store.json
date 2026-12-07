@@ -113,6 +113,7 @@
     ],
     "ritual_set_29QOpenGLCompositorBackingStore5m_rhi": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpenGLCompositorBackingStore": ["address"]
   }
 }

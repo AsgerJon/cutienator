@@ -22,6 +22,7 @@
     ],
     "ritual_drop_QNativeInterface_QSGVulkanTexture__VkImageLayout": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QNativeInterface_QSGVulkanTexture": ["address"]
   }
 }

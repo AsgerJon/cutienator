@@ -49,6 +49,7 @@
     ],
     "ritual_set_12QVkSwapChain14FrameResources19timestampQueryIndex": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QVkSwapChain_FrameResources": ["address"]
   }
 }

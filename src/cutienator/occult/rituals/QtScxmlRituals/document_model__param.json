@@ -33,6 +33,9 @@
     "ritual_list_at_DocumentModel__Param_ptr": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_DocumentModel__Param_ptr": ["nothing", "address"]
+    "ritual_list_drop_DocumentModel__Param_ptr": ["nothing", "address"],
+    "ritual_meta_type_DocumentModel_Param": ["address"],
+    "ritual_list_meta_type_DocumentModel__Param_ptr": ["address"],
+    "ritual_list_meta_sequence_DocumentModel__Param_ptr": ["address"]
   }
 }

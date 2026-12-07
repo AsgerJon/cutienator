@@ -169,3 +169,15 @@ void ritual_set_18QMemoryVideoBuffer6m_data(
     const QByteArray *value) {
   self->m_data = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QMemoryVideoBuffer, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QMemoryVideoBuffer() {
+  return new QMetaType(QMetaType::fromType<QMemoryVideoBuffer>());
+}

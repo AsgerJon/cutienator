@@ -22,6 +22,7 @@
     "ritual_get_23QQuickGridLayoutPrivate4flow": ["int", "address"],
     "ritual_set_23QQuickGridLayoutPrivate4flow": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QQuickGridLayoutPrivate": ["address"]
   }
 }

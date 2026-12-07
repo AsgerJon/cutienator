@@ -60,6 +60,7 @@
     "ritual_get_22QToolBarAreaLayoutInfo5dirty": ["bool", "address"],
     "ritual_set_22QToolBarAreaLayoutInfo5dirty": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QToolBarAreaLayoutInfo": ["address"]
   }
 }

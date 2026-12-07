@@ -45,6 +45,7 @@
     ],
     "ritual_ZN19QProcessEnvironment17systemEnvironmentEv": ["address"],
     "ritual_ZeqRK19QProcessEnvironmentS1_": ["bool", "address", "address"],
-    "ritual_ZneRK19QProcessEnvironmentS1_": ["bool", "address", "address"]
+    "ritual_ZneRK19QProcessEnvironmentS1_": ["bool", "address", "address"],
+    "ritual_meta_type_QProcessEnvironment": ["address"]
   }
 }

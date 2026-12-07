@@ -138,3 +138,30 @@ void ritual_list_drop_QLowEnergyAdvertisingParameters__AddressInfo(
     QList<QLowEnergyAdvertisingParameters::AddressInfo> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QLowEnergyAdvertisingParameters::AddressInfo, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QLowEnergyAdvertisingParameters_AddressInfo() {
+  return new QMetaType(QMetaType::fromType<QLowEnergyAdvertisingParameters::AddressInfo>());
+}
+
+//  the QMetaType of QList<QLowEnergyAdvertisingParameters::AddressInfo>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QLowEnergyAdvertisingParameters__AddressInfo() {
+  return new QMetaType(QMetaType::fromType<QList<QLowEnergyAdvertisingParameters::AddressInfo>>());
+}
+
+//  the QMetaSequence of QList<QLowEnergyAdvertisingParameters::AddressInfo>,
+//      as QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QLowEnergyAdvertisingParameters__AddressInfo() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QLowEnergyAdvertisingParameters::AddressInfo>>());
+}

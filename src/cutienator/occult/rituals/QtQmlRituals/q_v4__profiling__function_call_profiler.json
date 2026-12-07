@@ -28,6 +28,7 @@
     ],
     "ritual_set_3QV49Profiling20FunctionCallProfiler9startTime": [
       "nothing", "address", "long long"
-    ]
+    ],
+    "ritual_meta_type_QV4_Profiling_FunctionCallProfiler": ["address"]
   }
 }

@@ -29,6 +29,7 @@
     ],
     "ritual_ZN27QSSGRenderImageTextureFlagsD1Ev": ["nothing", "address"],
     "ritual_ZN27QSSGRenderImageTextureFlagsC1Ev": ["address"],
-    "ritual_ZN27QSSGRenderImageTextureFlagsC1ERKS_": ["address", "address"]
+    "ritual_ZN27QSSGRenderImageTextureFlagsC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QSSGRenderImageTextureFlags": ["address"]
   }
 }

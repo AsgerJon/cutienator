@@ -84,6 +84,7 @@
     ],
     "ritual_own_ZN17QPixmapIconEngine14availableSizesEN5QIcon4ModeENS0_5StateE": [
       "address", "address", "int", "int"
-    ]
+    ],
+    "ritual_meta_type_QPixmapIconEngine": ["address"]
   }
 }

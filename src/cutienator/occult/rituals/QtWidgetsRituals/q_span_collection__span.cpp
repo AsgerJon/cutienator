@@ -216,3 +216,35 @@ void ritual_qset_drop_QSpanCollection__Span_ptr(
 
 #endif  // QT_CONFIG(tableview)
 #endif  // QT_CONFIG(tableview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(tableview)
+#if QT_CONFIG(tableview)
+
+//  the QMetaType of QSpanCollection::Span, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSpanCollection_Span() {
+  return new QMetaType(QMetaType::fromType<QSpanCollection::Span>());
+}
+
+//  the QMetaType of QSet<QSpanCollection::Span *>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_qset_meta_type_QSpanCollection__Span_ptr() {
+  return new QMetaType(QMetaType::fromType<QSet<QSpanCollection::Span *>>());
+}
+
+//  the QMetaSequence of QSet<QSpanCollection::Span *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_qset_meta_sequence_QSpanCollection__Span_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QSet<QSpanCollection::Span *>>());
+}
+
+#endif  // QT_CONFIG(tableview)
+#endif  // QT_CONFIG(tableview)

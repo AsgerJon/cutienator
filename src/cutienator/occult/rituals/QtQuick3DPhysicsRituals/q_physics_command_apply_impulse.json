@@ -20,6 +20,10 @@
     ],
     "ritual_set_27QPhysicsCommandApplyImpulse8position": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QPhysicsCommandApplyImpulse": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QPhysicsCommandApplyImpulse": ["address"]
   }
 }

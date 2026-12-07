@@ -19,6 +19,7 @@
     "ritual_get_19QOpenGLTextureCache10BindResult5flags": ["int", "address"],
     "ritual_set_19QOpenGLTextureCache10BindResult5flags": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QOpenGLTextureCache_BindResult": ["address"]
   }
 }

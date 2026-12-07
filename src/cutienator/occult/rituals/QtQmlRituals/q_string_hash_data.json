@@ -23,6 +23,7 @@
     "ritual_get_15QStringHashData4size": ["int", "address"],
     "ritual_set_15QStringHashData4size": ["nothing", "address", "int"],
     "ritual_get_15QStringHashData7numBits": ["short", "address"],
-    "ritual_set_15QStringHashData7numBits": ["nothing", "address", "short"]
+    "ritual_set_15QStringHashData7numBits": ["nothing", "address", "short"],
+    "ritual_meta_type_QStringHashData": ["address"]
   }
 }

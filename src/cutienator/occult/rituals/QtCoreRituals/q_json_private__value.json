@@ -28,6 +28,7 @@
     ],
     "ritual_ZN12QJsonPrivate5ValueD1Ev": ["nothing", "address"],
     "ritual_ZN12QJsonPrivate5ValueC1Ev": ["address"],
-    "ritual_ZN12QJsonPrivate5ValueC1ERKS0_": ["address", "address"]
+    "ritual_ZN12QJsonPrivate5ValueC1ERKS0_": ["address", "address"],
+    "ritual_meta_type_QJsonPrivate_Value": ["address"]
   }
 }

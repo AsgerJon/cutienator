@@ -11,6 +11,7 @@
       "bool", "int", "int", "address"
     ],
     "ritual_ZN17QJSPrimitiveValue12DivOperatorsC1Ev": ["address"],
-    "ritual_ZN17QJSPrimitiveValue12DivOperatorsD1Ev": ["nothing", "address"]
+    "ritual_ZN17QJSPrimitiveValue12DivOperatorsD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QJSPrimitiveValue_DivOperators": ["address"]
   }
 }

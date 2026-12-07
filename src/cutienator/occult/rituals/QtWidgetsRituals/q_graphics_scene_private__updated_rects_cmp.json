@@ -14,6 +14,7 @@
     "ritual_ZN21QGraphicsScenePrivate15UpdatedRectsCmpC1Ev": ["address"],
     "ritual_ZN21QGraphicsScenePrivate15UpdatedRectsCmpC1ERKS0_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QGraphicsScenePrivate_UpdatedRectsCmp": ["address"]
   }
 }

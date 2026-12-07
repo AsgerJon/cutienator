@@ -26,6 +26,7 @@
     "ritual_get_8QVariant13PrivateShared6offset": ["int", "address"],
     "ritual_set_8QVariant13PrivateShared6offset": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QVariant_PrivateShared": ["address"]
   }
 }

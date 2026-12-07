@@ -1044,3 +1044,20 @@ void ritual_set_24QQuickMenuBarItemPrivate7menuBar(
 }
 
 #endif  // QT_CONFIG(quicktemplates2_container)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(quicktemplates2_container)
+
+//  the QMetaType of QQuickMenuBarItemPrivate, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQuickMenuBarItemPrivate() {
+  return new QMetaType(QMetaType::fromType<QQuickMenuBarItemPrivate>());
+}
+
+#endif  // QT_CONFIG(quicktemplates2_container)

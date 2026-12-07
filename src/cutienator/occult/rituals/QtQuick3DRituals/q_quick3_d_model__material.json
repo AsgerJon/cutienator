@@ -23,6 +23,9 @@
     "ritual_list_at_QQuick3DModel__Material": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QQuick3DModel__Material": ["nothing", "address"]
+    "ritual_list_drop_QQuick3DModel__Material": ["nothing", "address"],
+    "ritual_meta_type_QQuick3DModel_Material": ["address"],
+    "ritual_list_meta_type_QQuick3DModel__Material": ["address"],
+    "ritual_list_meta_sequence_QQuick3DModel__Material": ["address"]
   }
 }

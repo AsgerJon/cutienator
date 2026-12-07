@@ -20,6 +20,7 @@
     ],
     "ritual_set_8Qt3DCore5Quick23QQmlAspectEnginePrivate11m_component": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DCore_Quick_QQmlAspectEnginePrivate": ["address"]
   }
 }

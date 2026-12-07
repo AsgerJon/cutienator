@@ -9,6 +9,7 @@
     ],
     "ritual_ZN5QUuid10Id128BytesD1Ev": ["nothing", "address"],
     "ritual_ZN5QUuid10Id128BytesC1Ev": ["address"],
-    "ritual_ZN5QUuid10Id128BytesC1ERKS0_": ["address", "address"]
+    "ritual_ZN5QUuid10Id128BytesC1ERKS0_": ["address", "address"],
+    "ritual_meta_type_QUuid_Id128Bytes": ["address"]
   }
 }

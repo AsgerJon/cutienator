@@ -152,3 +152,28 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QueuePage_ptr(QList<QueuePage *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QueuePage, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QueuePage() {
+  return new QMetaType(QMetaType::fromType<QueuePage>());
+}
+
+//  the QMetaType of QList<QueuePage *>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QueuePage_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QueuePage *>>());
+}
+
+//  the QMetaSequence of QList<QueuePage *>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QueuePage_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QueuePage *>>());
+}

@@ -26,6 +26,9 @@
     ],
     "ritual_cute_interceptor_make": ["address", "address"],
     "ritual_cute_interceptor_drop": ["nothing", "address"],
-    "ritual_cute_interceptor_binding": ["address", "address", "int"]
+    "ritual_cute_interceptor_binding": ["address", "address", "int"],
+    "ritual_meta_type_QtGrpcPrivate_InterceptorCapabilityBinding": [
+      "address"
+    ]
   }
 }

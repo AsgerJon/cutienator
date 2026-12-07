@@ -61,6 +61,7 @@
     "ritual_get_27QAbstractFileEngineIterator6m_path": ["text", "address"],
     "ritual_set_27QAbstractFileEngineIterator6m_path": [
       "nothing", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_QAbstractFileEngineIterator": ["address"]
   }
 }

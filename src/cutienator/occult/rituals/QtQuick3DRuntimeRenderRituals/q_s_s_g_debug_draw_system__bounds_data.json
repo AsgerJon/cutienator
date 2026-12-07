@@ -31,6 +31,9 @@
     ],
     "ritual_list_drop_QSSGDebugDrawSystem__BoundsData": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGDebugDrawSystem_BoundsData": ["address"],
+    "ritual_list_meta_type_QSSGDebugDrawSystem__BoundsData": ["address"],
+    "ritual_list_meta_sequence_QSSGDebugDrawSystem__BoundsData": ["address"]
   }
 }

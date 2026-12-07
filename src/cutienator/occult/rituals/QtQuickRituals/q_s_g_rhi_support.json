@@ -78,6 +78,7 @@
       "nothing", "address", "bool"
     ],
     "ritual_get_13QSGRhiSupport12m_rhiBackend": ["int", "address"],
-    "ritual_set_13QSGRhiSupport12m_rhiBackend": ["nothing", "address", "int"]
+    "ritual_set_13QSGRhiSupport12m_rhiBackend": ["nothing", "address", "int"],
+    "ritual_meta_type_QSGRhiSupport": ["address"]
   }
 }

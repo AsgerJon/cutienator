@@ -1306,9 +1306,15 @@ class QSGDefaultRenderContext(QSGRenderContext):
     #      mainPassRecordingStart, RenderPassCallback mainPassRecordingEnd,
     #      void *callbackUserData)
     callbackUserData = self._memoryOf(callbackUserData, None, True)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN23QSGDefaultRenderContext14beginNextFrameEP11QSGRendererR'
-        'K15QSGRenderTargetPFvPvES7_S5_',
+        'K15QSGRenderTargetPFvPvES7_S5_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN23QSGDefaultRenderContext14beginNextFrameEP11QSGRen'
+          'dererRK15QSGRenderTargetPFvPvES7_S5_')
+    self.uglySide.call(
+        ritual,
         self._addressOf(renderer), self._valueOf(renderTarget),
         mainPassRecordingStart, mainPassRecordingEnd, callbackUserData[0],
     )

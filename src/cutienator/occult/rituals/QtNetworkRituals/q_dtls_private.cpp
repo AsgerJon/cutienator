@@ -18,6 +18,7 @@
 #include <QtNetwork/private/qdtls_p.h>
 #include <QtNetwork/private/qssl_p.h>
 #include <QtNetwork/qdtls.h>
+#include <cstring>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -36,16 +37,79 @@ inline QDtlsPrivate::QDtlsPrivate() = default;
 inline QDtlsPrivate::~QDtlsPrivate() = default;
 //  -----------------------------------------------------------------------
 
+//  A QDtlsPrivate that Python can take functions over in. Every QDtlsPrivate
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQDtlsPrivateCall0)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+class CuteQDtlsPrivate : public QDtlsPrivate {
+public:
+  using QDtlsPrivate::QDtlsPrivate;
+  void *taken[1] = {};
+
+  bool take(const char *key, void *call) {
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[0] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+    return false;
+  }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQDtlsPrivateCall0 cuteCall = reinterpret_cast<CuteQDtlsPrivateCall0>(taken[0]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+};
+
 //  QDtlsPrivate::QDtlsPrivate()
 extern "C" Q_DECL_EXPORT
 QDtlsPrivate *ritual_ZN12QDtlsPrivateC1Ev() {
-  return new QDtlsPrivate();
+  return new CuteQDtlsPrivate();
 }
 
 //  QDtlsPrivate::~QDtlsPrivate()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN12QDtlsPrivateD1Ev(QDtlsPrivate *self) {
   delete self;
+}
+
+#endif  // QT_CONFIG(dtls)
+#endif  // QT_CONFIG(dtls) && QT_CONFIG(ssl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(dtls) && QT_CONFIG(ssl)
+#if QT_CONFIG(dtls)
+
+//  a Python function taken by a CuteQDtlsPrivate, for the function named by
+//      the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QDtlsPrivate(
+    QDtlsPrivate *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQDtlsPrivate *>(self)->take(key, call);
+}
+
+//  the QMetaType of QDtlsPrivate, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QDtlsPrivate() {
+  return new QMetaType(QMetaType::fromType<QDtlsPrivate>());
 }
 
 #endif  // QT_CONFIG(dtls)

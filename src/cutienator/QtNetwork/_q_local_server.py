@@ -20,11 +20,10 @@ from ..QtCore import QList, QObject
 from . import QAbstractSocket
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional, Tuple
+  from typing import Never, Optional, Tuple
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QBindable, QMetaObject
   from . import QLocalServerPrivate, QLocalSocket
-  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -157,7 +156,8 @@ class QLocalServer(QObject):
     #  QString QLocalServer::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtNetwork', 'ritual_ZN12QLocalServer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(str)
@@ -176,7 +176,8 @@ class QLocalServer(QObject):
     #  bool QLocalServer::removeServer(const QString &name)
     return Rituals.callFrom(
         'QtNetwork', 'ritual_ZN12QLocalServer12removeServerERK7QString',
-        name)
+        name,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -481,7 +482,8 @@ class QLocalServer(QObject):
     #  QLocalServer::QLocalServer(QObject *parent)
     self._noteCreation(QLocalServer, lambda: Rituals.callFrom(
         'QtNetwork', 'ritual_ZN12QLocalServerC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

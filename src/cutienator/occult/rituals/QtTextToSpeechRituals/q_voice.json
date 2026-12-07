@@ -38,6 +38,10 @@
     "ritual_list_add_QVoice": ["nothing", "address", "address"],
     "ritual_list_size_QVoice": ["long long", "address"],
     "ritual_list_at_QVoice": ["address", "address", "long long"],
-    "ritual_list_drop_QVoice": ["nothing", "address"]
+    "ritual_list_drop_QVoice": ["nothing", "address"],
+    "ritual_meta_type_QVoice": ["address"],
+    "ritual_method_list_QVoice": ["address"],
+    "ritual_list_meta_type_QVoice": ["address"],
+    "ritual_list_meta_sequence_QVoice": ["address"]
   }
 }

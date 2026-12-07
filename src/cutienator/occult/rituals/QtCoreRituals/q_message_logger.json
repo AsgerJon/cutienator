@@ -89,6 +89,7 @@
       "nothing", "address", "address", "chars"
     ],
     "ritual_ZNK14QMessageLogger7noDebugEz": ["nothing", "address"],
-    "ritual_cute_logger_no_debug": ["address", "address"]
+    "ritual_cute_logger_no_debug": ["address", "address"],
+    "ritual_meta_type_QMessageLogger": ["address"]
   }
 }

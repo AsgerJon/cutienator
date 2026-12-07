@@ -9,6 +9,7 @@
     "ritual_take_QAccessibleTextBrowser": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_own_ZNK22QAccessibleTextBrowser4roleEv": ["int", "address"]
+    "ritual_own_ZNK22QAccessibleTextBrowser4roleEv": ["int", "address"],
+    "ritual_meta_type_QAccessibleTextBrowser": ["address"]
   }
 }

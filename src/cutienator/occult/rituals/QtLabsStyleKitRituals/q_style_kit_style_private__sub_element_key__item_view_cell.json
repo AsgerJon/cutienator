@@ -37,6 +37,9 @@
     ],
     "ritual_ZN21QStyleKitStylePrivate13SubElementKey12ItemViewCellD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QStyleKitStylePrivate_SubElementKey_ItemViewCell": [
+      "address"
     ]
   }
 }

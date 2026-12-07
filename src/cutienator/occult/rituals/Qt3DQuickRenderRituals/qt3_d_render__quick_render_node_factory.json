@@ -17,6 +17,7 @@
     "ritual_ZN10Qt3DRender22QuickRenderNodeFactoryC1Ev": ["address"],
     "ritual_ZN10Qt3DRender22QuickRenderNodeFactoryC1ERKS0_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_QuickRenderNodeFactory": ["address"]
   }
 }

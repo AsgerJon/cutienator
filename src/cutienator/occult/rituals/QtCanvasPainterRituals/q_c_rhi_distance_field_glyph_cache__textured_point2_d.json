@@ -40,6 +40,9 @@
     ],
     "ritual_set_28QCRhiDistanceFieldGlyphCache15TexturedPoint2D2ty": [
       "nothing", "address", "float"
+    ],
+    "ritual_meta_type_QCRhiDistanceFieldGlyphCache_TexturedPoint2D": [
+      "address"
     ]
   }
 }

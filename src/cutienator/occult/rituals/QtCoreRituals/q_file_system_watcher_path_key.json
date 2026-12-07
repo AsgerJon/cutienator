@@ -11,6 +11,7 @@
     "ritual_ZNK25QFileSystemWatcherPathKeyeqERKS_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN25QFileSystemWatcherPathKeyD1Ev": ["nothing", "address"]
+    "ritual_ZN25QFileSystemWatcherPathKeyD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QFileSystemWatcherPathKey": ["address"]
   }
 }

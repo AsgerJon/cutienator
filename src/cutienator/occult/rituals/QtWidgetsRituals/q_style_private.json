@@ -16,6 +16,8 @@
       "nothing", "address", "address"
     ],
     "ritual_get_13QStylePrivate4name": ["text", "address"],
-    "ritual_set_13QStylePrivate4name": ["nothing", "address", "text"]
+    "ritual_set_13QStylePrivate4name": ["nothing", "address", "text"],
+    "ritual_take_QStylePrivate": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QStylePrivate": ["address"]
   }
 }

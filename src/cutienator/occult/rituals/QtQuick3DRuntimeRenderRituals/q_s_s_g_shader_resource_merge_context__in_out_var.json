@@ -53,6 +53,7 @@
     ],
     "ritual_set_30QSSGShaderResourceMergeContext8InOutVar4flat": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QSSGShaderResourceMergeContext_InOutVar": ["address"]
   }
 }

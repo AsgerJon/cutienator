@@ -43,6 +43,7 @@
     ],
     "ritual_set_30QMultiObjectRegistryRefPrivate9m_objects": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QMultiObjectRegistryRefPrivate": ["address"]
   }
 }

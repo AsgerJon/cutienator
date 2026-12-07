@@ -81,6 +81,7 @@
     ],
     "ritual_set_23QBarCategoryAxisPrivate15m_labelPosition": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QBarCategoryAxisPrivate": ["address"]
   }
 }

@@ -214,6 +214,7 @@
     ],
     "ritual_ZN17QWebSocketPrivate14getFrameHeaderEN18QWebSocketProtocol6OpCodeEyjb": [
       "address", "address", "int", "unsigned long long", "unsigned int", "bool"
-    ]
+    ],
+    "ritual_meta_type_QWebSocketPrivate": ["address"]
   }
 }

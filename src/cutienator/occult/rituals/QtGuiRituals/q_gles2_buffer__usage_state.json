@@ -11,6 +11,7 @@
     "ritual_get_12QGles2Buffer10UsageState6access": ["int", "address"],
     "ritual_set_12QGles2Buffer10UsageState6access": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QGles2Buffer_UsageState": ["address"]
   }
 }

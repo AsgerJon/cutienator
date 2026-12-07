@@ -13,6 +13,9 @@
     ],
     "ritual_ZN30QSoundEffectPrivateSynchronous16AudioSinkDeleterD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QSoundEffectPrivateSynchronous_AudioSinkDeleter": [
+      "address"
     ]
   }
 }

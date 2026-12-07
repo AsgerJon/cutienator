@@ -13,6 +13,7 @@
       "nothing", "address"
     ],
     "ritual_ZN27QSSGFragmentShaderGeneratorD1Ev": ["nothing", "address"],
-    "ritual_ZN27QSSGFragmentShaderGeneratorC1ERKS_": ["address", "address"]
+    "ritual_ZN27QSSGFragmentShaderGeneratorC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QSSGFragmentShaderGenerator": ["address"]
   }
 }

@@ -139,6 +139,11 @@ class QQuick3DParticleEmitter(QQuick3DNode):
   - Each name of Qt's QQuick3DParticleEmitter that has no cute function yet,
     'emitBursts', holds a function that raises 'NotImplementedError', and its
     docstring says why.
+  - Qt's QQuick3DParticleEmitter has static functions beside functions of the
+    object at 'appendEmitBurst', 'emitBurstCount', 'emitBurst',
+    'clearEmitBursts', 'replaceEmitBurst', 'removeLastEmitBurst'. Through an
+    object, as in C++, a call only a static function takes is handed to it,
+    through the class.
   """
 
   #  The enums Qt writes inside QQuick3DParticleEmitter, each a class in here
@@ -1356,6 +1361,18 @@ class QQuick3DParticleEmitter(QQuick3DNode):
     )
 
   @overload(int)
+  @overload(NoneType)
+  def emitBurstCount(self, *args: object, **kwargs: object) -> int:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'QQuick3DParticleEmitter.emitBurstCount(...)', which calls Qt's 'static
+    qsizetype QQuick3DParticleEmitter::emitBurstCount(
+    QQmlListProperty<QQuick3DParticleEmitBurst> *a0)'.
+    """
+    return QQuick3DParticleEmitter.emitBurstCount(*args, **kwargs)
+
+  @overload(int)
   def emitBurst(self, index: int) -> Optional[QQuick3DParticleEmitBurst]:
     """
     Calls Qt's 'QQuick3DParticleEmitBurst
@@ -1428,6 +1445,22 @@ class QQuick3DParticleEmitter(QQuick3DNode):
     )
     from . import QQuick3DParticleEmitBurst
     return QQuick3DParticleEmitBurst._cuteAt(address)
+
+  @overload(int, int)
+  @overload(NoneType, int)
+  def emitBurst(
+      self,
+      *args: object,
+      **kwargs: object,
+  ) -> Optional[QQuick3DParticleEmitBurst]:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'QQuick3DParticleEmitter.emitBurst(...)', which calls Qt's 'static
+    QQuick3DParticleEmitBurst *QQuick3DParticleEmitter::emitBurst(
+    QQmlListProperty<QQuick3DParticleEmitBurst> *a0, qsizetype a1)'.
+    """
+    return QQuick3DParticleEmitter.emitBurst(*args, **kwargs)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2992,6 +3025,21 @@ class QQuick3DParticleEmitter(QQuick3DNode):
         list, CuteMixin._addressOf(p),
     )
 
+  @overload(int, QQuick3DParticleEmitBurst)
+  @overload(int, NoneType)
+  @overload(NoneType, QQuick3DParticleEmitBurst)
+  @overload(NoneType, NoneType)
+  def appendEmitBurst(self, *args: object, **kwargs: object) -> None:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'QQuick3DParticleEmitter.appendEmitBurst(...)', which calls Qt's 'static
+    void QQuick3DParticleEmitter::appendEmitBurst(
+    QQmlListProperty<QQuick3DParticleEmitBurst> *a0,
+    QQuick3DParticleEmitBurst *a1)'.
+    """
+    return QQuick3DParticleEmitter.appendEmitBurst(*args, **kwargs)
+
   @overload()
   def clearEmitBursts(self) -> None:
     """
@@ -3032,6 +3080,18 @@ class QQuick3DParticleEmitter(QQuick3DNode):
         'pertyI25QQuick3DParticleEmitBurstE',
         list,
     )
+
+  @overload(int)
+  @overload(NoneType)
+  def clearEmitBursts(self, *args: object, **kwargs: object) -> None:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'QQuick3DParticleEmitter.clearEmitBursts(...)', which calls Qt's 'static
+    void QQuick3DParticleEmitter::clearEmitBursts(
+    QQmlListProperty<QQuick3DParticleEmitBurst> *a0)'.
+    """
+    return QQuick3DParticleEmitter.clearEmitBursts(*args, **kwargs)
 
   @overload(int, QQuick3DParticleEmitBurst)
   @overload(int, NoneType)
@@ -3108,6 +3168,21 @@ class QQuick3DParticleEmitter(QQuick3DNode):
         list, i, CuteMixin._addressOf(p),
     )
 
+  @overload(int, int, QQuick3DParticleEmitBurst)
+  @overload(int, int, NoneType)
+  @overload(NoneType, int, QQuick3DParticleEmitBurst)
+  @overload(NoneType, int, NoneType)
+  def replaceEmitBurst(self, *args: object, **kwargs: object) -> None:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'QQuick3DParticleEmitter.replaceEmitBurst(...)', which calls Qt's 'static
+    void QQuick3DParticleEmitter::replaceEmitBurst(
+    QQmlListProperty<QQuick3DParticleEmitBurst> *a0, qsizetype a1,
+    QQuick3DParticleEmitBurst *a2)'.
+    """
+    return QQuick3DParticleEmitter.replaceEmitBurst(*args, **kwargs)
+
   @overload()
   def removeLastEmitBurst(self) -> None:
     """
@@ -3148,6 +3223,18 @@ class QQuick3DParticleEmitter(QQuick3DNode):
         'tPropertyI25QQuick3DParticleEmitBurstE',
         list,
     )
+
+  @overload(int)
+  @overload(NoneType)
+  def removeLastEmitBurst(self, *args: object, **kwargs: object) -> None:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'QQuick3DParticleEmitter.removeLastEmitBurst(...)', which calls Qt's
+    'static void QQuick3DParticleEmitter::removeLastEmitBurst(
+    QQmlListProperty<QQuick3DParticleEmitBurst> *a0)'.
+    """
+    return QQuick3DParticleEmitter.removeLastEmitBurst(*args, **kwargs)
 
   @staticmethod
   def emitBursts(*__, **_) -> Never:

@@ -37,6 +37,10 @@
     ],
     "ritual_set_13Qt3DAnimation25QAbstractAnimationPrivate10m_duration": [
       "nothing", "address", "float"
-    ]
+    ],
+    "ritual_take_Qt3DAnimation_QAbstractAnimationPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_Qt3DAnimation_QAbstractAnimationPrivate": ["address"]
   }
 }

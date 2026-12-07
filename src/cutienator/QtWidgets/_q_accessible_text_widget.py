@@ -66,8 +66,7 @@ class QAccessibleTextWidget(QAccessibleWidgetV2, QAccessibleTextInterface, QAcce
   What has no ritual
   ------------------
 
-  1 of the 26 functions Qt declares: 1 leans on 'non-virtual thunk to
-  QAccessibleTextWidget.
+  1 of the 26 functions Qt declares: 1 leans on 'QAccessibleTextWidget.
 
   What to expect
   --------------
@@ -270,9 +269,15 @@ class QAccessibleTextWidget(QAccessibleWidgetV2, QAccessibleTextInterface, QAcce
     #      *endOffset) const
     startOffset = ctypes.c_int()
     endOffset = ctypes.c_int()
-    given = self.uglySide.call(
+    ritual = (
         'ritual_ZNK21QAccessibleTextWidget16textBeforeOffsetEiN11QAccessibl'
-        'e16TextBoundaryTypeEPiS2_',
+        'e16TextBoundaryTypeEPiS2_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK21QAccessibleTextWidget16textBeforeOffsetEiN11QAcc'
+          'essible16TextBoundaryTypeEPiS2_')
+    given = self.uglySide.call(
+        ritual,
         offset, boundaryType.value, ctypes.addressof(startOffset),
         ctypes.addressof(endOffset),
     )
@@ -313,9 +318,15 @@ class QAccessibleTextWidget(QAccessibleWidgetV2, QAccessibleTextInterface, QAcce
     #      *endOffset) const
     startOffset = ctypes.c_int()
     endOffset = ctypes.c_int()
-    given = self.uglySide.call(
+    ritual = (
         'ritual_ZNK21QAccessibleTextWidget15textAfterOffsetEiN11QAccessible'
-        '16TextBoundaryTypeEPiS2_',
+        '16TextBoundaryTypeEPiS2_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK21QAccessibleTextWidget15textAfterOffsetEiN11QAcce'
+          'ssible16TextBoundaryTypeEPiS2_')
+    given = self.uglySide.call(
+        ritual,
         offset, boundaryType.value, ctypes.addressof(startOffset),
         ctypes.addressof(endOffset),
     )
@@ -356,9 +367,15 @@ class QAccessibleTextWidget(QAccessibleWidgetV2, QAccessibleTextInterface, QAcce
     #      *endOffset) const
     startOffset = ctypes.c_int()
     endOffset = ctypes.c_int()
-    given = self.uglySide.call(
+    ritual = (
         'ritual_ZNK21QAccessibleTextWidget12textAtOffsetEiN11QAccessible16T'
-        'extBoundaryTypeEPiS2_',
+        'extBoundaryTypeEPiS2_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK21QAccessibleTextWidget12textAtOffsetEiN11QAccessi'
+          'ble16TextBoundaryTypeEPiS2_')
+    given = self.uglySide.call(
+        ritual,
         offset, boundaryType.value, ctypes.addressof(startOffset),
         ctypes.addressof(endOffset),
     )
@@ -668,18 +685,18 @@ class QAccessibleTextWidget(QAccessibleWidgetV2, QAccessibleTextInterface, QAcce
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QAccessibleTextWidget::QAccessibleTextWidget(QWidget *o,
-    QAccessible::Role r, const QString &name)': leans on 'non-virtual thunk
-    to QAccessibleTextWidget::attributes(int, int*, int*) const', which Qt's
+    QAccessible::Role r, const QString &name)': leans on
+    'QAccessibleTextWidget::attributes(int, int*, int*) const', which Qt's
     source does not mark for use from outside Qt and has no code for that
     could be taken.
     """
     raise NotImplementedError(
         "'QAccessibleTextWidget.__init__' has no cute function yet. Qt's "
         "'QAccessibleTextWidget::QAccessibleTextWidget(QWidget *o, "
-        "QAccessible::Role r, const QString &name)': leans on 'non-virtual "
-        "thunk to QAccessibleTextWidget::attributes(int, int*, int*) "
-        "const', which Qt's source does not mark for use from outside Qt "
-        "and has no code for that could be taken.")
+        "QAccessible::Role r, const QString &name)': leans on "
+        "'QAccessibleTextWidget::attributes(int, int*, int*) const', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -726,8 +743,11 @@ class QAccessibleTextWidget(QAccessibleWidgetV2, QAccessibleTextInterface, QAcce
     #      *startOffset, int *endOffset) const
     startOffset = ctypes.c_int()
     endOffset = ctypes.c_int()
+    ritual = 'ritual_ZNK21QAccessibleTextWidget9selectionEiPiS0_'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK21QAccessibleTextWidget9selectionEiPiS0_'
     self.uglySide.call(
-        'ritual_ZNK21QAccessibleTextWidget9selectionEiPiS0_',
+        ritual,
         selectionIndex, ctypes.addressof(startOffset),
         ctypes.addressof(endOffset),
     )

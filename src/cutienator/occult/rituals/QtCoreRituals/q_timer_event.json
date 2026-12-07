@@ -18,6 +18,7 @@
     "ritual_take_QTimerEvent": ["bool", "address", "chars", "address"],
     "ritual_own_ZNK11QTimerEvent5cloneEv": ["address", "address"],
     "ritual_get_11QTimerEvent4m_id": ["int", "address"],
-    "ritual_set_11QTimerEvent4m_id": ["nothing", "address", "int"]
+    "ritual_set_11QTimerEvent4m_id": ["nothing", "address", "int"],
+    "ritual_meta_type_QTimerEvent": ["address"]
   }
 }

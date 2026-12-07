@@ -23,6 +23,7 @@
     "ritual_ZN34QQmlReusableDelegateModelItemsPoolC1Ev": ["address"],
     "ritual_ZN34QQmlReusableDelegateModelItemsPoolC1ERKS_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlReusableDelegateModelItemsPool": ["address"]
   }
 }

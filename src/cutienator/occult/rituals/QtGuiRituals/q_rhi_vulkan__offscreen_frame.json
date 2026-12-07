@@ -13,6 +13,7 @@
     ],
     "ritual_ZN10QRhiVulkan14OffscreenFrameC1EP18QRhiImplementation": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QRhiVulkan_OffscreenFrame": ["address"]
   }
 }

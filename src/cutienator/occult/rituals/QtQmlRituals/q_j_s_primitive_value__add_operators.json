@@ -14,6 +14,7 @@
       "text", "text", "text"
     ],
     "ritual_ZN17QJSPrimitiveValue12AddOperatorsC1Ev": ["address"],
-    "ritual_ZN17QJSPrimitiveValue12AddOperatorsD1Ev": ["nothing", "address"]
+    "ritual_ZN17QJSPrimitiveValue12AddOperatorsD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QJSPrimitiveValue_AddOperators": ["address"]
   }
 }

@@ -102,6 +102,7 @@
     "ritual_get_15QQmlTypePrivate14baseMetaObject": ["address", "address"],
     "ritual_set_15QQmlTypePrivate14baseMetaObject": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlTypePrivate": ["address"]
   }
 }

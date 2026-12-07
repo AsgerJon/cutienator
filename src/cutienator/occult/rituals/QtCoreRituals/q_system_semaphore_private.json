@@ -45,6 +45,7 @@
     "ritual_get_23QSystemSemaphorePrivate5error": ["int", "address"],
     "ritual_set_23QSystemSemaphorePrivate5error": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QSystemSemaphorePrivate": ["address"]
   }
 }

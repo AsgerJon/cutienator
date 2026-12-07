@@ -61,6 +61,7 @@
     ],
     "ritual_drop_QAccessibleQuickScrollBar__QList_QAccessible_Attribute": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QAccessibleQuickScrollBar": ["address"]
   }
 }

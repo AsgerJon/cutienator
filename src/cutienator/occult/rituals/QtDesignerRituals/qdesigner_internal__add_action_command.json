@@ -28,6 +28,7 @@
     ],
     "ritual_set_18qdesigner_internal16AddActionCommand8m_action": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_qdesigner_internal_AddActionCommand": ["address"]
   }
 }

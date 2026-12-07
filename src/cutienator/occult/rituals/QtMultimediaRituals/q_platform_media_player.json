@@ -241,6 +241,7 @@
     "ritual_get_20QPlatformMediaPlayer10m_position": ["long long", "address"],
     "ritual_set_20QPlatformMediaPlayer10m_position": [
       "nothing", "address", "long long"
-    ]
+    ],
+    "ritual_meta_type_QPlatformMediaPlayer": ["address"]
   }
 }

@@ -10,6 +10,9 @@
     "ritual_get_25QtROClientIoDevicePrivate5m_url": ["address", "address"],
     "ritual_set_25QtROClientIoDevicePrivate5m_url": [
       "nothing", "address", "address"
+    ],
+    "ritual_take_QtROClientIoDevicePrivate": [
+      "bool", "address", "chars", "address"
     ]
   }
 }

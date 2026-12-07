@@ -378,3 +378,29 @@ void ritual_set_20QBluetoothDeviceInfo5d_ptr(
     QBluetoothDeviceInfoPrivate *value) {
   self->d_ptr = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QBluetoothDeviceInfo, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QBluetoothDeviceInfo() {
+  return new QMetaType(QMetaType::fromType<QBluetoothDeviceInfo>());
+}
+
+//  the QMetaType of QList<QBluetoothDeviceInfo>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QBluetoothDeviceInfo() {
+  return new QMetaType(QMetaType::fromType<QList<QBluetoothDeviceInfo>>());
+}
+
+//  the QMetaSequence of QList<QBluetoothDeviceInfo>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QBluetoothDeviceInfo() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QBluetoothDeviceInfo>>());
+}

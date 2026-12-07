@@ -38,6 +38,9 @@
     ],
     "ritual_list_drop_QRemoteObjectPackets__ObjectInfo": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QRemoteObjectPackets_ObjectInfo": ["address"],
+    "ritual_list_meta_type_QRemoteObjectPackets__ObjectInfo": ["address"],
+    "ritual_list_meta_sequence_QRemoteObjectPackets__ObjectInfo": ["address"]
   }
 }

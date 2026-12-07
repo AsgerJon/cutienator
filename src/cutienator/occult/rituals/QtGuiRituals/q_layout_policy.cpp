@@ -179,3 +179,13 @@ extern "C" Q_DECL_EXPORT
 QLayoutPolicy *ritual_ZN13QLayoutPolicyC1ERKS_(const QLayoutPolicy *other) {
   return new QLayoutPolicy(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  the meta-object moc wrote for QLayoutPolicy, which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QLayoutPolicy() {
+  return &QLayoutPolicy::staticMetaObject;
+}

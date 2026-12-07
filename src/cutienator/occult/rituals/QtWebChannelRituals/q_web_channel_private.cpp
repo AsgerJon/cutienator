@@ -6,7 +6,43 @@
 #include <QtWebChannel/QtWebChannel>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtWebChannel/private/qwebchannel_p.h>
+#include <cstring>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  A QWebChannelPrivate that Python can take functions over in. Every QWebChannelPrivate
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQWebChannelPrivateCall0)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+class CuteQWebChannelPrivate : public QWebChannelPrivate {
+public:
+  using QWebChannelPrivate::QWebChannelPrivate;
+  void *taken[1] = {};
+
+  bool take(const char *key, void *call) {
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[0] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+    return false;
+  }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQWebChannelPrivateCall0 cuteCall = reinterpret_cast<CuteQWebChannelPrivateCall0>(taken[0]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+};
 
 //  QWebChannel *QWebChannelPrivate::q_func()
 extern "C" Q_DECL_EXPORT
@@ -46,7 +82,7 @@ void ritual_ZN18QWebChannelPrivate21_q_transportDestroyedEP7QObject(
 //  QWebChannelPrivate::QWebChannelPrivate()
 extern "C" Q_DECL_EXPORT
 QWebChannelPrivate *ritual_ZN18QWebChannelPrivateC1Ev() {
-  return new QWebChannelPrivate();
+  return new CuteQWebChannelPrivate();
 }
 
 //  reads the data member QList<QWebChannelAbstractTransport *>
@@ -81,4 +117,26 @@ void ritual_set_18QWebChannelPrivate9publisher(
     QWebChannelPrivate *self,
     QMetaObjectPublisher *value) {
   self->publisher = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  a Python function taken by a CuteQWebChannelPrivate, for the function
+//      named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QWebChannelPrivate(
+    QWebChannelPrivate *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQWebChannelPrivate *>(self)->take(key, call);
+}
+
+//  the QMetaType of QWebChannelPrivate, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QWebChannelPrivate() {
+  return new QMetaType(QMetaType::fromType<QWebChannelPrivate>());
 }

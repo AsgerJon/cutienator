@@ -68,6 +68,7 @@
     "ritual_get_21QQuickPopupPositioner12m_popupScale": ["double", "address"],
     "ritual_set_21QQuickPopupPositioner12m_popupScale": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_meta_type_QQuickPopupPositioner": ["address"]
   }
 }

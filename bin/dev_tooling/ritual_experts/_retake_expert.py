@@ -32,7 +32,13 @@ class RetakeExpert(RitualExpert):
   1. The Cute++ class, where it now takes more functions over: its
      block, and the struct 'OwnX', are put in the place of the shipped
      ones; the rituals running just Qt's own function of each
-     ('ritual_own_...') go at the end of the file.
+     ('ritual_own_...') go at the end of the file. A file that ships no
+     Cute++ class, of a class Python can take a function of over, gets
+     the block right above its first ritual, the lines pulling in what
+     it names, its ritual handing a Python function over
+     ('ritual_take_...') at the end of the file, and each of its
+     constructors written anew, to make an object of the Cute++ class;
+     not a file edited by hand.
   2. The constructors of a class whose abstract methods Python now
      writes, which the shipped file lacks. Not in a file edited by
      hand: a hand may have taken one out.
@@ -65,8 +71,10 @@ class RetakeExpert(RitualExpert):
       'the\n'
       '//  constructors of a class whose abstract methods Python now writes.'
   )
-  #  A key of the take table of a Cute++ class.
-  __take_key__ = re.compile(r'std::strcmp\(key, "([^"]+)"\)')
+  #  A key of the take table of a Cute++ class, as one text or as texts
+  #  side by side, which C++ reads as one, on lines of their own where a
+  #  hand broke a long one: 'std::strcmp(\n key,\n "_ZN..." "...")'.
+  __take_key__ = re.compile(r'std::strcmp\(\s*key,\s*((?:"[^"]*"\s*)+)\)')
   #  The kinds whose shipped rituals are written anew: a ritual of the
   #  repository taking or giving one of them held the value whole.
   __new_kinds__ = ('optional', 'path')
@@ -294,8 +302,10 @@ class RetakeExpert(RitualExpert):
     if begin >= 0:
       classAt = text.find('\nclass %s ' % cuteName, begin)
       end = text.find('\n};', classAt) + 3 if classAt >= 0 else -1
-    oldKeys = self.__take_key__.findall(text[begin:end]) if (
-        begin >= 0) else []
+    oldKeys = [
+        ''.join(re.findall(r'"([^"]*)"', found))
+        for found in self.__take_key__.findall(text[begin:end])
+    ] if begin >= 0 else []
     sigils = generator.getSigils()
     changed = [
         plan for plan in generator.getWritten()
@@ -346,6 +356,24 @@ class RetakeExpert(RitualExpert):
           done, cppPath, text, jsonPath, jsonText, [], newLists, changed,
           why='the take table would lose %s' % (
               sorted(set(oldKeys) - set(newKeys)),))
+    if begin < 0 and newKeys and not done.get('byHand'):
+      #  The class gets its Cute++ class now: the block goes in, and is
+      #  put in its own place below, as a shipped one is. Each shipped
+      #  constructor is written anew, so that it makes an object of the
+      #  Cute++ class, as the take ritual takes it to be. A file edited
+      #  by hand is left as it is: its constructors may be a hand's.
+      text = self._insertCuteClass(text, cppPath)
+      begin, end = self.findBlock(text, opening)
+      for plan in generator.getWritten():
+        if plan['kind'] != 'constructor' or (
+            plan['ritualName'] not in shipped):
+          continue
+        if self.isSameRitual(text, plan['ritualName'], plan['text'],
+                             cppPath):
+          continue
+        text = self.replaceRitual(
+            text, plan['ritualName'], plan['text'], cppPath)
+        changed.append(plan)
     if begin < 0 or end < 3:
       return self._appendRituals(
           done, cppPath, text, jsonPath, jsonText, [], newLists, changed,
@@ -373,6 +401,9 @@ class RetakeExpert(RitualExpert):
       at = text.find(opening)
       text = '%s%s\n\n%s' % (text[:at], newOwn, text[at:])
     added = [p for p in owned if p['ritualName'] not in shipped]
+    added.extend(
+        plan for plan in generator.getWritten()
+        if plan['kind'] == 'take' and plan['ritualName'] not in shipped)
     return self._appendRituals(
         done, cppPath, text, jsonPath, jsonText, newCtors,
         [*added, *newLists], changed,
@@ -404,6 +435,43 @@ class RetakeExpert(RitualExpert):
               and member.get('name') == own and access != 'public'):
           return True
     return False
+
+  def _insertCuteClass(self, text: str, cppPath: str) -> str:
+    """
+    Gives the text of a ritual file that ships no Cute++ class with the
+    block of the Cute++ class right above its first ritual, where
+    RitualGenerator writes it, and the lines pulling in what the block
+    names and the file does not pull in yet: Qt's 'std::strcmp', and the
+    header file of each class a function of it hands over, after the
+    file's last such line.
+
+    Raises
+    ------
+
+    ValueError
+      The file has no ritual, or no line pulling anything in.
+    """
+    generator = self.getGenerator()
+    cute = generator.getExpert(CuteClassExpert)
+    at = text.find('\nextern "C"')
+    if at < 0:
+      raise ValueError('%s has no ritual' % cppPath)
+    #  The paragraph of the first ritual begins after the empty line
+    #  above it, with its comment and any '#if' over it.
+    start = text.rfind('\n\n', 0, at) + 2
+    text = '%s%s\n\n%s' % (text[:start], cute.writeCuteClass(), text[start:])
+    pulled = self._findIncludes(text, [*cute.getOverridable()])
+    if '#include <cstring>' not in text:
+      pulled.append('#include <cstring>')
+    if not pulled:
+      return text
+    head = text[:text.find('\n\n')]
+    last = head.rfind('\n#include ')
+    if last < 0:
+      raise ValueError('no include line in %s' % cppPath)
+    last = head.find('\n', last + 1)
+    last = len(head) if last < 0 else last
+    return '%s\n%s%s' % (text[:last], '\n'.join(pulled), text[last:])
 
   def _appendRituals(self, done: Record, cppPath: str, text: str,
                      jsonPath: str, jsonText: str, newCtors: List[Record],

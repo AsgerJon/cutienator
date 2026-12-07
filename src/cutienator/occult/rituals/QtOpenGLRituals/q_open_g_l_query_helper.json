@@ -101,6 +101,7 @@
     "ritual_get_18QOpenGLQueryHelper12QueryCounter": ["address", "address"],
     "ritual_set_18QOpenGLQueryHelper12QueryCounter": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpenGLQueryHelper": ["address"]
   }
 }

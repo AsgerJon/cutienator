@@ -36,6 +36,7 @@
     ],
     "ritual_drop_QSSGRhiQuadRenderer__ssp_QSSGRhiBuffer": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGRhiQuadRenderer": ["address"]
   }
 }

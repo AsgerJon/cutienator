@@ -117,3 +117,29 @@ void ritual_list_drop_QHelpDBReader__FileItem(
     QList<QHelpDBReader::FileItem> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QHelpDBReader::FileItem, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QHelpDBReader_FileItem() {
+  return new QMetaType(QMetaType::fromType<QHelpDBReader::FileItem>());
+}
+
+//  the QMetaType of QList<QHelpDBReader::FileItem>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QHelpDBReader__FileItem() {
+  return new QMetaType(QMetaType::fromType<QList<QHelpDBReader::FileItem>>());
+}
+
+//  the QMetaSequence of QList<QHelpDBReader::FileItem>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QHelpDBReader__FileItem() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QHelpDBReader::FileItem>>());
+}

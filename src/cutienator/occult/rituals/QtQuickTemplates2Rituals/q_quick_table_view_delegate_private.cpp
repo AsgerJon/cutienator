@@ -943,3 +943,20 @@ void ritual_set_30QQuickTableViewDelegatePrivate11m_tableView(
 }
 
 #endif  // QT_CONFIG(quick_tableview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(quick_tableview)
+
+//  the QMetaType of QQuickTableViewDelegatePrivate, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQuickTableViewDelegatePrivate() {
+  return new QMetaType(QMetaType::fromType<QQuickTableViewDelegatePrivate>());
+}
+
+#endif  // QT_CONFIG(quick_tableview)

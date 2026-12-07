@@ -13,6 +13,9 @@
     ],
     "ritual_ZN9QtPrivate60QRegularExpressionMatchIteratorRangeBasedForIteratorSentinelC1ERKS0_": [
       "address", "address"
+    ],
+    "ritual_meta_type_QtPrivate_QRegularExpressionMatchIteratorRangeBasedForIteratorSentinel": [
+      "address"
     ]
   }
 }

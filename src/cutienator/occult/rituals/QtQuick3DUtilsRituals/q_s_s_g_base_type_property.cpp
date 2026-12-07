@@ -166,3 +166,29 @@ void ritual_list_drop_QSSGBaseTypeProperty(
     QList<QSSGBaseTypeProperty> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QSSGBaseTypeProperty, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSSGBaseTypeProperty() {
+  return new QMetaType(QMetaType::fromType<QSSGBaseTypeProperty>());
+}
+
+//  the QMetaType of QList<QSSGBaseTypeProperty>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QSSGBaseTypeProperty() {
+  return new QMetaType(QMetaType::fromType<QList<QSSGBaseTypeProperty>>());
+}
+
+//  the QMetaSequence of QList<QSSGBaseTypeProperty>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QSSGBaseTypeProperty() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QSSGBaseTypeProperty>>());
+}

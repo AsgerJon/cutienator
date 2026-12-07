@@ -28,6 +28,7 @@
     "ritual_get_14QSSGRenderFlag7m_value": ["unsigned int", "address"],
     "ritual_set_14QSSGRenderFlag7m_value": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QSSGRenderFlag": ["address"]
   }
 }

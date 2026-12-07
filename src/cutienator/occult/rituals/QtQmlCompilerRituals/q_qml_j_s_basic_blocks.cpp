@@ -2610,3 +2610,15 @@ QV4::Moth::ByteCodeHandler::Verdict ritual_own_ZN17QQmlJSBasicBlocks16startInstr
     QV4::Moth::Instr::Type type) {
   return self->QQmlJSBasicBlocks::startInstruction(type);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QQmlJSBasicBlocks, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlJSBasicBlocks() {
+  return new QMetaType(QMetaType::fromType<QQmlJSBasicBlocks>());
+}

@@ -50,6 +50,9 @@
     "ritual_get_15QSGGeometryNode9m_opacity": ["double", "address"],
     "ritual_set_15QSGGeometryNode9m_opacity": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_meta_type_QSGGeometryNode": ["address"],
+    "ritual_map_meta_type_QHash_int_QSGGeometryNode_ptr": ["address"],
+    "ritual_map_meta_association_QHash_int_QSGGeometryNode_ptr": ["address"]
   }
 }

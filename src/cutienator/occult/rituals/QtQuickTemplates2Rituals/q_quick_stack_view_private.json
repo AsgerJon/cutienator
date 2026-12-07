@@ -116,6 +116,7 @@
     "ritual_get_22QQuickStackViewPrivate8removing": ["address", "address"],
     "ritual_set_22QQuickStackViewPrivate8removing": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickStackViewPrivate": ["address"]
   }
 }

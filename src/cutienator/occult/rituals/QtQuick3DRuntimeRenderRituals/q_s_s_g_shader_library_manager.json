@@ -66,6 +66,7 @@
     ],
     "ritual_set_24QSSGShaderLibraryManager27m_preGeneratedShaderEntries": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGShaderLibraryManager": ["address"]
   }
 }

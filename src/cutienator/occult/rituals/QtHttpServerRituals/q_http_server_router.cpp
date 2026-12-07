@@ -167,3 +167,13 @@ QHttpServerRouterRule *ritual_cute_http_router_add_rule(
     return nullptr;
   return rules[static_cast<std::size_t>(count)](self, rule, types);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  the QMetaType of QHttpServerRouter, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QHttpServerRouter() {
+  return new QMetaType(QMetaType::fromType<QHttpServerRouter>());
+}

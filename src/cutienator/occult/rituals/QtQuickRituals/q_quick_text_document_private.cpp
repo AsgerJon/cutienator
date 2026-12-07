@@ -19,6 +19,7 @@
 #include <QtQuick/private/qquickpixmap_p.h>
 #include <QtCore/qfile.h>
 #include <QtCore/qpointer.h>
+#include <cstring>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -142,6 +143,41 @@ inline void QQuickTextDocumentPrivate::setStatus(QQuickTextDocument::Status s, c
 }
 //  -----------------------------------------------------------------------
 
+//  A QQuickTextDocumentPrivate that Python can take functions over in. Every QQuickTextDocumentPrivate
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQQuickTextDocumentPrivateCall0)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+class CuteQQuickTextDocumentPrivate : public QQuickTextDocumentPrivate {
+public:
+  using QQuickTextDocumentPrivate::QQuickTextDocumentPrivate;
+  void *taken[1] = {};
+
+  bool take(const char *key, void *call) {
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[0] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+    return false;
+  }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQQuickTextDocumentPrivateCall0 cuteCall = reinterpret_cast<CuteQQuickTextDocumentPrivateCall0>(taken[0]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+};
+
 //  QQuickTextDocument *QQuickTextDocumentPrivate::q_func()
 extern "C" Q_DECL_EXPORT
 QQuickTextDocument *ritual_ZN25QQuickTextDocumentPrivate6q_funcEv(
@@ -212,7 +248,7 @@ void ritual_ZN25QQuickTextDocumentPrivate9setStatusEN18QQuickTextDocument6Status
 //  QQuickTextDocumentPrivate::QQuickTextDocumentPrivate()
 extern "C" Q_DECL_EXPORT
 QQuickTextDocumentPrivate *ritual_ZN25QQuickTextDocumentPrivateC1Ev() {
-  return new QQuickTextDocumentPrivate();
+  return new CuteQQuickTextDocumentPrivate();
 }
 
 //  reads the data member QQuickTextEdit * QQuickTextDocumentPrivate::editor
@@ -318,4 +354,27 @@ void ritual_set_25QQuickTextDocumentPrivate8encoding(
     QQuickTextDocumentPrivate *self,
     const long long *value) {
   self->encoding = value ? std::optional<QStringConverter::Encoding>(static_cast<QStringConverter::Encoding>(*value)) : std::optional<QStringConverter::Encoding>();
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  a Python function taken by a CuteQQuickTextDocumentPrivate, for the
+//      function named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QQuickTextDocumentPrivate(
+    QQuickTextDocumentPrivate *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQQuickTextDocumentPrivate *>(self)->take(key, call);
+}
+
+//  the QMetaType of QQuickTextDocumentPrivate, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQuickTextDocumentPrivate() {
+  return new QMetaType(QMetaType::fromType<QQuickTextDocumentPrivate>());
 }

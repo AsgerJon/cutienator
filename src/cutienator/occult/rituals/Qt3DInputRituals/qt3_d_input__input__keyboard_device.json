@@ -71,6 +71,7 @@
     ],
     "ritual_set_9Qt3DInput5Input14KeyboardDevice11m_keyStates": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DInput_Input_KeyboardDevice": ["address"]
   }
 }

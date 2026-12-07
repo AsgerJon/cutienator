@@ -51,6 +51,7 @@
     ],
     "ritual_set_23QScxmlExecutableContent10InvokeInfo11autoforward": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QScxmlExecutableContent_InvokeInfo": ["address"]
   }
 }

@@ -23,6 +23,7 @@
     ],
     "ritual_set_28QGraphicsAnchorLayoutPrivate10GraphParts19nonTrunkConstraints": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QGraphicsAnchorLayoutPrivate_GraphParts": ["address"]
   }
 }

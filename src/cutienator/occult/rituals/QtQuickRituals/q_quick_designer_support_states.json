@@ -25,6 +25,7 @@
     ],
     "ritual_ZN27QQuickDesignerSupportStatesD1Ev": ["nothing", "address"],
     "ritual_ZN27QQuickDesignerSupportStatesC1Ev": ["address"],
-    "ritual_ZN27QQuickDesignerSupportStatesC1ERKS_": ["address", "address"]
+    "ritual_ZN27QQuickDesignerSupportStatesC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QQuickDesignerSupportStates": ["address"]
   }
 }

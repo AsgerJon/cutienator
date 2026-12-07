@@ -10,6 +10,7 @@
     ],
     "ritual_ZN10StarMarker7polygonEdddd": [
       "address", "double", "double", "double", "double"
-    ]
+    ],
+    "ritual_meta_type_StarMarker": ["address"]
   }
 }

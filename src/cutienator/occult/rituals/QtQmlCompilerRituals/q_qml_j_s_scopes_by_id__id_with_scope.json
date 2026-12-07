@@ -13,6 +13,7 @@
     "ritual_get_16QQmlJSScopesById11IdWithScope2id": ["text", "address"],
     "ritual_set_16QQmlJSScopesById11IdWithScope2id": [
       "nothing", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_QQmlJSScopesById_IdWithScope": ["address"]
   }
 }

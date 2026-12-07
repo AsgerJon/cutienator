@@ -19,6 +19,7 @@
     ],
     "ritual_ZN12QQmlNotifierC1ERKS_": ["address", "address"],
     "ritual_get_12QQmlNotifier9endpoints": ["address", "address"],
-    "ritual_set_12QQmlNotifier9endpoints": ["nothing", "address", "address"]
+    "ritual_set_12QQmlNotifier9endpoints": ["nothing", "address", "address"],
+    "ritual_meta_type_QQmlNotifier": ["address"]
   }
 }

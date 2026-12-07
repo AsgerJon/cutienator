@@ -66,6 +66,7 @@
       "nothing", "address", "address"
     ],
     "ritual_get_11QIconLoader10m_iconName": ["text", "address"],
-    "ritual_set_11QIconLoader10m_iconName": ["nothing", "address", "text"]
+    "ritual_set_11QIconLoader10m_iconName": ["nothing", "address", "text"],
+    "ritual_meta_type_QIconLoader": ["address"]
   }
 }

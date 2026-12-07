@@ -35,6 +35,7 @@
     "ritual_get_19QWidgetPaintContext7painter": ["address", "address"],
     "ritual_set_19QWidgetPaintContext7painter": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QWidgetPaintContext": ["address"]
   }
 }

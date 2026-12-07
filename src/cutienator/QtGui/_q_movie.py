@@ -20,11 +20,11 @@ from ..QtCore import QList, QObject
 from . import QImageReader
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from ..QtCore import QByteArray, QIODevice, QMetaObject, QRect, QSize
-  from . import QColor, QImage, QPixmap
   from ..QtCore import QBindable
+  from . import QColor, QImage, QPixmap
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -160,8 +160,9 @@ class QMovie(QObject):
     """
     #  QString QMovie::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QMovie2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtGui', 'ritual_ZN6QMovie2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def supportedFormats() -> QList[QByteArray]:
@@ -178,7 +179,8 @@ class QMovie(QObject):
     """
     #  QList<QByteArray> QMovie::supportedFormats()
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QMovie16supportedFormatsEv')
+        'QtGui', 'ritual_ZN6QMovie16supportedFormatsEv',
+    )
     from ..QtCore import QByteArray
     return QList[QByteArray]._cuteOwning(address)
 
@@ -672,7 +674,8 @@ class QMovie(QObject):
     self._noteCreation(QMovie, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN6QMovieC1EP9QIODeviceRK10QByteArrayP7QObject',
         self._addressOf(device), self._valueOf(format),
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload()
   @overload(QObject)
@@ -694,7 +697,8 @@ class QMovie(QObject):
     #  QMovie::QMovie(QObject *parent)
     self._noteCreation(QMovie, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN6QMovieC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(str)
   @overload(str, QByteArray)
@@ -734,7 +738,8 @@ class QMovie(QObject):
       format = QByteArray()
     self._noteCreation(QMovie, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN6QMovieC1ERK7QStringRK10QByteArrayP7QObject',
-        fileName, self._valueOf(format), self._addressOf(parent, 'QObject')))
+        fileName, self._valueOf(format), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

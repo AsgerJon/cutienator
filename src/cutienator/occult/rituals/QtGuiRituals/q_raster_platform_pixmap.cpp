@@ -25,28 +25,30 @@ struct OwnQRasterPlatformPixmap : QRasterPlatformPixmap {
 //  function handed over for it, and runs Qt's own without one.
 typedef void * (*CuteQRasterPlatformPixmapCall0)(const void *, int *);
 typedef void (*CuteQRasterPlatformPixmapCall1)(const void *, int, int, int *);
-typedef void (*CuteQRasterPlatformPixmapCall2)(const void *, const QImage *, int, int *);
-typedef void (*CuteQRasterPlatformPixmapCall3)(const void *, QImage *, int, int *);
-typedef void (*CuteQRasterPlatformPixmapCall4)(const void *, QImageReader *, int, int *);
-typedef void (*CuteQRasterPlatformPixmapCall5)(const void *, const QPlatformPixmap *, const QRect *, int *);
-typedef bool (*CuteQRasterPlatformPixmapCall6)(const void *, int, int, const QRect *, int *);
-typedef void (*CuteQRasterPlatformPixmapCall7)(const void *, const QColor *, int *);
-typedef bool (*CuteQRasterPlatformPixmapCall8)(const void *, int *);
-typedef const QImage * (*CuteQRasterPlatformPixmapCall9)(const void *, int *);
-typedef const QImage * (*CuteQRasterPlatformPixmapCall10)(const void *, const QRect *, int *);
-typedef void * (*CuteQRasterPlatformPixmapCall11)(const void *, int *);
+typedef bool (*CuteQRasterPlatformPixmapCall2)(const void *, const uchar *, uint, const char *, int, int *);
+typedef void (*CuteQRasterPlatformPixmapCall3)(const void *, const QImage *, int, int *);
+typedef void (*CuteQRasterPlatformPixmapCall4)(const void *, QImage *, int, int *);
+typedef void (*CuteQRasterPlatformPixmapCall5)(const void *, QImageReader *, int, int *);
+typedef void (*CuteQRasterPlatformPixmapCall6)(const void *, const QPlatformPixmap *, const QRect *, int *);
+typedef bool (*CuteQRasterPlatformPixmapCall7)(const void *, int, int, const QRect *, int *);
+typedef void (*CuteQRasterPlatformPixmapCall8)(const void *, const QColor *, int *);
+typedef bool (*CuteQRasterPlatformPixmapCall9)(const void *, int *);
+typedef const QImage * (*CuteQRasterPlatformPixmapCall10)(const void *, int *);
+typedef const QImage * (*CuteQRasterPlatformPixmapCall11)(const void *, const QRect *, int *);
 typedef void * (*CuteQRasterPlatformPixmapCall12)(const void *, int *);
-typedef qreal (*CuteQRasterPlatformPixmapCall13)(const void *, int *);
-typedef void (*CuteQRasterPlatformPixmapCall14)(const void *, qreal, int *);
-typedef int (*CuteQRasterPlatformPixmapCall15)(const void *, int, int *);
-typedef const QBitmap * (*CuteQRasterPlatformPixmapCall16)(const void *, int *);
-typedef void (*CuteQRasterPlatformPixmapCall17)(const void *, const QBitmap *, int *);
-typedef const QPixmap * (*CuteQRasterPlatformPixmapCall18)(const void *, const QTransform *, int, int *);
+typedef void * (*CuteQRasterPlatformPixmapCall13)(const void *, int *);
+typedef qreal (*CuteQRasterPlatformPixmapCall14)(const void *, int *);
+typedef void (*CuteQRasterPlatformPixmapCall15)(const void *, qreal, int *);
+typedef int (*CuteQRasterPlatformPixmapCall16)(const void *, int, int *);
+typedef bool (*CuteQRasterPlatformPixmapCall17)(const void *, const QString *, const char *, int, int *);
+typedef const QBitmap * (*CuteQRasterPlatformPixmapCall18)(const void *, int *);
+typedef void (*CuteQRasterPlatformPixmapCall19)(const void *, const QBitmap *, int *);
+typedef const QPixmap * (*CuteQRasterPlatformPixmapCall20)(const void *, const QTransform *, int, int *);
 class CuteQRasterPlatformPixmap : public QRasterPlatformPixmap {
 public:
   using QRasterPlatformPixmap::QRasterPlatformPixmap;
   CuteQRasterPlatformPixmap(const QRasterPlatformPixmap & other) : QRasterPlatformPixmap(other) {}
-  void *taken[19] = {};
+  void *taken[21] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK15QPlatformPixmap30createCompatiblePlatformPixmapEv")) {
@@ -57,72 +59,80 @@ public:
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN15QPlatformPixmap9fromImageERK6QImage6QFlagsIN2Qt19ImageConversionFlagEE")) {
+    if (!std::strcmp(key, "_ZN15QPlatformPixmap8fromDataEPKhjPKc6QFlagsIN2Qt19ImageConversionFlagEE")) {
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN15QPlatformPixmap16fromImageInPlaceER6QImage6QFlagsIN2Qt19ImageConversionFlagEE")) {
+    if (!std::strcmp(key, "_ZN15QPlatformPixmap9fromImageERK6QImage6QFlagsIN2Qt19ImageConversionFlagEE")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN15QPlatformPixmap15fromImageReaderEP12QImageReader6QFlagsIN2Qt19ImageConversionFlagEE")) {
+    if (!std::strcmp(key, "_ZN15QPlatformPixmap16fromImageInPlaceER6QImage6QFlagsIN2Qt19ImageConversionFlagEE")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN15QPlatformPixmap4copyEPKS_RK5QRect")) {
+    if (!std::strcmp(key, "_ZN15QPlatformPixmap15fromImageReaderEP12QImageReader6QFlagsIN2Qt19ImageConversionFlagEE")) {
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN15QPlatformPixmap6scrollEiiRK5QRect")) {
+    if (!std::strcmp(key, "_ZN15QPlatformPixmap4copyEPKS_RK5QRect")) {
       taken[6] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN15QPlatformPixmap4fillERK6QColor")) {
+    if (!std::strcmp(key, "_ZN15QPlatformPixmap6scrollEiiRK5QRect")) {
       taken[7] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK15QPlatformPixmap15hasAlphaChannelEv")) {
+    if (!std::strcmp(key, "_ZN15QPlatformPixmap4fillERK6QColor")) {
       taken[8] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK15QPlatformPixmap7toImageEv")) {
+    if (!std::strcmp(key, "_ZNK15QPlatformPixmap15hasAlphaChannelEv")) {
       taken[9] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK15QPlatformPixmap7toImageERK5QRect")) {
+    if (!std::strcmp(key, "_ZNK15QPlatformPixmap7toImageEv")) {
       taken[10] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK15QPlatformPixmap11paintEngineEv")) {
+    if (!std::strcmp(key, "_ZNK15QPlatformPixmap7toImageERK5QRect")) {
       taken[11] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN15QPlatformPixmap6bufferEv")) {
+    if (!std::strcmp(key, "_ZNK15QPlatformPixmap11paintEngineEv")) {
       taken[12] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK15QPlatformPixmap16devicePixelRatioEv")) {
+    if (!std::strcmp(key, "_ZN15QPlatformPixmap6bufferEv")) {
       taken[13] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN15QPlatformPixmap19setDevicePixelRatioEd")) {
+    if (!std::strcmp(key, "_ZNK15QPlatformPixmap16devicePixelRatioEv")) {
       taken[14] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK15QPlatformPixmap6metricEN12QPaintDevice17PaintDeviceMetricE")) {
+    if (!std::strcmp(key, "_ZN15QPlatformPixmap19setDevicePixelRatioEd")) {
       taken[15] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK15QPlatformPixmap4maskEv")) {
+    if (!std::strcmp(key, "_ZNK15QPlatformPixmap6metricEN12QPaintDevice17PaintDeviceMetricE")) {
       taken[16] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN15QPlatformPixmap7setMaskERK7QBitmap")) {
+    if (!std::strcmp(key, "_ZN15QPlatformPixmap8fromFileERK7QStringPKc6QFlagsIN2Qt19ImageConversionFlagEE")) {
       taken[17] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK15QPlatformPixmap11transformedERK10QTransformN2Qt18TransformationModeE")) {
+    if (!std::strcmp(key, "_ZNK15QPlatformPixmap4maskEv")) {
       taken[18] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN15QPlatformPixmap7setMaskERK7QBitmap")) {
+      taken[19] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK15QPlatformPixmap11transformedERK10QTransformN2Qt18TransformationModeE")) {
+      taken[20] = call;
       return true;
     }
     return false;
@@ -132,10 +142,10 @@ public:
   //      *QRasterPlatformPixmap::createCompatiblePlatformPixmap() const
   QPlatformPixmap *createCompatiblePlatformPixmap() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQRasterPlatformPixmapCall0 call = reinterpret_cast<CuteQRasterPlatformPixmapCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPlatformPixmap *>(given);
+      int cuteHandled = 0;
+      CuteQRasterPlatformPixmapCall0 cuteCall = reinterpret_cast<CuteQRasterPlatformPixmapCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlatformPixmap *>(cuteGiven);
     }
     return QRasterPlatformPixmap::createCompatiblePlatformPixmap();
   }
@@ -143,12 +153,28 @@ public:
   //  void QRasterPlatformPixmap::resize(int width, int height)
   void resize(int width, int height) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQRasterPlatformPixmapCall1 call = reinterpret_cast<CuteQRasterPlatformPixmapCall1>(taken[1]);
-      call(this, width, height, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQRasterPlatformPixmapCall1 cuteCall = reinterpret_cast<CuteQRasterPlatformPixmapCall1>(taken[1]);
+      cuteCall(this, width, height, &cuteHandled);
+      if (cuteHandled) return;
     }
     QRasterPlatformPixmap::resize(width, height);
+  }
+
+  //  bool QRasterPlatformPixmap::fromData(const uchar *buffer, uint len,
+  //      const char *format, Qt::ImageConversionFlags flags)
+  bool fromData(
+      const uchar *buffer,
+      uint len,
+      const char *format,
+      Qt::ImageConversionFlags flags) override {
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQRasterPlatformPixmapCall2 cuteCall = reinterpret_cast<CuteQRasterPlatformPixmapCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, buffer, len, format, static_cast<int>(flags.toInt()), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QRasterPlatformPixmap::fromData(buffer, len, format, flags);
   }
 
   //  void QRasterPlatformPixmap::fromImage(const QImage &image,
@@ -156,11 +182,11 @@ public:
   void fromImage(
       const QImage &image,
       Qt::ImageConversionFlags flags) override {
-    if (taken[2]) {
-      int handled = 0;
-      CuteQRasterPlatformPixmapCall2 call = reinterpret_cast<CuteQRasterPlatformPixmapCall2>(taken[2]);
-      call(this, &image, static_cast<int>(flags.toInt()), &handled);
-      if (handled) return;
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQRasterPlatformPixmapCall3 cuteCall = reinterpret_cast<CuteQRasterPlatformPixmapCall3>(taken[3]);
+      cuteCall(this, &image, static_cast<int>(flags.toInt()), &cuteHandled);
+      if (cuteHandled) return;
     }
     QRasterPlatformPixmap::fromImage(image, flags);
   }
@@ -170,11 +196,11 @@ public:
   void fromImageInPlace(
       QImage &image,
       Qt::ImageConversionFlags flags) override {
-    if (taken[3]) {
-      int handled = 0;
-      CuteQRasterPlatformPixmapCall3 call = reinterpret_cast<CuteQRasterPlatformPixmapCall3>(taken[3]);
-      call(this, &image, static_cast<int>(flags.toInt()), &handled);
-      if (handled) return;
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQRasterPlatformPixmapCall4 cuteCall = reinterpret_cast<CuteQRasterPlatformPixmapCall4>(taken[4]);
+      cuteCall(this, &image, static_cast<int>(flags.toInt()), &cuteHandled);
+      if (cuteHandled) return;
     }
     QRasterPlatformPixmap::fromImageInPlace(image, flags);
   }
@@ -184,11 +210,11 @@ public:
   void fromImageReader(
       QImageReader *imageReader,
       Qt::ImageConversionFlags flags) override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQRasterPlatformPixmapCall4 call = reinterpret_cast<CuteQRasterPlatformPixmapCall4>(taken[4]);
-      call(this, imageReader, static_cast<int>(flags.toInt()), &handled);
-      if (handled) return;
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQRasterPlatformPixmapCall5 cuteCall = reinterpret_cast<CuteQRasterPlatformPixmapCall5>(taken[5]);
+      cuteCall(this, imageReader, static_cast<int>(flags.toInt()), &cuteHandled);
+      if (cuteHandled) return;
     }
     QRasterPlatformPixmap::fromImageReader(imageReader, flags);
   }
@@ -196,110 +222,110 @@ public:
   //  void QRasterPlatformPixmap::copy(const QPlatformPixmap *data, const
   //      QRect &rect)
   void copy(const QPlatformPixmap *data, const QRect &rect) override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQRasterPlatformPixmapCall5 call = reinterpret_cast<CuteQRasterPlatformPixmapCall5>(taken[5]);
-      call(this, data, &rect, &handled);
-      if (handled) return;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQRasterPlatformPixmapCall6 cuteCall = reinterpret_cast<CuteQRasterPlatformPixmapCall6>(taken[6]);
+      cuteCall(this, data, &rect, &cuteHandled);
+      if (cuteHandled) return;
     }
     QRasterPlatformPixmap::copy(data, rect);
   }
 
   //  bool QRasterPlatformPixmap::scroll(int dx, int dy, const QRect &rect)
   bool scroll(int dx, int dy, const QRect &rect) override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQRasterPlatformPixmapCall6 call = reinterpret_cast<CuteQRasterPlatformPixmapCall6>(taken[6]);
-      bool given = call(this, dx, dy, &rect, &handled);
-      if (handled) return given;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQRasterPlatformPixmapCall7 cuteCall = reinterpret_cast<CuteQRasterPlatformPixmapCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, dx, dy, &rect, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QRasterPlatformPixmap::scroll(dx, dy, rect);
   }
 
   //  void QRasterPlatformPixmap::fill(const QColor &color)
   void fill(const QColor &color) override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQRasterPlatformPixmapCall7 call = reinterpret_cast<CuteQRasterPlatformPixmapCall7>(taken[7]);
-      call(this, &color, &handled);
-      if (handled) return;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQRasterPlatformPixmapCall8 cuteCall = reinterpret_cast<CuteQRasterPlatformPixmapCall8>(taken[8]);
+      cuteCall(this, &color, &cuteHandled);
+      if (cuteHandled) return;
     }
     QRasterPlatformPixmap::fill(color);
   }
 
   //  bool QRasterPlatformPixmap::hasAlphaChannel() const
   bool hasAlphaChannel() const override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQRasterPlatformPixmapCall8 call = reinterpret_cast<CuteQRasterPlatformPixmapCall8>(taken[8]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQRasterPlatformPixmapCall9 cuteCall = reinterpret_cast<CuteQRasterPlatformPixmapCall9>(taken[9]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QRasterPlatformPixmap::hasAlphaChannel();
   }
 
   //  QImage QRasterPlatformPixmap::toImage() const
   QImage toImage() const override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQRasterPlatformPixmapCall9 call = reinterpret_cast<CuteQRasterPlatformPixmapCall9>(taken[9]);
-      const QImage * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQRasterPlatformPixmapCall10 cuteCall = reinterpret_cast<CuteQRasterPlatformPixmapCall10>(taken[10]);
+      const QImage * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QRasterPlatformPixmap::toImage();
   }
 
   //  QImage QRasterPlatformPixmap::toImage(const QRect &rect) const
   QImage toImage(const QRect &rect) const override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQRasterPlatformPixmapCall10 call = reinterpret_cast<CuteQRasterPlatformPixmapCall10>(taken[10]);
-      const QImage * given = call(this, &rect, &handled);
-      if (handled && given) return *given;
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQRasterPlatformPixmapCall11 cuteCall = reinterpret_cast<CuteQRasterPlatformPixmapCall11>(taken[11]);
+      const QImage * cuteGiven = cuteCall(this, &rect, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QRasterPlatformPixmap::toImage(rect);
   }
 
   //  QPaintEngine *QRasterPlatformPixmap::paintEngine() const
   QPaintEngine *paintEngine() const override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteQRasterPlatformPixmapCall11 call = reinterpret_cast<CuteQRasterPlatformPixmapCall11>(taken[11]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPaintEngine *>(given);
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQRasterPlatformPixmapCall12 cuteCall = reinterpret_cast<CuteQRasterPlatformPixmapCall12>(taken[12]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPaintEngine *>(cuteGiven);
     }
     return QRasterPlatformPixmap::paintEngine();
   }
 
   //  QImage *QRasterPlatformPixmap::buffer()
   QImage *buffer() override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQRasterPlatformPixmapCall12 call = reinterpret_cast<CuteQRasterPlatformPixmapCall12>(taken[12]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QImage *>(given);
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQRasterPlatformPixmapCall13 cuteCall = reinterpret_cast<CuteQRasterPlatformPixmapCall13>(taken[13]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QImage *>(cuteGiven);
     }
     return QRasterPlatformPixmap::buffer();
   }
 
   //  qreal QRasterPlatformPixmap::devicePixelRatio() const
   qreal devicePixelRatio() const override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteQRasterPlatformPixmapCall13 call = reinterpret_cast<CuteQRasterPlatformPixmapCall13>(taken[13]);
-      qreal given = call(this, &handled);
-      if (handled) return given;
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQRasterPlatformPixmapCall14 cuteCall = reinterpret_cast<CuteQRasterPlatformPixmapCall14>(taken[14]);
+      qreal cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QRasterPlatformPixmap::devicePixelRatio();
   }
 
   //  void QRasterPlatformPixmap::setDevicePixelRatio(qreal scaleFactor)
   void setDevicePixelRatio(qreal scaleFactor) override {
-    if (taken[14]) {
-      int handled = 0;
-      CuteQRasterPlatformPixmapCall14 call = reinterpret_cast<CuteQRasterPlatformPixmapCall14>(taken[14]);
-      call(this, scaleFactor, &handled);
-      if (handled) return;
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteQRasterPlatformPixmapCall15 cuteCall = reinterpret_cast<CuteQRasterPlatformPixmapCall15>(taken[15]);
+      cuteCall(this, scaleFactor, &cuteHandled);
+      if (cuteHandled) return;
     }
     QRasterPlatformPixmap::setDevicePixelRatio(scaleFactor);
   }
@@ -307,33 +333,48 @@ public:
   //  int QRasterPlatformPixmap::metric(QPaintDevice::PaintDeviceMetric
   //      metric) const
   int metric(QPaintDevice::PaintDeviceMetric metric) const override {
-    if (taken[15]) {
-      int handled = 0;
-      CuteQRasterPlatformPixmapCall15 call = reinterpret_cast<CuteQRasterPlatformPixmapCall15>(taken[15]);
-      int given = call(this, static_cast<int>(metric), &handled);
-      if (handled) return given;
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQRasterPlatformPixmapCall16 cuteCall = reinterpret_cast<CuteQRasterPlatformPixmapCall16>(taken[16]);
+      int cuteGiven = cuteCall(this, static_cast<int>(metric), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QRasterPlatformPixmap::metric(metric);
   }
 
+  //  bool QPlatformPixmap::fromFile(const QString &filename, const char
+  //      *format, Qt::ImageConversionFlags flags)
+  bool fromFile(
+      const QString &filename,
+      const char *format,
+      Qt::ImageConversionFlags flags) override {
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteQRasterPlatformPixmapCall17 cuteCall = reinterpret_cast<CuteQRasterPlatformPixmapCall17>(taken[17]);
+      bool cuteGiven = cuteCall(this, &filename, format, static_cast<int>(flags.toInt()), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QPlatformPixmap::fromFile(filename, format, flags);
+  }
+
   //  QBitmap QPlatformPixmap::mask() const
   QBitmap mask() const override {
-    if (taken[16]) {
-      int handled = 0;
-      CuteQRasterPlatformPixmapCall16 call = reinterpret_cast<CuteQRasterPlatformPixmapCall16>(taken[16]);
-      const QBitmap * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteQRasterPlatformPixmapCall18 cuteCall = reinterpret_cast<CuteQRasterPlatformPixmapCall18>(taken[18]);
+      const QBitmap * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QPlatformPixmap::mask();
   }
 
   //  void QPlatformPixmap::setMask(const QBitmap &mask)
   void setMask(const QBitmap &mask) override {
-    if (taken[17]) {
-      int handled = 0;
-      CuteQRasterPlatformPixmapCall17 call = reinterpret_cast<CuteQRasterPlatformPixmapCall17>(taken[17]);
-      call(this, &mask, &handled);
-      if (handled) return;
+    if (taken[19]) {
+      int cuteHandled = 0;
+      CuteQRasterPlatformPixmapCall19 cuteCall = reinterpret_cast<CuteQRasterPlatformPixmapCall19>(taken[19]);
+      cuteCall(this, &mask, &cuteHandled);
+      if (cuteHandled) return;
     }
     QPlatformPixmap::setMask(mask);
   }
@@ -343,11 +384,11 @@ public:
   QPixmap transformed(
       const QTransform &matrix,
       Qt::TransformationMode mode) const override {
-    if (taken[18]) {
-      int handled = 0;
-      CuteQRasterPlatformPixmapCall18 call = reinterpret_cast<CuteQRasterPlatformPixmapCall18>(taken[18]);
-      const QPixmap * given = call(this, &matrix, static_cast<int>(mode), &handled);
-      if (handled && given) return *given;
+    if (taken[20]) {
+      int cuteHandled = 0;
+      CuteQRasterPlatformPixmapCall20 cuteCall = reinterpret_cast<CuteQRasterPlatformPixmapCall20>(taken[20]);
+      const QPixmap * cuteGiven = cuteCall(this, &matrix, static_cast<int>(mode), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QPlatformPixmap::transformed(matrix, mode);
   }
@@ -720,4 +761,32 @@ void ritual_own_ZN21QRasterPlatformPixmap16fromImageInPlaceER6QImage6QFlagsIN2Qt
   self->QRasterPlatformPixmap::fromImageInPlace(
       *image,
       QFlags<Qt::ImageConversionFlag>::fromInt(flags));
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  bool QRasterPlatformPixmap::fromData(const uchar *buffer, uint len, const
+//      char *format, Qt::ImageConversionFlags flags)
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZN21QRasterPlatformPixmap8fromDataEPKhjPKc6QFlagsIN2Qt19ImageConversionFlagEE(
+    QRasterPlatformPixmap *self,
+    const uchar *buffer,
+    uint len,
+    const char *format,
+    int flags) {
+  return self->QRasterPlatformPixmap::fromData(
+      buffer,
+      len,
+      format,
+      QFlags<Qt::ImageConversionFlag>::fromInt(flags));
+}
+
+//  the QMetaType of QRasterPlatformPixmap, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QRasterPlatformPixmap() {
+  return new QMetaType(QMetaType::fromType<QRasterPlatformPixmap>());
 }

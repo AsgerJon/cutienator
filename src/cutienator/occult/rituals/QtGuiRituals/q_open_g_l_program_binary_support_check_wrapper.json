@@ -8,6 +8,7 @@
     "ritual_ZN39QOpenGLProgramBinarySupportCheckWrapper3getEP14QOpenGLContext": [
       "address", "address", "address"
     ],
-    "ritual_ZN39QOpenGLProgramBinarySupportCheckWrapperC1Ev": ["address"]
+    "ritual_ZN39QOpenGLProgramBinarySupportCheckWrapperC1Ev": ["address"],
+    "ritual_meta_type_QOpenGLProgramBinarySupportCheckWrapper": ["address"]
   }
 }

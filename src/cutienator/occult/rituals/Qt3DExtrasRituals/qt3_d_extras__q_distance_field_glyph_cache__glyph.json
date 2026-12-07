@@ -44,6 +44,13 @@
     ],
     "ritual_list_drop_Qt3DExtras__QDistanceFieldGlyphCache__Glyph": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_Qt3DExtras_QDistanceFieldGlyphCache_Glyph": ["address"],
+    "ritual_list_meta_type_Qt3DExtras__QDistanceFieldGlyphCache__Glyph": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_Qt3DExtras__QDistanceFieldGlyphCache__Glyph": [
+      "address"
     ]
   }
 }

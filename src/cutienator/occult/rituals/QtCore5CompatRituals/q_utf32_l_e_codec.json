@@ -12,6 +12,7 @@
     "ritual_take_QUtf32LECodec": ["bool", "address", "chars", "address"],
     "ritual_own_ZNK13QUtf32LECodec4nameEv": ["address", "address"],
     "ritual_own_ZNK13QUtf32LECodec7mibEnumEv": ["int", "address"],
-    "ritual_own_ZNK13QUtf32LECodec7aliasesEv": ["address", "address"]
+    "ritual_own_ZNK13QUtf32LECodec7aliasesEv": ["address", "address"],
+    "ritual_meta_type_QUtf32LECodec": ["address"]
   }
 }

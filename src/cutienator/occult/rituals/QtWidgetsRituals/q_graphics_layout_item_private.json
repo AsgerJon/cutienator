@@ -98,6 +98,7 @@
     ],
     "ritual_set_26QGraphicsLayoutItemPrivate12graphicsItem": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QGraphicsLayoutItemPrivate": ["address"]
   }
 }

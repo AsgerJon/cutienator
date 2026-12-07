@@ -49,6 +49,9 @@
     ],
     "ritual_ZN16QSGBatchRenderer8Renderer21StencilClipCommonDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QSGBatchRenderer_Renderer_StencilClipCommonData": [
+      "address"
     ]
   }
 }

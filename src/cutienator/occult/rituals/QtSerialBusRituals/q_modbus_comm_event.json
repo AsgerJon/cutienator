@@ -24,6 +24,7 @@
     ],
     "ritual_set_16QModbusCommEvent11m_eventByte": [
       "nothing", "address", "unsigned char"
-    ]
+    ],
+    "ritual_meta_type_QModbusCommEvent": ["address"]
   }
 }

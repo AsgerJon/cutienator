@@ -230,6 +230,9 @@
     ],
     "ritual_drop_QSGDefaultRenderContext__qsp_QSGDepthStencilBuffer": [
       "nothing", "address"
+    ],
+    "ritual_own_ZN23QSGDefaultRenderContext14beginNextFrameEP11QSGRendererRK15QSGRenderTargetPFvPvES7_S5_": [
+      "nothing", "address", "address", "address", "address", "address", "address"
     ]
   }
 }

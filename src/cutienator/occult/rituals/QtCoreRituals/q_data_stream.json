@@ -132,6 +132,8 @@
     ],
     "ritual_set_11QDataStream16transactionDepth": [
       "nothing", "address", "unsigned short"
-    ]
+    ],
+    "ritual_meta_type_QDataStream": ["address"],
+    "ritual_method_list_QDataStream": ["address"]
   }
 }

@@ -28,6 +28,7 @@
     "ritual_set_20QCRhiColorGlyphCache9GlyphData3ref": [
       "nothing", "address", "unsigned int"
     ],
-    "ritual_ZN20QCRhiColorGlyphCache9GlyphDataD1Ev": ["nothing", "address"]
+    "ritual_ZN20QCRhiColorGlyphCache9GlyphDataD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QCRhiColorGlyphCache_GlyphData": ["address"]
   }
 }

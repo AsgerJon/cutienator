@@ -42,6 +42,10 @@
     ],
     "ritual_set_26QSGAbstractRendererPrivate17m_invertFrontFace": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_take_QSGAbstractRendererPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QSGAbstractRendererPrivate": ["address"]
   }
 }

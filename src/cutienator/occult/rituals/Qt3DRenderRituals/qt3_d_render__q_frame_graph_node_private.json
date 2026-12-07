@@ -35,6 +35,7 @@
     ],
     "ritual_drop_Qt3DRender_QFrameGraphNodePrivate__QList_Qt3DRender_QFrameGraphNode": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_QFrameGraphNodePrivate": ["address"]
   }
 }

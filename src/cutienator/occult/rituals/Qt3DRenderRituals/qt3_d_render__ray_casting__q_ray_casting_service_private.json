@@ -25,6 +25,12 @@
     ],
     "ritual_ZN10Qt3DRender10RayCasting25QRayCastingServicePrivate8collidesERKNS0_6QRay3DEPKNS0_15QBoundingVolumeE": [
       "address", "address", "address", "address"
+    ],
+    "ritual_take_Qt3DRender_RayCasting_QRayCastingServicePrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_Qt3DRender_RayCasting_QRayCastingServicePrivate": [
+      "address"
     ]
   }
 }

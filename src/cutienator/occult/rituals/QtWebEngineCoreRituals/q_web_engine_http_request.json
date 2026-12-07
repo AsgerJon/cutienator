@@ -52,6 +52,7 @@
     ],
     "ritual_ZN21QWebEngineHttpRequest11unsetHeaderERK10QByteArray": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QWebEngineHttpRequest": ["address"]
   }
 }

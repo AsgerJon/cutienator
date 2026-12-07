@@ -20,6 +20,7 @@
     "ritual_get_11QLocaleData10GroupSizes5least": ["int", "address"],
     "ritual_set_11QLocaleData10GroupSizes5least": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QLocaleData_GroupSizes": ["address"]
   }
 }

@@ -94,6 +94,7 @@
     ],
     "ritual_own_ZN12QFormBuilder15applyPropertiesEP7QObjectRK5QListIP11DomPropertyE": [
       "nothing", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QFormBuilder": ["address"]
   }
 }

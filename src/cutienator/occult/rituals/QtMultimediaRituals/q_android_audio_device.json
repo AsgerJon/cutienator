@@ -18,6 +18,7 @@
     ],
     "ritual_set_19QAndroidAudioDevice19m_isBluetoothDevice": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QAndroidAudioDevice": ["address"]
   }
 }

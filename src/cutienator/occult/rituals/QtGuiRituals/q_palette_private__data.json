@@ -8,6 +8,7 @@
     "ritual_ZN15QPalettePrivate4DataC1ERKS0_": ["address", "address"],
     "ritual_ZN15QPalettePrivate4DataC1Ev": ["address"],
     "ritual_ZN15QPalettePrivate4DataD1Ev": ["nothing", "address"],
-    "ritual_get_15QPalettePrivate4Data6ser_no": ["int", "address"]
+    "ritual_get_15QPalettePrivate4Data6ser_no": ["int", "address"],
+    "ritual_meta_type_QPalettePrivate_Data": ["address"]
   }
 }

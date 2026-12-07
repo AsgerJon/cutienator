@@ -8,6 +8,13 @@
     "ritual_ZN27QSGTextureMaterialRhiShaderC1Ei": ["address", "int"],
     "ritual_ZN27QSGTextureMaterialRhiShader17updateUniformDataERN17QSGMaterialShader11RenderStateEP11QSGMaterialS4_": [
       "bool", "address", "address", "address", "address"
-    ]
+    ],
+    "ritual_own_ZN27QSGTextureMaterialRhiShader17updateUniformDataERN17QSGMaterialShader11RenderStateEP11QSGMaterialS4_": [
+      "bool", "address", "address", "address", "address"
+    ],
+    "ritual_take_QSGTextureMaterialRhiShader": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QSGTextureMaterialRhiShader": ["address"]
   }
 }

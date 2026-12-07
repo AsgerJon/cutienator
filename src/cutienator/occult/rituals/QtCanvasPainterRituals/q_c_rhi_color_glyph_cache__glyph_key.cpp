@@ -157,3 +157,30 @@ void ritual_ZN20QCRhiColorGlyphCache8GlyphKeyD1Ev(
     QCRhiColorGlyphCache::GlyphKey *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QCRhiColorGlyphCache::GlyphKey, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QCRhiColorGlyphCache_GlyphKey() {
+  return new QMetaType(QMetaType::fromType<QCRhiColorGlyphCache::GlyphKey>());
+}
+
+//  the QMetaType of QSet<QCRhiColorGlyphCache::GlyphKey>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_qset_meta_type_QCRhiColorGlyphCache__GlyphKey() {
+  return new QMetaType(QMetaType::fromType<QSet<QCRhiColorGlyphCache::GlyphKey>>());
+}
+
+//  the QMetaSequence of QSet<QCRhiColorGlyphCache::GlyphKey>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_qset_meta_sequence_QCRhiColorGlyphCache__GlyphKey() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QSet<QCRhiColorGlyphCache::GlyphKey>>());
+}

@@ -37,6 +37,7 @@
     "ritual_get_26QProcessEnvironmentPrivate4vars": ["address", "address"],
     "ritual_set_26QProcessEnvironmentPrivate4vars": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QProcessEnvironmentPrivate": ["address"]
   }
 }

@@ -27,6 +27,8 @@
     ],
     "ritual_set_27QWebEngineWebAuthPinRequest17remainingAttempts": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QWebEngineWebAuthPinRequest": ["address"],
+    "ritual_method_list_QWebEngineWebAuthPinRequest": ["address"]
   }
 }

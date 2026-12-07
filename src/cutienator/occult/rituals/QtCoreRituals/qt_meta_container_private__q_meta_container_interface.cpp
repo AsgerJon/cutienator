@@ -308,3 +308,16 @@ void ritual_set_22QtMetaContainerPrivate23QMetaContainerInterface19diffConstIter
     void *value) {
   self->diffConstIteratorFn = reinterpret_cast<QtMetaContainerPrivate::QMetaContainerInterface::DiffIteratorFn>(value);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QtMetaContainerPrivate::QMetaContainerInterface, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QtMetaContainerPrivate_QMetaContainerInterface() {
+  return new QMetaType(QMetaType::fromType<QtMetaContainerPrivate::QMetaContainerInterface>());
+}

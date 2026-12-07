@@ -65,3 +65,19 @@ void ritual_set_18QSharedMemoryWin324hand(
 }
 
 #endif  // QT_CONFIG(sharedmemory)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(sharedmemory)
+
+//  the QMetaType of QSharedMemoryWin32, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSharedMemoryWin32() {
+  return new QMetaType(QMetaType::fromType<QSharedMemoryWin32>());
+}
+
+#endif  // QT_CONFIG(sharedmemory)

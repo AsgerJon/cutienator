@@ -34,6 +34,13 @@
     "ritual_get_22QQuickShapePathPrivate9pathHints": ["int", "address"],
     "ritual_set_22QQuickShapePathPrivate9pathHints": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_own_ZNK22QQuickShapePathPrivate18writeToDebugStreamER6QDebug": [
+      "nothing", "address", "address"
+    ],
+    "ritual_take_QQuickShapePathPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QQuickShapePathPrivate": ["address"]
   }
 }

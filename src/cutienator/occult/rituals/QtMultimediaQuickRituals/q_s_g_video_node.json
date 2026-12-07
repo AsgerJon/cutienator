@@ -39,6 +39,7 @@
     "ritual_get_12QSGVideoNode18m_subtitleTextNode": ["address", "address"],
     "ritual_set_12QSGVideoNode18m_subtitleTextNode": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSGVideoNode": ["address"]
   }
 }

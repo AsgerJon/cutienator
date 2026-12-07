@@ -43,6 +43,7 @@
     ],
     "ritual_ZNK27QDesignerWidgetBoxInterface6Widget6isNullEv": [
       "bool", "address"
-    ]
+    ],
+    "ritual_meta_type_QDesignerWidgetBoxInterface_Widget": ["address"]
   }
 }

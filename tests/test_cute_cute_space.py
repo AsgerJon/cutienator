@@ -10,20 +10,17 @@ import sys
 import types
 from unittest import mock
 
-from worktoy.dispatch import TypeSig
+from worktoy.dispatch import overload
 from worktoy.keenum import Kee
 from worktoy.mcls import BaseObject
-from worktoy.mcls.space_hooks import ReservedNamespaceHook
-from worktoy.waitaminute import TypeException
 from worktoy.waitaminute.dispatch import DispatchException
 from worktoy.waitaminute.dispatch import DuplicateSignature
 from worktoy.waitaminute.meta import HookException
 from worktoy.waitaminute.meta import MixedMethodKind
-from worktoy.waitaminute.meta import OverloadConflict, ReboundOverload
 from worktoy.work_test import BaseTest
 
-from cutienator.cute import CuteFlags, CuteNum, CuteOverload, CuteSpace
-from cutienator.cute import DoorNumber, MetaCute, WAIT, WaitingSignature
+from cutienator.cute import CuteFlags, CuteNum, CuteSpace
+from cutienator.cute import DoorNumber, MetaCute
 from cutienator.occult import Rituals
 
 
@@ -35,11 +32,6 @@ class _Mode(CuteNum):
 class _Option(CuteFlags):
   """Flags a method of a test takes as its number."""
   Wide = 0x2
-
-
-def _take(self, later: object) -> str:
-  """A function a waiting signature is written for."""
-  return 'later'
 
 
 class _Shade:
@@ -54,28 +46,34 @@ class _DeepShade(_Shade):
 
 class TestCuteCuteSpace(BaseTest):
   """
-  Tests 'CuteSpace' through class bodies: what a body binds, the
-  signatures that wait for a late class, the doors through which an
-  overloaded name is called when no signature takes the call, and how
-  a late class is named in the record.
+  Tests 'CuteSpace' through class bodies: what a body reads, the
+  signatures that wait for a late class, and the doors through which an
+  overloaded name is called when no signature takes the call.
 
   What to know before adding a test
   ---------------------------------
 
-  - Each test has a fresh record of the classes 'MetaCute' made and of
-    the fields waiting, in 'setUp', so the late classes of a test may
-    have any name.
-  - A class body reads 'overload' and gets 'CuteOverload', whatever the
-    module binds at that name.
+  - Each test has a fresh record of the waiting fields of 'MetaCute',
+    and a metaclass of its own based on it, 'self.Meta'. A late class
+    of a test is made by 'self.Meta' and waited for through
+    'self.Meta.WAIT', so the late classes of a test may have any name
+    no class of Qt has: worktoy keeps one late name for one class of a
+    metaclass and those based on it, for the whole program.
+  - A class body reads the names its file imported, 'overload' too.
   """
 
   def setUp(self) -> None:
-    """A fresh record of the classes made and of the fields waiting."""
+    """A fresh record of the waiting fields, and a metaclass of the
+    test's own."""
     super().setUp()
-    for name in ('__made_classes__', '__waiting_fields__'):
-      patcher = mock.patch.object(MetaCute, name, dict())
-      patcher.start()
-      self.addCleanup(patcher.stop)
+    patcher = mock.patch.object(MetaCute, '__waiting_fields__', dict())
+    patcher.start()
+    self.addCleanup(patcher.stop)
+
+    class Meta(MetaCute):
+      """The metaclass of the late classes of one test."""
+
+    self.Meta = Meta
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  THE NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -98,13 +96,14 @@ class TestCuteCuteSpace(BaseTest):
     with self.assertRaises(RuntimeError):
       space.setCuteClass(QCutie)
 
-  def test_reading_overload_gives_cute_overload(self) -> None:
-    """The name 'overload' read in a body is 'CuteOverload', unless the
-    body binds it; other names it does not have are not there."""
+  def test_a_body_reads_what_its_file_has(self) -> None:
+    """The namespace answers no name the body did not bind, 'overload'
+    neither: Python then reads it in the file."""
     space = MetaCute.__prepare__('QCutie', ())
-    self.assertIs(space['overload'], CuteOverload)
-    with self.assertRaises(KeyError):
-      space['nothing']
+    for name in ('overload', 'nothing'):
+      with self.subTest(name=name):
+        with self.assertRaises(KeyError):
+          space[name]
     space['overload'] = 'own'
     self.assertEqual(space['overload'], 'own')
 
@@ -114,7 +113,7 @@ class TestCuteCuteSpace(BaseTest):
 
   def test_plain_signatures_are_worktoys(self) -> None:
     """Signatures naming no late class are worktoy's, in the order
-    written."""
+    written, and wait for nothing."""
 
     class QCutie(metaclass=MetaCute):
       @overload(int)
@@ -128,186 +127,98 @@ class TestCuteCuteSpace(BaseTest):
     self.assertEqual(QCutie().size(3), 'int 3')
     self.assertEqual(QCutie().size('x'), 'str x')
     space = QCutie.getNamespace()
-    self.assertEqual(space._getDeclaredSignatures('size'),
-                     [TypeSig(int), TypeSig(str)])
-    self.assertEqual(space.getWaitingSignatures(), ())
+    self.assertEqual([[*s] for s, _ in space.getOverloads()['size']],
+                     [[int], [str]])
+    self.assertEqual(QCutie.getWaitingAt('size'), ())
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  WAITING SIGNATURES   # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   def test_a_signature_waits_until_the_late_class_is_made(self) -> None:
-    """A signature naming a 'WAIT' waits, kept by the namespace and not
-    by worktoy, until the late class is made; then it takes the class,
-    in the place it was written."""
+    """A signature naming the placeholder 'WAIT' gives takes no call
+    until the late class is made; then it takes the class, in the place
+    it was written."""
+    WAIT = self.Meta.WAIT
 
     class QWaiter(metaclass=MetaCute):
-      QLater = WAIT['QLater']
-
       @overload(int)
       def take(self, n: int) -> str:
         return 'int'
 
-      @overload(QLater)
+      @overload(WAIT['QLater'])
       def take(self, later: object) -> str:
         return 'later'
 
-      @overload(str)
-      def take(self, s: str) -> str:
-        return 'str'
+      @overload(object)
+      def take(self, anything: object) -> str:
+        return 'anything'
 
-    space = QWaiter.getNamespace()
-    (name, waiting), = space.getWaitingSignatures()
-    self.assertEqual(name, 'take')
-    self.assertIsInstance(waiting, WaitingSignature)
+    self.assertEqual(QWaiter.getWaitingAt('take'), ('QLater',))
     self.assertEqual(QWaiter().take(1), 'int')
 
-    class QLater(metaclass=MetaCute):
+    class QLater(metaclass=self.Meta):
       pass
 
-    self.assertEqual(space.getWaitingSignatures(), ())
+    self.assertEqual(QWaiter.getWaitingAt('take'), ())
     self.assertEqual(QWaiter().take(QLater()), 'later')
-    self.assertEqual(space._getDeclaredSignatures('take'), [
-        TypeSig(int), TypeSig(QLater), TypeSig(str)])
-    self.assertEqual([s for s, _ in space.getOverloads()['take']], [
-        TypeSig(int), TypeSig(QLater), TypeSig(str)])
+    self.assertEqual([[*s] for s, _ in QWaiter.getNamespace().getOverloads()[
+        'take']], [[int], [QLater], [object]])
 
   def test_a_name_of_waiting_signatures_alone(self) -> None:
-    """A name whose every signature waits is called through its door
-    until then, which refuses every call."""
+    """A name whose every signature waits refuses every call through its
+    door until then."""
+    WAIT = self.Meta.WAIT
 
     class QWaiter(metaclass=MetaCute):
-      QLater = WAIT['QLater']
-
-      @overload(QLater)
+      @overload(WAIT['QLater'])
       def take(self, later: object) -> str:
         return 'later'
 
     with self.assertRaises(DispatchException):
       QWaiter().take(1)
-    self.assertIs(QWaiter.getNamespace().hasOverloads('take'), True)
 
-    class QLater(metaclass=MetaCute):
+    class QLater(metaclass=self.Meta):
       pass
 
     self.assertEqual(QWaiter().take(QLater()), 'later')
 
-  def test_a_wait_written_into_the_signature_is_bound(self) -> None:
-    """A 'WAIT' no line binds, written into a signature, is bound at the
-    name of the late class, once for each late class."""
-
-    class QWaiter(metaclass=MetaCute):
-      @overload(WAIT['QLater'])
-      def take(self, later: object) -> str:
-        return 'one'
-
-      @overload(WAIT['QLater'], int)
-      def take(self, later: object, n: int) -> str:
-        return 'two'
-
-    self.assertIsInstance(QWaiter.__dict__['QLater'], WAIT)
-    waits = {id(w.getSignatureEntries()[0])
-             for _, w in QWaiter.getNamespace().getWaitingSignatures()}
-    self.assertEqual(len(waits), 1)
-
-    class QLater(metaclass=MetaCute):
-      pass
-
-    self.assertIs(QWaiter.QLater, QLater)
-    self.assertEqual(QWaiter().take(QLater(), 2), 'two')
-
   def test_two_late_classes_in_one_signature(self) -> None:
     """A signature naming two late classes waits for both."""
+    WAIT = self.Meta.WAIT
 
     class QWaiter(metaclass=MetaCute):
       @overload(WAIT['QFirst'], WAIT['QSecond'])
       def take(self, a: object, b: object) -> str:
         return 'both'
 
-    class QFirst(metaclass=MetaCute):
+    class QFirst(metaclass=self.Meta):
       pass
 
-    self.assertEqual(len(QWaiter.getNamespace().getWaitingSignatures()), 1)
+    self.assertEqual(QWaiter.getWaitingAt('take'), ('QSecond',))
 
-    class QSecond(metaclass=MetaCute):
+    class QSecond(metaclass=self.Meta):
       pass
 
     self.assertEqual(QWaiter().take(QFirst(), QSecond()), 'both')
 
-  def test_signatures_sharing_one_function(self) -> None:
-    """A stack of plain and waiting signatures shares one function, and
-    a waiting signature written twice for it is kept once."""
-
-    class QWaiter(metaclass=MetaCute):
-      QLater = WAIT['QLater']
-
-      @overload(QLater)
-      @overload(QLater)
-      @overload(int)
-      def take(self, value: object) -> str:
-        return 'shared'
-
-    self.assertEqual(len(QWaiter.getNamespace().getWaitingSignatures()), 1)
-    self.assertEqual(QWaiter().take(3), 'shared')
-
-  def test_two_functions_at_one_waiting_signature(self) -> None:
-    """Two functions at one waiting signature are refused."""
-    with self.assertRaises((DuplicateSignature, HookException)):
-
-      class QWaiter(metaclass=MetaCute):
-        QLater = WAIT['QLater']
-
-        @overload(QLater)
-        def take(self, later: object) -> str:
-          return 'one'
-
-        @overload(WAIT['QLater'])
-        def take(self, later: object) -> str:
-          return 'two'
-
-  def test_waiting_signatures_that_differ_are_kept(self) -> None:
-    """Waiting signatures of other lengths, or other entries, are all
-    kept."""
-
-    class QWaiter(metaclass=MetaCute):
-      QLater = WAIT['QLater']
-
-      @overload(QLater)
-      def take(self, later: object) -> str:
-        return 'one'
-
-      @overload(QLater, int)
-      def take(self, later: object, n: int) -> str:
-        return 'two'
-
-      @overload(QLater, str)
-      def take(self, later: object, s: str) -> str:
-        return 'three'
-
-      @overload(QLater)
-      def give(self, later: object) -> str:
-        return 'give'
-
-    self.assertEqual(len(QWaiter.getNamespace().getWaitingSignatures()), 4)
-
-  def test_kinds_of_method_are_noted(self) -> None:
-    """A static or class method waiting is noted as that kind; mixing
+  def test_kinds_of_method_waiting(self) -> None:
+    """A static or class method waits as an ordinary one does; mixing
     the two at one name is refused."""
+    WAIT = self.Meta.WAIT
 
     class QWaiter(metaclass=MetaCute):
-      QLater = WAIT['QLater']
-
       @staticmethod
-      @overload(QLater)
+      @overload(WAIT['QLater'])
       def make(later: object) -> str:
         return 'static'
 
       @classmethod
-      @overload(QLater)
+      @overload(WAIT['QLater'])
       def build(cls, later: object) -> str:
         return cls.__name__
 
-    class QLater(metaclass=MetaCute):
+    class QLater(metaclass=self.Meta):
       pass
 
     self.assertEqual(QWaiter.make(QLater()), 'static')
@@ -315,126 +226,27 @@ class TestCuteCuteSpace(BaseTest):
     with self.assertRaises((MixedMethodKind, HookException)):
 
       class QMixed(metaclass=MetaCute):
-        QLater2 = WAIT['QLater2']
-
         @staticmethod
-        @overload(QLater2)
+        @overload(WAIT['QLaterMixed'])
         @classmethod
         @overload(int)
         def make(cls, value: object) -> str:
           return 'mixed'
 
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  WHAT A BODY MAY NOT DO   # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def test_a_plain_definition_then_a_waiting_signature(self) -> None:
-    """A waiting signature at a name defined plainly is refused."""
-    with self.assertRaises((OverloadConflict, HookException)):
-
-      class QWaiter(metaclass=MetaCute):
-        def take(self) -> str:
-          return 'plain'
-
-        @overload(WAIT['QLater'])
-        def take(self, later: object) -> str:
-          return 'later'
-
-  def test_one_waiting_record_at_two_names(self) -> None:
-    """A waiting overload bound at a second name is refused."""
-    with self.assertRaises((ReboundOverload, HookException)):
+  def test_two_functions_at_one_waiting_signature(self) -> None:
+    """Two functions at one waiting signature are refused: the
+    placeholder of a name is one class."""
+    WAIT = self.Meta.WAIT
+    with self.assertRaises((DuplicateSignature, HookException)):
 
       class QWaiter(metaclass=MetaCute):
         @overload(WAIT['QLater'])
         def take(self, later: object) -> str:
-          return 'later'
-
-        other = take
-
-  def test_a_wait_of_another_body(self) -> None:
-    """A signature naming a 'WAIT' bound in another class's body is
-    refused, saying to bind one in this body."""
-    with self.assertRaises((TypeError, HookException)) as caught:
-
-      class QFirst(metaclass=MetaCute):
-        QLater = WAIT['QLater']
-
-      class QSecond(metaclass=MetaCute):
-        @overload(QFirst.__dict__['QLater'])
-        def take(self, later: object) -> str:
-          return 'later'
-
-    self.assertIn("bound in the body of 'QFirst'", _said(caught))
-
-  def test_a_name_taken_keeps_a_wait_from_being_bound(self) -> None:
-    """A 'WAIT' written into a signature, whose name the body binds to
-    something else, is refused."""
-    with self.assertRaises((TypeError, HookException)) as caught:
-
-      class QWaiter(metaclass=MetaCute):
-        QLater = 'taken'
+          return 'one'
 
         @overload(WAIT['QLater'])
         def take(self, later: object) -> str:
-          return 'later'
-
-    self.assertIn("the name 'QLater' is taken", _said(caught))
-
-  def test_a_wait_unbound_before_the_body_ends(self) -> None:
-    """A 'WAIT' a signature names, deleted from the body before it ends,
-    is refused."""
-    with self.assertRaises(TypeError) as caught:
-
-      class QWaiter(metaclass=MetaCute):
-        QLater = WAIT['QLater']
-
-        @overload(QLater)
-        def take(self, later: object) -> str:
-          return 'later'
-
-        del QLater
-
-    self.assertIn('no longer binds it', str(caught.exception))
-
-  def test_two_waits_of_one_name_are_one_signature(self) -> None:
-    """Two 'WAIT' objects of the same name, in the same place, make one
-    signature; of other names they do not."""
-    first, other = WaitingSignature(), WaitingSignature()
-    first.setSignatureEntries(WAIT['QLater'], int)
-    other.setSignatureEntries(WAIT['QLater'], int)
-    self.assertIs(CuteSpace._isOneSignature(first, other), True)
-    other.setSignatureEntries(WAIT['QOther'], int)
-    self.assertIs(CuteSpace._isOneSignature(first, other), False)
-
-  def test_a_space_with_no_load_hook(self) -> None:
-    """With no load hook of worktoy's among the hooks, every hook is
-    asked, and a waiting signature is still kept."""
-    space = MetaCute.__prepare__('QCutie', ())
-    waiting = CuteOverload(WAIT['QLater'])(_take)
-    with mock.patch.object(CuteSpace, 'getHooks', return_value=[]):
-      space['take'] = waiting
-    (name, _), = space.getWaitingSignatures()
-    self.assertEqual(name, 'take')
-
-  def test_making_a_wait_that_leaves_none_does_not_loop(self) -> None:
-    """When binding a 'WAIT' for a signature leaves none, it raises."""
-    space = MetaCute.__prepare__('QCutie', ())
-    with mock.patch.object(CuteSpace, '_createOwnWait'):
-      with self.assertRaises(RecursionError):
-        space._getOwnWait('take', WAIT['QLater'])
-
-  def test_a_hook_ahead_of_worktoys_may_claim_a_name(self) -> None:
-    """A hook ahead of worktoy's load hook claiming a waiting name keeps
-    it from the namespace."""
-    with mock.patch.object(
-        ReservedNamespaceHook, 'setItemPhase', return_value=True):
-
-      class QWaiter(metaclass=MetaCute):
-        @overload(WAIT['QLater'])
-        def take(self, later: object) -> str:
-          return 'later'
-
-    self.assertEqual(QWaiter.getNamespace().getWaitingSignatures(), ())
+          return 'two'
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOORS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -625,6 +437,11 @@ class TestCuteCuteSpace(BaseTest):
       """Stands in for the class the body became."""
       take = Dispatcher()
 
+      @staticmethod
+      def getWaitingAt(name: str) -> tuple:
+        """Waits for nothing at any name."""
+        return ()
+
     space.setCuteClass(Owner)
     with self.assertRaises(DispatchException) as caught:
       door(_Mode.Fast)
@@ -636,6 +453,7 @@ class TestCuteCuteSpace(BaseTest):
     space = self._cutie().getNamespace()
     self.assertEqual(space.collectFallbacks('nothing'), [])
 
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  INHERITED  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -643,11 +461,10 @@ class TestCuteCuteSpace(BaseTest):
   def test_a_class_built_on_a_waiting_class(self) -> None:
     """A class built on a class whose signature waits waits too, and
     takes the late class with it; its inherited spaces are kept."""
+    WAIT = self.Meta.WAIT
 
     class QBase(metaclass=MetaCute):
-      QLater = WAIT['QLater']
-
-      @overload(QLater)
+      @overload(WAIT['QLater'])
       def take(self, later: object) -> str:
         return 'base'
 
@@ -657,17 +474,16 @@ class TestCuteCuteSpace(BaseTest):
         return 'derived'
 
     space = QDerived.getNamespace()
-    self.assertIs(space._hasWaiting('take'), True)
-    self.assertIn('take', space.getOverloadNames())
+    self.assertEqual(QDerived.getWaitingAt('take'), ('QLater',))
     self.assertIs(space._getInheritedSpaces('take'),
                   space._getInheritedSpaces('take'))
 
-    class QLater(metaclass=MetaCute):
+    class QLater(metaclass=self.Meta):
       pass
 
     self.assertEqual(QDerived().take(QLater()), 'base')
     self.assertEqual(QDerived().take(1), 'derived')
-    self.assertIs(space._hasWaiting('take'), False)
+    self.assertEqual(QDerived.getWaitingAt('take'), ())
 
   def test_a_cute_class_built_on_a_plain_one(self) -> None:
     """Classes along the way whose namespace is no 'CuteSpace' are
@@ -683,104 +499,32 @@ class TestCuteCuteSpace(BaseTest):
         return 'int'
 
     space = QCutie.getNamespace()
-    self.assertIs(space._hasWaiting('size'), False)
     self.assertIn('size', space.getOverloadNames())
     self.assertIsNone(space.collectFallback('other'))
+    self.assertEqual(QCutie().other(), 'plain')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  NAMING A LATE CLASS  # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  A FUNCTION READ BEFORE ITS CLASS CAME  # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def _waiter(self) -> type:
-    """A class with a signature waiting for two late classes, and two
-    waiting for one of them, between plain ones."""
+  def test_a_function_read_before_the_late_class_came(self) -> None:
+    """A function read off an object before the late class was made
+    takes the late class all the same: the door tries the call again
+    on the function as it is now."""
+    WAIT = self.Meta.WAIT
 
     class QWaiter(metaclass=MetaCute):
-      QLater = WAIT['QLater']
-      QOther = WAIT['QOther']
-
-      @overload(int)
-      def take(self, n: int) -> str:
-        return 'int'
-
-      @overload(QLater)
+      @overload(WAIT['QLater'])
       def take(self, later: object) -> str:
         return 'later'
 
-      @overload(QLater, QOther)
-      def take(self, later: object, other: object) -> str:
-        return 'both'
+    waiter = QWaiter()
+    early = waiter.take
 
-      @overload(QLater)
-      def give(self, later: object) -> str:
-        return 'give'
-
-    return QWaiter
-
-  def test_naming_a_late_class_gives_the_names_changed(self) -> None:
-    """Each name whose signatures are complete now is given once."""
-    QWaiter = self._waiter()
-    space = QWaiter.getNamespace()
-    wait = QWaiter.__dict__['QLater']
-
-    class QStand(BaseObject):
+    class QLater(metaclass=self.Meta):
       pass
 
-    self.assertEqual(space.nameLateClass(wait, QStand), ('take', 'give'))
-    self.assertEqual(len(space.getWaitingSignatures()), 1)
-    other = QWaiter.__dict__['QOther']
-    self.assertEqual(space.nameLateClass(other, QStand), ('take',))
-    self.assertEqual(space.nameLateClass(other, QStand), ())
-
-  def test_naming_a_class_no_signature_is_complete_for(self) -> None:
-    """Naming a late class that leaves every signature waiting gives no
-    name, and passes by the signatures that do not name it."""
-    QWaiter = self._waiter()
-    space = QWaiter.getNamespace()
-    self.assertEqual(space.nameLateClass(QWaiter.__dict__['QOther'], int),
-                     ())
-    self.assertEqual(len(space.getWaitingSignatures()), 3)
-
-  def test_a_signature_named_twice_is_taken_once(self) -> None:
-    """A signature that becomes one on record already is taken once."""
-
-    class QWaiter(metaclass=MetaCute):
-      QLater = WAIT['QLater']
-
-      @overload(QLater)
-      @overload(int)
-      def take(self, value: object) -> str:
-        return 'shared'
-
-    space = QWaiter.getNamespace()
-    space.nameLateClass(QWaiter.__dict__['QLater'], int)
-    self.assertEqual(space._getDeclaredSignatures('take'), [TypeSig(int)])
-    self.assertEqual(len(space.getOverloads()['take']), 1)
-
-  def test_naming_is_all_or_nothing(self) -> None:
-    """When naming fails, everything is put back as it was."""
-    QWaiter = self._waiter()
-    space = QWaiter.getNamespace()
-    before = space.keepRecords()
-    with mock.patch.object(CuteSpace, 'addOverload',
-                           side_effect=ValueError('refused')):
-      with self.assertRaises(ValueError):
-        space.nameLateClass(QWaiter.__dict__['QLater'], int)
-    after = space.keepRecords()
-    self.assertEqual(after['onRecord'], before['onRecord'])
-    self.assertEqual(after['waitingList'], before['waitingList'])
-    self.assertEqual(after['declared'], before['declared'])
-    for waiting, entries in before['entries']:
-      with self.subTest(waiting=waiting):
-        self.assertEqual(waiting.getSignatureEntries(), entries)
-
-  def test_naming_checks_what_it_is_given(self) -> None:
-    """Naming takes a 'WAIT' and a class, and refuses anything else."""
-    space = self._waiter().getNamespace()
-    with self.assertRaises(TypeException):
-      space.nameLateClass('QLater', int)
-    with self.assertRaises(TypeException):
-      space.nameLateClass(WAIT['QLater'], 'int')
+    self.assertEqual(early(QLater()), 'later')
 
 
 class TestCuteImplicit(BaseTest):
@@ -791,12 +535,17 @@ class TestCuteImplicit(BaseTest):
   """
 
   def setUp(self) -> None:
-    """A fresh record of the classes made and of the fields waiting."""
+    """A fresh record of the waiting fields, and a metaclass of the
+    test's own, as in 'TestCuteCuteSpace'."""
     super().setUp()
-    for name in ('__made_classes__', '__waiting_fields__'):
-      patcher = mock.patch.object(MetaCute, name, dict())
-      patcher.start()
-      self.addCleanup(patcher.stop)
+    patcher = mock.patch.object(MetaCute, '__waiting_fields__', dict())
+    patcher.start()
+    self.addCleanup(patcher.stop)
+
+    class Meta(MetaCute):
+      """The metaclass of the late classes of one test."""
+
+    self.Meta = Meta
 
   def _classes(self) -> tuple:
     """A class made unasked of a shade, text, a mode or a number, one
@@ -826,7 +575,7 @@ class TestCuteImplicit(BaseTest):
       def __init__(self, number: int) -> None:
         self.made = 'plain'
 
-    class QPainter(metaclass=MetaCute):
+    class QPaintTaker(metaclass=MetaCute):
       @overload(QPaint)
       def fill(self, paint: QPaint) -> str:
         return paint.made
@@ -843,13 +592,13 @@ class TestCuteImplicit(BaseTest):
       def wipe(self, plain: QPlain) -> str:
         return plain.made
 
-    return QPaint, QPlain, QPainter
+    return QPaint, QPlain, QPaintTaker
 
   def test_what_a_class_is_made_of_unasked(self) -> None:
     """A class of Qt and one built on it, text, a member of an enum and
     a whole number where a number with a fraction is named."""
-    _, _, QPainter = self._classes()
-    painter = QPainter()
+    _, _, QPaintTaker = self._classes()
+    painter = QPaintTaker()
     for given, made in ((_Shade(), 'shade'), (_DeepShade(), 'shade'),
                         ('red', 'text'), (_Mode.Fast, 'mode'),
                         (3, 'number')):
@@ -859,8 +608,8 @@ class TestCuteImplicit(BaseTest):
   def test_the_other_arguments_fit_as_they_are(self) -> None:
     """Beside the argument made anew, a whole number fits a number with
     a fraction, and a number Qt named fits its enum."""
-    _, _, QPainter = self._classes()
-    painter = QPainter()
+    _, _, QPaintTaker = self._classes()
+    painter = QPaintTaker()
     self.assertEqual(painter.place(_Shade(), 2), 'shade 2.0')
     self.assertEqual(painter.tint(_Shade(), 1), 'shade Fast')
 
@@ -868,8 +617,8 @@ class TestCuteImplicit(BaseTest):
     """Something no class names, a member of another enum, a class that
     names nothing, a call of another length, and a number no member of
     an enum has are refused."""
-    _, _, QPainter = self._classes()
-    painter = QPainter()
+    _, _, QPaintTaker = self._classes()
+    painter = QPaintTaker()
     for call in (lambda: painter.fill(b'red'),
                  lambda: painter.fill(_Option.Wide),
                  lambda: painter.wipe(_Shade()),
@@ -885,13 +634,13 @@ class TestCuteImplicit(BaseTest):
     late class, has the late class made by the first part of Qt that has
     it, which builds the dispatchers again, of a class built on the
     waiting one too; the call is then taken, here converted."""
-    made = []
+    made, WAIT, Meta = [], self.Meta.WAIT, self.Meta
 
     def bring(name: str) -> type:
       if name != 'QLateBrush':
         raise AttributeError(name)
 
-      class QLateBrush(metaclass=MetaCute):
+      class QLateBrush(metaclass=Meta):
         __implicit_from__ = ('str',)
 
         @overload(str)
@@ -932,6 +681,7 @@ class TestCuteImplicit(BaseTest):
   def test_a_late_class_no_part_has(self) -> None:
     """A late class no part of Qt has is not made, and the call is
     refused."""
+    WAIT = self.Meta.WAIT
 
     class QLonely(metaclass=MetaCute):
       @overload(WAIT['QNowhere'])
@@ -949,13 +699,37 @@ class TestCuteImplicit(BaseTest):
   def test_nothing_is_made_where_everything_fits(self) -> None:
     """Where each argument fits a signature as it is, nothing is made
     and nothing given."""
-    QPaint, _, QPainter = self._classes()
-    dispatcher = QPainter.__dict__['fill']
+    QPaint, _, QPaintTaker = self._classes()
+    dispatcher = QPaintTaker.__dict__['fill']
     self.assertIsNone(CuteSpace.findImplicit(dispatcher, (QPaint('x'),)))
 
 
-def _said(caught: object) -> str:
-  """What was raised, or, when a hook wrapped it, what it wrapped."""
-  exception = caught.exception
-  cause = getattr(exception, '__cause__', None)
-  return '%s %s' % (exception, cause)
+  def test_a_late_name_with_a_part_or_dots(self) -> None:
+    """A late name with a part before a colon is asked of that part
+    alone, and a dotted one is read one name after the other."""
+    asked = []
+
+    class Space:
+      """A namespace of Qt in the made-up part."""
+      QInk = 'the ink'
+
+    def bring(name: str) -> object:
+      asked.append(name)
+      if name == 'Ns':
+        return Space
+      if name == 'QPen':
+        return 'the pen'
+      raise AttributeError(name)
+
+    bare = types.ModuleType('cutienator.QtBare')
+    fake = types.ModuleType('cutienator.QtFake')
+    fake.__getattr__ = bring
+    parts = {'cutienator.QtBare': bare, 'cutienator.QtFake': fake}
+    with mock.patch.object(Rituals, 'getComponents',
+                           return_value=('QtBare', 'QtFake')):
+      with mock.patch.dict(sys.modules, parts):
+        self.assertIs(CuteSpace._bringLateClass('Ns.QInk'), True)
+        self.assertIs(CuteSpace._bringLateClass('Ns.QNone'), False)
+        self.assertIs(CuteSpace._bringLateClass('QtFake:QPen'), True)
+        self.assertIs(CuteSpace._bringLateClass('QtBare:QPen'), False)
+    self.assertEqual(asked, ['Ns', 'Ns', 'QPen'])

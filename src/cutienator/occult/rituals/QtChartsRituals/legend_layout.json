@@ -66,6 +66,7 @@
     "ritual_get_12LegendLayout7m_width": ["double", "address"],
     "ritual_set_12LegendLayout7m_width": ["nothing", "address", "double"],
     "ritual_get_12LegendLayout8m_height": ["double", "address"],
-    "ritual_set_12LegendLayout8m_height": ["nothing", "address", "double"]
+    "ritual_set_12LegendLayout8m_height": ["nothing", "address", "double"],
+    "ritual_meta_type_LegendLayout": ["address"]
   }
 }

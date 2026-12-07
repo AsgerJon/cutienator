@@ -86,6 +86,7 @@
     "ritual_get_26QAccessibleTableHeaderCell4view": ["address", "address"],
     "ritual_set_26QAccessibleTableHeaderCell4view": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QAccessibleTableHeaderCell": ["address"]
   }
 }

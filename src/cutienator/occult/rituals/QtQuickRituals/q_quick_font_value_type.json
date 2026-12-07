@@ -108,6 +108,8 @@
       "nothing", "address", "bool"
     ],
     "ritual_ZN19QQuickFontValueTypeD1Ev": ["nothing", "address"],
-    "ritual_ZN19QQuickFontValueTypeC1ERKS_": ["address", "address"]
+    "ritual_ZN19QQuickFontValueTypeC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QQuickFontValueType": ["address"],
+    "ritual_method_list_QQuickFontValueType": ["address"]
   }
 }

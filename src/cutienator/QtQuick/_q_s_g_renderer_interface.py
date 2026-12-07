@@ -60,6 +60,12 @@ class QSGRendererInterface(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSGRendererInterface.
+  - A class of a program built on QSGRendererInterface writes a function of
+    '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   #  The enums Qt writes inside QSGRendererInterface, each a class in here as
@@ -196,19 +202,6 @@ class QSGRendererInterface(CuteMixin, metaclass=MetaCute):
   __take_ritual__ = 'ritual_take_QSGRendererInterface'
 
   #  The functions Qt calls itself that QSGRendererInterface is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'getResource': (
-          'void *QSGRendererInterface::getResource(QQuickWindow *, '
-          'Resource) const',
-          'void *QSGRendererInterface::getResource(QQuickWindow *, const '
-          'char *) const',
-      ),
-  }
-
-  #  The functions Qt calls itself that QSGRendererInterface is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
@@ -217,6 +210,21 @@ class QSGRendererInterface(CuteMixin, metaclass=MetaCute):
           ('_ZNK20QSGRendererInterface11graphicsApiEv',
            ('int', 'enum', 'QtQuick:QSGRendererInterface.GraphicsApi'),
            ()),
+      ),
+      'getResource': (
+          ('_ZNK20QSGRendererInterface11getResourceEP12QQuickWindowNS_8Reso'
+           'urceE',
+           ('address', 'memory', ''),
+           (
+               ('address', 'address', 'QtQuick:QQuickWindow'),
+               ('int', 'enum', 'QtQuick:QSGRendererInterface.Resource'),
+           )),
+          ('_ZNK20QSGRendererInterface11getResourceEP12QQuickWindowPKc',
+           ('address', 'memory', ''),
+           (
+               ('address', 'address', 'QtQuick:QQuickWindow'),
+               ('address', 'chars', ''),
+           )),
       ),
       'shaderType': (
           ('_ZNK20QSGRendererInterface10shaderTypeEv',
@@ -348,9 +356,14 @@ class QSGRendererInterface(CuteMixin, metaclass=MetaCute):
     """
     #  void *QSGRendererInterface::getResource(QQuickWindow *window, const
     #      char *resource) const
+    ritual = (
+        'ritual_ZNK20QSGRendererInterface11getResourceEP12QQuickWindowPKc')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK20QSGRendererInterface11getResourceEP12QQuickWindo'
+          'wPKc')
     return self._callAs(
-        'QSGRendererInterface',
-        'ritual_ZNK20QSGRendererInterface11getResourceEP12QQuickWindowPKc',
+        'QSGRendererInterface', ritual,
         self._addressOf(window), self._bytesOf(resource),
     )
 

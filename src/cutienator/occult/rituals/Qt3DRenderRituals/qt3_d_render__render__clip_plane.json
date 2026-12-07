@@ -16,6 +16,7 @@
       "nothing", "address", "address"
     ],
     "ritual_ZN10Qt3DRender6Render9ClipPlaneC1Ev": ["address"],
-    "ritual_ZN10Qt3DRender6Render9ClipPlaneC1ERKS1_": ["address", "address"]
+    "ritual_ZN10Qt3DRender6Render9ClipPlaneC1ERKS1_": ["address", "address"],
+    "ritual_meta_type_Qt3DRender_Render_ClipPlane": ["address"]
   }
 }

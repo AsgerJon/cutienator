@@ -22,6 +22,9 @@
     "ritual_list_add_QtCbor__Element": ["nothing", "address", "address"],
     "ritual_list_size_QtCbor__Element": ["long long", "address"],
     "ritual_list_at_QtCbor__Element": ["address", "address", "long long"],
-    "ritual_list_drop_QtCbor__Element": ["nothing", "address"]
+    "ritual_list_drop_QtCbor__Element": ["nothing", "address"],
+    "ritual_meta_type_QtCbor_Element": ["address"],
+    "ritual_list_meta_type_QtCbor__Element": ["address"],
+    "ritual_list_meta_sequence_QtCbor__Element": ["address"]
   }
 }

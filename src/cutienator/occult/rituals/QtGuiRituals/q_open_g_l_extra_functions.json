@@ -728,6 +728,7 @@
     "ritual_ZN21QOpenGLExtraFunctions13isInitializedEPK28QOpenGLExtraFunctionsPrivate": [
       "bool", "address"
     ],
-    "ritual_ZN21QOpenGLExtraFunctionsC1ERKS_": ["address", "address"]
+    "ritual_ZN21QOpenGLExtraFunctionsC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QOpenGLExtraFunctions": ["address"]
   }
 }

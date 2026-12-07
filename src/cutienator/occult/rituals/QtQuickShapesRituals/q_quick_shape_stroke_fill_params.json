@@ -95,6 +95,7 @@
     "ritual_get_27QQuickShapeStrokeFillParams4trim": ["address", "address"],
     "ritual_set_27QQuickShapeStrokeFillParams4trim": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickShapeStrokeFillParams": ["address"]
   }
 }

@@ -187,6 +187,7 @@
     ],
     "ritual_drop_QOpcUaNodeCreationAttributes__QList_quint32": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpcUaNodeCreationAttributes": ["address"]
   }
 }

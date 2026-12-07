@@ -149,3 +149,30 @@ void ritual_ZN23QQuick3DParticleEmitter13BurstEmitDataD1Ev(
     QQuick3DParticleEmitter::BurstEmitData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QQuick3DParticleEmitter::BurstEmitData, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQuick3DParticleEmitter_BurstEmitData() {
+  return new QMetaType(QMetaType::fromType<QQuick3DParticleEmitter::BurstEmitData>());
+}
+
+//  the QMetaType of QList<QQuick3DParticleEmitter::BurstEmitData>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QQuick3DParticleEmitter__BurstEmitData() {
+  return new QMetaType(QMetaType::fromType<QList<QQuick3DParticleEmitter::BurstEmitData>>());
+}
+
+//  the QMetaSequence of QList<QQuick3DParticleEmitter::BurstEmitData>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QQuick3DParticleEmitter__BurstEmitData() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QQuick3DParticleEmitter::BurstEmitData>>());
+}

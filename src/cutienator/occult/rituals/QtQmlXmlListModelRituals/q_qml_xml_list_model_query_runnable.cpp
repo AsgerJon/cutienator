@@ -298,3 +298,16 @@ void ritual_ZN29QQmlXmlListModelQueryRunnable11readSubTreeERK7QStringR16QXmlStre
     QList<std::pair<void *, QString>> *errors) {
   self->readSubTree(*prefix, *reader, *results, errors);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QQmlXmlListModelQueryRunnable, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlXmlListModelQueryRunnable() {
+  return new QMetaType(QMetaType::fromType<QQmlXmlListModelQueryRunnable>());
+}

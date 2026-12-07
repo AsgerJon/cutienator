@@ -15,6 +15,7 @@
     "ritual_ZN14QHostInfoCache5clearEv": ["nothing", "address"],
     "ritual_ZN14QHostInfoCache9isEnabledEv": ["bool", "address"],
     "ritual_ZN14QHostInfoCache10setEnabledEb": ["nothing", "address", "bool"],
-    "ritual_get_14QHostInfoCache7max_age": ["int", "address"]
+    "ritual_get_14QHostInfoCache7max_age": ["int", "address"],
+    "ritual_meta_type_QHostInfoCache": ["address"]
   }
 }

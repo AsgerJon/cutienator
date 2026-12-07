@@ -9,6 +9,7 @@
     "ritual_get_22QPlatformWindowPrivate4rect": ["address", "address"],
     "ritual_set_22QPlatformWindowPrivate4rect": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QPlatformWindowPrivate": ["address"]
   }
 }

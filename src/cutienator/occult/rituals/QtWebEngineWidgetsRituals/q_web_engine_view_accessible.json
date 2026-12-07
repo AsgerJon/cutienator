@@ -28,6 +28,7 @@
     ],
     "ritual_ZN24QWebEngineViewAccessibleC1EP14QWebEngineView": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QWebEngineViewAccessible": ["address"]
   }
 }

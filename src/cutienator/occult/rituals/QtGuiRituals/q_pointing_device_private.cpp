@@ -9,6 +9,42 @@
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtGui/qeventpoint.h>
+#include <cstring>
+
+//  A QPointingDevicePrivate that Python can take functions over in. Every QPointingDevicePrivate
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQPointingDevicePrivateCall0)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+class CuteQPointingDevicePrivate : public QPointingDevicePrivate {
+public:
+  using QPointingDevicePrivate::QPointingDevicePrivate;
+  void *taken[1] = {};
+
+  bool take(const char *key, void *call) {
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[0] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+    return false;
+  }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQPointingDevicePrivateCall0 cuteCall = reinterpret_cast<CuteQPointingDevicePrivateCall0>(taken[0]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+};
 
 //  QPointingDevice *QPointingDevicePrivate::q_func()
 extern "C" Q_DECL_EXPORT
@@ -40,7 +76,7 @@ QPointingDevicePrivate *ritual_ZN22QPointingDevicePrivateC1ERK7QStringxN12QInput
     int buttonCount,
     const QString *seatName,
     const QPointingDeviceUniqueId *uniqueId) {
-  return new QPointingDevicePrivate(
+  return new CuteQPointingDevicePrivate(
       *name,
       id,
       type,
@@ -341,4 +377,26 @@ void ritual_set_22QPointingDevicePrivate13toolProximity(
     QPointingDevicePrivate *self,
     bool value) {
   self->toolProximity = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  a Python function taken by a CuteQPointingDevicePrivate, for the function
+//      named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QPointingDevicePrivate(
+    QPointingDevicePrivate *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQPointingDevicePrivate *>(self)->take(key, call);
+}
+
+//  the QMetaType of QPointingDevicePrivate, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QPointingDevicePrivate() {
+  return new QMetaType(QMetaType::fromType<QPointingDevicePrivate>());
 }

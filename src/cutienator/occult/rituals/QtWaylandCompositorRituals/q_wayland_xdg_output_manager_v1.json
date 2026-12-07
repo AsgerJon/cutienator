@@ -34,6 +34,8 @@
     ],
     "ritual_own_ZN26QWaylandXdgOutputManagerV110initializeEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QWaylandXdgOutputManagerV1": ["address"],
+    "ritual_method_list_QWaylandXdgOutputManagerV1": ["address"]
   }
 }

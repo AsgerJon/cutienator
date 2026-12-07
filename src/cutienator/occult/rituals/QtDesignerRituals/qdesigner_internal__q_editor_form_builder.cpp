@@ -54,10 +54,11 @@ typedef void * (*Cuteqdesigner_internal_QEditorFormBuilderCall37)(const void *, 
 typedef const QList<DomProperty *> * (*Cuteqdesigner_internal_QEditorFormBuilderCall38)(const void *, QObject *, int *);
 typedef bool (*Cuteqdesigner_internal_QEditorFormBuilderCall39)(const void *, QObject *, const QString *, int *);
 typedef void * (*Cuteqdesigner_internal_QEditorFormBuilderCall40)(const void *, QObject *, const QString *, const QVariant *, int *);
+typedef void (*Cuteqdesigner_internal_QEditorFormBuilderCall41)(const void *, DomLayout *, QObject *, int *, int *, int *);
 class Cuteqdesigner_internal_QEditorFormBuilder : public qdesigner_internal::QEditorFormBuilder {
 public:
   using qdesigner_internal::QEditorFormBuilder::QEditorFormBuilder;
-  void *taken[41] = {};
+  void *taken[42] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN18qdesigner_internal18QEditorFormBuilder4copyEP9QIODeviceRKNS_20FormBuilderClipboardE")) {
@@ -222,6 +223,10 @@ public:
     }
     if (!std::strcmp(key, "_ZN20QAbstractFormBuilder14createPropertyEP7QObjectRK7QStringRK8QVariant")) {
       taken[40] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder10layoutInfoEP9DomLayoutP7QObjectPiS4_")) {
+      taken[41] = call;
       return true;
     }
     return false;
@@ -764,6 +769,22 @@ public:
     }
     return QAbstractFormBuilder::createProperty(object, propertyName, value);
   }
+
+  //  void QAbstractFormBuilder::layoutInfo(DomLayout *layout, QObject
+  //      *parent, int *margin, int *spacing)
+  void layoutInfo(
+      DomLayout *layout,
+      QObject *parent,
+      int *margin,
+      int *spacing) override {
+    if (taken[41]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_QEditorFormBuilderCall41 cuteCall = reinterpret_cast<Cuteqdesigner_internal_QEditorFormBuilderCall41>(taken[41]);
+      cuteCall(this, layout, parent, margin, spacing, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QAbstractFormBuilder::layoutInfo(layout, parent, margin, spacing);
+  }
 };
 
 //  qdesigner_internal::QEditorFormBuilder::QEditorFormBuilder(QDesignerFormE
@@ -832,4 +853,17 @@ bool ritual_take_qdesigner_internal_QEditorFormBuilder(
     const char *key,
     void *call) {
   return static_cast<Cuteqdesigner_internal_QEditorFormBuilder *>(self)->take(key, call);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of qdesigner_internal::QEditorFormBuilder, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_qdesigner_internal_QEditorFormBuilder() {
+  return new QMetaType(QMetaType::fromType<qdesigner_internal::QEditorFormBuilder>());
 }

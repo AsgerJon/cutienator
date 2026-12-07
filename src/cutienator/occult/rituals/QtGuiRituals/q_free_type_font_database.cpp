@@ -586,3 +586,19 @@ QList<QString> *ritual_own_ZN21QFreeTypeFontDatabase18addApplicationFontERK10QBy
 }
 
 #endif  // QT_CONFIG(freetype)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(freetype)
+
+//  the QMetaType of QFreeTypeFontDatabase, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QFreeTypeFontDatabase() {
+  return new QMetaType(QMetaType::fromType<QFreeTypeFontDatabase>());
+}
+
+#endif  // QT_CONFIG(freetype)

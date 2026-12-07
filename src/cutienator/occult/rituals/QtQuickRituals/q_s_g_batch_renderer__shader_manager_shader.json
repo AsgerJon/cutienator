@@ -29,6 +29,7 @@
     ],
     "ritual_set_16QSGBatchRenderer19ShaderManagerShader11lastOpacity": [
       "nothing", "address", "float"
-    ]
+    ],
+    "ritual_meta_type_QSGBatchRenderer_ShaderManagerShader": ["address"]
   }
 }

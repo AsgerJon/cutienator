@@ -1579,6 +1579,23 @@ class QProcess(QIODevice):
     )
     return given, pid.value
 
+  @overload(str)
+  @overload(str, QStringList)
+  @overload(str, QStringList, str)
+  def startDetached(
+      self,
+      *args: object,
+      **kwargs: object,
+  ) -> Tuple[bool, int]:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QProcess.startDetached(...)', which
+    calls Qt's 'static bool QProcess::startDetached(const QString &program,
+    const QStringList &arguments, const QString &workingDirectory, qint64
+    *pid)'.
+    """
+    return QProcess.startDetached(*args, **kwargs)
+
   @overload()
   @overload(QIODeviceBase.OpenMode)
   def open(
@@ -1953,9 +1970,10 @@ class QProcess(QIODevice):
       are.
     """
     #  qint64 QProcess::writeData(const char *data, qint64 len)
-    return self.uglySide.call(
-        'ritual_ZN8QProcess9writeDataEPKcx', data, len(data),
-    )
+    ritual = 'ritual_ZN8QProcess9writeDataEPKcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN8QProcess9writeDataEPKcx'
+    return self.uglySide.call(ritual, data, len(data))
 
   def d_func(self) -> Optional[QProcessPrivate]:
     """

@@ -43,6 +43,7 @@
       "nothing", "address", "address"
     ],
     "ritual_get_3QV411ArrayVTable6length": ["address", "address"],
-    "ritual_set_3QV411ArrayVTable6length": ["nothing", "address", "address"]
+    "ritual_set_3QV411ArrayVTable6length": ["nothing", "address", "address"],
+    "ritual_meta_type_QV4_ArrayVTable": ["address"]
   }
 }

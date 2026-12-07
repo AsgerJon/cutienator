@@ -109,3 +109,34 @@ void ritual_list_drop_QQuickGraphsBars__ChangeRow(
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_bars3d))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_bars3d))
+
+//  the QMetaType of QQuickGraphsBars::ChangeRow, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQuickGraphsBars_ChangeRow() {
+  return new QMetaType(QMetaType::fromType<QQuickGraphsBars::ChangeRow>());
+}
+
+//  the QMetaType of QList<QQuickGraphsBars::ChangeRow>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QQuickGraphsBars__ChangeRow() {
+  return new QMetaType(QMetaType::fromType<QList<QQuickGraphsBars::ChangeRow>>());
+}
+
+//  the QMetaSequence of QList<QQuickGraphsBars::ChangeRow>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QQuickGraphsBars__ChangeRow() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QQuickGraphsBars::ChangeRow>>());
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_bars3d))

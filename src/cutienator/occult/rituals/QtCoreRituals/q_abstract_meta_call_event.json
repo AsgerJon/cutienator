@@ -28,6 +28,7 @@
     "ritual_get_22QAbstractMetaCallEvent5latch": ["address", "address"],
     "ritual_set_22QAbstractMetaCallEvent5latch": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QAbstractMetaCallEvent": ["address"]
   }
 }

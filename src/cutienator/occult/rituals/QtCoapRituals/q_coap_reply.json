@@ -49,6 +49,9 @@
     "ritual_method_list_QCoapReply": ["address"],
     "ritual_own_ZN10QCoapReply8readDataEPcx": [
       "long long", "address", "address", "long long"
+    ],
+    "ritual_own_ZN10QCoapReply9writeDataEPKcx": [
+      "long long", "address", "chars", "long long"
     ]
   }
 }

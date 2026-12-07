@@ -95,6 +95,8 @@
     ],
     "ritual_ZN17QVideoFrameFormat19pixelFormatToStringENS_11PixelFormatE": [
       "text", "int"
-    ]
+    ],
+    "ritual_meta_type_QVideoFrameFormat": ["address"],
+    "ritual_method_list_QVideoFrameFormat": ["address"]
   }
 }

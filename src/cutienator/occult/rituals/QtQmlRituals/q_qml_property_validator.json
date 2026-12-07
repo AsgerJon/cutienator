@@ -66,6 +66,7 @@
     ],
     "ritual_ZNK21QQmlPropertyValidator22validateLiteralBindingERKN17QQmlPropertyCache8ConstPtrEPK16QQmlPropertyDataPKN3QV412CompiledData7BindingE": [
       "address", "address", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlPropertyValidator": ["address"]
   }
 }

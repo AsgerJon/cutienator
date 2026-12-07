@@ -8,6 +8,7 @@
       "address", "chars", "address"
     ],
     "ritual_ZN22QGenericReturnArgumentD1Ev": ["nothing", "address"],
-    "ritual_ZN22QGenericReturnArgumentC1ERKS_": ["address", "address"]
+    "ritual_ZN22QGenericReturnArgumentC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QGenericReturnArgument": ["address"]
   }
 }

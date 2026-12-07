@@ -13,59 +13,93 @@
 //  A QQmlColorProvider that Python can take functions over in. Every QQmlColorProvider
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
-typedef const QVariant * (*CuteQQmlColorProviderCall0)(const void *, double, double, double, double, int *);
-typedef const QVariant * (*CuteQQmlColorProviderCall1)(const void *, double, double, double, double, int *);
+typedef const QVariant * (*CuteQQmlColorProviderCall0)(const void *, const QString *, bool *, int *);
+typedef unsigned int (*CuteQQmlColorProviderCall1)(const void *, const QString *, bool *, int *);
 typedef const QVariant * (*CuteQQmlColorProviderCall2)(const void *, double, double, double, double, int *);
-typedef const QVariant * (*CuteQQmlColorProviderCall3)(const void *, const QVariant *, qreal, int *);
-typedef const QVariant * (*CuteQQmlColorProviderCall4)(const void *, const QVariant *, qreal, int *);
+typedef const QVariant * (*CuteQQmlColorProviderCall3)(const void *, double, double, double, double, int *);
+typedef const QVariant * (*CuteQQmlColorProviderCall4)(const void *, double, double, double, double, int *);
 typedef const QVariant * (*CuteQQmlColorProviderCall5)(const void *, const QVariant *, qreal, int *);
-typedef const QVariant * (*CuteQQmlColorProviderCall6)(const void *, const QVariant *, const QVariant *, int *);
+typedef const QVariant * (*CuteQQmlColorProviderCall6)(const void *, const QVariant *, qreal, int *);
+typedef const QVariant * (*CuteQQmlColorProviderCall7)(const void *, const QVariant *, qreal, int *);
+typedef const QVariant * (*CuteQQmlColorProviderCall8)(const void *, const QVariant *, const QVariant *, int *);
 class CuteQQmlColorProvider : public QQmlColorProvider {
 public:
   using QQmlColorProvider::QQmlColorProvider;
   CuteQQmlColorProvider(const QQmlColorProvider & other) : QQmlColorProvider(other) {}
-  void *taken[7] = {};
+  void *taken[9] = {};
 
   bool take(const char *key, void *call) {
-    if (!std::strcmp(key, "_ZN17QQmlColorProvider8fromRgbFEdddd")) {
+    if (!std::strcmp(key, "_ZN17QQmlColorProvider15colorFromStringERK7QStringPb")) {
       taken[0] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN17QQmlColorProvider8fromHslFEdddd")) {
+    if (!std::strcmp(key, "_ZN17QQmlColorProvider14rgbaFromStringERK7QStringPb")) {
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN17QQmlColorProvider8fromHsvFEdddd")) {
+    if (!std::strcmp(key, "_ZN17QQmlColorProvider8fromRgbFEdddd")) {
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN17QQmlColorProvider7lighterERK8QVariantd")) {
+    if (!std::strcmp(key, "_ZN17QQmlColorProvider8fromHslFEdddd")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN17QQmlColorProvider6darkerERK8QVariantd")) {
+    if (!std::strcmp(key, "_ZN17QQmlColorProvider8fromHsvFEdddd")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN17QQmlColorProvider5alphaERK8QVariantd")) {
+    if (!std::strcmp(key, "_ZN17QQmlColorProvider7lighterERK8QVariantd")) {
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN17QQmlColorProvider4tintERK8QVariantS2_")) {
+    if (!std::strcmp(key, "_ZN17QQmlColorProvider6darkerERK8QVariantd")) {
       taken[6] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN17QQmlColorProvider5alphaERK8QVariantd")) {
+      taken[7] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN17QQmlColorProvider4tintERK8QVariantS2_")) {
+      taken[8] = call;
       return true;
     }
     return false;
   }
 
+  //  QVariant QQmlColorProvider::colorFromString(const QString &a0, bool
+  //      *a1)
+  QVariant colorFromString(const QString &a0, bool *a1) override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQQmlColorProviderCall0 cuteCall = reinterpret_cast<CuteQQmlColorProviderCall0>(taken[0]);
+      const QVariant * cuteGiven = cuteCall(this, &a0, a1, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
+    }
+    return QQmlColorProvider::colorFromString(a0, a1);
+  }
+
+  //  unsigned int QQmlColorProvider::rgbaFromString(const QString &a0,
+  //      bool *a1)
+  unsigned int rgbaFromString(const QString &a0, bool *a1) override {
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQQmlColorProviderCall1 cuteCall = reinterpret_cast<CuteQQmlColorProviderCall1>(taken[1]);
+      unsigned int cuteGiven = cuteCall(this, &a0, a1, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QQmlColorProvider::rgbaFromString(a0, a1);
+  }
+
   //  QVariant QQmlColorProvider::fromRgbF(double a0, double a1, double a2,
   //      double a3)
   QVariant fromRgbF(double a0, double a1, double a2, double a3) override {
-    if (taken[0]) {
-      int handled = 0;
-      CuteQQmlColorProviderCall0 call = reinterpret_cast<CuteQQmlColorProviderCall0>(taken[0]);
-      const QVariant * given = call(this, a0, a1, a2, a3, &handled);
-      if (handled && given) return *given;
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQQmlColorProviderCall2 cuteCall = reinterpret_cast<CuteQQmlColorProviderCall2>(taken[2]);
+      const QVariant * cuteGiven = cuteCall(this, a0, a1, a2, a3, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QQmlColorProvider::fromRgbF(a0, a1, a2, a3);
   }
@@ -73,11 +107,11 @@ public:
   //  QVariant QQmlColorProvider::fromHslF(double a0, double a1, double a2,
   //      double a3)
   QVariant fromHslF(double a0, double a1, double a2, double a3) override {
-    if (taken[1]) {
-      int handled = 0;
-      CuteQQmlColorProviderCall1 call = reinterpret_cast<CuteQQmlColorProviderCall1>(taken[1]);
-      const QVariant * given = call(this, a0, a1, a2, a3, &handled);
-      if (handled && given) return *given;
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQQmlColorProviderCall3 cuteCall = reinterpret_cast<CuteQQmlColorProviderCall3>(taken[3]);
+      const QVariant * cuteGiven = cuteCall(this, a0, a1, a2, a3, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QQmlColorProvider::fromHslF(a0, a1, a2, a3);
   }
@@ -85,44 +119,44 @@ public:
   //  QVariant QQmlColorProvider::fromHsvF(double a0, double a1, double a2,
   //      double a3)
   QVariant fromHsvF(double a0, double a1, double a2, double a3) override {
-    if (taken[2]) {
-      int handled = 0;
-      CuteQQmlColorProviderCall2 call = reinterpret_cast<CuteQQmlColorProviderCall2>(taken[2]);
-      const QVariant * given = call(this, a0, a1, a2, a3, &handled);
-      if (handled && given) return *given;
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQQmlColorProviderCall4 cuteCall = reinterpret_cast<CuteQQmlColorProviderCall4>(taken[4]);
+      const QVariant * cuteGiven = cuteCall(this, a0, a1, a2, a3, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QQmlColorProvider::fromHsvF(a0, a1, a2, a3);
   }
 
   //  QVariant QQmlColorProvider::lighter(const QVariant &a0, qreal a1)
   QVariant lighter(const QVariant &a0, qreal a1) override {
-    if (taken[3]) {
-      int handled = 0;
-      CuteQQmlColorProviderCall3 call = reinterpret_cast<CuteQQmlColorProviderCall3>(taken[3]);
-      const QVariant * given = call(this, &a0, a1, &handled);
-      if (handled && given) return *given;
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQQmlColorProviderCall5 cuteCall = reinterpret_cast<CuteQQmlColorProviderCall5>(taken[5]);
+      const QVariant * cuteGiven = cuteCall(this, &a0, a1, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QQmlColorProvider::lighter(a0, a1);
   }
 
   //  QVariant QQmlColorProvider::darker(const QVariant &a0, qreal a1)
   QVariant darker(const QVariant &a0, qreal a1) override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQQmlColorProviderCall4 call = reinterpret_cast<CuteQQmlColorProviderCall4>(taken[4]);
-      const QVariant * given = call(this, &a0, a1, &handled);
-      if (handled && given) return *given;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQQmlColorProviderCall6 cuteCall = reinterpret_cast<CuteQQmlColorProviderCall6>(taken[6]);
+      const QVariant * cuteGiven = cuteCall(this, &a0, a1, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QQmlColorProvider::darker(a0, a1);
   }
 
   //  QVariant QQmlColorProvider::alpha(const QVariant &a0, qreal a1)
   QVariant alpha(const QVariant &a0, qreal a1) override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQQmlColorProviderCall5 call = reinterpret_cast<CuteQQmlColorProviderCall5>(taken[5]);
-      const QVariant * given = call(this, &a0, a1, &handled);
-      if (handled && given) return *given;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQQmlColorProviderCall7 cuteCall = reinterpret_cast<CuteQQmlColorProviderCall7>(taken[7]);
+      const QVariant * cuteGiven = cuteCall(this, &a0, a1, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QQmlColorProvider::alpha(a0, a1);
   }
@@ -130,11 +164,11 @@ public:
   //  QVariant QQmlColorProvider::tint(const QVariant &a0, const QVariant
   //      &a1)
   QVariant tint(const QVariant &a0, const QVariant &a1) override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQQmlColorProviderCall6 call = reinterpret_cast<CuteQQmlColorProviderCall6>(taken[6]);
-      const QVariant * given = call(this, &a0, &a1, &handled);
-      if (handled && given) return *given;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQQmlColorProviderCall8 cuteCall = reinterpret_cast<CuteQQmlColorProviderCall8>(taken[8]);
+      const QVariant * cuteGiven = cuteCall(this, &a0, &a1, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QQmlColorProvider::tint(a0, a1);
   }
@@ -334,4 +368,35 @@ extern "C" Q_DECL_EXPORT
 QQmlColorProvider *ritual_ZN17QQmlColorProviderC1ERKS_(
     const QQmlColorProvider *other) {
   return new CuteQQmlColorProvider(*other);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  QVariant QQmlColorProvider::colorFromString(const QString &a0, bool *a1)
+extern "C" Q_DECL_EXPORT
+QVariant *ritual_own_ZN17QQmlColorProvider15colorFromStringERK7QStringPb(
+    QQmlColorProvider *self,
+    const QString *a0,
+    bool *a1) {
+  return new QVariant(self->QQmlColorProvider::colorFromString(*a0, a1));
+}
+
+//  unsigned int QQmlColorProvider::rgbaFromString(const QString &a0, bool
+//      *a1)
+extern "C" Q_DECL_EXPORT
+unsigned int ritual_own_ZN17QQmlColorProvider14rgbaFromStringERK7QStringPb(
+    QQmlColorProvider *self,
+    const QString *a0,
+    bool *a1) {
+  return self->QQmlColorProvider::rgbaFromString(*a0, a1);
+}
+
+//  the QMetaType of QQmlColorProvider, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlColorProvider() {
+  return new QMetaType(QMetaType::fromType<QQmlColorProvider>());
 }

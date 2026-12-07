@@ -100,6 +100,9 @@
     "ritual_qset_at_QTextCursorPrivate_ptr": [
       "address", "address", "long long"
     ],
-    "ritual_qset_drop_QTextCursorPrivate_ptr": ["nothing", "address"]
+    "ritual_qset_drop_QTextCursorPrivate_ptr": ["nothing", "address"],
+    "ritual_meta_type_QTextCursorPrivate": ["address"],
+    "ritual_qset_meta_type_QTextCursorPrivate_ptr": ["address"],
+    "ritual_qset_meta_sequence_QTextCursorPrivate_ptr": ["address"]
   }
 }

@@ -7,6 +7,11 @@
     "ritual_ZN31QGrpcInitialMetadataInterceptorD1Ev": ["nothing", "address"],
     "ritual_ZN31QGrpcInitialMetadataInterceptor17onInitialMetadataER24QGrpcInterceptionContextR10QMultiHashI10QByteArrayS3_E": [
       "nothing", "address", "address", "address"
-    ]
+    ],
+    "ritual_ZN31QGrpcInitialMetadataInterceptorC1Ev": ["address"],
+    "ritual_take_QGrpcInitialMetadataInterceptor": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QGrpcInitialMetadataInterceptor": ["address"]
   }
 }

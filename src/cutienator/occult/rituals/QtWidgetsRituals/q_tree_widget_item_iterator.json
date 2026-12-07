@@ -44,6 +44,9 @@
     "ritual_list_at_QTreeWidgetItemIterator_ptr": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QTreeWidgetItemIterator_ptr": ["nothing", "address"]
+    "ritual_list_drop_QTreeWidgetItemIterator_ptr": ["nothing", "address"],
+    "ritual_meta_type_QTreeWidgetItemIterator": ["address"],
+    "ritual_list_meta_type_QTreeWidgetItemIterator_ptr": ["address"],
+    "ritual_list_meta_sequence_QTreeWidgetItemIterator_ptr": ["address"]
   }
 }

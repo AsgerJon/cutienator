@@ -19,6 +19,7 @@
       "nothing", "address", "address", "int", "int"
     ],
     "ritual_ZN22QQuickGridLayoutEngineD1Ev": ["nothing", "address"],
-    "ritual_ZN22QQuickGridLayoutEngineC1ERKS_": ["address", "address"]
+    "ritual_ZN22QQuickGridLayoutEngineC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QQuickGridLayoutEngine": ["address"]
   }
 }

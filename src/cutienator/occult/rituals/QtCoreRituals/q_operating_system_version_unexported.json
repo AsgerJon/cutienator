@@ -13,6 +13,7 @@
     ],
     "ritual_ZN33QOperatingSystemVersionUnexportedC1ERKS_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QOperatingSystemVersionUnexported": ["address"]
   }
 }

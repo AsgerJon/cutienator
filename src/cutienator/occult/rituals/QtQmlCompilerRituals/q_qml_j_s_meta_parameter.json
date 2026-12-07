@@ -63,6 +63,9 @@
     "ritual_get_19QQmlJSMetaParameter8m_isList": ["bool", "address"],
     "ritual_set_19QQmlJSMetaParameter8m_isList": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QQmlJSMetaParameter": ["address"],
+    "ritual_list_meta_type_QQmlJSMetaParameter": ["address"],
+    "ritual_list_meta_sequence_QQmlJSMetaParameter": ["address"]
   }
 }

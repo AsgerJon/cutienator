@@ -24,6 +24,7 @@
     ],
     "ritual_set_12QMenuPrivate13QMenuScroller15scrollDirection": [
       "nothing", "address", "unsigned char"
-    ]
+    ],
+    "ritual_meta_type_QMenuPrivate_QMenuScroller": ["address"]
   }
 }

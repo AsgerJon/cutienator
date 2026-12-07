@@ -46,6 +46,7 @@
     ],
     "ritual_get_34QDeclarativePolylineMapItemPrivate6m_poly": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QDeclarativePolylineMapItemPrivate": ["address"]
   }
 }

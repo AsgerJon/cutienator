@@ -49,3 +49,16 @@ void ritual_set_9QtPrivate14QStringViewArg6string(
     const QString *value) {
   self->string = QStringView(*value);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QtPrivate::QStringViewArg, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QtPrivate_QStringViewArg() {
+  return new QMetaType(QMetaType::fromType<QtPrivate::QStringViewArg>());
+}

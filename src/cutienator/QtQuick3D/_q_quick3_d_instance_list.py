@@ -519,10 +519,10 @@ class QQuick3DInstanceList(QQuick3DInstancing):
     """
     #  QByteArray QQuick3DInstanceList::getInstanceBuffer(int *instanceCount)
     instanceCount = ctypes.c_int()
-    address = self.uglySide.call(
-        'ritual_ZN20QQuick3DInstanceList17getInstanceBufferEPi',
-        ctypes.addressof(instanceCount),
-    )
+    ritual = 'ritual_ZN20QQuick3DInstanceList17getInstanceBufferEPi'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN20QQuick3DInstanceList17getInstanceBufferEPi'
+    address = self.uglySide.call(ritual, ctypes.addressof(instanceCount))
     from ..QtCore import QByteArray
     given = QByteArray._cuteOwning(address)
     return given, instanceCount.value

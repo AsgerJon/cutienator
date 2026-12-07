@@ -28,6 +28,7 @@
     "ritual_get_11QtFontStyle9styleName": ["text", "address"],
     "ritual_set_11QtFontStyle9styleName": ["nothing", "address", "text"],
     "ritual_get_11QtFontStyle11antialiased": ["bool", "address"],
-    "ritual_set_11QtFontStyle11antialiased": ["nothing", "address", "bool"]
+    "ritual_set_11QtFontStyle11antialiased": ["nothing", "address", "bool"],
+    "ritual_meta_type_QtFontStyle": ["address"]
   }
 }

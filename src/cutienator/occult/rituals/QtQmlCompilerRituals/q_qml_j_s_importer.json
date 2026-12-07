@@ -155,6 +155,7 @@
     "ritual_get_14QQmlJSImporter10m_builtins": ["address", "address"],
     "ritual_set_14QQmlJSImporter10m_builtins": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlJSImporter": ["address"]
   }
 }

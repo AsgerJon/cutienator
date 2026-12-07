@@ -40,6 +40,7 @@
     ],
     "ritual_ZN13Qt3DAnimation9Animation15BezierEvaluator14findCubicRootsEPKfPf": [
       "int", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DAnimation_Animation_BezierEvaluator": ["address"]
   }
 }

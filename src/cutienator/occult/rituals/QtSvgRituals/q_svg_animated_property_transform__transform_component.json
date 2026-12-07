@@ -34,6 +34,15 @@
     ],
     "ritual_list_drop_QSvgAnimatedPropertyTransform__TransformComponent": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QSvgAnimatedPropertyTransform_TransformComponent": [
+      "address"
+    ],
+    "ritual_list_meta_type_QSvgAnimatedPropertyTransform__TransformComponent": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QSvgAnimatedPropertyTransform__TransformComponent": [
+      "address"
     ]
   }
 }

@@ -84,6 +84,7 @@
     "ritual_get_19QAccessibleMenuItem7m_owner": ["address", "address"],
     "ritual_set_19QAccessibleMenuItem7m_owner": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QAccessibleMenuItem": ["address"]
   }
 }

@@ -17,6 +17,7 @@
     "ritual_get_9QVkBuffer13DynamicUpdate4data": ["address", "address"],
     "ritual_set_9QVkBuffer13DynamicUpdate4data": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QVkBuffer_DynamicUpdate": ["address"]
   }
 }

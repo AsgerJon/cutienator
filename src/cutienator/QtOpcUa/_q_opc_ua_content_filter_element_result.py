@@ -21,7 +21,7 @@ from ..QtCore import QList
 from . import QOpcUa
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any
+  from typing import Any, Never
 
 
 class QOpcUaContentFilterElementResult(CuteMixin, metaclass=MetaCute):
@@ -164,14 +164,6 @@ class QOpcUaContentFilterElementResult(CuteMixin, metaclass=MetaCute):
         statusCode.value,
     )
 
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
   @staticmethod
   def _createUaStatusCodeList() -> type:
     """
@@ -192,6 +184,14 @@ class QOpcUaContentFilterElementResult(CuteMixin, metaclass=MetaCute):
         at='ritual_cute_ua_status_code_list_at',
         drop='ritual_cute_ua_status_code_list_drop',
     )
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   def __copy__(self) -> QOpcUaContentFilterElementResult:
     """

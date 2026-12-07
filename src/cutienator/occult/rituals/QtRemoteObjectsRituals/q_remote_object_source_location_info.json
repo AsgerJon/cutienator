@@ -54,6 +54,13 @@
     ],
     "ritual_set_31QRemoteObjectSourceLocationInfo7hostUrl": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QRemoteObjectSourceLocationInfo": ["address"],
+    "ritual_map_meta_type_QHash_QString_QRemoteObjectSourceLocationInfo": [
+      "address"
+    ],
+    "ritual_map_meta_association_QHash_QString_QRemoteObjectSourceLocationInfo": [
+      "address"
     ]
   }
 }

@@ -13,6 +13,7 @@
     "ritual_get_13QSSGSceneDesc4Mesh3idx": ["long long", "address"],
     "ritual_set_13QSSGSceneDesc4Mesh3idx": [
       "nothing", "address", "long long"
-    ]
+    ],
+    "ritual_meta_type_QSSGSceneDesc_Mesh": ["address"]
   }
 }

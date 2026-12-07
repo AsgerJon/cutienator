@@ -7,6 +7,7 @@
   "sigils": {
     "ritual_ZN6QtCbor9UndefinedD1Ev": ["nothing", "address"],
     "ritual_ZN6QtCbor9UndefinedC1Ev": ["address"],
-    "ritual_ZN6QtCbor9UndefinedC1ERKS0_": ["address", "address"]
+    "ritual_ZN6QtCbor9UndefinedC1ERKS0_": ["address", "address"],
+    "ritual_meta_type_QtCbor_Undefined": ["address"]
   }
 }

@@ -34,6 +34,7 @@
     "ritual_get_25QXmlStreamPrivateTagStack8tagsDone": ["bool", "address"],
     "ritual_set_25QXmlStreamPrivateTagStack8tagsDone": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QXmlStreamPrivateTagStack": ["address"]
   }
 }

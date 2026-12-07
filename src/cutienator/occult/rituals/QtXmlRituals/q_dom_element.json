@@ -93,6 +93,7 @@
     "ritual_ZNK11QDomElement8nodeTypeEv": ["int", "address"],
     "ritual_ZNK11QDomElement4textEv": ["text", "address"],
     "ritual_ZN11QDomElementC1EP18QDomElementPrivate": ["address", "address"],
-    "ritual_ZN11QDomElementD1Ev": ["nothing", "address"]
+    "ritual_ZN11QDomElementD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QDomElement": ["address"]
   }
 }

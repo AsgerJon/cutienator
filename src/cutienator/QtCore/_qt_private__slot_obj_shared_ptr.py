@@ -18,9 +18,8 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
-
   from .QtPrivate import QSlotObjectBase
+  from typing import Never, Optional
 
 
 class SlotObjSharedPtr(CuteMixin, metaclass=MetaCute):

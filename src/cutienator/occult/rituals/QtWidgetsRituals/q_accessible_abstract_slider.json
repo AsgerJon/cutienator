@@ -67,6 +67,7 @@
     ],
     "ritual_own_ZNK25QAccessibleAbstractSlider13attributeKeysEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QAccessibleAbstractSlider": ["address"]
   }
 }

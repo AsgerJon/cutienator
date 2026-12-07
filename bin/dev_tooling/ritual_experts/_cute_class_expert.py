@@ -661,6 +661,16 @@ class CuteClassExpert(RitualExpert):
       return spelled
     return re.sub(r'(?<![\w:])[A-Za-z_]\w*(?![\w:])', spell, spelled)
 
+  @staticmethod
+  def _joinArgument(cppType: str, name: str) -> str:
+    """Writes one argument of a function of the Cute++ class, a type
+    and its name, as 'CppText.joinType' does; the address of a function,
+    as 'void (*)()', gets its name inside the brackets, 'void
+    (*callback)()', as C++ declares one."""
+    if '(*)' in cppType and name:
+      return cppType.replace('(*)', '(*%s)' % name, 1)
+    return CppText.joinType(cppType, name)
+
   def _writeOverride(self, index: int, function: Record) -> List[str]:
     """Gives the lines of one function of the Cute++ class."""
     cuteName = self.getGenerator().getCuteClassName()
@@ -668,7 +678,7 @@ class CuteClassExpert(RitualExpert):
     giving, words = function['giving'], function['words']
     arguments = function['arguments']
     shown = ', '.join(
-        CppText.joinType(self._spellFor(function, a['written']), a['name'])
+        self._joinArgument(self._spellFor(function, a['written']), a['name'])
         for a in arguments)
     tail = ''.join(' %s' % w for w in ('const', 'noexcept') if w in words)
     givingWritten = self._spellFor(function, giving['written'])
@@ -686,7 +696,7 @@ class CuteClassExpert(RitualExpert):
       lines.append('  %s' % opening)
       for place, argument in enumerate(arguments):
         end = ')%s override {' % tail if place == len(arguments) - 1 else ','
-        lines.append('      %s%s' % (CppText.joinType(
+        lines.append('      %s%s' % (self._joinArgument(
             self._spellFor(function, argument['written']),
             argument['name']), end))
     callName = '%sCall%d' % (cuteName, index)

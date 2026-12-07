@@ -47,6 +47,7 @@
     "ritual_get_19QVideoWidgetPrivate7isEglfs": ["bool", "address"],
     "ritual_set_19QVideoWidgetPrivate7isEglfs": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QVideoWidgetPrivate": ["address"]
   }
 }

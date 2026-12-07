@@ -30,6 +30,7 @@
     ],
     "ritual_set_13QStateMachine12WrappedEvent7m_event": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QStateMachine_WrappedEvent": ["address"]
   }
 }

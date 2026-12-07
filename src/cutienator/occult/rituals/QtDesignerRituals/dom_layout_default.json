@@ -48,6 +48,7 @@
     "ritual_get_16DomLayoutDefault17m_has_attr_margin": ["bool", "address"],
     "ritual_set_16DomLayoutDefault17m_has_attr_margin": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_DomLayoutDefault": ["address"]
   }
 }

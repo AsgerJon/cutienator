@@ -167,3 +167,35 @@ QFutureCallOutInterface *ritual_ZN23QFutureCallOutInterfaceC1Ev() {
 
 #endif  // QT_CONFIG(future)
 #endif  // QT_CONFIG(future)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(future)
+#if QT_CONFIG(future)
+
+//  the QMetaType of QFutureCallOutInterface, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QFutureCallOutInterface() {
+  return new QMetaType(QMetaType::fromType<QFutureCallOutInterface>());
+}
+
+//  the QMetaType of QList<QFutureCallOutInterface *>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QFutureCallOutInterface_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QFutureCallOutInterface *>>());
+}
+
+//  the QMetaSequence of QList<QFutureCallOutInterface *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QFutureCallOutInterface_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QFutureCallOutInterface *>>());
+}
+
+#endif  // QT_CONFIG(future)
+#endif  // QT_CONFIG(future)

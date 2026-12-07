@@ -598,9 +598,10 @@ class QQnxNativeIo(QIODevice):
       are.
     """
     #  qint64 QQnxNativeIo::writeData(const char *a0, qint64 a1)
-    return self.uglySide.call(
-        'ritual_ZN12QQnxNativeIo9writeDataEPKcx', data, len(data),
-    )
+    ritual = 'ritual_ZN12QQnxNativeIo9writeDataEPKcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN12QQnxNativeIo9writeDataEPKcx'
+    return self.uglySide.call(ritual, data, len(data))
 
   @staticmethod
   def flush(*__, **_) -> Never:

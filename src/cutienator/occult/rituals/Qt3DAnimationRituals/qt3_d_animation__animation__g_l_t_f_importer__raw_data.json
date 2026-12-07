@@ -22,6 +22,9 @@
     ],
     "ritual_ZN13Qt3DAnimation9Animation12GLTFImporter7RawDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_Qt3DAnimation_Animation_GLTFImporter_RawData": [
+      "address"
     ]
   }
 }

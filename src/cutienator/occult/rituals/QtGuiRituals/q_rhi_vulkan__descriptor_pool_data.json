@@ -27,6 +27,7 @@
     ],
     "ritual_set_10QRhiVulkan18DescriptorPoolData15allocedDescSets": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QRhiVulkan_DescriptorPoolData": ["address"]
   }
 }

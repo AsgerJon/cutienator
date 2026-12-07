@@ -66,6 +66,7 @@
     ],
     "ritual_own_ZN15QGles2SwapChain33newCompatibleRenderPassDescriptorEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QGles2SwapChain": ["address"]
   }
 }

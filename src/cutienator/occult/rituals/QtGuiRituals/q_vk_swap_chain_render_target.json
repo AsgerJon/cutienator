@@ -37,6 +37,7 @@
     "ritual_get_24QVkSwapChainRenderTarget1d": ["address", "address"],
     "ritual_set_24QVkSwapChainRenderTarget1d": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QVkSwapChainRenderTarget": ["address"]
   }
 }

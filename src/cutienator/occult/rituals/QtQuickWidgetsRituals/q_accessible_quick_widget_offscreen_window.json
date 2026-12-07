@@ -28,6 +28,7 @@
     ],
     "ritual_own_ZNK37QAccessibleQuickWidgetOffscreenWindow12indexOfChildEPK20QAccessibleInterface": [
       "int", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QAccessibleQuickWidgetOffscreenWindow": ["address"]
   }
 }

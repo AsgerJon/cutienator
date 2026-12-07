@@ -11,6 +11,7 @@
     "ritual_get_11QSvgHandler11SvgFontData10fontFamily": ["text", "address"],
     "ritual_set_11QSvgHandler11SvgFontData10fontFamily": [
       "nothing", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_QSvgHandler_SvgFontData": ["address"]
   }
 }

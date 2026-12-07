@@ -130,6 +130,8 @@
     "ritual_cute_aspect_job_vector_size": ["long long", "address"],
     "ritual_cute_aspect_job_vector_at": [
       "address", "address", "long long"
-    ]
+    ],
+    "ritual_list_meta_type_Qt3DCore__QAbstractAspect_ptr": ["address"],
+    "ritual_list_meta_sequence_Qt3DCore__QAbstractAspect_ptr": ["address"]
   }
 }

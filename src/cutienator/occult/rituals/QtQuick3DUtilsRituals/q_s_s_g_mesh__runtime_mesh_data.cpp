@@ -186,3 +186,16 @@ void ritual_set_8QSSGMesh15RuntimeMeshData8m_stride(
     int value) {
   self->m_stride = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QSSGMesh::RuntimeMeshData, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSSGMesh_RuntimeMeshData() {
+  return new QMetaType(QMetaType::fromType<QSSGMesh::RuntimeMeshData>());
+}

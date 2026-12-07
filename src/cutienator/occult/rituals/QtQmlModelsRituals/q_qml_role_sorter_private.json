@@ -17,6 +17,10 @@
     ],
     "ritual_set_21QQmlRoleSorterPrivate19m_roleNameValidated": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_take_QQmlRoleSorterPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QQmlRoleSorterPrivate": ["address"]
   }
 }

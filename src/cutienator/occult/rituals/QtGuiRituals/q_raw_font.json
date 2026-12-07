@@ -88,6 +88,7 @@
     "ritual_drop_QRawFont__QList_quint32": ["nothing", "address"],
     "ritual_drop_QRawFont__QList_QFontDatabase_WritingSystem": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QRawFont": ["address"]
   }
 }

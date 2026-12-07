@@ -17,6 +17,7 @@
     "ritual_get_23Scatter3DChangeBitField11itemChanged": ["bool", "address"],
     "ritual_set_23Scatter3DChangeBitField11itemChanged": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_Scatter3DChangeBitField": ["address"]
   }
 }

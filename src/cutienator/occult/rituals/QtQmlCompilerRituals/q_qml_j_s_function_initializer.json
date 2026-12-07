@@ -26,6 +26,7 @@
     "ritual_get_25QQmlJSFunctionInitializer8m_logger": ["address", "address"],
     "ritual_set_25QQmlJSFunctionInitializer8m_logger": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlJSFunctionInitializer": ["address"]
   }
 }

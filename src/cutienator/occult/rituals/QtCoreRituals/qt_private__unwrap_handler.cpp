@@ -33,3 +33,20 @@ QtPrivate::UnwrapHandler *ritual_ZN9QtPrivate13UnwrapHandlerC1ERKS0_(
 }
 
 #endif  // QT_CONFIG(future)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(future)
+
+//  the QMetaType of QtPrivate::UnwrapHandler, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QtPrivate_UnwrapHandler() {
+  return new QMetaType(QMetaType::fromType<QtPrivate::UnwrapHandler>());
+}
+
+#endif  // QT_CONFIG(future)

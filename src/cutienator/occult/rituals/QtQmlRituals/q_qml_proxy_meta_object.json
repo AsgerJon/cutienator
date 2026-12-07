@@ -51,6 +51,10 @@
     "ritual_get_19QQmlProxyMetaObject6object": ["address", "address"],
     "ritual_set_19QQmlProxyMetaObject6object": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_own_ZN19QQmlProxyMetaObject8metaCallEP7QObjectN11QMetaObject4CallEiPPv": [
+      "int", "address", "address", "int", "int", "address"
+    ],
+    "ritual_meta_type_QQmlProxyMetaObject": ["address"]
   }
 }

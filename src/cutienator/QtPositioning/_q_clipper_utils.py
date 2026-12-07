@@ -74,6 +74,9 @@ class QClipperUtils(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QClipperUtils back gives a copy the ritual made for
     Python, in a new cute QClipperUtils.
+  - Qt's QClipperUtils has static functions beside functions of the object at
+    'pointInPolygon'. Through an object, as in C++, a call only a static
+    function takes is handed to it, through the class.
   """
 
   #  The enums Qt writes inside QClipperUtils, each a class in here as in
@@ -171,6 +174,16 @@ class QClipperUtils(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK13QClipperUtils14pointInPolygonERK15QDoubleVector2D',
         self._valueOf(point),
     )
+
+  @overload(QDoubleVector2D, QList[QDoubleVector2D])
+  def pointInPolygon(self, *args: object, **kwargs: object) -> int:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QClipperUtils.pointInPolygon(...)',
+    which calls Qt's 'static int QClipperUtils::pointInPolygon(const
+    QDoubleVector2D &point, const QList<QDoubleVector2D> &polygon)'.
+    """
+    return QClipperUtils.pointInPolygon(*args, **kwargs)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

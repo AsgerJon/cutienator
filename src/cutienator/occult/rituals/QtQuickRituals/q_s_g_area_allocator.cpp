@@ -135,3 +135,15 @@ void ritual_set_16QSGAreaAllocator6m_size(
     const QSize *value) {
   self->m_size = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QSGAreaAllocator, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSGAreaAllocator() {
+  return new QMetaType(QMetaType::fromType<QSGAreaAllocator>());
+}

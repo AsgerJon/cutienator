@@ -233,6 +233,8 @@
     "ritual_get_14QWindowPrivate14topLevelScreen": ["address", "address"],
     "ritual_set_14QWindowPrivate14topLevelScreen": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QWindowPrivate": ["address"],
+    "ritual_method_list_QWindowPrivate": ["address"]
   }
 }

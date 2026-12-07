@@ -39,6 +39,9 @@
     "ritual_get_18QQuickProfilerData9detailUrl": ["address", "address"],
     "ritual_set_18QQuickProfilerData9detailUrl": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickProfilerData": ["address"],
+    "ritual_list_meta_type_QQuickProfilerData": ["address"],
+    "ritual_list_meta_sequence_QQuickProfilerData": ["address"]
   }
 }

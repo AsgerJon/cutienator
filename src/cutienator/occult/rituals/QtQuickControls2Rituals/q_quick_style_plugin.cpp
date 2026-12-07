@@ -16,32 +16,34 @@
 typedef QString * (*CuteQQuickStylePluginCall0)(const void *, int *);
 typedef void (*CuteQQuickStylePluginCall1)(const void *, QQuickTheme *, int *);
 typedef void (*CuteQQuickStylePluginCall2)(const void *, int *);
-typedef void (*CuteQQuickStylePluginCall3)(const void *, int *);
+typedef void (*CuteQQuickStylePluginCall3)(const void *, const char *, int *);
+typedef void (*CuteQQuickStylePluginCall4)(const void *, int *);
+typedef void (*CuteQQuickStylePluginCall5)(const void *, QQmlEngine *, const char *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQQuickStylePluginCall4)(const void *, QEvent *, int *);
+typedef bool (*CuteQQuickStylePluginCall6)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQQuickStylePluginCall5)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQQuickStylePluginCall7)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickStylePluginCall6)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQQuickStylePluginCall8)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickStylePluginCall7)(const void *, QChildEvent *, int *);
+typedef void (*CuteQQuickStylePluginCall9)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickStylePluginCall8)(const void *, QEvent *, int *);
+typedef void (*CuteQQuickStylePluginCall10)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickStylePluginCall9)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQQuickStylePluginCall11)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickStylePluginCall10)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQQuickStylePluginCall12)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 class CuteQQuickStylePlugin : public QQuickStylePlugin {
 public:
   using QQuickStylePlugin::QQuickStylePlugin;
-  void *taken[11] = {};
+  void *taken[13] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK17QQuickStylePlugin4nameEv")) {
@@ -56,49 +58,57 @@ public:
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN19QQmlExtensionPlugin15unregisterTypesEv")) {
+    if (!std::strcmp(key, "_ZN27QQmlTypesExtensionInterface13registerTypesEPKc")) {
       taken[3] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN19QQmlExtensionPlugin15unregisterTypesEv")) {
+      taken[4] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN22QQmlExtensionInterface16initializeEngineEP10QQmlEnginePKc")) {
+      taken[5] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[4] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[5] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[6] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[7] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[8] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[9] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[10] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+      taken[11] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[12] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -108,58 +118,81 @@ public:
   //  QString QQuickStylePlugin::name() const
   QString name() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQQuickStylePluginCall0 call = reinterpret_cast<CuteQQuickStylePluginCall0>(taken[0]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQQuickStylePluginCall0 cuteCall = reinterpret_cast<CuteQQuickStylePluginCall0>(taken[0]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
-    return {};
+    return QString();
   }
 
   //  void QQuickStylePlugin::initializeTheme(QQuickTheme *theme)
   void initializeTheme(QQuickTheme *theme) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQQuickStylePluginCall1 call = reinterpret_cast<CuteQQuickStylePluginCall1>(taken[1]);
-      call(this, theme, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickStylePluginCall1 cuteCall = reinterpret_cast<CuteQQuickStylePluginCall1>(taken[1]);
+      cuteCall(this, theme, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QQuickStylePlugin::updateTheme()
   void updateTheme() override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQQuickStylePluginCall2 call = reinterpret_cast<CuteQQuickStylePluginCall2>(taken[2]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickStylePluginCall2 cuteCall = reinterpret_cast<CuteQQuickStylePluginCall2>(taken[2]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickStylePlugin::updateTheme();
   }
 
+  //  void QQuickStylePlugin::registerTypes(const char *uri)
+  void registerTypes(const char *uri) override {
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQQuickStylePluginCall3 cuteCall = reinterpret_cast<CuteQQuickStylePluginCall3>(taken[3]);
+      cuteCall(this, uri, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QQuickStylePlugin::registerTypes(uri);
+  }
+
   //  void QQuickStylePlugin::unregisterTypes()
   void unregisterTypes() override {
-    if (taken[3]) {
-      int handled = 0;
-      CuteQQuickStylePluginCall3 call = reinterpret_cast<CuteQQuickStylePluginCall3>(taken[3]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQQuickStylePluginCall4 cuteCall = reinterpret_cast<CuteQQuickStylePluginCall4>(taken[4]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickStylePlugin::unregisterTypes();
+  }
+
+  //  void QQmlExtensionPlugin::initializeEngine(QQmlEngine *engine, const
+  //      char *uri)
+  void initializeEngine(QQmlEngine *engine, const char *uri) override {
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQQuickStylePluginCall5 cuteCall = reinterpret_cast<CuteQQuickStylePluginCall5>(taken[5]);
+      cuteCall(this, engine, uri, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QQmlExtensionPlugin::initializeEngine(engine, uri);
   }
 
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQQuickStylePluginCall4 call = reinterpret_cast<CuteQQuickStylePluginCall4>(taken[4]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQQuickStylePluginCall6 cuteCall = reinterpret_cast<CuteQQuickStylePluginCall6>(taken[6]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -168,11 +201,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQQuickStylePluginCall5 call = reinterpret_cast<CuteQQuickStylePluginCall5>(taken[5]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQQuickStylePluginCall7 cuteCall = reinterpret_cast<CuteQQuickStylePluginCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -181,11 +214,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQQuickStylePluginCall6 call = reinterpret_cast<CuteQQuickStylePluginCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQQuickStylePluginCall8 cuteCall = reinterpret_cast<CuteQQuickStylePluginCall8>(taken[8]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -194,11 +227,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQQuickStylePluginCall7 call = reinterpret_cast<CuteQQuickStylePluginCall7>(taken[7]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQQuickStylePluginCall9 cuteCall = reinterpret_cast<CuteQQuickStylePluginCall9>(taken[9]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -207,11 +240,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQQuickStylePluginCall8 call = reinterpret_cast<CuteQQuickStylePluginCall8>(taken[8]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQQuickStylePluginCall10 cuteCall = reinterpret_cast<CuteQQuickStylePluginCall10>(taken[10]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -220,11 +253,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQQuickStylePluginCall9 call = reinterpret_cast<CuteQQuickStylePluginCall9>(taken[9]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQQuickStylePluginCall11 cuteCall = reinterpret_cast<CuteQQuickStylePluginCall11>(taken[11]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -233,11 +266,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQQuickStylePluginCall10 call = reinterpret_cast<CuteQQuickStylePluginCall10>(taken[10]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQQuickStylePluginCall12 cuteCall = reinterpret_cast<CuteQQuickStylePluginCall12>(taken[12]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -413,4 +446,16 @@ extern "C" Q_DECL_EXPORT
 void ritual_own_ZN17QQuickStylePlugin15unregisterTypesEv(
     QQuickStylePlugin *self) {
   self->QQuickStylePlugin::unregisterTypes();
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QQuickStylePlugin::registerTypes(const char *uri)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN17QQuickStylePlugin13registerTypesEPKc(
+    QQuickStylePlugin *self,
+    const char *uri) {
+  self->QQuickStylePlugin::registerTypes(uri);
 }

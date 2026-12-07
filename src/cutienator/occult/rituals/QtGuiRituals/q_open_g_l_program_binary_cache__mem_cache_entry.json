@@ -22,6 +22,7 @@
     ],
     "ritual_ZN25QOpenGLProgramBinaryCache13MemCacheEntryD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpenGLProgramBinaryCache_MemCacheEntry": ["address"]
   }
 }

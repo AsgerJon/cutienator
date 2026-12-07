@@ -47,6 +47,7 @@
     ],
     "ritual_set_22QDBusConnectionPrivate14ObjectTreeNode8children": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QDBusConnectionPrivate_ObjectTreeNode": ["address"]
   }
 }

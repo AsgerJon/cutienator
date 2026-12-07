@@ -15,6 +15,7 @@
     "ritual_set_19QKeySequencePrivate3ref": ["nothing", "address", "address"],
     "ritual_ZN19QKeySequencePrivate12encodeStringE15QKeyCombinationN12QKeySequence14SequenceFormatE": [
       "text", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QKeySequencePrivate": ["address"]
   }
 }

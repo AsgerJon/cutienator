@@ -39,6 +39,7 @@
     ],
     "ritual_set_16QLockFilePrivate12LockFileInfo6bootid": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QLockFilePrivate_LockFileInfo": ["address"]
   }
 }

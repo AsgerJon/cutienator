@@ -24,6 +24,7 @@
     "ritual_get_5HPack7Encoder15compressStrings": ["bool", "address"],
     "ritual_set_5HPack7Encoder15compressStrings": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_HPack_Encoder": ["address"]
   }
 }

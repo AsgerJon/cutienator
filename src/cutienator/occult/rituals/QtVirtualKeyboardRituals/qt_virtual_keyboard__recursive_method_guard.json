@@ -16,6 +16,7 @@
     ],
     "ritual_get_17QtVirtualKeyboard20RecursiveMethodGuard10m_acquired": [
       "bool", "address"
-    ]
+    ],
+    "ritual_meta_type_QtVirtualKeyboard_RecursiveMethodGuard": ["address"]
   }
 }

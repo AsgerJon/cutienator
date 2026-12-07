@@ -13,6 +13,7 @@
       "nothing", "address", "float"
     ],
     "ritual_get_9QRhiGles27Scratch8data32_t1i": ["int", "address"],
-    "ritual_set_9QRhiGles27Scratch8data32_t1i": ["nothing", "address", "int"]
+    "ritual_set_9QRhiGles27Scratch8data32_t1i": ["nothing", "address", "int"],
+    "ritual_meta_type_QRhiGles2_Scratch_data32_t": ["address"]
   }
 }

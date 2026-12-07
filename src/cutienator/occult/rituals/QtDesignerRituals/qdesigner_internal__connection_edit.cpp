@@ -98,36 +98,37 @@ typedef void (*Cuteqdesigner_internal_ConnectionEditCall41)(const void *, QDragL
 typedef void (*Cuteqdesigner_internal_ConnectionEditCall42)(const void *, QDropEvent *, int *);
 #endif  // QT_CONFIG(draganddrop)
 typedef void (*Cuteqdesigner_internal_ConnectionEditCall43)(const void *, QHideEvent *, int *);
-typedef void (*Cuteqdesigner_internal_ConnectionEditCall44)(const void *, QEvent *, int *);
-typedef int (*Cuteqdesigner_internal_ConnectionEditCall45)(const void *, int, int *);
-typedef void (*Cuteqdesigner_internal_ConnectionEditCall46)(const void *, QPainter *, int *);
-typedef void * (*Cuteqdesigner_internal_ConnectionEditCall47)(const void *, QPoint *, int *);
-typedef void * (*Cuteqdesigner_internal_ConnectionEditCall48)(const void *, int *);
-typedef void (*Cuteqdesigner_internal_ConnectionEditCall49)(const void *, QInputMethodEvent *, int *);
-typedef const QVariant * (*Cuteqdesigner_internal_ConnectionEditCall50)(const void *, int, int *);
-typedef bool (*Cuteqdesigner_internal_ConnectionEditCall51)(const void *, bool, int *);
+typedef bool (*Cuteqdesigner_internal_ConnectionEditCall44)(const void *, const QByteArray *, void *, qintptr *, int *);
+typedef void (*Cuteqdesigner_internal_ConnectionEditCall45)(const void *, QEvent *, int *);
+typedef int (*Cuteqdesigner_internal_ConnectionEditCall46)(const void *, int, int *);
+typedef void (*Cuteqdesigner_internal_ConnectionEditCall47)(const void *, QPainter *, int *);
+typedef void * (*Cuteqdesigner_internal_ConnectionEditCall48)(const void *, QPoint *, int *);
+typedef void * (*Cuteqdesigner_internal_ConnectionEditCall49)(const void *, int *);
+typedef void (*Cuteqdesigner_internal_ConnectionEditCall50)(const void *, QInputMethodEvent *, int *);
+typedef const QVariant * (*Cuteqdesigner_internal_ConnectionEditCall51)(const void *, int, int *);
+typedef bool (*Cuteqdesigner_internal_ConnectionEditCall52)(const void *, bool, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*Cuteqdesigner_internal_ConnectionEditCall52)(const void *, QObject *, QEvent *, int *);
+typedef bool (*Cuteqdesigner_internal_ConnectionEditCall53)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*Cuteqdesigner_internal_ConnectionEditCall53)(const void *, QTimerEvent *, int *);
+typedef void (*Cuteqdesigner_internal_ConnectionEditCall54)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*Cuteqdesigner_internal_ConnectionEditCall54)(const void *, QChildEvent *, int *);
+typedef void (*Cuteqdesigner_internal_ConnectionEditCall55)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*Cuteqdesigner_internal_ConnectionEditCall55)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*Cuteqdesigner_internal_ConnectionEditCall56)(const void *, const QMetaMethod *, int *);
+typedef void (*Cuteqdesigner_internal_ConnectionEditCall56)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*Cuteqdesigner_internal_ConnectionEditCall57)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*Cuteqdesigner_internal_ConnectionEditCall58)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class Cuteqdesigner_internal_ConnectionEdit : public qdesigner_internal::ConnectionEdit {
 public:
   using qdesigner_internal::ConnectionEdit::ConnectionEdit;
-  void *taken[58] = {};
+  void *taken[59] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN18qdesigner_internal14ConnectionEdit9setSourceEPNS_10ConnectionERK7QString")) {
@@ -324,71 +325,75 @@ public:
       taken[43] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget11changeEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget11nativeEventERK10QByteArrayPvPx")) {
       taken[44] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice6metricENS_17PaintDeviceMetricE")) {
+    if (!std::strcmp(key, "_ZN7QWidget11changeEventEP6QEvent")) {
       taken[45] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice11initPainterEP8QPainter")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice6metricENS_17PaintDeviceMetricE")) {
       taken[46] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice10redirectedEP6QPoint")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice11initPainterEP8QPainter")) {
       taken[47] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice13sharedPainterEv")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice10redirectedEP6QPoint")) {
       taken[48] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget16inputMethodEventEP17QInputMethodEvent")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice13sharedPainterEv")) {
       taken[49] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK7QWidget16inputMethodQueryEN2Qt16InputMethodQueryE")) {
+    if (!std::strcmp(key, "_ZN7QWidget16inputMethodEventEP17QInputMethodEvent")) {
       taken[50] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget18focusNextPrevChildEb")) {
+    if (!std::strcmp(key, "_ZNK7QWidget16inputMethodQueryEN2Qt16InputMethodQueryE")) {
       taken[51] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN7QWidget18focusNextPrevChildEb")) {
+      taken[52] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[52] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[53] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[54] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[55] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[56] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[57] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[58] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -401,10 +406,10 @@ public:
       qdesigner_internal::Connection *con,
       const QString &obj_name) override {
     if (taken[0]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall0 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall0>(taken[0]);
-      call(this, con, &obj_name, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall0 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall0>(taken[0]);
+      cuteCall(this, con, &obj_name, &cuteHandled);
+      if (cuteHandled) return;
     }
     qdesigner_internal::ConnectionEdit::setSource(con, obj_name);
   }
@@ -415,10 +420,10 @@ public:
       qdesigner_internal::Connection *con,
       const QString &obj_name) override {
     if (taken[1]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall1 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall1>(taken[1]);
-      call(this, con, &obj_name, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall1 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall1>(taken[1]);
+      cuteCall(this, con, &obj_name, &cuteHandled);
+      if (cuteHandled) return;
     }
     qdesigner_internal::ConnectionEdit::setTarget(con, obj_name);
   }
@@ -426,10 +431,10 @@ public:
   //  void qdesigner_internal::ConnectionEdit::showEvent(QShowEvent *a0)
   void showEvent(QShowEvent *a0) override {
     if (taken[2]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall2 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall2>(taken[2]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall2 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall2>(taken[2]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     qdesigner_internal::ConnectionEdit::showEvent(a0);
   }
@@ -437,10 +442,10 @@ public:
   //  void qdesigner_internal::ConnectionEdit::deleteSelected()
   void deleteSelected() override {
     if (taken[3]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall3 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall3>(taken[3]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall3 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall3>(taken[3]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     qdesigner_internal::ConnectionEdit::deleteSelected();
   }
@@ -449,10 +454,10 @@ public:
   //      *background)
   void setBackground(QWidget *background) override {
     if (taken[4]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall4 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall4>(taken[4]);
-      call(this, background, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall4 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall4>(taken[4]);
+      cuteCall(this, background, &cuteHandled);
+      if (cuteHandled) return;
     }
     qdesigner_internal::ConnectionEdit::setBackground(background);
   }
@@ -460,10 +465,10 @@ public:
   //  void qdesigner_internal::ConnectionEdit::updateBackground()
   void updateBackground() override {
     if (taken[5]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall5 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall5>(taken[5]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall5 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall5>(taken[5]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     qdesigner_internal::ConnectionEdit::updateBackground();
   }
@@ -471,10 +476,10 @@ public:
   //  void qdesigner_internal::ConnectionEdit::widgetRemoved(QWidget *w)
   void widgetRemoved(QWidget *w) override {
     if (taken[6]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall6 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall6>(taken[6]);
-      call(this, w, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall6 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall6>(taken[6]);
+      cuteCall(this, w, &cuteHandled);
+      if (cuteHandled) return;
     }
     qdesigner_internal::ConnectionEdit::widgetRemoved(w);
   }
@@ -482,10 +487,10 @@ public:
   //  void qdesigner_internal::ConnectionEdit::objectRemoved(QObject *o)
   void objectRemoved(QObject *o) override {
     if (taken[7]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall7 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall7>(taken[7]);
-      call(this, o, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall7 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall7>(taken[7]);
+      cuteCall(this, o, &cuteHandled);
+      if (cuteHandled) return;
     }
     qdesigner_internal::ConnectionEdit::objectRemoved(o);
   }
@@ -493,10 +498,10 @@ public:
   //  void qdesigner_internal::ConnectionEdit::paintEvent(QPaintEvent *e)
   void paintEvent(QPaintEvent *e) override {
     if (taken[8]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall8 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall8>(taken[8]);
-      call(this, e, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall8 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall8>(taken[8]);
+      cuteCall(this, e, &cuteHandled);
+      if (cuteHandled) return;
     }
     qdesigner_internal::ConnectionEdit::paintEvent(e);
   }
@@ -505,10 +510,10 @@ public:
   //      *e)
   void mouseMoveEvent(QMouseEvent *e) override {
     if (taken[9]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall9 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall9>(taken[9]);
-      call(this, e, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall9 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall9>(taken[9]);
+      cuteCall(this, e, &cuteHandled);
+      if (cuteHandled) return;
     }
     qdesigner_internal::ConnectionEdit::mouseMoveEvent(e);
   }
@@ -517,10 +522,10 @@ public:
   //      *e)
   void mousePressEvent(QMouseEvent *e) override {
     if (taken[10]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall10 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall10>(taken[10]);
-      call(this, e, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall10 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall10>(taken[10]);
+      cuteCall(this, e, &cuteHandled);
+      if (cuteHandled) return;
     }
     qdesigner_internal::ConnectionEdit::mousePressEvent(e);
   }
@@ -530,10 +535,10 @@ public:
   //      *e)
   void mouseReleaseEvent(QMouseEvent *e) override {
     if (taken[11]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall11 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall11>(taken[11]);
-      call(this, e, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall11 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall11>(taken[11]);
+      cuteCall(this, e, &cuteHandled);
+      if (cuteHandled) return;
     }
     qdesigner_internal::ConnectionEdit::mouseReleaseEvent(e);
   }
@@ -541,10 +546,10 @@ public:
   //  void qdesigner_internal::ConnectionEdit::keyPressEvent(QKeyEvent *e)
   void keyPressEvent(QKeyEvent *e) override {
     if (taken[12]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall12 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall12>(taken[12]);
-      call(this, e, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall12 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall12>(taken[12]);
+      cuteCall(this, e, &cuteHandled);
+      if (cuteHandled) return;
     }
     qdesigner_internal::ConnectionEdit::keyPressEvent(e);
   }
@@ -554,10 +559,10 @@ public:
   //      vent *e)
   void mouseDoubleClickEvent(QMouseEvent *e) override {
     if (taken[13]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall13 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall13>(taken[13]);
-      call(this, e, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall13 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall13>(taken[13]);
+      cuteCall(this, e, &cuteHandled);
+      if (cuteHandled) return;
     }
     qdesigner_internal::ConnectionEdit::mouseDoubleClickEvent(e);
   }
@@ -565,10 +570,10 @@ public:
   //  void qdesigner_internal::ConnectionEdit::resizeEvent(QResizeEvent *e)
   void resizeEvent(QResizeEvent *e) override {
     if (taken[14]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall14 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall14>(taken[14]);
-      call(this, e, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall14 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall14>(taken[14]);
+      cuteCall(this, e, &cuteHandled);
+      if (cuteHandled) return;
     }
     qdesigner_internal::ConnectionEdit::resizeEvent(e);
   }
@@ -578,10 +583,10 @@ public:
   //      uEvent *event)
   void contextMenuEvent(QContextMenuEvent *event) override {
     if (taken[15]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall15 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall15>(taken[15]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall15 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall15>(taken[15]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     qdesigner_internal::ConnectionEdit::contextMenuEvent(event);
   }
@@ -594,10 +599,10 @@ public:
       QWidget *source,
       QWidget *target) override {
     if (taken[16]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall16 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall16>(taken[16]);
-      void * given = call(this, source, target, &handled);
-      if (handled) return static_cast<qdesigner_internal::Connection *>(given);
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall16 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall16>(taken[16]);
+      void * cuteGiven = cuteCall(this, source, target, &cuteHandled);
+      if (cuteHandled) return static_cast<qdesigner_internal::Connection *>(cuteGiven);
     }
     return qdesigner_internal::ConnectionEdit::createConnection(source, target);
   }
@@ -606,10 +611,10 @@ public:
   //      *con)
   void modifyConnection(qdesigner_internal::Connection *con) override {
     if (taken[17]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall17 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall17>(taken[17]);
-      call(this, con, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall17 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall17>(taken[17]);
+      cuteCall(this, con, &cuteHandled);
+      if (cuteHandled) return;
     }
     qdesigner_internal::ConnectionEdit::modifyConnection(con);
   }
@@ -618,10 +623,10 @@ public:
   //      &pos) const
   QWidget *widgetAt(const QPoint &pos) const override {
     if (taken[18]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall18 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall18>(taken[18]);
-      void * given = call(this, &pos, &handled);
-      if (handled) return static_cast<QWidget *>(given);
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall18 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall18>(taken[18]);
+      void * cuteGiven = cuteCall(this, &pos, &cuteHandled);
+      if (cuteHandled) return static_cast<QWidget *>(cuteGiven);
     }
     return qdesigner_internal::ConnectionEdit::widgetAt(pos);
   }
@@ -630,10 +635,10 @@ public:
   //      &menu)
   void createContextMenu(QMenu &menu) override {
     if (taken[19]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall19 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall19>(taken[19]);
-      call(this, &menu, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall19 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall19>(taken[19]);
+      cuteCall(this, &menu, &cuteHandled);
+      if (cuteHandled) return;
     }
     qdesigner_internal::ConnectionEdit::createContextMenu(menu);
   }
@@ -642,10 +647,10 @@ public:
   //      *target, const QPoint &pos)
   void endConnection(QWidget *target, const QPoint &pos) override {
     if (taken[20]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall20 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall20>(taken[20]);
-      call(this, target, &pos, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall20 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall20>(taken[20]);
+      cuteCall(this, target, &pos, &cuteHandled);
+      if (cuteHandled) return;
     }
     qdesigner_internal::ConnectionEdit::endConnection(target, pos);
   }
@@ -653,10 +658,10 @@ public:
   //  int QWidget::devType() const
   int devType() const override {
     if (taken[21]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall21 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall21>(taken[21]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall21 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall21>(taken[21]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::devType();
   }
@@ -664,10 +669,10 @@ public:
   //  void QWidget::setVisible(bool visible)
   void setVisible(bool visible) override {
     if (taken[22]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall22 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall22>(taken[22]);
-      call(this, visible, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall22 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall22>(taken[22]);
+      cuteCall(this, visible, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::setVisible(visible);
   }
@@ -675,10 +680,10 @@ public:
   //  QSize QWidget::sizeHint() const
   QSize sizeHint() const override {
     if (taken[23]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall23 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall23>(taken[23]);
-      const QSize * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall23 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall23>(taken[23]);
+      const QSize * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QWidget::sizeHint();
   }
@@ -686,10 +691,10 @@ public:
   //  QSize QWidget::minimumSizeHint() const
   QSize minimumSizeHint() const override {
     if (taken[24]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall24 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall24>(taken[24]);
-      const QSize * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall24 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall24>(taken[24]);
+      const QSize * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QWidget::minimumSizeHint();
   }
@@ -697,10 +702,10 @@ public:
   //  int QWidget::heightForWidth(int a0) const
   int heightForWidth(int a0) const override {
     if (taken[25]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall25 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall25>(taken[25]);
-      int given = call(this, a0, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall25 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall25>(taken[25]);
+      int cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::heightForWidth(a0);
   }
@@ -708,10 +713,10 @@ public:
   //  bool QWidget::hasHeightForWidth() const
   bool hasHeightForWidth() const override {
     if (taken[26]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall26 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall26>(taken[26]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall26 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall26>(taken[26]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::hasHeightForWidth();
   }
@@ -719,10 +724,10 @@ public:
   //  QPaintEngine *QWidget::paintEngine() const
   QPaintEngine *paintEngine() const override {
     if (taken[27]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall27 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall27>(taken[27]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPaintEngine *>(given);
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall27 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall27>(taken[27]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPaintEngine *>(cuteGiven);
     }
     return QWidget::paintEngine();
   }
@@ -731,10 +736,10 @@ public:
   //  bool QWidget::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[28]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall28 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall28>(taken[28]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall28 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall28>(taken[28]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::event(event);
   }
@@ -744,10 +749,10 @@ public:
   //  void QWidget::wheelEvent(QWheelEvent *event)
   void wheelEvent(QWheelEvent *event) override {
     if (taken[29]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall29 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall29>(taken[29]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall29 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall29>(taken[29]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::wheelEvent(event);
   }
@@ -756,10 +761,10 @@ public:
   //  void QWidget::keyReleaseEvent(QKeyEvent *event)
   void keyReleaseEvent(QKeyEvent *event) override {
     if (taken[30]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall30 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall30>(taken[30]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall30 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall30>(taken[30]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::keyReleaseEvent(event);
   }
@@ -767,10 +772,10 @@ public:
   //  void QWidget::focusInEvent(QFocusEvent *event)
   void focusInEvent(QFocusEvent *event) override {
     if (taken[31]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall31 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall31>(taken[31]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall31 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall31>(taken[31]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::focusInEvent(event);
   }
@@ -778,10 +783,10 @@ public:
   //  void QWidget::focusOutEvent(QFocusEvent *event)
   void focusOutEvent(QFocusEvent *event) override {
     if (taken[32]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall32 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall32>(taken[32]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall32 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall32>(taken[32]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::focusOutEvent(event);
   }
@@ -789,10 +794,10 @@ public:
   //  void QWidget::enterEvent(QEnterEvent *event)
   void enterEvent(QEnterEvent *event) override {
     if (taken[33]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall33 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall33>(taken[33]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall33 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall33>(taken[33]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::enterEvent(event);
   }
@@ -800,10 +805,10 @@ public:
   //  void QWidget::leaveEvent(QEvent *event)
   void leaveEvent(QEvent *event) override {
     if (taken[34]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall34 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall34>(taken[34]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall34 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall34>(taken[34]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::leaveEvent(event);
   }
@@ -811,10 +816,10 @@ public:
   //  void QWidget::moveEvent(QMoveEvent *event)
   void moveEvent(QMoveEvent *event) override {
     if (taken[35]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall35 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall35>(taken[35]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall35 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall35>(taken[35]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::moveEvent(event);
   }
@@ -822,10 +827,10 @@ public:
   //  void QWidget::closeEvent(QCloseEvent *event)
   void closeEvent(QCloseEvent *event) override {
     if (taken[36]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall36 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall36>(taken[36]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall36 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall36>(taken[36]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::closeEvent(event);
   }
@@ -834,10 +839,10 @@ public:
   //  void QWidget::tabletEvent(QTabletEvent *event)
   void tabletEvent(QTabletEvent *event) override {
     if (taken[37]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall37 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall37>(taken[37]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall37 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall37>(taken[37]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::tabletEvent(event);
   }
@@ -847,10 +852,10 @@ public:
   //  void QWidget::actionEvent(QActionEvent *event)
   void actionEvent(QActionEvent *event) override {
     if (taken[38]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall38 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall38>(taken[38]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall38 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall38>(taken[38]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::actionEvent(event);
   }
@@ -860,10 +865,10 @@ public:
   //  void QWidget::dragEnterEvent(QDragEnterEvent *event)
   void dragEnterEvent(QDragEnterEvent *event) override {
     if (taken[39]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall39 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall39>(taken[39]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall39 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall39>(taken[39]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::dragEnterEvent(event);
   }
@@ -873,10 +878,10 @@ public:
   //  void QWidget::dragMoveEvent(QDragMoveEvent *event)
   void dragMoveEvent(QDragMoveEvent *event) override {
     if (taken[40]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall40 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall40>(taken[40]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall40 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall40>(taken[40]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::dragMoveEvent(event);
   }
@@ -886,10 +891,10 @@ public:
   //  void QWidget::dragLeaveEvent(QDragLeaveEvent *event)
   void dragLeaveEvent(QDragLeaveEvent *event) override {
     if (taken[41]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall41 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall41>(taken[41]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall41 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall41>(taken[41]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::dragLeaveEvent(event);
   }
@@ -899,10 +904,10 @@ public:
   //  void QWidget::dropEvent(QDropEvent *event)
   void dropEvent(QDropEvent *event) override {
     if (taken[42]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall42 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall42>(taken[42]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall42 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall42>(taken[42]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::dropEvent(event);
   }
@@ -911,98 +916,113 @@ public:
   //  void QWidget::hideEvent(QHideEvent *event)
   void hideEvent(QHideEvent *event) override {
     if (taken[43]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall43 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall43>(taken[43]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall43 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall43>(taken[43]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::hideEvent(event);
   }
 
+  //  bool QWidget::nativeEvent(const QByteArray &eventType, void *message,
+  //      qintptr *result)
+  bool nativeEvent(
+      const QByteArray &eventType,
+      void *message,
+      qintptr *result) override {
+    if (taken[44]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall44 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall44>(taken[44]);
+      bool cuteGiven = cuteCall(this, &eventType, message, result, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QWidget::nativeEvent(eventType, message, result);
+  }
+
   //  void QWidget::changeEvent(QEvent *a0)
   void changeEvent(QEvent *a0) override {
-    if (taken[44]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall44 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall44>(taken[44]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[45]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall45 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall45>(taken[45]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::changeEvent(a0);
   }
 
   //  int QWidget::metric(PaintDeviceMetric a0) const
   int metric(QPaintDevice::PaintDeviceMetric a0) const override {
-    if (taken[45]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall45 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall45>(taken[45]);
-      int given = call(this, static_cast<int>(a0), &handled);
-      if (handled) return given;
+    if (taken[46]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall46 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall46>(taken[46]);
+      int cuteGiven = cuteCall(this, static_cast<int>(a0), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::metric(a0);
   }
 
   //  void QWidget::initPainter(QPainter *painter) const
   void initPainter(QPainter *painter) const override {
-    if (taken[46]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall46 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall46>(taken[46]);
-      call(this, painter, &handled);
-      if (handled) return;
+    if (taken[47]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall47 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall47>(taken[47]);
+      cuteCall(this, painter, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::initPainter(painter);
   }
 
   //  QPaintDevice *QWidget::redirected(QPoint *offset) const
   QPaintDevice *redirected(QPoint *offset) const override {
-    if (taken[47]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall47 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall47>(taken[47]);
-      void * given = call(this, offset, &handled);
-      if (handled) return static_cast<QPaintDevice *>(given);
+    if (taken[48]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall48 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall48>(taken[48]);
+      void * cuteGiven = cuteCall(this, offset, &cuteHandled);
+      if (cuteHandled) return static_cast<QPaintDevice *>(cuteGiven);
     }
     return QWidget::redirected(offset);
   }
 
   //  QPainter *QWidget::sharedPainter() const
   QPainter *sharedPainter() const override {
-    if (taken[48]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall48 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall48>(taken[48]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPainter *>(given);
+    if (taken[49]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall49 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall49>(taken[49]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPainter *>(cuteGiven);
     }
     return QWidget::sharedPainter();
   }
 
   //  void QWidget::inputMethodEvent(QInputMethodEvent *a0)
   void inputMethodEvent(QInputMethodEvent *a0) override {
-    if (taken[49]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall49 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall49>(taken[49]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[50]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall50 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall50>(taken[50]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::inputMethodEvent(a0);
   }
 
   //  QVariant QWidget::inputMethodQuery(Qt::InputMethodQuery a0) const
   QVariant inputMethodQuery(Qt::InputMethodQuery a0) const override {
-    if (taken[50]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall50 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall50>(taken[50]);
-      const QVariant * given = call(this, static_cast<int>(a0), &handled);
-      if (handled && given) return *given;
+    if (taken[51]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall51 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall51>(taken[51]);
+      const QVariant * cuteGiven = cuteCall(this, static_cast<int>(a0), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QWidget::inputMethodQuery(a0);
   }
 
   //  bool QWidget::focusNextPrevChild(bool next)
   bool focusNextPrevChild(bool next) override {
-    if (taken[51]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall51 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall51>(taken[51]);
-      bool given = call(this, next, &handled);
-      if (handled) return given;
+    if (taken[52]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall52 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall52>(taken[52]);
+      bool cuteGiven = cuteCall(this, next, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::focusNextPrevChild(next);
   }
@@ -1010,11 +1030,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[52]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall52 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall52>(taken[52]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[53]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall53 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall53>(taken[53]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -1023,11 +1043,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[53]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall53 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall53>(taken[53]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[54]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall54 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall54>(taken[54]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -1036,11 +1056,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[54]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall54 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall54>(taken[54]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[55]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall55 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall55>(taken[55]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -1049,11 +1069,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[55]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall55 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall55>(taken[55]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[56]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall56 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall56>(taken[56]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -1062,11 +1082,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[56]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall56 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall56>(taken[56]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[57]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall57 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall57>(taken[57]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -1075,11 +1095,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[57]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ConnectionEditCall57 call = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall57>(taken[57]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[58]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ConnectionEditCall58 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ConnectionEditCall58>(taken[58]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }

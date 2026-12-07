@@ -58,6 +58,7 @@
     ],
     "ritual_set_24QAbstractLayoutStyleInfo15m_vSpacingState": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QAbstractLayoutStyleInfo": ["address"]
   }
 }

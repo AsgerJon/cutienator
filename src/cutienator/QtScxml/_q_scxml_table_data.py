@@ -61,6 +61,12 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
   - Each name of Qt's QScxmlTableData that has no cute function yet,
     '__init__', 'dataNames', 'instructions', holds a function that raises
     'NotImplementedError', and its docstring says why.
+  - A class of a program built on QScxmlTableData writes a function of
+    '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -92,9 +98,6 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
       'dataNames': (
           'QScxmlExecutableContent::StringId '
           '*QScxmlTableData::dataNames(int *) const',
-      ),
-      'stateMachineTable': (
-          'const qint32 *QScxmlTableData::stateMachineTable() const',
       ),
   }
 
@@ -142,6 +145,11 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
       'name': (
           ('_ZNK15QScxmlTableData4nameEv',
            ('address', 'text', ''),
+           ()),
+      ),
+      'stateMachineTable': (
+          ('_ZNK15QScxmlTableData17stateMachineTableEv',
+           ('address', 'memory', ''),
            ()),
       ),
       'serviceFactory': (
@@ -319,8 +327,7 @@ class QScxmlTableData(CuteMixin, metaclass=MetaCute):
     -------
 
     Optional[int]
-      The address Qt gave back, a 'const qint32 *', as a number; None when Qt
-      gave back no address.
+      The address to give Qt, a whole number, or None for no address.
     """
 
   @overload(int)

@@ -202,6 +202,7 @@
     ],
     "ritual_own_ZN25QSSGShaderMaterialAdapter25setCustomPropertyUniformsEPcR21QSSGRhiShaderPipelineRK26QSSGRenderContextInterface": [
       "nothing", "address", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGShaderMaterialAdapter": ["address"]
   }
 }

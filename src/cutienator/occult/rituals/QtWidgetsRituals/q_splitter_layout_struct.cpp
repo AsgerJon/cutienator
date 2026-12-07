@@ -256,3 +256,35 @@ void ritual_list_drop_QSplitterLayoutStruct_ptr(
 
 #endif  // QT_CONFIG(splitter)
 #endif  // QT_CONFIG(splitter)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(splitter)
+#if QT_CONFIG(splitter)
+
+//  the QMetaType of QSplitterLayoutStruct, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSplitterLayoutStruct() {
+  return new QMetaType(QMetaType::fromType<QSplitterLayoutStruct>());
+}
+
+//  the QMetaType of QList<QSplitterLayoutStruct *>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QSplitterLayoutStruct_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QSplitterLayoutStruct *>>());
+}
+
+//  the QMetaSequence of QList<QSplitterLayoutStruct *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QSplitterLayoutStruct_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QSplitterLayoutStruct *>>());
+}
+
+#endif  // QT_CONFIG(splitter)
+#endif  // QT_CONFIG(splitter)

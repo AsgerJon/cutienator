@@ -30,6 +30,10 @@
     ],
     "ritual_set_27QCoapInternalMessagePrivate9blockSize": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_take_QCoapInternalMessagePrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QCoapInternalMessagePrivate": ["address"]
   }
 }

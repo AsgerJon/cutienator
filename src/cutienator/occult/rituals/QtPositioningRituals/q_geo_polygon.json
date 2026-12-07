@@ -70,6 +70,8 @@
     ],
     "ritual_ZrsR11QDataStreamR11QGeoPolygon": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QGeoPolygon": ["address"],
+    "ritual_method_list_QGeoPolygon": ["address"]
   }
 }

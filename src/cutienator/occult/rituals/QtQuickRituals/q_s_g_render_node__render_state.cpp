@@ -14,10 +14,11 @@ typedef bool (*CuteQSGRenderNode_RenderStateCall2)(const void *, int *);
 typedef int (*CuteQSGRenderNode_RenderStateCall3)(const void *, int *);
 typedef bool (*CuteQSGRenderNode_RenderStateCall4)(const void *, int *);
 typedef void * (*CuteQSGRenderNode_RenderStateCall5)(const void *, int *);
+typedef void * (*CuteQSGRenderNode_RenderStateCall6)(const void *, const char *, int *);
 class CuteQSGRenderNode_RenderState : public QSGRenderNode::RenderState {
 public:
   using QSGRenderNode::RenderState::RenderState;
-  void *taken[6] = {};
+  void *taken[7] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK13QSGRenderNode11RenderState16projectionMatrixEv")) {
@@ -44,6 +45,10 @@ public:
       taken[5] = call;
       return true;
     }
+    if (!std::strcmp(key, "_ZNK13QSGRenderNode11RenderState3getEPKc")) {
+      taken[6] = call;
+      return true;
+    }
     return false;
   }
 
@@ -51,67 +56,78 @@ public:
   //      const
   const QMatrix4x4 *projectionMatrix() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQSGRenderNode_RenderStateCall0 call = reinterpret_cast<CuteQSGRenderNode_RenderStateCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<const QMatrix4x4 *>(given);
+      int cuteHandled = 0;
+      CuteQSGRenderNode_RenderStateCall0 cuteCall = reinterpret_cast<CuteQSGRenderNode_RenderStateCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<const QMatrix4x4 *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  QRect QSGRenderNode::RenderState::scissorRect() const
   QRect scissorRect() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQSGRenderNode_RenderStateCall1 call = reinterpret_cast<CuteQSGRenderNode_RenderStateCall1>(taken[1]);
-      const QRect * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQSGRenderNode_RenderStateCall1 cuteCall = reinterpret_cast<CuteQSGRenderNode_RenderStateCall1>(taken[1]);
+      const QRect * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QRect();
   }
 
   //  bool QSGRenderNode::RenderState::scissorEnabled() const
   bool scissorEnabled() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQSGRenderNode_RenderStateCall2 call = reinterpret_cast<CuteQSGRenderNode_RenderStateCall2>(taken[2]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSGRenderNode_RenderStateCall2 cuteCall = reinterpret_cast<CuteQSGRenderNode_RenderStateCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  int QSGRenderNode::RenderState::stencilValue() const
   int stencilValue() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQSGRenderNode_RenderStateCall3 call = reinterpret_cast<CuteQSGRenderNode_RenderStateCall3>(taken[3]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSGRenderNode_RenderStateCall3 cuteCall = reinterpret_cast<CuteQSGRenderNode_RenderStateCall3>(taken[3]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 
   //  bool QSGRenderNode::RenderState::stencilEnabled() const
   bool stencilEnabled() const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQSGRenderNode_RenderStateCall4 call = reinterpret_cast<CuteQSGRenderNode_RenderStateCall4>(taken[4]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSGRenderNode_RenderStateCall4 cuteCall = reinterpret_cast<CuteQSGRenderNode_RenderStateCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  const QRegion *QSGRenderNode::RenderState::clipRegion() const
   const QRegion *clipRegion() const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQSGRenderNode_RenderStateCall5 call = reinterpret_cast<CuteQSGRenderNode_RenderStateCall5>(taken[5]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<const QRegion *>(given);
+      int cuteHandled = 0;
+      CuteQSGRenderNode_RenderStateCall5 cuteCall = reinterpret_cast<CuteQSGRenderNode_RenderStateCall5>(taken[5]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<const QRegion *>(cuteGiven);
     }
-    return {};
+    return nullptr;
+  }
+
+  //  void *QSGRenderNode::RenderState::get(const char *state) const
+  void *get(const char *state) const override {
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQSGRenderNode_RenderStateCall6 cuteCall = reinterpret_cast<CuteQSGRenderNode_RenderStateCall6>(taken[6]);
+      void * cuteGiven = cuteCall(this, state, &cuteHandled);
+      if (cuteHandled) return static_cast<void *>(cuteGiven);
+    }
+    return QSGRenderNode::RenderState::get(state);
   }
 };
 
@@ -190,4 +206,25 @@ bool ritual_take_QSGRenderNode_RenderState(
 extern "C" Q_DECL_EXPORT
 QSGRenderNode::RenderState *ritual_ZN13QSGRenderNode11RenderStateC1Ev() {
   return new CuteQSGRenderNode_RenderState();
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  void *QSGRenderNode::RenderState::get(const char *state) const
+extern "C" Q_DECL_EXPORT
+void *ritual_own_ZNK13QSGRenderNode11RenderState3getEPKc(
+    const QSGRenderNode::RenderState *self,
+    const char *state) {
+  return self->QSGRenderNode::RenderState::get(state);
+}
+
+//  the QMetaType of QSGRenderNode::RenderState, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSGRenderNode_RenderState() {
+  return new QMetaType(QMetaType::fromType<QSGRenderNode::RenderState>());
 }

@@ -113,6 +113,10 @@
     ],
     "ritual_own_ZN21QRasterPlatformPixmap16fromImageInPlaceER6QImage6QFlagsIN2Qt19ImageConversionFlagEE": [
       "nothing", "address", "address", "int"
-    ]
+    ],
+    "ritual_own_ZN21QRasterPlatformPixmap8fromDataEPKhjPKc6QFlagsIN2Qt19ImageConversionFlagEE": [
+      "bool", "address", "address", "unsigned int", "chars", "int"
+    ],
+    "ritual_meta_type_QRasterPlatformPixmap": ["address"]
   }
 }

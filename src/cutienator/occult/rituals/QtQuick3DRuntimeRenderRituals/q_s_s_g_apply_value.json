@@ -17,6 +17,7 @@
       "nothing", "address", "address"
     ],
     "ritual_get_14QSSGApplyValue7m_value": ["address", "address"],
-    "ritual_set_14QSSGApplyValue7m_value": ["nothing", "address", "address"]
+    "ritual_set_14QSSGApplyValue7m_value": ["nothing", "address", "address"],
+    "ritual_meta_type_QSSGApplyValue": ["address"]
   }
 }

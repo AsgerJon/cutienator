@@ -19,6 +19,7 @@
     ],
     "ritual_set_29QDnsMailExchangeRecordPrivate10preference": [
       "nothing", "address", "unsigned short"
-    ]
+    ],
+    "ritual_meta_type_QDnsMailExchangeRecordPrivate": ["address"]
   }
 }

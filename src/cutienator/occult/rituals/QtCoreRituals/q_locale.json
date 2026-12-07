@@ -356,6 +356,12 @@
     "ritual_cute_day_of_week_list_add": ["nothing", "address", "int"],
     "ritual_cute_day_of_week_list_size": ["long long", "address"],
     "ritual_cute_day_of_week_list_at": ["int", "address", "long long"],
-    "ritual_cute_day_of_week_list_drop": ["nothing", "address"]
+    "ritual_cute_day_of_week_list_drop": ["nothing", "address"],
+    "ritual_meta_type_QLocale": ["address"],
+    "ritual_method_list_QLocale": ["address"],
+    "ritual_list_meta_type_QLocale": ["address"],
+    "ritual_list_meta_sequence_QLocale": ["address"],
+    "ritual_list_meta_type_QLocale__Country": ["address"],
+    "ritual_list_meta_sequence_QLocale__Country": ["address"]
   }
 }

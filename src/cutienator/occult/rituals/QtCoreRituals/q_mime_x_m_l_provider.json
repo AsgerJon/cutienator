@@ -81,6 +81,7 @@
     "ritual_get_16QMimeXMLProvider10m_allFiles": ["address", "address"],
     "ritual_set_16QMimeXMLProvider10m_allFiles": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QMimeXMLProvider": ["address"]
   }
 }

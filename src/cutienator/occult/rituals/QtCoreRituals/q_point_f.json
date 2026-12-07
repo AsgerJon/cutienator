@@ -52,6 +52,11 @@
     "ritual_list_add_QList_QPointF": ["nothing", "address", "address"],
     "ritual_list_size_QList_QPointF": ["long long", "address"],
     "ritual_list_at_QList_QPointF": ["address", "address", "long long"],
-    "ritual_list_drop_QList_QPointF": ["nothing", "address"]
+    "ritual_list_drop_QList_QPointF": ["nothing", "address"],
+    "ritual_meta_type_QPointF": ["address"],
+    "ritual_list_meta_type_QPointF": ["address"],
+    "ritual_list_meta_sequence_QPointF": ["address"],
+    "ritual_list_meta_type_QList_QPointF": ["address"],
+    "ritual_list_meta_sequence_QList_QPointF": ["address"]
   }
 }

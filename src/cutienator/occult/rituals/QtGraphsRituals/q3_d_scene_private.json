@@ -101,6 +101,8 @@
     ],
     "ritual_set_15Q3DScenePrivate22m_defaultLargeViewport": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_Q3DScenePrivate": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_Q3DScenePrivate": ["address"]
   }
 }

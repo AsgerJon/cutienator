@@ -58,6 +58,7 @@
     "ritual_get_9QSpanData9tempImage": ["address", "address"],
     "ritual_set_9QSpanData9tempImage": ["nothing", "address", "address"],
     "ritual_get_9QSpanData10solidColor": ["address", "address"],
-    "ritual_set_9QSpanData10solidColor": ["nothing", "address", "address"]
+    "ritual_set_9QSpanData10solidColor": ["nothing", "address", "address"],
+    "ritual_meta_type_QSpanData": ["address"]
   }
 }

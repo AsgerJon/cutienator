@@ -70,6 +70,9 @@ class QOpenGLBuffer(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QOpenGLBuffer back gives a copy the ritual made for
     Python, in a new cute QOpenGLBuffer.
+  - Qt's QOpenGLBuffer has static functions beside functions of the object at
+    'release'. Through an object, as in C++, a call only a static function
+    takes is handed to it, through the class.
   """
 
   #  The enums Qt writes inside QOpenGLBuffer, each a class in here as in
@@ -428,6 +431,16 @@ class QOpenGLBuffer(CuteMixin, metaclass=MetaCute):
     Rituals.callFrom(
         'QtOpenGL', 'ritual_ZN13QOpenGLBuffer7releaseENS_4TypeE', type.value,
     )
+
+  @overload(Type)
+  def release(self, *args: object, **kwargs: object) -> None:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QOpenGLBuffer.release(...)', which
+    calls Qt's 'static void QOpenGLBuffer::release(QOpenGLBuffer::Type
+    type)'.
+    """
+    return QOpenGLBuffer.release(*args, **kwargs)
 
   @overload(int, object, int)
   def read(self, offset: int, data: object, count: int) -> bool:

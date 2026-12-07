@@ -13,6 +13,9 @@
     ],
     "ritual_take_qdesigner_internal_RemoveActionFromCommand": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_qdesigner_internal_RemoveActionFromCommand": [
+      "address"
     ]
   }
 }

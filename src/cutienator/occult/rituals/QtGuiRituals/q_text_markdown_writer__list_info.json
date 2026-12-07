@@ -10,6 +10,7 @@
     "ritual_set_19QTextMarkdownWriter8ListInfo5loose": [
       "nothing", "address", "bool"
     ],
-    "ritual_ZN19QTextMarkdownWriter8ListInfoD1Ev": ["nothing", "address"]
+    "ritual_ZN19QTextMarkdownWriter8ListInfoD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QTextMarkdownWriter_ListInfo": ["address"]
   }
 }

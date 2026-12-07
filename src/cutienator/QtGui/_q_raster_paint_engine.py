@@ -116,6 +116,12 @@ class QRasterPaintEngine(QPaintEngineEx):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QRasterPaintEngine.
+  - A class of a program built on QRasterPaintEngine writes a function of
+    '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   #  The enums Qt writes inside QRasterPaintEngine, each a class in here as
@@ -154,17 +160,6 @@ class QRasterPaintEngine(QPaintEngineEx):
   __take_ritual__ = 'ritual_take_QRasterPaintEngine'
 
   #  The functions Qt calls itself that QRasterPaintEngine is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'drawCachedGlyphs': (
-          'bool QRasterPaintEngine::drawCachedGlyphs(int, const glyph_t *, '
-          'const QFixedPoint *, QFontEngine *)',
-      ),
-  }
-
-  #  The functions Qt calls itself that QRasterPaintEngine is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
@@ -185,6 +180,17 @@ class QRasterPaintEngine(QPaintEngineEx):
                ('address', 'address', 'QtCore:QPointF'),
                ('int', 'number', ''),
                ('int', 'enum', 'QtGui:QPaintEngine.PolygonDrawMode'),
+           )),
+      ),
+      'drawCachedGlyphs': (
+          ('_ZN18QRasterPaintEngine16drawCachedGlyphsEiPKjPK11QFixedPointP1'
+           '1QFontEngine',
+           ('bool', 'number', ''),
+           (
+               ('int', 'number', ''),
+               ('address', 'memory', ''),
+               ('address', 'address', 'QtGui:QFixedPoint'),
+               ('address', 'address', 'QtGui:QFontEngine'),
            )),
       ),
   }

@@ -419,3 +419,29 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_14QQmlJSMetaEnum7m_isQml(QQmlJSMetaEnum *self, bool value) {
   self->m_isQml = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QQmlJSMetaEnum, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlJSMetaEnum() {
+  return new QMetaType(QMetaType::fromType<QQmlJSMetaEnum>());
+}
+
+//  the QMetaType of QHash<QString, QQmlJSMetaEnum>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_QString_QQmlJSMetaEnum() {
+  return new QMetaType(QMetaType::fromType<QHash<QString, QQmlJSMetaEnum>>());
+}
+
+//  the QMetaAssociation of QHash<QString, QQmlJSMetaEnum>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_QString_QQmlJSMetaEnum() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<QString, QQmlJSMetaEnum>>());
+}

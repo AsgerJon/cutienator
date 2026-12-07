@@ -16,3 +16,16 @@ extern "C" Q_DECL_EXPORT
 Qt3DInput::QAbstractActionInputPrivate *ritual_ZN9Qt3DInput27QAbstractActionInputPrivateC1Ev() {
   return new Qt3DInput::QAbstractActionInputPrivate();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of Qt3DInput::QAbstractActionInputPrivate, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_Qt3DInput_QAbstractActionInputPrivate() {
+  return new QMetaType(QMetaType::fromType<Qt3DInput::QAbstractActionInputPrivate>());
+}

@@ -19,6 +19,8 @@
     "ritual_get_18QWebChannelPrivate9publisher": ["address", "address"],
     "ritual_set_18QWebChannelPrivate9publisher": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QWebChannelPrivate": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QWebChannelPrivate": ["address"]
   }
 }

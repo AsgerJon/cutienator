@@ -24,6 +24,9 @@
     ],
     "ritual_set_11QQmlPrivate19AOTLookupValidation15MethodSignature8isSignal": [
       "nothing", "address", "bool"
+    ],
+    "ritual_meta_type_QQmlPrivate_AOTLookupValidation_MethodSignature": [
+      "address"
     ]
   }
 }

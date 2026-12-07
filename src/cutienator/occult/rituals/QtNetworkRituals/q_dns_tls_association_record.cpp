@@ -146,3 +146,43 @@ void ritual_list_drop_QDnsTlsAssociationRecord(
 
 #endif  // QT_CONFIG(dnslookup)
 #endif  // QT_CONFIG(dnslookup)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(dnslookup)
+#if QT_CONFIG(dnslookup)
+
+//  the QMetaType of QDnsTlsAssociationRecord, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QDnsTlsAssociationRecord() {
+  return new QMetaType(QMetaType::fromType<QDnsTlsAssociationRecord>());
+}
+
+//  the meta-object moc wrote for QDnsTlsAssociationRecord, which Qt marks
+//      Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QDnsTlsAssociationRecord() {
+  return &QDnsTlsAssociationRecord::staticMetaObject;
+}
+
+//  the QMetaType of QList<QDnsTlsAssociationRecord>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QDnsTlsAssociationRecord() {
+  return new QMetaType(QMetaType::fromType<QList<QDnsTlsAssociationRecord>>());
+}
+
+//  the QMetaSequence of QList<QDnsTlsAssociationRecord>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QDnsTlsAssociationRecord() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QDnsTlsAssociationRecord>>());
+}
+
+#endif  // QT_CONFIG(dnslookup)
+#endif  // QT_CONFIG(dnslookup)

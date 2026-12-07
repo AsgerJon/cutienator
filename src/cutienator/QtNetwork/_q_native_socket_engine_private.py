@@ -27,12 +27,13 @@ from . import QAbstractSocketEnginePrivate
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QHostAddress, QNativeSocketEngine
+  from . import QHostAddress, QNativeSocketEngine, qt_sockaddr
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QHostAddress = WAIT['QHostAddress']
+  qt_sockaddr = WAIT['qt_sockaddr']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -52,11 +53,12 @@ class QNativeSocketEnginePrivate(QAbstractSocketEnginePrivate):
   -----------
 
   Every function of Qt's QNativeSocketEnginePrivate that has a ritual and
-  that Python can call so far, 2 names in all: 'q_func',
-  'adjustAddressProtocol'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QNativeSocketEnginePrivate that Python
-  can read are attributes, 4 in all: 'socketDescriptor', 'readNotifier',
-  'writeNotifier', 'exceptNotifier'; see the section 'NAMESPACE'.
+  that Python can call so far, 3 names in all: 'q_func',
+  'adjustAddressProtocol', 'setPortAndAddress'. It can be made from Python,
+  in 1 way; see '__init__'. The data members of Qt's
+  QNativeSocketEnginePrivate that Python can read are attributes, 4 in all:
+  'socketDescriptor', 'readNotifier', 'writeNotifier', 'exceptNotifier'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,9 +68,6 @@ class QNativeSocketEnginePrivate(QAbstractSocketEnginePrivate):
     *QNativeSocketEnginePrivate::q_func()' takes.
   - Qt's 'QNativeSocketEnginePrivate::~QNativeSocketEnginePrivate()': the
     destructor: Python never removes a C++ QNativeSocketEnginePrivate.
-  - Qt's 'void QNativeSocketEnginePrivate::setPortAndAddress(quint16 port,
-    const QHostAddress &address, qt_sockaddr *aa, socklen_t *sockAddrSize)':
-    names 'socklen_t', which has no cute class yet.
 
   What has no ritual
   ------------------
@@ -96,9 +95,8 @@ class QNativeSocketEnginePrivate(QAbstractSocketEnginePrivate):
     'nativeLeaveMulticastGroup', 'nativeListen', 'nativeMulticastInterface',
     'nativePendingDatagramSize', 'nativeRead', 'nativeReceiveDatagram',
     'nativeSelect', 'nativeSendDatagram', 'nativeSetMulticastInterface',
-    'nativeWrite', 'option', 'setError', 'setOption', 'setPortAndAddress',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+    'nativeWrite', 'option', 'setError', 'setOption', holds a function that
+    raises 'NotImplementedError', and its docstring says why.
   """
 
   #  The enums Qt writes inside QNativeSocketEnginePrivate, each a class in
@@ -152,6 +150,11 @@ class QNativeSocketEnginePrivate(QAbstractSocketEnginePrivate):
   #  Class Variables
   #  The class of Qt this class stands for.
   __qt_class__ = 'QNativeSocketEnginePrivate'
+
+  #  A C++ QNativeSocketEnginePrivate Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QNativeSocketEnginePrivate'
 
   #  Fallback Variables
 
@@ -331,6 +334,51 @@ class QNativeSocketEnginePrivate(QAbstractSocketEnginePrivate):
         self._addressOf(value),
     )
 
+  @overload(int, QHostAddress, qt_sockaddr, int)
+  @overload(int, QHostAddress, qt_sockaddr, NoneType)
+  @overload(int, QHostAddress, NoneType, int)
+  @overload(int, QHostAddress, NoneType, NoneType)
+  def setPortAndAddress(
+      self,
+      port: int,
+      address: QHostAddress,
+      aa: Optional[qt_sockaddr],
+      sockAddrSize: Optional[int],
+  ) -> None:
+    """
+    Calls Qt's 'void QNativeSocketEnginePrivate::setPortAndAddress(quint16
+    port, const QHostAddress &address, qt_sockaddr *aa, socklen_t
+    *sockAddrSize)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qnativesocketengineprivate.html#setPortAndAddress
+
+    Parameters
+    ----------
+
+    port : int
+      Passed on as it is.
+
+    address : QHostAddress
+      Passed on as a value: Qt reads the C++ QHostAddress, which stays
+      Python's own.
+
+    aa : Optional[qt_sockaddr]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+
+    sockAddrSize : Optional[int]
+      The address of a 'socklen_t', which no cute class stands for, as a
+      number: an int, passed on as it is. None is passed on as no address.
+    """
+    #  void QNativeSocketEnginePrivate::setPortAndAddress(quint16 port, const
+    #      QHostAddress &address, qt_sockaddr *aa, socklen_t *sockAddrSize)
+    self.uglySide.call(
+        'ritual_ZN26QNativeSocketEnginePrivate17setPortAndAddressEtRK12QHos'
+        'tAddressP11qt_sockaddrPj',
+        port, self._valueOf(address), self._addressOf(aa), sockAddrSize,
+    )
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -355,7 +403,8 @@ class QNativeSocketEnginePrivate(QAbstractSocketEnginePrivate):
     """
     #  QNativeSocketEnginePrivate::QNativeSocketEnginePrivate()
     self._noteCreation(QNativeSocketEnginePrivate, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN26QNativeSocketEnginePrivateC1Ev'))
+        'QtNetwork', 'ritual_ZN26QNativeSocketEnginePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -950,17 +999,3 @@ class QNativeSocketEnginePrivate(QAbstractSocketEnginePrivate):
         "slot or invokable function giving back nothing, of a class built "
         "on QObject, and Qt's source has no code for it that could be told "
         "from the rest.")
-
-  @staticmethod
-  def setPortAndAddress(*__, **_) -> Never:
-    """
-    Qt's 'void QNativeSocketEnginePrivate::setPortAndAddress(quint16 port,
-    const QHostAddress &address, qt_sockaddr *aa, socklen_t *sockAddrSize)':
-    names 'socklen_t', which has no cute class yet.
-    """
-    raise NotImplementedError(
-        "'QNativeSocketEnginePrivate.setPortAndAddress' has no cute "
-        "function yet. Qt's 'void "
-        "QNativeSocketEnginePrivate::setPortAndAddress(quint16 port, const "
-        "QHostAddress &address, qt_sockaddr *aa, socklen_t *sockAddrSize)': "
-        "names 'socklen_t', which has no cute class yet.")

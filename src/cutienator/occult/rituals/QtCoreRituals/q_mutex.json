@@ -13,6 +13,7 @@
     ],
     "ritual_ZN6QMutex12try_lock_forIlSt5ratioILl1ELl1000EEEEbNSt6chrono8durationIT_T0_EE": [
       "bool", "address", "long long"
-    ]
+    ],
+    "ritual_meta_type_QMutex": ["address"]
   }
 }

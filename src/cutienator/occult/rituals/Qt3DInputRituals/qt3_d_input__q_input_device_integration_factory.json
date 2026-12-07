@@ -11,6 +11,7 @@
     "ritual_ZN9Qt3DInput30QInputDeviceIntegrationFactoryC1Ev": ["address"],
     "ritual_ZN9Qt3DInput30QInputDeviceIntegrationFactoryC1ERKS0_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DInput_QInputDeviceIntegrationFactory": ["address"]
   }
 }

@@ -7,6 +7,7 @@
     "ritual_ZN8QQuick3D18idealSurfaceFormatEi": ["address", "int"],
     "ritual_ZN8QQuick3DD1Ev": ["nothing", "address"],
     "ritual_ZN8QQuick3DC1Ev": ["address"],
-    "ritual_ZN8QQuick3DC1ERKS_": ["address", "address"]
+    "ritual_ZN8QQuick3DC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QQuick3D": ["address"]
   }
 }

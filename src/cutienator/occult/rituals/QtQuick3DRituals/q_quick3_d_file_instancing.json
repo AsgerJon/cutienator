@@ -76,6 +76,9 @@
     "ritual_get_22QQuick3DFileInstancing8m_source": ["address", "address"],
     "ritual_set_22QQuick3DFileInstancing8m_source": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN22QQuick3DFileInstancing17getInstanceBufferEPi": [
+      "address", "address", "address"
     ]
   }
 }

@@ -35,6 +35,7 @@
     "ritual_get_19QSSGMeshBVHTriangle8uvCoord3": ["address", "address"],
     "ritual_set_19QSSGMeshBVHTriangle8uvCoord3": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGMeshBVHTriangle": ["address"]
   }
 }

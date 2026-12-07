@@ -409,3 +409,32 @@ void ritual_qset_drop_QMetalSwapChain_ptr(QSet<QMetalSwapChain *> *self) {
 }
 
 #endif  // QT_CONFIG(metal)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(metal)
+
+//  the QMetaType of QMetalSwapChain, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QMetalSwapChain() {
+  return new QMetaType(QMetaType::fromType<QMetalSwapChain>());
+}
+
+//  the QMetaType of QSet<QMetalSwapChain *>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_qset_meta_type_QMetalSwapChain_ptr() {
+  return new QMetaType(QMetaType::fromType<QSet<QMetalSwapChain *>>());
+}
+
+//  the QMetaSequence of QSet<QMetalSwapChain *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_qset_meta_sequence_QMetalSwapChain_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QSet<QMetalSwapChain *>>());
+}
+
+#endif  // QT_CONFIG(metal)

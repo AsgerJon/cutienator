@@ -31,6 +31,7 @@
     "ritual_get_18QSSGShaderFeatures5flags": ["unsigned int", "address"],
     "ritual_set_18QSSGShaderFeatures5flags": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QSSGShaderFeatures": ["address"]
   }
 }

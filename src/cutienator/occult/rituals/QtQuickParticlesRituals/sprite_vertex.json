@@ -69,6 +69,7 @@
     "ritual_get_12SpriteVertex6animY1": ["float", "address"],
     "ritual_set_12SpriteVertex6animY1": ["nothing", "address", "float"],
     "ritual_get_12SpriteVertex6animX2": ["float", "address"],
-    "ritual_set_12SpriteVertex6animX2": ["nothing", "address", "float"]
+    "ritual_set_12SpriteVertex6animX2": ["nothing", "address", "float"],
+    "ritual_meta_type_SpriteVertex": ["address"]
   }
 }

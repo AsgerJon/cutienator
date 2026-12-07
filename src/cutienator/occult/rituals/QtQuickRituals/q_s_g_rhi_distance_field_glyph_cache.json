@@ -138,6 +138,7 @@
     ],
     "ritual_set_29QSGRhiDistanceFieldGlyphCache16m_pendingDispose": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSGRhiDistanceFieldGlyphCache": ["address"]
   }
 }

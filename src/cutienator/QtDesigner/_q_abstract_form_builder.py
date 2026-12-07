@@ -23,9 +23,8 @@ from ..QtGui import QPalette
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, Never, Optional, Tuple
 
-  from ..QtCore import QDir, QHash, QIODevice, QMetaEnum, QMetaObject
-  from ..QtCore import QObject, Qt
-  from ..QtCore import QVariant
+  from ..QtCore import QDir, QIODevice, QMetaEnum, QMetaObject, QObject
+  from ..QtCore import QHash, QVariant, Qt
   from ..QtGui import QAction, QActionGroup, QBrush
   from ..QtWidgets import QAbstractButton, QAbstractItemView, QButtonGroup
   from ..QtWidgets import QComboBox, QLayout, QLayoutItem, QListWidget
@@ -549,6 +548,16 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
                ('address', 'value', 'QtCore:QVariant'),
            )),
       ),
+      'layoutInfo': (
+          ('_ZN20QAbstractFormBuilder10layoutInfoEP9DomLayoutP7QObjectPiS4_',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtDesigner:DomLayout'),
+               ('address', 'address', 'QtCore:QObject'),
+               ('address', 'number given back', 'int'),
+               ('address', 'number given back', 'int'),
+           )),
+      ),
   }
 
   #  Fallback Variables
@@ -818,14 +827,6 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
         self._addressOf(builder),
     )
 
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
   @staticmethod
   def _createDomPropertyHash() -> type:
     """
@@ -851,6 +852,14 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
         get='ritual_cute_dom_property_hash_get',
         drop='ritual_cute_dom_property_hash_drop',
     )
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2529,9 +2538,15 @@ class QAbstractFormBuilder(CuteMixin, metaclass=MetaCute):
     #      *parent, int *margin, int *spacing)
     margin = ctypes.c_int()
     spacing = ctypes.c_int()
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN20QAbstractFormBuilder10layoutInfoEP9DomLayoutP7QObjectPi'
-        'S4_',
+        'S4_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN20QAbstractFormBuilder10layoutInfoEP9DomLayoutP7QOb'
+          'jectPiS4_')
+    self.uglySide.call(
+        ritual,
         self._addressOf(layout), self._addressOf(parent, 'QObject'),
         ctypes.addressof(margin), ctypes.addressof(spacing),
     )

@@ -80,6 +80,7 @@
     ],
     "ritual_ZN3QV412CompiledData4UnitD1Ev": ["nothing", "address"],
     "ritual_ZN3QV412CompiledData4UnitC1Ev": ["address"],
-    "ritual_ZN3QV412CompiledData4UnitC1ERKS1_": ["address", "address"]
+    "ritual_ZN3QV412CompiledData4UnitC1ERKS1_": ["address", "address"],
+    "ritual_meta_type_QV4_CompiledData_Unit": ["address"]
   }
 }

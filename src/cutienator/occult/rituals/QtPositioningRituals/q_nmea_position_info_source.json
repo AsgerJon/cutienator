@@ -92,6 +92,9 @@
     "ritual_get_23QNmeaPositionInfoSource1d": ["address", "address"],
     "ritual_set_23QNmeaPositionInfoSource1d": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN23QNmeaPositionInfoSource24parsePosInfoFromNmeaDataEPKciP16QGeoPositionInfoPb": [
+      "bool", "address", "chars", "int", "address", "address"
     ]
   }
 }

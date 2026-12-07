@@ -7,6 +7,9 @@
   "sigils": {
     "ritual_ZN19QtMultimediaPrivate14QRtAudioEngine11StopCommandD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QtMultimediaPrivate_QRtAudioEngine_StopCommand": [
+      "address"
     ]
   }
 }

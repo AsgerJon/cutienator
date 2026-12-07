@@ -135,3 +135,30 @@ void ritual_list_drop_QSSGShadowMapEntry__AtlasEntry(
     QList<QSSGShadowMapEntry::AtlasEntry> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QSSGShadowMapEntry::AtlasEntry, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSSGShadowMapEntry_AtlasEntry() {
+  return new QMetaType(QMetaType::fromType<QSSGShadowMapEntry::AtlasEntry>());
+}
+
+//  the QMetaType of QList<QSSGShadowMapEntry::AtlasEntry>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QSSGShadowMapEntry__AtlasEntry() {
+  return new QMetaType(QMetaType::fromType<QList<QSSGShadowMapEntry::AtlasEntry>>());
+}
+
+//  the QMetaSequence of QList<QSSGShadowMapEntry::AtlasEntry>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QSSGShadowMapEntry__AtlasEntry() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QSSGShadowMapEntry::AtlasEntry>>());
+}

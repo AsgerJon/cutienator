@@ -20,6 +20,7 @@
     "ritual_ZN10Qt3DRender6Render22BlendEquationArgumentsC1Ev": ["address"],
     "ritual_ZN10Qt3DRender6Render22BlendEquationArgumentsC1ERKS1_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_Render_BlendEquationArguments": ["address"]
   }
 }

@@ -37,6 +37,7 @@
     "ritual_get_10QArrayData5flags": ["int", "address"],
     "ritual_set_10QArrayData5flags": ["nothing", "address", "int"],
     "ritual_get_10QArrayData5alloc": ["long long", "address"],
-    "ritual_set_10QArrayData5alloc": ["nothing", "address", "long long"]
+    "ritual_set_10QArrayData5alloc": ["nothing", "address", "long long"],
+    "ritual_meta_type_QArrayData": ["address"]
   }
 }

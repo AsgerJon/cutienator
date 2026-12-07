@@ -75,6 +75,7 @@
     ],
     "ritual_set_17QMimeProviderBase18m_overrideProvider": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QMimeProviderBase": ["address"]
   }
 }

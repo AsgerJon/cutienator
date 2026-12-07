@@ -31,6 +31,7 @@
     ],
     "ritual_ZN17QAmbisonicDecoder23processBufferWithReverbE5QSpanIPKfLm18446744073709551615EES0_IS2_Lm2EES0_IfLm18446744073709551615EE": [
       "nothing", "address", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QAmbisonicDecoder": ["address"]
   }
 }

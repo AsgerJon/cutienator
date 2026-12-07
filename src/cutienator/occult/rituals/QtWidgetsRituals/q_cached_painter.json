@@ -38,6 +38,7 @@
     "ritual_get_14QCachedPainter13m_pixmapDrawn": ["bool", "address"],
     "ritual_set_14QCachedPainter13m_pixmapDrawn": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QCachedPainter": ["address"]
   }
 }

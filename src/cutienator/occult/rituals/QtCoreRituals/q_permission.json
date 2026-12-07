@@ -32,6 +32,7 @@
     "ritual_get_11QPermission8m_status": ["int", "address"],
     "ritual_set_11QPermission8m_status": ["nothing", "address", "int"],
     "ritual_get_11QPermission6m_data": ["address", "address"],
-    "ritual_set_11QPermission6m_data": ["nothing", "address", "address"]
+    "ritual_set_11QPermission6m_data": ["nothing", "address", "address"],
+    "ritual_meta_type_QPermission": ["address"]
   }
 }

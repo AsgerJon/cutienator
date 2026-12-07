@@ -15,6 +15,7 @@
     "ritual_own_ZNK20QAccessibleScrollBar4textEN11QAccessible4TextE": [
       "text", "address", "int"
     ],
-    "ritual_ZN20QAccessibleScrollBarC1EP7QWidget": ["address", "address"]
+    "ritual_ZN20QAccessibleScrollBarC1EP7QWidget": ["address", "address"],
+    "ritual_meta_type_QAccessibleScrollBar": ["address"]
   }
 }

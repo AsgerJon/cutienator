@@ -8,6 +8,7 @@
     "ritual_ZN14QDBusSlotCache4swapERS_": ["nothing", "address", "address"],
     "ritual_ZN14QDBusSlotCacheD1Ev": ["nothing", "address"],
     "ritual_ZN14QDBusSlotCacheC1Ev": ["address"],
-    "ritual_ZN14QDBusSlotCacheC1ERKS_": ["address", "address"]
+    "ritual_ZN14QDBusSlotCacheC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QDBusSlotCache": ["address"]
   }
 }

@@ -67,6 +67,10 @@
     ],
     "ritual_qset_drop_QQuick3DShaderUtilsTextureInput_ptr": [
       "nothing", "address"
+    ],
+    "ritual_qset_meta_type_QQuick3DShaderUtilsTextureInput_ptr": ["address"],
+    "ritual_qset_meta_sequence_QQuick3DShaderUtilsTextureInput_ptr": [
+      "address"
     ]
   }
 }

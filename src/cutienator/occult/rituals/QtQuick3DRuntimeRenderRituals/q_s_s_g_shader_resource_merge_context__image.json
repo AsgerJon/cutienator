@@ -23,6 +23,7 @@
     ],
     "ritual_set_30QSSGShaderResourceMergeContext5Image10qualifiers": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGShaderResourceMergeContext_Image": ["address"]
   }
 }

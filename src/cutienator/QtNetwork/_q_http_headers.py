@@ -1629,6 +1629,87 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
           'ritual_drop_QHttpHeaders__std_optional_QList_QDateTime',
           address)
 
+  @staticmethod
+  @overload(object)
+  def fromListOfPairs(
+      headers: Iterable[Sequence[QByteArray]]) -> QHttpHeaders:
+    """
+    Gives new headers of the pairs given, each name with its value, in
+    their order, as Qt's 'QHttpHeaders QHttpHeaders::fromListOfPairs(const
+    QList<std::pair<QByteArray, QByteArray>> &headers)' does:
+    'QHttpHeaders.fromListOfPairs([(b"Accept", b"*/*")])'. Written by
+    hand: a list of std::pair has no cute class, so the pairs go to a
+    ritual written by hand as one QByteArrayList, each name followed by
+    its value, of which it makes Qt's list of pairs.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qhttpheaders.html#fromListOfPairs
+
+    Parameters
+    ----------
+
+    headers : Iterable[Sequence[QByteArray]]
+      The pairs: any iterable, of which each element is any sequence of
+      two, a name and its value, as a tuple or a list. Each is a
+      QByteArray, or bytes or a bytearray, of which a QByteArray is made
+      as C++ makes one of the text it is given. A pair Qt refuses, as one
+      whose name holds a space, Qt leaves out, saying so in its log.
+
+    Returns
+    -------
+
+    QHttpHeaders
+      A new cute QHttpHeaders around the copy Qt gave back. Python owns it.
+
+    Raises
+    ------
+
+    TypeError
+      'headers' is no iterable; or an element is no sequence of two (a
+      str or bytes included, which C++ takes for no pair); or a name or a
+      value is neither a QByteArray nor bytes nor a bytearray. Nothing
+      reaches C++ then.
+    """
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file bringing in for it.
+    from collections.abc import Sequence as SequenceType
+    from ..QtCore import QByteArray, QByteArrayList
+    try:
+      pairs = iter(headers)
+    except TypeError as typeError:
+      infoSpec = """Qt's 'QHttpHeaders::fromListOfPairs' takes a list of
+      pairs of byte arrays, and a '%s' is none."""
+      info = infoSpec % type(headers).__name__
+      raise TypeError(' '.join(info.split())) from typeError
+    flat = []
+    for index, pair in enumerate(pairs):
+      if isinstance(pair, (str, bytes, bytearray)) or not isinstance(
+          pair, SequenceType) or len(pair) != 2:
+        infoSpec = """Qt's 'QHttpHeaders::fromListOfPairs' takes pairs,
+        each a sequence of a name and its value: %r, at place %d, is
+        none."""
+        raise TypeError(' '.join((infoSpec % (pair, index)).split()))
+      for one in pair:
+        if isinstance(one, (bytes, bytearray)):
+          one = QByteArray(bytes(one))
+        if not isinstance(one, QByteArray):
+          infoSpec = """Qt's 'QHttpHeaders::fromListOfPairs' takes a name
+          and a value as a QByteArray, bytes or a bytearray, not a '%s',
+          at place %d."""
+          info = infoSpec % (type(one).__name__, index)
+          raise TypeError(' '.join(info.split()))
+        flat.append(one)
+    #  Held by a name until the ritual has run: a list made in the call
+    #  would go, and take its C++ list with it, before Qt reads it.
+    arrays = QByteArrayList(flat)
+    #  QHttpHeaders QHttpHeaders::fromListOfPairs(const
+    #      QList<std::pair<QByteArray, QByteArray>> &headers)
+    address = Rituals.callFrom(
+        'QtNetwork', 'ritual_cute_http_headers_from_pairs',
+        CuteMixin._valueOf(arrays),
+    )
+    return QHttpHeaders._cuteOwning(address)
+
   @overload(str)
   def intValues(self, name: str) -> Optional[QList['qint64']]:
     """
@@ -1726,87 +1807,6 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
     if found is None:
       return None
     return QList['qint64']._cuteOwning(found)
-
-  @staticmethod
-  @overload(object)
-  def fromListOfPairs(
-      headers: Iterable[Sequence[QByteArray]]) -> QHttpHeaders:
-    """
-    Gives new headers of the pairs given, each name with its value, in
-    their order, as Qt's 'QHttpHeaders QHttpHeaders::fromListOfPairs(const
-    QList<std::pair<QByteArray, QByteArray>> &headers)' does:
-    'QHttpHeaders.fromListOfPairs([(b"Accept", b"*/*")])'. Written by
-    hand: a list of std::pair has no cute class, so the pairs go to a
-    ritual written by hand as one QByteArrayList, each name followed by
-    its value, of which it makes Qt's list of pairs.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qhttpheaders.html#fromListOfPairs
-
-    Parameters
-    ----------
-
-    headers : Iterable[Sequence[QByteArray]]
-      The pairs: any iterable, of which each element is any sequence of
-      two, a name and its value, as a tuple or a list. Each is a
-      QByteArray, or bytes or a bytearray, of which a QByteArray is made
-      as C++ makes one of the text it is given. A pair Qt refuses, as one
-      whose name holds a space, Qt leaves out, saying so in its log.
-
-    Returns
-    -------
-
-    QHttpHeaders
-      A new cute QHttpHeaders around the copy Qt gave back. Python owns it.
-
-    Raises
-    ------
-
-    TypeError
-      'headers' is no iterable; or an element is no sequence of two (a
-      str or bytes included, which C++ takes for no pair); or a name or a
-      value is neither a QByteArray nor bytes nor a bytearray. Nothing
-      reaches C++ then.
-    """
-    #  Brought in here: ClassGenerator keeps a function written by hand,
-    #  and not a line at the top of the file bringing in for it.
-    from collections.abc import Sequence as SequenceType
-    from ..QtCore import QByteArray, QByteArrayList
-    try:
-      pairs = iter(headers)
-    except TypeError as typeError:
-      infoSpec = """Qt's 'QHttpHeaders::fromListOfPairs' takes a list of
-      pairs of byte arrays, and a '%s' is none."""
-      info = infoSpec % type(headers).__name__
-      raise TypeError(' '.join(info.split())) from typeError
-    flat = []
-    for index, pair in enumerate(pairs):
-      if isinstance(pair, (str, bytes, bytearray)) or not isinstance(
-          pair, SequenceType) or len(pair) != 2:
-        infoSpec = """Qt's 'QHttpHeaders::fromListOfPairs' takes pairs,
-        each a sequence of a name and its value: %r, at place %d, is
-        none."""
-        raise TypeError(' '.join((infoSpec % (pair, index)).split()))
-      for one in pair:
-        if isinstance(one, (bytes, bytearray)):
-          one = QByteArray(bytes(one))
-        if not isinstance(one, QByteArray):
-          infoSpec = """Qt's 'QHttpHeaders::fromListOfPairs' takes a name
-          and a value as a QByteArray, bytes or a bytearray, not a '%s',
-          at place %d."""
-          info = infoSpec % (type(one).__name__, index)
-          raise TypeError(' '.join(info.split()))
-        flat.append(one)
-    #  Held by a name until the ritual has run: a list made in the call
-    #  would go, and take its C++ list with it, before Qt reads it.
-    arrays = QByteArrayList(flat)
-    #  QHttpHeaders QHttpHeaders::fromListOfPairs(const
-    #      QList<std::pair<QByteArray, QByteArray>> &headers)
-    address = Rituals.callFrom(
-        'QtNetwork', 'ritual_cute_http_headers_from_pairs',
-        CuteMixin._valueOf(arrays),
-    )
-    return QHttpHeaders._cuteOwning(address)
 
   def toListOfPairs(self) -> List[Tuple[QByteArray, QByteArray]]:
     """

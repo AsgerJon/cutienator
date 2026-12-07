@@ -22,7 +22,7 @@ from ..occult import Rituals
 from . import Qt, QList, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Tuple
+  from typing import Never, Tuple
 
   from . import QCalendar, QDate, QDateTime, QLocalePrivate, QTime
 else:
@@ -1202,7 +1202,9 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN7QLocale14languageToCodeENS_8LanguageE6QFlagsINS_16Langua'
-        'geCodeTypeEE', language.value, codeTypes.value)
+        'geCodeTypeEE',
+        language.value, codeTypes.value,
+    )
 
   @staticmethod
   @overload(str)
@@ -1239,7 +1241,9 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     return QLocale.Language(Rituals.callFrom(
         'QtCore',
         'ritual_ZN7QLocale14codeToLanguageE11QStringView6QFlagsINS_16Langua'
-        'geCodeTypeEE', languageCode, codeTypes.value))
+        'geCodeTypeEE',
+        languageCode, codeTypes.value,
+    ))
 
   @staticmethod
   @overload(Country)
@@ -1264,7 +1268,43 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     #  QString QLocale::territoryToCode(Territory territory)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN7QLocale15territoryToCodeENS_7CountryE',
-        territory.value)
+        territory.value,
+    )
+
+  @staticmethod
+  def codeToTerritory(territoryCode: str) -> QLocale.Country:
+    """
+    Calls Qt's 'Territory QLocale::codeToTerritory(QStringView
+    territoryCode)', 'Territory' being 'Country'. Written by hand, see
+    '_takeTerritory'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlocale.html#codeToTerritory
+
+    Parameters
+    ----------
+
+    territoryCode : str
+      The code of two or three letters, as 'DK'.
+
+    Returns
+    -------
+
+    Country
+      The member standing for the number Qt gave back; 'AnyTerritory' for a
+      code Qt does not know.
+
+    Raises
+    ------
+
+    TypeError
+      The code is no text.
+    """
+    if not isinstance(territoryCode, str):
+      raise TypeError('A code of a territory is a text, not %r.' % (
+          territoryCode,))
+    return QLocale._takeTerritory(Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QLocale15codeToTerritoryE11QStringView',
+        territoryCode))
 
   @staticmethod
   @overload(Country)
@@ -1289,7 +1329,8 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     #  QString QLocale::countryToCode(Country country)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN7QLocale13countryToCodeENS_7CountryE',
-        country.value)
+        country.value,
+    )
 
   @staticmethod
   @overload(str)
@@ -1315,7 +1356,8 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     #  Country QLocale::codeToCountry(QStringView countryCode)
     return QLocale.Country(Rituals.callFrom(
         'QtCore', 'ritual_ZN7QLocale13codeToCountryE11QStringView',
-        countryCode))
+        countryCode,
+    ))
 
   @staticmethod
   @overload(Script)
@@ -1340,7 +1382,8 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     #  QString QLocale::scriptToCode(Script script)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN7QLocale12scriptToCodeENS_6ScriptE',
-        script.value)
+        script.value,
+    )
 
   @staticmethod
   @overload(str)
@@ -1366,7 +1409,8 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     #  Script QLocale::codeToScript(QStringView scriptCode)
     return QLocale.Script(Rituals.callFrom(
         'QtCore', 'ritual_ZN7QLocale12codeToScriptE11QStringView',
-        scriptCode))
+        scriptCode,
+    ))
 
   @staticmethod
   @overload(Language)
@@ -1391,7 +1435,8 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     #  QString QLocale::languageToString(Language language)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN7QLocale16languageToStringENS_8LanguageE',
-        language.value)
+        language.value,
+    )
 
   @staticmethod
   @overload(Country)
@@ -1416,7 +1461,8 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     #  QString QLocale::territoryToString(Territory territory)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN7QLocale17territoryToStringENS_7CountryE',
-        territory.value)
+        territory.value,
+    )
 
   @staticmethod
   @overload(Country)
@@ -1441,7 +1487,8 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     #  QString QLocale::countryToString(Country country)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN7QLocale15countryToStringENS_7CountryE',
-        country.value)
+        country.value,
+    )
 
   @staticmethod
   @overload(Script)
@@ -1466,7 +1513,8 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     #  QString QLocale::scriptToString(Script script)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN7QLocale14scriptToStringENS_6ScriptE',
-        script.value)
+        script.value,
+    )
 
   @staticmethod
   @overload(THIS)
@@ -1486,7 +1534,8 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     #  void QLocale::setDefault(const QLocale &locale)
     Rituals.callFrom(
         'QtCore', 'ritual_ZN7QLocale10setDefaultERKS_',
-        CuteMixin._valueOf(locale))
+        CuteMixin._valueOf(locale),
+    )
 
   @staticmethod
   def c() -> QLocale:
@@ -1558,7 +1607,9 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN7QLocale15matchingLocalesENS_8LanguageENS_6ScriptENS_7Cou'
-        'ntryE', language.value, script.value, territory.value)
+        'ntryE',
+        language.value, script.value, territory.value,
+    )
     return QList[QLocale]._cuteOwning(address)
 
   @staticmethod
@@ -1584,7 +1635,8 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     #  QList<Country> QLocale::countriesForLanguage(Language lang)
     address = Rituals.callFrom(
         'QtCore', 'ritual_ZN7QLocale20countriesForLanguageENS_8LanguageE',
-        lang.value)
+        lang.value,
+    )
     return QList[QLocale.Country]._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1650,6 +1702,42 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     """
     #  Script QLocale::script() const
     return QLocale.Script(self.uglySide.call('ritual_ZNK7QLocale6scriptEv'))
+
+  def territory(self) -> QLocale.Country:
+    """
+    Calls Qt's 'Territory QLocale::territory() const', 'Territory' being
+    'Country'. Written by hand, see '_takeTerritory'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qlocale.html#territory
+
+    Returns
+    -------
+
+    Country
+      The member standing for the number Qt gave back.
+    """
+    return QLocale._takeTerritory(
+        self.uglySide.call('ritual_ZNK7QLocale9territoryEv'))
+
+  @staticmethod
+  def _createDayOfWeekList() -> type:
+    """
+    Completes and gives the class of Qt's 'QList<Qt::DayOfWeek>', which
+    'QList[Qt.DayOfWeek]' gives, on the rituals written by hand on
+    2026-12-07 in this class's ritual file. Qt declares the enum in its
+    namespace 'Qt' and in no class, so no class file completes this list
+    as the class files complete the lists of their own enums. Called at the
+    end of this file, and by 'weekdays', which needs it; completing it again
+    changes nothing.
+    """
+    return QList.createSpecialization(
+        Qt.DayOfWeek, 'enum',
+        make='ritual_cute_day_of_week_list_make',
+        add='ritual_cute_day_of_week_list_add',
+        size='ritual_cute_day_of_week_list_size',
+        at='ritual_cute_day_of_week_list_at',
+        drop='ritual_cute_day_of_week_list_drop',
+    )
 
   def country(self) -> Country:
     """
@@ -3647,14 +3735,6 @@ class QLocale(CuteMixin, metaclass=MetaCute):
         options.value,
     )
 
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
   @staticmethod
   def _takeTerritory(address: int) -> QLocale.Country:
     """
@@ -3668,6 +3748,14 @@ class QLocale(CuteMixin, metaclass=MetaCute):
       Rituals.callFrom(
           'QtCore', 'ritual_drop_QLocale__QLocale_Territory', address)
     return QLocale.Country(number)
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   def __copy__(self) -> QLocale:
     """
@@ -3696,8 +3784,9 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator==(const QLocale &lhs, const QLocale &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZeqRK7QLocaleS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZeqRK7QLocaleS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __eq__(self, *args: object) -> object:
@@ -3724,8 +3813,9 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     """
     #  bool operator!=(const QLocale &lhs, const QLocale &rhs)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZneRK7QLocaleS1_', CuteMixin._valueOf(self),
-        CuteMixin._valueOf(rhs))
+        'QtCore', 'ritual_ZneRK7QLocaleS1_',
+        CuteMixin._valueOf(self), CuteMixin._valueOf(rhs),
+    )
 
   @overload.fallback
   def __ne__(self, *args: object) -> object:
@@ -3750,7 +3840,8 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     """
     #  QLocale::QLocale()
     self._noteCreation(QLocale, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN7QLocaleC1Ev'))
+        'QtCore', 'ritual_ZN7QLocaleC1Ev',
+    ))
 
   @overload(str)
   def __init__(self, name: str) -> None:
@@ -3768,7 +3859,8 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     """
     #  QLocale::QLocale(const QString &name)
     self._noteCreation(QLocale, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN7QLocaleC1ERK7QString', name))
+        'QtCore', 'ritual_ZN7QLocaleC1ERK7QString', name,
+    ))
 
   @overload(Language, Country)
   def __init__(self, language: Language, territory: Country) -> None:
@@ -3790,7 +3882,8 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     #  QLocale::QLocale(Language language, Territory territory)
     self._noteCreation(QLocale, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN7QLocaleC1ENS_8LanguageENS_7CountryE',
-        language.value, territory.value))
+        language.value, territory.value,
+    ))
 
   @overload(Language)
   @overload(Language, Script)
@@ -3825,7 +3918,8 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     #      territory)
     self._noteCreation(QLocale, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN7QLocaleC1ENS_8LanguageENS_6ScriptENS_7CountryE',
-        language.value, script.value, territory.value))
+        language.value, script.value, territory.value,
+    ))
 
   @overload(THIS)
   def __init__(self, other: QLocale) -> None:
@@ -3844,7 +3938,8 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     """
     #  QLocale::QLocale(const QLocale &other)
     self._noteCreation(QLocale, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN7QLocaleC1ERKS_', self._valueOf(other)))
+        'QtCore', 'ritual_ZN7QLocaleC1ERKS_', self._valueOf(other),
+    ))
 
   @overload(QLocalePrivate)
   def __init__(self, dd: QLocalePrivate) -> None:
@@ -3864,7 +3959,8 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     #  QLocale::QLocale(QLocalePrivate &dd)
     self._noteCreation(QLocale, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN7QLocaleC1ER14QLocalePrivate',
-        self._addressOf(dd)))
+        self._addressOf(dd),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3902,77 +3998,6 @@ class QLocale(CuteMixin, metaclass=MetaCute):
     """
     #  void QLocale::swap(QLocale &other)
     self.uglySide.call('ritual_ZN7QLocale4swapERS_', self._addressOf(other))
-
-  @staticmethod
-  def codeToTerritory(territoryCode: str) -> QLocale.Country:
-    """
-    Calls Qt's 'Territory QLocale::codeToTerritory(QStringView
-    territoryCode)', 'Territory' being 'Country'. Written by hand, see
-    '_takeTerritory'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qlocale.html#codeToTerritory
-
-    Parameters
-    ----------
-
-    territoryCode : str
-      The code of two or three letters, as 'DK'.
-
-    Returns
-    -------
-
-    Country
-      The member standing for the number Qt gave back; 'AnyTerritory' for a
-      code Qt does not know.
-
-    Raises
-    ------
-
-    TypeError
-      The code is no text.
-    """
-    if not isinstance(territoryCode, str):
-      raise TypeError('A code of a territory is a text, not %r.' % (
-          territoryCode,))
-    return QLocale._takeTerritory(Rituals.callFrom(
-        'QtCore', 'ritual_ZN7QLocale15codeToTerritoryE11QStringView',
-        territoryCode))
-
-  def territory(self) -> QLocale.Country:
-    """
-    Calls Qt's 'Territory QLocale::territory() const', 'Territory' being
-    'Country'. Written by hand, see '_takeTerritory'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qlocale.html#territory
-
-    Returns
-    -------
-
-    Country
-      The member standing for the number Qt gave back.
-    """
-    return QLocale._takeTerritory(
-        self.uglySide.call('ritual_ZNK7QLocale9territoryEv'))
-
-  @staticmethod
-  def _createDayOfWeekList() -> type:
-    """
-    Completes and gives the class of Qt's 'QList<Qt::DayOfWeek>', which
-    'QList[Qt.DayOfWeek]' gives, on the rituals written by hand on
-    2026-12-07 in this class's ritual file. Qt declares the enum in its
-    namespace 'Qt' and in no class, so no class file completes this list
-    as the class files complete the lists of their own enums. Called at the
-    end of this file, and by 'weekdays', which needs it; completing it again
-    changes nothing.
-    """
-    return QList.createSpecialization(
-        Qt.DayOfWeek, 'enum',
-        make='ritual_cute_day_of_week_list_make',
-        add='ritual_cute_day_of_week_list_add',
-        size='ritual_cute_day_of_week_list_size',
-        at='ritual_cute_day_of_week_list_at',
-        drop='ritual_cute_day_of_week_list_drop',
-    )
 
   def weekdays(self) -> QList[Qt.DayOfWeek]:
     """

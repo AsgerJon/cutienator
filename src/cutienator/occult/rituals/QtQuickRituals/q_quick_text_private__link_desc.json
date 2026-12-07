@@ -40,6 +40,9 @@
     "ritual_list_at_QQuickTextPrivate__LinkDesc": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QQuickTextPrivate__LinkDesc": ["nothing", "address"]
+    "ritual_list_drop_QQuickTextPrivate__LinkDesc": ["nothing", "address"],
+    "ritual_meta_type_QQuickTextPrivate_LinkDesc": ["address"],
+    "ritual_list_meta_type_QQuickTextPrivate__LinkDesc": ["address"],
+    "ritual_list_meta_sequence_QQuickTextPrivate__LinkDesc": ["address"]
   }
 }

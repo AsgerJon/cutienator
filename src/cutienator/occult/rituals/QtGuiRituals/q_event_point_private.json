@@ -93,6 +93,7 @@
     "ritual_get_18QEventPointPrivate6target": ["address", "address"],
     "ritual_set_18QEventPointPrivate6target": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QEventPointPrivate": ["address"]
   }
 }

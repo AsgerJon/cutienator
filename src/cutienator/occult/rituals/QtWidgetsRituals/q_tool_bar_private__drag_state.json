@@ -25,6 +25,7 @@
     ],
     "ritual_set_15QToolBarPrivate9DragState10widgetItem": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QToolBarPrivate_DragState": ["address"]
   }
 }

@@ -44,6 +44,7 @@
     "ritual_get_21QImageEncoderSettings9m_quality": ["int", "address"],
     "ritual_set_21QImageEncoderSettings9m_quality": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QImageEncoderSettings": ["address"]
   }
 }

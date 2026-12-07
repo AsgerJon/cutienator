@@ -52,3 +52,21 @@ QListModelLessThan *ritual_ZN18QListModelLessThanC1ERKS_(
 
 #endif  // QT_CONFIG(listwidget)
 #endif  // QT_CONFIG(listwidget)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(listwidget)
+#if QT_CONFIG(listwidget)
+
+//  the QMetaType of QListModelLessThan, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QListModelLessThan() {
+  return new QMetaType(QMetaType::fromType<QListModelLessThan>());
+}
+
+#endif  // QT_CONFIG(listwidget)
+#endif  // QT_CONFIG(listwidget)

@@ -25,6 +25,7 @@
     ],
     "ritual_ZN12QCoapRequest13enableObserveEv": ["nothing", "address"],
     "ritual_ZN12QCoapRequest6d_funcEv": ["address", "address"],
-    "ritual_ZNK12QCoapRequest6d_funcEv": ["address", "address"]
+    "ritual_ZNK12QCoapRequest6d_funcEv": ["address", "address"],
+    "ritual_meta_type_QCoapRequest": ["address"]
   }
 }

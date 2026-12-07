@@ -53,6 +53,7 @@
     "ritual_get_11QRhiSampler10m_addressW": ["int", "address"],
     "ritual_set_11QRhiSampler10m_addressW": ["nothing", "address", "int"],
     "ritual_get_11QRhiSampler11m_compareOp": ["int", "address"],
-    "ritual_set_11QRhiSampler11m_compareOp": ["nothing", "address", "int"]
+    "ritual_set_11QRhiSampler11m_compareOp": ["nothing", "address", "int"],
+    "ritual_meta_type_QRhiSampler": ["address"]
   }
 }

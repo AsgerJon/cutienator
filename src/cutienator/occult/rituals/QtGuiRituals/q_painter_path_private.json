@@ -89,6 +89,7 @@
     "ritual_get_19QPainterPathPrivate12cacheEnabled": ["bool", "address"],
     "ritual_set_19QPainterPathPrivate12cacheEnabled": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QPainterPathPrivate": ["address"]
   }
 }

@@ -115,6 +115,7 @@
     ],
     "ritual_set_14QUnicodeTables10Properties8reserved": [
       "nothing", "address", "unsigned short"
-    ]
+    ],
+    "ritual_meta_type_QUnicodeTables_Properties": ["address"]
   }
 }

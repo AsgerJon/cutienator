@@ -146,6 +146,7 @@
     ],
     "ritual_ZN22QQuickIconLabelPrivate14unwatchChangesEP10QQuickItem": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickIconLabelPrivate": ["address"]
   }
 }

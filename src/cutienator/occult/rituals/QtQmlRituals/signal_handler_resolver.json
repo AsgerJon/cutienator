@@ -33,6 +33,7 @@
     ],
     "ritual_ZN21SignalHandlerResolver31resolveSignalHandlerExpressionsEPKN5QmlIR6ObjectERK7QStringRKN17QQmlPropertyCache8ConstPtrEN20QQmlPropertyResolver13RevisionCheckE": [
       "bool", "address", "address", "text", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_SignalHandlerResolver": ["address"]
   }
 }

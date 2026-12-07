@@ -11,6 +11,7 @@
     "ritual_get_23QPdfPageSelectorPrivate7spinBox": ["address", "address"],
     "ritual_set_23QPdfPageSelectorPrivate7spinBox": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QPdfPageSelectorPrivate": ["address"]
   }
 }

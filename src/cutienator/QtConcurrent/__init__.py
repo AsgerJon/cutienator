@@ -30,6 +30,27 @@ else:
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QtConcurrent', 'QtPrivate',)
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_qt_concurrent__block_size_manager',
+       'BlockSizeManager'):
+          'QtConcurrent.BlockSizeManager',
+      ('_qt_concurrent__median', 'Median'): 'QtConcurrent.Median',
+      ('_qt_concurrent__task_start_parameters',
+       'TaskStartParameters'):
+          'QtConcurrent.TaskStartParameters',
+      ('_qt_concurrent__thread_engine_barrier',
+       'ThreadEngineBarrier'):
+          'QtConcurrent.ThreadEngineBarrier',
+      ('_qt_concurrent__thread_engine_base',
+       'ThreadEngineBase'):
+          'QtConcurrent.ThreadEngineBase',
+      ('_qt_private__push_back_wrapper',
+       'PushBackWrapper'):
+          'QtPrivate.PushBackWrapper',
+  }
 
 
   def __getattr__(name: str) -> Any:

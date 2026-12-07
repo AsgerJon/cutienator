@@ -24,6 +24,7 @@
     "ritual_ZNK19QCompressedHelpInfo6isNullEv": ["bool", "address"],
     "ritual_ZN19QCompressedHelpInfo22fromCompressedHelpFileERK7QString": [
       "address", "text"
-    ]
+    ],
+    "ritual_meta_type_QCompressedHelpInfo": ["address"]
   }
 }

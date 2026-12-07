@@ -75,6 +75,7 @@
     ],
     "ritual_own_ZN17QGraphicsLineItem12setExtensionEN13QGraphicsItem9ExtensionERK8QVariant": [
       "nothing", "address", "int", "address"
-    ]
+    ],
+    "ritual_meta_type_QGraphicsLineItem": ["address"]
   }
 }

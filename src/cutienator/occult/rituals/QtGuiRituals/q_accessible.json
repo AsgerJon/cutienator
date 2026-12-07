@@ -57,6 +57,10 @@
     "ritual_list_add_QAccessible__Attribute": ["nothing", "address", "int"],
     "ritual_list_size_QAccessible__Attribute": ["long long", "address"],
     "ritual_list_at_QAccessible__Attribute": ["int", "address", "long long"],
-    "ritual_list_drop_QAccessible__Attribute": ["nothing", "address"]
+    "ritual_list_drop_QAccessible__Attribute": ["nothing", "address"],
+    "ritual_meta_type_QAccessible": ["address"],
+    "ritual_method_list_QAccessible": ["address"],
+    "ritual_list_meta_type_QAccessible__Attribute": ["address"],
+    "ritual_list_meta_sequence_QAccessible__Attribute": ["address"]
   }
 }

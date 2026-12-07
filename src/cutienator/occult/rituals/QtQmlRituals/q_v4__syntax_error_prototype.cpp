@@ -122,3 +122,16 @@ void ritual_ZN3QV420SyntaxErrorPrototype4initEPNS_15ExecutionEngineEPNS_6ObjectE
     QV4::Object *ctor) {
   self->init(engine, ctor);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QV4::SyntaxErrorPrototype, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QV4_SyntaxErrorPrototype() {
+  return new QMetaType(QMetaType::fromType<QV4::SyntaxErrorPrototype>());
+}

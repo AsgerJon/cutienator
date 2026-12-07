@@ -208,3 +208,15 @@ void ritual_listed_ZN3QV415SparseArrayData10push_frontEPNS_6ObjectEPKNS_5ValueEj
       o,
       values->constData(), uint(values->size()));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QV4::SparseArrayData, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QV4_SparseArrayData() {
+  return new QMetaType(QMetaType::fromType<QV4::SparseArrayData>());
+}

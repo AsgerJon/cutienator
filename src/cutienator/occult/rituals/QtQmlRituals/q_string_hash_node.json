@@ -45,6 +45,7 @@
     "ritual_get_15QStringHashNode9arrayData": ["address", "address"],
     "ritual_set_15QStringHashNode9arrayData": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QStringHashNode": ["address"]
   }
 }

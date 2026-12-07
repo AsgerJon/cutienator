@@ -26,6 +26,7 @@
     "ritual_get_11QWingedEdge15TraversalStatus9direction": ["int", "address"],
     "ritual_set_11QWingedEdge15TraversalStatus9direction": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QWingedEdge_TraversalStatus": ["address"]
   }
 }

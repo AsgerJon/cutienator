@@ -74,6 +74,7 @@
     ],
     "ritual_ZN23QRegularExpressionMatchC1ER30QRegularExpressionMatchPrivate": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QRegularExpressionMatch": ["address"]
   }
 }

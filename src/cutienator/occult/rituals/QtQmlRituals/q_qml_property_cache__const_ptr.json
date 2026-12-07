@@ -18,6 +18,7 @@
       "address", "address", "address"
     ],
     "ritual_ZN17QQmlPropertyCache8ConstPtrD1Ev": ["nothing", "address"],
-    "ritual_ZN17QQmlPropertyCache8ConstPtrC1ERKS0_": ["address", "address"]
+    "ritual_ZN17QQmlPropertyCache8ConstPtrC1ERKS0_": ["address", "address"],
+    "ritual_meta_type_QQmlPropertyCache_ConstPtr": ["address"]
   }
 }

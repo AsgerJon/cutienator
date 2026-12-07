@@ -24,6 +24,7 @@
     "ritual_get_13DocumentModel6Cancel10sendidexpr": ["text", "address"],
     "ritual_set_13DocumentModel6Cancel10sendidexpr": [
       "nothing", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_DocumentModel_Cancel": ["address"]
   }
 }

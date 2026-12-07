@@ -134,6 +134,15 @@ else:
       'QDomText': '_q_dom_text',
       'QDomCDATASection': '_q_dom_c_d_a_t_a_section',
   }
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_q_dom_document',
+       'QDomDocument.ParseResult'):
+          'QDomDocument.ParseResult',
+      ('_q_dom_node_list', 'QDomNodeList.It'): 'QDomNodeList.It',
+  }
 
 
   def __getattr__(name: str) -> Any:

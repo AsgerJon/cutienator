@@ -7,6 +7,7 @@
   "sigils": {
     "ritual_ZN26QProcessEnvironmentPrivate11MutexLockerC1EPKS_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QProcessEnvironmentPrivate_MutexLocker": ["address"]
   }
 }

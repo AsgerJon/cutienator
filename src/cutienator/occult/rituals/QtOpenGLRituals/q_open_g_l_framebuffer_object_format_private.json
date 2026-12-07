@@ -53,6 +53,7 @@
     ],
     "ritual_set_37QOpenGLFramebufferObjectFormatPrivate6mipmap": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QOpenGLFramebufferObjectFormatPrivate": ["address"]
   }
 }

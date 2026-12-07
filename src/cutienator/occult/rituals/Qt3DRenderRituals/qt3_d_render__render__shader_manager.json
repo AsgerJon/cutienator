@@ -29,6 +29,7 @@
     ],
     "ritual_set_10Qt3DRender6Render13ShaderManager20m_shaderIdsToCleanup": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_Render_ShaderManager": ["address"]
   }
 }

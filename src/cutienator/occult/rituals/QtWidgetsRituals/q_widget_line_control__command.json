@@ -30,6 +30,7 @@
     "ritual_set_18QWidgetLineControl7Command6selEnd": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN18QWidgetLineControl7CommandD1Ev": ["nothing", "address"]
+    "ritual_ZN18QWidgetLineControl7CommandD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QWidgetLineControl_Command": ["address"]
   }
 }

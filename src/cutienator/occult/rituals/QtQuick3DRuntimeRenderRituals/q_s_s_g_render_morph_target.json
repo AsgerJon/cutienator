@@ -14,6 +14,7 @@
     "ritual_get_21QSSGRenderMorphTarget10attributes": ["int", "address"],
     "ritual_set_21QSSGRenderMorphTarget10attributes": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QSSGRenderMorphTarget": ["address"]
   }
 }

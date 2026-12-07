@@ -11,6 +11,7 @@
 #include <QtNetwork/private/qnativesocketengine_p.h>
 #include <QtCore/qmutex.h>
 #include <QtNetwork/qnetworkproxy.h>
+#include <cstring>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -39,6 +40,41 @@ inline QAbstractSocketEnginePrivate::QAbstractSocketEnginePrivate()
 }
 //  -----------------------------------------------------------------------
 
+//  A QAbstractSocketEnginePrivate that Python can take functions over in. Every QAbstractSocketEnginePrivate
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQAbstractSocketEnginePrivateCall0)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+class CuteQAbstractSocketEnginePrivate : public QAbstractSocketEnginePrivate {
+public:
+  using QAbstractSocketEnginePrivate::QAbstractSocketEnginePrivate;
+  void *taken[1] = {};
+
+  bool take(const char *key, void *call) {
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[0] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+    return false;
+  }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQAbstractSocketEnginePrivateCall0 cuteCall = reinterpret_cast<CuteQAbstractSocketEnginePrivateCall0>(taken[0]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+};
+
 //  QAbstractSocketEngine *QAbstractSocketEnginePrivate::q_func()
 extern "C" Q_DECL_EXPORT
 QAbstractSocketEngine *ritual_ZN28QAbstractSocketEnginePrivate6q_funcEv(
@@ -56,7 +92,7 @@ const QAbstractSocketEngine *ritual_ZNK28QAbstractSocketEnginePrivate6q_funcEv(
 //  QAbstractSocketEnginePrivate::QAbstractSocketEnginePrivate()
 extern "C" Q_DECL_EXPORT
 QAbstractSocketEnginePrivate *ritual_ZN28QAbstractSocketEnginePrivateC1Ev() {
-  return new QAbstractSocketEnginePrivate();
+  return new CuteQAbstractSocketEnginePrivate();
 }
 
 //  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
@@ -281,4 +317,27 @@ void ritual_set_28QAbstractSocketEnginePrivate8receiver(
     QAbstractSocketEnginePrivate *self,
     QAbstractSocketEngineReceiver *value) {
   self->receiver = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  a Python function taken by a CuteQAbstractSocketEnginePrivate, for the
+//      function named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QAbstractSocketEnginePrivate(
+    QAbstractSocketEnginePrivate *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQAbstractSocketEnginePrivate *>(self)->take(key, call);
+}
+
+//  the QMetaType of QAbstractSocketEnginePrivate, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QAbstractSocketEnginePrivate() {
+  return new QMetaType(QMetaType::fromType<QAbstractSocketEnginePrivate>());
 }

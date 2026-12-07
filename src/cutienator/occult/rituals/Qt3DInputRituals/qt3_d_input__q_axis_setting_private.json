@@ -26,6 +26,7 @@
     ],
     "ritual_set_9Qt3DInput19QAxisSettingPrivate8m_smooth": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_Qt3DInput_QAxisSettingPrivate": ["address"]
   }
 }

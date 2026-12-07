@@ -126,6 +126,10 @@ class QQuick3DObjectPrivate(QObjectPrivate):
     'attachWatcher', 'attachWatcherPriv', 'data', 'resources', 'states',
     'transitions', holds a function that raises 'NotImplementedError', and
     its docstring says why.
+  - Qt's QQuick3DObjectPrivate has static functions beside functions of the
+    object at 'refSceneManager', 'derefSceneManager'. Through an object, as
+    in C++, a call only a static function takes is handed to it, through the
+    class.
   """
 
   #  The enums Qt writes inside QQuick3DObjectPrivate, each a class in here
@@ -2530,6 +2534,18 @@ class QQuick3DObjectPrivate(QObjectPrivate):
         CuteMixin._addressOf(obj), CuteMixin._addressOf(mgr),
     )
 
+  @overload(QQuick3DObject, QQuick3DSceneManager)
+  @overload(NoneType, QQuick3DSceneManager)
+  def refSceneManager(self, *args: object, **kwargs: object) -> None:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'QQuick3DObjectPrivate.refSceneManager(...)', which calls Qt's 'static
+    void QQuick3DObjectPrivate::refSceneManager(QQuick3DObject *obj,
+    QQuick3DSceneManager &mgr)'.
+    """
+    return QQuick3DObjectPrivate.refSceneManager(*args, **kwargs)
+
   @overload()
   def derefSceneManager(self) -> None:
     """
@@ -2568,6 +2584,17 @@ class QQuick3DObjectPrivate(QObjectPrivate):
         'ect',
         CuteMixin._addressOf(obj),
     )
+
+  @overload(QQuick3DObject)
+  @overload(NoneType)
+  def derefSceneManager(self, *args: object, **kwargs: object) -> None:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'QQuick3DObjectPrivate.derefSceneManager(...)', which calls Qt's 'static
+    void QQuick3DObjectPrivate::derefSceneManager(QQuick3DObject *obj)'.
+    """
+    return QQuick3DObjectPrivate.derefSceneManager(*args, **kwargs)
 
   @overload(QQuick3DObject, bool)
   @overload(NoneType, bool)

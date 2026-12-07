@@ -30,6 +30,7 @@
     "ritual_get_12QQmlProfiler11RefLocation4sent": ["bool", "address"],
     "ritual_set_12QQmlProfiler11RefLocation4sent": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QQmlProfiler_RefLocation": ["address"]
   }
 }

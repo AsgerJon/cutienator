@@ -47,6 +47,7 @@
     ],
     "ritual_set_20QVulkanWindowPrivate14ImageResources13msaaImageView": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QVulkanWindowPrivate_ImageResources": ["address"]
   }
 }

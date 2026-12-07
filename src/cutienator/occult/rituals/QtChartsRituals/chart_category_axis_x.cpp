@@ -86,43 +86,43 @@ typedef void (*CuteChartCategoryAxisXCall27)(const void *, const QMetaMethod *, 
 typedef void (*CuteChartCategoryAxisXCall28)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CuteChartCategoryAxisXCall29)(const void *, int *);
+typedef void (*CuteChartCategoryAxisXCall29)(const void *, qreal *, qreal *, qreal *, qreal *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteChartCategoryAxisXCall30)(const void *, int, int *);
+typedef bool (*CuteChartCategoryAxisXCall30)(const void *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QPainterPath * (*CuteChartCategoryAxisXCall31)(const void *, int *);
+typedef void (*CuteChartCategoryAxisXCall31)(const void *, int, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CuteChartCategoryAxisXCall32)(const void *, const QPointF *, int *);
+typedef const QPainterPath * (*CuteChartCategoryAxisXCall32)(const void *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CuteChartCategoryAxisXCall33)(const void *, const QGraphicsItem *, int, int *);
+typedef bool (*CuteChartCategoryAxisXCall33)(const void *, const QPointF *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CuteChartCategoryAxisXCall34)(const void *, const QPainterPath *, int, int *);
+typedef bool (*CuteChartCategoryAxisXCall34)(const void *, const QGraphicsItem *, int, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CuteChartCategoryAxisXCall35)(const void *, const QGraphicsItem *, int *);
+typedef bool (*CuteChartCategoryAxisXCall35)(const void *, const QPainterPath *, int, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QPainterPath * (*CuteChartCategoryAxisXCall36)(const void *, int *);
+typedef bool (*CuteChartCategoryAxisXCall36)(const void *, const QGraphicsItem *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef int (*CuteChartCategoryAxisXCall37)(const void *, int *);
+typedef const QPainterPath * (*CuteChartCategoryAxisXCall37)(const void *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CuteChartCategoryAxisXCall38)(const void *, QGraphicsItem *, QEvent *, int *);
+typedef int (*CuteChartCategoryAxisXCall38)(const void *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CuteChartCategoryAxisXCall39)(const void *, QEvent *, int *);
+typedef bool (*CuteChartCategoryAxisXCall39)(const void *, QGraphicsItem *, QEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteChartCategoryAxisXCall40)(const void *, QGraphicsSceneContextMenuEvent *, int *);
+typedef bool (*CuteChartCategoryAxisXCall40)(const void *, QEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteChartCategoryAxisXCall41)(const void *, QGraphicsSceneDragDropEvent *, int *);
+typedef void (*CuteChartCategoryAxisXCall41)(const void *, QGraphicsSceneContextMenuEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
 typedef void (*CuteChartCategoryAxisXCall42)(const void *, QGraphicsSceneDragDropEvent *, int *);
@@ -134,13 +134,13 @@ typedef void (*CuteChartCategoryAxisXCall43)(const void *, QGraphicsSceneDragDro
 typedef void (*CuteChartCategoryAxisXCall44)(const void *, QGraphicsSceneDragDropEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteChartCategoryAxisXCall45)(const void *, QFocusEvent *, int *);
+typedef void (*CuteChartCategoryAxisXCall45)(const void *, QGraphicsSceneDragDropEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
 typedef void (*CuteChartCategoryAxisXCall46)(const void *, QFocusEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteChartCategoryAxisXCall47)(const void *, QGraphicsSceneHoverEvent *, int *);
+typedef void (*CuteChartCategoryAxisXCall47)(const void *, QFocusEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
 typedef void (*CuteChartCategoryAxisXCall48)(const void *, QGraphicsSceneHoverEvent *, int *);
@@ -149,13 +149,13 @@ typedef void (*CuteChartCategoryAxisXCall48)(const void *, QGraphicsSceneHoverEv
 typedef void (*CuteChartCategoryAxisXCall49)(const void *, QGraphicsSceneHoverEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteChartCategoryAxisXCall50)(const void *, QKeyEvent *, int *);
+typedef void (*CuteChartCategoryAxisXCall50)(const void *, QGraphicsSceneHoverEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
 typedef void (*CuteChartCategoryAxisXCall51)(const void *, QKeyEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteChartCategoryAxisXCall52)(const void *, QGraphicsSceneMouseEvent *, int *);
+typedef void (*CuteChartCategoryAxisXCall52)(const void *, QKeyEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
 typedef void (*CuteChartCategoryAxisXCall53)(const void *, QGraphicsSceneMouseEvent *, int *);
@@ -167,30 +167,33 @@ typedef void (*CuteChartCategoryAxisXCall54)(const void *, QGraphicsSceneMouseEv
 typedef void (*CuteChartCategoryAxisXCall55)(const void *, QGraphicsSceneMouseEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteChartCategoryAxisXCall56)(const void *, QGraphicsSceneWheelEvent *, int *);
+typedef void (*CuteChartCategoryAxisXCall56)(const void *, QGraphicsSceneMouseEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteChartCategoryAxisXCall57)(const void *, QInputMethodEvent *, int *);
+typedef void (*CuteChartCategoryAxisXCall57)(const void *, QGraphicsSceneWheelEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QVariant * (*CuteChartCategoryAxisXCall58)(const void *, int, int *);
+typedef void (*CuteChartCategoryAxisXCall58)(const void *, QInputMethodEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QVariant * (*CuteChartCategoryAxisXCall59)(const void *, int, const QVariant *, int *);
+typedef const QVariant * (*CuteChartCategoryAxisXCall59)(const void *, int, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CuteChartCategoryAxisXCall60)(const void *, int, int *);
+typedef const QVariant * (*CuteChartCategoryAxisXCall60)(const void *, int, const QVariant *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteChartCategoryAxisXCall61)(const void *, int, const QVariant *, int *);
+typedef bool (*CuteChartCategoryAxisXCall61)(const void *, int, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QVariant * (*CuteChartCategoryAxisXCall62)(const void *, const QVariant *, int *);
+typedef void (*CuteChartCategoryAxisXCall62)(const void *, int, const QVariant *, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef const QVariant * (*CuteChartCategoryAxisXCall63)(const void *, const QVariant *, int *);
 #endif  // QT_CONFIG(graphicsview)
 class CuteChartCategoryAxisX : public ChartCategoryAxisX {
 public:
   using ChartCategoryAxisX::ChartCategoryAxisX;
-  void *taken[63] = {};
+  void *taken[64] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(graphicsview)
@@ -336,206 +339,212 @@ public:
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK19QGraphicsLayoutItem7isEmptyEv")) {
+    if (!std::strcmp(key, "_ZNK19QGraphicsLayoutItem18getContentsMarginsEPdS0_S0_S0_")) {
       taken[29] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem7advanceEi")) {
+    if (!std::strcmp(key, "_ZNK19QGraphicsLayoutItem7isEmptyEv")) {
       taken[30] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem5shapeEv")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem7advanceEi")) {
       taken[31] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem8containsERK7QPointF")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem5shapeEv")) {
       taken[32] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem16collidesWithItemEPKS_N2Qt17ItemSelectionModeE")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem8containsERK7QPointF")) {
       taken[33] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem16collidesWithPathERK12QPainterPathN2Qt17ItemSelectionModeE")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem16collidesWithItemEPKS_N2Qt17ItemSelectionModeE")) {
       taken[34] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem12isObscuredByEPKS_")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem16collidesWithPathERK12QPainterPathN2Qt17ItemSelectionModeE")) {
       taken[35] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem10opaqueAreaEv")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem12isObscuredByEPKS_")) {
       taken[36] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem4typeEv")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem10opaqueAreaEv")) {
       taken[37] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem16sceneEventFilterEPS_P6QEvent")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem4typeEv")) {
       taken[38] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem10sceneEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem16sceneEventFilterEPS_P6QEvent")) {
       taken[39] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem16contextMenuEventEP30QGraphicsSceneContextMenuEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem10sceneEventEP6QEvent")) {
       taken[40] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem14dragEnterEventEP27QGraphicsSceneDragDropEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem16contextMenuEventEP30QGraphicsSceneContextMenuEvent")) {
       taken[41] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem14dragLeaveEventEP27QGraphicsSceneDragDropEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem14dragEnterEventEP27QGraphicsSceneDragDropEvent")) {
       taken[42] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem13dragMoveEventEP27QGraphicsSceneDragDropEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem14dragLeaveEventEP27QGraphicsSceneDragDropEvent")) {
       taken[43] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem9dropEventEP27QGraphicsSceneDragDropEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem13dragMoveEventEP27QGraphicsSceneDragDropEvent")) {
       taken[44] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem12focusInEventEP11QFocusEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem9dropEventEP27QGraphicsSceneDragDropEvent")) {
       taken[45] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem13focusOutEventEP11QFocusEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem12focusInEventEP11QFocusEvent")) {
       taken[46] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem15hoverEnterEventEP24QGraphicsSceneHoverEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem13focusOutEventEP11QFocusEvent")) {
       taken[47] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem14hoverMoveEventEP24QGraphicsSceneHoverEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem15hoverEnterEventEP24QGraphicsSceneHoverEvent")) {
       taken[48] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem15hoverLeaveEventEP24QGraphicsSceneHoverEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem14hoverMoveEventEP24QGraphicsSceneHoverEvent")) {
       taken[49] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem13keyPressEventEP9QKeyEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem15hoverLeaveEventEP24QGraphicsSceneHoverEvent")) {
       taken[50] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem15keyReleaseEventEP9QKeyEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem13keyPressEventEP9QKeyEvent")) {
       taken[51] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem15mousePressEventEP24QGraphicsSceneMouseEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem15keyReleaseEventEP9QKeyEvent")) {
       taken[52] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem14mouseMoveEventEP24QGraphicsSceneMouseEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem15mousePressEventEP24QGraphicsSceneMouseEvent")) {
       taken[53] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem17mouseReleaseEventEP24QGraphicsSceneMouseEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem14mouseMoveEventEP24QGraphicsSceneMouseEvent")) {
       taken[54] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem21mouseDoubleClickEventEP24QGraphicsSceneMouseEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem17mouseReleaseEventEP24QGraphicsSceneMouseEvent")) {
       taken[55] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem10wheelEventEP24QGraphicsSceneWheelEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem21mouseDoubleClickEventEP24QGraphicsSceneMouseEvent")) {
       taken[56] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem16inputMethodEventEP17QInputMethodEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem10wheelEventEP24QGraphicsSceneWheelEvent")) {
       taken[57] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem16inputMethodQueryEN2Qt16InputMethodQueryE")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem16inputMethodEventEP17QInputMethodEvent")) {
       taken[58] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem10itemChangeENS_18GraphicsItemChangeERK8QVariant")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem16inputMethodQueryEN2Qt16InputMethodQueryE")) {
       taken[59] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem17supportsExtensionENS_9ExtensionE")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem10itemChangeENS_18GraphicsItemChangeERK8QVariant")) {
       taken[60] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem12setExtensionENS_9ExtensionERK8QVariant")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem17supportsExtensionENS_9ExtensionE")) {
       taken[61] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem9extensionERK8QVariant")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem12setExtensionENS_9ExtensionERK8QVariant")) {
       taken[62] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem9extensionERK8QVariant")) {
+      taken[63] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
@@ -899,11 +908,29 @@ public:
 #endif  // !defined(QT_NO_QOBJECT)
 
 #if QT_CONFIG(graphicsview)
-  //  bool QGraphicsLayoutItem::isEmpty() const
-  bool isEmpty() const override {
+  //  void QGraphicsLayoutItem::getContentsMargins(qreal *left, qreal *top,
+  //      qreal *right, qreal *bottom) const
+  void getContentsMargins(
+      qreal *left,
+      qreal *top,
+      qreal *right,
+      qreal *bottom) const override {
     if (taken[29]) {
       int cuteHandled = 0;
       CuteChartCategoryAxisXCall29 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall29>(taken[29]);
+      cuteCall(this, left, top, right, bottom, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QGraphicsLayoutItem::getContentsMargins(left, top, right, bottom);
+  }
+#endif  // QT_CONFIG(graphicsview)
+
+#if QT_CONFIG(graphicsview)
+  //  bool QGraphicsLayoutItem::isEmpty() const
+  bool isEmpty() const override {
+    if (taken[30]) {
+      int cuteHandled = 0;
+      CuteChartCategoryAxisXCall30 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall30>(taken[30]);
       bool cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -914,9 +941,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::advance(int phase)
   void advance(int phase) override {
-    if (taken[30]) {
+    if (taken[31]) {
       int cuteHandled = 0;
-      CuteChartCategoryAxisXCall30 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall30>(taken[30]);
+      CuteChartCategoryAxisXCall31 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall31>(taken[31]);
       cuteCall(this, phase, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -927,9 +954,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  QPainterPath QGraphicsItem::shape() const
   QPainterPath shape() const override {
-    if (taken[31]) {
+    if (taken[32]) {
       int cuteHandled = 0;
-      CuteChartCategoryAxisXCall31 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall31>(taken[31]);
+      CuteChartCategoryAxisXCall32 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall32>(taken[32]);
       const QPainterPath * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -940,9 +967,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  bool QGraphicsItem::contains(const QPointF &point) const
   bool contains(const QPointF &point) const override {
-    if (taken[32]) {
+    if (taken[33]) {
       int cuteHandled = 0;
-      CuteChartCategoryAxisXCall32 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall32>(taken[32]);
+      CuteChartCategoryAxisXCall33 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall33>(taken[33]);
       bool cuteGiven = cuteCall(this, &point, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -956,9 +983,9 @@ public:
   bool collidesWithItem(
       const QGraphicsItem *other,
       Qt::ItemSelectionMode mode) const override {
-    if (taken[33]) {
+    if (taken[34]) {
       int cuteHandled = 0;
-      CuteChartCategoryAxisXCall33 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall33>(taken[33]);
+      CuteChartCategoryAxisXCall34 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall34>(taken[34]);
       bool cuteGiven = cuteCall(this, other, static_cast<int>(mode), &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -972,9 +999,9 @@ public:
   bool collidesWithPath(
       const QPainterPath &path,
       Qt::ItemSelectionMode mode) const override {
-    if (taken[34]) {
+    if (taken[35]) {
       int cuteHandled = 0;
-      CuteChartCategoryAxisXCall34 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall34>(taken[34]);
+      CuteChartCategoryAxisXCall35 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall35>(taken[35]);
       bool cuteGiven = cuteCall(this, &path, static_cast<int>(mode), &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -985,9 +1012,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  bool QGraphicsItem::isObscuredBy(const QGraphicsItem *item) const
   bool isObscuredBy(const QGraphicsItem *item) const override {
-    if (taken[35]) {
+    if (taken[36]) {
       int cuteHandled = 0;
-      CuteChartCategoryAxisXCall35 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall35>(taken[35]);
+      CuteChartCategoryAxisXCall36 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall36>(taken[36]);
       bool cuteGiven = cuteCall(this, item, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -998,9 +1025,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  QPainterPath QGraphicsItem::opaqueArea() const
   QPainterPath opaqueArea() const override {
-    if (taken[36]) {
+    if (taken[37]) {
       int cuteHandled = 0;
-      CuteChartCategoryAxisXCall36 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall36>(taken[36]);
+      CuteChartCategoryAxisXCall37 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall37>(taken[37]);
       const QPainterPath * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -1011,9 +1038,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  int QGraphicsItem::type() const
   int type() const override {
-    if (taken[37]) {
+    if (taken[38]) {
       int cuteHandled = 0;
-      CuteChartCategoryAxisXCall37 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall37>(taken[37]);
+      CuteChartCategoryAxisXCall38 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall38>(taken[38]);
       int cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1025,9 +1052,9 @@ public:
   //  bool QGraphicsItem::sceneEventFilter(QGraphicsItem *watched, QEvent
   //      *event)
   bool sceneEventFilter(QGraphicsItem *watched, QEvent *event) override {
-    if (taken[38]) {
+    if (taken[39]) {
       int cuteHandled = 0;
-      CuteChartCategoryAxisXCall38 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall38>(taken[38]);
+      CuteChartCategoryAxisXCall39 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall39>(taken[39]);
       bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1038,9 +1065,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  bool QGraphicsItem::sceneEvent(QEvent *event)
   bool sceneEvent(QEvent *event) override {
-    if (taken[39]) {
+    if (taken[40]) {
       int cuteHandled = 0;
-      CuteChartCategoryAxisXCall39 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall39>(taken[39]);
+      CuteChartCategoryAxisXCall40 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall40>(taken[40]);
       bool cuteGiven = cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1052,9 +1079,9 @@ public:
   //  void QGraphicsItem::contextMenuEvent(QGraphicsSceneContextMenuEvent
   //      *event)
   void contextMenuEvent(QGraphicsSceneContextMenuEvent *event) override {
-    if (taken[40]) {
+    if (taken[41]) {
       int cuteHandled = 0;
-      CuteChartCategoryAxisXCall40 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall40>(taken[40]);
+      CuteChartCategoryAxisXCall41 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall41>(taken[41]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1066,9 +1093,9 @@ public:
   //  void QGraphicsItem::dragEnterEvent(QGraphicsSceneDragDropEvent
   //      *event)
   void dragEnterEvent(QGraphicsSceneDragDropEvent *event) override {
-    if (taken[41]) {
+    if (taken[42]) {
       int cuteHandled = 0;
-      CuteChartCategoryAxisXCall41 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall41>(taken[41]);
+      CuteChartCategoryAxisXCall42 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall42>(taken[42]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1080,9 +1107,9 @@ public:
   //  void QGraphicsItem::dragLeaveEvent(QGraphicsSceneDragDropEvent
   //      *event)
   void dragLeaveEvent(QGraphicsSceneDragDropEvent *event) override {
-    if (taken[42]) {
+    if (taken[43]) {
       int cuteHandled = 0;
-      CuteChartCategoryAxisXCall42 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall42>(taken[42]);
+      CuteChartCategoryAxisXCall43 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall43>(taken[43]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1093,9 +1120,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::dragMoveEvent(QGraphicsSceneDragDropEvent *event)
   void dragMoveEvent(QGraphicsSceneDragDropEvent *event) override {
-    if (taken[43]) {
+    if (taken[44]) {
       int cuteHandled = 0;
-      CuteChartCategoryAxisXCall43 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall43>(taken[43]);
+      CuteChartCategoryAxisXCall44 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall44>(taken[44]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1106,9 +1133,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::dropEvent(QGraphicsSceneDragDropEvent *event)
   void dropEvent(QGraphicsSceneDragDropEvent *event) override {
-    if (taken[44]) {
+    if (taken[45]) {
       int cuteHandled = 0;
-      CuteChartCategoryAxisXCall44 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall44>(taken[44]);
+      CuteChartCategoryAxisXCall45 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall45>(taken[45]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1119,9 +1146,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::focusInEvent(QFocusEvent *event)
   void focusInEvent(QFocusEvent *event) override {
-    if (taken[45]) {
+    if (taken[46]) {
       int cuteHandled = 0;
-      CuteChartCategoryAxisXCall45 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall45>(taken[45]);
+      CuteChartCategoryAxisXCall46 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall46>(taken[46]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1132,9 +1159,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::focusOutEvent(QFocusEvent *event)
   void focusOutEvent(QFocusEvent *event) override {
-    if (taken[46]) {
+    if (taken[47]) {
       int cuteHandled = 0;
-      CuteChartCategoryAxisXCall46 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall46>(taken[46]);
+      CuteChartCategoryAxisXCall47 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall47>(taken[47]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1145,9 +1172,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::hoverEnterEvent(QGraphicsSceneHoverEvent *event)
   void hoverEnterEvent(QGraphicsSceneHoverEvent *event) override {
-    if (taken[47]) {
+    if (taken[48]) {
       int cuteHandled = 0;
-      CuteChartCategoryAxisXCall47 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall47>(taken[47]);
+      CuteChartCategoryAxisXCall48 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall48>(taken[48]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1158,9 +1185,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::hoverMoveEvent(QGraphicsSceneHoverEvent *event)
   void hoverMoveEvent(QGraphicsSceneHoverEvent *event) override {
-    if (taken[48]) {
+    if (taken[49]) {
       int cuteHandled = 0;
-      CuteChartCategoryAxisXCall48 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall48>(taken[48]);
+      CuteChartCategoryAxisXCall49 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall49>(taken[49]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1171,9 +1198,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::hoverLeaveEvent(QGraphicsSceneHoverEvent *event)
   void hoverLeaveEvent(QGraphicsSceneHoverEvent *event) override {
-    if (taken[49]) {
+    if (taken[50]) {
       int cuteHandled = 0;
-      CuteChartCategoryAxisXCall49 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall49>(taken[49]);
+      CuteChartCategoryAxisXCall50 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall50>(taken[50]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1184,9 +1211,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::keyPressEvent(QKeyEvent *event)
   void keyPressEvent(QKeyEvent *event) override {
-    if (taken[50]) {
+    if (taken[51]) {
       int cuteHandled = 0;
-      CuteChartCategoryAxisXCall50 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall50>(taken[50]);
+      CuteChartCategoryAxisXCall51 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall51>(taken[51]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1197,9 +1224,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::keyReleaseEvent(QKeyEvent *event)
   void keyReleaseEvent(QKeyEvent *event) override {
-    if (taken[51]) {
+    if (taken[52]) {
       int cuteHandled = 0;
-      CuteChartCategoryAxisXCall51 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall51>(taken[51]);
+      CuteChartCategoryAxisXCall52 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall52>(taken[52]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1210,9 +1237,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::mousePressEvent(QGraphicsSceneMouseEvent *event)
   void mousePressEvent(QGraphicsSceneMouseEvent *event) override {
-    if (taken[52]) {
+    if (taken[53]) {
       int cuteHandled = 0;
-      CuteChartCategoryAxisXCall52 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall52>(taken[52]);
+      CuteChartCategoryAxisXCall53 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall53>(taken[53]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1223,9 +1250,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::mouseMoveEvent(QGraphicsSceneMouseEvent *event)
   void mouseMoveEvent(QGraphicsSceneMouseEvent *event) override {
-    if (taken[53]) {
+    if (taken[54]) {
       int cuteHandled = 0;
-      CuteChartCategoryAxisXCall53 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall53>(taken[53]);
+      CuteChartCategoryAxisXCall54 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall54>(taken[54]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1237,9 +1264,9 @@ public:
   //  void QGraphicsItem::mouseReleaseEvent(QGraphicsSceneMouseEvent
   //      *event)
   void mouseReleaseEvent(QGraphicsSceneMouseEvent *event) override {
-    if (taken[54]) {
+    if (taken[55]) {
       int cuteHandled = 0;
-      CuteChartCategoryAxisXCall54 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall54>(taken[54]);
+      CuteChartCategoryAxisXCall55 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall55>(taken[55]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1251,9 +1278,9 @@ public:
   //  void QGraphicsItem::mouseDoubleClickEvent(QGraphicsSceneMouseEvent
   //      *event)
   void mouseDoubleClickEvent(QGraphicsSceneMouseEvent *event) override {
-    if (taken[55]) {
+    if (taken[56]) {
       int cuteHandled = 0;
-      CuteChartCategoryAxisXCall55 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall55>(taken[55]);
+      CuteChartCategoryAxisXCall56 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall56>(taken[56]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1264,9 +1291,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::wheelEvent(QGraphicsSceneWheelEvent *event)
   void wheelEvent(QGraphicsSceneWheelEvent *event) override {
-    if (taken[56]) {
+    if (taken[57]) {
       int cuteHandled = 0;
-      CuteChartCategoryAxisXCall56 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall56>(taken[56]);
+      CuteChartCategoryAxisXCall57 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall57>(taken[57]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1277,9 +1304,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::inputMethodEvent(QInputMethodEvent *event)
   void inputMethodEvent(QInputMethodEvent *event) override {
-    if (taken[57]) {
+    if (taken[58]) {
       int cuteHandled = 0;
-      CuteChartCategoryAxisXCall57 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall57>(taken[57]);
+      CuteChartCategoryAxisXCall58 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall58>(taken[58]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1291,9 +1318,9 @@ public:
   //  QVariant QGraphicsItem::inputMethodQuery(Qt::InputMethodQuery query)
   //      const
   QVariant inputMethodQuery(Qt::InputMethodQuery query) const override {
-    if (taken[58]) {
+    if (taken[59]) {
       int cuteHandled = 0;
-      CuteChartCategoryAxisXCall58 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall58>(taken[58]);
+      CuteChartCategoryAxisXCall59 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall59>(taken[59]);
       const QVariant * cuteGiven = cuteCall(this, static_cast<int>(query), &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -1307,9 +1334,9 @@ public:
   QVariant itemChange(
       QGraphicsItem::GraphicsItemChange change,
       const QVariant &value) override {
-    if (taken[59]) {
+    if (taken[60]) {
       int cuteHandled = 0;
-      CuteChartCategoryAxisXCall59 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall59>(taken[59]);
+      CuteChartCategoryAxisXCall60 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall60>(taken[60]);
       const QVariant * cuteGiven = cuteCall(this, static_cast<int>(change), &value, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -1320,9 +1347,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  bool QGraphicsItem::supportsExtension(Extension extension) const
   bool supportsExtension(QGraphicsItem::Extension extension) const override {
-    if (taken[60]) {
+    if (taken[61]) {
       int cuteHandled = 0;
-      CuteChartCategoryAxisXCall60 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall60>(taken[60]);
+      CuteChartCategoryAxisXCall61 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall61>(taken[61]);
       bool cuteGiven = cuteCall(this, static_cast<int>(extension), &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1336,9 +1363,9 @@ public:
   void setExtension(
       QGraphicsItem::Extension extension,
       const QVariant &variant) override {
-    if (taken[61]) {
+    if (taken[62]) {
       int cuteHandled = 0;
-      CuteChartCategoryAxisXCall61 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall61>(taken[61]);
+      CuteChartCategoryAxisXCall62 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall62>(taken[62]);
       cuteCall(this, static_cast<int>(extension), &variant, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1349,9 +1376,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  QVariant QGraphicsItem::extension(const QVariant &variant) const
   QVariant extension(const QVariant &variant) const override {
-    if (taken[62]) {
+    if (taken[63]) {
       int cuteHandled = 0;
-      CuteChartCategoryAxisXCall62 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall62>(taken[62]);
+      CuteChartCategoryAxisXCall63 cuteCall = reinterpret_cast<CuteChartCategoryAxisXCall63>(taken[63]);
       const QVariant * cuteGiven = cuteCall(this, &variant, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }

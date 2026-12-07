@@ -16,6 +16,7 @@
     "ritual_get_14QSSGBindTarget14m_outputFormat": ["address", "address"],
     "ritual_set_14QSSGBindTarget14m_outputFormat": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGBindTarget": ["address"]
   }
 }

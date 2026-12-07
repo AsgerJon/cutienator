@@ -102,6 +102,8 @@
     "ritual_list_at_QImageCapture__FileFormat": [
       "int", "address", "long long"
     ],
-    "ritual_list_drop_QImageCapture__FileFormat": ["nothing", "address"]
+    "ritual_list_drop_QImageCapture__FileFormat": ["nothing", "address"],
+    "ritual_list_meta_type_QImageCapture__FileFormat": ["address"],
+    "ritual_list_meta_sequence_QImageCapture__FileFormat": ["address"]
   }
 }

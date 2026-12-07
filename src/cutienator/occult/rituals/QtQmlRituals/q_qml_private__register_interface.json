@@ -40,6 +40,7 @@
     ],
     "ritual_set_11QQmlPrivate17RegisterInterface7version": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlPrivate_RegisterInterface": ["address"]
   }
 }

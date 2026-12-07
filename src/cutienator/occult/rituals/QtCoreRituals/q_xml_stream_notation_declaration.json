@@ -48,6 +48,9 @@
     ],
     "ritual_set_29QXmlStreamNotationDeclaration10m_publicId": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QXmlStreamNotationDeclaration": ["address"],
+    "ritual_list_meta_type_QXmlStreamNotationDeclaration": ["address"],
+    "ritual_list_meta_sequence_QXmlStreamNotationDeclaration": ["address"]
   }
 }

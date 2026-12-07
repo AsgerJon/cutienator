@@ -57,6 +57,8 @@
     "ritual_get_6QEvent18m_singlePointEvent": ["unsigned short", "address"],
     "ritual_set_6QEvent18m_singlePointEvent": [
       "nothing", "address", "unsigned short"
-    ]
+    ],
+    "ritual_meta_type_QEvent": ["address"],
+    "ritual_method_list_QEvent": ["address"]
   }
 }

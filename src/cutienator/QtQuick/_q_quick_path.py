@@ -111,6 +111,10 @@ class QQuickPath(QObject, QQmlParserStatus):
   - Each name of Qt's QQuickPath that has no cute function yet,
     'pathElements', holds a function that raises 'NotImplementedError', and
     its docstring says why.
+  - Qt's QQuickPath has static functions beside functions of the object at
+    'sequentialPointAt', 'interpolate', 'endpoint'. Through an object, as in
+    C++, a call only a static function takes is handed to it, through the
+    class.
   """
 
   #  The classes Qt writes inside QQuickPath, each a class in here as in C++.
@@ -1030,6 +1034,23 @@ class QQuickPath(QObject, QQmlParserStatus):
     given = QPointF._cuteOwning(address)
     return given, angle.value
 
+  @overload(
+      QPainterPath, float, QList[AttributePoint], QQuickCachedBezier, float,
+  )
+  def sequentialPointAt(
+      self,
+      *args: object,
+      **kwargs: object,
+  ) -> Tuple[QPointF, float]:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QQuickPath.sequentialPointAt(...)',
+    which calls Qt's 'static QPointF QQuickPath::sequentialPointAt(const
+    QPainterPath &path, const qreal &pathLength, const QList<AttributePoint>
+    &attributePoints, QQuickCachedBezier &prevBez, qreal p, qreal *angle)'.
+    """
+    return QQuickPath.sequentialPointAt(*args, **kwargs)
+
   def scale(self) -> QSizeF:
     """
     Calls Qt's 'QSizeF QQuickPath::scale() const'.
@@ -1468,6 +1489,20 @@ class QQuickPath(QObject, QQmlParserStatus):
     )
     return points
 
+  @overload(QList[AttributePoint], int, str, float)
+  def interpolate(
+      self,
+      *args: object,
+      **kwargs: object,
+  ) -> QList[AttributePoint]:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QQuickPath.interpolate(...)', which
+    calls Qt's 'static void QQuickPath::interpolate(QList<AttributePoint>
+    &points, int idx, const QString &name, qreal value)'.
+    """
+    return QQuickPath.interpolate(*args, **kwargs)
+
   @overload(str)
   def endpoint(self, name: str) -> None:
     """
@@ -1521,6 +1556,20 @@ class QQuickPath(QObject, QQmlParserStatus):
         CuteMixin._valueOf(attributePoints), name,
     )
     return attributePoints
+
+  @overload(QList[AttributePoint], str)
+  def endpoint(
+      self,
+      *args: object,
+      **kwargs: object,
+  ) -> QList[AttributePoint]:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QQuickPath.endpoint(...)', which
+    calls Qt's 'static void QQuickPath::endpoint(QList<AttributePoint>
+    &attributePoints, const QString &name)'.
+    """
+    return QQuickPath.endpoint(*args, **kwargs)
 
   def createPointCache(self) -> None:
     """

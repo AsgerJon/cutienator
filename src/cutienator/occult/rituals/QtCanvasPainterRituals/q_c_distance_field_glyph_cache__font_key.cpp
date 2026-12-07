@@ -149,3 +149,16 @@ void ritual_set_25QCDistanceFieldGlyphCache7FontKey9styleName(
     const QString *value) {
   self->styleName = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QCDistanceFieldGlyphCache::FontKey, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QCDistanceFieldGlyphCache_FontKey() {
+  return new QMetaType(QMetaType::fromType<QCDistanceFieldGlyphCache::FontKey>());
+}

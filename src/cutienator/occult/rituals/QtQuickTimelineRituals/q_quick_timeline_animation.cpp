@@ -210,3 +210,23 @@ void ritual_set_23QQuickTimelineAnimation14m_originalLoop(
     int value) {
   self->m_originalLoop = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QList<QQuickTimelineAnimation *>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QQuickTimelineAnimation_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QQuickTimelineAnimation *>>());
+}
+
+//  the QMetaSequence of QList<QQuickTimelineAnimation *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QQuickTimelineAnimation_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QQuickTimelineAnimation *>>());
+}

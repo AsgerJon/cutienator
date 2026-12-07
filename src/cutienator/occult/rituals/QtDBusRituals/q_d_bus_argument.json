@@ -106,6 +106,7 @@
       "address", "address"
     ],
     "ritual_get_13QDBusArgument1d": ["address", "address"],
-    "ritual_set_13QDBusArgument1d": ["nothing", "address", "address"]
+    "ritual_set_13QDBusArgument1d": ["nothing", "address", "address"],
+    "ritual_meta_type_QDBusArgument": ["address"]
   }
 }

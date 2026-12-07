@@ -25,11 +25,10 @@ from ..occult import Rituals
 from . import QmlSensorReading
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QBindable, QMetaObject
   from ..QtSensors import QLightSensor, QSensorReading
-  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -152,7 +151,8 @@ class QmlLightSensorReading(QmlSensorReading):
     #  QString QmlLightSensorReading::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtSensorsQuick', 'ritual_ZN21QmlLightSensorReading2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def _qt_property_m_illuminance_offset() -> int:
@@ -167,7 +167,8 @@ class QmlLightSensorReading(QmlSensorReading):
     return Rituals.callFrom(
         'QtSensorsQuick',
         'ritual_ZN21QmlLightSensorReading33_qt_property_m_illuminance_offse'
-        'tEv')
+        'tEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -323,7 +324,8 @@ class QmlLightSensorReading(QmlSensorReading):
     self._noteCreation(QmlLightSensorReading, lambda: Rituals.callFrom(
         'QtSensorsQuick',
         'ritual_ZN21QmlLightSensorReadingC1EP12QLightSensor',
-        self._addressOf(sensor)))
+        self._addressOf(sensor),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

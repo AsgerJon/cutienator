@@ -11,6 +11,10 @@
     "ritual_get_23QQmlRegExpFilterPrivate6regExp": ["address", "address"],
     "ritual_set_23QQmlRegExpFilterPrivate6regExp": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QQmlRegExpFilterPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QQmlRegExpFilterPrivate": ["address"]
   }
 }

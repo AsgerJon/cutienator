@@ -35,6 +35,7 @@
     "ritual_get_22QQmlOpenMetaObjectType1d": ["address", "address"],
     "ritual_set_22QQmlOpenMetaObjectType1d": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlOpenMetaObjectType": ["address"]
   }
 }

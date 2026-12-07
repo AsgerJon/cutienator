@@ -33,6 +33,8 @@
     ],
     "ritual_own_ZN24QWaylandTextInputManager10initializeEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QWaylandTextInputManager": ["address"],
+    "ritual_method_list_QWaylandTextInputManager": ["address"]
   }
 }

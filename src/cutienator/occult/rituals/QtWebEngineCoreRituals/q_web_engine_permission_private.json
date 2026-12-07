@@ -24,6 +24,7 @@
     "ritual_get_27QWebEnginePermissionPrivate7childId": ["int", "address"],
     "ritual_set_27QWebEnginePermissionPrivate7childId": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QWebEnginePermissionPrivate": ["address"]
   }
 }

@@ -40,6 +40,9 @@
     ],
     "ritual_ZN10Qt3DRender6Render24UniformBlockValueBuilder42buildActiveUniformNameValueMapStructHelperEPNS0_10ShaderDataERK7QStringS6_": [
       "nothing", "address", "address", "text", "text"
+    ],
+    "ritual_meta_type_Qt3DRender_Render_UniformBlockValueBuilder": [
+      "address"
     ]
   }
 }

@@ -205,6 +205,9 @@
     ],
     "ritual_set_38QOpenGLFunctions_1_2_DeprecatedBackend9Functions10ColorTable": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QOpenGLFunctions_1_2_DeprecatedBackend_Functions": [
+      "address"
     ]
   }
 }

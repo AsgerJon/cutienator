@@ -20,7 +20,8 @@ class NumberAddressExpert(TypeExpert):
   """
   Says how a number crosses that Qt may change, taken as 'int &' or
   'int *': the ritual takes the address of the number and hands Qt the
-  number there. Giving one back is not written.
+  number there. Giving one back is not written. A function Python takes
+  over hands Python either; see 'handOver'.
 
   The number has to be as wide on every system as its name says, or
   the address would be read wrongly on one of them; see
@@ -29,11 +30,14 @@ class NumberAddressExpert(TypeExpert):
   """
 
   #  The words of the numbers a Python function called by Qt gives back
-  #  for a number Qt hands it to change, as 'CuteMixin.
-  #  __reference_numbers__' writes them; see 'handOver'.
+  #  for a number Qt hands it to change, or takes back through its
+  #  address, as 'CuteMixin.__reference_numbers__' writes them; see
+  #  'handOver'. A byte is left out: Qt hands 'uchar *' as memory of
+  #  bytes, never as one number.
   __written_back__ = (
       'int', 'unsigned int', 'long long', 'unsigned long long', 'double',
-      'float', 'bool',
+      'float', 'bool', 'short', 'unsigned short', 'long',
+      'unsigned long', 'size_t',
   )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -90,19 +94,31 @@ class NumberAddressExpert(TypeExpert):
   ) -> Optional[Handed]:
     """
     Says how a function Python takes over in a cute class hands Python a
-    number Qt gives it to change, as the 'int &pos' of
-    'QValidator::validate': Python is given the number, and gives back
-    what it is to hold, which is written into Qt's number, the type of
-    C going with it, as 'int'; see 'CuteMixin._writeReferences'. The
-    address itself, as 'int *', which may be no address, and a number
-    of a type Python does not write back yet, are not handed over.
+    number Qt gives it to change, the type of C going with it, as
+    'int'; see 'CuteMixin._writeReferences':
+
+    - A reference, as the 'int &pos' of 'QValidator::validate',
+      'number reference': Python is given the number, and gives back
+      what it is to hold, which is written into Qt's number. C++ hands
+      its address.
+    - An address, as the 'qintptr *result' of
+      'QAbstractNativeEventFilter::nativeEventFilter', 'number given
+      back': how Qt takes more than one thing back. Python is given
+      nothing for it, as the cute function takes nothing, and gives it
+      back after its result; it is written where Qt handed a place, and
+      nowhere where Qt handed no address, as C++ writes 'if (ok) *ok =
+      true;'. C++ hands the address as it is.
+
+    A number of a type Python does not write back is not handed over.
     """
-    if passing['pointed'] or not passing['word']:
+    if not passing['word']:
       return None
     target = written[:-2].strip()
     word = NumberExpert.findNumberWord(target, passing['className'])
     if word not in self.__written_back__:
       return None
+    if passing['pointed']:
+      return '%s *' % target, name, ('address', 'number given back', word)
     return '%s *' % target, '&%s' % name, (
         'address', 'number reference', word)
 

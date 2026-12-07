@@ -67,6 +67,10 @@
     "ritual_get_20QPinchGesturePrivate13isNewSequence": ["bool", "address"],
     "ritual_set_20QPinchGesturePrivate13isNewSequence": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_take_QPinchGesturePrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QPinchGesturePrivate": ["address"]
   }
 }

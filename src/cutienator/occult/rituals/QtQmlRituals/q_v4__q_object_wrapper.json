@@ -101,6 +101,7 @@
     ],
     "ritual_ZN3QV414QObjectWrapper18wrapConst_slowPathEPNS_15ExecutionEngineEP7QObject": [
       "unsigned long long", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_QObjectWrapper": ["address"]
   }
 }

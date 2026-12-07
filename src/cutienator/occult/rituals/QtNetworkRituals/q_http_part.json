@@ -29,6 +29,9 @@
     "ritual_list_add_QHttpPart": ["nothing", "address", "address"],
     "ritual_list_size_QHttpPart": ["long long", "address"],
     "ritual_list_at_QHttpPart": ["address", "address", "long long"],
-    "ritual_list_drop_QHttpPart": ["nothing", "address"]
+    "ritual_list_drop_QHttpPart": ["nothing", "address"],
+    "ritual_meta_type_QHttpPart": ["address"],
+    "ritual_list_meta_type_QHttpPart": ["address"],
+    "ritual_list_meta_sequence_QHttpPart": ["address"]
   }
 }

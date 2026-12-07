@@ -66,6 +66,9 @@
     "ritual_set_14QMimeMagicRule12m_numberMask": [
       "nothing", "address", "unsigned int"
     ],
-    "ritual_ZN14QMimeMagicRule8typeNameENS_4TypeE": ["address", "int"]
+    "ritual_ZN14QMimeMagicRule8typeNameENS_4TypeE": ["address", "int"],
+    "ritual_meta_type_QMimeMagicRule": ["address"],
+    "ritual_list_meta_type_QMimeMagicRule": ["address"],
+    "ritual_list_meta_sequence_QMimeMagicRule": ["address"]
   }
 }

@@ -9,6 +9,8 @@
     "ritual_ZN31QQmlSslDefaultDtlsConfigurationD1Ev": ["nothing", "address"],
     "ritual_ZN31QQmlSslDefaultDtlsConfigurationC1ERKS_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlSslDefaultDtlsConfiguration": ["address"],
+    "ritual_method_list_QQmlSslDefaultDtlsConfiguration": ["address"]
   }
 }

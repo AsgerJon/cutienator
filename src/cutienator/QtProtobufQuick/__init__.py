@@ -95,6 +95,11 @@ else:
       'QQmlProtobufUInt64Foreign': '_q_qml_protobuf_u_int64_foreign',
       'QQmlProtobufUInt64ListForeign': '_q_qml_protobuf_u_int64_list_foreign',
   }
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+  }
 
 
   def __getattr__(name: str) -> Any:

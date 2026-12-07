@@ -143,6 +143,9 @@
     "ritual_get_9DomLayout11m_attribute": ["address", "address"],
     "ritual_set_9DomLayout11m_attribute": ["nothing", "address", "address"],
     "ritual_get_9DomLayout6m_item": ["address", "address"],
-    "ritual_set_9DomLayout6m_item": ["nothing", "address", "address"]
+    "ritual_set_9DomLayout6m_item": ["nothing", "address", "address"],
+    "ritual_meta_type_DomLayout": ["address"],
+    "ritual_list_meta_type_DomLayout_ptr": ["address"],
+    "ritual_list_meta_sequence_DomLayout_ptr": ["address"]
   }
 }

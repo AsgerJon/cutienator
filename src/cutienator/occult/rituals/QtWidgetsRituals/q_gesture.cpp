@@ -502,3 +502,53 @@ void ritual_map_drop_QHash_QGesture_ptr_QObject_ptr(
 }
 
 #endif  // !defined(QT_NO_GESTURES)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if !defined(QT_NO_GESTURES)
+
+//  the QMetaType of QList<QGesture *>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QGesture_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QGesture *>>());
+}
+
+//  the QMetaSequence of QList<QGesture *>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QGesture_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QGesture *>>());
+}
+
+//  the QMetaType of QSet<QGesture *>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_qset_meta_type_QGesture_ptr() {
+  return new QMetaType(QMetaType::fromType<QSet<QGesture *>>());
+}
+
+//  the QMetaSequence of QSet<QGesture *>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_qset_meta_sequence_QGesture_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QSet<QGesture *>>());
+}
+
+//  the QMetaType of QHash<QGesture *, QObject *>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_QGesture_ptr_QObject_ptr() {
+  return new QMetaType(QMetaType::fromType<QHash<QGesture *, QObject *>>());
+}
+
+//  the QMetaAssociation of QHash<QGesture *, QObject *>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_QGesture_ptr_QObject_ptr() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<QGesture *, QObject *>>());
+}
+
+#endif  // !defined(QT_NO_GESTURES)

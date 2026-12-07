@@ -34,6 +34,7 @@
     "ritual_get_9QtPrivate18QModelIndexWrapper5index": ["address", "address"],
     "ritual_set_9QtPrivate18QModelIndexWrapper5index": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QtPrivate_QModelIndexWrapper": ["address"]
   }
 }

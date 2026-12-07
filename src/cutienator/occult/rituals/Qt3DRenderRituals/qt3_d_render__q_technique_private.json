@@ -36,6 +36,7 @@
     ],
     "ritual_set_10Qt3DRender17QTechniquePrivate14m_renderPasses": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_QTechniquePrivate": ["address"]
   }
 }

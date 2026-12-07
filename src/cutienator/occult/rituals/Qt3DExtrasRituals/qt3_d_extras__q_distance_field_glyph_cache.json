@@ -38,6 +38,7 @@
     ],
     "ritual_ZN10Qt3DExtras24QDistanceFieldGlyphCache10derefGlyphERK8QRawFontj": [
       "nothing", "address", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_Qt3DExtras_QDistanceFieldGlyphCache": ["address"]
   }
 }

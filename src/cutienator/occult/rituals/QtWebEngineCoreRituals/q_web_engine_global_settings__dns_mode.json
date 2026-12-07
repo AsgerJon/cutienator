@@ -21,6 +21,7 @@
     ],
     "ritual_set_24QWebEngineGlobalSettings7DnsMode15serverTemplates": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QWebEngineGlobalSettings_DnsMode": ["address"]
   }
 }

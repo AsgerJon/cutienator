@@ -6,6 +6,7 @@
   ],
   "sigils": {
     "ritual_ZN28QOpenGLExtraFunctionsPrivateD1Ev": ["nothing", "address"],
-    "ritual_ZN28QOpenGLExtraFunctionsPrivateC1ERKS_": ["address", "address"]
+    "ritual_ZN28QOpenGLExtraFunctionsPrivateC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QOpenGLExtraFunctionsPrivate": ["address"]
   }
 }

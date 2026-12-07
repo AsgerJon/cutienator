@@ -36,6 +36,11 @@
     ],
     "ritual_list_drop_QFileSystemModelPrivate__Fetching": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QFileSystemModelPrivate_Fetching": ["address"],
+    "ritual_list_meta_type_QFileSystemModelPrivate__Fetching": ["address"],
+    "ritual_list_meta_sequence_QFileSystemModelPrivate__Fetching": [
+      "address"
     ]
   }
 }

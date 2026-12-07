@@ -216,6 +216,7 @@
     "ritual_get_20QAccessibleQuickItem5m_doc": ["address", "address"],
     "ritual_set_20QAccessibleQuickItem5m_doc": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QAccessibleQuickItem": ["address"]
   }
 }

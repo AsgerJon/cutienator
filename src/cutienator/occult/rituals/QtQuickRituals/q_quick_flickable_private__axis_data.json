@@ -222,6 +222,7 @@
     ],
     "ritual_set_22QQuickFlickablePrivate8AxisData14maxExtentDirty": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QQuickFlickablePrivate_AxisData": ["address"]
   }
 }

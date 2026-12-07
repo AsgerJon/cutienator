@@ -50,6 +50,13 @@
     ],
     "ritual_map_drop_QHash_QSSGGraphicsPipelineStateKey_QRhiGraphicsPipeline_ptr": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QSSGGraphicsPipelineStateKey": ["address"],
+    "ritual_map_meta_type_QHash_QSSGGraphicsPipelineStateKey_QRhiGraphicsPipeline_ptr": [
+      "address"
+    ],
+    "ritual_map_meta_association_QHash_QSSGGraphicsPipelineStateKey_QRhiGraphicsPipeline_ptr": [
+      "address"
     ]
   }
 }

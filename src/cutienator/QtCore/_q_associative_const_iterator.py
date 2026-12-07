@@ -14,7 +14,7 @@ from typing import TYPE_CHECKING
 from ..cute import CuteMixin, MetaCute
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any
+  from typing import Any, Never
 
   from . import QVariant
 
@@ -191,6 +191,9 @@ class QAssociativeConstIterator(CuteMixin, metaclass=MetaCute):
     ))
     #  QAssociativeConstIterator::~QAssociativeConstIterator()
     self.uglySide.setDeleteRitual('ritual_ZN25QAssociativeConstIteratorD1Ev')
+    #  Qt's copy reads the iterable that 'it' reads, as long as it lives,
+    #  its removal included; see 'CuteMixin._standOn'.
+    self._standOn(*(it.__stands_on__ or ()))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

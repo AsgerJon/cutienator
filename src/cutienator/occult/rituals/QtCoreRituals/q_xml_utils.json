@@ -21,6 +21,7 @@
     "ritual_ZN9QXmlUtils15isCombiningCharE5QChar": ["bool", "address"],
     "ritual_ZN9QXmlUtilsD1Ev": ["nothing", "address"],
     "ritual_ZN9QXmlUtilsC1Ev": ["address"],
-    "ritual_ZN9QXmlUtilsC1ERKS_": ["address", "address"]
+    "ritual_ZN9QXmlUtilsC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QXmlUtils": ["address"]
   }
 }

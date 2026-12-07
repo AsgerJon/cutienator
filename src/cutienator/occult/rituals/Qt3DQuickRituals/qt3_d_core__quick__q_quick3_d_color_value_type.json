@@ -104,6 +104,8 @@
     ],
     "ritual_set_8Qt3DCore5Quick22QQuick3DColorValueType1v": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DCore_Quick_QQuick3DColorValueType": ["address"],
+    "ritual_method_list_Qt3DCore_Quick_QQuick3DColorValueType": ["address"]
   }
 }

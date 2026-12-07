@@ -19,6 +19,7 @@
     "ritual_get_14QSignalBlocker11m_inhibited": ["bool", "address"],
     "ritual_set_14QSignalBlocker11m_inhibited": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QSignalBlocker": ["address"]
   }
 }

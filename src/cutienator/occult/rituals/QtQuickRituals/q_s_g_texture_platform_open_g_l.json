@@ -20,6 +20,7 @@
     "ritual_get_24QSGTexturePlatformOpenGL9m_texture": ["address", "address"],
     "ritual_set_24QSGTexturePlatformOpenGL9m_texture": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSGTexturePlatformOpenGL": ["address"]
   }
 }

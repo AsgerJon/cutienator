@@ -3,6 +3,13 @@
 //  Edited by hand on 2026-11-25: the ritual of the copy constructor
 //  is taken out, as Qt's library does not offer it (undefined
 //  reference). Kept as it is when the generator runs again.
+//  Edited by hand on 2026-12-07: 'ritual_meta_type_QTextDocumentPrivate'
+//  taken out, which the finishing class run of 2026-12-07 added
+//  (MetaTypeExpert): the linker refuses the QMetaType Qt's template
+//  'QMetaType::fromType' makes of QTextDocumentPrivate, as it needs its copy
+//  constructor, which no library of Qt offers, and refuses it at no ritual
+//  alone, so Summon left the whole file out. A retake adds it again; take it
+//  out again by hand.
 #include <QtGui/private/qtguiglobal_p.h>
 #include <QtGui/qtextdocument.h>
 #include <QtGui/QtGui>
@@ -1498,3 +1505,9 @@ void ritual_drop_QTextDocumentPrivate__QTextDocumentPrivate_FragmentIterator(
     QTextDocumentPrivate::FragmentIterator *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>

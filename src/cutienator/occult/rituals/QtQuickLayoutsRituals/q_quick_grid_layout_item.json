@@ -53,6 +53,7 @@
     ],
     "ritual_set_20QQuickGridLayoutItem26useFallbackToWidthOrHeight": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QQuickGridLayoutItem": ["address"]
   }
 }

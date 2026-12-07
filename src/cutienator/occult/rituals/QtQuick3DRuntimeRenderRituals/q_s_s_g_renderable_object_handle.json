@@ -33,6 +33,9 @@
     "ritual_get_26QSSGRenderableObjectHandle3tag": ["address", "address"],
     "ritual_set_26QSSGRenderableObjectHandle3tag": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGRenderableObjectHandle": ["address"],
+    "ritual_list_meta_type_QSSGRenderableObjectHandle": ["address"],
+    "ritual_list_meta_sequence_QSSGRenderableObjectHandle": ["address"]
   }
 }

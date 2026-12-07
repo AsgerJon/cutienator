@@ -4,5 +4,6 @@
     "QtCore/qxptype_traits.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
+    "ritual_meta_type_qxp_nonesuch": ["address"]
   }
 }

@@ -77,6 +77,10 @@ class QMutableSinglePointEvent(QSinglePointEvent):
     is as in C++.
   - A function giving a QMutableSinglePointEvent back gives a copy the ritual
     made for Python, in a new cute QMutableSinglePointEvent.
+  - Qt's QMutableSinglePointEvent has static functions beside functions of
+    the object at 'isDoubleClick', 'setDoubleClick'. Through an object, as in
+    C++, a call only a static function takes is handed to it, through the
+    class.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -194,6 +198,18 @@ class QMutableSinglePointEvent(QSinglePointEvent):
         'tEventb',
         CuteMixin._addressOf(ev), d,
     )
+
+  @overload(QSinglePointEvent, bool)
+  @overload(NoneType, bool)
+  def setDoubleClick(self, *args: object, **kwargs: object) -> None:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'QMutableSinglePointEvent.setDoubleClick(...)', which calls Qt's 'static
+    void QMutableSinglePointEvent::setDoubleClick(QSinglePointEvent *ev, bool
+    d)'.
+    """
+    return QMutableSinglePointEvent.setDoubleClick(*args, **kwargs)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -418,3 +434,15 @@ class QMutableSinglePointEvent(QSinglePointEvent):
         'tEvent',
         CuteMixin._addressOf(ev),
     )
+
+  @overload(QSinglePointEvent)
+  @overload(NoneType)
+  def isDoubleClick(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'QMutableSinglePointEvent.isDoubleClick(...)', which calls Qt's 'static
+    bool QMutableSinglePointEvent::isDoubleClick(const QSinglePointEvent
+    *ev)'.
+    """
+    return QMutableSinglePointEvent.isDoubleClick(*args, **kwargs)

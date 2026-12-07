@@ -17,6 +17,7 @@
     ],
     "ritual_set_13Qt3DAnimation19QClipBlendValueData6clipId": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DAnimation_QClipBlendValueData": ["address"]
   }
 }

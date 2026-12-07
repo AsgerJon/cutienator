@@ -48,6 +48,7 @@
     ],
     "ritual_cute_with_timeout": [
       "address", "address", "address", "address", "address", "long long"
-    ]
+    ],
+    "ritual_meta_type_QtTaskTree_ExecutableItem": ["address"]
   }
 }

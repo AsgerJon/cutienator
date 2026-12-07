@@ -10,6 +10,7 @@
     ],
     "ritual_ZN15LessHostAddressD1Ev": ["nothing", "address"],
     "ritual_ZN15LessHostAddressC1Ev": ["address"],
-    "ritual_ZN15LessHostAddressC1ERKS_": ["address", "address"]
+    "ritual_ZN15LessHostAddressC1ERKS_": ["address", "address"],
+    "ritual_meta_type_LessHostAddress": ["address"]
   }
 }

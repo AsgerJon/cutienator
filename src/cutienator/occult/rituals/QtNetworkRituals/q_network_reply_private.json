@@ -70,6 +70,7 @@
     "ritual_get_20QNetworkReplyPrivate7manager": ["address", "address"],
     "ritual_set_20QNetworkReplyPrivate7manager": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QNetworkReplyPrivate": ["address"]
   }
 }

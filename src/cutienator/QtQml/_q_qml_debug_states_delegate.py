@@ -12,12 +12,12 @@ QQmlDebugStatesDelegate binding of the Qt C++
 #  class out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
-import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
@@ -48,9 +48,8 @@ class QQmlDebugStatesDelegate(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QQmlDebugStatesDelegate that has a ritual and that
   Python can call so far, 3 names in all: 'updateBinding',
-  'setBindingForInvalidProperty', 'resetBindingForInvalidProperty'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  'setBindingForInvalidProperty', 'resetBindingForInvalidProperty'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,9 +63,7 @@ class QQmlDebugStatesDelegate(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 8 functions Qt declares: 2 forbidden; 1 the class is abstract, so
-  C++ cannot make one, and the Cute++ class does not fill in every function
-  it leaves open.
+  2 of the 8 functions Qt declares: 2 forbidden.
 
   What to expect
   --------------
@@ -80,8 +77,14 @@ class QQmlDebugStatesDelegate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - Python never removes the C++ QQmlDebugStatesDelegate.
   - Each name of Qt's QQmlDebugStatesDelegate that has no cute function yet,
-    '__init__', 'buildStatesList', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    'buildStatesList', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
+  - A class of a program built on QQmlDebugStatesDelegate writes a function
+    of '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -110,11 +113,6 @@ class QQmlDebugStatesDelegate(CuteMixin, metaclass=MetaCute):
           'void QQmlDebugStatesDelegate::buildStatesList(bool, const '
           'QList<QPointer<QObject>> &)',
       ),
-      'updateBinding': (
-          'void QQmlDebugStatesDelegate::updateBinding(QQmlContext *, '
-          'const QQmlProperty &, const QVariant &, bool, const QString &, '
-          'int, int, bool *)',
-      ),
   }
 
   #  The functions Qt calls itself that QQmlDebugStatesDelegate is the first
@@ -122,6 +120,21 @@ class QQmlDebugStatesDelegate(CuteMixin, metaclass=MetaCute):
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
   __virtual_functions__ = {
+      'updateBinding': (
+          ('_ZN23QQmlDebugStatesDelegate13updateBindingEP11QQmlContextRK12Q'
+           'QmlPropertyRK8QVariantbRK7QStringiiPb',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtQml:QQmlContext'),
+               ('address', 'value', 'QtQml:QQmlProperty'),
+               ('address', 'value', 'QtCore:QVariant'),
+               ('bool', 'number', ''),
+               ('address', 'text', ''),
+               ('int', 'number', ''),
+               ('int', 'number', ''),
+               ('address', 'number given back', 'bool'),
+           )),
+      ),
       'setBindingForInvalidProperty': (
           ('_ZN23QQmlDebugStatesDelegate28setBindingForInvalidPropertyEP7QO'
            'bjectRK7QStringRK8QVariantb',
@@ -210,18 +223,20 @@ class QQmlDebugStatesDelegate(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QQmlDebugStatesDelegate::QQmlDebugStatesDelegate()': the class is
-    abstract, so C++ cannot make one, and the Cute++ class does not fill in
-    every function it leaves open.
+    Notes what was given, for Qt's
+    'QQmlDebugStatesDelegate::QQmlDebugStatesDelegate()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmldebugstatesdelegate.html
     """
-    raise NotImplementedError(
-        "'QQmlDebugStatesDelegate.__init__' has no cute function yet. Qt's "
-        "'QQmlDebugStatesDelegate::QQmlDebugStatesDelegate()': the class is "
-        "abstract, so C++ cannot make one, and the Cute++ class does not "
-        "fill in every function it leaves open.")
+    #  QQmlDebugStatesDelegate::QQmlDebugStatesDelegate()
+    self._noteCreation(QQmlDebugStatesDelegate, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN23QQmlDebugStatesDelegateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -243,8 +258,8 @@ class QQmlDebugStatesDelegate(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QQmlContext, QQmlProperty, QVariant, bool, str, int, int)
-  @overload(NoneType, QQmlProperty, QVariant, bool, str, int, int)
+  @overload(object, object, object, bool, str, int, int)
+  @abstract
   def updateBinding(
       self,
       context: Optional[QQmlContext],
@@ -256,10 +271,12 @@ class QQmlDebugStatesDelegate(CuteMixin, metaclass=MetaCute):
       column: int,
   ) -> bool:
     """
-    Calls Qt's 'void QQmlDebugStatesDelegate::updateBinding(QQmlContext
-    *context, const QQmlProperty &property, const QVariant &expression, bool
+    Qt's 'void QQmlDebugStatesDelegate::updateBinding(QQmlContext *context,
+    const QQmlProperty &property, const QVariant &expression, bool
     isLiteralValue, const QString &fileName, int line, int column, bool
-    *inBaseState)'.
+    *inBaseState)', an abstract method: a class built on
+    QQmlDebugStatesDelegate writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qqmldebugstatesdelegate.html#updateBinding
@@ -295,21 +312,9 @@ class QQmlDebugStatesDelegate(CuteMixin, metaclass=MetaCute):
     -------
 
     bool
-      What Qt left in 'inBaseState', in that order.
+      The number Qt takes back for 'inBaseState', written nowhere where Qt
+      hands no place for it.
     """
-    #  void QQmlDebugStatesDelegate::updateBinding(QQmlContext *context,
-    #      const QQmlProperty &property, const QVariant &expression, bool
-    #      isLiteralValue, const QString &fileName, int line, int column,
-    #      bool *inBaseState)
-    inBaseState = ctypes.c_bool()
-    self.uglySide.call(
-        'ritual_ZN23QQmlDebugStatesDelegate13updateBindingEP11QQmlContextRK'
-        '12QQmlPropertyRK8QVariantbRK7QStringiiPb',
-        self._addressOf(context), self._valueOf(property),
-        self._valueOf(expression), isLiteralValue, fileName, line, column,
-        ctypes.addressof(inBaseState),
-    )
-    return inBaseState.value
 
   @overload(QObject, str)
   @overload(NoneType, str)

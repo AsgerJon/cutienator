@@ -30,6 +30,7 @@
     ],
     "ritual_set_19StringOrTranslation10stringSize": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_StringOrTranslation": ["address"]
   }
 }

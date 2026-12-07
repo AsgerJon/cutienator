@@ -41,6 +41,7 @@
     ],
     "ritual_ZN19QSSGLayerRenderData16ExtensionContextD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGLayerRenderData_ExtensionContext": ["address"]
   }
 }

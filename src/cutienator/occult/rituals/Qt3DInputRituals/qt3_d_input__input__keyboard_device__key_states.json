@@ -8,6 +8,7 @@
     "ritual_ZN9Qt3DInput5Input14KeyboardDevice9KeyStatesC1Ev": ["address"],
     "ritual_ZN9Qt3DInput5Input14KeyboardDevice9KeyStatesD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DInput_Input_KeyboardDevice_KeyStates": ["address"]
   }
 }

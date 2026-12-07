@@ -68,6 +68,10 @@
     ],
     "ritual_set_19QInputDevicePrivate18pointingDeviceType": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_take_QInputDevicePrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QInputDevicePrivate": ["address"]
   }
 }

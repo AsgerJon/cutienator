@@ -25,11 +25,10 @@ from ..occult import Rituals
 from ..QtCore import QMap, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
-  from ..QtCore import QMetaObject, QUrl, QVariant
+  from ..QtCore import QBindable, QMetaObject, QUrl, QVariant
   from ..QtScxml import QScxmlDataModel, QScxmlStateMachine
-  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -146,7 +145,8 @@ class QScxmlStateMachineLoader(QObject):
     #      n)
     return Rituals.callFrom(
         'QtScxmlQml', 'ritual_ZN24QScxmlStateMachineLoader2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def _qt_property_m_source_offset() -> int:
@@ -161,7 +161,8 @@ class QScxmlStateMachineLoader(QObject):
     return Rituals.callFrom(
         'QtScxmlQml',
         'ritual_ZN24QScxmlStateMachineLoader28_qt_property_m_source_offsetE'
-        'v')
+        'v',
+    )
 
   @staticmethod
   def _qt_property_m_initialValues_offset() -> int:
@@ -176,7 +177,8 @@ class QScxmlStateMachineLoader(QObject):
     return Rituals.callFrom(
         'QtScxmlQml',
         'ritual_ZN24QScxmlStateMachineLoader35_qt_property_m_initialValues_'
-        'offsetEv')
+        'offsetEv',
+    )
 
   @staticmethod
   def _qt_property_m_dataModel_offset() -> int:
@@ -191,7 +193,8 @@ class QScxmlStateMachineLoader(QObject):
     return Rituals.callFrom(
         'QtScxmlQml',
         'ritual_ZN24QScxmlStateMachineLoader31_qt_property_m_dataModel_offs'
-        'etEv')
+        'etEv',
+    )
 
   @staticmethod
   def _qt_property_m_stateMachine_offset() -> int:
@@ -206,7 +209,8 @@ class QScxmlStateMachineLoader(QObject):
     return Rituals.callFrom(
         'QtScxmlQml',
         'ritual_ZN24QScxmlStateMachineLoader34_qt_property_m_stateMachine_o'
-        'ffsetEv')
+        'ffsetEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -496,7 +500,8 @@ class QScxmlStateMachineLoader(QObject):
     #  QScxmlStateMachineLoader::QScxmlStateMachineLoader(QObject *parent)
     self._noteCreation(QScxmlStateMachineLoader, lambda: Rituals.callFrom(
         'QtScxmlQml', 'ritual_ZN24QScxmlStateMachineLoaderC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

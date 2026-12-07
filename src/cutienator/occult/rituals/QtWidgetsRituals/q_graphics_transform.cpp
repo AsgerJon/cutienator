@@ -387,3 +387,29 @@ void ritual_list_drop_QGraphicsTransform_ptr(
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+
+//  the QMetaType of QList<QGraphicsTransform *>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QGraphicsTransform_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QGraphicsTransform *>>());
+}
+
+//  the QMetaSequence of QList<QGraphicsTransform *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QGraphicsTransform_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QGraphicsTransform *>>());
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

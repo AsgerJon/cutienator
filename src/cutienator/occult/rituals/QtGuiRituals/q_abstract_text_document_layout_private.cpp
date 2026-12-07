@@ -8,6 +8,42 @@
 #include <QtGui/private/qabstracttextdocumentlayout_p.h>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qsize.h>
+#include <cstring>
+
+//  A QAbstractTextDocumentLayoutPrivate that Python can take functions over in. Every QAbstractTextDocumentLayoutPrivate
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQAbstractTextDocumentLayoutPrivateCall0)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+class CuteQAbstractTextDocumentLayoutPrivate : public QAbstractTextDocumentLayoutPrivate {
+public:
+  using QAbstractTextDocumentLayoutPrivate::QAbstractTextDocumentLayoutPrivate;
+  void *taken[1] = {};
+
+  bool take(const char *key, void *call) {
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[0] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+    return false;
+  }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQAbstractTextDocumentLayoutPrivateCall0 cuteCall = reinterpret_cast<CuteQAbstractTextDocumentLayoutPrivateCall0>(taken[0]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+};
 
 //  QAbstractTextDocumentLayout *QAbstractTextDocumentLayoutPrivate::q_func()
 extern "C" Q_DECL_EXPORT
@@ -27,7 +63,7 @@ const QAbstractTextDocumentLayout *ritual_ZNK34QAbstractTextDocumentLayoutPrivat
 //  QAbstractTextDocumentLayoutPrivate::QAbstractTextDocumentLayoutPrivate()
 extern "C" Q_DECL_EXPORT
 QAbstractTextDocumentLayoutPrivate *ritual_ZN34QAbstractTextDocumentLayoutPrivateC1Ev() {
-  return new QAbstractTextDocumentLayoutPrivate();
+  return new CuteQAbstractTextDocumentLayoutPrivate();
 }
 
 //  QAbstractTextDocumentLayoutPrivate::~QAbstractTextDocumentLayoutPrivate()
@@ -159,4 +195,27 @@ void ritual_set_34QAbstractTextDocumentLayoutPrivate10docPrivate(
     QAbstractTextDocumentLayoutPrivate *self,
     QTextDocumentPrivate *value) {
   self->docPrivate = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  a Python function taken by a CuteQAbstractTextDocumentLayoutPrivate, for
+//      the function named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QAbstractTextDocumentLayoutPrivate(
+    QAbstractTextDocumentLayoutPrivate *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQAbstractTextDocumentLayoutPrivate *>(self)->take(key, call);
+}
+
+//  the QMetaType of QAbstractTextDocumentLayoutPrivate, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QAbstractTextDocumentLayoutPrivate() {
+  return new QMetaType(QMetaType::fromType<QAbstractTextDocumentLayoutPrivate>());
 }

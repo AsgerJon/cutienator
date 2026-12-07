@@ -114,3 +114,16 @@ bool ritual_ZNK12QLottieShape14AppliedTrimPtr4ownsEv(
     const QLottieShape::AppliedTrimPtr *self) {
   return self->owns();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QLottieShape::AppliedTrimPtr, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QLottieShape_AppliedTrimPtr() {
+  return new QMetaType(QMetaType::fromType<QLottieShape::AppliedTrimPtr>());
+}

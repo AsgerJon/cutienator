@@ -453,3 +453,13 @@ extern "C" Q_DECL_EXPORT
 void ritual_map_drop_QMap_int_QEventPoint(QMap<int, QEventPoint> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  the meta-object moc wrote for QEventPoint, which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QEventPoint() {
+  return &QEventPoint::staticMetaObject;
+}

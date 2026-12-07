@@ -19,6 +19,9 @@
     ],
     "ritual_get_18QMultimediaPrivate25QQmlContextSourceResolver18m_objectForContext": [
       "address", "address"
+    ],
+    "ritual_meta_type_QMultimediaPrivate_QQmlContextSourceResolver": [
+      "address"
     ]
   }
 }

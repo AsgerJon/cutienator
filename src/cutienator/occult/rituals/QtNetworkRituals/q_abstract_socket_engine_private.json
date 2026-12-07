@@ -89,6 +89,10 @@
     ],
     "ritual_set_28QAbstractSocketEnginePrivate8receiver": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QAbstractSocketEnginePrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QAbstractSocketEnginePrivate": ["address"]
   }
 }

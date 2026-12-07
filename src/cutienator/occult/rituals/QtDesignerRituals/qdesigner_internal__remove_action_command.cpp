@@ -90,3 +90,16 @@ void ritual_set_18qdesigner_internal19RemoveActionCommand12m_actionData(
     const QList<qdesigner_internal::RemoveActionCommand::ActionDataItem> *value) {
   self->m_actionData = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of qdesigner_internal::RemoveActionCommand, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_qdesigner_internal_RemoveActionCommand() {
+  return new QMetaType(QMetaType::fromType<qdesigner_internal::RemoveActionCommand>());
+}

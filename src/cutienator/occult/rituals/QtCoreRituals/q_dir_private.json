@@ -34,6 +34,7 @@
     "ritual_set_11QDirPrivate8dirEntry": ["nothing", "address", "address"],
     "ritual_ZN11QDirPrivate12sortFileListE6QFlagsIN4QDir8SortFlagEERK5QListI9QFileInfoEPS4_I7QStringEPS6_": [
       "nothing", "int", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QDirPrivate": ["address"]
   }
 }

@@ -110,32 +110,33 @@ typedef void (*CuteQQuickWidgetCall32)(const void *, QTabletEvent *, int *);
 #if !defined(QT_NO_ACTION)
 typedef void (*CuteQQuickWidgetCall33)(const void *, QActionEvent *, int *);
 #endif  // !defined(QT_NO_ACTION)
-typedef void (*CuteQQuickWidgetCall34)(const void *, QEvent *, int *);
-typedef int (*CuteQQuickWidgetCall35)(const void *, int, int *);
-typedef void (*CuteQQuickWidgetCall36)(const void *, QPainter *, int *);
-typedef void * (*CuteQQuickWidgetCall37)(const void *, QPoint *, int *);
-typedef void * (*CuteQQuickWidgetCall38)(const void *, int *);
-typedef void (*CuteQQuickWidgetCall39)(const void *, QInputMethodEvent *, int *);
-typedef const QVariant * (*CuteQQuickWidgetCall40)(const void *, int, int *);
+typedef bool (*CuteQQuickWidgetCall34)(const void *, const QByteArray *, void *, qintptr *, int *);
+typedef void (*CuteQQuickWidgetCall35)(const void *, QEvent *, int *);
+typedef int (*CuteQQuickWidgetCall36)(const void *, int, int *);
+typedef void (*CuteQQuickWidgetCall37)(const void *, QPainter *, int *);
+typedef void * (*CuteQQuickWidgetCall38)(const void *, QPoint *, int *);
+typedef void * (*CuteQQuickWidgetCall39)(const void *, int *);
+typedef void (*CuteQQuickWidgetCall40)(const void *, QInputMethodEvent *, int *);
+typedef const QVariant * (*CuteQQuickWidgetCall41)(const void *, int, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQQuickWidgetCall41)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQQuickWidgetCall42)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickWidgetCall42)(const void *, QChildEvent *, int *);
+typedef void (*CuteQQuickWidgetCall43)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickWidgetCall43)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQuickWidgetCall44)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQQuickWidgetCall44)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQQuickWidgetCall45)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQQuickWidgetCall46)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQQuickWidget : public QQuickWidget {
 public:
   using QQuickWidget::QQuickWidget;
-  void *taken[46] = {};
+  void *taken[47] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK7QWidget8sizeHintEv")) {
@@ -302,61 +303,65 @@ public:
       return true;
     }
 #endif  // !defined(QT_NO_ACTION)
-    if (!std::strcmp(key, "_ZN7QWidget11changeEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QWidget11nativeEventERK10QByteArrayPvPx")) {
       taken[34] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice6metricENS_17PaintDeviceMetricE")) {
+    if (!std::strcmp(key, "_ZN7QWidget11changeEventEP6QEvent")) {
       taken[35] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice11initPainterEP8QPainter")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice6metricENS_17PaintDeviceMetricE")) {
       taken[36] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice10redirectedEP6QPoint")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice11initPainterEP8QPainter")) {
       taken[37] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice13sharedPainterEv")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice10redirectedEP6QPoint")) {
       taken[38] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget16inputMethodEventEP17QInputMethodEvent")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice13sharedPainterEv")) {
       taken[39] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK7QWidget16inputMethodQueryEN2Qt16InputMethodQueryE")) {
+    if (!std::strcmp(key, "_ZN7QWidget16inputMethodEventEP17QInputMethodEvent")) {
       taken[40] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK7QWidget16inputMethodQueryEN2Qt16InputMethodQueryE")) {
+      taken[41] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[41] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[42] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[43] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[44] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[45] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[46] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -366,10 +371,10 @@ public:
   //  QSize QQuickWidget::sizeHint() const
   QSize sizeHint() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQQuickWidgetCall0 call = reinterpret_cast<CuteQQuickWidgetCall0>(taken[0]);
-      const QSize * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall0 cuteCall = reinterpret_cast<CuteQQuickWidgetCall0>(taken[0]);
+      const QSize * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QQuickWidget::sizeHint();
   }
@@ -377,10 +382,10 @@ public:
   //  void QQuickWidget::resizeEvent(QResizeEvent *a0)
   void resizeEvent(QResizeEvent *a0) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQQuickWidgetCall1 call = reinterpret_cast<CuteQQuickWidgetCall1>(taken[1]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall1 cuteCall = reinterpret_cast<CuteQQuickWidgetCall1>(taken[1]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickWidget::resizeEvent(a0);
   }
@@ -389,10 +394,10 @@ public:
   //  void QQuickWidget::timerEvent(QTimerEvent *a0)
   void timerEvent(QTimerEvent *a0) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQQuickWidgetCall2 call = reinterpret_cast<CuteQQuickWidgetCall2>(taken[2]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall2 cuteCall = reinterpret_cast<CuteQQuickWidgetCall2>(taken[2]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickWidget::timerEvent(a0);
   }
@@ -401,10 +406,10 @@ public:
   //  void QQuickWidget::keyPressEvent(QKeyEvent *a0)
   void keyPressEvent(QKeyEvent *a0) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQQuickWidgetCall3 call = reinterpret_cast<CuteQQuickWidgetCall3>(taken[3]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall3 cuteCall = reinterpret_cast<CuteQQuickWidgetCall3>(taken[3]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickWidget::keyPressEvent(a0);
   }
@@ -412,10 +417,10 @@ public:
   //  void QQuickWidget::keyReleaseEvent(QKeyEvent *a0)
   void keyReleaseEvent(QKeyEvent *a0) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQQuickWidgetCall4 call = reinterpret_cast<CuteQQuickWidgetCall4>(taken[4]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall4 cuteCall = reinterpret_cast<CuteQQuickWidgetCall4>(taken[4]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickWidget::keyReleaseEvent(a0);
   }
@@ -423,10 +428,10 @@ public:
   //  void QQuickWidget::mousePressEvent(QMouseEvent *a0)
   void mousePressEvent(QMouseEvent *a0) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQQuickWidgetCall5 call = reinterpret_cast<CuteQQuickWidgetCall5>(taken[5]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall5 cuteCall = reinterpret_cast<CuteQQuickWidgetCall5>(taken[5]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickWidget::mousePressEvent(a0);
   }
@@ -434,10 +439,10 @@ public:
   //  void QQuickWidget::mouseReleaseEvent(QMouseEvent *a0)
   void mouseReleaseEvent(QMouseEvent *a0) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQQuickWidgetCall6 call = reinterpret_cast<CuteQQuickWidgetCall6>(taken[6]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall6 cuteCall = reinterpret_cast<CuteQQuickWidgetCall6>(taken[6]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickWidget::mouseReleaseEvent(a0);
   }
@@ -445,10 +450,10 @@ public:
   //  void QQuickWidget::mouseMoveEvent(QMouseEvent *a0)
   void mouseMoveEvent(QMouseEvent *a0) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQQuickWidgetCall7 call = reinterpret_cast<CuteQQuickWidgetCall7>(taken[7]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall7 cuteCall = reinterpret_cast<CuteQQuickWidgetCall7>(taken[7]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickWidget::mouseMoveEvent(a0);
   }
@@ -456,10 +461,10 @@ public:
   //  void QQuickWidget::mouseDoubleClickEvent(QMouseEvent *a0)
   void mouseDoubleClickEvent(QMouseEvent *a0) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQQuickWidgetCall8 call = reinterpret_cast<CuteQQuickWidgetCall8>(taken[8]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall8 cuteCall = reinterpret_cast<CuteQQuickWidgetCall8>(taken[8]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickWidget::mouseDoubleClickEvent(a0);
   }
@@ -467,10 +472,10 @@ public:
   //  void QQuickWidget::showEvent(QShowEvent *a0)
   void showEvent(QShowEvent *a0) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQQuickWidgetCall9 call = reinterpret_cast<CuteQQuickWidgetCall9>(taken[9]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall9 cuteCall = reinterpret_cast<CuteQQuickWidgetCall9>(taken[9]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickWidget::showEvent(a0);
   }
@@ -478,10 +483,10 @@ public:
   //  void QQuickWidget::hideEvent(QHideEvent *a0)
   void hideEvent(QHideEvent *a0) override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQQuickWidgetCall10 call = reinterpret_cast<CuteQQuickWidgetCall10>(taken[10]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall10 cuteCall = reinterpret_cast<CuteQQuickWidgetCall10>(taken[10]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickWidget::hideEvent(a0);
   }
@@ -489,10 +494,10 @@ public:
   //  void QQuickWidget::focusInEvent(QFocusEvent *event)
   void focusInEvent(QFocusEvent *event) override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQQuickWidgetCall11 call = reinterpret_cast<CuteQQuickWidgetCall11>(taken[11]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall11 cuteCall = reinterpret_cast<CuteQQuickWidgetCall11>(taken[11]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickWidget::focusInEvent(event);
   }
@@ -500,10 +505,10 @@ public:
   //  void QQuickWidget::focusOutEvent(QFocusEvent *event)
   void focusOutEvent(QFocusEvent *event) override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQQuickWidgetCall12 call = reinterpret_cast<CuteQQuickWidgetCall12>(taken[12]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall12 cuteCall = reinterpret_cast<CuteQQuickWidgetCall12>(taken[12]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickWidget::focusOutEvent(event);
   }
@@ -512,10 +517,10 @@ public:
   //  void QQuickWidget::wheelEvent(QWheelEvent *a0)
   void wheelEvent(QWheelEvent *a0) override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQQuickWidgetCall13 call = reinterpret_cast<CuteQQuickWidgetCall13>(taken[13]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall13 cuteCall = reinterpret_cast<CuteQQuickWidgetCall13>(taken[13]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickWidget::wheelEvent(a0);
   }
@@ -526,10 +531,10 @@ public:
   //  void QQuickWidget::dragEnterEvent(QDragEnterEvent *a0)
   void dragEnterEvent(QDragEnterEvent *a0) override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQQuickWidgetCall14 call = reinterpret_cast<CuteQQuickWidgetCall14>(taken[14]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall14 cuteCall = reinterpret_cast<CuteQQuickWidgetCall14>(taken[14]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickWidget::dragEnterEvent(a0);
   }
@@ -541,10 +546,10 @@ public:
   //  void QQuickWidget::dragMoveEvent(QDragMoveEvent *a0)
   void dragMoveEvent(QDragMoveEvent *a0) override {
     if (taken[15]) {
-      int handled = 0;
-      CuteQQuickWidgetCall15 call = reinterpret_cast<CuteQQuickWidgetCall15>(taken[15]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall15 cuteCall = reinterpret_cast<CuteQQuickWidgetCall15>(taken[15]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickWidget::dragMoveEvent(a0);
   }
@@ -556,10 +561,10 @@ public:
   //  void QQuickWidget::dragLeaveEvent(QDragLeaveEvent *a0)
   void dragLeaveEvent(QDragLeaveEvent *a0) override {
     if (taken[16]) {
-      int handled = 0;
-      CuteQQuickWidgetCall16 call = reinterpret_cast<CuteQQuickWidgetCall16>(taken[16]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall16 cuteCall = reinterpret_cast<CuteQQuickWidgetCall16>(taken[16]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickWidget::dragLeaveEvent(a0);
   }
@@ -571,10 +576,10 @@ public:
   //  void QQuickWidget::dropEvent(QDropEvent *a0)
   void dropEvent(QDropEvent *a0) override {
     if (taken[17]) {
-      int handled = 0;
-      CuteQQuickWidgetCall17 call = reinterpret_cast<CuteQQuickWidgetCall17>(taken[17]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall17 cuteCall = reinterpret_cast<CuteQQuickWidgetCall17>(taken[17]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickWidget::dropEvent(a0);
   }
@@ -585,10 +590,10 @@ public:
   //  bool QQuickWidget::event(QEvent *a0)
   bool event(QEvent *a0) override {
     if (taken[18]) {
-      int handled = 0;
-      CuteQQuickWidgetCall18 call = reinterpret_cast<CuteQQuickWidgetCall18>(taken[18]);
-      bool given = call(this, a0, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall18 cuteCall = reinterpret_cast<CuteQQuickWidgetCall18>(taken[18]);
+      bool cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QQuickWidget::event(a0);
   }
@@ -597,10 +602,10 @@ public:
   //  void QQuickWidget::paintEvent(QPaintEvent *event)
   void paintEvent(QPaintEvent *event) override {
     if (taken[19]) {
-      int handled = 0;
-      CuteQQuickWidgetCall19 call = reinterpret_cast<CuteQQuickWidgetCall19>(taken[19]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall19 cuteCall = reinterpret_cast<CuteQQuickWidgetCall19>(taken[19]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQuickWidget::paintEvent(event);
   }
@@ -608,10 +613,10 @@ public:
   //  bool QQuickWidget::focusNextPrevChild(bool next)
   bool focusNextPrevChild(bool next) override {
     if (taken[20]) {
-      int handled = 0;
-      CuteQQuickWidgetCall20 call = reinterpret_cast<CuteQQuickWidgetCall20>(taken[20]);
-      bool given = call(this, next, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall20 cuteCall = reinterpret_cast<CuteQQuickWidgetCall20>(taken[20]);
+      bool cuteGiven = cuteCall(this, next, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QQuickWidget::focusNextPrevChild(next);
   }
@@ -619,10 +624,10 @@ public:
   //  int QWidget::devType() const
   int devType() const override {
     if (taken[21]) {
-      int handled = 0;
-      CuteQQuickWidgetCall21 call = reinterpret_cast<CuteQQuickWidgetCall21>(taken[21]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall21 cuteCall = reinterpret_cast<CuteQQuickWidgetCall21>(taken[21]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::devType();
   }
@@ -630,10 +635,10 @@ public:
   //  void QWidget::setVisible(bool visible)
   void setVisible(bool visible) override {
     if (taken[22]) {
-      int handled = 0;
-      CuteQQuickWidgetCall22 call = reinterpret_cast<CuteQQuickWidgetCall22>(taken[22]);
-      call(this, visible, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall22 cuteCall = reinterpret_cast<CuteQQuickWidgetCall22>(taken[22]);
+      cuteCall(this, visible, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::setVisible(visible);
   }
@@ -641,10 +646,10 @@ public:
   //  QSize QWidget::minimumSizeHint() const
   QSize minimumSizeHint() const override {
     if (taken[23]) {
-      int handled = 0;
-      CuteQQuickWidgetCall23 call = reinterpret_cast<CuteQQuickWidgetCall23>(taken[23]);
-      const QSize * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall23 cuteCall = reinterpret_cast<CuteQQuickWidgetCall23>(taken[23]);
+      const QSize * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QWidget::minimumSizeHint();
   }
@@ -652,10 +657,10 @@ public:
   //  int QWidget::heightForWidth(int a0) const
   int heightForWidth(int a0) const override {
     if (taken[24]) {
-      int handled = 0;
-      CuteQQuickWidgetCall24 call = reinterpret_cast<CuteQQuickWidgetCall24>(taken[24]);
-      int given = call(this, a0, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall24 cuteCall = reinterpret_cast<CuteQQuickWidgetCall24>(taken[24]);
+      int cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::heightForWidth(a0);
   }
@@ -663,10 +668,10 @@ public:
   //  bool QWidget::hasHeightForWidth() const
   bool hasHeightForWidth() const override {
     if (taken[25]) {
-      int handled = 0;
-      CuteQQuickWidgetCall25 call = reinterpret_cast<CuteQQuickWidgetCall25>(taken[25]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall25 cuteCall = reinterpret_cast<CuteQQuickWidgetCall25>(taken[25]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::hasHeightForWidth();
   }
@@ -674,10 +679,10 @@ public:
   //  QPaintEngine *QWidget::paintEngine() const
   QPaintEngine *paintEngine() const override {
     if (taken[26]) {
-      int handled = 0;
-      CuteQQuickWidgetCall26 call = reinterpret_cast<CuteQQuickWidgetCall26>(taken[26]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPaintEngine *>(given);
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall26 cuteCall = reinterpret_cast<CuteQQuickWidgetCall26>(taken[26]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPaintEngine *>(cuteGiven);
     }
     return QWidget::paintEngine();
   }
@@ -685,10 +690,10 @@ public:
   //  void QWidget::enterEvent(QEnterEvent *event)
   void enterEvent(QEnterEvent *event) override {
     if (taken[27]) {
-      int handled = 0;
-      CuteQQuickWidgetCall27 call = reinterpret_cast<CuteQQuickWidgetCall27>(taken[27]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall27 cuteCall = reinterpret_cast<CuteQQuickWidgetCall27>(taken[27]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::enterEvent(event);
   }
@@ -696,10 +701,10 @@ public:
   //  void QWidget::leaveEvent(QEvent *event)
   void leaveEvent(QEvent *event) override {
     if (taken[28]) {
-      int handled = 0;
-      CuteQQuickWidgetCall28 call = reinterpret_cast<CuteQQuickWidgetCall28>(taken[28]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall28 cuteCall = reinterpret_cast<CuteQQuickWidgetCall28>(taken[28]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::leaveEvent(event);
   }
@@ -707,10 +712,10 @@ public:
   //  void QWidget::moveEvent(QMoveEvent *event)
   void moveEvent(QMoveEvent *event) override {
     if (taken[29]) {
-      int handled = 0;
-      CuteQQuickWidgetCall29 call = reinterpret_cast<CuteQQuickWidgetCall29>(taken[29]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall29 cuteCall = reinterpret_cast<CuteQQuickWidgetCall29>(taken[29]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::moveEvent(event);
   }
@@ -718,10 +723,10 @@ public:
   //  void QWidget::closeEvent(QCloseEvent *event)
   void closeEvent(QCloseEvent *event) override {
     if (taken[30]) {
-      int handled = 0;
-      CuteQQuickWidgetCall30 call = reinterpret_cast<CuteQQuickWidgetCall30>(taken[30]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall30 cuteCall = reinterpret_cast<CuteQQuickWidgetCall30>(taken[30]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::closeEvent(event);
   }
@@ -730,10 +735,10 @@ public:
   //  void QWidget::contextMenuEvent(QContextMenuEvent *event)
   void contextMenuEvent(QContextMenuEvent *event) override {
     if (taken[31]) {
-      int handled = 0;
-      CuteQQuickWidgetCall31 call = reinterpret_cast<CuteQQuickWidgetCall31>(taken[31]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall31 cuteCall = reinterpret_cast<CuteQQuickWidgetCall31>(taken[31]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::contextMenuEvent(event);
   }
@@ -743,10 +748,10 @@ public:
   //  void QWidget::tabletEvent(QTabletEvent *event)
   void tabletEvent(QTabletEvent *event) override {
     if (taken[32]) {
-      int handled = 0;
-      CuteQQuickWidgetCall32 call = reinterpret_cast<CuteQQuickWidgetCall32>(taken[32]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall32 cuteCall = reinterpret_cast<CuteQQuickWidgetCall32>(taken[32]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::tabletEvent(event);
   }
@@ -756,88 +761,103 @@ public:
   //  void QWidget::actionEvent(QActionEvent *event)
   void actionEvent(QActionEvent *event) override {
     if (taken[33]) {
-      int handled = 0;
-      CuteQQuickWidgetCall33 call = reinterpret_cast<CuteQQuickWidgetCall33>(taken[33]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall33 cuteCall = reinterpret_cast<CuteQQuickWidgetCall33>(taken[33]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::actionEvent(event);
   }
 #endif  // !defined(QT_NO_ACTION)
 
+  //  bool QWidget::nativeEvent(const QByteArray &eventType, void *message,
+  //      qintptr *result)
+  bool nativeEvent(
+      const QByteArray &eventType,
+      void *message,
+      qintptr *result) override {
+    if (taken[34]) {
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall34 cuteCall = reinterpret_cast<CuteQQuickWidgetCall34>(taken[34]);
+      bool cuteGiven = cuteCall(this, &eventType, message, result, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QWidget::nativeEvent(eventType, message, result);
+  }
+
   //  void QWidget::changeEvent(QEvent *a0)
   void changeEvent(QEvent *a0) override {
-    if (taken[34]) {
-      int handled = 0;
-      CuteQQuickWidgetCall34 call = reinterpret_cast<CuteQQuickWidgetCall34>(taken[34]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[35]) {
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall35 cuteCall = reinterpret_cast<CuteQQuickWidgetCall35>(taken[35]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::changeEvent(a0);
   }
 
   //  int QWidget::metric(PaintDeviceMetric a0) const
   int metric(QPaintDevice::PaintDeviceMetric a0) const override {
-    if (taken[35]) {
-      int handled = 0;
-      CuteQQuickWidgetCall35 call = reinterpret_cast<CuteQQuickWidgetCall35>(taken[35]);
-      int given = call(this, static_cast<int>(a0), &handled);
-      if (handled) return given;
+    if (taken[36]) {
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall36 cuteCall = reinterpret_cast<CuteQQuickWidgetCall36>(taken[36]);
+      int cuteGiven = cuteCall(this, static_cast<int>(a0), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::metric(a0);
   }
 
   //  void QWidget::initPainter(QPainter *painter) const
   void initPainter(QPainter *painter) const override {
-    if (taken[36]) {
-      int handled = 0;
-      CuteQQuickWidgetCall36 call = reinterpret_cast<CuteQQuickWidgetCall36>(taken[36]);
-      call(this, painter, &handled);
-      if (handled) return;
+    if (taken[37]) {
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall37 cuteCall = reinterpret_cast<CuteQQuickWidgetCall37>(taken[37]);
+      cuteCall(this, painter, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::initPainter(painter);
   }
 
   //  QPaintDevice *QWidget::redirected(QPoint *offset) const
   QPaintDevice *redirected(QPoint *offset) const override {
-    if (taken[37]) {
-      int handled = 0;
-      CuteQQuickWidgetCall37 call = reinterpret_cast<CuteQQuickWidgetCall37>(taken[37]);
-      void * given = call(this, offset, &handled);
-      if (handled) return static_cast<QPaintDevice *>(given);
+    if (taken[38]) {
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall38 cuteCall = reinterpret_cast<CuteQQuickWidgetCall38>(taken[38]);
+      void * cuteGiven = cuteCall(this, offset, &cuteHandled);
+      if (cuteHandled) return static_cast<QPaintDevice *>(cuteGiven);
     }
     return QWidget::redirected(offset);
   }
 
   //  QPainter *QWidget::sharedPainter() const
   QPainter *sharedPainter() const override {
-    if (taken[38]) {
-      int handled = 0;
-      CuteQQuickWidgetCall38 call = reinterpret_cast<CuteQQuickWidgetCall38>(taken[38]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPainter *>(given);
+    if (taken[39]) {
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall39 cuteCall = reinterpret_cast<CuteQQuickWidgetCall39>(taken[39]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPainter *>(cuteGiven);
     }
     return QWidget::sharedPainter();
   }
 
   //  void QWidget::inputMethodEvent(QInputMethodEvent *a0)
   void inputMethodEvent(QInputMethodEvent *a0) override {
-    if (taken[39]) {
-      int handled = 0;
-      CuteQQuickWidgetCall39 call = reinterpret_cast<CuteQQuickWidgetCall39>(taken[39]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[40]) {
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall40 cuteCall = reinterpret_cast<CuteQQuickWidgetCall40>(taken[40]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::inputMethodEvent(a0);
   }
 
   //  QVariant QWidget::inputMethodQuery(Qt::InputMethodQuery a0) const
   QVariant inputMethodQuery(Qt::InputMethodQuery a0) const override {
-    if (taken[40]) {
-      int handled = 0;
-      CuteQQuickWidgetCall40 call = reinterpret_cast<CuteQQuickWidgetCall40>(taken[40]);
-      const QVariant * given = call(this, static_cast<int>(a0), &handled);
-      if (handled && given) return *given;
+    if (taken[41]) {
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall41 cuteCall = reinterpret_cast<CuteQQuickWidgetCall41>(taken[41]);
+      const QVariant * cuteGiven = cuteCall(this, static_cast<int>(a0), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QWidget::inputMethodQuery(a0);
   }
@@ -845,11 +865,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[41]) {
-      int handled = 0;
-      CuteQQuickWidgetCall41 call = reinterpret_cast<CuteQQuickWidgetCall41>(taken[41]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[42]) {
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall42 cuteCall = reinterpret_cast<CuteQQuickWidgetCall42>(taken[42]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -858,11 +878,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[42]) {
-      int handled = 0;
-      CuteQQuickWidgetCall42 call = reinterpret_cast<CuteQQuickWidgetCall42>(taken[42]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[43]) {
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall43 cuteCall = reinterpret_cast<CuteQQuickWidgetCall43>(taken[43]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -871,11 +891,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[43]) {
-      int handled = 0;
-      CuteQQuickWidgetCall43 call = reinterpret_cast<CuteQQuickWidgetCall43>(taken[43]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[44]) {
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall44 cuteCall = reinterpret_cast<CuteQQuickWidgetCall44>(taken[44]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -884,11 +904,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[44]) {
-      int handled = 0;
-      CuteQQuickWidgetCall44 call = reinterpret_cast<CuteQQuickWidgetCall44>(taken[44]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[45]) {
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall45 cuteCall = reinterpret_cast<CuteQQuickWidgetCall45>(taken[45]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -897,11 +917,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[45]) {
-      int handled = 0;
-      CuteQQuickWidgetCall45 call = reinterpret_cast<CuteQQuickWidgetCall45>(taken[45]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[46]) {
+      int cuteHandled = 0;
+      CuteQQuickWidgetCall46 cuteCall = reinterpret_cast<CuteQQuickWidgetCall46>(taken[46]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }

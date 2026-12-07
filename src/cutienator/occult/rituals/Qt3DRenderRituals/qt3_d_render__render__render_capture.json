@@ -32,6 +32,7 @@
     ],
     "ritual_set_10Qt3DRender6Render13RenderCapture19m_requestedCaptures": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_Render_RenderCapture": ["address"]
   }
 }

@@ -23,6 +23,7 @@
     ],
     "ritual_set_19QSGInternalTextNode10RecycleBin10UnusedNode4type": [
       "nothing", "address", "unsigned char"
-    ]
+    ],
+    "ritual_meta_type_QSGInternalTextNode_RecycleBin_UnusedNode": ["address"]
   }
 }

@@ -15,6 +15,7 @@
     ],
     "ritual_ZNK11QFontEngine15GlyphCacheEntryeqERKS0_": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QFontEngine_GlyphCacheEntry": ["address"]
   }
 }

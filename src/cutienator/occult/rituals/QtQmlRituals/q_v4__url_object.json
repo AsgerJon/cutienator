@@ -59,6 +59,7 @@
     "ritual_ZN3QV49UrlObject6setUrlERK4QUrl": [
       "nothing", "address", "address"
     ],
-    "ritual_ZNK3QV49UrlObject6constDEv": ["address", "address"]
+    "ritual_ZNK3QV49UrlObject6constDEv": ["address", "address"],
+    "ritual_meta_type_QV4_UrlObject": ["address"]
   }
 }

@@ -32,6 +32,7 @@
       "nothing", "address", "unsigned int"
     ],
     "ritual_get_9DomSpacer10m_property": ["address", "address"],
-    "ritual_set_9DomSpacer10m_property": ["nothing", "address", "address"]
+    "ritual_set_9DomSpacer10m_property": ["nothing", "address", "address"],
+    "ritual_meta_type_DomSpacer": ["address"]
   }
 }

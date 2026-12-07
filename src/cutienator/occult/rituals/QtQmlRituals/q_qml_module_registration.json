@@ -15,6 +15,7 @@
     "ritual_get_22QQmlModuleRegistration1d": ["address", "address"],
     "ritual_set_22QQmlModuleRegistration1d": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlModuleRegistration": ["address"]
   }
 }

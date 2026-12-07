@@ -22,6 +22,7 @@
     "ritual_get_11QCursorData2hx": ["short", "address"],
     "ritual_set_11QCursorData2hx": ["nothing", "address", "short"],
     "ritual_get_11QCursorData2hy": ["short", "address"],
-    "ritual_set_11QCursorData2hy": ["nothing", "address", "short"]
+    "ritual_set_11QCursorData2hy": ["nothing", "address", "short"],
+    "ritual_meta_type_QCursorData": ["address"]
   }
 }

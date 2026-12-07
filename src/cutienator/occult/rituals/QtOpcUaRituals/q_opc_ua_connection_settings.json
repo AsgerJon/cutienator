@@ -53,6 +53,7 @@
     ],
     "ritual_ZneRK24QOpcUaConnectionSettingsS1_": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpcUaConnectionSettings": ["address"]
   }
 }

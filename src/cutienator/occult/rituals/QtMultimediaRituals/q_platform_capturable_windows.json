@@ -27,6 +27,7 @@
     ],
     "ritual_own_ZNK26QPlatformCapturableWindows7windowsEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QPlatformCapturableWindows": ["address"]
   }
 }

@@ -46,6 +46,10 @@
     ],
     "ritual_set_35QOAuth2AuthorizationCodeFlowPrivate12currentReply": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QOAuth2AuthorizationCodeFlowPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QOAuth2AuthorizationCodeFlowPrivate": ["address"]
   }
 }

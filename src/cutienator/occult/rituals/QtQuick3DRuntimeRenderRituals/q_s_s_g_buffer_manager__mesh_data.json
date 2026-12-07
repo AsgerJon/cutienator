@@ -27,6 +27,7 @@
     ],
     "ritual_set_17QSSGBufferManager8MeshData11usageCounts": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGBufferManager_MeshData": ["address"]
   }
 }

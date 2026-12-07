@@ -585,3 +585,16 @@ void ritual_ZN10Qt3DRender6Render15SegmentsVisitor5applyEPKNS0_12PickingProxyEN8
     const Qt3DCore::QNodeId *id) {
   self->apply(proxy, *id);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of Qt3DRender::Render::SegmentsVisitor, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_Qt3DRender_Render_SegmentsVisitor() {
+  return new QMetaType(QMetaType::fromType<Qt3DRender::Render::SegmentsVisitor>());
+}

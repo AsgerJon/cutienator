@@ -93,6 +93,7 @@
     "ritual_get_16QRandomGenerator7storage": ["address", "address"],
     "ritual_set_16QRandomGenerator7storage": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QRandomGenerator": ["address"]
   }
 }

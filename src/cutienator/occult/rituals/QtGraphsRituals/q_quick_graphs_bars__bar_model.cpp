@@ -249,3 +249,34 @@ void ritual_ZN16QQuickGraphsBars8BarModelD1Ev(
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_bars3d))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_bars3d))
+
+//  the QMetaType of QQuickGraphsBars::BarModel, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQuickGraphsBars_BarModel() {
+  return new QMetaType(QMetaType::fromType<QQuickGraphsBars::BarModel>());
+}
+
+//  the QMetaType of QList<QQuickGraphsBars::BarModel *>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QQuickGraphsBars__BarModel_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QQuickGraphsBars::BarModel *>>());
+}
+
+//  the QMetaSequence of QList<QQuickGraphsBars::BarModel *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QQuickGraphsBars__BarModel_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QQuickGraphsBars::BarModel *>>());
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_bars3d))

@@ -19,11 +19,10 @@ from ..QtCore import QEvent, QObject
 from . import QAbstractTransition
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QBindable, QMetaObject
   from . import QState
-  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -139,7 +138,8 @@ class QEventTransition(QAbstractTransition):
     #  QString QEventTransition::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtStateMachine', 'ritual_ZN16QEventTransition2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -308,7 +308,8 @@ class QEventTransition(QAbstractTransition):
     #  QEventTransition::QEventTransition(QState *sourceState)
     self._noteCreation(QEventTransition, lambda: Rituals.callFrom(
         'QtStateMachine', 'ritual_ZN16QEventTransitionC1EP6QState',
-        self._addressOf(sourceState)))
+        self._addressOf(sourceState),
+    ))
 
   @overload(QObject, QEvent.Type)
   @overload(NoneType, QEvent.Type)
@@ -350,7 +351,8 @@ class QEventTransition(QAbstractTransition):
         'QtStateMachine',
         'ritual_ZN16QEventTransitionC1EP7QObjectN6QEvent4TypeEP6QState',
         self._addressOf(object, 'QObject'), type.value,
-        self._addressOf(sourceState)))
+        self._addressOf(sourceState),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

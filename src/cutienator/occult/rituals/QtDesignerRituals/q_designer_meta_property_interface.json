@@ -39,6 +39,7 @@
     ],
     "ritual_take_QDesignerMetaPropertyInterface": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_meta_type_QDesignerMetaPropertyInterface": ["address"]
   }
 }

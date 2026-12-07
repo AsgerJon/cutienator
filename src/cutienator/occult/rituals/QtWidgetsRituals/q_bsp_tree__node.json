@@ -16,6 +16,9 @@
     "ritual_list_add_QBspTree__Node": ["nothing", "address", "address"],
     "ritual_list_size_QBspTree__Node": ["long long", "address"],
     "ritual_list_at_QBspTree__Node": ["address", "address", "long long"],
-    "ritual_list_drop_QBspTree__Node": ["nothing", "address"]
+    "ritual_list_drop_QBspTree__Node": ["nothing", "address"],
+    "ritual_meta_type_QBspTree_Node": ["address"],
+    "ritual_list_meta_type_QBspTree__Node": ["address"],
+    "ritual_list_meta_sequence_QBspTree__Node": ["address"]
   }
 }

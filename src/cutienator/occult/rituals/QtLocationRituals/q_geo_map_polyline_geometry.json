@@ -20,6 +20,7 @@
     ],
     "ritual_ZN23QGeoMapPolylineGeometry18updateSourcePointsERK7QGeoMapRK5QListI15QDoubleVector2DE": [
       "nothing", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QGeoMapPolylineGeometry": ["address"]
   }
 }

@@ -15,6 +15,7 @@
     "ritual_get_12QMenuPrivate11QMenuCaused6action": ["address", "address"],
     "ritual_set_12QMenuPrivate11QMenuCaused6action": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QMenuPrivate_QMenuCaused": ["address"]
   }
 }

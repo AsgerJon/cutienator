@@ -16,6 +16,7 @@
     "ritual_get_13QtFontFoundry5count": ["int", "address"],
     "ritual_set_13QtFontFoundry5count": ["nothing", "address", "int"],
     "ritual_get_13QtFontFoundry6styles": ["address", "address"],
-    "ritual_set_13QtFontFoundry6styles": ["nothing", "address", "address"]
+    "ritual_set_13QtFontFoundry6styles": ["nothing", "address", "address"],
+    "ritual_meta_type_QtFontFoundry": ["address"]
   }
 }

@@ -453,3 +453,46 @@ void ritual_map_drop_QHash_QQmlProperty_QVariant(
     QHash<QQmlProperty, QVariant> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  the QMetaType of QQmlProperty, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlProperty() {
+  return new QMetaType(QMetaType::fromType<QQmlProperty>());
+}
+
+//  the meta-object moc wrote for QQmlProperty, which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QQmlProperty() {
+  return &QQmlProperty::staticMetaObject;
+}
+
+//  the QMetaType of QList<QQmlProperty>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QQmlProperty() {
+  return new QMetaType(QMetaType::fromType<QList<QQmlProperty>>());
+}
+
+//  the QMetaSequence of QList<QQmlProperty>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QQmlProperty() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QQmlProperty>>());
+}
+
+//  the QMetaType of QHash<QQmlProperty, QVariant>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_QQmlProperty_QVariant() {
+  return new QMetaType(QMetaType::fromType<QHash<QQmlProperty, QVariant>>());
+}
+
+//  the QMetaAssociation of QHash<QQmlProperty, QVariant>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_QQmlProperty_QVariant() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<QQmlProperty, QVariant>>());
+}

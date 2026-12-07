@@ -22,6 +22,7 @@
     "ritual_get_13QPathSegments12Intersection4next": ["int", "address"],
     "ritual_set_13QPathSegments12Intersection4next": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QPathSegments_Intersection": ["address"]
   }
 }

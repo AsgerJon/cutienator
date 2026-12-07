@@ -105,6 +105,7 @@
     "ritual_set_9QtPrivate18ResultIteratorBase13m_vectorIndex": [
       "nothing", "address", "int"
     ],
-    "ritual_cute_result_item_at": ["address", "address"]
+    "ritual_cute_result_item_at": ["address", "address"],
+    "ritual_meta_type_QtPrivate_ResultIteratorBase": ["address"]
   }
 }

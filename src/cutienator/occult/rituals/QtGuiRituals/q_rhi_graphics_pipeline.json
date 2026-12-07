@@ -273,6 +273,7 @@
     ],
     "ritual_cute_rhi_set_shader_stages": [
       "nothing", "address", "address", "long long"
-    ]
+    ],
+    "ritual_meta_type_QRhiGraphicsPipeline": ["address"]
   }
 }

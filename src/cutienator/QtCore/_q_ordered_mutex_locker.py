@@ -78,6 +78,9 @@ class QOrderedMutexLocker(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QOrderedMutexLocker.
+  - Qt's QOrderedMutexLocker has static functions beside functions of the
+    object at 'relock'. Through an object, as in C++, a call only a static
+    function takes is handed to it, through the class.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -310,6 +313,19 @@ class QOrderedMutexLocker(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN19QOrderedMutexLocker6relockEP11QBasicMutexS1_',
         CuteMixin._addressOf(mtx1), CuteMixin._addressOf(mtx2),
     )
+
+  @overload(QBasicMutex, QBasicMutex)
+  @overload(QBasicMutex, NoneType)
+  @overload(NoneType, QBasicMutex)
+  @overload(NoneType, NoneType)
+  def relock(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QOrderedMutexLocker.relock(...)',
+    which calls Qt's 'static bool QOrderedMutexLocker::relock(QBasicMutex
+    *mtx1, QBasicMutex *mtx2)'.
+    """
+    return QOrderedMutexLocker.relock(*args, **kwargs)
 
   def dismiss(self) -> None:
     """

@@ -50,6 +50,7 @@
     "ritual_get_6QQmlJS3AST16UiHeaderItemList4next": ["address", "address"],
     "ritual_set_6QQmlJS3AST16UiHeaderItemList4next": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlJS_AST_UiHeaderItemList": ["address"]
   }
 }

@@ -32,6 +32,7 @@
 struct OwnQSslSocket : QSslSocket {
   using QSslSocket::readData;
   using QSslSocket::skipData;
+  using QSslSocket::writeData;
 };
 
 //  A QSslSocket that Python can take functions over in. Every QSslSocket
@@ -91,40 +92,43 @@ typedef qint64 (*CuteQSslSocketCall16)(const void *, char *, qint64, int *);
 #if !defined(QT_NO_SSL)
 typedef qint64 (*CuteQSslSocketCall17)(const void *, qint64, int *);
 #endif  // !defined(QT_NO_SSL)
-typedef bool (*CuteQSslSocketCall18)(const void *, const QHostAddress *, quint16, int, int *);
-typedef qintptr (*CuteQSslSocketCall19)(const void *, int *);
-typedef bool (*CuteQSslSocketCall20)(const void *, int *);
-typedef qint64 (*CuteQSslSocketCall21)(const void *, char *, qint64, int *);
-typedef bool (*CuteQSslSocketCall22)(const void *, int, int *);
-typedef qint64 (*CuteQSslSocketCall23)(const void *, int *);
+#if !defined(QT_NO_SSL)
+typedef qint64 (*CuteQSslSocketCall18)(const void *, const char *, qint64, int *);
+#endif  // !defined(QT_NO_SSL)
+typedef bool (*CuteQSslSocketCall19)(const void *, const QHostAddress *, quint16, int, int *);
+typedef qintptr (*CuteQSslSocketCall20)(const void *, int *);
+typedef bool (*CuteQSslSocketCall21)(const void *, int *);
+typedef qint64 (*CuteQSslSocketCall22)(const void *, char *, qint64, int *);
+typedef bool (*CuteQSslSocketCall23)(const void *, int, int *);
 typedef qint64 (*CuteQSslSocketCall24)(const void *, int *);
-typedef bool (*CuteQSslSocketCall25)(const void *, qint64, int *);
-typedef bool (*CuteQSslSocketCall26)(const void *, int *);
+typedef qint64 (*CuteQSslSocketCall25)(const void *, int *);
+typedef bool (*CuteQSslSocketCall26)(const void *, qint64, int *);
+typedef bool (*CuteQSslSocketCall27)(const void *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQSslSocketCall27)(const void *, QEvent *, int *);
+typedef bool (*CuteQSslSocketCall28)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQSslSocketCall28)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQSslSocketCall29)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQSslSocketCall29)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQSslSocketCall30)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQSslSocketCall30)(const void *, QChildEvent *, int *);
+typedef void (*CuteQSslSocketCall31)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQSslSocketCall31)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQSslSocketCall32)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQSslSocketCall32)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQSslSocketCall33)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQSslSocketCall34)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQSslSocket : public QSslSocket {
 public:
   using QSslSocket::QSslSocket;
-  void *taken[34] = {};
+  void *taken[35] = {};
 
   bool take(const char *key, void *call) {
 #if !defined(QT_NO_SSL)
@@ -235,81 +239,87 @@ public:
       return true;
     }
 #endif  // !defined(QT_NO_SSL)
-    if (!std::strcmp(key, "_ZN15QAbstractSocket4bindERK12QHostAddresst6QFlagsINS_8BindFlagEE")) {
+#if !defined(QT_NO_SSL)
+    if (!std::strcmp(key, "_ZN9QIODevice9writeDataEPKcx")) {
       taken[18] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK15QAbstractSocket16socketDescriptorEv")) {
+#endif  // !defined(QT_NO_SSL)
+    if (!std::strcmp(key, "_ZN15QAbstractSocket4bindERK12QHostAddresst6QFlagsINS_8BindFlagEE")) {
       taken[19] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK9QIODevice12isSequentialEv")) {
+    if (!std::strcmp(key, "_ZNK15QAbstractSocket16socketDescriptorEv")) {
       taken[20] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice12readLineDataEPcx")) {
+    if (!std::strcmp(key, "_ZNK9QIODevice12isSequentialEv")) {
       taken[21] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice4openE6QFlagsIN13QIODeviceBase12OpenModeFlagEE")) {
+    if (!std::strcmp(key, "_ZN9QIODevice12readLineDataEPcx")) {
       taken[22] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK9QIODevice3posEv")) {
+    if (!std::strcmp(key, "_ZN9QIODevice4openE6QFlagsIN13QIODeviceBase12OpenModeFlagEE")) {
       taken[23] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK9QIODevice4sizeEv")) {
+    if (!std::strcmp(key, "_ZNK9QIODevice3posEv")) {
       taken[24] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice4seekEx")) {
+    if (!std::strcmp(key, "_ZNK9QIODevice4sizeEv")) {
       taken[25] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice5resetEv")) {
+    if (!std::strcmp(key, "_ZN9QIODevice4seekEx")) {
       taken[26] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN9QIODevice5resetEv")) {
+      taken[27] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[27] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[28] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[29] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[30] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[31] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[32] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[33] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[34] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -320,10 +330,10 @@ public:
   //  void QSslSocket::resume()
   void resume() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQSslSocketCall0 call = reinterpret_cast<CuteQSslSocketCall0>(taken[0]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSslSocketCall0 cuteCall = reinterpret_cast<CuteQSslSocketCall0>(taken[0]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSslSocket::resume();
   }
@@ -337,10 +347,10 @@ public:
       QAbstractSocket::SocketState state,
       QIODeviceBase::OpenMode openMode) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQSslSocketCall1 call = reinterpret_cast<CuteQSslSocketCall1>(taken[1]);
-      bool given = call(this, socketDescriptor, static_cast<int>(state), static_cast<int>(openMode.toInt()), &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSslSocketCall1 cuteCall = reinterpret_cast<CuteQSslSocketCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, socketDescriptor, static_cast<int>(state), static_cast<int>(openMode.toInt()), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSslSocket::setSocketDescriptor(socketDescriptor, state, openMode);
   }
@@ -355,10 +365,10 @@ public:
       QIODeviceBase::OpenMode openMode,
       QAbstractSocket::NetworkLayerProtocol protocol) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQSslSocketCall2 call = reinterpret_cast<CuteQSslSocketCall2>(taken[2]);
-      call(this, &hostName, port, static_cast<int>(openMode.toInt()), static_cast<int>(protocol), &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSslSocketCall2 cuteCall = reinterpret_cast<CuteQSslSocketCall2>(taken[2]);
+      cuteCall(this, &hostName, port, static_cast<int>(openMode.toInt()), static_cast<int>(protocol), &cuteHandled);
+      if (cuteHandled) return;
     }
     QSslSocket::connectToHost(hostName, port, openMode, protocol);
   }
@@ -368,10 +378,10 @@ public:
   //  void QSslSocket::disconnectFromHost()
   void disconnectFromHost() override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQSslSocketCall3 call = reinterpret_cast<CuteQSslSocketCall3>(taken[3]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSslSocketCall3 cuteCall = reinterpret_cast<CuteQSslSocketCall3>(taken[3]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSslSocket::disconnectFromHost();
   }
@@ -384,10 +394,10 @@ public:
       QAbstractSocket::SocketOption option,
       const QVariant &value) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQSslSocketCall4 call = reinterpret_cast<CuteQSslSocketCall4>(taken[4]);
-      call(this, static_cast<int>(option), &value, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSslSocketCall4 cuteCall = reinterpret_cast<CuteQSslSocketCall4>(taken[4]);
+      cuteCall(this, static_cast<int>(option), &value, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSslSocket::setSocketOption(option, value);
   }
@@ -398,10 +408,10 @@ public:
   //      option)
   QVariant socketOption(QAbstractSocket::SocketOption option) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQSslSocketCall5 call = reinterpret_cast<CuteQSslSocketCall5>(taken[5]);
-      const QVariant * given = call(this, static_cast<int>(option), &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQSslSocketCall5 cuteCall = reinterpret_cast<CuteQSslSocketCall5>(taken[5]);
+      const QVariant * cuteGiven = cuteCall(this, static_cast<int>(option), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QSslSocket::socketOption(option);
   }
@@ -411,10 +421,10 @@ public:
   //  qint64 QSslSocket::bytesAvailable() const
   qint64 bytesAvailable() const override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQSslSocketCall6 call = reinterpret_cast<CuteQSslSocketCall6>(taken[6]);
-      qint64 given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSslSocketCall6 cuteCall = reinterpret_cast<CuteQSslSocketCall6>(taken[6]);
+      qint64 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSslSocket::bytesAvailable();
   }
@@ -424,10 +434,10 @@ public:
   //  qint64 QSslSocket::bytesToWrite() const
   qint64 bytesToWrite() const override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQSslSocketCall7 call = reinterpret_cast<CuteQSslSocketCall7>(taken[7]);
-      qint64 given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSslSocketCall7 cuteCall = reinterpret_cast<CuteQSslSocketCall7>(taken[7]);
+      qint64 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSslSocket::bytesToWrite();
   }
@@ -437,10 +447,10 @@ public:
   //  bool QSslSocket::canReadLine() const
   bool canReadLine() const override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQSslSocketCall8 call = reinterpret_cast<CuteQSslSocketCall8>(taken[8]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSslSocketCall8 cuteCall = reinterpret_cast<CuteQSslSocketCall8>(taken[8]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSslSocket::canReadLine();
   }
@@ -450,10 +460,10 @@ public:
   //  void QSslSocket::close()
   void close() override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQSslSocketCall9 call = reinterpret_cast<CuteQSslSocketCall9>(taken[9]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSslSocketCall9 cuteCall = reinterpret_cast<CuteQSslSocketCall9>(taken[9]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSslSocket::close();
   }
@@ -463,10 +473,10 @@ public:
   //  bool QSslSocket::atEnd() const
   bool atEnd() const override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQSslSocketCall10 call = reinterpret_cast<CuteQSslSocketCall10>(taken[10]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSslSocketCall10 cuteCall = reinterpret_cast<CuteQSslSocketCall10>(taken[10]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSslSocket::atEnd();
   }
@@ -476,10 +486,10 @@ public:
   //  void QSslSocket::setReadBufferSize(qint64 size)
   void setReadBufferSize(qint64 size) override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQSslSocketCall11 call = reinterpret_cast<CuteQSslSocketCall11>(taken[11]);
-      call(this, size, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSslSocketCall11 cuteCall = reinterpret_cast<CuteQSslSocketCall11>(taken[11]);
+      cuteCall(this, size, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSslSocket::setReadBufferSize(size);
   }
@@ -489,10 +499,10 @@ public:
   //  bool QSslSocket::waitForConnected(int msecs)
   bool waitForConnected(int msecs) override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQSslSocketCall12 call = reinterpret_cast<CuteQSslSocketCall12>(taken[12]);
-      bool given = call(this, msecs, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSslSocketCall12 cuteCall = reinterpret_cast<CuteQSslSocketCall12>(taken[12]);
+      bool cuteGiven = cuteCall(this, msecs, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSslSocket::waitForConnected(msecs);
   }
@@ -502,10 +512,10 @@ public:
   //  bool QSslSocket::waitForReadyRead(int msecs)
   bool waitForReadyRead(int msecs) override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQSslSocketCall13 call = reinterpret_cast<CuteQSslSocketCall13>(taken[13]);
-      bool given = call(this, msecs, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSslSocketCall13 cuteCall = reinterpret_cast<CuteQSslSocketCall13>(taken[13]);
+      bool cuteGiven = cuteCall(this, msecs, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSslSocket::waitForReadyRead(msecs);
   }
@@ -515,10 +525,10 @@ public:
   //  bool QSslSocket::waitForBytesWritten(int msecs)
   bool waitForBytesWritten(int msecs) override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQSslSocketCall14 call = reinterpret_cast<CuteQSslSocketCall14>(taken[14]);
-      bool given = call(this, msecs, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSslSocketCall14 cuteCall = reinterpret_cast<CuteQSslSocketCall14>(taken[14]);
+      bool cuteGiven = cuteCall(this, msecs, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSslSocket::waitForBytesWritten(msecs);
   }
@@ -528,10 +538,10 @@ public:
   //  bool QSslSocket::waitForDisconnected(int msecs)
   bool waitForDisconnected(int msecs) override {
     if (taken[15]) {
-      int handled = 0;
-      CuteQSslSocketCall15 call = reinterpret_cast<CuteQSslSocketCall15>(taken[15]);
-      bool given = call(this, msecs, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSslSocketCall15 cuteCall = reinterpret_cast<CuteQSslSocketCall15>(taken[15]);
+      bool cuteGiven = cuteCall(this, msecs, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSslSocket::waitForDisconnected(msecs);
   }
@@ -541,10 +551,10 @@ public:
   //  qint64 QSslSocket::readData(char *data, qint64 maxlen)
   qint64 readData(char *data, qint64 maxlen) override {
     if (taken[16]) {
-      int handled = 0;
-      CuteQSslSocketCall16 call = reinterpret_cast<CuteQSslSocketCall16>(taken[16]);
-      qint64 given = call(this, data, maxlen, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSslSocketCall16 cuteCall = reinterpret_cast<CuteQSslSocketCall16>(taken[16]);
+      qint64 cuteGiven = cuteCall(this, data, maxlen, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSslSocket::readData(data, maxlen);
   }
@@ -554,12 +564,25 @@ public:
   //  qint64 QSslSocket::skipData(qint64 maxSize)
   qint64 skipData(qint64 maxSize) override {
     if (taken[17]) {
-      int handled = 0;
-      CuteQSslSocketCall17 call = reinterpret_cast<CuteQSslSocketCall17>(taken[17]);
-      qint64 given = call(this, maxSize, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSslSocketCall17 cuteCall = reinterpret_cast<CuteQSslSocketCall17>(taken[17]);
+      qint64 cuteGiven = cuteCall(this, maxSize, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSslSocket::skipData(maxSize);
+  }
+#endif  // !defined(QT_NO_SSL)
+
+#if !defined(QT_NO_SSL)
+  //  qint64 QSslSocket::writeData(const char *data, qint64 len)
+  qint64 writeData(const char *data, qint64 len) override {
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteQSslSocketCall18 cuteCall = reinterpret_cast<CuteQSslSocketCall18>(taken[18]);
+      qint64 cuteGiven = cuteCall(this, data, len, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QSslSocket::writeData(data, len);
   }
 #endif  // !defined(QT_NO_SSL)
 
@@ -569,99 +592,99 @@ public:
       const QHostAddress &address,
       quint16 port,
       QAbstractSocket::BindMode mode) override {
-    if (taken[18]) {
-      int handled = 0;
-      CuteQSslSocketCall18 call = reinterpret_cast<CuteQSslSocketCall18>(taken[18]);
-      bool given = call(this, &address, port, static_cast<int>(mode.toInt()), &handled);
-      if (handled) return given;
+    if (taken[19]) {
+      int cuteHandled = 0;
+      CuteQSslSocketCall19 cuteCall = reinterpret_cast<CuteQSslSocketCall19>(taken[19]);
+      bool cuteGiven = cuteCall(this, &address, port, static_cast<int>(mode.toInt()), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractSocket::bind(address, port, mode);
   }
 
   //  qintptr QAbstractSocket::socketDescriptor() const
   qintptr socketDescriptor() const override {
-    if (taken[19]) {
-      int handled = 0;
-      CuteQSslSocketCall19 call = reinterpret_cast<CuteQSslSocketCall19>(taken[19]);
-      qintptr given = call(this, &handled);
-      if (handled) return given;
+    if (taken[20]) {
+      int cuteHandled = 0;
+      CuteQSslSocketCall20 cuteCall = reinterpret_cast<CuteQSslSocketCall20>(taken[20]);
+      qintptr cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractSocket::socketDescriptor();
   }
 
   //  bool QAbstractSocket::isSequential() const
   bool isSequential() const override {
-    if (taken[20]) {
-      int handled = 0;
-      CuteQSslSocketCall20 call = reinterpret_cast<CuteQSslSocketCall20>(taken[20]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[21]) {
+      int cuteHandled = 0;
+      CuteQSslSocketCall21 cuteCall = reinterpret_cast<CuteQSslSocketCall21>(taken[21]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractSocket::isSequential();
   }
 
   //  qint64 QAbstractSocket::readLineData(char *data, qint64 maxlen)
   qint64 readLineData(char *data, qint64 maxlen) override {
-    if (taken[21]) {
-      int handled = 0;
-      CuteQSslSocketCall21 call = reinterpret_cast<CuteQSslSocketCall21>(taken[21]);
-      qint64 given = call(this, data, maxlen, &handled);
-      if (handled) return given;
+    if (taken[22]) {
+      int cuteHandled = 0;
+      CuteQSslSocketCall22 cuteCall = reinterpret_cast<CuteQSslSocketCall22>(taken[22]);
+      qint64 cuteGiven = cuteCall(this, data, maxlen, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstractSocket::readLineData(data, maxlen);
   }
 
   //  bool QIODevice::open(QIODeviceBase::OpenMode mode)
   bool open(QIODeviceBase::OpenMode mode) override {
-    if (taken[22]) {
-      int handled = 0;
-      CuteQSslSocketCall22 call = reinterpret_cast<CuteQSslSocketCall22>(taken[22]);
-      bool given = call(this, static_cast<int>(mode.toInt()), &handled);
-      if (handled) return given;
+    if (taken[23]) {
+      int cuteHandled = 0;
+      CuteQSslSocketCall23 cuteCall = reinterpret_cast<CuteQSslSocketCall23>(taken[23]);
+      bool cuteGiven = cuteCall(this, static_cast<int>(mode.toInt()), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::open(mode);
   }
 
   //  qint64 QIODevice::pos() const
   qint64 pos() const override {
-    if (taken[23]) {
-      int handled = 0;
-      CuteQSslSocketCall23 call = reinterpret_cast<CuteQSslSocketCall23>(taken[23]);
-      qint64 given = call(this, &handled);
-      if (handled) return given;
+    if (taken[24]) {
+      int cuteHandled = 0;
+      CuteQSslSocketCall24 cuteCall = reinterpret_cast<CuteQSslSocketCall24>(taken[24]);
+      qint64 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::pos();
   }
 
   //  qint64 QIODevice::size() const
   qint64 size() const override {
-    if (taken[24]) {
-      int handled = 0;
-      CuteQSslSocketCall24 call = reinterpret_cast<CuteQSslSocketCall24>(taken[24]);
-      qint64 given = call(this, &handled);
-      if (handled) return given;
+    if (taken[25]) {
+      int cuteHandled = 0;
+      CuteQSslSocketCall25 cuteCall = reinterpret_cast<CuteQSslSocketCall25>(taken[25]);
+      qint64 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::size();
   }
 
   //  bool QIODevice::seek(qint64 pos)
   bool seek(qint64 pos) override {
-    if (taken[25]) {
-      int handled = 0;
-      CuteQSslSocketCall25 call = reinterpret_cast<CuteQSslSocketCall25>(taken[25]);
-      bool given = call(this, pos, &handled);
-      if (handled) return given;
+    if (taken[26]) {
+      int cuteHandled = 0;
+      CuteQSslSocketCall26 cuteCall = reinterpret_cast<CuteQSslSocketCall26>(taken[26]);
+      bool cuteGiven = cuteCall(this, pos, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::seek(pos);
   }
 
   //  bool QIODevice::reset()
   bool reset() override {
-    if (taken[26]) {
-      int handled = 0;
-      CuteQSslSocketCall26 call = reinterpret_cast<CuteQSslSocketCall26>(taken[26]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[27]) {
+      int cuteHandled = 0;
+      CuteQSslSocketCall27 cuteCall = reinterpret_cast<CuteQSslSocketCall27>(taken[27]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::reset();
   }
@@ -669,11 +692,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[27]) {
-      int handled = 0;
-      CuteQSslSocketCall27 call = reinterpret_cast<CuteQSslSocketCall27>(taken[27]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[28]) {
+      int cuteHandled = 0;
+      CuteQSslSocketCall28 cuteCall = reinterpret_cast<CuteQSslSocketCall28>(taken[28]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -682,11 +705,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[28]) {
-      int handled = 0;
-      CuteQSslSocketCall28 call = reinterpret_cast<CuteQSslSocketCall28>(taken[28]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[29]) {
+      int cuteHandled = 0;
+      CuteQSslSocketCall29 cuteCall = reinterpret_cast<CuteQSslSocketCall29>(taken[29]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -695,11 +718,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[29]) {
-      int handled = 0;
-      CuteQSslSocketCall29 call = reinterpret_cast<CuteQSslSocketCall29>(taken[29]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[30]) {
+      int cuteHandled = 0;
+      CuteQSslSocketCall30 cuteCall = reinterpret_cast<CuteQSslSocketCall30>(taken[30]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -708,11 +731,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[30]) {
-      int handled = 0;
-      CuteQSslSocketCall30 call = reinterpret_cast<CuteQSslSocketCall30>(taken[30]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[31]) {
+      int cuteHandled = 0;
+      CuteQSslSocketCall31 cuteCall = reinterpret_cast<CuteQSslSocketCall31>(taken[31]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -721,11 +744,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[31]) {
-      int handled = 0;
-      CuteQSslSocketCall31 call = reinterpret_cast<CuteQSslSocketCall31>(taken[31]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[32]) {
+      int cuteHandled = 0;
+      CuteQSslSocketCall32 cuteCall = reinterpret_cast<CuteQSslSocketCall32>(taken[32]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -734,11 +757,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[32]) {
-      int handled = 0;
-      CuteQSslSocketCall32 call = reinterpret_cast<CuteQSslSocketCall32>(taken[32]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[33]) {
+      int cuteHandled = 0;
+      CuteQSslSocketCall33 cuteCall = reinterpret_cast<CuteQSslSocketCall33>(taken[33]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -747,11 +770,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[33]) {
-      int handled = 0;
-      CuteQSslSocketCall33 call = reinterpret_cast<CuteQSslSocketCall33>(taken[33]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[34]) {
+      int cuteHandled = 0;
+      CuteQSslSocketCall34 cuteCall = reinterpret_cast<CuteQSslSocketCall34>(taken[34]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -1791,6 +1814,25 @@ extern "C" Q_DECL_EXPORT
 void ritual_cute_supported_feature_list_drop(
     QList<QSsl::SupportedFeature> *self) {
   delete self;
+}
+
+#endif  // !defined(QT_NO_SSL)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !defined(QT_NO_SSL)
+
+//  qint64 QSslSocket::writeData(const char *data, qint64 len)
+extern "C" Q_DECL_EXPORT
+qint64 ritual_own_ZN10QSslSocket9writeDataEPKcx(
+    QSslSocket *self,
+    const char *data,
+    qint64 len) {
+  return static_cast<OwnQSslSocket *>(self)->OwnQSslSocket::writeData(
+      data,
+      len);
 }
 
 #endif  // !defined(QT_NO_SSL)

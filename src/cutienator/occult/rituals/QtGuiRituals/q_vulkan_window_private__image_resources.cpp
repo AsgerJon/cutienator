@@ -145,3 +145,22 @@ void ritual_set_20QVulkanWindowPrivate14ImageResources13msaaImageView(
 
 #endif  // (QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)) || defined(Q_QDOC)
 #endif  // QT_CONFIG(vulkan)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(vulkan)
+#if (QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)) || defined(Q_QDOC)
+
+//  the QMetaType of QVulkanWindowPrivate::ImageResources, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QVulkanWindowPrivate_ImageResources() {
+  return new QMetaType(QMetaType::fromType<QVulkanWindowPrivate::ImageResources>());
+}
+
+#endif  // (QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)) || defined(Q_QDOC)
+#endif  // QT_CONFIG(vulkan)

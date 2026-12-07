@@ -15,6 +15,7 @@
     "ritual_set_15QObjectRegistry11TargetGuard7m_owner": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN15QObjectRegistry11TargetGuardD1Ev": ["nothing", "address"]
+    "ritual_ZN15QObjectRegistry11TargetGuardD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QObjectRegistry_TargetGuard": ["address"]
   }
 }

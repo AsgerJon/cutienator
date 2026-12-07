@@ -21,6 +21,7 @@
     ],
     "ritual_ZNK19QProtobufSerializer18deserializeMessageEP16QProtobufMessage14QByteArrayView": [
       "bool", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QProtobufSerializer": ["address"]
   }
 }

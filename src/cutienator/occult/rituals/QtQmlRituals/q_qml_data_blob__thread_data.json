@@ -22,6 +22,7 @@
     "ritual_set_12QQmlDataBlob10ThreadData2_p": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN12QQmlDataBlob10ThreadDataD1Ev": ["nothing", "address"]
+    "ritual_ZN12QQmlDataBlob10ThreadDataD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QQmlDataBlob_ThreadData": ["address"]
   }
 }

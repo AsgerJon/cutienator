@@ -15,6 +15,10 @@
     "ritual_get_23QQmlFileSelectorPrivate6engine": ["address", "address"],
     "ritual_set_23QQmlFileSelectorPrivate6engine": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QQmlFileSelectorPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QQmlFileSelectorPrivate": ["address"]
   }
 }

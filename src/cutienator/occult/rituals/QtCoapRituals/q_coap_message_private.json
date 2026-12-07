@@ -46,6 +46,7 @@
     "ritual_get_19QCoapMessagePrivate7payload": ["address", "address"],
     "ritual_set_19QCoapMessagePrivate7payload": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QCoapMessagePrivate": ["address"]
   }
 }

@@ -112,32 +112,33 @@ typedef void (*CuteQProgressDialogCall36)(const void *, QDragLeaveEvent *, int *
 typedef void (*CuteQProgressDialogCall37)(const void *, QDropEvent *, int *);
 #endif  // QT_CONFIG(draganddrop)
 typedef void (*CuteQProgressDialogCall38)(const void *, QHideEvent *, int *);
-typedef int (*CuteQProgressDialogCall39)(const void *, int, int *);
-typedef void (*CuteQProgressDialogCall40)(const void *, QPainter *, int *);
-typedef void * (*CuteQProgressDialogCall41)(const void *, QPoint *, int *);
-typedef void * (*CuteQProgressDialogCall42)(const void *, int *);
-typedef void (*CuteQProgressDialogCall43)(const void *, QInputMethodEvent *, int *);
-typedef const QVariant * (*CuteQProgressDialogCall44)(const void *, int, int *);
-typedef bool (*CuteQProgressDialogCall45)(const void *, bool, int *);
+typedef bool (*CuteQProgressDialogCall39)(const void *, const QByteArray *, void *, qintptr *, int *);
+typedef int (*CuteQProgressDialogCall40)(const void *, int, int *);
+typedef void (*CuteQProgressDialogCall41)(const void *, QPainter *, int *);
+typedef void * (*CuteQProgressDialogCall42)(const void *, QPoint *, int *);
+typedef void * (*CuteQProgressDialogCall43)(const void *, int *);
+typedef void (*CuteQProgressDialogCall44)(const void *, QInputMethodEvent *, int *);
+typedef const QVariant * (*CuteQProgressDialogCall45)(const void *, int, int *);
+typedef bool (*CuteQProgressDialogCall46)(const void *, bool, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQProgressDialogCall46)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQProgressDialogCall47)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQProgressDialogCall47)(const void *, QChildEvent *, int *);
+typedef void (*CuteQProgressDialogCall48)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQProgressDialogCall48)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQProgressDialogCall49)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQProgressDialogCall49)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQProgressDialogCall50)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQProgressDialogCall51)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQProgressDialog : public QProgressDialog {
 public:
   using QProgressDialog::QProgressDialog;
-  void *taken[51] = {};
+  void *taken[52] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(progressdialog)
@@ -346,61 +347,65 @@ public:
       taken[38] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice6metricENS_17PaintDeviceMetricE")) {
+    if (!std::strcmp(key, "_ZN7QWidget11nativeEventERK10QByteArrayPvPx")) {
       taken[39] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice11initPainterEP8QPainter")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice6metricENS_17PaintDeviceMetricE")) {
       taken[40] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice10redirectedEP6QPoint")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice11initPainterEP8QPainter")) {
       taken[41] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice13sharedPainterEv")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice10redirectedEP6QPoint")) {
       taken[42] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget16inputMethodEventEP17QInputMethodEvent")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice13sharedPainterEv")) {
       taken[43] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK7QWidget16inputMethodQueryEN2Qt16InputMethodQueryE")) {
+    if (!std::strcmp(key, "_ZN7QWidget16inputMethodEventEP17QInputMethodEvent")) {
       taken[44] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWidget18focusNextPrevChildEb")) {
+    if (!std::strcmp(key, "_ZNK7QWidget16inputMethodQueryEN2Qt16InputMethodQueryE")) {
       taken[45] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN7QWidget18focusNextPrevChildEb")) {
+      taken[46] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
-      taken[46] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[47] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[48] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[49] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[50] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[51] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -411,10 +416,10 @@ public:
   //  QSize QProgressDialog::sizeHint() const
   QSize sizeHint() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQProgressDialogCall0 call = reinterpret_cast<CuteQProgressDialogCall0>(taken[0]);
-      const QSize * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQProgressDialogCall0 cuteCall = reinterpret_cast<CuteQProgressDialogCall0>(taken[0]);
+      const QSize * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QProgressDialog::sizeHint();
   }
@@ -424,10 +429,10 @@ public:
   //  void QProgressDialog::resizeEvent(QResizeEvent *event)
   void resizeEvent(QResizeEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQProgressDialogCall1 call = reinterpret_cast<CuteQProgressDialogCall1>(taken[1]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProgressDialogCall1 cuteCall = reinterpret_cast<CuteQProgressDialogCall1>(taken[1]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QProgressDialog::resizeEvent(event);
   }
@@ -437,10 +442,10 @@ public:
   //  void QProgressDialog::closeEvent(QCloseEvent *event)
   void closeEvent(QCloseEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQProgressDialogCall2 call = reinterpret_cast<CuteQProgressDialogCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProgressDialogCall2 cuteCall = reinterpret_cast<CuteQProgressDialogCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QProgressDialog::closeEvent(event);
   }
@@ -450,10 +455,10 @@ public:
   //  void QProgressDialog::changeEvent(QEvent *event)
   void changeEvent(QEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQProgressDialogCall3 call = reinterpret_cast<CuteQProgressDialogCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProgressDialogCall3 cuteCall = reinterpret_cast<CuteQProgressDialogCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QProgressDialog::changeEvent(event);
   }
@@ -463,10 +468,10 @@ public:
   //  void QProgressDialog::showEvent(QShowEvent *event)
   void showEvent(QShowEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQProgressDialogCall4 call = reinterpret_cast<CuteQProgressDialogCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProgressDialogCall4 cuteCall = reinterpret_cast<CuteQProgressDialogCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QProgressDialog::showEvent(event);
   }
@@ -476,10 +481,10 @@ public:
   //  void QDialog::setVisible(bool visible)
   void setVisible(bool visible) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQProgressDialogCall5 call = reinterpret_cast<CuteQProgressDialogCall5>(taken[5]);
-      call(this, visible, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProgressDialogCall5 cuteCall = reinterpret_cast<CuteQProgressDialogCall5>(taken[5]);
+      cuteCall(this, visible, &cuteHandled);
+      if (cuteHandled) return;
     }
     QDialog::setVisible(visible);
   }
@@ -489,10 +494,10 @@ public:
   //  QSize QDialog::minimumSizeHint() const
   QSize minimumSizeHint() const override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQProgressDialogCall6 call = reinterpret_cast<CuteQProgressDialogCall6>(taken[6]);
-      const QSize * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQProgressDialogCall6 cuteCall = reinterpret_cast<CuteQProgressDialogCall6>(taken[6]);
+      const QSize * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QDialog::minimumSizeHint();
   }
@@ -502,10 +507,10 @@ public:
   //  void QDialog::open()
   void open() override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQProgressDialogCall7 call = reinterpret_cast<CuteQProgressDialogCall7>(taken[7]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProgressDialogCall7 cuteCall = reinterpret_cast<CuteQProgressDialogCall7>(taken[7]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QDialog::open();
   }
@@ -515,10 +520,10 @@ public:
   //  int QDialog::exec()
   int exec() override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQProgressDialogCall8 call = reinterpret_cast<CuteQProgressDialogCall8>(taken[8]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQProgressDialogCall8 cuteCall = reinterpret_cast<CuteQProgressDialogCall8>(taken[8]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QDialog::exec();
   }
@@ -528,10 +533,10 @@ public:
   //  void QDialog::done(int a0)
   void done(int a0) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQProgressDialogCall9 call = reinterpret_cast<CuteQProgressDialogCall9>(taken[9]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProgressDialogCall9 cuteCall = reinterpret_cast<CuteQProgressDialogCall9>(taken[9]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QDialog::done(a0);
   }
@@ -541,10 +546,10 @@ public:
   //  void QDialog::accept()
   void accept() override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQProgressDialogCall10 call = reinterpret_cast<CuteQProgressDialogCall10>(taken[10]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProgressDialogCall10 cuteCall = reinterpret_cast<CuteQProgressDialogCall10>(taken[10]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QDialog::accept();
   }
@@ -554,10 +559,10 @@ public:
   //  void QDialog::reject()
   void reject() override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQProgressDialogCall11 call = reinterpret_cast<CuteQProgressDialogCall11>(taken[11]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProgressDialogCall11 cuteCall = reinterpret_cast<CuteQProgressDialogCall11>(taken[11]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QDialog::reject();
   }
@@ -567,10 +572,10 @@ public:
   //  void QDialog::keyPressEvent(QKeyEvent *a0)
   void keyPressEvent(QKeyEvent *a0) override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQProgressDialogCall12 call = reinterpret_cast<CuteQProgressDialogCall12>(taken[12]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProgressDialogCall12 cuteCall = reinterpret_cast<CuteQProgressDialogCall12>(taken[12]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QDialog::keyPressEvent(a0);
   }
@@ -581,10 +586,10 @@ public:
   //  void QDialog::contextMenuEvent(QContextMenuEvent *a0)
   void contextMenuEvent(QContextMenuEvent *a0) override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQProgressDialogCall13 call = reinterpret_cast<CuteQProgressDialogCall13>(taken[13]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProgressDialogCall13 cuteCall = reinterpret_cast<CuteQProgressDialogCall13>(taken[13]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QDialog::contextMenuEvent(a0);
   }
@@ -596,10 +601,10 @@ public:
   //  bool QDialog::eventFilter(QObject *a0, QEvent *a1)
   bool eventFilter(QObject *a0, QEvent *a1) override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQProgressDialogCall14 call = reinterpret_cast<CuteQProgressDialogCall14>(taken[14]);
-      bool given = call(this, a0, a1, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQProgressDialogCall14 cuteCall = reinterpret_cast<CuteQProgressDialogCall14>(taken[14]);
+      bool cuteGiven = cuteCall(this, a0, a1, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QDialog::eventFilter(a0, a1);
   }
@@ -609,10 +614,10 @@ public:
   //  int QWidget::devType() const
   int devType() const override {
     if (taken[15]) {
-      int handled = 0;
-      CuteQProgressDialogCall15 call = reinterpret_cast<CuteQProgressDialogCall15>(taken[15]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQProgressDialogCall15 cuteCall = reinterpret_cast<CuteQProgressDialogCall15>(taken[15]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::devType();
   }
@@ -620,10 +625,10 @@ public:
   //  int QWidget::heightForWidth(int a0) const
   int heightForWidth(int a0) const override {
     if (taken[16]) {
-      int handled = 0;
-      CuteQProgressDialogCall16 call = reinterpret_cast<CuteQProgressDialogCall16>(taken[16]);
-      int given = call(this, a0, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQProgressDialogCall16 cuteCall = reinterpret_cast<CuteQProgressDialogCall16>(taken[16]);
+      int cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::heightForWidth(a0);
   }
@@ -631,10 +636,10 @@ public:
   //  bool QWidget::hasHeightForWidth() const
   bool hasHeightForWidth() const override {
     if (taken[17]) {
-      int handled = 0;
-      CuteQProgressDialogCall17 call = reinterpret_cast<CuteQProgressDialogCall17>(taken[17]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQProgressDialogCall17 cuteCall = reinterpret_cast<CuteQProgressDialogCall17>(taken[17]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::hasHeightForWidth();
   }
@@ -642,10 +647,10 @@ public:
   //  QPaintEngine *QWidget::paintEngine() const
   QPaintEngine *paintEngine() const override {
     if (taken[18]) {
-      int handled = 0;
-      CuteQProgressDialogCall18 call = reinterpret_cast<CuteQProgressDialogCall18>(taken[18]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPaintEngine *>(given);
+      int cuteHandled = 0;
+      CuteQProgressDialogCall18 cuteCall = reinterpret_cast<CuteQProgressDialogCall18>(taken[18]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPaintEngine *>(cuteGiven);
     }
     return QWidget::paintEngine();
   }
@@ -654,10 +659,10 @@ public:
   //  bool QWidget::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[19]) {
-      int handled = 0;
-      CuteQProgressDialogCall19 call = reinterpret_cast<CuteQProgressDialogCall19>(taken[19]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQProgressDialogCall19 cuteCall = reinterpret_cast<CuteQProgressDialogCall19>(taken[19]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::event(event);
   }
@@ -666,10 +671,10 @@ public:
   //  void QWidget::mousePressEvent(QMouseEvent *event)
   void mousePressEvent(QMouseEvent *event) override {
     if (taken[20]) {
-      int handled = 0;
-      CuteQProgressDialogCall20 call = reinterpret_cast<CuteQProgressDialogCall20>(taken[20]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProgressDialogCall20 cuteCall = reinterpret_cast<CuteQProgressDialogCall20>(taken[20]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::mousePressEvent(event);
   }
@@ -677,10 +682,10 @@ public:
   //  void QWidget::mouseReleaseEvent(QMouseEvent *event)
   void mouseReleaseEvent(QMouseEvent *event) override {
     if (taken[21]) {
-      int handled = 0;
-      CuteQProgressDialogCall21 call = reinterpret_cast<CuteQProgressDialogCall21>(taken[21]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProgressDialogCall21 cuteCall = reinterpret_cast<CuteQProgressDialogCall21>(taken[21]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::mouseReleaseEvent(event);
   }
@@ -688,10 +693,10 @@ public:
   //  void QWidget::mouseDoubleClickEvent(QMouseEvent *event)
   void mouseDoubleClickEvent(QMouseEvent *event) override {
     if (taken[22]) {
-      int handled = 0;
-      CuteQProgressDialogCall22 call = reinterpret_cast<CuteQProgressDialogCall22>(taken[22]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProgressDialogCall22 cuteCall = reinterpret_cast<CuteQProgressDialogCall22>(taken[22]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::mouseDoubleClickEvent(event);
   }
@@ -699,10 +704,10 @@ public:
   //  void QWidget::mouseMoveEvent(QMouseEvent *event)
   void mouseMoveEvent(QMouseEvent *event) override {
     if (taken[23]) {
-      int handled = 0;
-      CuteQProgressDialogCall23 call = reinterpret_cast<CuteQProgressDialogCall23>(taken[23]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProgressDialogCall23 cuteCall = reinterpret_cast<CuteQProgressDialogCall23>(taken[23]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::mouseMoveEvent(event);
   }
@@ -711,10 +716,10 @@ public:
   //  void QWidget::wheelEvent(QWheelEvent *event)
   void wheelEvent(QWheelEvent *event) override {
     if (taken[24]) {
-      int handled = 0;
-      CuteQProgressDialogCall24 call = reinterpret_cast<CuteQProgressDialogCall24>(taken[24]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProgressDialogCall24 cuteCall = reinterpret_cast<CuteQProgressDialogCall24>(taken[24]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::wheelEvent(event);
   }
@@ -723,10 +728,10 @@ public:
   //  void QWidget::keyReleaseEvent(QKeyEvent *event)
   void keyReleaseEvent(QKeyEvent *event) override {
     if (taken[25]) {
-      int handled = 0;
-      CuteQProgressDialogCall25 call = reinterpret_cast<CuteQProgressDialogCall25>(taken[25]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProgressDialogCall25 cuteCall = reinterpret_cast<CuteQProgressDialogCall25>(taken[25]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::keyReleaseEvent(event);
   }
@@ -734,10 +739,10 @@ public:
   //  void QWidget::focusInEvent(QFocusEvent *event)
   void focusInEvent(QFocusEvent *event) override {
     if (taken[26]) {
-      int handled = 0;
-      CuteQProgressDialogCall26 call = reinterpret_cast<CuteQProgressDialogCall26>(taken[26]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProgressDialogCall26 cuteCall = reinterpret_cast<CuteQProgressDialogCall26>(taken[26]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::focusInEvent(event);
   }
@@ -745,10 +750,10 @@ public:
   //  void QWidget::focusOutEvent(QFocusEvent *event)
   void focusOutEvent(QFocusEvent *event) override {
     if (taken[27]) {
-      int handled = 0;
-      CuteQProgressDialogCall27 call = reinterpret_cast<CuteQProgressDialogCall27>(taken[27]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProgressDialogCall27 cuteCall = reinterpret_cast<CuteQProgressDialogCall27>(taken[27]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::focusOutEvent(event);
   }
@@ -756,10 +761,10 @@ public:
   //  void QWidget::enterEvent(QEnterEvent *event)
   void enterEvent(QEnterEvent *event) override {
     if (taken[28]) {
-      int handled = 0;
-      CuteQProgressDialogCall28 call = reinterpret_cast<CuteQProgressDialogCall28>(taken[28]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProgressDialogCall28 cuteCall = reinterpret_cast<CuteQProgressDialogCall28>(taken[28]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::enterEvent(event);
   }
@@ -767,10 +772,10 @@ public:
   //  void QWidget::leaveEvent(QEvent *event)
   void leaveEvent(QEvent *event) override {
     if (taken[29]) {
-      int handled = 0;
-      CuteQProgressDialogCall29 call = reinterpret_cast<CuteQProgressDialogCall29>(taken[29]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProgressDialogCall29 cuteCall = reinterpret_cast<CuteQProgressDialogCall29>(taken[29]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::leaveEvent(event);
   }
@@ -778,10 +783,10 @@ public:
   //  void QWidget::paintEvent(QPaintEvent *event)
   void paintEvent(QPaintEvent *event) override {
     if (taken[30]) {
-      int handled = 0;
-      CuteQProgressDialogCall30 call = reinterpret_cast<CuteQProgressDialogCall30>(taken[30]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProgressDialogCall30 cuteCall = reinterpret_cast<CuteQProgressDialogCall30>(taken[30]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::paintEvent(event);
   }
@@ -789,10 +794,10 @@ public:
   //  void QWidget::moveEvent(QMoveEvent *event)
   void moveEvent(QMoveEvent *event) override {
     if (taken[31]) {
-      int handled = 0;
-      CuteQProgressDialogCall31 call = reinterpret_cast<CuteQProgressDialogCall31>(taken[31]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProgressDialogCall31 cuteCall = reinterpret_cast<CuteQProgressDialogCall31>(taken[31]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::moveEvent(event);
   }
@@ -801,10 +806,10 @@ public:
   //  void QWidget::tabletEvent(QTabletEvent *event)
   void tabletEvent(QTabletEvent *event) override {
     if (taken[32]) {
-      int handled = 0;
-      CuteQProgressDialogCall32 call = reinterpret_cast<CuteQProgressDialogCall32>(taken[32]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProgressDialogCall32 cuteCall = reinterpret_cast<CuteQProgressDialogCall32>(taken[32]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::tabletEvent(event);
   }
@@ -814,10 +819,10 @@ public:
   //  void QWidget::actionEvent(QActionEvent *event)
   void actionEvent(QActionEvent *event) override {
     if (taken[33]) {
-      int handled = 0;
-      CuteQProgressDialogCall33 call = reinterpret_cast<CuteQProgressDialogCall33>(taken[33]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProgressDialogCall33 cuteCall = reinterpret_cast<CuteQProgressDialogCall33>(taken[33]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::actionEvent(event);
   }
@@ -827,10 +832,10 @@ public:
   //  void QWidget::dragEnterEvent(QDragEnterEvent *event)
   void dragEnterEvent(QDragEnterEvent *event) override {
     if (taken[34]) {
-      int handled = 0;
-      CuteQProgressDialogCall34 call = reinterpret_cast<CuteQProgressDialogCall34>(taken[34]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProgressDialogCall34 cuteCall = reinterpret_cast<CuteQProgressDialogCall34>(taken[34]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::dragEnterEvent(event);
   }
@@ -840,10 +845,10 @@ public:
   //  void QWidget::dragMoveEvent(QDragMoveEvent *event)
   void dragMoveEvent(QDragMoveEvent *event) override {
     if (taken[35]) {
-      int handled = 0;
-      CuteQProgressDialogCall35 call = reinterpret_cast<CuteQProgressDialogCall35>(taken[35]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProgressDialogCall35 cuteCall = reinterpret_cast<CuteQProgressDialogCall35>(taken[35]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::dragMoveEvent(event);
   }
@@ -853,10 +858,10 @@ public:
   //  void QWidget::dragLeaveEvent(QDragLeaveEvent *event)
   void dragLeaveEvent(QDragLeaveEvent *event) override {
     if (taken[36]) {
-      int handled = 0;
-      CuteQProgressDialogCall36 call = reinterpret_cast<CuteQProgressDialogCall36>(taken[36]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProgressDialogCall36 cuteCall = reinterpret_cast<CuteQProgressDialogCall36>(taken[36]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::dragLeaveEvent(event);
   }
@@ -866,10 +871,10 @@ public:
   //  void QWidget::dropEvent(QDropEvent *event)
   void dropEvent(QDropEvent *event) override {
     if (taken[37]) {
-      int handled = 0;
-      CuteQProgressDialogCall37 call = reinterpret_cast<CuteQProgressDialogCall37>(taken[37]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProgressDialogCall37 cuteCall = reinterpret_cast<CuteQProgressDialogCall37>(taken[37]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::dropEvent(event);
   }
@@ -878,87 +883,102 @@ public:
   //  void QWidget::hideEvent(QHideEvent *event)
   void hideEvent(QHideEvent *event) override {
     if (taken[38]) {
-      int handled = 0;
-      CuteQProgressDialogCall38 call = reinterpret_cast<CuteQProgressDialogCall38>(taken[38]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQProgressDialogCall38 cuteCall = reinterpret_cast<CuteQProgressDialogCall38>(taken[38]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::hideEvent(event);
   }
 
+  //  bool QWidget::nativeEvent(const QByteArray &eventType, void *message,
+  //      qintptr *result)
+  bool nativeEvent(
+      const QByteArray &eventType,
+      void *message,
+      qintptr *result) override {
+    if (taken[39]) {
+      int cuteHandled = 0;
+      CuteQProgressDialogCall39 cuteCall = reinterpret_cast<CuteQProgressDialogCall39>(taken[39]);
+      bool cuteGiven = cuteCall(this, &eventType, message, result, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QWidget::nativeEvent(eventType, message, result);
+  }
+
   //  int QWidget::metric(PaintDeviceMetric a0) const
   int metric(QPaintDevice::PaintDeviceMetric a0) const override {
-    if (taken[39]) {
-      int handled = 0;
-      CuteQProgressDialogCall39 call = reinterpret_cast<CuteQProgressDialogCall39>(taken[39]);
-      int given = call(this, static_cast<int>(a0), &handled);
-      if (handled) return given;
+    if (taken[40]) {
+      int cuteHandled = 0;
+      CuteQProgressDialogCall40 cuteCall = reinterpret_cast<CuteQProgressDialogCall40>(taken[40]);
+      int cuteGiven = cuteCall(this, static_cast<int>(a0), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::metric(a0);
   }
 
   //  void QWidget::initPainter(QPainter *painter) const
   void initPainter(QPainter *painter) const override {
-    if (taken[40]) {
-      int handled = 0;
-      CuteQProgressDialogCall40 call = reinterpret_cast<CuteQProgressDialogCall40>(taken[40]);
-      call(this, painter, &handled);
-      if (handled) return;
+    if (taken[41]) {
+      int cuteHandled = 0;
+      CuteQProgressDialogCall41 cuteCall = reinterpret_cast<CuteQProgressDialogCall41>(taken[41]);
+      cuteCall(this, painter, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::initPainter(painter);
   }
 
   //  QPaintDevice *QWidget::redirected(QPoint *offset) const
   QPaintDevice *redirected(QPoint *offset) const override {
-    if (taken[41]) {
-      int handled = 0;
-      CuteQProgressDialogCall41 call = reinterpret_cast<CuteQProgressDialogCall41>(taken[41]);
-      void * given = call(this, offset, &handled);
-      if (handled) return static_cast<QPaintDevice *>(given);
+    if (taken[42]) {
+      int cuteHandled = 0;
+      CuteQProgressDialogCall42 cuteCall = reinterpret_cast<CuteQProgressDialogCall42>(taken[42]);
+      void * cuteGiven = cuteCall(this, offset, &cuteHandled);
+      if (cuteHandled) return static_cast<QPaintDevice *>(cuteGiven);
     }
     return QWidget::redirected(offset);
   }
 
   //  QPainter *QWidget::sharedPainter() const
   QPainter *sharedPainter() const override {
-    if (taken[42]) {
-      int handled = 0;
-      CuteQProgressDialogCall42 call = reinterpret_cast<CuteQProgressDialogCall42>(taken[42]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPainter *>(given);
+    if (taken[43]) {
+      int cuteHandled = 0;
+      CuteQProgressDialogCall43 cuteCall = reinterpret_cast<CuteQProgressDialogCall43>(taken[43]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPainter *>(cuteGiven);
     }
     return QWidget::sharedPainter();
   }
 
   //  void QWidget::inputMethodEvent(QInputMethodEvent *a0)
   void inputMethodEvent(QInputMethodEvent *a0) override {
-    if (taken[43]) {
-      int handled = 0;
-      CuteQProgressDialogCall43 call = reinterpret_cast<CuteQProgressDialogCall43>(taken[43]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[44]) {
+      int cuteHandled = 0;
+      CuteQProgressDialogCall44 cuteCall = reinterpret_cast<CuteQProgressDialogCall44>(taken[44]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidget::inputMethodEvent(a0);
   }
 
   //  QVariant QWidget::inputMethodQuery(Qt::InputMethodQuery a0) const
   QVariant inputMethodQuery(Qt::InputMethodQuery a0) const override {
-    if (taken[44]) {
-      int handled = 0;
-      CuteQProgressDialogCall44 call = reinterpret_cast<CuteQProgressDialogCall44>(taken[44]);
-      const QVariant * given = call(this, static_cast<int>(a0), &handled);
-      if (handled && given) return *given;
+    if (taken[45]) {
+      int cuteHandled = 0;
+      CuteQProgressDialogCall45 cuteCall = reinterpret_cast<CuteQProgressDialogCall45>(taken[45]);
+      const QVariant * cuteGiven = cuteCall(this, static_cast<int>(a0), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QWidget::inputMethodQuery(a0);
   }
 
   //  bool QWidget::focusNextPrevChild(bool next)
   bool focusNextPrevChild(bool next) override {
-    if (taken[45]) {
-      int handled = 0;
-      CuteQProgressDialogCall45 call = reinterpret_cast<CuteQProgressDialogCall45>(taken[45]);
-      bool given = call(this, next, &handled);
-      if (handled) return given;
+    if (taken[46]) {
+      int cuteHandled = 0;
+      CuteQProgressDialogCall46 cuteCall = reinterpret_cast<CuteQProgressDialogCall46>(taken[46]);
+      bool cuteGiven = cuteCall(this, next, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidget::focusNextPrevChild(next);
   }
@@ -966,11 +986,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[46]) {
-      int handled = 0;
-      CuteQProgressDialogCall46 call = reinterpret_cast<CuteQProgressDialogCall46>(taken[46]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[47]) {
+      int cuteHandled = 0;
+      CuteQProgressDialogCall47 cuteCall = reinterpret_cast<CuteQProgressDialogCall47>(taken[47]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -979,11 +999,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[47]) {
-      int handled = 0;
-      CuteQProgressDialogCall47 call = reinterpret_cast<CuteQProgressDialogCall47>(taken[47]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[48]) {
+      int cuteHandled = 0;
+      CuteQProgressDialogCall48 cuteCall = reinterpret_cast<CuteQProgressDialogCall48>(taken[48]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -992,11 +1012,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[48]) {
-      int handled = 0;
-      CuteQProgressDialogCall48 call = reinterpret_cast<CuteQProgressDialogCall48>(taken[48]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[49]) {
+      int cuteHandled = 0;
+      CuteQProgressDialogCall49 cuteCall = reinterpret_cast<CuteQProgressDialogCall49>(taken[49]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -1005,11 +1025,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[49]) {
-      int handled = 0;
-      CuteQProgressDialogCall49 call = reinterpret_cast<CuteQProgressDialogCall49>(taken[49]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[50]) {
+      int cuteHandled = 0;
+      CuteQProgressDialogCall50 cuteCall = reinterpret_cast<CuteQProgressDialogCall50>(taken[50]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -1018,11 +1038,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[50]) {
-      int handled = 0;
-      CuteQProgressDialogCall50 call = reinterpret_cast<CuteQProgressDialogCall50>(taken[50]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[51]) {
+      int cuteHandled = 0;
+      CuteQProgressDialogCall51 cuteCall = reinterpret_cast<CuteQProgressDialogCall51>(taken[51]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }

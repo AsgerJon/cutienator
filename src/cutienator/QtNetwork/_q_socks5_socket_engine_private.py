@@ -45,13 +45,14 @@ class QSocks5SocketEnginePrivate(QAbstractSocketEnginePrivate):
   Every function of Qt's QSocks5SocketEnginePrivate that has a ritual and
   that Python can call so far, 1 name in all: 'q_func'. It can be made from
   Python, in 1 way; see '__init__'. The data members of Qt's
-  QSocks5SocketEnginePrivate that Python can read are attributes, 14 in all:
+  QSocks5SocketEnginePrivate that Python can read are attributes, 18 in all:
   'socks5State', 'mode', 'proxyInfo', 'readNotificationEnabled',
   'writeNotificationEnabled', 'exceptNotificationEnabled',
-  'socketDescriptor', 'peerName', 'receivedHeaderFragment',
-  'readNotificationActivated', 'writeNotificationActivated',
-  'readNotificationPending', 'writeNotificationPending',
-  'connectionNotificationPending'; see the section 'NAMESPACE'.
+  'socketDescriptor', 'data', 'connectData', 'udpData', 'bindData',
+  'peerName', 'receivedHeaderFragment', 'readNotificationActivated',
+  'writeNotificationActivated', 'readNotificationPending',
+  'writeNotificationPending', 'connectionNotificationPending'; see the
+  section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,26 +62,26 @@ class QSocks5SocketEnginePrivate(QAbstractSocketEnginePrivate):
     *QSocks5SocketEnginePrivate::q_func()' takes.
   - Qt's 'QSocks5SocketEnginePrivate::~QSocks5SocketEnginePrivate()': the
     destructor: Python never removes a C++ QSocks5SocketEnginePrivate.
-  - Qt's 'reads the data member QSocks5Data *
-    QSocks5SocketEnginePrivate::data': gives 'QSocks5Data', which has no cute
-    class yet.
-  - Qt's 'reads the data member QSocks5ConnectData *
-    QSocks5SocketEnginePrivate::connectData': gives 'QSocks5ConnectData',
-    which has no cute class yet.
-  - Qt's 'reads the data member QSocks5UdpAssociateData *
-    QSocks5SocketEnginePrivate::udpData': gives 'QSocks5UdpAssociateData',
-    which has no cute class yet.
-  - Qt's 'reads the data member QSocks5BindData *
-    QSocks5SocketEnginePrivate::bindData': gives 'QSocks5BindData', which has
-    no cute class yet.
+  - Qt's 'writes the data member QSocks5Data *
+    QSocks5SocketEnginePrivate::data': a data member of a type Python has no
+    way to hand over yet.
+  - Qt's 'writes the data member QSocks5ConnectData *
+    QSocks5SocketEnginePrivate::connectData': a data member of a type Python
+    has no way to hand over yet.
+  - Qt's 'writes the data member QSocks5UdpAssociateData *
+    QSocks5SocketEnginePrivate::udpData': a data member of a type Python has
+    no way to hand over yet.
+  - Qt's 'writes the data member QSocks5BindData *
+    QSocks5SocketEnginePrivate::bindData': a data member of a type Python has
+    no way to hand over yet.
 
   What has no ritual
   ------------------
 
-  23 of the 27 functions Qt declares: 21 Qt's library has no name for it, and
-  its code in Qt's source does not compile apart from its file; 1 cannot be
-  called and cannot be called through the meta-object and cannot be copied; 1
-  leans on 'QSocks5SocketEngine.
+  23 of the 27 functions Qt declares: 18 Qt's library has no name for it, and
+  its code in Qt's source does not compile apart from its file; 3 leans on
+  'QSocks5SocketEngine; 1 cannot be called and cannot be called through the
+  meta-object and cannot be copied; 1 leans on 'QSocks5SocketEnginePrivate.
 
   What to expect
   --------------
@@ -171,6 +172,11 @@ class QSocks5SocketEnginePrivate(QAbstractSocketEnginePrivate):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSocks5SocketEnginePrivate'
 
+  #  A C++ QSocks5SocketEnginePrivate Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QSocks5SocketEnginePrivate'
+
   #  Fallback Variables
 
   #  Private Variables
@@ -188,6 +194,10 @@ class QSocks5SocketEnginePrivate(QAbstractSocketEnginePrivate):
   writeNotificationEnabled = Field()
   exceptNotificationEnabled = Field()
   socketDescriptor = Field()
+  data = Field()
+  connectData = Field()
+  udpData = Field()
+  bindData = Field()
   peerName = Field()
   receivedHeaderFragment = Field()
   readNotificationActivated = Field()
@@ -287,6 +297,50 @@ class QSocks5SocketEnginePrivate(QAbstractSocketEnginePrivate):
     #      QSocks5SocketEnginePrivate::socketDescriptor
     return self.uglySide.call(
         'ritual_get_26QSocks5SocketEnginePrivate16socketDescriptor',
+    )
+
+  @data.GET
+  def _getData(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QSocks5Data * QSocks5SocketEnginePrivate::data'.
+    """
+    #  reads the data member QSocks5Data * QSocks5SocketEnginePrivate::data
+    return self.uglySide.call('ritual_get_26QSocks5SocketEnginePrivate4data')
+
+  @connectData.GET
+  def _getConnectData(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QSocks5ConnectData *
+    QSocks5SocketEnginePrivate::connectData'.
+    """
+    #  reads the data member QSocks5ConnectData *
+    #      QSocks5SocketEnginePrivate::connectData
+    return self.uglySide.call(
+        'ritual_get_26QSocks5SocketEnginePrivate11connectData',
+    )
+
+  @udpData.GET
+  def _getUdpData(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QSocks5UdpAssociateData *
+    QSocks5SocketEnginePrivate::udpData'.
+    """
+    #  reads the data member QSocks5UdpAssociateData *
+    #      QSocks5SocketEnginePrivate::udpData
+    return self.uglySide.call(
+        'ritual_get_26QSocks5SocketEnginePrivate7udpData',
+    )
+
+  @bindData.GET
+  def _getBindData(self) -> Optional[int]:
+    """
+    Reads Qt's data member 'QSocks5BindData *
+    QSocks5SocketEnginePrivate::bindData'.
+    """
+    #  reads the data member QSocks5BindData *
+    #      QSocks5SocketEnginePrivate::bindData
+    return self.uglySide.call(
+        'ritual_get_26QSocks5SocketEnginePrivate8bindData',
     )
 
   @peerName.GET
@@ -629,7 +683,8 @@ class QSocks5SocketEnginePrivate(QAbstractSocketEnginePrivate):
     """
     #  QSocks5SocketEnginePrivate::QSocks5SocketEnginePrivate()
     self._noteCreation(QSocks5SocketEnginePrivate, lambda: Rituals.callFrom(
-        'QtNetwork', 'ritual_ZN26QSocks5SocketEnginePrivateC1Ev'))
+        'QtNetwork', 'ritual_ZN26QSocks5SocketEnginePrivateC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -741,15 +796,15 @@ class QSocks5SocketEnginePrivate(QAbstractSocketEnginePrivate):
     Qt's 'void
     QSocks5SocketEnginePrivate::_q_controlSocketReadNotification()': Qt's
     library has no name for it, and its code in Qt's source does not compile
-    apart from its file: member access into incomplete type 'QSocks5Data'.
+    apart from its file: use of undeclared identifier 'QSOCKS5_D_DEBUG'.
     """
     raise NotImplementedError(
         "'QSocks5SocketEnginePrivate._q_controlSocketReadNotification' has "
         "no cute function yet. Qt's 'void "
         "QSocks5SocketEnginePrivate::_q_controlSocketReadNotification()': "
         "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: member access into incomplete "
-        "type 'QSocks5Data'.")
+        "not compile apart from its file: use of undeclared identifier "
+        "'QSOCKS5_D_DEBUG'.")
 
   @staticmethod
   def _q_controlSocketStateChanged(*__, **_) -> Never:
@@ -883,7 +938,7 @@ class QSocks5SocketEnginePrivate(QAbstractSocketEnginePrivate):
     Qt's 'void QSocks5SocketEnginePrivate::initialize(Socks5Mode
     socks5Mode)': Qt's library has no name for it, and its code in Qt's
     source does not compile apart from its file: incompatible pointer types
-    assigning to 'QSocks5Data *' from 'QSocks5ConnectData *'.
+    assigning to 'QSocks5Data *' from 'QSocks5UdpAssociateData *'.
     """
     raise NotImplementedError(
         "'QSocks5SocketEnginePrivate.initialize' has no cute function yet. "
@@ -891,38 +946,38 @@ class QSocks5SocketEnginePrivate(QAbstractSocketEnginePrivate):
         "socks5Mode)': Qt's library has no name for it, and its code in "
         "Qt's source does not compile apart from its file: incompatible "
         "pointer types assigning to 'QSocks5Data *' from "
-        "'QSocks5ConnectData *'.")
+        "'QSocks5UdpAssociateData *'.")
 
   @staticmethod
   def parseAuthenticatingReply(*__, **_) -> Never:
     """
-    Qt's 'void QSocks5SocketEnginePrivate::parseAuthenticatingReply()': Qt's
-    library has no name for it, and its code in Qt's source does not compile
-    apart from its file: member access into incomplete type 'QSocks5Data'.
+    Qt's 'void QSocks5SocketEnginePrivate::parseAuthenticatingReply()': leans
+    on 'QSocks5SocketEnginePrivate::reauthenticate()', which Qt's source does
+    not mark for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QSocks5SocketEnginePrivate.parseAuthenticatingReply' has no cute "
         "function yet. Qt's 'void "
-        "QSocks5SocketEnginePrivate::parseAuthenticatingReply()': Qt's "
-        "library has no name for it, and its code in Qt's source does not "
-        "compile apart from its file: member access into incomplete type "
-        "'QSocks5Data'.")
+        "QSocks5SocketEnginePrivate::parseAuthenticatingReply()': leans on "
+        "'QSocks5SocketEnginePrivate::reauthenticate()', which Qt's source "
+        "does not mark for use from outside Qt and has no code for that "
+        "could be taken.")
 
   @staticmethod
   def parseAuthenticationMethodReply(*__, **_) -> Never:
     """
     Qt's 'void QSocks5SocketEnginePrivate::parseAuthenticationMethodReply()':
     Qt's library has no name for it, and its code in Qt's source does not
-    compile apart from its file: member access into incomplete type
-    'QSocks5Data'.
+    compile apart from its file: use of undeclared identifier
+    'QSOCKS5_D_DEBUG'.
     """
     raise NotImplementedError(
         "'QSocks5SocketEnginePrivate.parseAuthenticationMethodReply' has no "
         "cute function yet. Qt's 'void "
         "QSocks5SocketEnginePrivate::parseAuthenticationMethodReply()': "
         "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: member access into incomplete "
-        "type 'QSocks5Data'.")
+        "not compile apart from its file: use of undeclared identifier "
+        "'QSOCKS5_D_DEBUG'.")
 
   @staticmethod
   def parseNewConnection(*__, **_) -> Never:
@@ -966,14 +1021,14 @@ class QSocks5SocketEnginePrivate(QAbstractSocketEnginePrivate):
     """
     Qt's 'void QSocks5SocketEnginePrivate::reauthenticate()': Qt's library
     has no name for it, and its code in Qt's source does not compile apart
-    from its file: member access into incomplete type 'QSocks5Data'.
+    from its file: use of undeclared identifier 'QSOCKS5_DEBUG'.
     """
     raise NotImplementedError(
         "'QSocks5SocketEnginePrivate.reauthenticate' has no cute function "
         "yet. Qt's 'void QSocks5SocketEnginePrivate::reauthenticate()': "
         "Qt's library has no name for it, and its code in Qt's source does "
-        "not compile apart from its file: member access into incomplete "
-        "type 'QSocks5Data'.")
+        "not compile apart from its file: use of undeclared identifier "
+        "'QSOCKS5_DEBUG'.")
 
   @staticmethod
   def sendRequestMethod(*__, **_) -> Never:
@@ -993,9 +1048,9 @@ class QSocks5SocketEnginePrivate(QAbstractSocketEnginePrivate):
   def setErrorState(*__, **_) -> Never:
     """
     - Qt's 'void QSocks5SocketEnginePrivate::setErrorState(Socks5State state,
-      const QString &extraMessage)': Qt's library has no name for it, and its
-      code in Qt's source does not compile apart from its file: member access
-      into incomplete type 'QSocks5Data'.
+      const QString &extraMessage)': leans on
+      'QSocks5SocketEngine::staticMetaObject', which Qt's source does not
+      mark for use from outside Qt and has no code for that could be taken.
     - Qt's 'void QSocks5SocketEnginePrivate::setErrorState(Socks5State state,
       Socks5Error socks5error)': leans on
       'QSocks5SocketEngine::staticMetaObject', which Qt's source does not
@@ -1005,9 +1060,10 @@ class QSocks5SocketEnginePrivate(QAbstractSocketEnginePrivate):
         "'QSocks5SocketEnginePrivate.setErrorState' has no cute function "
         "yet. Qt's 'void "
         "QSocks5SocketEnginePrivate::setErrorState(Socks5State state, const "
-        "QString &extraMessage)': Qt's library has no name for it, and its "
-        "code in Qt's source does not compile apart from its file: member "
-        "access into incomplete type 'QSocks5Data'. Qt's 'void "
+        "QString &extraMessage)': leans on "
+        "'QSocks5SocketEngine::staticMetaObject', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken. Qt's 'void "
         "QSocks5SocketEnginePrivate::setErrorState(Socks5State state, "
         "Socks5Error socks5error)': leans on "
         "'QSocks5SocketEngine::staticMetaObject', which Qt's source does "
@@ -1018,14 +1074,15 @@ class QSocks5SocketEnginePrivate(QAbstractSocketEnginePrivate):
   def waitForConnected(*__, **_) -> Never:
     """
     Qt's 'bool QSocks5SocketEnginePrivate::waitForConnected(QDeadlineTimer
-    deadline, bool *timedOut)': Qt's library has no name for it, and its code
-    in Qt's source does not compile apart from its file: member access into
-    incomplete type 'QSocks5Data'.
+    deadline, bool *timedOut)': leans on
+    'QSocks5SocketEngine::staticMetaObject', which Qt's source does not mark
+    for use from outside Qt and has no code for that could be taken.
     """
     raise NotImplementedError(
         "'QSocks5SocketEnginePrivate.waitForConnected' has no cute function "
         "yet. Qt's 'bool "
         "QSocks5SocketEnginePrivate::waitForConnected(QDeadlineTimer "
-        "deadline, bool *timedOut)': Qt's library has no name for it, and "
-        "its code in Qt's source does not compile apart from its file: "
-        "member access into incomplete type 'QSocks5Data'.")
+        "deadline, bool *timedOut)': leans on "
+        "'QSocks5SocketEngine::staticMetaObject', which Qt's source does "
+        "not mark for use from outside Qt and has no code for that could be "
+        "taken.")

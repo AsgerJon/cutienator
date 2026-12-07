@@ -41,6 +41,7 @@
       "nothing", "address", "unsigned int"
     ],
     "ritual_drop_QSizePolicy_Bits__QSizePolicy_Bits": ["nothing", "address"],
-    "ritual_ZN11QSizePolicy4BitsD1Ev": ["nothing", "address"]
+    "ritual_ZN11QSizePolicy4BitsD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QSizePolicy_Bits": ["address"]
   }
 }

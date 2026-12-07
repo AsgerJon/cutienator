@@ -50,6 +50,7 @@
     "ritual_get_12QTextItemInt10fontEngine": ["address", "address"],
     "ritual_set_12QTextItemInt10fontEngine": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QTextItemInt": ["address"]
   }
 }

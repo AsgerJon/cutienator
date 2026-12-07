@@ -30,10 +30,9 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
   from ..QtCore import QByteArray, QDate, QDateTime, QMetaObject, QPointF
-  from ..QtCore import QRectF, QSizeF, QTime, QUrl, QVariant
+  from ..QtCore import QBindable, QRectF, QSizeF, QTime, QUrl, QVariant
   from . import QJSEngine, QJSManagedValue, QJSValue, QQmlApplication
   from . import QQmlEngine, QQmlPlatform, QQmlV4Function
-  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -241,7 +240,8 @@ class QtObject(QObject):
       """
       #  QtObject::Contexts::Contexts()
       self._noteCreation(QtObject.Contexts, lambda: Rituals.callFrom(
-          'QtQml', 'ritual_ZN8QtObject8ContextsC1Ev'))
+          'QtQml', 'ritual_ZN8QtObject8ContextsC1Ev',
+      ))
 
     @overload(THIS)
     def __init__(self, other: QtObject.Contexts) -> None:
@@ -261,7 +261,8 @@ class QtObject(QObject):
       #  QtObject::Contexts::Contexts(const QtObject::Contexts &other)
       self._noteCreation(QtObject.Contexts, lambda: Rituals.callFrom(
           'QtQml', 'ritual_ZN8QtObject8ContextsC1ERKS0_',
-          self._valueOf(other)))
+          self._valueOf(other),
+      ))
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -325,8 +326,9 @@ class QtObject(QObject):
     """
     #  QString QtObject::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtQml', 'ritual_ZN8QtObject2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtQml', 'ritual_ZN8QtObject2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def qmlExtendedNamespace() -> Optional[QMetaObject]:
@@ -344,7 +346,8 @@ class QtObject(QObject):
     """
     #  const QMetaObject *QtObject::qmlExtendedNamespace()
     address = Rituals.callFrom(
-        'QtQml', 'ritual_ZN8QtObject20qmlExtendedNamespaceEv')
+        'QtQml', 'ritual_ZN8QtObject20qmlExtendedNamespaceEv',
+    )
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
@@ -384,7 +387,8 @@ class QtObject(QObject):
     #  QtObject *QtObject::create(QQmlEngine *a0, QJSEngine *jsEngine)
     address = Rituals.callFrom(
         'QtQml', 'ritual_ZN8QtObject6createEP10QQmlEngineP9QJSEngine',
-        CuteMixin._addressOf(a0), CuteMixin._addressOf(jsEngine))
+        CuteMixin._addressOf(a0), CuteMixin._addressOf(jsEngine),
+    )
     return QtObject._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2880,7 +2884,8 @@ class QtObject(QObject):
     #  QtObject::QtObject(QV4::ExecutionEngine *engine)
     self._noteCreation(QtObject, lambda: Rituals.callFrom(
         'QtQml', 'ritual_ZN8QtObjectC1EPN3QV415ExecutionEngineE',
-        self._addressOf(engine)))
+        self._addressOf(engine),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -66,6 +66,7 @@
     ],
     "ritual_set_13Qt3DAnimation9QKeyFrame19m_interpolationType": [
       "nothing", "address", "unsigned char"
-    ]
+    ],
+    "ritual_meta_type_Qt3DAnimation_QKeyFrame": ["address"]
   }
 }

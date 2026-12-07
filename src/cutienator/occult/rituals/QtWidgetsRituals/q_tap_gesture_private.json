@@ -11,6 +11,8 @@
     "ritual_get_18QTapGesturePrivate8position": ["address", "address"],
     "ritual_set_18QTapGesturePrivate8position": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QTapGesturePrivate": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QTapGesturePrivate": ["address"]
   }
 }

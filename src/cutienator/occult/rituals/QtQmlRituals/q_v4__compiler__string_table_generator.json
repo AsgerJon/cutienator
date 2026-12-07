@@ -68,6 +68,7 @@
     ],
     "ritual_set_3QV48Compiler20StringTableGenerator6frozen": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QV4_Compiler_StringTableGenerator": ["address"]
   }
 }

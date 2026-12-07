@@ -15,6 +15,7 @@
     "ritual_get_21QTransformImageVertex1u": ["double", "address"],
     "ritual_set_21QTransformImageVertex1u": ["nothing", "address", "double"],
     "ritual_get_21QTransformImageVertex1v": ["double", "address"],
-    "ritual_set_21QTransformImageVertex1v": ["nothing", "address", "double"]
+    "ritual_set_21QTransformImageVertex1v": ["nothing", "address", "double"],
+    "ritual_meta_type_QTransformImageVertex": ["address"]
   }
 }

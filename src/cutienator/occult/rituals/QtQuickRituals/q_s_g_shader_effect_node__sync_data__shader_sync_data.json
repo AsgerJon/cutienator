@@ -31,6 +31,9 @@
     ],
     "ritual_set_19QSGShaderEffectNode8SyncData14ShaderSyncData13dirtyTextures": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QSGShaderEffectNode_SyncData_ShaderSyncData": [
+      "address"
     ]
   }
 }

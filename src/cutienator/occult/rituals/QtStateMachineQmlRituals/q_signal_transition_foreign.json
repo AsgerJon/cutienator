@@ -13,6 +13,8 @@
     ],
     "ritual_ZN24QSignalTransitionForeignD1Ev": ["nothing", "address"],
     "ritual_ZN24QSignalTransitionForeignC1Ev": ["address"],
-    "ritual_ZN24QSignalTransitionForeignC1ERKS_": ["address", "address"]
+    "ritual_ZN24QSignalTransitionForeignC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QSignalTransitionForeign": ["address"],
+    "ritual_method_list_QSignalTransitionForeign": ["address"]
   }
 }

@@ -50,6 +50,7 @@
     "ritual_ZN15QRadialGradient14setFocalRadiusEd": [
       "nothing", "address", "double"
     ],
-    "ritual_ZN15QRadialGradientC1ERKS_": ["address", "address"]
+    "ritual_ZN15QRadialGradientC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QRadialGradient": ["address"]
   }
 }

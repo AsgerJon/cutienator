@@ -103,3 +103,30 @@ void ritual_ZN19QQmlJSImportVisitor16RequiredPropertyD1Ev(
     QQmlJSImportVisitor::RequiredProperty *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QQmlJSImportVisitor::RequiredProperty, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlJSImportVisitor_RequiredProperty() {
+  return new QMetaType(QMetaType::fromType<QQmlJSImportVisitor::RequiredProperty>());
+}
+
+//  the QMetaType of QList<QQmlJSImportVisitor::RequiredProperty>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QQmlJSImportVisitor__RequiredProperty() {
+  return new QMetaType(QMetaType::fromType<QList<QQmlJSImportVisitor::RequiredProperty>>());
+}
+
+//  the QMetaSequence of QList<QQmlJSImportVisitor::RequiredProperty>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QQmlJSImportVisitor__RequiredProperty() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QQmlJSImportVisitor::RequiredProperty>>());
+}

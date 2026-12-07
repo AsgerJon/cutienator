@@ -109,3 +109,19 @@ void ritual_set_9QColormap1d(QColormap *self, QColormapPrivate *value) {
 }
 
 #endif  // QT_REMOVAL_QT7_DEPRECATED_SINCE(6, 11)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_REMOVAL_QT7_DEPRECATED_SINCE(6, 11)
+
+//  the QMetaType of QColormap, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QColormap() {
+  return new QMetaType(QMetaType::fromType<QColormap>());
+}
+
+#endif  // QT_REMOVAL_QT7_DEPRECATED_SINCE(6, 11)

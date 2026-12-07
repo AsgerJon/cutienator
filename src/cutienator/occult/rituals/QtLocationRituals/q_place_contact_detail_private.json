@@ -18,6 +18,7 @@
     "ritual_get_26QPlaceContactDetailPrivate5value": ["text", "address"],
     "ritual_set_26QPlaceContactDetailPrivate5value": [
       "nothing", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_QPlaceContactDetailPrivate": ["address"]
   }
 }

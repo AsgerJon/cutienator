@@ -23,6 +23,9 @@
     ],
     "ritual_set_23QtROIoDeviceBasePrivate15m_remoteObjects": [
       "nothing", "address", "address"
+    ],
+    "ritual_take_QtROIoDeviceBasePrivate": [
+      "bool", "address", "chars", "address"
     ]
   }
 }

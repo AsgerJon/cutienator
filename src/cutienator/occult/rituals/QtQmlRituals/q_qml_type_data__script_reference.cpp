@@ -109,3 +109,30 @@ void ritual_list_drop_QQmlTypeData__ScriptReference(
     QList<QQmlTypeData::ScriptReference> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QQmlTypeData::ScriptReference, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlTypeData_ScriptReference() {
+  return new QMetaType(QMetaType::fromType<QQmlTypeData::ScriptReference>());
+}
+
+//  the QMetaType of QList<QQmlTypeData::ScriptReference>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QQmlTypeData__ScriptReference() {
+  return new QMetaType(QMetaType::fromType<QList<QQmlTypeData::ScriptReference>>());
+}
+
+//  the QMetaSequence of QList<QQmlTypeData::ScriptReference>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QQmlTypeData__ScriptReference() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QQmlTypeData::ScriptReference>>());
+}

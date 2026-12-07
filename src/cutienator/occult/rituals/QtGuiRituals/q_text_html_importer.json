@@ -74,6 +74,7 @@
     "ritual_get_17QTextHtmlImporter6tables": ["address", "address"],
     "ritual_set_17QTextHtmlImporter6tables": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QTextHtmlImporter": ["address"]
   }
 }

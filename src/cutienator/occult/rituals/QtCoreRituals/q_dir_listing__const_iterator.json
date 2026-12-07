@@ -61,6 +61,7 @@
     ],
     "ritual_set_11QDirListing14const_iterator8dirEntry": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QDirListing_const_iterator": ["address"]
   }
 }

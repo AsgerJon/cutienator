@@ -118,6 +118,14 @@
     ],
     "ritual_map_drop_QHash_QObject_ptr_QSGTexture_ptr": [
       "nothing", "address"
+    ],
+    "ritual_list_meta_type_QSGTexture_ptr": ["address"],
+    "ritual_list_meta_sequence_QSGTexture_ptr": ["address"],
+    "ritual_qset_meta_type_QSGTexture_ptr": ["address"],
+    "ritual_qset_meta_sequence_QSGTexture_ptr": ["address"],
+    "ritual_map_meta_type_QHash_QObject_ptr_QSGTexture_ptr": ["address"],
+    "ritual_map_meta_association_QHash_QObject_ptr_QSGTexture_ptr": [
+      "address"
     ]
   }
 }

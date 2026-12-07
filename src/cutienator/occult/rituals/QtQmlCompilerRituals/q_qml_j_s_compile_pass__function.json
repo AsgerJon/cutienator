@@ -71,6 +71,7 @@
     ],
     "ritual_set_17QQmlJSCompilePass8Function12isFullyTyped": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QQmlJSCompilePass_Function": ["address"]
   }
 }

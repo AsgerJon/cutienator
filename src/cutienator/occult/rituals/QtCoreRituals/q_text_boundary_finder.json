@@ -63,6 +63,7 @@
     "ritual_get_19QTextBoundaryFinder10attributes": ["address", "address"],
     "ritual_set_19QTextBoundaryFinder10attributes": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QTextBoundaryFinder": ["address"]
   }
 }

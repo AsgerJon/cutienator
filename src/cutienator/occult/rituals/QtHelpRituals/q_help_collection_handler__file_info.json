@@ -27,6 +27,7 @@
     ],
     "ritual_set_22QHelpCollectionHandler8FileInfo13namespaceName": [
       "nothing", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_QHelpCollectionHandler_FileInfo": ["address"]
   }
 }

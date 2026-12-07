@@ -13,6 +13,7 @@
     "ritual_get_14QQuickPathData8endPoint": ["address", "address"],
     "ritual_set_14QQuickPathData8endPoint": ["nothing", "address", "address"],
     "ritual_get_14QQuickPathData6curves": ["address", "address"],
-    "ritual_set_14QQuickPathData6curves": ["nothing", "address", "address"]
+    "ritual_set_14QQuickPathData6curves": ["nothing", "address", "address"],
+    "ritual_meta_type_QQuickPathData": ["address"]
   }
 }

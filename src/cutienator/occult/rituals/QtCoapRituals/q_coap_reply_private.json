@@ -65,6 +65,7 @@
     "ritual_get_17QCoapReplyPrivate9isAborted": ["bool", "address"],
     "ritual_set_17QCoapReplyPrivate9isAborted": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QCoapReplyPrivate": ["address"]
   }
 }

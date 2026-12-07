@@ -77,6 +77,7 @@
     ],
     "ritual_set_10Qt3DRender6Render14RenderSettings14m_capabilities": [
       "nothing", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_Render_RenderSettings": ["address"]
   }
 }

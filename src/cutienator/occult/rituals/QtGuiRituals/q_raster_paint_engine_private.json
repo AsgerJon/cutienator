@@ -119,6 +119,7 @@
     ],
     "ritual_ZNK25QRasterPaintEnginePrivate19canUseImageBlittingEN8QPainter15CompositionModeERK6QImageRK7QPointFRK6QRectF": [
       "bool", "address", "int", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QRasterPaintEnginePrivate": ["address"]
   }
 }

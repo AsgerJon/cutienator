@@ -47,6 +47,7 @@
     ],
     "ritual_set_27QModbusDeviceIdentification17m_conformityLevel": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QModbusDeviceIdentification": ["address"]
   }
 }

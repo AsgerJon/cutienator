@@ -55,6 +55,7 @@
     "ritual_get_29QQuickShapeSoftwareRenderNode4m_sp": ["address", "address"],
     "ritual_set_29QQuickShapeSoftwareRenderNode4m_sp": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickShapeSoftwareRenderNode": ["address"]
   }
 }

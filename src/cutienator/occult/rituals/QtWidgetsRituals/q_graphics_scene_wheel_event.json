@@ -63,6 +63,7 @@
     "ritual_ZNK24QGraphicsSceneWheelEvent6d_funcEv": ["address", "address"],
     "ritual_take_QGraphicsSceneWheelEvent": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_meta_type_QGraphicsSceneWheelEvent": ["address"]
   }
 }

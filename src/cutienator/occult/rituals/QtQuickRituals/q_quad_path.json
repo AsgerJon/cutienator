@@ -102,6 +102,7 @@
     "ritual_get_9QQuadPath13m_windingFill": ["bool", "address"],
     "ritual_set_9QQuadPath13m_windingFill": ["nothing", "address", "bool"],
     "ritual_get_9QQuadPath7m_hints": ["int", "address"],
-    "ritual_set_9QQuadPath7m_hints": ["nothing", "address", "int"]
+    "ritual_set_9QQuadPath7m_hints": ["nothing", "address", "int"],
+    "ritual_meta_type_QQuadPath": ["address"]
   }
 }

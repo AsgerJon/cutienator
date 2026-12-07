@@ -5,6 +5,9 @@
     "made here are lost."
   ],
   "sigils": {
-    "ritual_ZN26QDtlsClientVerifierPrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN26QDtlsClientVerifierPrivateD1Ev": ["nothing", "address"],
+    "ritual_take_QDtlsClientVerifierPrivate": [
+      "bool", "address", "chars", "address"
+    ]
   }
 }

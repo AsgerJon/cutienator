@@ -91,3 +91,16 @@ Qt3DRender::Render::StencilOp *ritual_ZN10Qt3DRender6Render9StencilOpC1ERKS1_(
     const Qt3DRender::Render::StencilOp *other) {
   return new CuteQt3DRender_Render_StencilOp(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of Qt3DRender::Render::StencilOp, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_Qt3DRender_Render_StencilOp() {
+  return new QMetaType(QMetaType::fromType<Qt3DRender::Render::StencilOp>());
+}

@@ -48,9 +48,11 @@ class UnsupportedMeta(type):
     which lets only that error pass.
   - The message is the docstring. Under 'python -OO', which drops
     docstrings, it names the class alone.
-  - A stand-in with a '__qt_class__' of its own is noted as the class of
-    that name, as a cute class is: a 'WAIT' for it holds the stand-in,
-    and what takes or gives one raises when it is used.
+  - A stand-in is no cute class: 'MetaCute' does not make it, so a
+    'WAIT' for its class of Qt waits on, and 'MetaCute.getWaiting' names
+    it. Nothing is lost by that: no object of a stand-in is ever made,
+    so no call can hand one over, and a cute function that gives one
+    brings in the stand-in itself, which raises when it is used.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -65,19 +67,6 @@ class UnsupportedMeta(type):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def __init__(cls, name: str, bases: tuple, space: dict, **kw) -> None:
-    """
-    Finishes the class, and notes a stand-in with a '__qt_class__' of
-    its own as the class of that name, as 'MetaCute' notes a cute
-    class; see 'MetaCute.noteStandIn'. A 'WAIT' for it then holds the
-    stand-in.
-    """
-    super().__init__(name, bases, space, **kw)
-    if '__qt_class__' in space:
-      #  Brought in here: 'MetaCute' is made after this metaclass.
-      from ._meta_cute import MetaCute
-      MetaCute.noteStandIn(cls)
 
   def __call__(cls, *__, **_) -> Never:
     """

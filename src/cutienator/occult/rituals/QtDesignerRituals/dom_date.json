@@ -32,6 +32,7 @@
     "ritual_get_7DomDate7m_month": ["int", "address"],
     "ritual_set_7DomDate7m_month": ["nothing", "address", "int"],
     "ritual_get_7DomDate5m_day": ["int", "address"],
-    "ritual_set_7DomDate5m_day": ["nothing", "address", "int"]
+    "ritual_set_7DomDate5m_day": ["nothing", "address", "int"],
+    "ritual_meta_type_DomDate": ["address"]
   }
 }

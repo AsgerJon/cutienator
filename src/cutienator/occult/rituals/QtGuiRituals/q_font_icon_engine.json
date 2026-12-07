@@ -71,6 +71,7 @@
     ],
     "ritual_own_ZN15QFontIconEngine14availableSizesEN5QIcon4ModeENS0_5StateE": [
       "address", "address", "int", "int"
-    ]
+    ],
+    "ritual_meta_type_QFontIconEngine": ["address"]
   }
 }

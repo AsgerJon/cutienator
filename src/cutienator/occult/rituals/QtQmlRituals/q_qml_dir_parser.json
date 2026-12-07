@@ -105,6 +105,7 @@
       "nothing", "address", "address"
     ],
     "ritual_get_13QQmlDirParser11_linkTarget": ["text", "address"],
-    "ritual_set_13QQmlDirParser11_linkTarget": ["nothing", "address", "text"]
+    "ritual_set_13QQmlDirParser11_linkTarget": ["nothing", "address", "text"],
+    "ritual_meta_type_QQmlDirParser": ["address"]
   }
 }

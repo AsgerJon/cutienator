@@ -28,6 +28,7 @@
     ],
     "ritual_own_ZNK25QPlatformOffscreenSurface7isValidEv": [
       "bool", "address"
-    ]
+    ],
+    "ritual_meta_type_QPlatformOffscreenSurface": ["address"]
   }
 }

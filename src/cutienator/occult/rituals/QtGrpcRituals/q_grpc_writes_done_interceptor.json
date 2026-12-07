@@ -7,6 +7,11 @@
     "ritual_ZN26QGrpcWritesDoneInterceptorD1Ev": ["nothing", "address"],
     "ritual_ZN26QGrpcWritesDoneInterceptor12onWritesDoneER24QGrpcInterceptionContext": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN26QGrpcWritesDoneInterceptorC1Ev": ["address"],
+    "ritual_take_QGrpcWritesDoneInterceptor": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QGrpcWritesDoneInterceptor": ["address"]
   }
 }

@@ -26,6 +26,7 @@
     "ritual_get_18DomConnectionHints6m_hint": ["address", "address"],
     "ritual_set_18DomConnectionHints6m_hint": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_DomConnectionHints": ["address"]
   }
 }

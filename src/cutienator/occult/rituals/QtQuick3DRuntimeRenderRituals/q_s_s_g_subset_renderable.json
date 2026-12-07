@@ -56,6 +56,7 @@
     "ritual_set_20QSSGSubsetRenderable10firstImage": [
       "nothing", "address", "address"
     ],
-    "ritual_get_20QSSGSubsetRenderable6lights": ["address", "address"]
+    "ritual_get_20QSSGSubsetRenderable6lights": ["address", "address"],
+    "ritual_meta_type_QSSGSubsetRenderable": ["address"]
   }
 }

@@ -9,6 +9,11 @@
     ],
     "ritual_ZNK40QDesignerCustomWidgetCollectionInterface13customWidgetsEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_ZN40QDesignerCustomWidgetCollectionInterfaceC1Ev": ["address"],
+    "ritual_take_QDesignerCustomWidgetCollectionInterface": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QDesignerCustomWidgetCollectionInterface": ["address"]
   }
 }

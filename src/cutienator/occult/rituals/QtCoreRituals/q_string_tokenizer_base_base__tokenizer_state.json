@@ -31,6 +31,7 @@
     ],
     "ritual_ZN24QStringTokenizerBaseBase15tokenizer_stateD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QStringTokenizerBaseBase_tokenizer_state": ["address"]
   }
 }

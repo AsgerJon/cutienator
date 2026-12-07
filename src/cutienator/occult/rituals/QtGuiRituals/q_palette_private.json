@@ -26,6 +26,7 @@
       "nothing", "address", "unsigned long long"
     ],
     "ritual_get_15QPalettePrivate9detach_no": ["int", "address"],
-    "ritual_set_15QPalettePrivate9detach_no": ["nothing", "address", "int"]
+    "ritual_set_15QPalettePrivate9detach_no": ["nothing", "address", "int"],
+    "ritual_meta_type_QPalettePrivate": ["address"]
   }
 }

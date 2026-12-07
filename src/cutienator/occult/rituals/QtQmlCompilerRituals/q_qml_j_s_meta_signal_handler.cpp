@@ -140,3 +140,29 @@ void ritual_map_drop_QHash_QQmlJS__SourceLocation_QQmlJSMetaSignalHandler(
     QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QQmlJSMetaSignalHandler, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlJSMetaSignalHandler() {
+  return new QMetaType(QMetaType::fromType<QQmlJSMetaSignalHandler>());
+}
+
+//  the QMetaType of QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler>,
+//      as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_QQmlJS__SourceLocation_QQmlJSMetaSignalHandler() {
+  return new QMetaType(QMetaType::fromType<QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler>>());
+}
+
+//  the QMetaAssociation of QHash<QQmlJS::SourceLocation,
+//      QQmlJSMetaSignalHandler>, as QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_QQmlJS__SourceLocation_QQmlJSMetaSignalHandler() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<QQmlJS::SourceLocation, QQmlJSMetaSignalHandler>>());
+}

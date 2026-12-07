@@ -888,3 +888,40 @@ QMetaAssociation *ritual_cute_map_meta_association_QMap_QFont__Tag_float() {
   return new QMetaAssociation(
       QMetaAssociation::fromContainer<QMap<QFont::Tag, float>>());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  the QMetaType of QTextCharFormat, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QTextCharFormat() {
+  return new QMetaType(QMetaType::fromType<QTextCharFormat>());
+}
+
+//  the QMetaType of QList<QTextCharFormat>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QTextCharFormat() {
+  return new QMetaType(QMetaType::fromType<QList<QTextCharFormat>>());
+}
+
+//  the QMetaSequence of QList<QTextCharFormat>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QTextCharFormat() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QTextCharFormat>>());
+}
+
+//  the QMetaType of QMap<QDate, QTextCharFormat>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QMap_QDate_QTextCharFormat() {
+  return new QMetaType(QMetaType::fromType<QMap<QDate, QTextCharFormat>>());
+}
+
+//  the QMetaAssociation of QMap<QDate, QTextCharFormat>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QMap_QDate_QTextCharFormat() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QMap<QDate, QTextCharFormat>>());
+}

@@ -56,6 +56,9 @@
     ],
     "ritual_list_drop_QShaderDescription__UniformBlock": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QShaderDescription_UniformBlock": ["address"],
+    "ritual_list_meta_type_QShaderDescription__UniformBlock": ["address"],
+    "ritual_list_meta_sequence_QShaderDescription__UniformBlock": ["address"]
   }
 }

@@ -16,6 +16,7 @@
     "ritual_get_15Q3DLightPrivate16m_automaticLight": ["bool", "address"],
     "ritual_set_15Q3DLightPrivate16m_automaticLight": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_Q3DLightPrivate": ["address"]
   }
 }

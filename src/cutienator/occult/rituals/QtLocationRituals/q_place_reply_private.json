@@ -17,6 +17,7 @@
     "ritual_get_18QPlaceReplyPrivate11errorString": ["text", "address"],
     "ritual_set_18QPlaceReplyPrivate11errorString": [
       "nothing", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_QPlaceReplyPrivate": ["address"]
   }
 }

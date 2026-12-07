@@ -13,6 +13,7 @@
     "ritual_ZN10Qt3DRender19QSceneExportFactoryC1Ev": ["address"],
     "ritual_ZN10Qt3DRender19QSceneExportFactoryC1ERKS0_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_QSceneExportFactory": ["address"]
   }
 }

@@ -18,6 +18,7 @@
     ],
     "ritual_set_8QProcess21UnixProcessParameters27lowestFileDescriptorToClose": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QProcess_UnixProcessParameters": ["address"]
   }
 }

@@ -16,6 +16,7 @@
     "ritual_get_17QPlaceIconPrivate10parameters": ["address", "address"],
     "ritual_set_17QPlaceIconPrivate10parameters": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QPlaceIconPrivate": ["address"]
   }
 }

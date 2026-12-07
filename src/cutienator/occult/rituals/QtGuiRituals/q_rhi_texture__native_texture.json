@@ -17,6 +17,7 @@
     "ritual_get_11QRhiTexture13NativeTexture6layout": ["int", "address"],
     "ritual_set_11QRhiTexture13NativeTexture6layout": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QRhiTexture_NativeTexture": ["address"]
   }
 }

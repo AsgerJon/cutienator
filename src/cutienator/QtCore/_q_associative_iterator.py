@@ -184,6 +184,9 @@ class QAssociativeIterator(CuteMixin, metaclass=MetaCute):
     #  C++ QAssociativeIterator another class hands out by its address is
     #  not Python's to remove.
     self.uglySide.setDeleteRitual('ritual_ZN20QAssociativeIteratorD1Ev')
+    #  Qt's copy reads the iterable that 'it' reads, as long as it lives,
+    #  its removal included; see 'CuteMixin._standOn'.
+    self._standOn(*(it.__stands_on__ or ()))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

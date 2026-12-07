@@ -62,6 +62,7 @@
     ],
     "ritual_drop_QMqttPublishProperties__QList_quint32": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QMqttPublishProperties": ["address"]
   }
 }

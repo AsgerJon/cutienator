@@ -14,6 +14,7 @@
     ],
     "ritual_set_39QQuick3DTextureProviderExtensionPrivate11samplerHint": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QQuick3DTextureProviderExtensionPrivate": ["address"]
   }
 }

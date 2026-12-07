@@ -198,6 +198,7 @@
     ],
     "ritual_set_22QSGSoftwarePainterNode15m_dirtyGeometry": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QSGSoftwarePainterNode": ["address"]
   }
 }

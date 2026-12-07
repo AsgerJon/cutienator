@@ -841,3 +841,49 @@ void ritual_map_drop_QHash_QObject_ptr_QSGTexture_ptr(
     QHash<QObject *, QSGTexture *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QList<QSGTexture *>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QSGTexture_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QSGTexture *>>());
+}
+
+//  the QMetaSequence of QList<QSGTexture *>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QSGTexture_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QSGTexture *>>());
+}
+
+//  the QMetaType of QSet<QSGTexture *>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_qset_meta_type_QSGTexture_ptr() {
+  return new QMetaType(QMetaType::fromType<QSet<QSGTexture *>>());
+}
+
+//  the QMetaSequence of QSet<QSGTexture *>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_qset_meta_sequence_QSGTexture_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QSet<QSGTexture *>>());
+}
+
+//  the QMetaType of QHash<QObject *, QSGTexture *>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_QObject_ptr_QSGTexture_ptr() {
+  return new QMetaType(QMetaType::fromType<QHash<QObject *, QSGTexture *>>());
+}
+
+//  the QMetaAssociation of QHash<QObject *, QSGTexture *>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_QObject_ptr_QSGTexture_ptr() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<QObject *, QSGTexture *>>());
+}

@@ -140,6 +140,7 @@
     ],
     "ritual_set_10Qt3DRender6Render12StateVariant6u_Data9lineWidth": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_Render_StateVariant_u_Data": ["address"]
   }
 }

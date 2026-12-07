@@ -20,12 +20,11 @@ from ..QtCore import Qt, QAbstractItemModel, QHash, QList, QMap, QObject
 from ..QtCore import QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from ..QtCore import QByteArray, QMetaObject, QMimeData, QModelIndex
-  from ..QtCore import QModelRoleDataSpan, QVariant
+  from ..QtCore import QBindable, QModelRoleDataSpan, QVariant
   from . import QStandardItem, QStandardItemModelPrivate
-  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -157,7 +156,8 @@ class QStandardItemModel(QAbstractItemModel):
     #  QString QStandardItemModel::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN18QStandardItemModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1386,7 +1386,8 @@ class QStandardItemModel(QAbstractItemModel):
     #  QStandardItemModel::QStandardItemModel(QObject *parent)
     self._noteCreation(QStandardItemModel, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN18QStandardItemModelC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(int, int)
   @overload(int, int, QObject)
@@ -1421,8 +1422,9 @@ class QStandardItemModel(QAbstractItemModel):
     #  QStandardItemModel::QStandardItemModel(int rows, int columns, QObject
     #      *parent)
     self._noteCreation(QStandardItemModel, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN18QStandardItemModelC1EiiP7QObject', rows,
-        columns, self._addressOf(parent, 'QObject')))
+        'QtGui', 'ritual_ZN18QStandardItemModelC1EiiP7QObject',
+        rows, columns, self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QStandardItemModelPrivate)
   @overload(QStandardItemModelPrivate, QObject)
@@ -1456,7 +1458,9 @@ class QStandardItemModel(QAbstractItemModel):
     self._noteCreation(QStandardItemModel, lambda: Rituals.callFrom(
         'QtGui',
         'ritual_ZN18QStandardItemModelC1ER25QStandardItemModelPrivateP7QObj'
-        'ect', self._addressOf(dd), self._addressOf(parent, 'QObject')))
+        'ect',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -61,6 +61,7 @@
       "double", "address"
     ],
     "ritual_ZN4QQC220QWindowsStylePrivate10isDarkModeEv": ["bool"],
-    "ritual_ZN4QQC220QWindowsStylePrivate19appDevicePixelRatioEv": ["double"]
+    "ritual_ZN4QQC220QWindowsStylePrivate19appDevicePixelRatioEv": ["double"],
+    "ritual_meta_type_QQC2_QWindowsStylePrivate": ["address"]
   }
 }

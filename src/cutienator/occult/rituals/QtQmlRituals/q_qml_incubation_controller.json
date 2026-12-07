@@ -28,6 +28,7 @@
     "ritual_get_24QQmlIncubationController1d": ["address", "address"],
     "ritual_set_24QQmlIncubationController1d": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlIncubationController": ["address"]
   }
 }

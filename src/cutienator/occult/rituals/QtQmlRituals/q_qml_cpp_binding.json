@@ -22,6 +22,7 @@
     ],
     "ritual_ZN14QQmlCppBindingD1Ev": ["nothing", "address"],
     "ritual_ZN14QQmlCppBindingC1Ev": ["address"],
-    "ritual_ZN14QQmlCppBindingC1ERKS_": ["address", "address"]
+    "ritual_ZN14QQmlCppBindingC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QQmlCppBinding": ["address"]
   }
 }

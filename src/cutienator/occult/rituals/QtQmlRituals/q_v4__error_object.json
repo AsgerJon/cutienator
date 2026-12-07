@@ -23,6 +23,7 @@
     ],
     "ritual_ZN3QV411ErrorObject16method_get_stackEPKNS_14FunctionObjectEPKNS_5ValueES6_i": [
       "unsigned long long", "address", "address", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QV4_ErrorObject": ["address"]
   }
 }

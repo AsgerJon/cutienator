@@ -21,6 +21,7 @@
     "ritual_get_11QSGMaterial7m_flags": ["int", "address"],
     "ritual_set_11QSGMaterial7m_flags": ["nothing", "address", "int"],
     "ritual_get_11QSGMaterial10m_reserved": ["address", "address"],
-    "ritual_set_11QSGMaterial10m_reserved": ["nothing", "address", "address"]
+    "ritual_set_11QSGMaterial10m_reserved": ["nothing", "address", "address"],
+    "ritual_meta_type_QSGMaterial": ["address"]
   }
 }

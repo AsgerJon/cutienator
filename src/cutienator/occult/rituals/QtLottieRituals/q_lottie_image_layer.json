@@ -22,6 +22,7 @@
     ],
     "ritual_own_ZNK17QLottieImageLayer6renderER15QLottieRenderer": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QLottieImageLayer": ["address"]
   }
 }

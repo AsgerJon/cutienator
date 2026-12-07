@@ -53,6 +53,7 @@
     ],
     "ritual_set_10Qt3DExtras27QAbstractSpriteSheetPrivate14m_currentIndex": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_Qt3DExtras_QAbstractSpriteSheetPrivate": ["address"]
   }
 }

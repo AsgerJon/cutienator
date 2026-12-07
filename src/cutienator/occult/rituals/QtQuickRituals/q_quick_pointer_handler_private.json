@@ -120,6 +120,7 @@
     ],
     "ritual_set_27QQuickPointerHandlerPrivate11cursorDirty": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QQuickPointerHandlerPrivate": ["address"]
   }
 }

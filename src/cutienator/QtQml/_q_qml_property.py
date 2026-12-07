@@ -91,6 +91,9 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QQmlProperty back gives a copy the ritual made for
     Python, in a new cute QQmlProperty.
+  - Qt's QQmlProperty has static functions beside functions of the object at
+    'read', 'write'. Through an object, as in C++, a call only a static
+    function takes is handed to it, through the class.
   """
 
   #  The enums Qt writes inside QQmlProperty, each a class in here as in C++,
@@ -437,6 +440,28 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QVariant
     return QVariant._cuteOwning(address)
 
+  @overload(QObject, str)
+  @overload(NoneType, str)
+  @overload(QObject, str, QQmlContext)
+  @overload(QObject, str, NoneType)
+  @overload(NoneType, str, QQmlContext)
+  @overload(NoneType, str, NoneType)
+  @overload(QObject, str, QQmlEngine)
+  @overload(NoneType, str, QQmlEngine)
+  def read(self, *args: object, **kwargs: object) -> QVariant:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QQmlProperty.read(...)', which calls
+    one of:
+    - Qt's 'static QVariant QQmlProperty::read(const QObject *a0, const
+      QString &a1)'
+    - Qt's 'static QVariant QQmlProperty::read(const QObject *a0, const
+      QString &a1, QQmlContext *a2)'
+    - Qt's 'static QVariant QQmlProperty::read(const QObject *a0, const
+      QString &a1, QQmlEngine *a2)'
+    """
+    return QQmlProperty.read(*args, **kwargs)
+
   @overload(QVariant)
   def write(self, value: QVariant) -> bool:
     """
@@ -576,6 +601,28 @@ class QQmlProperty(CuteMixin, metaclass=MetaCute):
         CuteMixin._addressOf(object, 'QObject'), name,
         CuteMixin._valueOf(value), CuteMixin._addressOf(a3),
     )
+
+  @overload(QObject, str, QVariant)
+  @overload(NoneType, str, QVariant)
+  @overload(QObject, str, QVariant, QQmlContext)
+  @overload(QObject, str, QVariant, NoneType)
+  @overload(NoneType, str, QVariant, QQmlContext)
+  @overload(NoneType, str, QVariant, NoneType)
+  @overload(QObject, str, QVariant, QQmlEngine)
+  @overload(NoneType, str, QVariant, QQmlEngine)
+  def write(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QQmlProperty.write(...)', which
+    calls one of:
+    - Qt's 'static bool QQmlProperty::write(QObject *a0, const QString &a1,
+      const QVariant &a2)'
+    - Qt's 'static bool QQmlProperty::write(QObject *a0, const QString &a1,
+      const QVariant &a2, QQmlContext *a3)'
+    - Qt's 'static bool QQmlProperty::write(QObject *a0, const QString &a1,
+      const QVariant &a2, QQmlEngine *a3)'
+    """
+    return QQmlProperty.write(*args, **kwargs)
 
   def reset(self) -> bool:
     """

@@ -48,6 +48,7 @@
     "ritual_own_ZNK16QResourceBuilder14isResourceTypeERK8QVariant": [
       "bool", "address", "address"
     ],
-    "ritual_ZN16QResourceBuilderC1ERKS_": ["address", "address"]
+    "ritual_ZN16QResourceBuilderC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QResourceBuilder": ["address"]
   }
 }

@@ -125,6 +125,9 @@
     "ritual_get_9DomWidget11m_addAction": ["address", "address"],
     "ritual_set_9DomWidget11m_addAction": ["nothing", "address", "address"],
     "ritual_get_9DomWidget8m_zOrder": ["address", "address"],
-    "ritual_set_9DomWidget8m_zOrder": ["nothing", "address", "address"]
+    "ritual_set_9DomWidget8m_zOrder": ["nothing", "address", "address"],
+    "ritual_meta_type_DomWidget": ["address"],
+    "ritual_list_meta_type_DomWidget_ptr": ["address"],
+    "ritual_list_meta_sequence_DomWidget_ptr": ["address"]
   }
 }

@@ -13,6 +13,7 @@
     "ritual_ZN12QDomNotationC1EP19QDomNotationPrivate": [
       "address", "address"
     ],
-    "ritual_ZN12QDomNotationD1Ev": ["nothing", "address"]
+    "ritual_ZN12QDomNotationD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QDomNotation": ["address"]
   }
 }

@@ -83,6 +83,7 @@
     "ritual_ZNK24QGraphicsSceneMouseEvent6d_funcEv": ["address", "address"],
     "ritual_take_QGraphicsSceneMouseEvent": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_meta_type_QGraphicsSceneMouseEvent": ["address"]
   }
 }

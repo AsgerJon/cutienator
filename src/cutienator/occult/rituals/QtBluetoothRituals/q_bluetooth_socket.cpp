@@ -12,6 +12,7 @@
 //  This one is, and makes them free for the rituals to call.
 struct OwnQBluetoothSocket : QBluetoothSocket {
   using QBluetoothSocket::readData;
+  using QBluetoothSocket::writeData;
 };
 
 //  A QBluetoothSocket that Python can take functions over in. Every QBluetoothSocket
@@ -23,41 +24,42 @@ typedef qint64 (*CuteQBluetoothSocketCall2)(const void *, int *);
 typedef qint64 (*CuteQBluetoothSocketCall3)(const void *, int *);
 typedef bool (*CuteQBluetoothSocketCall4)(const void *, int *);
 typedef qint64 (*CuteQBluetoothSocketCall5)(const void *, char *, qint64, int *);
-typedef bool (*CuteQBluetoothSocketCall6)(const void *, int, int *);
-typedef qint64 (*CuteQBluetoothSocketCall7)(const void *, int *);
+typedef qint64 (*CuteQBluetoothSocketCall6)(const void *, const char *, qint64, int *);
+typedef bool (*CuteQBluetoothSocketCall7)(const void *, int, int *);
 typedef qint64 (*CuteQBluetoothSocketCall8)(const void *, int *);
-typedef bool (*CuteQBluetoothSocketCall9)(const void *, qint64, int *);
-typedef bool (*CuteQBluetoothSocketCall10)(const void *, int *);
+typedef qint64 (*CuteQBluetoothSocketCall9)(const void *, int *);
+typedef bool (*CuteQBluetoothSocketCall10)(const void *, qint64, int *);
 typedef bool (*CuteQBluetoothSocketCall11)(const void *, int *);
-typedef bool (*CuteQBluetoothSocketCall12)(const void *, int, int *);
+typedef bool (*CuteQBluetoothSocketCall12)(const void *, int *);
 typedef bool (*CuteQBluetoothSocketCall13)(const void *, int, int *);
-typedef qint64 (*CuteQBluetoothSocketCall14)(const void *, char *, qint64, int *);
-typedef qint64 (*CuteQBluetoothSocketCall15)(const void *, qint64, int *);
+typedef bool (*CuteQBluetoothSocketCall14)(const void *, int, int *);
+typedef qint64 (*CuteQBluetoothSocketCall15)(const void *, char *, qint64, int *);
+typedef qint64 (*CuteQBluetoothSocketCall16)(const void *, qint64, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQBluetoothSocketCall16)(const void *, QEvent *, int *);
+typedef bool (*CuteQBluetoothSocketCall17)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQBluetoothSocketCall17)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQBluetoothSocketCall18)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQBluetoothSocketCall18)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQBluetoothSocketCall19)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQBluetoothSocketCall19)(const void *, QChildEvent *, int *);
+typedef void (*CuteQBluetoothSocketCall20)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQBluetoothSocketCall20)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQBluetoothSocketCall21)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQBluetoothSocketCall21)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQBluetoothSocketCall22)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQBluetoothSocketCall23)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQBluetoothSocket : public QBluetoothSocket {
 public:
   using QBluetoothSocket::QBluetoothSocket;
-  void *taken[23] = {};
+  void *taken[24] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN9QIODevice5closeEv")) {
@@ -84,85 +86,89 @@ public:
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice4openE6QFlagsIN13QIODeviceBase12OpenModeFlagEE")) {
+    if (!std::strcmp(key, "_ZN9QIODevice9writeDataEPKcx")) {
       taken[6] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK9QIODevice3posEv")) {
+    if (!std::strcmp(key, "_ZN9QIODevice4openE6QFlagsIN13QIODeviceBase12OpenModeFlagEE")) {
       taken[7] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK9QIODevice4sizeEv")) {
+    if (!std::strcmp(key, "_ZNK9QIODevice3posEv")) {
       taken[8] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice4seekEx")) {
+    if (!std::strcmp(key, "_ZNK9QIODevice4sizeEv")) {
       taken[9] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK9QIODevice5atEndEv")) {
+    if (!std::strcmp(key, "_ZN9QIODevice4seekEx")) {
       taken[10] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice5resetEv")) {
+    if (!std::strcmp(key, "_ZNK9QIODevice5atEndEv")) {
       taken[11] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice16waitForReadyReadEi")) {
+    if (!std::strcmp(key, "_ZN9QIODevice5resetEv")) {
       taken[12] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice19waitForBytesWrittenEi")) {
+    if (!std::strcmp(key, "_ZN9QIODevice16waitForReadyReadEi")) {
       taken[13] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice12readLineDataEPcx")) {
+    if (!std::strcmp(key, "_ZN9QIODevice19waitForBytesWrittenEi")) {
       taken[14] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice8skipDataEx")) {
+    if (!std::strcmp(key, "_ZN9QIODevice12readLineDataEPcx")) {
       taken[15] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN9QIODevice8skipDataEx")) {
+      taken[16] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[16] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[17] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[18] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[19] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[20] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[21] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[22] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[23] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -172,10 +178,10 @@ public:
   //  void QBluetoothSocket::close()
   void close() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQBluetoothSocketCall0 call = reinterpret_cast<CuteQBluetoothSocketCall0>(taken[0]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQBluetoothSocketCall0 cuteCall = reinterpret_cast<CuteQBluetoothSocketCall0>(taken[0]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QBluetoothSocket::close();
   }
@@ -183,10 +189,10 @@ public:
   //  bool QBluetoothSocket::isSequential() const
   bool isSequential() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQBluetoothSocketCall1 call = reinterpret_cast<CuteQBluetoothSocketCall1>(taken[1]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQBluetoothSocketCall1 cuteCall = reinterpret_cast<CuteQBluetoothSocketCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QBluetoothSocket::isSequential();
   }
@@ -194,10 +200,10 @@ public:
   //  qint64 QBluetoothSocket::bytesAvailable() const
   qint64 bytesAvailable() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQBluetoothSocketCall2 call = reinterpret_cast<CuteQBluetoothSocketCall2>(taken[2]);
-      qint64 given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQBluetoothSocketCall2 cuteCall = reinterpret_cast<CuteQBluetoothSocketCall2>(taken[2]);
+      qint64 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QBluetoothSocket::bytesAvailable();
   }
@@ -205,10 +211,10 @@ public:
   //  qint64 QBluetoothSocket::bytesToWrite() const
   qint64 bytesToWrite() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQBluetoothSocketCall3 call = reinterpret_cast<CuteQBluetoothSocketCall3>(taken[3]);
-      qint64 given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQBluetoothSocketCall3 cuteCall = reinterpret_cast<CuteQBluetoothSocketCall3>(taken[3]);
+      qint64 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QBluetoothSocket::bytesToWrite();
   }
@@ -216,10 +222,10 @@ public:
   //  bool QBluetoothSocket::canReadLine() const
   bool canReadLine() const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQBluetoothSocketCall4 call = reinterpret_cast<CuteQBluetoothSocketCall4>(taken[4]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQBluetoothSocketCall4 cuteCall = reinterpret_cast<CuteQBluetoothSocketCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QBluetoothSocket::canReadLine();
   }
@@ -227,120 +233,131 @@ public:
   //  qint64 QBluetoothSocket::readData(char *data, qint64 maxSize)
   qint64 readData(char *data, qint64 maxSize) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQBluetoothSocketCall5 call = reinterpret_cast<CuteQBluetoothSocketCall5>(taken[5]);
-      qint64 given = call(this, data, maxSize, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQBluetoothSocketCall5 cuteCall = reinterpret_cast<CuteQBluetoothSocketCall5>(taken[5]);
+      qint64 cuteGiven = cuteCall(this, data, maxSize, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QBluetoothSocket::readData(data, maxSize);
   }
 
+  //  qint64 QBluetoothSocket::writeData(const char *data, qint64 maxSize)
+  qint64 writeData(const char *data, qint64 maxSize) override {
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQBluetoothSocketCall6 cuteCall = reinterpret_cast<CuteQBluetoothSocketCall6>(taken[6]);
+      qint64 cuteGiven = cuteCall(this, data, maxSize, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QBluetoothSocket::writeData(data, maxSize);
+  }
+
   //  bool QIODevice::open(QIODeviceBase::OpenMode mode)
   bool open(QIODeviceBase::OpenMode mode) override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQBluetoothSocketCall6 call = reinterpret_cast<CuteQBluetoothSocketCall6>(taken[6]);
-      bool given = call(this, static_cast<int>(mode.toInt()), &handled);
-      if (handled) return given;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQBluetoothSocketCall7 cuteCall = reinterpret_cast<CuteQBluetoothSocketCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, static_cast<int>(mode.toInt()), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::open(mode);
   }
 
   //  qint64 QIODevice::pos() const
   qint64 pos() const override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQBluetoothSocketCall7 call = reinterpret_cast<CuteQBluetoothSocketCall7>(taken[7]);
-      qint64 given = call(this, &handled);
-      if (handled) return given;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQBluetoothSocketCall8 cuteCall = reinterpret_cast<CuteQBluetoothSocketCall8>(taken[8]);
+      qint64 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::pos();
   }
 
   //  qint64 QIODevice::size() const
   qint64 size() const override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQBluetoothSocketCall8 call = reinterpret_cast<CuteQBluetoothSocketCall8>(taken[8]);
-      qint64 given = call(this, &handled);
-      if (handled) return given;
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQBluetoothSocketCall9 cuteCall = reinterpret_cast<CuteQBluetoothSocketCall9>(taken[9]);
+      qint64 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::size();
   }
 
   //  bool QIODevice::seek(qint64 pos)
   bool seek(qint64 pos) override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQBluetoothSocketCall9 call = reinterpret_cast<CuteQBluetoothSocketCall9>(taken[9]);
-      bool given = call(this, pos, &handled);
-      if (handled) return given;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQBluetoothSocketCall10 cuteCall = reinterpret_cast<CuteQBluetoothSocketCall10>(taken[10]);
+      bool cuteGiven = cuteCall(this, pos, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::seek(pos);
   }
 
   //  bool QIODevice::atEnd() const
   bool atEnd() const override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQBluetoothSocketCall10 call = reinterpret_cast<CuteQBluetoothSocketCall10>(taken[10]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQBluetoothSocketCall11 cuteCall = reinterpret_cast<CuteQBluetoothSocketCall11>(taken[11]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::atEnd();
   }
 
   //  bool QIODevice::reset()
   bool reset() override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteQBluetoothSocketCall11 call = reinterpret_cast<CuteQBluetoothSocketCall11>(taken[11]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQBluetoothSocketCall12 cuteCall = reinterpret_cast<CuteQBluetoothSocketCall12>(taken[12]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::reset();
   }
 
   //  bool QIODevice::waitForReadyRead(int msecs)
   bool waitForReadyRead(int msecs) override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQBluetoothSocketCall12 call = reinterpret_cast<CuteQBluetoothSocketCall12>(taken[12]);
-      bool given = call(this, msecs, &handled);
-      if (handled) return given;
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQBluetoothSocketCall13 cuteCall = reinterpret_cast<CuteQBluetoothSocketCall13>(taken[13]);
+      bool cuteGiven = cuteCall(this, msecs, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::waitForReadyRead(msecs);
   }
 
   //  bool QIODevice::waitForBytesWritten(int msecs)
   bool waitForBytesWritten(int msecs) override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteQBluetoothSocketCall13 call = reinterpret_cast<CuteQBluetoothSocketCall13>(taken[13]);
-      bool given = call(this, msecs, &handled);
-      if (handled) return given;
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQBluetoothSocketCall14 cuteCall = reinterpret_cast<CuteQBluetoothSocketCall14>(taken[14]);
+      bool cuteGiven = cuteCall(this, msecs, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::waitForBytesWritten(msecs);
   }
 
   //  qint64 QIODevice::readLineData(char *data, qint64 maxlen)
   qint64 readLineData(char *data, qint64 maxlen) override {
-    if (taken[14]) {
-      int handled = 0;
-      CuteQBluetoothSocketCall14 call = reinterpret_cast<CuteQBluetoothSocketCall14>(taken[14]);
-      qint64 given = call(this, data, maxlen, &handled);
-      if (handled) return given;
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteQBluetoothSocketCall15 cuteCall = reinterpret_cast<CuteQBluetoothSocketCall15>(taken[15]);
+      qint64 cuteGiven = cuteCall(this, data, maxlen, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::readLineData(data, maxlen);
   }
 
   //  qint64 QIODevice::skipData(qint64 maxSize)
   qint64 skipData(qint64 maxSize) override {
-    if (taken[15]) {
-      int handled = 0;
-      CuteQBluetoothSocketCall15 call = reinterpret_cast<CuteQBluetoothSocketCall15>(taken[15]);
-      qint64 given = call(this, maxSize, &handled);
-      if (handled) return given;
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQBluetoothSocketCall16 cuteCall = reinterpret_cast<CuteQBluetoothSocketCall16>(taken[16]);
+      qint64 cuteGiven = cuteCall(this, maxSize, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::skipData(maxSize);
   }
@@ -348,11 +365,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[16]) {
-      int handled = 0;
-      CuteQBluetoothSocketCall16 call = reinterpret_cast<CuteQBluetoothSocketCall16>(taken[16]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteQBluetoothSocketCall17 cuteCall = reinterpret_cast<CuteQBluetoothSocketCall17>(taken[17]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -361,11 +378,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[17]) {
-      int handled = 0;
-      CuteQBluetoothSocketCall17 call = reinterpret_cast<CuteQBluetoothSocketCall17>(taken[17]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteQBluetoothSocketCall18 cuteCall = reinterpret_cast<CuteQBluetoothSocketCall18>(taken[18]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -374,11 +391,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[18]) {
-      int handled = 0;
-      CuteQBluetoothSocketCall18 call = reinterpret_cast<CuteQBluetoothSocketCall18>(taken[18]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[19]) {
+      int cuteHandled = 0;
+      CuteQBluetoothSocketCall19 cuteCall = reinterpret_cast<CuteQBluetoothSocketCall19>(taken[19]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -387,11 +404,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[19]) {
-      int handled = 0;
-      CuteQBluetoothSocketCall19 call = reinterpret_cast<CuteQBluetoothSocketCall19>(taken[19]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[20]) {
+      int cuteHandled = 0;
+      CuteQBluetoothSocketCall20 cuteCall = reinterpret_cast<CuteQBluetoothSocketCall20>(taken[20]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -400,11 +417,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[20]) {
-      int handled = 0;
-      CuteQBluetoothSocketCall20 call = reinterpret_cast<CuteQBluetoothSocketCall20>(taken[20]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[21]) {
+      int cuteHandled = 0;
+      CuteQBluetoothSocketCall21 cuteCall = reinterpret_cast<CuteQBluetoothSocketCall21>(taken[21]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -413,11 +430,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[21]) {
-      int handled = 0;
-      CuteQBluetoothSocketCall21 call = reinterpret_cast<CuteQBluetoothSocketCall21>(taken[21]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[22]) {
+      int cuteHandled = 0;
+      CuteQBluetoothSocketCall22 cuteCall = reinterpret_cast<CuteQBluetoothSocketCall22>(taken[22]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -426,11 +443,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[22]) {
-      int handled = 0;
-      CuteQBluetoothSocketCall22 call = reinterpret_cast<CuteQBluetoothSocketCall22>(taken[22]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[23]) {
+      int cuteHandled = 0;
+      CuteQBluetoothSocketCall23 cuteCall = reinterpret_cast<CuteQBluetoothSocketCall23>(taken[23]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -952,4 +969,19 @@ void ritual_set_16QBluetoothSocket5d_ptr(
     QBluetoothSocket *self,
     QBluetoothSocketBasePrivate *value) {
   self->d_ptr = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  qint64 QBluetoothSocket::writeData(const char *data, qint64 maxSize)
+extern "C" Q_DECL_EXPORT
+qint64 ritual_own_ZN16QBluetoothSocket9writeDataEPKcx(
+    QBluetoothSocket *self,
+    const char *data,
+    qint64 maxSize) {
+  return static_cast<OwnQBluetoothSocket *>(self)->OwnQBluetoothSocket::writeData(
+      data,
+      maxSize);
 }

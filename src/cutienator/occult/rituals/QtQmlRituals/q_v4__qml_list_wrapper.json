@@ -42,6 +42,7 @@
     ],
     "ritual_ZN3QV414QmlListWrapper22virtualOwnPropertyKeysEPKNS_6ObjectEPNS_5ValueE": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_QmlListWrapper": ["address"]
   }
 }

@@ -21,6 +21,7 @@
     ],
     "ritual_set_9Qt3DInput21QLogicalDevicePrivate6m_axes": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DInput_QLogicalDevicePrivate": ["address"]
   }
 }

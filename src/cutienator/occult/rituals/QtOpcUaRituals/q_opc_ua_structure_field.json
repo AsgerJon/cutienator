@@ -64,6 +64,9 @@
       "address", "address", "long long"
     ],
     "ritual_list_drop_QOpcUaStructureField": ["nothing", "address"],
-    "ritual_drop_QOpcUaStructureField__QList_quint32": ["nothing", "address"]
+    "ritual_drop_QOpcUaStructureField__QList_quint32": ["nothing", "address"],
+    "ritual_meta_type_QOpcUaStructureField": ["address"],
+    "ritual_list_meta_type_QOpcUaStructureField": ["address"],
+    "ritual_list_meta_sequence_QOpcUaStructureField": ["address"]
   }
 }

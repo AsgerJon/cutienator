@@ -10,6 +10,7 @@
     "ritual_ZN20QStringConverterBaseC1EOS_": ["address", "address"],
     "ritual_ZN20QStringConverterBaseaSEOS_": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QStringConverterBase": ["address"]
   }
 }

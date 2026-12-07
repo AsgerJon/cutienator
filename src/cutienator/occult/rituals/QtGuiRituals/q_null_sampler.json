@@ -13,6 +13,7 @@
     "ritual_ZN12QNullSampler6createEv": ["bool", "address"],
     "ritual_take_QNullSampler": ["bool", "address", "chars", "address"],
     "ritual_own_ZN12QNullSampler7destroyEv": ["nothing", "address"],
-    "ritual_own_ZN12QNullSampler6createEv": ["bool", "address"]
+    "ritual_own_ZN12QNullSampler6createEv": ["bool", "address"],
+    "ritual_meta_type_QNullSampler": ["address"]
   }
 }

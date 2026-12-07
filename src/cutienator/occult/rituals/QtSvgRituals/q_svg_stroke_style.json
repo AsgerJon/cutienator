@@ -165,6 +165,7 @@
     ],
     "ritual_drop_QSvgStrokeStyle__ssp_QSvgPaintServer": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QSvgStrokeStyle": ["address"]
   }
 }

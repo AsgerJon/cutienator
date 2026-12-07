@@ -42,6 +42,11 @@
     ],
     "ritual_ZN19QQuickGraphsSurface13SurfaceVertexD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QQuickGraphsSurface_SurfaceVertex": ["address"],
+    "ritual_list_meta_type_QQuickGraphsSurface__SurfaceVertex": ["address"],
+    "ritual_list_meta_sequence_QQuickGraphsSurface__SurfaceVertex": [
+      "address"
     ]
   }
 }

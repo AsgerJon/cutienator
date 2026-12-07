@@ -19,6 +19,7 @@
     ],
     "ritual_drop_QQuick3DRenderLayerHelpers__ssp_QSSGRenderContextInterface": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuick3DRenderLayerHelpers": ["address"]
   }
 }

@@ -230,3 +230,22 @@ void ritual_set_27QQuickBasePositionerPrivate9ExtraData21explicitBottomPadding(
 
 #endif  // QT_CONFIG(quick_positioners)
 #endif  // QT_CONFIG(quick_positioners)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(quick_positioners)
+#if QT_CONFIG(quick_positioners)
+
+//  the QMetaType of QQuickBasePositionerPrivate::ExtraData, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQuickBasePositionerPrivate_ExtraData() {
+  return new QMetaType(QMetaType::fromType<QQuickBasePositionerPrivate::ExtraData>());
+}
+
+#endif  // QT_CONFIG(quick_positioners)
+#endif  // QT_CONFIG(quick_positioners)

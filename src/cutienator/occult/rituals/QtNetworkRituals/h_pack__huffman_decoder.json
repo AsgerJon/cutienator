@@ -24,6 +24,7 @@
     ],
     "ritual_ZN5HPack14HuffmanDecoder12decodeStreamERNS_10BitIStreamER10QByteArray": [
       "bool", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_HPack_HuffmanDecoder": ["address"]
   }
 }

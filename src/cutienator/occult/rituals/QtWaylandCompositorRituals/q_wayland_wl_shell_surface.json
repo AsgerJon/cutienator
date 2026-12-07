@@ -128,6 +128,10 @@
     "ritual_get_22QWaylandWlShellSurface10m_children": ["address", "address"],
     "ritual_set_22QWaylandWlShellSurface10m_children": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QWaylandWlShellSurface": ["address"],
+    "ritual_method_list_QWaylandWlShellSurface": ["address"],
+    "ritual_list_meta_type_QWaylandWlShellSurface_ptr": ["address"],
+    "ritual_list_meta_sequence_QWaylandWlShellSurface_ptr": ["address"]
   }
 }

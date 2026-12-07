@@ -67,6 +67,12 @@
     ],
     "ritual_set_13Qt3DAnimation28QVertexBlendAnimationPrivate20m_positionConnection": [
       "nothing", "address", "address"
+    ],
+    "ritual_take_Qt3DAnimation_QVertexBlendAnimationPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_Qt3DAnimation_QVertexBlendAnimationPrivate": [
+      "address"
     ]
   }
 }

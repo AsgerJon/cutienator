@@ -13,6 +13,7 @@
     ],
     "ritual_set_11QQmlJSScope14AnnotatedScope18extensionSpecifier": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QQmlJSScope_AnnotatedScope": ["address"]
   }
 }

@@ -18,6 +18,7 @@
     "ritual_own_ZNK15QSvgFeMergeNode4typeEv": ["int", "address"],
     "ritual_own_ZNK15QSvgFeMergeNode5applyERK4QMapI7QString6QImageEP8QPainterRK6QRectFSA_N5QtSvg9UnitTypesESC_": [
       "address", "address", "address", "address", "address", "address", "unsigned int", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QSvgFeMergeNode": ["address"]
   }
 }

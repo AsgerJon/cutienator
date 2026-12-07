@@ -487,3 +487,49 @@ void ritual_qset_drop_QPersistentModelIndex(
 
 #endif  // QT_CONFIG(itemmodel)
 #endif  // QT_CONFIG(itemmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+
+//  the QMetaType of QPersistentModelIndex, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QPersistentModelIndex() {
+  return new QMetaType(QMetaType::fromType<QPersistentModelIndex>());
+}
+
+//  the QMetaType of QList<QPersistentModelIndex>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QPersistentModelIndex() {
+  return new QMetaType(QMetaType::fromType<QList<QPersistentModelIndex>>());
+}
+
+//  the QMetaSequence of QList<QPersistentModelIndex>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QPersistentModelIndex() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QPersistentModelIndex>>());
+}
+
+//  the QMetaType of QSet<QPersistentModelIndex>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_qset_meta_type_QPersistentModelIndex() {
+  return new QMetaType(QMetaType::fromType<QSet<QPersistentModelIndex>>());
+}
+
+//  the QMetaSequence of QSet<QPersistentModelIndex>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_qset_meta_sequence_QPersistentModelIndex() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QSet<QPersistentModelIndex>>());
+}
+
+#endif  // QT_CONFIG(itemmodel)
+#endif  // QT_CONFIG(itemmodel)

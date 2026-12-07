@@ -17,6 +17,7 @@
     ],
     "ritual_set_15QQmlRangeFilter22RangeExclusiveBoundary5value": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlRangeFilter_RangeExclusiveBoundary": ["address"]
   }
 }

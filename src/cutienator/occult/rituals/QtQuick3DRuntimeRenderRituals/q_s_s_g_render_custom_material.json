@@ -128,6 +128,7 @@
     ],
     "ritual_set_24QSSGRenderCustomMaterial15debugObjectName": [
       "nothing", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_QSSGRenderCustomMaterial": ["address"]
   }
 }

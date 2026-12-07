@@ -12,6 +12,7 @@
     "ritual_ZN17QCameraPermissionaSEOS_": ["address", "address", "address"],
     "ritual_ZN17QCameraPermission4swapERS_": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QCameraPermission": ["address"]
   }
 }

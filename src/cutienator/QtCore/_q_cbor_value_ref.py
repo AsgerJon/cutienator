@@ -165,6 +165,16 @@ class QCborValueRef(QCborValueConstRef):
     address = self.uglySide.call('ritual_ZNK13QCborValueRef8concreteEv')
     return QCborValue._cuteOwning(address)
 
+  @overload(THIS)
+  def concrete(self, *args: object, **kwargs: object) -> QCborValue:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QCborValueRef.concrete(...)', which
+    calls Qt's 'static QCborValue QCborValueRef::concrete(QCborValueRef
+    that)'.
+    """
+    return QCborValueRef.concrete(*args, **kwargs)
+
   @staticmethod
   @overload(THIS)
   def concreteType(self_: QCborValueRef) -> QCborValue.Type:
@@ -214,6 +224,16 @@ class QCborValueRef(QCborValueConstRef):
     return QCborValue.Type(self.uglySide.call(
         'ritual_ZNK13QCborValueRef12concreteTypeEv',
     ))
+
+  @overload(THIS)
+  def concreteType(self, *args: object, **kwargs: object) -> QCborValue.Type:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QCborValueRef.concreteType(...)',
+    which calls Qt's 'static QCborValue::Type
+    QCborValueRef::concreteType(QCborValueRef self_)'.
+    """
+    return QCborValueRef.concreteType(*args, **kwargs)
 
   @staticmethod
   @overload(THIS, QCborValue)
@@ -985,18 +1005,6 @@ class QCborValueRef(QCborValueConstRef):
     from . import QJsonValue
     return QJsonValue._cuteOwning(address)
 
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
   @overload()
   @overload(int)
   def tag(self, defaultValue: int = 2 ** 64 - 1) -> int:
@@ -1036,6 +1044,18 @@ class QCborValueRef(QCborValueConstRef):
     return self.uglySide.call(
         'ritual_ZNK13QCborValueRef3tagE8QCborTag', number,
     )
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   def __copy__(self) -> QCborValueRef:
     """

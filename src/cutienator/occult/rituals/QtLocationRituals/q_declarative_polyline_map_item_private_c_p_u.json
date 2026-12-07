@@ -103,6 +103,7 @@
     ],
     "ritual_set_37QDeclarativePolylineMapItemPrivateCPU13m_painterPath": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QDeclarativePolylineMapItemPrivateCPU": ["address"]
   }
 }

@@ -37,6 +37,8 @@
     ],
     "ritual_own_ZN28QWaylandIdleInhibitManagerV110initializeEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QWaylandIdleInhibitManagerV1": ["address"],
+    "ritual_method_list_QWaylandIdleInhibitManagerV1": ["address"]
   }
 }

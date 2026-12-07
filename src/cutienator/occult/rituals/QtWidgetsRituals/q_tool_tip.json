@@ -15,6 +15,7 @@
     "ritual_ZN8QToolTip4fontEv": ["address"],
     "ritual_ZN8QToolTip7setFontERK5QFont": ["nothing", "address"],
     "ritual_ZN8QToolTipD1Ev": ["nothing", "address"],
-    "ritual_ZN8QToolTipC1ERKS_": ["address", "address"]
+    "ritual_ZN8QToolTipC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QToolTip": ["address"]
   }
 }

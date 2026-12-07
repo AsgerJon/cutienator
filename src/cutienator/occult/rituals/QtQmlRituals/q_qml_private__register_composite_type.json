@@ -40,6 +40,7 @@
     ],
     "ritual_set_11QQmlPrivate21RegisterCompositeType8typeName": [
       "nothing", "address", "chars"
-    ]
+    ],
+    "ritual_meta_type_QQmlPrivate_RegisterCompositeType": ["address"]
   }
 }

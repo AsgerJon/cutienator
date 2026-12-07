@@ -29,6 +29,7 @@
     ],
     "ritual_set_22QPointingDevicePrivate14EventPointData23exclusiveGrabberContext": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QPointingDevicePrivate_EventPointData": ["address"]
   }
 }

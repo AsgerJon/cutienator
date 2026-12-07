@@ -21,6 +21,7 @@
     "ritual_get_27QQuickGraphicsDevicePrivate4type": ["int", "address"],
     "ritual_set_27QQuickGraphicsDevicePrivate4type": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QQuickGraphicsDevicePrivate": ["address"]
   }
 }

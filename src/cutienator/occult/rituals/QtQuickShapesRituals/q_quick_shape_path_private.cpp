@@ -6,7 +6,43 @@
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtQuickShapes/private/qquickshape_p.h>
 #include <QtQuickShapes/private/qquickshape_p_p.h>
+#include <cstring>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  A QQuickShapePathPrivate that Python can take functions over in. Every QQuickShapePathPrivate
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQQuickShapePathPrivateCall0)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+class CuteQQuickShapePathPrivate : public QQuickShapePathPrivate {
+public:
+  using QQuickShapePathPrivate::QQuickShapePathPrivate;
+  void *taken[1] = {};
+
+  bool take(const char *key, void *call) {
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[0] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+    return false;
+  }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QQuickShapePathPrivate::writeToDebugStream(QDebug &debug) const
+  void writeToDebugStream(QDebug &debug) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQQuickShapePathPrivateCall0 cuteCall = reinterpret_cast<CuteQQuickShapePathPrivateCall0>(taken[0]);
+      cuteCall(this, &debug, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QQuickShapePathPrivate::writeToDebugStream(debug);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+};
 
 //  QQuickShapePath *QQuickShapePathPrivate::q_func()
 extern "C" Q_DECL_EXPORT
@@ -25,7 +61,7 @@ const QQuickShapePath *ritual_ZNK22QQuickShapePathPrivate6q_funcEv(
 //  QQuickShapePathPrivate::QQuickShapePathPrivate()
 extern "C" Q_DECL_EXPORT
 QQuickShapePathPrivate *ritual_ZN22QQuickShapePathPrivateC1Ev() {
-  return new QQuickShapePathPrivate();
+  return new CuteQQuickShapePathPrivate();
 }
 
 //  void QQuickShapePathPrivate::_q_fillGradientChanged()
@@ -114,4 +150,34 @@ void ritual_set_22QQuickShapePathPrivate9pathHints(
     QQuickShapePathPrivate *self,
     int value) {
   self->pathHints = QFlags<QQuickShapePath::PathHint>::fromInt(value);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  void QQuickShapePathPrivate::writeToDebugStream(QDebug &debug) const
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZNK22QQuickShapePathPrivate18writeToDebugStreamER6QDebug(
+    const QQuickShapePathPrivate *self,
+    QDebug *debug) {
+  self->QQuickShapePathPrivate::writeToDebugStream(*debug);
+}
+
+//  a Python function taken by a CuteQQuickShapePathPrivate, for the function
+//      named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QQuickShapePathPrivate(
+    QQuickShapePathPrivate *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQQuickShapePathPrivate *>(self)->take(key, call);
+}
+
+//  the QMetaType of QQuickShapePathPrivate, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQuickShapePathPrivate() {
+  return new QMetaType(QMetaType::fromType<QQuickShapePathPrivate>());
 }

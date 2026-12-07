@@ -88,6 +88,12 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSqlResult.
+  - A class of a program built on QSqlResult writes a function of
+    '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   #  The enums Qt writes inside QSqlResult, each a class in here as in C++,
@@ -124,16 +130,6 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
   #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QSqlResult'
-
-  #  The functions Qt calls itself that QSqlResult is the first to declare
-  #  and that cannot be handed to Python yet, each as Qt declares it. A class
-  #  of a program that writes one of them anew is refused, since Qt would
-  #  never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'virtual_hook': (
-          'void QSqlResult::virtual_hook(int, void *)',
-      ),
-  }
 
   #  The functions Qt calls itself that QSqlResult is the first to declare. A
   #  class of a program built on it can write one anew, and Qt then calls
@@ -291,6 +287,14 @@ class QSqlResult(CuteMixin, metaclass=MetaCute):
           ('_ZNK10QSqlResult12lastInsertIdEv',
            ('address', 'value', 'QtCore:QVariant'),
            ()),
+      ),
+      'virtual_hook': (
+          ('_ZN10QSqlResult12virtual_hookEiPv',
+           ('nothing', 'nothing', ''),
+           (
+               ('int', 'number', ''),
+               ('address', 'memory', ''),
+           )),
       ),
       'execBatch': (
           ('_ZN10QSqlResult9execBatchEb',

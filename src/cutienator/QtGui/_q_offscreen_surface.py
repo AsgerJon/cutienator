@@ -19,7 +19,7 @@ from ..QtCore import QObject
 from . import QSurface
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Optional
+  from typing import Any, Never, Optional
 
   from ..QtCore import QMetaObject, QSize
   from . import QOffscreenSurfacePrivate, QPlatformOffscreenSurface

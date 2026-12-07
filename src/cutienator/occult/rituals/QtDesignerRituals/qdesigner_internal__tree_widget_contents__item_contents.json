@@ -52,6 +52,15 @@
     ],
     "ritual_list_drop_qdesigner_internal__TreeWidgetContents__ItemContents": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_qdesigner_internal_TreeWidgetContents_ItemContents": [
+      "address"
+    ],
+    "ritual_list_meta_type_qdesigner_internal__TreeWidgetContents__ItemContents": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_qdesigner_internal__TreeWidgetContents__ItemContents": [
+      "address"
     ]
   }
 }

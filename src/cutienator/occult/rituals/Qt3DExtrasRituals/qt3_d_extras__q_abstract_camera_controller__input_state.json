@@ -73,6 +73,9 @@
     ],
     "ritual_set_10Qt3DExtras25QAbstractCameraController10InputState14shiftKeyActive": [
       "nothing", "address", "bool"
+    ],
+    "ritual_meta_type_Qt3DExtras_QAbstractCameraController_InputState": [
+      "address"
     ]
   }
 }

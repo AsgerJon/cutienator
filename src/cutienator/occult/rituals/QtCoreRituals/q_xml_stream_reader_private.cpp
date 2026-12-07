@@ -2710,3 +2710,21 @@ void ritual_ZN23QXmlStreamReaderPrivate7setTypeEN16QXmlStreamReader9TokenTypeE(
 
 #endif  // QT_CONFIG(xmlstreamreader)
 #endif  // QT_CONFIG(xmlstream)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstreamreader)
+
+//  the QMetaType of QXmlStreamReaderPrivate, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QXmlStreamReaderPrivate() {
+  return new QMetaType(QMetaType::fromType<QXmlStreamReaderPrivate>());
+}
+
+#endif  // QT_CONFIG(xmlstreamreader)
+#endif  // QT_CONFIG(xmlstream)

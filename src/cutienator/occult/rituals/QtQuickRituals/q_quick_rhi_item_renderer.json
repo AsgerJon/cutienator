@@ -38,6 +38,7 @@
     "ritual_get_21QQuickRhiItemRenderer4node": ["address", "address"],
     "ritual_set_21QQuickRhiItemRenderer4node": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickRhiItemRenderer": ["address"]
   }
 }

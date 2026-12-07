@@ -419,3 +419,35 @@ void ritual_list_drop_QTabBarPrivate__Tab_ptr(
 
 #endif  // QT_CONFIG(tabbar)
 #endif  // QT_CONFIG(tabbar)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(tabbar)
+#if QT_CONFIG(tabbar)
+
+//  the QMetaType of QTabBarPrivate::Tab, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QTabBarPrivate_Tab() {
+  return new QMetaType(QMetaType::fromType<QTabBarPrivate::Tab>());
+}
+
+//  the QMetaType of QList<QTabBarPrivate::Tab *>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QTabBarPrivate__Tab_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QTabBarPrivate::Tab *>>());
+}
+
+//  the QMetaSequence of QList<QTabBarPrivate::Tab *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QTabBarPrivate__Tab_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QTabBarPrivate::Tab *>>());
+}
+
+#endif  // QT_CONFIG(tabbar)
+#endif  // QT_CONFIG(tabbar)

@@ -300,6 +300,56 @@ else:
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QQuick3DPickResultEnums',)
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_q_quick3_d_geometry',
+       'QQuick3DGeometry.Attribute'):
+          'QQuick3DGeometry.Attribute',
+      ('_q_quick3_d_geometry',
+       'QQuick3DGeometry.TargetAttribute'):
+          'QQuick3DGeometry.TargetAttribute',
+      ('_q_quick3_d_geometry_private',
+       'QQuick3DGeometryPrivate.Subset'):
+          'QQuick3DGeometryPrivate.Subset',
+      ('_q_quick3_d_instancing',
+       'QQuick3DInstancing.InstanceTableEntry'):
+          'QQuick3DInstancing.InstanceTableEntry',
+      ('_q_quick3_d_lightmap_baker',
+       'QQuick3DLightmapBaker.BakingControl'):
+          'QQuick3DLightmapBaker.BakingControl',
+      ('_q_quick3_d_model',
+       'QQuick3DModel.Material'):
+          'QQuick3DModel.Material',
+      ('_q_quick3_d_object',
+       'QQuick3DObject.ItemChangeData'):
+          'QQuick3DObject.ItemChangeData',
+      ('_q_quick3_d_object_private',
+       'QQuick3DObjectPrivate.ChangeListener'):
+          'QQuick3DObjectPrivate.ChangeListener',
+      ('_q_quick3_d_object_private',
+       'QQuick3DObjectPrivate.ConnectionKey'):
+          'QQuick3DObjectPrivate.ConnectionKey',
+      ('_q_quick3_d_object_private',
+       'QQuick3DObjectPrivate.ExtraData'):
+          'QQuick3DObjectPrivate.ExtraData',
+      ('_q_quick3_d_property_changed_tracker',
+       'QQuick3DPropertyChangedTracker.Tracked'):
+          'QQuick3DPropertyChangedTracker.Tracked',
+      ('_q_quick3_d_render_stats',
+       'QQuick3DRenderStats.Results'):
+          'QQuick3DRenderStats.Results',
+      ('_q_quick3_d_scene_manager',
+       'QQuick3DSceneManager.LightmapSourceTracker'):
+          'QQuick3DSceneManager.LightmapSourceTracker',
+      ('_q_quick3_d_viewport',
+       'QQuick3DViewport.SubsceneInfo'):
+          'QQuick3DViewport.SubsceneInfo',
+      ('_q_quick3_d_viewport',
+       'QQuick3DViewport.TouchState'):
+          'QQuick3DViewport.TouchState',
+  }
 
 
   def __getattr__(name: str) -> Any:

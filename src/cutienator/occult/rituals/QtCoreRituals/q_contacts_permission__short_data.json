@@ -11,6 +11,7 @@
     "ritual_set_19QContactsPermission9ShortData4mode": [
       "nothing", "address", "unsigned char"
     ],
-    "ritual_ZN19QContactsPermission9ShortDataD1Ev": ["nothing", "address"]
+    "ritual_ZN19QContactsPermission9ShortDataD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QContactsPermission_ShortData": ["address"]
   }
 }

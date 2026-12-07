@@ -32,6 +32,9 @@
     "ritual_list_at_Qt3DCore__NodeTreeChange": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_Qt3DCore__NodeTreeChange": ["nothing", "address"]
+    "ritual_list_drop_Qt3DCore__NodeTreeChange": ["nothing", "address"],
+    "ritual_meta_type_Qt3DCore_NodeTreeChange": ["address"],
+    "ritual_list_meta_type_Qt3DCore__NodeTreeChange": ["address"],
+    "ritual_list_meta_sequence_Qt3DCore__NodeTreeChange": ["address"]
   }
 }

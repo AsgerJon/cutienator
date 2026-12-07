@@ -89,49 +89,79 @@ inline int QLatin1Codec::mibEnum() const
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 #if QT_CONFIG(textcodec)
-typedef const QByteArray * (*CuteQLatin1CodecCall0)(const void *, const QChar *, int, QTextCodec::ConverterState *, int *);
+typedef QString * (*CuteQLatin1CodecCall0)(const void *, const char *, int, QTextCodec::ConverterState *, int *);
 #endif  // QT_CONFIG(textcodec)
 #if QT_CONFIG(textcodec)
-typedef const QByteArray * (*CuteQLatin1CodecCall1)(const void *, int *);
+typedef const QByteArray * (*CuteQLatin1CodecCall1)(const void *, const QChar *, int, QTextCodec::ConverterState *, int *);
 #endif  // QT_CONFIG(textcodec)
 #if QT_CONFIG(textcodec)
-typedef const QList<QByteArray> * (*CuteQLatin1CodecCall2)(const void *, int *);
+typedef const QByteArray * (*CuteQLatin1CodecCall2)(const void *, int *);
 #endif  // QT_CONFIG(textcodec)
 #if QT_CONFIG(textcodec)
-typedef int (*CuteQLatin1CodecCall3)(const void *, int *);
+typedef const QList<QByteArray> * (*CuteQLatin1CodecCall3)(const void *, int *);
+#endif  // QT_CONFIG(textcodec)
+#if QT_CONFIG(textcodec)
+typedef int (*CuteQLatin1CodecCall4)(const void *, int *);
 #endif  // QT_CONFIG(textcodec)
 class CuteQLatin1Codec : public QLatin1Codec {
 public:
   using QLatin1Codec::QLatin1Codec;
-  void *taken[4] = {};
+  void *taken[5] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(textcodec)
-    if (!std::strcmp(key, "_ZNK10QTextCodec18convertFromUnicodeEPK5QChariPN20QStringConverterBase5StateE")) {
+    if (!std::strcmp(key, "_ZNK10QTextCodec16convertToUnicodeEPKciPN20QStringConverterBase5StateE")) {
       taken[0] = call;
       return true;
     }
 #endif  // QT_CONFIG(textcodec)
 #if QT_CONFIG(textcodec)
-    if (!std::strcmp(key, "_ZNK10QTextCodec4nameEv")) {
+    if (!std::strcmp(key, "_ZNK10QTextCodec18convertFromUnicodeEPK5QChariPN20QStringConverterBase5StateE")) {
       taken[1] = call;
       return true;
     }
 #endif  // QT_CONFIG(textcodec)
 #if QT_CONFIG(textcodec)
-    if (!std::strcmp(key, "_ZNK10QTextCodec7aliasesEv")) {
+    if (!std::strcmp(key, "_ZNK10QTextCodec4nameEv")) {
       taken[2] = call;
       return true;
     }
 #endif  // QT_CONFIG(textcodec)
 #if QT_CONFIG(textcodec)
-    if (!std::strcmp(key, "_ZNK10QTextCodec7mibEnumEv")) {
+    if (!std::strcmp(key, "_ZNK10QTextCodec7aliasesEv")) {
       taken[3] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(textcodec)
+#if QT_CONFIG(textcodec)
+    if (!std::strcmp(key, "_ZNK10QTextCodec7mibEnumEv")) {
+      taken[4] = call;
       return true;
     }
 #endif  // QT_CONFIG(textcodec)
     return false;
   }
+
+#if QT_CONFIG(textcodec)
+  //  QString QLatin1Codec::convertToUnicode(const char *a0, int a1,
+  //      ConverterState *a2) const
+  QString convertToUnicode(
+      const char *a0,
+      int a1,
+      QTextCodec::ConverterState *a2) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQLatin1CodecCall0 cuteCall = reinterpret_cast<CuteQLatin1CodecCall0>(taken[0]);
+      QString * cuteGiven = cuteCall(this, a0, a1, a2, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
+      }
+    }
+    return QLatin1Codec::convertToUnicode(a0, a1, a2);
+  }
+#endif  // QT_CONFIG(textcodec)
 
 #if QT_CONFIG(textcodec)
   //  QByteArray QLatin1Codec::convertFromUnicode(const QChar *a0, int a1,
@@ -140,9 +170,9 @@ public:
       const QChar *a0,
       int a1,
       QTextCodec::ConverterState *a2) const override {
-    if (taken[0]) {
+    if (taken[1]) {
       int cuteHandled = 0;
-      CuteQLatin1CodecCall0 cuteCall = reinterpret_cast<CuteQLatin1CodecCall0>(taken[0]);
+      CuteQLatin1CodecCall1 cuteCall = reinterpret_cast<CuteQLatin1CodecCall1>(taken[1]);
       const QByteArray * cuteGiven = cuteCall(this, a0, a1, a2, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -153,9 +183,9 @@ public:
 #if QT_CONFIG(textcodec)
   //  QByteArray QLatin1Codec::name() const
   QByteArray name() const override {
-    if (taken[1]) {
+    if (taken[2]) {
       int cuteHandled = 0;
-      CuteQLatin1CodecCall1 cuteCall = reinterpret_cast<CuteQLatin1CodecCall1>(taken[1]);
+      CuteQLatin1CodecCall2 cuteCall = reinterpret_cast<CuteQLatin1CodecCall2>(taken[2]);
       const QByteArray * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -166,9 +196,9 @@ public:
 #if QT_CONFIG(textcodec)
   //  QList<QByteArray> QLatin1Codec::aliases() const
   QList<QByteArray> aliases() const override {
-    if (taken[2]) {
+    if (taken[3]) {
       int cuteHandled = 0;
-      CuteQLatin1CodecCall2 cuteCall = reinterpret_cast<CuteQLatin1CodecCall2>(taken[2]);
+      CuteQLatin1CodecCall3 cuteCall = reinterpret_cast<CuteQLatin1CodecCall3>(taken[3]);
       const QList<QByteArray> * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -179,9 +209,9 @@ public:
 #if QT_CONFIG(textcodec)
   //  int QLatin1Codec::mibEnum() const
   int mibEnum() const override {
-    if (taken[3]) {
+    if (taken[4]) {
       int cuteHandled = 0;
-      CuteQLatin1CodecCall3 cuteCall = reinterpret_cast<CuteQLatin1CodecCall3>(taken[3]);
+      CuteQLatin1CodecCall4 cuteCall = reinterpret_cast<CuteQLatin1CodecCall4>(taken[4]);
       int cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -301,6 +331,35 @@ extern "C" Q_DECL_EXPORT
 QList<QByteArray> *ritual_own_ZNK12QLatin1Codec7aliasesEv(
     const QLatin1Codec *self) {
   return new QList<QByteArray>(self->QLatin1Codec::aliases());
+}
+
+#endif  // QT_CONFIG(textcodec)
+#endif  // QT_CONFIG(textcodec)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(textcodec)
+#if QT_CONFIG(textcodec)
+
+//  QString QLatin1Codec::convertToUnicode(const char *a0, int a1,
+//      ConverterState *a2) const
+extern "C" Q_DECL_EXPORT
+QString *ritual_own_ZNK12QLatin1Codec16convertToUnicodeEPKciPN20QStringConverterBase5StateE(
+    const QLatin1Codec *self,
+    const char *a0,
+    int a1,
+    QTextCodec::ConverterState *a2) {
+  return new QString(self->QLatin1Codec::convertToUnicode(a0, a1, a2));
+}
+
+//  the QMetaType of QLatin1Codec, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QLatin1Codec() {
+  return new QMetaType(QMetaType::fromType<QLatin1Codec>());
 }
 
 #endif  // QT_CONFIG(textcodec)

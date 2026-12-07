@@ -13,6 +13,9 @@
     ],
     "ritual_take_qdesigner_internal_InsertActionIntoCommand": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_qdesigner_internal_InsertActionIntoCommand": [
+      "address"
     ]
   }
 }

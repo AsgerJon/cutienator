@@ -34,6 +34,7 @@
     ],
     "ritual_set_3QV48Compiler7Codegen15TailCallBlocker6_onoff": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QV4_Compiler_Codegen_TailCallBlocker": ["address"]
   }
 }

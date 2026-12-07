@@ -71,6 +71,7 @@
     ],
     "ritual_ZN14QOutlineMapper15convertElementsEPK7QPointFPKN12QPainterPath11ElementTypeEi": [
       "nothing", "address", "address", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QOutlineMapper": ["address"]
   }
 }

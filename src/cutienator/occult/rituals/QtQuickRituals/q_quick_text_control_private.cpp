@@ -43,6 +43,7 @@
 #include <QtCore/qmetaobject.h>
 #include <QtQml/private/qqmlglobal_p.h>
 #include <QtQuick/private/qquickdeliveryagent_p_p.h>
+#include <cstring>
 #endif
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
@@ -288,6 +289,41 @@ inline QRectF QQuickTextControlPrivate::rectForPosition(int position) const
 #endif  // !defined(QT_NO_TEXTCONTROL)
 //  -----------------------------------------------------------------------
 
+//  A QQuickTextControlPrivate that Python can take functions over in. Every QQuickTextControlPrivate
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQQuickTextControlPrivateCall0)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+class CuteQQuickTextControlPrivate : public QQuickTextControlPrivate {
+public:
+  using QQuickTextControlPrivate::QQuickTextControlPrivate;
+  void *taken[1] = {};
+
+  bool take(const char *key, void *call) {
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[0] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+    return false;
+  }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQQuickTextControlPrivateCall0 cuteCall = reinterpret_cast<CuteQQuickTextControlPrivateCall0>(taken[0]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+};
+
 //  QQuickTextControl *QQuickTextControlPrivate::q_func()
 extern "C" Q_DECL_EXPORT
 QQuickTextControl *ritual_ZN24QQuickTextControlPrivate6q_funcEv(
@@ -305,7 +341,7 @@ const QQuickTextControl *ritual_ZNK24QQuickTextControlPrivate6q_funcEv(
 //  QQuickTextControlPrivate::QQuickTextControlPrivate()
 extern "C" Q_DECL_EXPORT
 QQuickTextControlPrivate *ritual_ZN24QQuickTextControlPrivateC1Ev() {
-  return new QQuickTextControlPrivate();
+  return new CuteQQuickTextControlPrivate();
 }
 
 #if !defined(QT_NO_TEXTCONTROL)
@@ -962,3 +998,26 @@ QRectF *ritual_ZNK24QQuickTextControlPrivate15rectForPositionEi(
   return new QRectF(self->rectForPosition(position));
 }
 #endif  // !defined(QT_NO_TEXTCONTROL)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  a Python function taken by a CuteQQuickTextControlPrivate, for the
+//      function named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QQuickTextControlPrivate(
+    QQuickTextControlPrivate *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQQuickTextControlPrivate *>(self)->take(key, call);
+}
+
+//  the QMetaType of QQuickTextControlPrivate, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQuickTextControlPrivate() {
+  return new QMetaType(QMetaType::fromType<QQuickTextControlPrivate>());
+}

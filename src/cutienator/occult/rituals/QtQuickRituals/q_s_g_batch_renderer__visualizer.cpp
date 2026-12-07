@@ -219,3 +219,16 @@ void ritual_set_16QSGBatchRenderer10Visualizer15m_visualizeMode(
     QSGBatchRenderer::Visualizer::VisualizeMode value) {
   self->m_visualizeMode = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QSGBatchRenderer::Visualizer, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSGBatchRenderer_Visualizer() {
+  return new QMetaType(QMetaType::fromType<QSGBatchRenderer::Visualizer>());
+}

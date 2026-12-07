@@ -24,6 +24,7 @@
     "ritual_get_10Qt3DRender6Render5Layer11m_recursive": ["bool", "address"],
     "ritual_set_10Qt3DRender6Render5Layer11m_recursive": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_Render_Layer": ["address"]
   }
 }

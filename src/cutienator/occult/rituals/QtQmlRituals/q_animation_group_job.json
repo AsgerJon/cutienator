@@ -67,6 +67,7 @@
     ],
     "ritual_own_ZN18QAnimationGroupJob16animationRemovedEP21QAbstractAnimationJobS1_S1_": [
       "nothing", "address", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QAnimationGroupJob": ["address"]
   }
 }

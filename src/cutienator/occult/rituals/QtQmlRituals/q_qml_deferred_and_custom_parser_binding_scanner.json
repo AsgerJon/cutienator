@@ -34,6 +34,7 @@
     ],
     "ritual_set_41QQmlDeferredAndCustomParserBindingScanner17_seenObjectWithId": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QQmlDeferredAndCustomParserBindingScanner": ["address"]
   }
 }

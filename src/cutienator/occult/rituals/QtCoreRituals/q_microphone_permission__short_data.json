@@ -5,6 +5,7 @@
   ],
   "sigils": {
     "ritual_ZN21QMicrophonePermission9ShortDataC1Ev": ["address"],
-    "ritual_ZN21QMicrophonePermission9ShortDataD1Ev": ["nothing", "address"]
+    "ritual_ZN21QMicrophonePermission9ShortDataD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QMicrophonePermission_ShortData": ["address"]
   }
 }

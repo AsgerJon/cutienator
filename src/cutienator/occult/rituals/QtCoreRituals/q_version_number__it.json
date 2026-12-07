@@ -39,6 +39,7 @@
     "ritual_drop_QVersionNumber_It__QVersionNumber_It": [
       "nothing", "address"
     ],
-    "ritual_ZN14QVersionNumber2ItD1Ev": ["nothing", "address"]
+    "ritual_ZN14QVersionNumber2ItD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QVersionNumber_It": ["address"]
   }
 }

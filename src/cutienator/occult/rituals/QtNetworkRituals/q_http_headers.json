@@ -179,6 +179,10 @@
     "ritual_cute_http_headers_date_count": ["long long", "address"],
     "ritual_cute_http_headers_date_at": ["address", "address", "long long"],
     "ritual_cute_http_headers_to_pairs": ["address", "address"],
-    "ritual_cute_http_headers_from_pairs": ["address", "address"]
+    "ritual_cute_http_headers_from_pairs": ["address", "address"],
+    "ritual_meta_type_QHttpHeaders": ["address"],
+    "ritual_method_list_QHttpHeaders": ["address"],
+    "ritual_list_meta_type_QHttpHeaders__WellKnownHeader": ["address"],
+    "ritual_list_meta_sequence_QHttpHeaders__WellKnownHeader": ["address"]
   }
 }

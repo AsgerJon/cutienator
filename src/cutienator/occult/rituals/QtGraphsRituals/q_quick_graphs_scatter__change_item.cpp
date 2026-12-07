@@ -111,3 +111,34 @@ void ritual_list_drop_QQuickGraphsScatter__ChangeItem(
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_scatter3d))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_scatter3d))
+
+//  the QMetaType of QQuickGraphsScatter::ChangeItem, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQuickGraphsScatter_ChangeItem() {
+  return new QMetaType(QMetaType::fromType<QQuickGraphsScatter::ChangeItem>());
+}
+
+//  the QMetaType of QList<QQuickGraphsScatter::ChangeItem>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QQuickGraphsScatter__ChangeItem() {
+  return new QMetaType(QMetaType::fromType<QList<QQuickGraphsScatter::ChangeItem>>());
+}
+
+//  the QMetaSequence of QList<QQuickGraphsScatter::ChangeItem>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QQuickGraphsScatter__ChangeItem() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QQuickGraphsScatter::ChangeItem>>());
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_scatter3d))

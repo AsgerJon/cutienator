@@ -21,6 +21,8 @@ from ..occult import Rituals
 from . import Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never
+
   from . import QLatin1String
 else:
   #  The cute classes this file names and is not built on. Each is brought in

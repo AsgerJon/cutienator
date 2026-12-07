@@ -122,6 +122,12 @@
     ],
     "ritual_qset_drop_Qt3DRender__QShaderProgram__ShaderType": [
       "nothing", "address"
+    ],
+    "ritual_qset_meta_type_Qt3DRender__QShaderProgram__ShaderType": [
+      "address"
+    ],
+    "ritual_qset_meta_sequence_Qt3DRender__QShaderProgram__ShaderType": [
+      "address"
     ]
   }
 }

@@ -89,6 +89,9 @@
     "ritual_get_13QWidgetWindow12m_dragTarget": ["address", "address"],
     "ritual_set_13QWidgetWindow12m_dragTarget": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN13QWidgetWindow11nativeEventERK10QByteArrayPvPx": [
+      "bool", "address", "address", "address", "address"
     ]
   }
 }

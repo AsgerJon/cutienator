@@ -101,6 +101,7 @@
     "ritual_cute_vulkan_extension_count": ["long long", "address"],
     "ritual_cute_vulkan_extension_at": [
       "address", "address", "long long"
-    ]
+    ],
+    "ritual_meta_type_QVulkanInstance": ["address"]
   }
 }

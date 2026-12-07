@@ -14,6 +14,11 @@
     ],
     "ritual_ZNK13QSSGSceneDesc12PropertyCall3getERK14QQuick3DObjectPPKv": [
       "bool", "address", "address", "address"
-    ]
+    ],
+    "ritual_ZN13QSSGSceneDesc12PropertyCallC1Ev": ["address"],
+    "ritual_take_QSSGSceneDesc_PropertyCall": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QSSGSceneDesc_PropertyCall": ["address"]
   }
 }

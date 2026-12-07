@@ -32,6 +32,8 @@
     "ritual_get_9QConfFile9addedKeys": ["address", "address"],
     "ritual_set_9QConfFile9addedKeys": ["nothing", "address", "address"],
     "ritual_get_9QConfFile11removedKeys": ["address", "address"],
-    "ritual_set_9QConfFile11removedKeys": ["nothing", "address", "address"]
+    "ritual_set_9QConfFile11removedKeys": ["nothing", "address", "address"],
+    "ritual_list_meta_type_QConfFile_ptr": ["address"],
+    "ritual_list_meta_sequence_QConfFile_ptr": ["address"]
   }
 }

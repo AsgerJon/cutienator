@@ -25,6 +25,7 @@
     ],
     "ritual_set_27QMagnetometerReadingPrivate16calibrationLevel": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_meta_type_QMagnetometerReadingPrivate": ["address"]
   }
 }

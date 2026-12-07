@@ -98,6 +98,7 @@
     ],
     "ritual_get_QSvgHandler__ssp_QSvgPaintServer": ["address", "address"],
     "ritual_share_QSvgHandler__ssp_QSvgPaintServer": ["address", "address"],
-    "ritual_drop_QSvgHandler__ssp_QSvgPaintServer": ["nothing", "address"]
+    "ritual_drop_QSvgHandler__ssp_QSvgPaintServer": ["nothing", "address"],
+    "ritual_meta_type_QSvgHandler": ["address"]
   }
 }

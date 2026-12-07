@@ -25,6 +25,7 @@
     ],
     "ritual_set_27QAccessibleValueChangeEvent7m_value": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QAccessibleValueChangeEvent": ["address"]
   }
 }

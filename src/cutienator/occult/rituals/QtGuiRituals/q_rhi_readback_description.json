@@ -42,6 +42,7 @@
     "ritual_get_23QRhiReadbackDescription6m_rect": ["address", "address"],
     "ritual_set_23QRhiReadbackDescription6m_rect": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QRhiReadbackDescription": ["address"]
   }
 }

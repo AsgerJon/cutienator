@@ -40,6 +40,7 @@
     ],
     "ritual_set_29TranslationBindingInformation6column": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_TranslationBindingInformation": ["address"]
   }
 }

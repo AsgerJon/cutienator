@@ -52,6 +52,7 @@
     "ritual_set_15QPicturePrivate8pen_list": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN15QPicturePrivate11resetFormatEv": ["nothing", "address"]
+    "ritual_ZN15QPicturePrivate11resetFormatEv": ["nothing", "address"],
+    "ritual_meta_type_QPicturePrivate": ["address"]
   }
 }

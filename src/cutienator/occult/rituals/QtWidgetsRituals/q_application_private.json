@@ -211,6 +211,10 @@
     "ritual_get_19QApplicationPrivate13toolTipWidget": ["address", "address"],
     "ritual_set_19QApplicationPrivate13toolTipWidget": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_own_ZN19QApplicationPrivate20handlePaletteChangedEPKc": [
+      "nothing", "address", "chars"
+    ],
+    "ritual_meta_type_QApplicationPrivate": ["address"]
   }
 }

@@ -31,6 +31,9 @@
     ],
     "ritual_list_drop_DocumentModel__AbstractState_ptr": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_DocumentModel_AbstractState": ["address"],
+    "ritual_list_meta_type_DocumentModel__AbstractState_ptr": ["address"],
+    "ritual_list_meta_sequence_DocumentModel__AbstractState_ptr": ["address"]
   }
 }

@@ -320,3 +320,30 @@ void ritual_map_drop_QHash_quint32_QHttpServerResponderPrivate_ptr(
     QHash<quint32, QHttpServerResponderPrivate *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QHttpServerResponderPrivate, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QHttpServerResponderPrivate() {
+  return new QMetaType(QMetaType::fromType<QHttpServerResponderPrivate>());
+}
+
+//  the QMetaType of QHash<quint32, QHttpServerResponderPrivate *>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_quint32_QHttpServerResponderPrivate_ptr() {
+  return new QMetaType(QMetaType::fromType<QHash<quint32, QHttpServerResponderPrivate *>>());
+}
+
+//  the QMetaAssociation of QHash<quint32, QHttpServerResponderPrivate *>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_quint32_QHttpServerResponderPrivate_ptr() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<quint32, QHttpServerResponderPrivate *>>());
+}

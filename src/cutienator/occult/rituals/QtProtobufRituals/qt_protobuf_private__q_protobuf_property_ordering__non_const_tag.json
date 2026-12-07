@@ -10,6 +10,9 @@
     ],
     "ritual_ZN17QtProtobufPrivate25QProtobufPropertyOrdering11NonConstTagD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QtProtobufPrivate_QProtobufPropertyOrdering_NonConstTag": [
+      "address"
     ]
   }
 }

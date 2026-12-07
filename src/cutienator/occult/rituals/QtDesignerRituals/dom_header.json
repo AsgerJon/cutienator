@@ -28,6 +28,7 @@
     "ritual_get_9DomHeader19m_has_attr_location": ["bool", "address"],
     "ritual_set_9DomHeader19m_has_attr_location": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_DomHeader": ["address"]
   }
 }

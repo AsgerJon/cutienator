@@ -894,3 +894,15 @@ QCRhiColorGlyphCache::GlyphData *ritual_get_20QCRhiColorGlyphCache14m_invalidGly
     QCRhiColorGlyphCache *self) {
   return new QCRhiColorGlyphCache::GlyphData(self->m_invalidGlyph);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QCRhiColorGlyphCache, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QCRhiColorGlyphCache() {
+  return new QMetaType(QMetaType::fromType<QCRhiColorGlyphCache>());
+}

@@ -19,6 +19,7 @@
     ],
     "ritual_set_20QVectorPathConverter15QVectorPathData5flags": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QVectorPathConverter_QVectorPathData": ["address"]
   }
 }

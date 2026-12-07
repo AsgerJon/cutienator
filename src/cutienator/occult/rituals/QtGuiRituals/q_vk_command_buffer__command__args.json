@@ -9,6 +9,7 @@
     "ritual_ZN16QVkCommandBuffer7Command4ArgsC1Ev": ["address"],
     "ritual_ZN16QVkCommandBuffer7Command4ArgsC1ERKS1_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QVkCommandBuffer_Command_Args": ["address"]
   }
 }

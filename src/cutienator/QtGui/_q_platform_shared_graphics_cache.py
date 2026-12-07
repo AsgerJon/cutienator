@@ -82,6 +82,13 @@ class QPlatformSharedGraphicsCache(QObject):
   - Qt tells when it has removed the C++ QPlatformSharedGraphicsCache. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
+  - A class of a program built on QPlatformSharedGraphicsCache writes a
+    function of '__virtual_functions__' in the shape of the cute function of
+    its name. Where Qt hands text as C has it, it is handed a 'str'; where Qt
+    hands memory, an address as a whole number, bytes as 'bytes', or memory
+    to fill as a memoryview for the call alone; a number Qt takes back
+    through its address it gives back after its result. See
+    'CuteMixin._turnHanded'.
   """
 
   #  The enums Qt writes inside QPlatformSharedGraphicsCache, each a class in
@@ -172,29 +179,6 @@ class QPlatformSharedGraphicsCache(QObject):
   __take_ritual__ = 'ritual_take_QPlatformSharedGraphicsCache'
 
   #  The functions Qt calls itself that QPlatformSharedGraphicsCache is the
-  #  first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'textureIdForBuffer': (
-          'uint QPlatformSharedGraphicsCache::textureIdForBuffer(void *)',
-      ),
-      'referenceBuffer': (
-          'void QPlatformSharedGraphicsCache::referenceBuffer(void *)',
-      ),
-      'dereferenceBuffer': (
-          'bool QPlatformSharedGraphicsCache::dereferenceBuffer(void *)',
-      ),
-      'sizeOfBuffer': (
-          'QSize QPlatformSharedGraphicsCache::sizeOfBuffer(void *)',
-      ),
-      'eglImageForBuffer': (
-          'void *QPlatformSharedGraphicsCache::eglImageForBuffer(void *)',
-      ),
-  }
-
-  #  The functions Qt calls itself that QPlatformSharedGraphicsCache is the
   #  first to declare. A class of a program built on it can write one anew,
   #  and Qt then calls that. For each name: the key C++ knows the function
   #  by, what it gives, and what it takes.
@@ -253,6 +237,41 @@ class QPlatformSharedGraphicsCache(QObject):
           ('_ZNK28QPlatformSharedGraphicsCache19requestBatchStartedEv',
            ('bool', 'number', ''),
            ()),
+      ),
+      'textureIdForBuffer': (
+          ('_ZN28QPlatformSharedGraphicsCache18textureIdForBufferEPv',
+           ('unsigned int', 'number', ''),
+           (
+               ('address', 'memory', ''),
+           )),
+      ),
+      'referenceBuffer': (
+          ('_ZN28QPlatformSharedGraphicsCache15referenceBufferEPv',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'memory', ''),
+           )),
+      ),
+      'dereferenceBuffer': (
+          ('_ZN28QPlatformSharedGraphicsCache17dereferenceBufferEPv',
+           ('bool', 'number', ''),
+           (
+               ('address', 'memory', ''),
+           )),
+      ),
+      'sizeOfBuffer': (
+          ('_ZN28QPlatformSharedGraphicsCache12sizeOfBufferEPv',
+           ('address', 'value', 'QtCore:QSize'),
+           (
+               ('address', 'memory', ''),
+           )),
+      ),
+      'eglImageForBuffer': (
+          ('_ZN28QPlatformSharedGraphicsCache17eglImageForBufferEPv',
+           ('address', 'memory', ''),
+           (
+               ('address', 'memory', ''),
+           )),
       ),
   }
 
@@ -519,7 +538,7 @@ class QPlatformSharedGraphicsCache(QObject):
 
   @overload(object)
   @abstract
-  def textureIdForBuffer(self, bufferId: object) -> int:
+  def textureIdForBuffer(self, bufferId: Optional[int]) -> int:
     """
     Qt's 'uint QPlatformSharedGraphicsCache::textureIdForBuffer(void
     *bufferId)', an abstract method: a class built on
@@ -533,17 +552,14 @@ class QPlatformSharedGraphicsCache(QObject):
     Parameters
     ----------
 
-    bufferId : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+    bufferId : Optional[int]
+      The address Qt hands, a whole number, as a 'c_void_p' of ctypes holds
+      it. None where Qt hands no address.
     """
 
   @overload(object)
   @abstract
-  def referenceBuffer(self, bufferId: object) -> None:
+  def referenceBuffer(self, bufferId: Optional[int]) -> None:
     """
     Qt's 'void QPlatformSharedGraphicsCache::referenceBuffer(void
     *bufferId)', an abstract method: a class built on
@@ -557,17 +573,14 @@ class QPlatformSharedGraphicsCache(QObject):
     Parameters
     ----------
 
-    bufferId : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+    bufferId : Optional[int]
+      The address Qt hands, a whole number, as a 'c_void_p' of ctypes holds
+      it. None where Qt hands no address.
     """
 
   @overload(object)
   @abstract
-  def dereferenceBuffer(self, bufferId: object) -> bool:
+  def dereferenceBuffer(self, bufferId: Optional[int]) -> bool:
     """
     Qt's 'bool QPlatformSharedGraphicsCache::dereferenceBuffer(void
     *bufferId)', an abstract method: a class built on
@@ -581,17 +594,14 @@ class QPlatformSharedGraphicsCache(QObject):
     Parameters
     ----------
 
-    bufferId : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+    bufferId : Optional[int]
+      The address Qt hands, a whole number, as a 'c_void_p' of ctypes holds
+      it. None where Qt hands no address.
     """
 
   @overload(object)
   @abstract
-  def sizeOfBuffer(self, bufferId: object) -> QSize:
+  def sizeOfBuffer(self, bufferId: Optional[int]) -> QSize:
     """
     Qt's 'QSize QPlatformSharedGraphicsCache::sizeOfBuffer(void *bufferId)',
     an abstract method: a class built on QPlatformSharedGraphicsCache writes
@@ -604,12 +614,9 @@ class QPlatformSharedGraphicsCache(QObject):
     Parameters
     ----------
 
-    bufferId : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+    bufferId : Optional[int]
+      The address Qt hands, a whole number, as a 'c_void_p' of ctypes holds
+      it. None where Qt hands no address.
 
     Returns
     -------
@@ -620,7 +627,7 @@ class QPlatformSharedGraphicsCache(QObject):
 
   @overload(object)
   @abstract
-  def eglImageForBuffer(self, bufferId: object) -> Optional[int]:
+  def eglImageForBuffer(self, bufferId: Optional[int]) -> Optional[int]:
     """
     Qt's 'void *QPlatformSharedGraphicsCache::eglImageForBuffer(void
     *bufferId)', an abstract method: a class built on
@@ -634,19 +641,15 @@ class QPlatformSharedGraphicsCache(QObject):
     Parameters
     ----------
 
-    bufferId : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+    bufferId : Optional[int]
+      The address Qt hands, a whole number, as a 'c_void_p' of ctypes holds
+      it. None where Qt hands no address.
 
     Returns
     -------
 
     Optional[int]
-      The address Qt gave back, a 'void *', as a number; None when Qt gave
-      back no address.
+      The address to give Qt, a whole number, or None for no address.
     """
 
   @overload(QByteArray, QList['quint32'])

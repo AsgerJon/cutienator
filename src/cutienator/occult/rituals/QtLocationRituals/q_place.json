@@ -104,6 +104,9 @@
     "ritual_list_add_QPlace": ["nothing", "address", "address"],
     "ritual_list_size_QPlace": ["long long", "address"],
     "ritual_list_at_QPlace": ["address", "address", "long long"],
-    "ritual_list_drop_QPlace": ["nothing", "address"]
+    "ritual_list_drop_QPlace": ["nothing", "address"],
+    "ritual_meta_type_QPlace": ["address"],
+    "ritual_list_meta_type_QPlace": ["address"],
+    "ritual_list_meta_sequence_QPlace": ["address"]
   }
 }

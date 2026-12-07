@@ -67,6 +67,10 @@
     ],
     "ritual_drop_QGrpcOperationContextPrivate__ssp_QAbstractProtobufSerializer": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_take_QGrpcOperationContextPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QGrpcOperationContextPrivate": ["address"]
   }
 }

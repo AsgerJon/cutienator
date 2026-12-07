@@ -141,6 +141,7 @@
     ],
     "ritual_cute_debug_put_tuple_like": [
       "nothing", "address", "chars", "chars", "size_t", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QDebug": ["address"]
   }
 }

@@ -212,3 +212,30 @@ void ritual_list_drop_QSSGRenderRay__IntersectionResult(
     QList<QSSGRenderRay::IntersectionResult> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QSSGRenderRay::IntersectionResult, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSSGRenderRay_IntersectionResult() {
+  return new QMetaType(QMetaType::fromType<QSSGRenderRay::IntersectionResult>());
+}
+
+//  the QMetaType of QList<QSSGRenderRay::IntersectionResult>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QSSGRenderRay__IntersectionResult() {
+  return new QMetaType(QMetaType::fromType<QList<QSSGRenderRay::IntersectionResult>>());
+}
+
+//  the QMetaSequence of QList<QSSGRenderRay::IntersectionResult>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QSSGRenderRay__IntersectionResult() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QSSGRenderRay::IntersectionResult>>());
+}

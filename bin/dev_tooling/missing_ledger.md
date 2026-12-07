@@ -55,27 +55,27 @@ first, then, for a reason that only names a type, by the kind of that
 type. The detail of
 every stub (which class, which function, its reason) is in the `.tsv`.
 
-## The ledger (2026-12-07 after batch 4, stubs_detail_20261207b.tsv; baseline 2026-12-02)
+## The ledger (2026-12-08 after the finishing class run, stubs_detail_20261207c.tsv; baseline 2026-12-02)
 
 | #  | Missing                                            | Public | Private | Total | Public 12-02 | Total 12-02 | State |
 |----|----------------------------------------------------|-------:|--------:|------:|-------------:|------------:|-------|
-| 1  | Leans on something Qt's library does not export    |      1 |   2,801 | 2,802 |           19 |       2,818 | open  |
+| 1  | Leans on something Qt's library does not export    |      1 |   2,802 | 2,803 |           19 |       2,818 | open  |
 |    | and that has no code to copy                       |        |         |       |              |             |       |
-| 2  | Qt's code does not compile copied out of its .cpp  |      2 |   1,134 | 1,136 |           80 |       1,215 | open  |
+| 2  | Qt's code does not compile copied out of its .cpp  |      2 |   1,131 | 1,133 |           80 |       1,215 | open  |
 |    | file                                               |        |         |       |              |             |       |
-| 3  | Lists, maps, sets of types not made yet            |     29 |     284 |   313 |          319 |         941 | part  |
-| 4  | Smart pointers (QSharedPointer, unique_ptr,        |     19 |     359 |   378 |           84 |         615 | part  |
+| 3  | Lists, maps, sets of types not made yet            |     13 |     263 |   276 |          319 |         941 | part  |
+| 4  | Smart pointers (QSharedPointer, unique_ptr,        |     19 |     355 |   374 |           84 |         615 | part  |
 |    | ...Ptr)                                            |        |         |       |              |             |       |
 | 5  | Not exported by Qt's library, and no code of it    |     52 |     524 |   576 |           66 |         593 | open  |
 |    | can be copied                                      |        |         |       |              |             |       |
 | 6  | Function Templates: a pattern, no single function  |     13 |     294 |   307 |          221 |         516 | open  |
-| 7  | Other classes with no cute class yet               |     68 |     238 |   306 |           70 |         333 | open  |
-| 8  | Other templates with no cute class (QMatrix3x3,    |      1 |     248 |   249 |           13 |         261 | open  |
+| 7  | Other classes with no cute class yet               |     68 |     248 |   316 |           70 |         333 | open  |
+| 8  | Other templates with no cute class (QMatrix3x3,    |      1 |     253 |   254 |           13 |         261 | open  |
 |    | ...)                                               |        |         |       |              |             |       |
-| 9  | Abstract classes whose abstract methods cannot all |     67 |      78 |   145 |          100 |         223 | open  |
+| 9  | Abstract classes whose abstract methods cannot all |     48 |      61 |   109 |          100 |         223 | open  |
 |    | be handed over: no constructor                     |        |         |       |              |             |       |
-| 10 | The compiler refuses the ritual as written         |     14 |     162 |   176 |           36 |         213 | open  |
-| 11 | Enums with no class to name them, or of a class    |      0 |      44 |    44 |           61 |         206 | part  |
+| 10 | The compiler refuses the ritual as written         |     14 |     167 |   181 |           36 |         213 | open  |
+| 11 | Enums with no class to name them, or of a class    |      0 |      42 |    42 |           61 |         206 | part  |
 |    | the generator fails to name                        |        |         |       |              |             |       |
 | 12 | C++ iterators (stubs that stay say Python's way;   |    105 |      56 |   161 |          150 |         198 | part  |
 |    | 25 of them sort as unsorted; 43 steps and reads    |        |         |       |              |             |       |
@@ -85,17 +85,17 @@ every stub (which class, which function, its reason) is in the `.tsv`.
 | 14 | QBindable (bindable properties)                    |      0 |       0 |     0 |           91 |         169 | done  |
 | 15 | Standard-library types (std::string, vector,       |      2 |      86 |    88 |           38 |         131 | open  |
 |    | optional)                                          |        |         |       |              |             |       |
-| 16 | Methods Qt calls that Python cannot take over:     |     26 |      45 |    71 |           27 |          81 | open  |
+| 16 | Methods Qt calls that Python cannot take over:     |     12 |      29 |    41 |           27 |          81 | open  |
 |    | cause not recorded                                 |        |         |       |              |             |       |
-| 17 | Callbacks (std::function, function types)          |      3 |      24 |    27 |           47 |          74 | open  |
+| 17 | Callbacks (std::function, function types)          |      2 |      21 |    23 |           47 |          74 | open  |
 | 18 | Pairs and tuples                                   |      3 |      43 |    46 |           27 |          70 | open  |
-| 19 | Raw memory (void *, char *, uchar *)               |     31 |      30 |    61 |           33 |          63 | open  |
-| 20 | A number by reference or pointer (int &, qreal *)  |     20 |      25 |    45 |           31 |          56 | open  |
+| 19 | Raw memory (void *, char *, uchar *)               |      5 |      11 |    16 |           33 |          63 | open  |
+| 20 | A number by reference or pointer (int &, qreal *)  |     10 |      10 |    20 |           31 |          56 | open  |
 | 21 | QSpan (a view of memory)                           |      0 |      36 |    36 |           19 |          55 | open  |
-| 22 | Vulkan handles and lists                           |      7 |       8 |    15 |           45 |          53 | open  |
-| 23 | Pointers to pointers, references to pointers       |      4 |      29 |    33 |           15 |          44 | open  |
+| 22 | Vulkan handles and lists                           |      6 |       8 |    14 |           45 |          53 | open  |
+| 23 | Pointers to pointers, references to pointers       |      1 |      25 |    26 |           15 |          44 | open  |
 | 24 | Values moved in (&&)                               |      4 |      61 |    65 |            2 |          36 | open  |
-| 25 | Native handles of the system (EGL, GLX, Wayland,   |     19 |      10 |    29 |           20 |          30 | open  |
+| 25 | Native handles of the system (EGL, GLX, Wayland,   |      1 |       4 |     5 |           20 |          30 | open  |
 |    | X11, Windows, macOS, Android)                      |        |         |       |              |             |       |
 | 26 | Whole classes with no cute class (stand-ins, in    |      6 |      19 |    25 |            6 |          25 | open  |
 |    | classes)                                           |        |         |       |              |             |       |
@@ -111,13 +111,14 @@ every stub (which class, which function, its reason) is in the `.tsv`.
 |    | alignment): never a gap. The door of CuteSpace     |        |         |       |              |             |       |
 |    | hands a member over as its number (since           |        |         |       |              |             |       |
 |    | 2026-11-18); counted by mistake on 2026-12-06      |        |         |       |              |             |       |
-| 32 | A static overload called through an object         |     96 |      85 |   181 |            - |           - | open  |
+| 32 | A static overload called through an object         |      1 |       0 |     1 |            - |           - | done  |
 |    | (info.exists(path)): worktoy reaches static        |        |         |       |              |             |       |
 |    | overloads only through the class where bound ones  |        |         |       |              |             |       |
 |    | share the name; not counted before 2026-12-06.     |        |         |       |              |             |       |
-|    | ClassText writes a bound twin since 2026-12-07:    |        |         |       |              |             |       |
-|    | in the class files at the next class run           |        |         |       |              |             |       |
-|    | Total                                              |    597 |   6,946 | 7,543 |        1,658 |       9,241 |       |
+|    | ClassText writes a bound twin since 2026-12-07,    |        |         |       |              |             |       |
+|    | in the class files since that night; the one left  |        |         |       |              |             |       |
+|    | is kept by hand (isAnyOfType)                      |        |         |       |              |             |       |
+|    | Total                                              |    394 |   6,772 | 7,166 |        1,658 |       9,241 |       |
 
 Row 14 (QBindable) is done by hand; its count above is what the
 sorter still finds by its words (none). Row 24 did not grow: the
@@ -130,7 +131,8 @@ whose stubs now give Python's way) sort as unsorted; since
 in it too, so the sorter prints 81 public, the row 106. Rows 12, 27
 and 30 hold 198 items the 2026-12-02 columns never counted, rows 31
 and 32 another 231 (row 31 was a mistake, see the Log of
-2026-12-07). After batch 4 the sorter leaves 34 public items unsorted;
+2026-12-07). After batch 4, and again after the finishing class run of
+2026-12-07, the sorter leaves 34 public items unsorted;
 they are counted by hand in the rows they belong to: 24 reverse
 iterators, ranges and QFuture's iterators in row 12, 4 functions Qt
 declares and defines nowhere in row 5, 3 QFuture function templates
@@ -453,6 +455,47 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-07, evening and night, ONE finishing class run bringing in
+  the day's tooling (his order: the words by hand, the tooling, then
+  one class run, "we gotta get more done per class run"): the bound
+  twins of ClassText (181 names; a static signature a bound one of the
+  name already takes gets none, so QMetaType.create(int) has no twin);
+  the words for functions Qt calls itself ('memory', 'chars', 'bytes'
+  with 'length', 'buffer', 'number given back', in the one shape his
+  "One shape" asked: a program writes them as Python calls them), by
+  RitualGenerator's CuteClassExpert and type experts and ClassText, with
+  RetakeExpert now putting the Cute++ class into the 261 shipped ritual
+  files that lacked it; ClassGenerator keeping every line written by
+  hand (the heading says what; a meeting of hand work and new output is
+  logged, the hand wins; a real class file is never replaced by a
+  stand-in); the move onto worktoy 1.3.0.dev5's WAIT (MetaCute.WAIT,
+  late-name tables in each part's __init__.py, CuteSpace's own waiting
+  removed; abstract overloads at a class made later are now enforced);
+  and a rule in Ugly ('standOn') so a C++ iterator is always removed
+  before the iterable it reads, which a collector crash showed.
+  The run: 8,813 classes, 25 stand-ins (as before), 121 meetings, 698
+  lines of ClassGenerator's own text written differently and none of
+  hand work lost (before the mend a class run lost 7,399 lines in 426
+  files); RetakeExpert changed 6,936 ritual files. Mended by hand
+  after it: 13 ritual files whose MetaTypeExpert ritual the linker
+  refused (Qt exports what QMetaType::fromType needs of those classes
+  nowhere; Summon then dropped the file whole), two class files where
+  two abstract overloads became one signature (QGStreamerInterface,
+  QSSGSceneDesc::PropertyCall), QtCore's package (the collator classes
+  gcheap's readings lack).
+  Checked on gcheap: Summon 147 of 147 target files, 132 rituals left
+  out as before; every part imports (the two old QtDataVisualization
+  modules aside); suite 1,425 tests, OK, 105 skipped. Target files
+  brought home (the old ones in tmp/scratch/targets_before_class_run).
+  Not checked: QtCoap, QtMqtt, QtOpcUa (gcheap's Qt lacks them; their
+  changed ritual files are compiled first by the four horsemen).
+  Public, before -> after: static through an object 96 -> 1; abstract
+  classes 67 -> 48; functions Qt calls itself (cause not recorded,
+  raw memory, numbers by reference, native handles, pointers to
+  pointers) 112 -> 29. Total 7,543 -> 7,166 (597 -> 394 public; the
+  tree before the run measures 593 public by the mended sorter, which
+  no longer counts QByteArray as a list).
 
 - 2026-12-07, batch 4 (his word after a compaction: "Please continue
   with more agents"): 346 public items in 184 class files, 28 groups

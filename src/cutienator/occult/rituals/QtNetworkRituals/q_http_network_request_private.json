@@ -111,6 +111,7 @@
     ],
     "ritual_set_26QHttpNetworkRequestPrivate14peerVerifyName": [
       "nothing", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_QHttpNetworkRequestPrivate": ["address"]
   }
 }

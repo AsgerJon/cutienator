@@ -19,6 +19,7 @@
       "nothing", "address", "address", "address"
     ],
     "ritual_ZN27QSSGShaderKeyTextureChannelD1Ev": ["nothing", "address"],
-    "ritual_ZN27QSSGShaderKeyTextureChannelC1ERKS_": ["address", "address"]
+    "ritual_ZN27QSSGShaderKeyTextureChannelC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QSSGShaderKeyTextureChannel": ["address"]
   }
 }

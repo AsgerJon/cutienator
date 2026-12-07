@@ -25,6 +25,9 @@
     "ritual_list_drop_QOcspResponse": ["nothing", "address"],
     "ritual_drop_QOcspResponse__class_QSslCertificate": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QOcspResponse": ["address"],
+    "ritual_list_meta_type_QOcspResponse": ["address"],
+    "ritual_list_meta_sequence_QOcspResponse": ["address"]
   }
 }

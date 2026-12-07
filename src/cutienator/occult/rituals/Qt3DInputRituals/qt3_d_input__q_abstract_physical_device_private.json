@@ -29,6 +29,7 @@
     ],
     "ritual_set_9Qt3DInput30QAbstractPhysicalDevicePrivate14m_axisSettings": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DInput_QAbstractPhysicalDevicePrivate": ["address"]
   }
 }

@@ -61,6 +61,7 @@
     "ritual_get_22QQsbIODeviceCollection7entries": ["address", "address"],
     "ritual_set_22QQsbIODeviceCollection7entries": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQsbIODeviceCollection": ["address"]
   }
 }

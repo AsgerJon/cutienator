@@ -11,6 +11,7 @@
     "ritual_ZN19QFileSystemIterator15DirStreamCloserC1Ev": ["address"],
     "ritual_ZN19QFileSystemIterator15DirStreamCloserD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QFileSystemIterator_DirStreamCloser": ["address"]
   }
 }

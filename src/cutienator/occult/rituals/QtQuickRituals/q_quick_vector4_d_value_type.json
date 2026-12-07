@@ -70,6 +70,8 @@
       "bool", "address", "address"
     ],
     "ritual_ZN23QQuickVector4DValueTypeD1Ev": ["nothing", "address"],
-    "ritual_ZN23QQuickVector4DValueTypeC1ERKS_": ["address", "address"]
+    "ritual_ZN23QQuickVector4DValueTypeC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QQuickVector4DValueType": ["address"],
+    "ritual_method_list_QQuickVector4DValueType": ["address"]
   }
 }

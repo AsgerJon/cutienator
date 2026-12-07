@@ -55,6 +55,11 @@
     ],
     "ritual_list_drop_QSSGRenderShaderMetadata__Uniform": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QSSGRenderShaderMetadata_Uniform": ["address"],
+    "ritual_list_meta_type_QSSGRenderShaderMetadata__Uniform": ["address"],
+    "ritual_list_meta_sequence_QSSGRenderShaderMetadata__Uniform": [
+      "address"
     ]
   }
 }

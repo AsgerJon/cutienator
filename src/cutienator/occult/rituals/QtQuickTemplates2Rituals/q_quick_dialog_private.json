@@ -40,6 +40,7 @@
     "ritual_get_19QQuickDialogPrivate15standardButtons": ["int", "address"],
     "ritual_set_19QQuickDialogPrivate15standardButtons": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QQuickDialogPrivate": ["address"]
   }
 }

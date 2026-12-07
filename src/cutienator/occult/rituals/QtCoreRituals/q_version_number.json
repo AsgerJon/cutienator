@@ -92,6 +92,11 @@
     "ritual_ZN14QVersionNumber10fromStringIvEES_14QAnyStringViewPi": [
       "address", "text", "address"
     ],
-    "ritual_ZN14QVersionNumberC1ERKS_": ["address", "address"]
+    "ritual_ZN14QVersionNumberC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QVersionNumber": ["address"],
+    "ritual_list_meta_type_QVersionNumber": ["address"],
+    "ritual_list_meta_sequence_QVersionNumber": ["address"],
+    "ritual_map_meta_type_QMap_QString_QVersionNumber": ["address"],
+    "ritual_map_meta_association_QMap_QString_QVersionNumber": ["address"]
   }
 }

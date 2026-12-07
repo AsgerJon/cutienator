@@ -69,6 +69,7 @@
     "ritual_get_14QSGNodeUpdater14m_force_update": ["int", "address"],
     "ritual_set_14QSGNodeUpdater14m_force_update": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QSGNodeUpdater": ["address"]
   }
 }

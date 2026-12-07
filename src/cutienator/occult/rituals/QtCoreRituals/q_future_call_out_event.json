@@ -34,6 +34,7 @@
     "ritual_get_19QFutureCallOutEvent6index2": ["int", "address"],
     "ritual_set_19QFutureCallOutEvent6index2": ["nothing", "address", "int"],
     "ritual_get_19QFutureCallOutEvent4text": ["text", "address"],
-    "ritual_set_19QFutureCallOutEvent4text": ["nothing", "address", "text"]
+    "ritual_set_19QFutureCallOutEvent4text": ["nothing", "address", "text"],
+    "ritual_meta_type_QFutureCallOutEvent": ["address"]
   }
 }

@@ -433,6 +433,7 @@
     ],
     "ritual_set_25QGeoProjectionWebMercator13m_visibleArea": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QGeoProjectionWebMercator": ["address"]
   }
 }

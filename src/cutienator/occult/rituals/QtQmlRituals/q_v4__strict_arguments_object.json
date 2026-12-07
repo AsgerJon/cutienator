@@ -11,6 +11,7 @@
     "ritual_ZNK3QV421StrictArgumentsObject11d_uncheckedEv": [
       "address", "address"
     ],
-    "ritual_ZNK3QV421StrictArgumentsObject1dEv": ["address", "address"]
+    "ritual_ZNK3QV421StrictArgumentsObject1dEv": ["address", "address"],
+    "ritual_meta_type_QV4_StrictArgumentsObject": ["address"]
   }
 }

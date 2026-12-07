@@ -10,6 +10,9 @@
     ],
     "ritual_take_QtGraphicsAnchorLayout_SequentialAnchorData": [
       "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QtGraphicsAnchorLayout_SequentialAnchorData": [
+      "address"
     ]
   }
 }

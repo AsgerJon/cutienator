@@ -13,6 +13,7 @@
     "ritual_get_17QUpdateLaterEvent8m_region": ["address", "address"],
     "ritual_set_17QUpdateLaterEvent8m_region": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QUpdateLaterEvent": ["address"]
   }
 }

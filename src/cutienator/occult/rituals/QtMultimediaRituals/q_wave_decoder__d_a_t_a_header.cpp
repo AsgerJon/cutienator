@@ -41,3 +41,20 @@ void ritual_set_12QWaveDecoder10DATAHeader10descriptor(
 }
 
 #endif  // QT_DEPRECATED_SINCE(6, 11)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_DEPRECATED_SINCE(6, 11)
+
+//  the QMetaType of QWaveDecoder::DATAHeader, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QWaveDecoder_DATAHeader() {
+  return new QMetaType(QMetaType::fromType<QWaveDecoder::DATAHeader>());
+}
+
+#endif  // QT_DEPRECATED_SINCE(6, 11)

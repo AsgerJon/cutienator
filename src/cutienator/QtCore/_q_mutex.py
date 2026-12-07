@@ -19,6 +19,7 @@ from . import QBasicMutex
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from datetime import datetime, timedelta
+  from typing import Never
 
   from . import QDeadlineTimer
 else:
@@ -71,10 +72,6 @@ class QMutex(QBasicMutex):
     Python, with 'TypeException'.
   """
 
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
   @staticmethod
   def _createDeadline(remaining: timedelta) -> QDeadlineTimer:
     """Gives the QDeadlineTimer that runs out when 'remaining' has passed
@@ -99,6 +96,10 @@ class QMutex(QBasicMutex):
     deadline = QDeadlineTimer()
     deadline.setPreciseRemainingTime(0, nsecs)
     return deadline
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -55,6 +55,7 @@
     ],
     "ritual_ZN5HPack10BitIStream4readEP10QByteArray": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_HPack_BitIStream": ["address"]
   }
 }

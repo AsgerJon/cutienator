@@ -179,6 +179,7 @@
     ],
     "ritual_set_16QQmlPropertyData5Flags23overrideIndexIsProperty": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QQmlPropertyData_Flags": ["address"]
   }
 }

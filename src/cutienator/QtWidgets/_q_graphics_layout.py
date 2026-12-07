@@ -386,8 +386,12 @@ class QGraphicsLayout(QGraphicsLayoutItem):
     top = ctypes.c_double()
     right = ctypes.c_double()
     bottom = ctypes.c_double()
+    ritual = 'ritual_ZNK15QGraphicsLayout18getContentsMarginsEPdS0_S0_S0_'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK15QGraphicsLayout18getContentsMarginsEPdS0_S0_S0_')
     self.uglySide.call(
-        'ritual_ZNK15QGraphicsLayout18getContentsMarginsEPdS0_S0_S0_',
+        ritual,
         ctypes.addressof(left), ctypes.addressof(top),
         ctypes.addressof(right), ctypes.addressof(bottom),
     )

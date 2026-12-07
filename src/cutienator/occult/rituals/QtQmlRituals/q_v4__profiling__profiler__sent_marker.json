@@ -26,6 +26,7 @@
     ],
     "ritual_set_3QV49Profiling8Profiler10SentMarker10m_function": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_Profiling_Profiler_SentMarker": ["address"]
   }
 }

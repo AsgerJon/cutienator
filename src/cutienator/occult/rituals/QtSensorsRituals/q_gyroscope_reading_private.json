@@ -19,6 +19,7 @@
     "ritual_get_24QGyroscopeReadingPrivate1z": ["double", "address"],
     "ritual_set_24QGyroscopeReadingPrivate1z": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_meta_type_QGyroscopeReadingPrivate": ["address"]
   }
 }

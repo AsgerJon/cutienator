@@ -47,6 +47,7 @@
     ],
     "ritual_take_Qt3DRender_Scene3DRenderer_QuickRenderer": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_Scene3DRenderer_QuickRenderer": ["address"]
   }
 }

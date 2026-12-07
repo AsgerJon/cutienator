@@ -197,6 +197,11 @@
     "ritual_qset_at_QQuickParticleData_ptr": [
       "address", "address", "long long"
     ],
-    "ritual_qset_drop_QQuickParticleData_ptr": ["nothing", "address"]
+    "ritual_qset_drop_QQuickParticleData_ptr": ["nothing", "address"],
+    "ritual_meta_type_QQuickParticleData": ["address"],
+    "ritual_qset_meta_type_QQuickParticleData_ptr": ["address"],
+    "ritual_qset_meta_sequence_QQuickParticleData_ptr": ["address"],
+    "ritual_list_meta_type_QQuickParticleData_ptr": ["address"],
+    "ritual_list_meta_sequence_QQuickParticleData_ptr": ["address"]
   }
 }

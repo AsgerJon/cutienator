@@ -45,6 +45,7 @@
     ],
     "ritual_ZN9QtPrivate19BindingStatusOrList10encodeListEPSt6vectorIP7QObjectSaIS3_EE": [
       "unsigned long long", "address"
-    ]
+    ],
+    "ritual_meta_type_QtPrivate_BindingStatusOrList": ["address"]
   }
 }

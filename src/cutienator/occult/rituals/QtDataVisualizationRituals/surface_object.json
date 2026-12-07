@@ -136,6 +136,7 @@
     "ritual_get_13SurfaceObject16m_wireframeColor": ["address", "address"],
     "ritual_set_13SurfaceObject16m_wireframeColor": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_SurfaceObject": ["address"]
   }
 }

@@ -13,6 +13,7 @@
     ],
     "ritual_ZN23QUntypedBindablePrivateD1Ev": ["nothing", "address"],
     "ritual_ZN23QUntypedBindablePrivateC1Ev": ["address"],
-    "ritual_ZN23QUntypedBindablePrivateC1ERKS_": ["address", "address"]
+    "ritual_ZN23QUntypedBindablePrivateC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QUntypedBindablePrivate": ["address"]
   }
 }

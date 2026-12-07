@@ -10,6 +10,13 @@
       "unsigned long long", "address", "address", "int"
     ],
     "ritual_ZN26QVideoFrameTexturesHandlesC1Ev": ["address"],
-    "ritual_ZN26QVideoFrameTexturesHandlesC1ERKS_": ["address", "address"]
+    "ritual_ZN26QVideoFrameTexturesHandlesC1ERKS_": ["address", "address"],
+    "ritual_own_ZN26QVideoFrameTexturesHandles13textureHandleER4QRhii": [
+      "unsigned long long", "address", "address", "int"
+    ],
+    "ritual_take_QVideoFrameTexturesHandles": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QVideoFrameTexturesHandles": ["address"]
   }
 }

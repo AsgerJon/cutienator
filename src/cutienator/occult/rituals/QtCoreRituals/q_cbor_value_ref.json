@@ -118,6 +118,7 @@
     "ritual_ZN13QCborValueRef6assignES_S_": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN13QCborValueRefD1Ev": ["nothing", "address"]
+    "ritual_ZN13QCborValueRefD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QCborValueRef": ["address"]
   }
 }

@@ -54,6 +54,7 @@
     ],
     "ritual_own_ZNK9QKdeTheme28createPlatformSystemTrayIconEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QKdeTheme": ["address"]
   }
 }

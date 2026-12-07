@@ -306,26 +306,27 @@ typedef void (*CuteQAbstractItemViewCall79)(const void *, QActionEvent *, int *)
 #endif  // !defined(QT_NO_ACTION)
 typedef void (*CuteQAbstractItemViewCall80)(const void *, QShowEvent *, int *);
 typedef void (*CuteQAbstractItemViewCall81)(const void *, QHideEvent *, int *);
-typedef int (*CuteQAbstractItemViewCall82)(const void *, int, int *);
-typedef void (*CuteQAbstractItemViewCall83)(const void *, QPainter *, int *);
-typedef void * (*CuteQAbstractItemViewCall84)(const void *, QPoint *, int *);
-typedef void * (*CuteQAbstractItemViewCall85)(const void *, int *);
+typedef bool (*CuteQAbstractItemViewCall82)(const void *, const QByteArray *, void *, qintptr *, int *);
+typedef int (*CuteQAbstractItemViewCall83)(const void *, int, int *);
+typedef void (*CuteQAbstractItemViewCall84)(const void *, QPainter *, int *);
+typedef void * (*CuteQAbstractItemViewCall85)(const void *, QPoint *, int *);
+typedef void * (*CuteQAbstractItemViewCall86)(const void *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQAbstractItemViewCall86)(const void *, QChildEvent *, int *);
+typedef void (*CuteQAbstractItemViewCall87)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQAbstractItemViewCall87)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQAbstractItemViewCall88)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQAbstractItemViewCall88)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQAbstractItemViewCall89)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQAbstractItemViewCall90)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQAbstractItemView : public QAbstractItemView {
 public:
   using QAbstractItemView::QAbstractItemView;
-  void *taken[90] = {};
+  void *taken[91] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(itemviews)
@@ -816,43 +817,47 @@ public:
       taken[81] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice6metricENS_17PaintDeviceMetricE")) {
+    if (!std::strcmp(key, "_ZN7QWidget11nativeEventERK10QByteArrayPvPx")) {
       taken[82] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice11initPainterEP8QPainter")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice6metricENS_17PaintDeviceMetricE")) {
       taken[83] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice10redirectedEP6QPoint")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice11initPainterEP8QPainter")) {
       taken[84] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice13sharedPainterEv")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice10redirectedEP6QPoint")) {
       taken[85] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK12QPaintDevice13sharedPainterEv")) {
+      taken[86] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
-      taken[86] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[87] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[88] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[89] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[90] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -1961,11 +1966,26 @@ public:
     QWidget::hideEvent(event);
   }
 
-  //  int QWidget::metric(PaintDeviceMetric a0) const
-  int metric(QPaintDevice::PaintDeviceMetric a0) const override {
+  //  bool QWidget::nativeEvent(const QByteArray &eventType, void *message,
+  //      qintptr *result)
+  bool nativeEvent(
+      const QByteArray &eventType,
+      void *message,
+      qintptr *result) override {
     if (taken[82]) {
       int cuteHandled = 0;
       CuteQAbstractItemViewCall82 cuteCall = reinterpret_cast<CuteQAbstractItemViewCall82>(taken[82]);
+      bool cuteGiven = cuteCall(this, &eventType, message, result, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QWidget::nativeEvent(eventType, message, result);
+  }
+
+  //  int QWidget::metric(PaintDeviceMetric a0) const
+  int metric(QPaintDevice::PaintDeviceMetric a0) const override {
+    if (taken[83]) {
+      int cuteHandled = 0;
+      CuteQAbstractItemViewCall83 cuteCall = reinterpret_cast<CuteQAbstractItemViewCall83>(taken[83]);
       int cuteGiven = cuteCall(this, static_cast<int>(a0), &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1974,9 +1994,9 @@ public:
 
   //  void QWidget::initPainter(QPainter *painter) const
   void initPainter(QPainter *painter) const override {
-    if (taken[83]) {
+    if (taken[84]) {
       int cuteHandled = 0;
-      CuteQAbstractItemViewCall83 cuteCall = reinterpret_cast<CuteQAbstractItemViewCall83>(taken[83]);
+      CuteQAbstractItemViewCall84 cuteCall = reinterpret_cast<CuteQAbstractItemViewCall84>(taken[84]);
       cuteCall(this, painter, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1985,9 +2005,9 @@ public:
 
   //  QPaintDevice *QWidget::redirected(QPoint *offset) const
   QPaintDevice *redirected(QPoint *offset) const override {
-    if (taken[84]) {
+    if (taken[85]) {
       int cuteHandled = 0;
-      CuteQAbstractItemViewCall84 cuteCall = reinterpret_cast<CuteQAbstractItemViewCall84>(taken[84]);
+      CuteQAbstractItemViewCall85 cuteCall = reinterpret_cast<CuteQAbstractItemViewCall85>(taken[85]);
       void * cuteGiven = cuteCall(this, offset, &cuteHandled);
       if (cuteHandled) return static_cast<QPaintDevice *>(cuteGiven);
     }
@@ -1996,9 +2016,9 @@ public:
 
   //  QPainter *QWidget::sharedPainter() const
   QPainter *sharedPainter() const override {
-    if (taken[85]) {
+    if (taken[86]) {
       int cuteHandled = 0;
-      CuteQAbstractItemViewCall85 cuteCall = reinterpret_cast<CuteQAbstractItemViewCall85>(taken[85]);
+      CuteQAbstractItemViewCall86 cuteCall = reinterpret_cast<CuteQAbstractItemViewCall86>(taken[86]);
       void * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return static_cast<QPainter *>(cuteGiven);
     }
@@ -2008,9 +2028,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[86]) {
+    if (taken[87]) {
       int cuteHandled = 0;
-      CuteQAbstractItemViewCall86 cuteCall = reinterpret_cast<CuteQAbstractItemViewCall86>(taken[86]);
+      CuteQAbstractItemViewCall87 cuteCall = reinterpret_cast<CuteQAbstractItemViewCall87>(taken[87]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -2021,9 +2041,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[87]) {
+    if (taken[88]) {
       int cuteHandled = 0;
-      CuteQAbstractItemViewCall87 cuteCall = reinterpret_cast<CuteQAbstractItemViewCall87>(taken[87]);
+      CuteQAbstractItemViewCall88 cuteCall = reinterpret_cast<CuteQAbstractItemViewCall88>(taken[88]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -2034,9 +2054,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[88]) {
+    if (taken[89]) {
       int cuteHandled = 0;
-      CuteQAbstractItemViewCall88 cuteCall = reinterpret_cast<CuteQAbstractItemViewCall88>(taken[88]);
+      CuteQAbstractItemViewCall89 cuteCall = reinterpret_cast<CuteQAbstractItemViewCall89>(taken[89]);
       cuteCall(this, &signal, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -2047,9 +2067,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[89]) {
+    if (taken[90]) {
       int cuteHandled = 0;
-      CuteQAbstractItemViewCall89 cuteCall = reinterpret_cast<CuteQAbstractItemViewCall89>(taken[89]);
+      CuteQAbstractItemViewCall90 cuteCall = reinterpret_cast<CuteQAbstractItemViewCall90>(taken[90]);
       cuteCall(this, &signal, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -3865,6 +3885,32 @@ QList<QModelIndex> *ritual_own_ZNK17QAbstractItemView15selectedIndexesEv(
     const QAbstractItemView *self) {
   return new QList<QModelIndex>(
       static_cast<const OwnQAbstractItemView *>(self)->OwnQAbstractItemView::selectedIndexes());
+}
+
+#endif  // QT_CONFIG(itemviews)
+#endif  // QT_CONFIG(itemviews)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(itemviews)
+#if QT_CONFIG(itemviews)
+
+//  the QMetaType of QList<QAbstractItemView *>, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QAbstractItemView_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QAbstractItemView *>>());
+}
+
+//  the QMetaSequence of QList<QAbstractItemView *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QAbstractItemView_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QAbstractItemView *>>());
 }
 
 #endif  // QT_CONFIG(itemviews)

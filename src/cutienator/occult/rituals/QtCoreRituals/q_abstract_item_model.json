@@ -367,6 +367,8 @@
     "ritual_own_ZNK18QAbstractItemModel5matchERK11QModelIndexiRK8QVarianti6QFlagsIN2Qt9MatchFlagEE": [
       "address", "address", "address", "int", "address", "int", "int"
     ],
-    "ritual_own_ZNK18QAbstractItemModel9roleNamesEv": ["address", "address"]
+    "ritual_own_ZNK18QAbstractItemModel9roleNamesEv": ["address", "address"],
+    "ritual_list_meta_type_QAbstractItemModel_ptr": ["address"],
+    "ritual_list_meta_sequence_QAbstractItemModel_ptr": ["address"]
   }
 }

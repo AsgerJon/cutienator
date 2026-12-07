@@ -74,6 +74,7 @@
     "ritual_get_3QV410EngineBase14exceptionValue": ["address", "address"],
     "ritual_set_3QV410EngineBase14exceptionValue": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_EngineBase": ["address"]
   }
 }

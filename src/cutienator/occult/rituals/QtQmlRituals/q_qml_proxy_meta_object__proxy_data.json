@@ -44,6 +44,9 @@
     "ritual_list_at_QQmlProxyMetaObject__ProxyData": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QQmlProxyMetaObject__ProxyData": ["nothing", "address"]
+    "ritual_list_drop_QQmlProxyMetaObject__ProxyData": ["nothing", "address"],
+    "ritual_meta_type_QQmlProxyMetaObject_ProxyData": ["address"],
+    "ritual_list_meta_type_QQmlProxyMetaObject__ProxyData": ["address"],
+    "ritual_list_meta_sequence_QQmlProxyMetaObject__ProxyData": ["address"]
   }
 }

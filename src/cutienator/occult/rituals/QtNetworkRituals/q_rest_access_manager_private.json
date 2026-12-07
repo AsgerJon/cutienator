@@ -30,6 +30,10 @@
     ],
     "ritual_ZN25QRestAccessManagerPrivate14executeRequestEN3qxp12function_refIJKFP13QNetworkReplyP21QNetworkAccessManagerRK15QNetworkRequestRK10QByteArrayEEEERK13QJsonDocumentS8_PK7QObjectPN9QtPrivate15QSlotObjectBaseE": [
       "address", "address", "address", "address", "address", "address", "address"
-    ]
+    ],
+    "ritual_take_QRestAccessManagerPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QRestAccessManagerPrivate": ["address"]
   }
 }

@@ -152,6 +152,10 @@
     ],
     "ritual_set_22QAbstractOAuth2Private16sslConfiguration": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QAbstractOAuth2Private": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QAbstractOAuth2Private": ["address"]
   }
 }

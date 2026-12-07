@@ -77,6 +77,12 @@ class TlsKey(CuteMixin, metaclass=MetaCute):
   - Each name of Qt's QTlsPrivate::TlsKey that has no cute function yet,
     '__init__', holds a function that raises 'NotImplementedError', and its
     docstring says why.
+  - A class of a program built on QTlsPrivate::TlsKey writes a function of
+    '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -108,12 +114,6 @@ class TlsKey(CuteMixin, metaclass=MetaCute):
       'pemFromDer': (
           'QByteArray QTlsPrivate::TlsKey::pemFromDer(const QByteArray &, '
           'const QMap<QByteArray, QByteArray> &) const',
-      ),
-      'fromHandle': (
-          'void QTlsPrivate::TlsKey::fromHandle(Qt::HANDLE, KeyType)',
-      ),
-      'handle': (
-          'Qt::HANDLE QTlsPrivate::TlsKey::handle() const',
       ),
   }
 
@@ -152,6 +152,19 @@ class TlsKey(CuteMixin, metaclass=MetaCute):
            (
                ('address', 'value', 'QtCore:QByteArray'),
            )),
+      ),
+      'fromHandle': (
+          ('_ZN11QTlsPrivate6TlsKey10fromHandleEPvN4QSsl7KeyTypeE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'memory', ''),
+               ('int', 'enum', 'QtNetwork:QTlsPrivate.TlsKey.KeyType'),
+           )),
+      ),
+      'handle': (
+          ('_ZNK11QTlsPrivate6TlsKey6handleEv',
+           ('address', 'memory', ''),
+           ()),
       ),
       'isNull': (
           ('_ZNK11QTlsPrivate6TlsKey6isNullEv',
@@ -341,8 +354,7 @@ class TlsKey(CuteMixin, metaclass=MetaCute):
     -------
 
     Optional[int]
-      The address Qt gave back, a 'Qt::HANDLE', as a number; None when Qt
-      gave back no address.
+      The address to give Qt, a whole number, or None for no address.
     """
 
   @abstract
@@ -667,7 +679,7 @@ class TlsKey(CuteMixin, metaclass=MetaCute):
 
   @overload(object, QSsl.KeyType)
   @abstract
-  def fromHandle(self, handle: object, type: QSsl.KeyType) -> None:
+  def fromHandle(self, handle: Optional[int], type: QSsl.KeyType) -> None:
     """
     Qt's 'void QTlsPrivate::TlsKey::fromHandle(Qt::HANDLE handle, KeyType
     type)', an abstract method: a class built on TlsKey writes it, and Qt
@@ -679,12 +691,9 @@ class TlsKey(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    handle : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+    handle : Optional[int]
+      The address Qt hands, a whole number, as a 'c_void_p' of ctypes holds
+      it. None where Qt hands no address.
 
     type : QSsl.KeyType
       Passed on as its number.

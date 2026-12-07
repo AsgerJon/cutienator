@@ -83,6 +83,9 @@
     ],
     "ritual_set_32QOpenGLFunctions_3_1_CoreBackend9Functions19DrawArraysInstanced": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QOpenGLFunctions_3_1_CoreBackend_Functions": [
+      "address"
     ]
   }
 }

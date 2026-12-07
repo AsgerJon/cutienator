@@ -43,6 +43,7 @@
     "ritual_get_9QColorTrc7m_table": ["address", "address"],
     "ritual_set_9QColorTrc7m_table": ["nothing", "address", "address"],
     "ritual_get_9QColorTrc5m_hdr": ["address", "address"],
-    "ritual_set_9QColorTrc5m_hdr": ["nothing", "address", "address"]
+    "ritual_set_9QColorTrc5m_hdr": ["nothing", "address", "address"],
+    "ritual_meta_type_QColorTrc": ["address"]
   }
 }

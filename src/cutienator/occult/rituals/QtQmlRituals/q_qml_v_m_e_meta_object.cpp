@@ -20,41 +20,68 @@
 #include <QtCore/qvariant.h>
 #include <cstring>
 
+//  Only a class built on QQmlVMEMetaObject may call these functions of it.
+//  This one is, and makes them free for the rituals to call.
+struct OwnQQmlVMEMetaObject : QQmlVMEMetaObject {
+  using QQmlVMEMetaObject::metaCall;
+};
+
 //  A QQmlVMEMetaObject that Python can take functions over in. Every QQmlVMEMetaObject
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
+typedef int (*CuteQQmlVMEMetaObjectCall0)(const void *, QObject *, int, int, void **, int *);
 #if !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0))
-typedef void * (*CuteQQmlVMEMetaObjectCall0)(const void *, QObject *, int *);
+typedef void * (*CuteQQmlVMEMetaObjectCall1)(const void *, QObject *, int *);
 #endif  // !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0))
-typedef void (*CuteQQmlVMEMetaObjectCall1)(const void *, QObject *, int *);
+typedef void (*CuteQQmlVMEMetaObjectCall2)(const void *, QObject *, int *);
 class CuteQQmlVMEMetaObject : public QQmlVMEMetaObject {
 public:
   using QQmlVMEMetaObject::QQmlVMEMetaObject;
-  void *taken[2] = {};
+  void *taken[3] = {};
 
   bool take(const char *key, void *call) {
+    if (!std::strcmp(key, "_ZN22QDynamicMetaObjectData8metaCallEP7QObjectN11QMetaObject4CallEiPPv")) {
+      taken[0] = call;
+      return true;
+    }
 #if !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0))
     if (!std::strcmp(key, "_ZN22QDynamicMetaObjectData19toDynamicMetaObjectEP7QObject")) {
-      taken[0] = call;
+      taken[1] = call;
       return true;
     }
 #endif  // !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0))
     if (!std::strcmp(key, "_ZN22QDynamicMetaObjectData15objectDestroyedEP7QObject")) {
-      taken[1] = call;
+      taken[2] = call;
       return true;
     }
     return false;
+  }
+
+  //  int QQmlVMEMetaObject::metaCall(QObject *o, QMetaObject::Call _c, int
+  //      _id, void **_a)
+  int metaCall(
+      QObject *o,
+      QMetaObject::Call _c,
+      int _id,
+      void **_a) override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQQmlVMEMetaObjectCall0 cuteCall = reinterpret_cast<CuteQQmlVMEMetaObjectCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, o, static_cast<int>(_c), _id, _a, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QQmlVMEMetaObject::metaCall(o, _c, _id, _a);
   }
 
 #if !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0))
   //  QMetaObject *QQmlInterceptorMetaObject::toDynamicMetaObject(QObject
   //      *o)
   QMetaObject *toDynamicMetaObject(QObject *o) override {
-    if (taken[0]) {
-      int handled = 0;
-      CuteQQmlVMEMetaObjectCall0 call = reinterpret_cast<CuteQQmlVMEMetaObjectCall0>(taken[0]);
-      void * given = call(this, o, &handled);
-      if (handled) return static_cast<QMetaObject *>(given);
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQQmlVMEMetaObjectCall1 cuteCall = reinterpret_cast<CuteQQmlVMEMetaObjectCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, o, &cuteHandled);
+      if (cuteHandled) return static_cast<QMetaObject *>(cuteGiven);
     }
     return QQmlInterceptorMetaObject::toDynamicMetaObject(o);
   }
@@ -62,11 +89,11 @@ public:
 
   //  void QDynamicMetaObjectData::objectDestroyed(QObject *a0)
   void objectDestroyed(QObject *a0) override {
-    if (taken[1]) {
-      int handled = 0;
-      CuteQQmlVMEMetaObjectCall1 call = reinterpret_cast<CuteQQmlVMEMetaObjectCall1>(taken[1]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQQmlVMEMetaObjectCall2 cuteCall = reinterpret_cast<CuteQQmlVMEMetaObjectCall2>(taken[2]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QDynamicMetaObjectData::objectDestroyed(a0);
   }
@@ -786,4 +813,32 @@ void ritual_set_17QQmlVMEMetaObject12m_numAliases(
     QQmlVMEMetaObject *self,
     int value) {
   self->m_numAliases = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  int QQmlVMEMetaObject::metaCall(QObject *o, QMetaObject::Call _c, int
+//      _id, void **_a)
+extern "C" Q_DECL_EXPORT
+int ritual_own_ZN17QQmlVMEMetaObject8metaCallEP7QObjectN11QMetaObject4CallEiPPv(
+    QQmlVMEMetaObject *self,
+    QObject *o,
+    QMetaObject::Call _c,
+    int _id,
+    void **_a) {
+  return static_cast<OwnQQmlVMEMetaObject *>(self)->OwnQQmlVMEMetaObject::metaCall(
+      o,
+      _c,
+      _id,
+      _a);
+}
+
+//  the QMetaType of QQmlVMEMetaObject, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlVMEMetaObject() {
+  return new QMetaType(QMetaType::fromType<QQmlVMEMetaObject>());
 }

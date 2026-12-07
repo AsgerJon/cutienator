@@ -47,6 +47,7 @@
     ],
     "ritual_set_3QV48Compiler7Context6Member19declarationLocation": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_Compiler_Context_Member": ["address"]
   }
 }

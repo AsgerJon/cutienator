@@ -105,3 +105,15 @@ void ritual_set_20QHttpHeaderRangeSpec3end(
     const long long *value) {
   self->end = value ? std::optional<qint64>(static_cast<qint64>(*value)) : std::optional<qint64>();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QHttpHeaderRangeSpec, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QHttpHeaderRangeSpec() {
+  return new QMetaType(QMetaType::fromType<QHttpHeaderRangeSpec>());
+}

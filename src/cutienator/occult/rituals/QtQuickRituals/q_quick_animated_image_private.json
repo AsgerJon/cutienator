@@ -84,6 +84,7 @@
     ],
     "ritual_set_26QQuickAnimatedImagePrivate15lastFrameNumber": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QQuickAnimatedImagePrivate": ["address"]
   }
 }

@@ -50,6 +50,7 @@
     ],
     "ritual_drop_Qt3DAnimation_QChannel__Qt3DAnimation_QChannel_const_reverse_iterator": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DAnimation_QChannel": ["address"]
   }
 }

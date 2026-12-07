@@ -37,6 +37,7 @@
     "ritual_ZN23QPlatformPrinterSupportC1ERKS_": ["address", "address"],
     "ritual_own_ZNK23QPlatformPrinterSupport23availablePrintDeviceIdsEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QPlatformPrinterSupport": ["address"]
   }
 }

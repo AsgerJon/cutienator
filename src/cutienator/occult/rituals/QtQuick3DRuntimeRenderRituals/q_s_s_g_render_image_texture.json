@@ -19,6 +19,7 @@
     "ritual_get_22QSSGRenderImageTexture7m_flags": ["address", "address"],
     "ritual_set_22QSSGRenderImageTexture7m_flags": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGRenderImageTexture": ["address"]
   }
 }

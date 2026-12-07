@@ -45,6 +45,7 @@
     "ritual_own_ZNK23QAccessibleMdiSubWindow12indexOfChildEPK20QAccessibleInterface": [
       "int", "address", "address"
     ],
-    "ritual_own_ZNK23QAccessibleMdiSubWindow4rectEv": ["address", "address"]
+    "ritual_own_ZNK23QAccessibleMdiSubWindow4rectEv": ["address", "address"],
+    "ritual_meta_type_QAccessibleMdiSubWindow": ["address"]
   }
 }

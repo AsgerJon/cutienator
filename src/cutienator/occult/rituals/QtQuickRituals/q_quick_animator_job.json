@@ -99,6 +99,9 @@
     "ritual_get_17QQuickAnimatorJob8m_target": ["address", "address"],
     "ritual_set_17QQuickAnimatorJob8m_target": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickAnimatorJob": ["address"],
+    "ritual_qset_meta_type_QQuickAnimatorJob_ptr": ["address"],
+    "ritual_qset_meta_sequence_QQuickAnimatorJob_ptr": ["address"]
   }
 }

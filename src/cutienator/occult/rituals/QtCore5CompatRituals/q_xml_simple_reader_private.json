@@ -391,6 +391,7 @@
     "ritual_get_23QXmlSimpleReaderPrivate8entities": ["address", "address"],
     "ritual_set_23QXmlSimpleReaderPrivate8entities": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QXmlSimpleReaderPrivate": ["address"]
   }
 }

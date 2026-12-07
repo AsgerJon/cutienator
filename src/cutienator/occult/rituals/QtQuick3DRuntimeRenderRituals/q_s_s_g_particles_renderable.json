@@ -36,6 +36,7 @@
     "ritual_get_23QSSGParticlesRenderable7opacity": ["float", "address"],
     "ritual_set_23QSSGParticlesRenderable7opacity": [
       "nothing", "address", "float"
-    ]
+    ],
+    "ritual_meta_type_QSSGParticlesRenderable": ["address"]
   }
 }

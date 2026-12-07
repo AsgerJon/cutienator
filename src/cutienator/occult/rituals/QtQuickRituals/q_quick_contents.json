@@ -53,6 +53,7 @@
     "ritual_get_14QQuickContents10m_contents": ["address", "address"],
     "ritual_set_14QQuickContents10m_contents": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickContents": ["address"]
   }
 }

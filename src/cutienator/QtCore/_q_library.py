@@ -71,6 +71,9 @@ class QLibrary(QObject):
   - Qt tells when it has removed the C++ QLibrary. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
+  - Qt's QLibrary has static functions beside functions of the object at
+    'resolve'. Through an object, as in C++, a call only a static function
+    takes is handed to it, through the class.
   """
 
   #  The enums Qt writes inside QLibrary, each a class in here as in C++, and
@@ -649,6 +652,26 @@ class QLibrary(QObject):
         'QtCore', 'ritual_ZN8QLibrary7resolveERK7QStringS2_PKc',
         fileName, version, CuteMixin._bytesOf(symbol),
     )
+
+  @overload(str, str)
+  @overload(str, NoneType)
+  @overload(str, int, str)
+  @overload(str, int, NoneType)
+  @overload(str, str, str)
+  @overload(str, str, NoneType)
+  def resolve(self, *args: object, **kwargs: object) -> Optional[int]:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QLibrary.resolve(...)', which calls
+    one of:
+    - Qt's 'static QFunctionPointer QLibrary::resolve(const QString
+      &fileName, const char *symbol)'
+    - Qt's 'static QFunctionPointer QLibrary::resolve(const QString
+      &fileName, int verNum, const char *symbol)'
+    - Qt's 'static QFunctionPointer QLibrary::resolve(const QString
+      &fileName, const QString &version, const char *symbol)'
+    """
+    return QLibrary.resolve(*args, **kwargs)
 
   def load(self) -> bool:
     """

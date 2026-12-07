@@ -26,6 +26,10 @@
     "ritual_get_21QQmlSorterBasePrivate12m_sortColumn": ["int", "address"],
     "ritual_set_21QQmlSorterBasePrivate12m_sortColumn": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_take_QQmlSorterBasePrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QQmlSorterBasePrivate": ["address"]
   }
 }

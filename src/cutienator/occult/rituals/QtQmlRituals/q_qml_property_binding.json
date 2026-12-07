@@ -83,6 +83,7 @@
     ],
     "ritual_ZN19QQmlPropertyBinding8evaluateILN9QMetaType4TypeE10EEEbS1_Pv": [
       "bool", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlPropertyBinding": ["address"]
   }
 }

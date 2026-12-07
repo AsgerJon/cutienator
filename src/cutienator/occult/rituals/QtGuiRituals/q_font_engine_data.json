@@ -9,6 +9,7 @@
     "ritual_ZN15QFontEngineDataD1Ev": ["nothing", "address"],
     "ritual_get_15QFontEngineData3ref": ["address", "address"],
     "ritual_set_15QFontEngineData3ref": ["nothing", "address", "address"],
-    "ritual_get_15QFontEngineData11fontCacheId": ["int", "address"]
+    "ritual_get_15QFontEngineData11fontCacheId": ["int", "address"],
+    "ritual_meta_type_QFontEngineData": ["address"]
   }
 }

@@ -23,6 +23,7 @@
     "ritual_get_17QLottieSolidLayer7m_color": ["address", "address"],
     "ritual_set_17QLottieSolidLayer7m_color": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QLottieSolidLayer": ["address"]
   }
 }

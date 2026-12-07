@@ -13,6 +13,8 @@
     ],
     "ritual_ZN13QStateForeignD1Ev": ["nothing", "address"],
     "ritual_ZN13QStateForeignC1Ev": ["address"],
-    "ritual_ZN13QStateForeignC1ERKS_": ["address", "address"]
+    "ritual_ZN13QStateForeignC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QStateForeign": ["address"],
+    "ritual_method_list_QStateForeign": ["address"]
   }
 }

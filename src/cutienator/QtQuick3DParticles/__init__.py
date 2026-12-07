@@ -135,6 +135,48 @@ else:
       'QQuick3DParticleWander': '_q_quick3_d_particle_wander',
       'QQuick3DParticleSceneShape': '_q_quick3_d_particle_scene_shape',
   }
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_color4ub', 'Color4ub'): 'QtQuick3DParticles:Color4ub',
+      ('_q_quick3_d_particle_emitter',
+       'QQuick3DParticleEmitter.BurstEmitData'):
+          'QQuick3DParticleEmitter.BurstEmitData',
+      ('_q_quick3_d_particle_line_particle',
+       'QQuick3DParticleLineParticle.FadeOutLineData'):
+          'QQuick3DParticleLineParticle.FadeOutLineData',
+      ('_q_quick3_d_particle_line_particle',
+       'QQuick3DParticleLineParticle.LineData'):
+          'QQuick3DParticleLineParticle.LineData',
+      ('_q_quick3_d_particle_line_particle',
+       'QQuick3DParticleLineParticle.LineDataHeader'):
+          'QQuick3DParticleLineParticle.LineDataHeader',
+      ('_q_quick3_d_particle_line_particle',
+       'QQuick3DParticleLineParticle.LineParticleUpdateNode'):
+          'QQuick3DParticleLineParticle.LineParticleUpdateNode',
+      ('_q_quick3_d_particle_model_blend_particle',
+       'QQuick3DParticleModelBlendParticle.PerEmitterData'):
+          'QQuick3DParticleModelBlendParticle.PerEmitterData',
+      ('_q_quick3_d_particle_model_blend_particle',
+       'QQuick3DParticleModelBlendParticle.TriangleParticleData'):
+          'QQuick3DParticleModelBlendParticle.TriangleParticleData',
+      ('_q_quick3_d_particle_scene_shape',
+       'QQuick3DParticleSceneShape.ShapeData'):
+          'QQuick3DParticleSceneShape.ShapeData',
+      ('_q_quick3_d_particle_sprite_particle',
+       'QQuick3DParticleSpriteParticle.ParticleUpdateNode'):
+          'QQuick3DParticleSpriteParticle.ParticleUpdateNode',
+      ('_q_quick3_d_particle_sprite_particle',
+       'QQuick3DParticleSpriteParticle.PerEmitterData'):
+          'QQuick3DParticleSpriteParticle.PerEmitterData',
+      ('_q_quick3_d_particle_sprite_particle',
+       'QQuick3DParticleSpriteParticle.SpriteParticleData'):
+          'QQuick3DParticleSpriteParticle.SpriteParticleData',
+      ('_q_quick3_d_particle_system',
+       'QQuick3DParticleSystem.TrailEmits'):
+          'QQuick3DParticleSystem.TrailEmits',
+  }
 
 
   def __getattr__(name: str) -> Any:

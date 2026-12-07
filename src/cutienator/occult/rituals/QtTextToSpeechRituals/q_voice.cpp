@@ -204,3 +204,34 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QVoice(QList<QVoice> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QVoice, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QVoice() {
+  return new QMetaType(QMetaType::fromType<QVoice>());
+}
+
+//  the meta-object moc wrote for QVoice, which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QVoice() {
+  return &QVoice::staticMetaObject;
+}
+
+//  the QMetaType of QList<QVoice>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QVoice() {
+  return new QMetaType(QMetaType::fromType<QList<QVoice>>());
+}
+
+//  the QMetaSequence of QList<QVoice>, as QMetaSequence::fromContainer gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QVoice() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QVoice>>());
+}

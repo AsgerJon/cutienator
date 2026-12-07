@@ -177,3 +177,20 @@ void ritual_set_22QDBusConnectionPrivate10SignalHook9matchRule(
 
 #endif  // !defined(QT_BOOTSTRAPPED)
 #endif  // !defined(QT_NO_DBUS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !defined(QT_NO_DBUS)
+#if !defined(QT_BOOTSTRAPPED)
+
+//  the QMetaType of QDBusConnectionPrivate::SignalHook, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QDBusConnectionPrivate_SignalHook() {
+  return new QMetaType(QMetaType::fromType<QDBusConnectionPrivate::SignalHook>());
+}
+
+#endif  // !defined(QT_BOOTSTRAPPED)
+#endif  // !defined(QT_NO_DBUS)

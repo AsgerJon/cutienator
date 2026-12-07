@@ -23,6 +23,7 @@
     "ritual_ZNK3QV411ArrayBuffer14constArrayDataEv": ["chars", "address"],
     "ritual_ZN3QV411ArrayBuffer18hasSharedArrayDataEv": ["bool", "address"],
     "ritual_ZN3QV411ArrayBuffer15detachArrayDataEv": ["nothing", "address"],
-    "ritual_ZN3QV411ArrayBuffer6detachEv": ["nothing", "address"]
+    "ritual_ZN3QV411ArrayBuffer6detachEv": ["nothing", "address"],
+    "ritual_meta_type_QV4_ArrayBuffer": ["address"]
   }
 }

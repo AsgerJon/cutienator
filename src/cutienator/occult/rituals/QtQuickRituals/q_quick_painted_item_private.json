@@ -64,6 +64,7 @@
     "ritual_get_24QQuickPaintedItemPrivate4node": ["address", "address"],
     "ritual_set_24QQuickPaintedItemPrivate4node": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickPaintedItemPrivate": ["address"]
   }
 }

@@ -11,7 +11,7 @@ from unittest import mock
 
 from worktoy.work_test import BaseTest
 
-from cutienator.cute import CuteMixin, MetaCute, WAIT
+from cutienator.cute import CuteMixin, MetaCute
 from cutienator.occult import Rituals, Ugly
 from cutienator.QtCore import QSet
 
@@ -28,21 +28,28 @@ class TestCuteQSet(BaseTest):
   'ritual_qset_ROLE_TAG' on a list of Python per made-up address, in
   'self.sets', keeping one of equal elements as Qt does.
   'self.Item' is a made-up value class whose set kind 'self._items'
-  completes. The table of kinds is fresh for each test.
+  completes, made by a metaclass of the test's own, 'self.Meta', through
+  which a late class is waited for: worktoy keeps one late name for one
+  class of a metaclass and those based on it, for the whole program. The
+  table of kinds is fresh for each test.
   """
 
   __count__ = 0
 
   def setUp(self) -> None:
-    """A fresh table of kinds, a made-up value class, and the rituals
-    of the sets on 'self.sets'."""
+    """A fresh table of kinds, a metaclass of the test's own, a made-up
+    value class, and the rituals of the sets on 'self.sets'."""
     super().setUp()
-    for name in ('__made_classes__', '__waiting_fields__'):
-      patcher = mock.patch.object(MetaCute, name, dict())
-      patcher.start()
-      self.addCleanup(patcher.stop)
+    patcher = mock.patch.object(MetaCute, '__waiting_fields__', dict())
+    patcher.start()
+    self.addCleanup(patcher.stop)
 
-    class Item(CuteMixin, metaclass=MetaCute):
+    class Meta(MetaCute):
+      """The metaclass of the classes of one test."""
+
+    self.Meta = Meta
+
+    class Item(CuteMixin, metaclass=Meta):
       __qt_class__ = 'Item'
       __delete_ritual__ = 'item_drop'
 
@@ -160,12 +167,22 @@ class TestCuteQSet(BaseTest):
     self.assertIs(QSet.__cast_as__({1}), NotImplemented)
 
   def test_kind_of_a_class(self) -> None:
-    """A kind completed by 'createSpecialization'; named first by a 'WAIT',
-    then completed; another class of the same name refused."""
-    late = QSet[WAIT['Item']]
-    self.assertEqual(late.__name__, 'QSet[Item]')
+    """A kind completed by 'createSpecialization'; named first by the
+    placeholder of a 'WAIT', then completed; another class of the same
+    name refused."""
+    late = QSet[self.Meta.WAIT['Early']]
+    self.assertEqual(late.__name__, 'QSet[Early]')
+
+    class Early(CuteMixin, metaclass=self.Meta):
+      __qt_class__ = 'Early'
+
+    roles = ('make', 'add', 'size', 'at', 'drop')
+    early = QSet.createSpecialization(
+        Early, 'value',
+        **{role: 'ritual_qset_%s_Early' % role for role in roles})
+    self.assertIs(early, late)
+    self.assertIs(QSet[Early], late)
     kind = self._items()
-    self.assertIs(kind, late)
     self.assertIs(QSet[self.Item], kind)
     self.assertEqual(kind.__set_rituals__['add'], 'ritual_qset_add_Item')
 
@@ -187,6 +204,6 @@ class TestCuteQSet(BaseTest):
     """A kind named by a 'WAIT' whose class no part brings in is
     refused when a set of it is made."""
     with mock.patch.object(Rituals, 'getComponents', return_value=()):
-      late = QSet[WAIT['Nowhere']]
+      late = QSet[self.Meta.WAIT['Nowhere']]
       with self.assertRaises(TypeError):
         late()

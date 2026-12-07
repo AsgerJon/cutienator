@@ -512,6 +512,9 @@
     ],
     "ritual_set_32QOpenGLFunctions_3_0_CoreBackend9Functions15VertexAttribI1i": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QOpenGLFunctions_3_0_CoreBackend_Functions": [
+      "address"
     ]
   }
 }

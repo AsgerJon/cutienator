@@ -11,6 +11,7 @@
     ],
     "ritual_set_17QQuickVideoOutput15DestructorGuard9m_isAlive": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QQuickVideoOutput_DestructorGuard": ["address"]
   }
 }

@@ -158,6 +158,9 @@ class QSequentialIterator(CuteMixin, metaclass=MetaCute):
     #  C++ QSequentialIterator another class hands out by its address is
     #  not Python's to remove.
     self.uglySide.setDeleteRitual('ritual_ZN19QSequentialIteratorD1Ev')
+    #  Qt's copy reads the iterable that 'it' reads, as long as it lives,
+    #  its removal included; see 'CuteMixin._standOn'.
+    self._standOn(*(it.__stands_on__ or ()))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

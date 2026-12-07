@@ -28,6 +28,7 @@
     ],
     "ritual_set_33QWebChannelPropertyChangeNotifier13propertyIndex": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QWebChannelPropertyChangeNotifier": ["address"]
   }
 }

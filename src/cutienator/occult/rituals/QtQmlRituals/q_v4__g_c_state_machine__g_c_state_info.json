@@ -21,6 +21,7 @@
     ],
     "ritual_set_3QV414GCStateMachine11GCStateInfo10breakAfter": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QV4_GCStateMachine_GCStateInfo": ["address"]
   }
 }

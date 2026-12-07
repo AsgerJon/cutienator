@@ -271,6 +271,7 @@
     ],
     "ritual_own_ZNK15QPlatformWindow34allowsIndependentThreadedRenderingEv": [
       "bool", "address"
-    ]
+    ],
+    "ritual_meta_type_QPlatformWindow": ["address"]
   }
 }

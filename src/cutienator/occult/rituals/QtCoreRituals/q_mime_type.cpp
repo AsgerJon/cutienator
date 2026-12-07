@@ -193,3 +193,40 @@ void ritual_list_drop_QMimeType(QList<QMimeType> *self) {
 
 #endif  // QT_CONFIG(mimetype)
 #endif  // QT_CONFIG(mimetype)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(mimetype)
+#if QT_CONFIG(mimetype)
+
+//  the QMetaType of QMimeType, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QMimeType() {
+  return new QMetaType(QMetaType::fromType<QMimeType>());
+}
+
+//  the meta-object moc wrote for QMimeType, which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QMimeType() {
+  return &QMimeType::staticMetaObject;
+}
+
+//  the QMetaType of QList<QMimeType>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QMimeType() {
+  return new QMetaType(QMetaType::fromType<QList<QMimeType>>());
+}
+
+//  the QMetaSequence of QList<QMimeType>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QMimeType() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QMimeType>>());
+}
+
+#endif  // QT_CONFIG(mimetype)
+#endif  // QT_CONFIG(mimetype)

@@ -20,6 +20,7 @@
     "ritual_get_17UserExtensionPass10extensions": ["address", "address"],
     "ritual_set_17UserExtensionPass10extensions": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_UserExtensionPass": ["address"]
   }
 }

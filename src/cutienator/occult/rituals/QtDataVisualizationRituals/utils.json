@@ -33,6 +33,7 @@
     "ritual_ZN5Utils24mapFormatCharToParamTypeEc": ["int", "char"],
     "ritual_ZN5UtilsD1Ev": ["nothing", "address"],
     "ritual_ZN5UtilsC1Ev": ["address"],
-    "ritual_ZN5UtilsC1ERKS_": ["address", "address"]
+    "ritual_ZN5UtilsC1ERKS_": ["address", "address"],
+    "ritual_meta_type_Utils": ["address"]
   }
 }

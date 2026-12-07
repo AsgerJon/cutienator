@@ -20,6 +20,9 @@
     "ritual_list_add_AliasToRequiredInfo": ["nothing", "address", "address"],
     "ritual_list_size_AliasToRequiredInfo": ["long long", "address"],
     "ritual_list_at_AliasToRequiredInfo": ["address", "address", "long long"],
-    "ritual_list_drop_AliasToRequiredInfo": ["nothing", "address"]
+    "ritual_list_drop_AliasToRequiredInfo": ["nothing", "address"],
+    "ritual_meta_type_AliasToRequiredInfo": ["address"],
+    "ritual_list_meta_type_AliasToRequiredInfo": ["address"],
+    "ritual_list_meta_sequence_AliasToRequiredInfo": ["address"]
   }
 }

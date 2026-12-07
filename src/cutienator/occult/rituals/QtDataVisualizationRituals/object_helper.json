@@ -28,6 +28,7 @@
     "ritual_get_12ObjectHelper16m_indexedNormals": ["address", "address"],
     "ritual_set_12ObjectHelper16m_indexedNormals": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_ObjectHelper": ["address"]
   }
 }

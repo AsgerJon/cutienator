@@ -12,3 +12,16 @@ extern "C" Q_DECL_EXPORT
 Qt3DInput::Input::KeyboardInputManager *ritual_ZN9Qt3DInput5Input20KeyboardInputManagerC1Ev() {
   return new Qt3DInput::Input::KeyboardInputManager();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of Qt3DInput::Input::KeyboardInputManager, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_Qt3DInput_Input_KeyboardInputManager() {
+  return new QMetaType(QMetaType::fromType<Qt3DInput::Input::KeyboardInputManager>());
+}

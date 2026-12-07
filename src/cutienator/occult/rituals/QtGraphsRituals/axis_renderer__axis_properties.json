@@ -158,6 +158,9 @@
       "address", "address", "long long"
     ],
     "ritual_list_drop_AxisRenderer__AxisProperties": ["nothing", "address"],
-    "ritual_ZN12AxisRenderer14AxisPropertiesD1Ev": ["nothing", "address"]
+    "ritual_ZN12AxisRenderer14AxisPropertiesD1Ev": ["nothing", "address"],
+    "ritual_meta_type_AxisRenderer_AxisProperties": ["address"],
+    "ritual_list_meta_type_AxisRenderer__AxisProperties": ["address"],
+    "ritual_list_meta_sequence_AxisRenderer__AxisProperties": ["address"]
   }
 }

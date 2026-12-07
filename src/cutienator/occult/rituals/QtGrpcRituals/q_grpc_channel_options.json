@@ -107,6 +107,7 @@
     ],
     "ritual_drop_QGrpcChannelOptions__std_optional_QSslConfiguration": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QGrpcChannelOptions": ["address"]
   }
 }

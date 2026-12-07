@@ -11,6 +11,7 @@
     "ritual_ZN3QV413BooleanObject16defaultPrototypeEPNS_15ExecutionEngineE": [
       "address", "address"
     ],
-    "ritual_ZNK3QV413BooleanObject5valueEv": ["bool", "address"]
+    "ritual_ZNK3QV413BooleanObject5valueEv": ["bool", "address"],
+    "ritual_meta_type_QV4_BooleanObject": ["address"]
   }
 }

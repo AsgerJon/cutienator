@@ -131,6 +131,10 @@
     "ritual_get_14QActionPrivate8priority": ["int", "address"],
     "ritual_set_14QActionPrivate8priority": ["nothing", "address", "int"],
     "ritual_get_14QActionPrivate5group": ["address", "address"],
-    "ritual_set_14QActionPrivate5group": ["nothing", "address", "address"]
+    "ritual_set_14QActionPrivate5group": ["nothing", "address", "address"],
+    "ritual_own_ZNK14QActionPrivate14contextMatcherEv": [
+      "address", "address"
+    ],
+    "ritual_meta_type_QActionPrivate": ["address"]
   }
 }

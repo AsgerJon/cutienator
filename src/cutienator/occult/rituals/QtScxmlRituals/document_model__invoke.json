@@ -74,6 +74,9 @@
     ],
     "ritual_drop_DocumentModel_Invoke__qsp_DocumentModel_ScxmlDocument": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_DocumentModel_Invoke": ["address"],
+    "ritual_list_meta_type_DocumentModel__Invoke_ptr": ["address"],
+    "ritual_list_meta_sequence_DocumentModel__Invoke_ptr": ["address"]
   }
 }

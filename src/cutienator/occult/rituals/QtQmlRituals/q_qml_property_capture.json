@@ -43,6 +43,7 @@
     "ritual_get_19QQmlPropertyCapture11errorString": ["address", "address"],
     "ritual_set_19QQmlPropertyCapture11errorString": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlPropertyCapture": ["address"]
   }
 }

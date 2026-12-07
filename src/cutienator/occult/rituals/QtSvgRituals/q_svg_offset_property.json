@@ -21,6 +21,7 @@
       "nothing", "address", "unsigned int"
     ],
     "ritual_get_18QSvgOffsetProperty4path": ["address", "address"],
-    "ritual_set_18QSvgOffsetProperty4path": ["nothing", "address", "address"]
+    "ritual_set_18QSvgOffsetProperty4path": ["nothing", "address", "address"],
+    "ritual_meta_type_QSvgOffsetProperty": ["address"]
   }
 }

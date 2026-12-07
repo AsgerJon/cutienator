@@ -330,3 +330,28 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_6QLineF3pt2(QLineF *self, const QPointF *value) {
   self->pt2 = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QLineF, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QLineF() {
+  return new QMetaType(QMetaType::fromType<QLineF>());
+}
+
+//  the QMetaType of QList<QLineF>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QLineF() {
+  return new QMetaType(QMetaType::fromType<QList<QLineF>>());
+}
+
+//  the QMetaSequence of QList<QLineF>, as QMetaSequence::fromContainer gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QLineF() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QLineF>>());
+}

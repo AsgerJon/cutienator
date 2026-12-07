@@ -112,6 +112,9 @@ class QQmlData(QAbstractDeclarativeData):
   - Each name of Qt's QQmlData that has no cute function yet, 'deferData',
     'growBits', holds a function that raises 'NotImplementedError', and its
     docstring says why.
+  - Qt's QQmlData has static functions beside functions of the object at
+    'destroyed', 'flushPendingBinding'. Through an object, as in C++, a call
+    only a static function takes is handed to it, through the class.
   """
 
   #  The enums Qt writes inside QQmlData, each a class in here as in C++, and
@@ -390,6 +393,19 @@ class QQmlData(QAbstractDeclarativeData):
         'ritual_ZN8QQmlData9destroyedEP7QObject',
         self._addressOf(object, 'QObject'),
     )
+
+  @overload(QAbstractDeclarativeData, QObject)
+  @overload(QAbstractDeclarativeData, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def destroyed(self, *args: object, **kwargs: object) -> None:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QQmlData.destroyed(...)', which
+    calls Qt's 'static void QQmlData::destroyed(QAbstractDeclarativeData *a0,
+    QObject *a1)'.
+    """
+    return QQmlData.destroyed(*args, **kwargs)
 
   @staticmethod
   @overload(QAbstractDeclarativeData, QObject, int, object)
@@ -863,6 +879,17 @@ class QQmlData(QAbstractDeclarativeData):
     self.uglySide.call(
         'ritual_ZN8QQmlData19flushPendingBindingEi', coreIndex,
     )
+
+  @overload(QObject, int)
+  @overload(NoneType, int)
+  def flushPendingBinding(self, *args: object, **kwargs: object) -> None:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QQmlData.flushPendingBinding(...)',
+    which calls Qt's 'static void QQmlData::flushPendingBinding(QObject
+    *object, int coreIndex)'.
+    """
+    return QQmlData.flushPendingBinding(*args, **kwargs)
 
   @staticmethod
   @overload(QObject)

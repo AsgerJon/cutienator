@@ -59,6 +59,7 @@
     "ritual_get_13QRasterBuffer15bytes_per_pixel": ["int", "address"],
     "ritual_set_13QRasterBuffer15bytes_per_pixel": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QRasterBuffer": ["address"]
   }
 }

@@ -29,6 +29,13 @@
     ],
     "ritual_own_ZN20QSocks5Authenticator8methodIdEv": ["char", "address"],
     "ritual_own_ZN20QSocks5Authenticator11errorStringEv": ["text", "address"],
-    "ritual_ZN20QSocks5AuthenticatorC1ERKS_": ["address", "address"]
+    "ritual_ZN20QSocks5AuthenticatorC1ERKS_": ["address", "address"],
+    "ritual_own_ZN20QSocks5Authenticator17beginAuthenticateEP10QTcpSocketPb": [
+      "bool", "address", "address", "address"
+    ],
+    "ritual_own_ZN20QSocks5Authenticator20continueAuthenticateEP10QTcpSocketPb": [
+      "bool", "address", "address", "address"
+    ],
+    "ritual_meta_type_QSocks5Authenticator": ["address"]
   }
 }

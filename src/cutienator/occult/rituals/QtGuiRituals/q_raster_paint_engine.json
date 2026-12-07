@@ -337,6 +337,7 @@
     ],
     "ritual_own_ZN18QRasterPaintEngine4clipERK11QVectorPathN2Qt13ClipOperationE": [
       "nothing", "address", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QRasterPaintEngine": ["address"]
   }
 }

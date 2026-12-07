@@ -43,6 +43,9 @@
       "address", "address", "long long"
     ],
     "ritual_list_drop_QPhysicsWorld__BodyContact": ["nothing", "address"],
-    "ritual_ZN13QPhysicsWorld11BodyContactD1Ev": ["nothing", "address"]
+    "ritual_ZN13QPhysicsWorld11BodyContactD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QPhysicsWorld_BodyContact": ["address"],
+    "ritual_list_meta_type_QPhysicsWorld__BodyContact": ["address"],
+    "ritual_list_meta_sequence_QPhysicsWorld__BodyContact": ["address"]
   }
 }

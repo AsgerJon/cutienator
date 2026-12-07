@@ -402,3 +402,34 @@ QHostAddress *ritual_cute_host_address_parse_subnet(
   *netmask = found.second;
   return new QHostAddress(found.first);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QHostAddress, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QHostAddress() {
+  return new QMetaType(QMetaType::fromType<QHostAddress>());
+}
+
+//  the meta-object moc wrote for QHostAddress, which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QHostAddress() {
+  return &QHostAddress::staticMetaObject;
+}
+
+//  the QMetaType of QList<QHostAddress>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QHostAddress() {
+  return new QMetaType(QMetaType::fromType<QList<QHostAddress>>());
+}
+
+//  the QMetaSequence of QList<QHostAddress>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QHostAddress() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QHostAddress>>());
+}

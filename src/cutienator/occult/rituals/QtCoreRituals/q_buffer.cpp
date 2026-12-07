@@ -12,6 +12,7 @@ struct OwnQBuffer : QBuffer {
   using QBuffer::connectNotify;
   using QBuffer::disconnectNotify;
   using QBuffer::readData;
+  using QBuffer::writeData;
 };
 
 //  A QBuffer that Python can take functions over in. Every QBuffer
@@ -31,33 +32,34 @@ typedef void (*CuteQBufferCall7)(const void *, const QMetaMethod *, int *);
 typedef void (*CuteQBufferCall8)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 typedef qint64 (*CuteQBufferCall9)(const void *, char *, qint64, int *);
-typedef bool (*CuteQBufferCall10)(const void *, int *);
+typedef qint64 (*CuteQBufferCall10)(const void *, const char *, qint64, int *);
 typedef bool (*CuteQBufferCall11)(const void *, int *);
-typedef qint64 (*CuteQBufferCall12)(const void *, int *);
+typedef bool (*CuteQBufferCall12)(const void *, int *);
 typedef qint64 (*CuteQBufferCall13)(const void *, int *);
-typedef bool (*CuteQBufferCall14)(const void *, int, int *);
+typedef qint64 (*CuteQBufferCall14)(const void *, int *);
 typedef bool (*CuteQBufferCall15)(const void *, int, int *);
-typedef qint64 (*CuteQBufferCall16)(const void *, char *, qint64, int *);
-typedef qint64 (*CuteQBufferCall17)(const void *, qint64, int *);
+typedef bool (*CuteQBufferCall16)(const void *, int, int *);
+typedef qint64 (*CuteQBufferCall17)(const void *, char *, qint64, int *);
+typedef qint64 (*CuteQBufferCall18)(const void *, qint64, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQBufferCall18)(const void *, QEvent *, int *);
+typedef bool (*CuteQBufferCall19)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQBufferCall19)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQBufferCall20)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQBufferCall20)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQBufferCall21)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQBufferCall21)(const void *, QChildEvent *, int *);
+typedef void (*CuteQBufferCall22)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQBufferCall22)(const void *, QEvent *, int *);
+typedef void (*CuteQBufferCall23)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 class CuteQBuffer : public QBuffer {
 public:
   using QBuffer::QBuffer;
-  void *taken[23] = {};
+  void *taken[24] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN9QIODevice4openE6QFlagsIN13QIODeviceBase12OpenModeFlagEE")) {
@@ -104,65 +106,69 @@ public:
       taken[9] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK9QIODevice12isSequentialEv")) {
+    if (!std::strcmp(key, "_ZN9QIODevice9writeDataEPKcx")) {
       taken[10] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice5resetEv")) {
+    if (!std::strcmp(key, "_ZNK9QIODevice12isSequentialEv")) {
       taken[11] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK9QIODevice14bytesAvailableEv")) {
+    if (!std::strcmp(key, "_ZN9QIODevice5resetEv")) {
       taken[12] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK9QIODevice12bytesToWriteEv")) {
+    if (!std::strcmp(key, "_ZNK9QIODevice14bytesAvailableEv")) {
       taken[13] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice16waitForReadyReadEi")) {
+    if (!std::strcmp(key, "_ZNK9QIODevice12bytesToWriteEv")) {
       taken[14] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice19waitForBytesWrittenEi")) {
+    if (!std::strcmp(key, "_ZN9QIODevice16waitForReadyReadEi")) {
       taken[15] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice12readLineDataEPcx")) {
+    if (!std::strcmp(key, "_ZN9QIODevice19waitForBytesWrittenEi")) {
       taken[16] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice8skipDataEx")) {
+    if (!std::strcmp(key, "_ZN9QIODevice12readLineDataEPcx")) {
       taken[17] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN9QIODevice8skipDataEx")) {
+      taken[18] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[18] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[19] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[20] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[21] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[22] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+      taken[23] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -172,10 +178,10 @@ public:
   //  bool QBuffer::open(OpenMode openMode)
   bool open(QIODeviceBase::OpenMode openMode) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQBufferCall0 call = reinterpret_cast<CuteQBufferCall0>(taken[0]);
-      bool given = call(this, static_cast<int>(openMode.toInt()), &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQBufferCall0 cuteCall = reinterpret_cast<CuteQBufferCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, static_cast<int>(openMode.toInt()), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QBuffer::open(openMode);
   }
@@ -183,10 +189,10 @@ public:
   //  void QBuffer::close()
   void close() override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQBufferCall1 call = reinterpret_cast<CuteQBufferCall1>(taken[1]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQBufferCall1 cuteCall = reinterpret_cast<CuteQBufferCall1>(taken[1]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QBuffer::close();
   }
@@ -194,10 +200,10 @@ public:
   //  qint64 QBuffer::size() const
   qint64 size() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQBufferCall2 call = reinterpret_cast<CuteQBufferCall2>(taken[2]);
-      qint64 given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQBufferCall2 cuteCall = reinterpret_cast<CuteQBufferCall2>(taken[2]);
+      qint64 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QBuffer::size();
   }
@@ -205,10 +211,10 @@ public:
   //  qint64 QBuffer::pos() const
   qint64 pos() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQBufferCall3 call = reinterpret_cast<CuteQBufferCall3>(taken[3]);
-      qint64 given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQBufferCall3 cuteCall = reinterpret_cast<CuteQBufferCall3>(taken[3]);
+      qint64 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QBuffer::pos();
   }
@@ -216,10 +222,10 @@ public:
   //  bool QBuffer::seek(qint64 off)
   bool seek(qint64 off) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQBufferCall4 call = reinterpret_cast<CuteQBufferCall4>(taken[4]);
-      bool given = call(this, off, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQBufferCall4 cuteCall = reinterpret_cast<CuteQBufferCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, off, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QBuffer::seek(off);
   }
@@ -227,10 +233,10 @@ public:
   //  bool QBuffer::atEnd() const
   bool atEnd() const override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQBufferCall5 call = reinterpret_cast<CuteQBufferCall5>(taken[5]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQBufferCall5 cuteCall = reinterpret_cast<CuteQBufferCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QBuffer::atEnd();
   }
@@ -238,10 +244,10 @@ public:
   //  bool QBuffer::canReadLine() const
   bool canReadLine() const override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQBufferCall6 call = reinterpret_cast<CuteQBufferCall6>(taken[6]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQBufferCall6 cuteCall = reinterpret_cast<CuteQBufferCall6>(taken[6]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QBuffer::canReadLine();
   }
@@ -250,10 +256,10 @@ public:
   //  void QBuffer::connectNotify(const QMetaMethod &a0)
   void connectNotify(const QMetaMethod &a0) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQBufferCall7 call = reinterpret_cast<CuteQBufferCall7>(taken[7]);
-      call(this, &a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQBufferCall7 cuteCall = reinterpret_cast<CuteQBufferCall7>(taken[7]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QBuffer::connectNotify(a0);
   }
@@ -263,10 +269,10 @@ public:
   //  void QBuffer::disconnectNotify(const QMetaMethod &a0)
   void disconnectNotify(const QMetaMethod &a0) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQBufferCall8 call = reinterpret_cast<CuteQBufferCall8>(taken[8]);
-      call(this, &a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQBufferCall8 cuteCall = reinterpret_cast<CuteQBufferCall8>(taken[8]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QBuffer::disconnectNotify(a0);
   }
@@ -275,98 +281,109 @@ public:
   //  qint64 QBuffer::readData(char *data, qint64 maxlen)
   qint64 readData(char *data, qint64 maxlen) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQBufferCall9 call = reinterpret_cast<CuteQBufferCall9>(taken[9]);
-      qint64 given = call(this, data, maxlen, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQBufferCall9 cuteCall = reinterpret_cast<CuteQBufferCall9>(taken[9]);
+      qint64 cuteGiven = cuteCall(this, data, maxlen, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QBuffer::readData(data, maxlen);
   }
 
+  //  qint64 QBuffer::writeData(const char *data, qint64 len)
+  qint64 writeData(const char *data, qint64 len) override {
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQBufferCall10 cuteCall = reinterpret_cast<CuteQBufferCall10>(taken[10]);
+      qint64 cuteGiven = cuteCall(this, data, len, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QBuffer::writeData(data, len);
+  }
+
   //  bool QIODevice::isSequential() const
   bool isSequential() const override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQBufferCall10 call = reinterpret_cast<CuteQBufferCall10>(taken[10]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQBufferCall11 cuteCall = reinterpret_cast<CuteQBufferCall11>(taken[11]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::isSequential();
   }
 
   //  bool QIODevice::reset()
   bool reset() override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteQBufferCall11 call = reinterpret_cast<CuteQBufferCall11>(taken[11]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQBufferCall12 cuteCall = reinterpret_cast<CuteQBufferCall12>(taken[12]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::reset();
   }
 
   //  qint64 QIODevice::bytesAvailable() const
   qint64 bytesAvailable() const override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQBufferCall12 call = reinterpret_cast<CuteQBufferCall12>(taken[12]);
-      qint64 given = call(this, &handled);
-      if (handled) return given;
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQBufferCall13 cuteCall = reinterpret_cast<CuteQBufferCall13>(taken[13]);
+      qint64 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::bytesAvailable();
   }
 
   //  qint64 QIODevice::bytesToWrite() const
   qint64 bytesToWrite() const override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteQBufferCall13 call = reinterpret_cast<CuteQBufferCall13>(taken[13]);
-      qint64 given = call(this, &handled);
-      if (handled) return given;
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQBufferCall14 cuteCall = reinterpret_cast<CuteQBufferCall14>(taken[14]);
+      qint64 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::bytesToWrite();
   }
 
   //  bool QIODevice::waitForReadyRead(int msecs)
   bool waitForReadyRead(int msecs) override {
-    if (taken[14]) {
-      int handled = 0;
-      CuteQBufferCall14 call = reinterpret_cast<CuteQBufferCall14>(taken[14]);
-      bool given = call(this, msecs, &handled);
-      if (handled) return given;
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteQBufferCall15 cuteCall = reinterpret_cast<CuteQBufferCall15>(taken[15]);
+      bool cuteGiven = cuteCall(this, msecs, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::waitForReadyRead(msecs);
   }
 
   //  bool QIODevice::waitForBytesWritten(int msecs)
   bool waitForBytesWritten(int msecs) override {
-    if (taken[15]) {
-      int handled = 0;
-      CuteQBufferCall15 call = reinterpret_cast<CuteQBufferCall15>(taken[15]);
-      bool given = call(this, msecs, &handled);
-      if (handled) return given;
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQBufferCall16 cuteCall = reinterpret_cast<CuteQBufferCall16>(taken[16]);
+      bool cuteGiven = cuteCall(this, msecs, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::waitForBytesWritten(msecs);
   }
 
   //  qint64 QIODevice::readLineData(char *data, qint64 maxlen)
   qint64 readLineData(char *data, qint64 maxlen) override {
-    if (taken[16]) {
-      int handled = 0;
-      CuteQBufferCall16 call = reinterpret_cast<CuteQBufferCall16>(taken[16]);
-      qint64 given = call(this, data, maxlen, &handled);
-      if (handled) return given;
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteQBufferCall17 cuteCall = reinterpret_cast<CuteQBufferCall17>(taken[17]);
+      qint64 cuteGiven = cuteCall(this, data, maxlen, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::readLineData(data, maxlen);
   }
 
   //  qint64 QIODevice::skipData(qint64 maxSize)
   qint64 skipData(qint64 maxSize) override {
-    if (taken[17]) {
-      int handled = 0;
-      CuteQBufferCall17 call = reinterpret_cast<CuteQBufferCall17>(taken[17]);
-      qint64 given = call(this, maxSize, &handled);
-      if (handled) return given;
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteQBufferCall18 cuteCall = reinterpret_cast<CuteQBufferCall18>(taken[18]);
+      qint64 cuteGiven = cuteCall(this, maxSize, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::skipData(maxSize);
   }
@@ -374,11 +391,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[18]) {
-      int handled = 0;
-      CuteQBufferCall18 call = reinterpret_cast<CuteQBufferCall18>(taken[18]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[19]) {
+      int cuteHandled = 0;
+      CuteQBufferCall19 cuteCall = reinterpret_cast<CuteQBufferCall19>(taken[19]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -387,11 +404,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[19]) {
-      int handled = 0;
-      CuteQBufferCall19 call = reinterpret_cast<CuteQBufferCall19>(taken[19]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[20]) {
+      int cuteHandled = 0;
+      CuteQBufferCall20 cuteCall = reinterpret_cast<CuteQBufferCall20>(taken[20]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -400,11 +417,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[20]) {
-      int handled = 0;
-      CuteQBufferCall20 call = reinterpret_cast<CuteQBufferCall20>(taken[20]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[21]) {
+      int cuteHandled = 0;
+      CuteQBufferCall21 cuteCall = reinterpret_cast<CuteQBufferCall21>(taken[21]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -413,11 +430,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[21]) {
-      int handled = 0;
-      CuteQBufferCall21 call = reinterpret_cast<CuteQBufferCall21>(taken[21]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[22]) {
+      int cuteHandled = 0;
+      CuteQBufferCall22 cuteCall = reinterpret_cast<CuteQBufferCall22>(taken[22]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -426,11 +443,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[22]) {
-      int handled = 0;
-      CuteQBufferCall22 call = reinterpret_cast<CuteQBufferCall22>(taken[22]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[23]) {
+      int cuteHandled = 0;
+      CuteQBufferCall23 cuteCall = reinterpret_cast<CuteQBufferCall23>(taken[23]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -768,4 +785,17 @@ qint64 ritual_own_ZN7QBuffer8readDataEPcx(
     char *data,
     qint64 maxlen) {
   return static_cast<OwnQBuffer *>(self)->OwnQBuffer::readData(data, maxlen);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  qint64 QBuffer::writeData(const char *data, qint64 len)
+extern "C" Q_DECL_EXPORT
+qint64 ritual_own_ZN7QBuffer9writeDataEPKcx(
+    QBuffer *self,
+    const char *data,
+    qint64 len) {
+  return static_cast<OwnQBuffer *>(self)->OwnQBuffer::writeData(data, len);
 }

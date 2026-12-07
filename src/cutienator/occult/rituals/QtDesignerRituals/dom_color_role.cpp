@@ -189,3 +189,28 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_12DomColorRole7m_brush(DomColorRole *self, DomBrush *value) {
   self->m_brush = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of DomColorRole, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_DomColorRole() {
+  return new QMetaType(QMetaType::fromType<DomColorRole>());
+}
+
+//  the QMetaType of QList<DomColorRole *>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_DomColorRole_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<DomColorRole *>>());
+}
+
+//  the QMetaSequence of QList<DomColorRole *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_DomColorRole_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<DomColorRole *>>());
+}

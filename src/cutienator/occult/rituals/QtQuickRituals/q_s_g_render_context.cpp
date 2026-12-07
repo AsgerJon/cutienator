@@ -25,44 +25,45 @@ typedef bool (*CuteQSGRenderContextCall0)(const void *, int *);
 typedef void (*CuteQSGRenderContextCall1)(const void *, const QSGRenderContext::InitParams *, int *);
 typedef void (*CuteQSGRenderContextCall2)(const void *, int *);
 typedef void (*CuteQSGRenderContextCall3)(const void *, qreal, QRhiCommandBuffer *, const QQuickGraphicsConfiguration *, int *);
-typedef void (*CuteQSGRenderContextCall4)(const void *, QSGRenderer *, int *);
+typedef void (*CuteQSGRenderContextCall4)(const void *, QSGRenderer *, const QSGRenderTarget *, void *, void *, void *, int *);
 typedef void (*CuteQSGRenderContextCall5)(const void *, QSGRenderer *, int *);
-typedef void (*CuteQSGRenderContextCall6)(const void *, int *);
+typedef void (*CuteQSGRenderContextCall6)(const void *, QSGRenderer *, int *);
 typedef void (*CuteQSGRenderContextCall7)(const void *, int *);
 typedef void (*CuteQSGRenderContextCall8)(const void *, int *);
 typedef void (*CuteQSGRenderContextCall9)(const void *, int *);
-typedef void * (*CuteQSGRenderContextCall10)(const void *, const QRawFont *, int, int *);
-typedef void * (*CuteQSGRenderContextCall11)(const void *, const QRawFont *, int *);
-typedef void * (*CuteQSGRenderContextCall12)(const void *, const QImage *, uint, int *);
-typedef void * (*CuteQSGRenderContextCall13)(const void *, int, int *);
-typedef void * (*CuteQSGRenderContextCall14)(const void *, const QSGCompressedTextureFactory *, int *);
-typedef int (*CuteQSGRenderContextCall15)(const void *, int *);
-typedef void * (*CuteQSGRenderContextCall16)(const void *, int *);
+typedef void (*CuteQSGRenderContextCall10)(const void *, int *);
+typedef void * (*CuteQSGRenderContextCall11)(const void *, const QRawFont *, int, int *);
+typedef void * (*CuteQSGRenderContextCall12)(const void *, const QRawFont *, int *);
+typedef void * (*CuteQSGRenderContextCall13)(const void *, const QImage *, uint, int *);
+typedef void * (*CuteQSGRenderContextCall14)(const void *, int, int *);
+typedef void * (*CuteQSGRenderContextCall15)(const void *, const QSGCompressedTextureFactory *, int *);
+typedef int (*CuteQSGRenderContextCall16)(const void *, int *);
+typedef void * (*CuteQSGRenderContextCall17)(const void *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQSGRenderContextCall17)(const void *, QEvent *, int *);
+typedef bool (*CuteQSGRenderContextCall18)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQSGRenderContextCall18)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQSGRenderContextCall19)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQSGRenderContextCall19)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQSGRenderContextCall20)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQSGRenderContextCall20)(const void *, QChildEvent *, int *);
+typedef void (*CuteQSGRenderContextCall21)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQSGRenderContextCall21)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQSGRenderContextCall22)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQSGRenderContextCall22)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQSGRenderContextCall23)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQSGRenderContextCall24)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQSGRenderContext : public QSGRenderContext {
 public:
   using QSGRenderContext::QSGRenderContext;
-  void *taken[24] = {};
+  void *taken[25] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK16QSGRenderContext7isValidEv")) {
@@ -81,97 +82,101 @@ public:
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QSGRenderContext15renderNextFrameEP11QSGRenderer")) {
+    if (!std::strcmp(key, "_ZN16QSGRenderContext14beginNextFrameEP11QSGRendererRK15QSGRenderTargetPFvPvES7_S5_")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QSGRenderContext12endNextFrameEP11QSGRenderer")) {
+    if (!std::strcmp(key, "_ZN16QSGRenderContext15renderNextFrameEP11QSGRenderer")) {
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QSGRenderContext7endSyncEv")) {
+    if (!std::strcmp(key, "_ZN16QSGRenderContext12endNextFrameEP11QSGRenderer")) {
       taken[6] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QSGRenderContext10preprocessEv")) {
+    if (!std::strcmp(key, "_ZN16QSGRenderContext7endSyncEv")) {
       taken[7] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QSGRenderContext21invalidateGlyphCachesEv")) {
+    if (!std::strcmp(key, "_ZN16QSGRenderContext10preprocessEv")) {
       taken[8] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QSGRenderContext16flushGlyphCachesEv")) {
+    if (!std::strcmp(key, "_ZN16QSGRenderContext21invalidateGlyphCachesEv")) {
       taken[9] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QSGRenderContext23distanceFieldGlyphCacheERK8QRawFonti")) {
+    if (!std::strcmp(key, "_ZN16QSGRenderContext16flushGlyphCachesEv")) {
       taken[10] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QSGRenderContext15curveGlyphAtlasERK8QRawFont")) {
+    if (!std::strcmp(key, "_ZN16QSGRenderContext23distanceFieldGlyphCacheERK8QRawFonti")) {
       taken[11] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK16QSGRenderContext13createTextureERK6QImagej")) {
+    if (!std::strcmp(key, "_ZN16QSGRenderContext15curveGlyphAtlasERK8QRawFont")) {
       taken[12] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN16QSGRenderContext14createRendererEN20QSGRendererInterface10RenderModeE")) {
+    if (!std::strcmp(key, "_ZNK16QSGRenderContext13createTextureERK6QImagej")) {
       taken[13] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK16QSGRenderContext27compressedTextureForFactoryEPK27QSGCompressedTextureFactory")) {
+    if (!std::strcmp(key, "_ZN16QSGRenderContext14createRendererEN20QSGRendererInterface10RenderModeE")) {
       taken[14] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK16QSGRenderContext14maxTextureSizeEv")) {
+    if (!std::strcmp(key, "_ZNK16QSGRenderContext27compressedTextureForFactoryEPK27QSGCompressedTextureFactory")) {
       taken[15] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK16QSGRenderContext3rhiEv")) {
+    if (!std::strcmp(key, "_ZNK16QSGRenderContext14maxTextureSizeEv")) {
       taken[16] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK16QSGRenderContext3rhiEv")) {
+      taken[17] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[17] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[18] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[19] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[20] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[21] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[22] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[23] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[24] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -181,10 +186,10 @@ public:
   //  bool QSGRenderContext::isValid() const
   bool isValid() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQSGRenderContextCall0 call = reinterpret_cast<CuteQSGRenderContextCall0>(taken[0]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSGRenderContextCall0 cuteCall = reinterpret_cast<CuteQSGRenderContextCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSGRenderContext::isValid();
   }
@@ -192,10 +197,10 @@ public:
   //  void QSGRenderContext::initialize(const InitParams *params)
   void initialize(const QSGRenderContext::InitParams *params) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQSGRenderContextCall1 call = reinterpret_cast<CuteQSGRenderContextCall1>(taken[1]);
-      call(this, params, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGRenderContextCall1 cuteCall = reinterpret_cast<CuteQSGRenderContextCall1>(taken[1]);
+      cuteCall(this, params, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGRenderContext::initialize(params);
   }
@@ -203,10 +208,10 @@ public:
   //  void QSGRenderContext::invalidate()
   void invalidate() override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQSGRenderContextCall2 call = reinterpret_cast<CuteQSGRenderContextCall2>(taken[2]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGRenderContextCall2 cuteCall = reinterpret_cast<CuteQSGRenderContextCall2>(taken[2]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGRenderContext::invalidate();
   }
@@ -218,75 +223,94 @@ public:
       QRhiCommandBuffer *cb,
       const QQuickGraphicsConfiguration &config) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQSGRenderContextCall3 call = reinterpret_cast<CuteQSGRenderContextCall3>(taken[3]);
-      call(this, devicePixelRatio, cb, &config, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGRenderContextCall3 cuteCall = reinterpret_cast<CuteQSGRenderContextCall3>(taken[3]);
+      cuteCall(this, devicePixelRatio, cb, &config, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGRenderContext::prepareSync(devicePixelRatio, cb, config);
   }
 
+  //  void QSGRenderContext::beginNextFrame(QSGRenderer *renderer, const
+  //      QSGRenderTarget &renderTarget, RenderPassCallback
+  //      mainPassRecordingStart, RenderPassCallback mainPassRecordingEnd,
+  //      void *callbackUserData)
+  void beginNextFrame(
+      QSGRenderer *renderer,
+      const QSGRenderTarget &renderTarget,
+      QSGRenderContext::RenderPassCallback mainPassRecordingStart,
+      QSGRenderContext::RenderPassCallback mainPassRecordingEnd,
+      void *callbackUserData) override {
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQSGRenderContextCall4 cuteCall = reinterpret_cast<CuteQSGRenderContextCall4>(taken[4]);
+      cuteCall(this, renderer, &renderTarget, reinterpret_cast<void *>(mainPassRecordingStart), reinterpret_cast<void *>(mainPassRecordingEnd), callbackUserData, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QSGRenderContext::beginNextFrame(renderer, renderTarget, mainPassRecordingStart, mainPassRecordingEnd, callbackUserData);
+  }
+
   //  void QSGRenderContext::renderNextFrame(QSGRenderer *renderer)
   void renderNextFrame(QSGRenderer *renderer) override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQSGRenderContextCall4 call = reinterpret_cast<CuteQSGRenderContextCall4>(taken[4]);
-      call(this, renderer, &handled);
-      if (handled) return;
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQSGRenderContextCall5 cuteCall = reinterpret_cast<CuteQSGRenderContextCall5>(taken[5]);
+      cuteCall(this, renderer, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  void QSGRenderContext::endNextFrame(QSGRenderer *renderer)
   void endNextFrame(QSGRenderer *renderer) override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQSGRenderContextCall5 call = reinterpret_cast<CuteQSGRenderContextCall5>(taken[5]);
-      call(this, renderer, &handled);
-      if (handled) return;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQSGRenderContextCall6 cuteCall = reinterpret_cast<CuteQSGRenderContextCall6>(taken[6]);
+      cuteCall(this, renderer, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGRenderContext::endNextFrame(renderer);
   }
 
   //  void QSGRenderContext::endSync()
   void endSync() override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQSGRenderContextCall6 call = reinterpret_cast<CuteQSGRenderContextCall6>(taken[6]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQSGRenderContextCall7 cuteCall = reinterpret_cast<CuteQSGRenderContextCall7>(taken[7]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGRenderContext::endSync();
   }
 
   //  void QSGRenderContext::preprocess()
   void preprocess() override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQSGRenderContextCall7 call = reinterpret_cast<CuteQSGRenderContextCall7>(taken[7]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQSGRenderContextCall8 cuteCall = reinterpret_cast<CuteQSGRenderContextCall8>(taken[8]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGRenderContext::preprocess();
   }
 
   //  void QSGRenderContext::invalidateGlyphCaches()
   void invalidateGlyphCaches() override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQSGRenderContextCall8 call = reinterpret_cast<CuteQSGRenderContextCall8>(taken[8]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQSGRenderContextCall9 cuteCall = reinterpret_cast<CuteQSGRenderContextCall9>(taken[9]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGRenderContext::invalidateGlyphCaches();
   }
 
   //  void QSGRenderContext::flushGlyphCaches()
   void flushGlyphCaches() override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQSGRenderContextCall9 call = reinterpret_cast<CuteQSGRenderContextCall9>(taken[9]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQSGRenderContextCall10 cuteCall = reinterpret_cast<CuteQSGRenderContextCall10>(taken[10]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGRenderContext::flushGlyphCaches();
   }
@@ -297,11 +321,11 @@ public:
   QSGDistanceFieldGlyphCache *distanceFieldGlyphCache(
       const QRawFont &font,
       int renderTypeQuality) override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQSGRenderContextCall10 call = reinterpret_cast<CuteQSGRenderContextCall10>(taken[10]);
-      void * given = call(this, &font, renderTypeQuality, &handled);
-      if (handled) return static_cast<QSGDistanceFieldGlyphCache *>(given);
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQSGRenderContextCall11 cuteCall = reinterpret_cast<CuteQSGRenderContextCall11>(taken[11]);
+      void * cuteGiven = cuteCall(this, &font, renderTypeQuality, &cuteHandled);
+      if (cuteHandled) return static_cast<QSGDistanceFieldGlyphCache *>(cuteGiven);
     }
     return QSGRenderContext::distanceFieldGlyphCache(font, renderTypeQuality);
   }
@@ -309,11 +333,11 @@ public:
   //  QSGCurveGlyphAtlas *QSGRenderContext::curveGlyphAtlas(const QRawFont
   //      &font)
   QSGCurveGlyphAtlas *curveGlyphAtlas(const QRawFont &font) override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteQSGRenderContextCall11 call = reinterpret_cast<CuteQSGRenderContextCall11>(taken[11]);
-      void * given = call(this, &font, &handled);
-      if (handled) return static_cast<QSGCurveGlyphAtlas *>(given);
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQSGRenderContextCall12 cuteCall = reinterpret_cast<CuteQSGRenderContextCall12>(taken[12]);
+      void * cuteGiven = cuteCall(this, &font, &cuteHandled);
+      if (cuteHandled) return static_cast<QSGCurveGlyphAtlas *>(cuteGiven);
     }
     return QSGRenderContext::curveGlyphAtlas(font);
   }
@@ -321,13 +345,13 @@ public:
   //  QSGTexture *QSGRenderContext::createTexture(const QImage &image, uint
   //      flags) const
   QSGTexture *createTexture(const QImage &image, uint flags) const override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQSGRenderContextCall12 call = reinterpret_cast<CuteQSGRenderContextCall12>(taken[12]);
-      void * given = call(this, &image, flags, &handled);
-      if (handled) return static_cast<QSGTexture *>(given);
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQSGRenderContextCall13 cuteCall = reinterpret_cast<CuteQSGRenderContextCall13>(taken[13]);
+      void * cuteGiven = cuteCall(this, &image, flags, &cuteHandled);
+      if (cuteHandled) return static_cast<QSGTexture *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  QSGRenderer
@@ -335,46 +359,46 @@ public:
   //      e renderMode)
   QSGRenderer *createRenderer(
       QSGRendererInterface::RenderMode renderMode) override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteQSGRenderContextCall13 call = reinterpret_cast<CuteQSGRenderContextCall13>(taken[13]);
-      void * given = call(this, static_cast<int>(renderMode), &handled);
-      if (handled) return static_cast<QSGRenderer *>(given);
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQSGRenderContextCall14 cuteCall = reinterpret_cast<CuteQSGRenderContextCall14>(taken[14]);
+      void * cuteGiven = cuteCall(this, static_cast<int>(renderMode), &cuteHandled);
+      if (cuteHandled) return static_cast<QSGRenderer *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 
   //  QSGTexture *QSGRenderContext::compressedTextureForFactory(const
   //      QSGCompressedTextureFactory *a0) const
   QSGTexture *compressedTextureForFactory(
       const QSGCompressedTextureFactory *a0) const override {
-    if (taken[14]) {
-      int handled = 0;
-      CuteQSGRenderContextCall14 call = reinterpret_cast<CuteQSGRenderContextCall14>(taken[14]);
-      void * given = call(this, a0, &handled);
-      if (handled) return static_cast<QSGTexture *>(given);
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteQSGRenderContextCall15 cuteCall = reinterpret_cast<CuteQSGRenderContextCall15>(taken[15]);
+      void * cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return static_cast<QSGTexture *>(cuteGiven);
     }
     return QSGRenderContext::compressedTextureForFactory(a0);
   }
 
   //  int QSGRenderContext::maxTextureSize() const
   int maxTextureSize() const override {
-    if (taken[15]) {
-      int handled = 0;
-      CuteQSGRenderContextCall15 call = reinterpret_cast<CuteQSGRenderContextCall15>(taken[15]);
-      int given = call(this, &handled);
-      if (handled) return given;
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQSGRenderContextCall16 cuteCall = reinterpret_cast<CuteQSGRenderContextCall16>(taken[16]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 
   //  QRhi *QSGRenderContext::rhi() const
   QRhi *rhi() const override {
-    if (taken[16]) {
-      int handled = 0;
-      CuteQSGRenderContextCall16 call = reinterpret_cast<CuteQSGRenderContextCall16>(taken[16]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QRhi *>(given);
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteQSGRenderContextCall17 cuteCall = reinterpret_cast<CuteQSGRenderContextCall17>(taken[17]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QRhi *>(cuteGiven);
     }
     return QSGRenderContext::rhi();
   }
@@ -382,11 +406,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[17]) {
-      int handled = 0;
-      CuteQSGRenderContextCall17 call = reinterpret_cast<CuteQSGRenderContextCall17>(taken[17]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteQSGRenderContextCall18 cuteCall = reinterpret_cast<CuteQSGRenderContextCall18>(taken[18]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -395,11 +419,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[18]) {
-      int handled = 0;
-      CuteQSGRenderContextCall18 call = reinterpret_cast<CuteQSGRenderContextCall18>(taken[18]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[19]) {
+      int cuteHandled = 0;
+      CuteQSGRenderContextCall19 cuteCall = reinterpret_cast<CuteQSGRenderContextCall19>(taken[19]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -408,11 +432,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[19]) {
-      int handled = 0;
-      CuteQSGRenderContextCall19 call = reinterpret_cast<CuteQSGRenderContextCall19>(taken[19]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[20]) {
+      int cuteHandled = 0;
+      CuteQSGRenderContextCall20 cuteCall = reinterpret_cast<CuteQSGRenderContextCall20>(taken[20]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -421,11 +445,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[20]) {
-      int handled = 0;
-      CuteQSGRenderContextCall20 call = reinterpret_cast<CuteQSGRenderContextCall20>(taken[20]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[21]) {
+      int cuteHandled = 0;
+      CuteQSGRenderContextCall21 cuteCall = reinterpret_cast<CuteQSGRenderContextCall21>(taken[21]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -434,11 +458,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[21]) {
-      int handled = 0;
-      CuteQSGRenderContextCall21 call = reinterpret_cast<CuteQSGRenderContextCall21>(taken[21]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[22]) {
+      int cuteHandled = 0;
+      CuteQSGRenderContextCall22 cuteCall = reinterpret_cast<CuteQSGRenderContextCall22>(taken[22]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -447,11 +471,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[22]) {
-      int handled = 0;
-      CuteQSGRenderContextCall22 call = reinterpret_cast<CuteQSGRenderContextCall22>(taken[22]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[23]) {
+      int cuteHandled = 0;
+      CuteQSGRenderContextCall23 cuteCall = reinterpret_cast<CuteQSGRenderContextCall23>(taken[23]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -460,11 +484,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[23]) {
-      int handled = 0;
-      CuteQSGRenderContextCall23 call = reinterpret_cast<CuteQSGRenderContextCall23>(taken[23]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[24]) {
+      int cuteHandled = 0;
+      CuteQSGRenderContextCall24 cuteCall = reinterpret_cast<CuteQSGRenderContextCall24>(taken[24]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -1071,4 +1095,44 @@ void ritual_set_16QSGRenderContext4m_sg(
     QSGRenderContext *self,
     QSGContext *value) {
   self->m_sg = QPointer<QSGContext>(value);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  void QSGRenderContext::beginNextFrame(QSGRenderer *renderer, const
+//      QSGRenderTarget &renderTarget, RenderPassCallback
+//      mainPassRecordingStart, RenderPassCallback mainPassRecordingEnd, void
+//      *callbackUserData)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN16QSGRenderContext14beginNextFrameEP11QSGRendererRK15QSGRenderTargetPFvPvES7_S5_(
+    QSGRenderContext *self,
+    QSGRenderer *renderer,
+    const QSGRenderTarget *renderTarget,
+    void *mainPassRecordingStart,
+    void *mainPassRecordingEnd,
+    void *callbackUserData) {
+  self->QSGRenderContext::beginNextFrame(
+      renderer,
+      *renderTarget,
+      reinterpret_cast<QSGRenderContext::RenderPassCallback>(mainPassRecordingStart),
+      reinterpret_cast<QSGRenderContext::RenderPassCallback>(mainPassRecordingEnd),
+      callbackUserData);
+}
+
+//  the QMetaType of QSet<QSGRenderContext *>, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_qset_meta_type_QSGRenderContext_ptr() {
+  return new QMetaType(QMetaType::fromType<QSet<QSGRenderContext *>>());
+}
+
+//  the QMetaSequence of QSet<QSGRenderContext *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_qset_meta_sequence_QSGRenderContext_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QSet<QSGRenderContext *>>());
 }

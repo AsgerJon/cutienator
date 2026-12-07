@@ -14,6 +14,11 @@
     ],
     "ritual_ZN29QGeoPositionInfoSourceFactory11areaMonitorEP7QObjectRK4QMapI7QString8QVariantE": [
       "address", "address", "address", "address"
-    ]
+    ],
+    "ritual_ZN29QGeoPositionInfoSourceFactoryC1Ev": ["address"],
+    "ritual_take_QGeoPositionInfoSourceFactory": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QGeoPositionInfoSourceFactory": ["address"]
   }
 }

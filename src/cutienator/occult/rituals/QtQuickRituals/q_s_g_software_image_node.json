@@ -125,6 +125,7 @@
     ],
     "ritual_set_20QSGSoftwareImageNode29m_cachedMirroredPixmapIsDirty": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QSGSoftwareImageNode": ["address"]
   }
 }

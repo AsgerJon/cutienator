@@ -24,6 +24,7 @@
     "ritual_get_26QHttpServerResponsePrivate7headers": ["address", "address"],
     "ritual_set_26QHttpServerResponsePrivate7headers": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QHttpServerResponsePrivate": ["address"]
   }
 }

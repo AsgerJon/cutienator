@@ -7,6 +7,10 @@
   "sigils": {
     "ritual_ZN8Qt3DCore32QOpenGLInformationServicePrivateC1ERK7QString": [
       "address", "text"
-    ]
+    ],
+    "ritual_take_Qt3DCore_QOpenGLInformationServicePrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_Qt3DCore_QOpenGLInformationServicePrivate": ["address"]
   }
 }

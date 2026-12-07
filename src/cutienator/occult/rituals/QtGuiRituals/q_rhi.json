@@ -123,6 +123,7 @@
     ],
     "ritual_cute_rhi_add_keyed_cleanup_callback": [
       "nothing", "address", "address", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QRhi": ["address"]
   }
 }

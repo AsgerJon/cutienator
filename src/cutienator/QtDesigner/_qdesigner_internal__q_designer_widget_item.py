@@ -101,6 +101,10 @@ class QDesignerWidgetItem(QObject, QWidgetItemV2):
     qdesigner_internal::QDesignerWidgetItem. Every call on the cute object,
     and every use of it as an argument, then raises 'RuntimeError', and
     nothing reaches C++.
+  - Qt's qdesigner_internal::QDesignerWidgetItem has static functions beside
+    functions of the object at 'subjectToStretch'. Through an object, as in
+    C++, a call only a static function takes is handed to it, through the
+    class.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -320,6 +324,22 @@ class QDesignerWidgetItem(QObject, QWidgetItemV2):
         'ritual_ZNK18qdesigner_internal19QDesignerWidgetItem16subjectToStre'
         'tchEv',
     )
+
+  @overload(QLayout, QWidget)
+  @overload(QLayout, NoneType)
+  @overload(NoneType, QWidget)
+  @overload(NoneType, NoneType)
+  def subjectToStretch(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'qdesigner_internal.QDesignerWidgetItem.subjectToStretch(...)', which
+    calls Qt's 'static bool
+    qdesigner_internal::QDesignerWidgetItem::subjectToStretch(const QLayout
+    *layout, QWidget *w)'.
+    """
+    return qdesigner_internal.QDesignerWidgetItem.subjectToStretch(
+        *args, **kwargs)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

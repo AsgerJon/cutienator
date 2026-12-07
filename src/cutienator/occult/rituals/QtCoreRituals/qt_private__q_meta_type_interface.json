@@ -96,6 +96,7 @@
     ],
     "ritual_set_9QtPrivate18QMetaTypeInterface16legacyRegisterOp": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QtPrivate_QMetaTypeInterface": ["address"]
   }
 }

@@ -20,6 +20,7 @@
     "ritual_get_24QQmlTypeLoaderLockedData8m_thread": ["address", "address"],
     "ritual_set_24QQmlTypeLoaderLockedData8m_thread": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlTypeLoaderLockedData": ["address"]
   }
 }

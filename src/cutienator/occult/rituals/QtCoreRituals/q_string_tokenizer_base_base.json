@@ -15,6 +15,7 @@
     "ritual_get_24QStringTokenizerBaseBase4m_cs": ["int", "address"],
     "ritual_set_24QStringTokenizerBaseBase4m_cs": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QStringTokenizerBaseBase": ["address"]
   }
 }

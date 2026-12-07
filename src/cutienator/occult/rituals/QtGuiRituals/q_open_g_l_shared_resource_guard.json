@@ -36,6 +36,7 @@
     "ritual_get_26QOpenGLSharedResourceGuard6m_func": ["address", "address"],
     "ritual_set_26QOpenGLSharedResourceGuard6m_func": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpenGLSharedResourceGuard": ["address"]
   }
 }

@@ -157,3 +157,30 @@ void ritual_list_drop_QQuick3DGeometryPrivate__Subset(
     QList<QQuick3DGeometryPrivate::Subset> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QQuick3DGeometryPrivate::Subset, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQuick3DGeometryPrivate_Subset() {
+  return new QMetaType(QMetaType::fromType<QQuick3DGeometryPrivate::Subset>());
+}
+
+//  the QMetaType of QList<QQuick3DGeometryPrivate::Subset>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QQuick3DGeometryPrivate__Subset() {
+  return new QMetaType(QMetaType::fromType<QList<QQuick3DGeometryPrivate::Subset>>());
+}
+
+//  the QMetaSequence of QList<QQuick3DGeometryPrivate::Subset>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QQuick3DGeometryPrivate__Subset() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QQuick3DGeometryPrivate::Subset>>());
+}

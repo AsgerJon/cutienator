@@ -23,6 +23,10 @@
     "ritual_own_ZNK10QUtf8Codec18convertFromUnicodeEPK5QChariPN20QStringConverterBase5StateE": [
       "address", "address", "address", "int", "address"
     ],
-    "ritual_ZN10QUtf8CodecC1Ev": ["address"]
+    "ritual_ZN10QUtf8CodecC1Ev": ["address"],
+    "ritual_own_ZNK10QUtf8Codec16convertToUnicodeEPKciPN20QStringConverterBase5StateE": [
+      "text", "address", "chars", "int", "address"
+    ],
+    "ritual_meta_type_QUtf8Codec": ["address"]
   }
 }

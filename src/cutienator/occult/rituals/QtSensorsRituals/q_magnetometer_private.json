@@ -9,6 +9,10 @@
     "ritual_get_20QMagnetometerPrivate15returnGeoValues": ["bool", "address"],
     "ritual_set_20QMagnetometerPrivate15returnGeoValues": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_take_QMagnetometerPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QMagnetometerPrivate": ["address"]
   }
 }

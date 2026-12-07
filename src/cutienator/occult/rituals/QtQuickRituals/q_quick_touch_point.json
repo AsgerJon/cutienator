@@ -165,6 +165,8 @@
     "ritual_get_16QQuickTouchPoint9_uniqueId": ["address", "address"],
     "ritual_set_16QQuickTouchPoint9_uniqueId": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_map_meta_type_QMap_int_QQuickTouchPoint_ptr": ["address"],
+    "ritual_map_meta_association_QMap_int_QQuickTouchPoint_ptr": ["address"]
   }
 }

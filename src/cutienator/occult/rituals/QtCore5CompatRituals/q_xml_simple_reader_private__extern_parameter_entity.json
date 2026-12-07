@@ -25,6 +25,9 @@
     ],
     "ritual_ZN23QXmlSimpleReaderPrivate21ExternParameterEntityD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QXmlSimpleReaderPrivate_ExternParameterEntity": [
+      "address"
     ]
   }
 }

@@ -77,6 +77,9 @@ class QMutableTouchEvent(QTouchEvent):
     is as in C++.
   - A function giving a QMutableTouchEvent back gives a copy the ritual made
     for Python, in a new cute QMutableTouchEvent.
+  - Qt's QMutableTouchEvent has static functions beside functions of the
+    object at 'setTarget', 'addPoint'. Through an object, as in C++, a call
+    only a static function takes is handed to it, through the class.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -173,6 +176,19 @@ class QMutableTouchEvent(QTouchEvent):
         'ritual_ZN18QMutableTouchEvent9setTargetEP11QTouchEventP7QObject',
         CuteMixin._addressOf(e), CuteMixin._addressOf(target, 'QObject'),
     )
+
+  @overload(QTouchEvent, QObject)
+  @overload(QTouchEvent, NoneType)
+  @overload(NoneType, QObject)
+  @overload(NoneType, NoneType)
+  def setTarget(self, *args: object, **kwargs: object) -> None:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QMutableTouchEvent.setTarget(...)',
+    which calls Qt's 'static void QMutableTouchEvent::setTarget(QTouchEvent
+    *e, QObject *target)'.
+    """
+    return QMutableTouchEvent.setTarget(*args, **kwargs)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -352,3 +368,14 @@ class QMutableTouchEvent(QTouchEvent):
         'nt',
         CuteMixin._addressOf(e), CuteMixin._valueOf(point),
     )
+
+  @overload(QTouchEvent, QEventPoint)
+  @overload(NoneType, QEventPoint)
+  def addPoint(self, *args: object, **kwargs: object) -> None:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QMutableTouchEvent.addPoint(...)',
+    which calls Qt's 'static void QMutableTouchEvent::addPoint(QTouchEvent
+    *e, const QEventPoint &point)'.
+    """
+    return QMutableTouchEvent.addPoint(*args, **kwargs)

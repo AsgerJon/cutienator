@@ -16,6 +16,7 @@
     "ritual_get_13QQmlChangeSet7MoveKey6offset": ["int", "address"],
     "ritual_set_13QQmlChangeSet7MoveKey6offset": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QQmlChangeSet_MoveKey": ["address"]
   }
 }

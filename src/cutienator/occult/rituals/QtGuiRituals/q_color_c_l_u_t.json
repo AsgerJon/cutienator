@@ -35,6 +35,7 @@
       "nothing", "address", "unsigned int"
     ],
     "ritual_get_10QColorCLUT5table": ["address", "address"],
-    "ritual_set_10QColorCLUT5table": ["nothing", "address", "address"]
+    "ritual_set_10QColorCLUT5table": ["nothing", "address", "address"],
+    "ritual_meta_type_QColorCLUT": ["address"]
   }
 }

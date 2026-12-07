@@ -21,7 +21,7 @@ from ..occult import Rituals
 from ..QtCore import QList, QMap, QObject, QStringList, QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Callable, List, Optional
+  from typing import Any, Callable, List, Never, Optional
 
   from ..QtCore import QLocale, QMetaObject, QVariant
   from . import QTextToSpeechPrivate, QVoice

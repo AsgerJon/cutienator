@@ -361,6 +361,9 @@ class QScxmlCompilerPrivate(CuteMixin, metaclass=MetaCute):
     - A function giving a QScxmlCompilerPrivate::ParserState back gives a
       copy the ritual made for Python, in a new cute
       QScxmlCompilerPrivate::ParserState.
+    - Qt's QScxmlCompilerPrivate::ParserState has static functions beside
+      functions of the object at 'validChild'. Through an object, as in C++,
+      a call only a static function takes is handed to it, through the class.
     """
 
     #  The enums Qt writes inside QScxmlCompilerPrivate::ParserState, each a
@@ -676,6 +679,18 @@ class QScxmlCompilerPrivate(CuteMixin, metaclass=MetaCute):
           'indES1_',
           parent.value, child.value,
       )
+
+    @overload(Kind, Kind)
+    def validChild(self, *args: object, **kwargs: object) -> bool:
+      """
+      Qt lets a static function be called through an object as well as
+      through the class. This is the same call as
+      'QScxmlCompilerPrivate.ParserState.validChild(...)', which calls Qt's
+      'static bool
+      QScxmlCompilerPrivate::ParserState::validChild(ParserState::Kind
+      parent, ParserState::Kind child)'.
+      """
+      return QScxmlCompilerPrivate.ParserState.validChild(*args, **kwargs)
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

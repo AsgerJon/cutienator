@@ -58,6 +58,9 @@
     ],
     "ritual_ZN16QSGBatchRenderer8Renderer17RenderPassContextD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QSGBatchRenderer_Renderer_RenderPassContext": [
+      "address"
     ]
   }
 }

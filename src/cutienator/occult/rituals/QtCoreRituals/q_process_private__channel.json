@@ -41,6 +41,7 @@
     "ritual_get_15QProcessPrivate7Channel6append": ["bool", "address"],
     "ritual_set_15QProcessPrivate7Channel6append": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QProcessPrivate_Channel": ["address"]
   }
 }

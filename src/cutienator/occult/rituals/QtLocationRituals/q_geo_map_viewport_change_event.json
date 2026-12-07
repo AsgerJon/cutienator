@@ -53,6 +53,7 @@
     ],
     "ritual_set_26QGeoMapViewportChangeEvent11rollChanged": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QGeoMapViewportChangeEvent": ["address"]
   }
 }

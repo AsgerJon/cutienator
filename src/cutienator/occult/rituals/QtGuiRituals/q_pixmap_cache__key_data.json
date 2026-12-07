@@ -19,6 +19,7 @@
     "ritual_get_12QPixmapCache7KeyData3key": ["int", "address"],
     "ritual_set_12QPixmapCache7KeyData3key": ["nothing", "address", "int"],
     "ritual_get_12QPixmapCache7KeyData3ref": ["int", "address"],
-    "ritual_set_12QPixmapCache7KeyData3ref": ["nothing", "address", "int"]
+    "ritual_set_12QPixmapCache7KeyData3ref": ["nothing", "address", "int"],
+    "ritual_meta_type_QPixmapCache_KeyData": ["address"]
   }
 }

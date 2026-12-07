@@ -45,3 +45,16 @@ QBinaryJsonPrivate::Header *ritual_ZN18QBinaryJsonPrivate6HeaderC1ERKS0_(
     const QBinaryJsonPrivate::Header *other) {
   return new QBinaryJsonPrivate::Header(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QBinaryJsonPrivate::Header, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QBinaryJsonPrivate_Header() {
+  return new QMetaType(QMetaType::fromType<QBinaryJsonPrivate::Header>());
+}

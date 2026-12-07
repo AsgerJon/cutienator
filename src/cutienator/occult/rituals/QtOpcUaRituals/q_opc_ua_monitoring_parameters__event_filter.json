@@ -41,6 +41,7 @@
     ],
     "ritual_ZN26QOpcUaMonitoringParameters11EventFilter14setWhereClauseERK5QListI26QOpcUaContentFilterElementE": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpcUaMonitoringParameters_EventFilter": ["address"]
   }
 }

@@ -109,3 +109,19 @@ QV4::BitVector *ritual_ZN3QV49BitVectorC1ERKS0_(
 }
 
 #endif  // !defined(BROKEN_STD_VECTOR_BOOL_OR_BROKEN_STD_FIND)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if !defined(BROKEN_STD_VECTOR_BOOL_OR_BROKEN_STD_FIND)
+
+//  the QMetaType of QV4::BitVector, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QV4_BitVector() {
+  return new QMetaType(QMetaType::fromType<QV4::BitVector>());
+}
+
+#endif  // !defined(BROKEN_STD_VECTOR_BOOL_OR_BROKEN_STD_FIND)

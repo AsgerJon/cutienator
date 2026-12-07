@@ -24,6 +24,7 @@
     "ritual_get_18QTextureGlyphCache5Coord9baseLineY": ["int", "address"],
     "ritual_set_18QTextureGlyphCache5Coord9baseLineY": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QTextureGlyphCache_Coord": ["address"]
   }
 }

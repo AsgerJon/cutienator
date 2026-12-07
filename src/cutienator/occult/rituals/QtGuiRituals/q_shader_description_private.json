@@ -104,6 +104,7 @@
     "ritual_get_25QShaderDescriptionPrivate8tessPart": ["int", "address"],
     "ritual_set_25QShaderDescriptionPrivate8tessPart": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QShaderDescriptionPrivate": ["address"]
   }
 }

@@ -67,6 +67,8 @@
     "ritual_set_13QPointerEvent8m_points": ["nothing", "address", "address"],
     "ritual_cute_pointer_event_passive_grabbers": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QPointerEvent": ["address"],
+    "ritual_method_list_QPointerEvent": ["address"]
   }
 }

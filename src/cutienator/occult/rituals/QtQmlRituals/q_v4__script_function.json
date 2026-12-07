@@ -13,6 +13,7 @@
     ],
     "ritual_ZNK3QV414ScriptFunction19classForConstructorEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_ScriptFunction": ["address"]
   }
 }

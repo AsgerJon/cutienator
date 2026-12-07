@@ -53,6 +53,7 @@
     ],
     "ritual_ZN13Qt3DAnimation22QChannelMappingPrivate39updatePropertyNameTypeAndComponentCountEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DAnimation_QChannelMappingPrivate": ["address"]
   }
 }

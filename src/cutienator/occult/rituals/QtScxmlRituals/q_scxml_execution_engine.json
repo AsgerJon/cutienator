@@ -17,6 +17,7 @@
     "ritual_get_21QScxmlExecutionEngine9extraData": ["address", "address"],
     "ritual_set_21QScxmlExecutionEngine9extraData": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QScxmlExecutionEngine": ["address"]
   }
 }

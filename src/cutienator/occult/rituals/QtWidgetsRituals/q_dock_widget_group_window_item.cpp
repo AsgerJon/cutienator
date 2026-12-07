@@ -87,3 +87,24 @@ QWidget *ritual_own_ZNK26QDockWidgetGroupWindowItem6widgetEv(
 #endif  // QT_CONFIG(dockwidget)
 #endif  // QT_CONFIG(mainwindow)
 #endif  // QT_CONFIG(mainwindow)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(mainwindow)
+#if QT_CONFIG(mainwindow)
+#if QT_CONFIG(dockwidget)
+
+//  the QMetaType of QDockWidgetGroupWindowItem, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QDockWidgetGroupWindowItem() {
+  return new QMetaType(QMetaType::fromType<QDockWidgetGroupWindowItem>());
+}
+
+#endif  // QT_CONFIG(dockwidget)
+#endif  // QT_CONFIG(mainwindow)
+#endif  // QT_CONFIG(mainwindow)

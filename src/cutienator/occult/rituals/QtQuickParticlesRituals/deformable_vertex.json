@@ -59,6 +59,7 @@
     "ritual_get_16DeformableVertex8_padding": ["unsigned char", "address"],
     "ritual_set_16DeformableVertex8_padding": [
       "nothing", "address", "unsigned char"
-    ]
+    ],
+    "ritual_meta_type_DeformableVertex": ["address"]
   }
 }

@@ -102,6 +102,7 @@
     "ritual_get_19QSGDefaultGlyphNode10m_baseLine": ["address", "address"],
     "ritual_set_19QSGDefaultGlyphNode10m_baseLine": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSGDefaultGlyphNode": ["address"]
   }
 }

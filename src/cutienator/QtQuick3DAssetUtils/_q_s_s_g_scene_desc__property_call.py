@@ -5,7 +5,8 @@ QSSGSceneDesc::PropertyCall binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQuick3DAssetUtils/6.12.0/QtQuick3DAssetUtils/private/qssgscenedesc_p.h,
-#  Qt 6.12.0. Changes made here are lost.
+#  Qt 6.12.0. Changes made here are lost, save 'set', written by hand on
+#  2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
 #
 #  Qt means QSSGSceneDesc::PropertyCall to be private: it declares the class
 #  in a header it calls private. cutienator does not care. Qt hands objects
@@ -13,15 +14,15 @@ QSSGSceneDesc::PropertyCall binding of the Qt C++
 #  have.
 from __future__ import annotations
 
-import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QVariant
   from ..QtQuick3D import QQuick3DObject
@@ -46,22 +47,14 @@ class PropertyCall(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSSGSceneDesc::PropertyCall that has a ritual and
-  that Python can call so far, 2 names in all: 'set', 'get'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  that Python can call so far, 2 names in all: 'set', 'get'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QSSGSceneDesc::PropertyCall::~PropertyCall()': the destructor:
     Python never removes a C++ QSSGSceneDesc::PropertyCall.
-
-  What has no ritual
-  ------------------
-
-  1 of the 5 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the Cute++ class does not fill in every function it leaves
-  open.
 
   What to expect
   --------------
@@ -74,9 +67,13 @@ class PropertyCall(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSSGSceneDesc::PropertyCall.
-  - Each name of Qt's QSSGSceneDesc::PropertyCall that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+  - A class of a program built on QSSGSceneDesc::PropertyCall writes a
+    function of '__virtual_functions__' in the shape of the cute function of
+    its name. Where Qt hands text as C has it, it is handed a 'str'; where Qt
+    hands memory, an address as a whole number, bytes as 'bytes', or memory
+    to fill as a memoryview for the call alone; a number Qt takes back
+    through its address it gives back after its result. See
+    'CuteMixin._turnHanded'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -91,21 +88,44 @@ class PropertyCall(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QSSGSceneDesc::PropertyCall'
 
+  #  A C++ QSSGSceneDesc::PropertyCall Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QSSGSceneDesc_PropertyCall'
+
   #  The functions Qt calls itself that QSSGSceneDesc::PropertyCall is the
   #  first to declare and that cannot be handed to Python yet, each as Qt
   #  declares it. A class of a program that writes one of them anew is
   #  refused, since Qt would never call what it wrote; see
   #  'CuteMixin._refuseLeftOut'.
   __virtual_left_out__ = {
-      'set': (
-          'bool QSSGSceneDesc::PropertyCall::set(QQuick3DObject &, const '
-          'char *, const void *)',
-          'bool QSSGSceneDesc::PropertyCall::set(QQuick3DObject &, const '
-          'char *, const QVariant &)',
-      ),
       'get': (
           'bool QSSGSceneDesc::PropertyCall::get(const QQuick3DObject &, '
           'const void **) const',
+      ),
+  }
+
+  #  The functions Qt calls itself that QSSGSceneDesc::PropertyCall is the
+  #  first to declare. A class of a program built on it can write one anew,
+  #  and Qt then calls that. For each name: the key C++ knows the function
+  #  by, what it gives, and what it takes.
+  __virtual_functions__ = {
+      'set': (
+          ('_ZN13QSSGSceneDesc12PropertyCall3setER14QQuick3DObjectPKcPKv',
+           ('bool', 'number', ''),
+           (
+               ('address', 'address', 'QtQuick3D:QQuick3DObject'),
+               ('address', 'chars', ''),
+               ('address', 'memory', ''),
+           )),
+          ('_ZN13QSSGSceneDesc12PropertyCall3setER14QQuick3DObjectPKcRK8QVa'
+           'riant',
+           ('bool', 'number', ''),
+           (
+               ('address', 'address', 'QtQuick3D:QQuick3DObject'),
+               ('address', 'chars', ''),
+               ('address', 'value', 'QtCore:QVariant'),
+           )),
       ),
   }
 
@@ -122,10 +142,13 @@ class PropertyCall(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QQuick3DObject, object)
+  @abstract
   def get(self, a0: QQuick3DObject, a1: object) -> bool:
     """
-    Calls Qt's 'bool QSSGSceneDesc::PropertyCall::get(const QQuick3DObject
-    &a0, const void **a1) const'.
+    Qt's 'bool QSSGSceneDesc::PropertyCall::get(const QQuick3DObject &a0,
+    const void **a1) const', an abstract method: a class built on
+    PropertyCall writes it, and Qt calls what it wrote. worktoy's '@abstract'
+    makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgscenedesc-propertycall.html#get
@@ -144,13 +167,6 @@ class PropertyCall(CuteMixin, metaclass=MetaCute):
       it begins. An int is taken as an address and passed on as it is, and
       None as no address.
     """
-    #  bool QSSGSceneDesc::PropertyCall::get(const QQuick3DObject &a0, const
-    #      void **a1) const
-    a1 = self._memoryOf(a1, ctypes.c_void_p, True)
-    return self.uglySide.call(
-        'ritual_ZNK13QSSGSceneDesc12PropertyCall3getERK14QQuick3DObjectPPKv',
-        self._addressOf(a0), a1[0],
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -168,18 +184,20 @@ class PropertyCall(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QSSGSceneDesc::PropertyCall::PropertyCall()': the class is
-    abstract, so C++ cannot make one, and the Cute++ class does not fill in
-    every function it leaves open.
+    Notes what was given, for Qt's
+    'QSSGSceneDesc::PropertyCall::PropertyCall()', which is called at the
+    first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qssgscenedesc-propertycall.html#PropertyCall
     """
-    raise NotImplementedError(
-        "'QSSGSceneDesc.PropertyCall.__init__' has no cute function yet. "
-        "Qt's 'QSSGSceneDesc::PropertyCall::PropertyCall()': the class is "
-        "abstract, so C++ cannot make one, and the Cute++ class does not "
-        "fill in every function it leaves open.")
+    #  QSSGSceneDesc::PropertyCall::PropertyCall()
+    self._noteCreation(PropertyCall, lambda: Rituals.callFrom(
+        'QtQuick3DAssetUtils', 'ritual_ZN13QSSGSceneDesc12PropertyCallC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -201,44 +219,20 @@ class PropertyCall(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QQuick3DObject, str, QVariant)
-  @overload(QQuick3DObject, NoneType, QVariant)
-  def set(self, a0: QQuick3DObject, a1: Optional[str], a2: QVariant) -> bool:
-    """
-    Calls Qt's 'bool QSSGSceneDesc::PropertyCall::set(QQuick3DObject &a0,
-    const char *a1, const QVariant &a2)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qssgscenedesc-propertycall.html#set
-
-    Parameters
-    ----------
-
-    a0 : QQuick3DObject
-      Passed on as the address of its C++ object, which Qt reads and may
-      change: the change is seen in the object.
-
-    a1 : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
-
-    a2 : QVariant
-      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
-      own.
-    """
-    #  bool QSSGSceneDesc::PropertyCall::set(QQuick3DObject &a0, const char
-    #      *a1, const QVariant &a2)
-    return self.uglySide.call(
-        'ritual_ZN13QSSGSceneDesc12PropertyCall3setER14QQuick3DObjectPKcRK8'
-        'QVariant',
-        self._addressOf(a0), self._bytesOf(a1), self._valueOf(a2),
-    )
-
-  @overload(QQuick3DObject, str, object)
-  @overload(QQuick3DObject, NoneType, object)
+  @overload(object, str, object)
+  @overload(object, NoneType, object)
+  @abstract
   def set(self, a0: QQuick3DObject, a1: Optional[str], a2: object) -> bool:
     """
-    Calls Qt's 'bool QSSGSceneDesc::PropertyCall::set(QQuick3DObject &a0,
-    const char *a1, const void *a2)'.
+    Qt's 'bool QSSGSceneDesc::PropertyCall::set(QQuick3DObject &a0, const
+    char *a1, const QVariant &a2)' and 'bool
+    QSSGSceneDesc::PropertyCall::set(QQuick3DObject &a0, const char *a1,
+    const void *a2)', two abstract methods declared here as one, by hand: a
+    class built on PropertyCall writes it, and Qt calls what it wrote, with
+    either. A class that waits and an address are both written 'object' in
+    a signature of an abstract method, so the two signatures of
+    ClassGenerator are one, which worktoy refuses twice. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qssgscenedesc-propertycall.html#set
@@ -251,18 +245,11 @@ class PropertyCall(CuteMixin, metaclass=MetaCute):
       change: the change is seen in the object.
 
     a1 : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
+      The text Qt hands as C has it, up to its zero byte, read as UTF-8. None
+      where Qt hands no text.
 
     a2 : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
+      Where Qt hands a QVariant, a cute QVariant: Qt reads the C++ QVariant,
+      which stays Python's own. Where Qt hands an address, a whole number, as
+      a 'c_void_p' of ctypes holds it, or None where Qt hands no address.
     """
-    #  bool QSSGSceneDesc::PropertyCall::set(QQuick3DObject &a0, const char
-    #      *a1, const void *a2)
-    a2 = self._memoryOf(a2, None, False)
-    return self.uglySide.call(
-        'ritual_ZN13QSSGSceneDesc12PropertyCall3setER14QQuick3DObjectPKcPKv',
-        self._addressOf(a0), self._bytesOf(a1), a2[0],
-    )

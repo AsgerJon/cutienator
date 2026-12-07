@@ -39,6 +39,7 @@
     ],
     "ritual_set_19QVideoTextureHelper11UniformData15redOrAlphaIndex": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QVideoTextureHelper_UniformData": ["address"]
   }
 }

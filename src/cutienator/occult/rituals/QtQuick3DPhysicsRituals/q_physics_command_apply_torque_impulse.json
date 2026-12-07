@@ -16,6 +16,10 @@
     ],
     "ritual_set_33QPhysicsCommandApplyTorqueImpulse7impulse": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QPhysicsCommandApplyTorqueImpulse": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QPhysicsCommandApplyTorqueImpulse": ["address"]
   }
 }

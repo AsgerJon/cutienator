@@ -119,6 +119,10 @@
     ],
     "ritual_ZN26QItemSelectionModelPrivate20triggerLayoutChangedEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_take_QItemSelectionModelPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QItemSelectionModelPrivate": ["address"]
   }
 }

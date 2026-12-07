@@ -10,30 +10,36 @@ from unittest import mock
 
 from worktoy.work_test import BaseTest
 
-from cutienator.cute import MetaCute, UnsupportedMeta, WAIT
+from cutienator.cute import MetaCute, UnsupportedMeta
 
 
 class TestCuteUnsupportedMeta(BaseTest):
   """
   Tests 'UnsupportedMeta': a stand-in refuses to be called and refuses
-  every attribute it does not have, saying what it stands for, and one
-  of a class of Qt is noted, so a 'WAIT' for that class settles on it.
+  every attribute it does not have, saying what it stands for, and is no
+  cute class, so a 'WAIT' for its class of Qt waits on.
 
   What to know before adding a test
   ---------------------------------
 
-  - 'MetaCute' keeps the classes made, and the fields waiting, for the
-    whole program. Each test here has a fresh record of both, in
-    'setUp', so nothing it makes reaches the classes of the package.
+  - Each test has a fresh record of the waiting fields of 'MetaCute',
+    and a metaclass of its own based on it, 'self.Meta', through which
+    a late class is waited for: worktoy keeps one late name for one
+    class of a metaclass and those based on it, for the whole program.
   """
 
   def setUp(self) -> None:
-    """A fresh record of the classes made and of the fields waiting."""
+    """A fresh record of the waiting fields, and a metaclass of the
+    test's own."""
     super().setUp()
-    for name in ('__made_classes__', '__waiting_fields__'):
-      patcher = mock.patch.object(MetaCute, name, dict())
-      patcher.start()
-      self.addCleanup(patcher.stop)
+    patcher = mock.patch.object(MetaCute, '__waiting_fields__', dict())
+    patcher.start()
+    self.addCleanup(patcher.stop)
+
+    class Meta(MetaCute):
+      """The metaclass of the late classes of one test."""
+
+    self.Meta = Meta
 
   def test_a_stand_in_cannot_be_called(self) -> None:
     """Calling a stand-in raises, naming it and what it stands for."""
@@ -78,22 +84,16 @@ class TestCuteUnsupportedMeta(BaseTest):
     self.assertEqual(QGone.getInfo(), 'Stands for QGone.')
     self.assertEqual(QNoDoc.getInfo(), '')
 
-  def test_a_stand_in_of_a_class_of_qt_is_noted(self) -> None:
-    """A stand-in naming its class of Qt is noted by that name, and a
-    'WAIT' for it settles on it; one naming none is not noted."""
+  def test_a_stand_in_is_no_cute_class(self) -> None:
+    """A stand-in naming its class of Qt is no cute class: a 'WAIT' for
+    that class waits on, and the name is still waited for."""
 
     class QWaiter(metaclass=MetaCute):
-      Later = WAIT['QStoodIn']
-
-    self.assertIsInstance(QWaiter.__dict__['Later'], WAIT)
+      Later = self.Meta.WAIT['QStoodIn']
 
     class QStoodIn(metaclass=UnsupportedMeta):
       __qt_class__ = 'QStoodIn'
 
-    class QPlain(metaclass=UnsupportedMeta):
-      pass
-
-    self.assertIs(QWaiter.Later, QStoodIn)
-    made = MetaCute._getMadeClasses()
-    self.assertIs(made['QStoodIn'], QStoodIn)
-    self.assertNotIn('QPlain', made)
+    self.assertEqual(MetaCute.findPlaceholderName(QWaiter.Later), 'QStoodIn')
+    self.assertIsNot(self.Meta.WAIT['QStoodIn'], QStoodIn)
+    self.assertIn('QStoodIn', self.Meta.getWaiting())

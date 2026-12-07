@@ -86,6 +86,7 @@
     "ritual_get_20QQmlIncubatorPrivate6result": ["address", "address"],
     "ritual_set_20QQmlIncubatorPrivate6result": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlIncubatorPrivate": ["address"]
   }
 }

@@ -50,6 +50,10 @@
     "ritual_get_24QNetworkDiskCachePrivate9inserting": ["address", "address"],
     "ritual_set_24QNetworkDiskCachePrivate9inserting": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QNetworkDiskCachePrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QNetworkDiskCachePrivate": ["address"]
   }
 }

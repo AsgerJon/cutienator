@@ -52,6 +52,7 @@
     "ritual_own_ZN20QSGInternalImageNode6acceptEP16QSGNodeVisitorEx": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN20QSGInternalImageNodeC1Ev": ["address"]
+    "ritual_ZN20QSGInternalImageNodeC1Ev": ["address"],
+    "ritual_meta_type_QSGInternalImageNode": ["address"]
   }
 }

@@ -68,6 +68,11 @@
     ],
     "ritual_list_drop_QScxmlCompilerPrivate__ParserState": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QScxmlCompilerPrivate_ParserState": ["address"],
+    "ritual_list_meta_type_QScxmlCompilerPrivate__ParserState": ["address"],
+    "ritual_list_meta_sequence_QScxmlCompilerPrivate__ParserState": [
+      "address"
     ]
   }
 }

@@ -20,6 +20,7 @@
     ],
     "ritual_set_13Qt3DAnimation23QSkeletonMappingPrivate10m_skeleton": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DAnimation_QSkeletonMappingPrivate": ["address"]
   }
 }

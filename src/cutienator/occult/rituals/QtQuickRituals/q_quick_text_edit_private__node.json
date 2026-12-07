@@ -44,6 +44,9 @@
     "ritual_list_at_QQuickTextEditPrivate__Node": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QQuickTextEditPrivate__Node": ["nothing", "address"]
+    "ritual_list_drop_QQuickTextEditPrivate__Node": ["nothing", "address"],
+    "ritual_meta_type_QQuickTextEditPrivate_Node": ["address"],
+    "ritual_list_meta_type_QQuickTextEditPrivate__Node": ["address"],
+    "ritual_list_meta_sequence_QQuickTextEditPrivate__Node": ["address"]
   }
 }

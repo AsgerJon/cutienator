@@ -68,6 +68,7 @@
     ],
     "ritual_ZN18QQmlContextPrivate20dropDestroyedQObjectERK7QStringP7QObject": [
       "nothing", "address", "text", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlContextPrivate": ["address"]
   }
 }

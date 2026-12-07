@@ -61,3 +61,15 @@ void ritual_set_11QFontEngine8FaceData14get_font_table(
     void *value) {
   self->get_font_table = reinterpret_cast<qt_get_font_table_func_t>(value);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QFontEngine::FaceData, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QFontEngine_FaceData() {
+  return new QMetaType(QMetaType::fromType<QFontEngine::FaceData>());
+}

@@ -754,3 +754,28 @@ void ritual_set_12QQmlDataBlob6m_data(
     const QQmlDataBlob::ThreadData *value) {
   self->m_data = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QQmlDataBlob, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlDataBlob() {
+  return new QMetaType(QMetaType::fromType<QQmlDataBlob>());
+}
+
+//  the QMetaType of QList<QQmlDataBlob *>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QQmlDataBlob_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QQmlDataBlob *>>());
+}
+
+//  the QMetaSequence of QList<QQmlDataBlob *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QQmlDataBlob_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QQmlDataBlob *>>());
+}

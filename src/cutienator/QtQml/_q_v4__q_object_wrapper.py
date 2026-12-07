@@ -108,6 +108,9 @@ class QObjectWrapper(QV4.Object):
     'findProperty', 'getQmlProperty', 'lookupMethodGetterImpl',
     'lookupPropertyGetterImpl', 'setQmlProperty', holds a function that
     raises 'NotImplementedError', and its docstring says why.
+  - Qt's QV4::QObjectWrapper has static functions beside functions of the
+    object at 'setProperty'. Through an object, as in C++, a call only a
+    static function takes is handed to it, through the class.
   """
 
   #  The enums Qt writes inside QV4::QObjectWrapper, each a class in here as
@@ -488,6 +491,35 @@ class QObjectWrapper(QV4.Object):
         'QObject'), CuteMixin._addressOf(property),
         CuteMixin._valueOf(value),
     )
+
+  @overload(WAIT['QV4.ExecutionEngine'], QObject, int, QV4.Value)
+  @overload(WAIT['QV4.ExecutionEngine'], NoneType, int, QV4.Value)
+  @overload(NoneType, QObject, int, QV4.Value)
+  @overload(NoneType, NoneType, int, QV4.Value)
+  @overload(
+      WAIT['QV4.ExecutionEngine'], QObject, QQmlPropertyData, QV4.Value,
+  )
+  @overload(WAIT['QV4.ExecutionEngine'], QObject, NoneType, QV4.Value)
+  @overload(
+      WAIT['QV4.ExecutionEngine'], NoneType, QQmlPropertyData, QV4.Value,
+  )
+  @overload(WAIT['QV4.ExecutionEngine'], NoneType, NoneType, QV4.Value)
+  @overload(NoneType, QObject, QQmlPropertyData, QV4.Value)
+  @overload(NoneType, QObject, NoneType, QV4.Value)
+  @overload(NoneType, NoneType, QQmlPropertyData, QV4.Value)
+  @overload(NoneType, NoneType, NoneType, QV4.Value)
+  def setProperty(self, *args: object, **kwargs: object) -> None:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'QV4.QObjectWrapper.setProperty(...)', which calls one of:
+    - Qt's 'static void QV4::QObjectWrapper::setProperty(ExecutionEngine
+      *engine, QObject *object, int propertyIndex, const Value &value)'
+    - Qt's 'static void QV4::QObjectWrapper::setProperty(ExecutionEngine
+      *engine, QObject *object, const QQmlPropertyData *property, const Value
+      &value)'
+    """
+    return QV4.QObjectWrapper.setProperty(*args, **kwargs)
 
   @staticmethod
   @overload(

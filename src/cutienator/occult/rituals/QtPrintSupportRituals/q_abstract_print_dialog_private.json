@@ -63,6 +63,7 @@
     ],
     "ritual_set_27QAbstractPrintDialogPrivate27receiverToDisconnectOnClose": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QAbstractPrintDialogPrivate": ["address"]
   }
 }

@@ -60,14 +60,15 @@ typedef void (*CuteQt3DRender_Render_AbstractRendererCall36)(const void *, QRhiR
 typedef void (*CuteQt3DRender_Render_AbstractRendererCall37)(const void *, QRhiCommandBuffer *, int *);
 typedef void (*CuteQt3DRender_Render_AbstractRendererCall38)(const void *, QScreen *, int *);
 typedef void * (*CuteQt3DRender_Render_AbstractRendererCall39)(const void *, int *);
-typedef void (*CuteQt3DRender_Render_AbstractRendererCall40)(const void *, Qt3DRender::Render::OffscreenSurfaceHelper *, int *);
-typedef const QSurfaceFormat * (*CuteQt3DRender_Render_AbstractRendererCall41)(const void *, int *);
-typedef void * (*CuteQt3DRender_Render_AbstractRendererCall42)(const void *, int *);
+typedef bool (*CuteQt3DRender_Render_AbstractRendererCall40)(const void *, const Qt3DCore::QNodeId *, QOpenGLTexture **, QMutex **, bool, int *);
+typedef void (*CuteQt3DRender_Render_AbstractRendererCall41)(const void *, Qt3DRender::Render::OffscreenSurfaceHelper *, int *);
+typedef const QSurfaceFormat * (*CuteQt3DRender_Render_AbstractRendererCall42)(const void *, int *);
 typedef void * (*CuteQt3DRender_Render_AbstractRendererCall43)(const void *, int *);
+typedef void * (*CuteQt3DRender_Render_AbstractRendererCall44)(const void *, int *);
 class CuteQt3DRender_Render_AbstractRenderer : public Qt3DRender::Render::AbstractRenderer {
 public:
   using Qt3DRender::Render::AbstractRenderer::AbstractRenderer;
-  void *taken[44] = {};
+  void *taken[45] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK10Qt3DRender6Render16AbstractRenderer8dumpInfoEv")) {
@@ -230,20 +231,24 @@ public:
       taken[39] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10Qt3DRender6Render16AbstractRenderer25setOffscreenSurfaceHelperEPNS0_22OffscreenSurfaceHelperE")) {
+    if (!std::strcmp(key, "_ZN10Qt3DRender6Render16AbstractRenderer19accessOpenGLTextureEN8Qt3DCore7QNodeIdEPP14QOpenGLTexturePP6QMutexb")) {
       taken[40] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN10Qt3DRender6Render16AbstractRenderer6formatEv")) {
+    if (!std::strcmp(key, "_ZN10Qt3DRender6Render16AbstractRenderer25setOffscreenSurfaceHelperEPNS0_22OffscreenSurfaceHelperE")) {
       taken[41] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK10Qt3DRender6Render16AbstractRenderer12shareContextEv")) {
+    if (!std::strcmp(key, "_ZN10Qt3DRender6Render16AbstractRenderer6formatEv")) {
       taken[42] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK10Qt3DRender6Render16AbstractRenderer11contextInfoEv")) {
+    if (!std::strcmp(key, "_ZNK10Qt3DRender6Render16AbstractRenderer12shareContextEv")) {
       taken[43] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK10Qt3DRender6Render16AbstractRenderer11contextInfoEv")) {
+      taken[44] = call;
       return true;
     }
     return false;
@@ -696,13 +701,30 @@ public:
     return Qt3DRender::Render::AbstractRenderer::screen();
   }
 
+  //  bool Qt3DRender::Render::AbstractRenderer::accessOpenGLTexture(Qt3DCo
+  //      re::QNodeId nodeId, QOpenGLTexture **texture, QMutex **lock, bool
+  //      readonly)
+  bool accessOpenGLTexture(
+      Qt3DCore::QNodeId nodeId,
+      QOpenGLTexture **texture,
+      QMutex **lock,
+      bool readonly) override {
+    if (taken[40]) {
+      int cuteHandled = 0;
+      CuteQt3DRender_Render_AbstractRendererCall40 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall40>(taken[40]);
+      bool cuteGiven = cuteCall(this, &nodeId, texture, lock, readonly, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return bool();
+  }
+
   //  void Qt3DRender::Render::AbstractRenderer::setOffscreenSurfaceHelper(
   //      OffscreenSurfaceHelper *helper)
   void setOffscreenSurfaceHelper(
       Qt3DRender::Render::OffscreenSurfaceHelper *helper) override {
-    if (taken[40]) {
+    if (taken[41]) {
       int cuteHandled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall40 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall40>(taken[40]);
+      CuteQt3DRender_Render_AbstractRendererCall41 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall41>(taken[41]);
       cuteCall(this, helper, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -710,9 +732,9 @@ public:
 
   //  QSurfaceFormat Qt3DRender::Render::AbstractRenderer::format()
   QSurfaceFormat format() override {
-    if (taken[41]) {
+    if (taken[42]) {
       int cuteHandled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall41 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall41>(taken[41]);
+      CuteQt3DRender_Render_AbstractRendererCall42 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall42>(taken[42]);
       const QSurfaceFormat * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -722,9 +744,9 @@ public:
   //  QOpenGLContext *Qt3DRender::Render::AbstractRenderer::shareContext()
   //      const
   QOpenGLContext *shareContext() const override {
-    if (taken[42]) {
+    if (taken[43]) {
       int cuteHandled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall42 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall42>(taken[42]);
+      CuteQt3DRender_Render_AbstractRendererCall43 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall43>(taken[43]);
       void * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return static_cast<QOpenGLContext *>(cuteGiven);
     }
@@ -734,9 +756,9 @@ public:
   //  const GraphicsApiFilterData
   //      *Qt3DRender::Render::AbstractRenderer::contextInfo() const
   const Qt3DRender::GraphicsApiFilterData *contextInfo() const override {
-    if (taken[43]) {
+    if (taken[44]) {
       int cuteHandled = 0;
-      CuteQt3DRender_Render_AbstractRendererCall43 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall43>(taken[43]);
+      CuteQt3DRender_Render_AbstractRendererCall44 cuteCall = reinterpret_cast<CuteQt3DRender_Render_AbstractRendererCall44>(taken[44]);
       void * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return static_cast<const Qt3DRender::GraphicsApiFilterData *>(cuteGiven);
     }
@@ -1281,4 +1303,17 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_Qt3DRender_Render_AbstractRenderer__qsp_Qt3DRender_Render_RenderBackendResourceAccessor(
     QSharedPointer<Qt3DRender::Render::RenderBackendResourceAccessor> *self) {
   delete self;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of Qt3DRender::Render::AbstractRenderer, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_Qt3DRender_Render_AbstractRenderer() {
+  return new QMetaType(QMetaType::fromType<Qt3DRender::Render::AbstractRenderer>());
 }

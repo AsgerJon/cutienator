@@ -6,6 +6,7 @@
   "sigils": {
     "ritual_ZN18QTextBlockUserDataD1Ev": ["nothing", "address"],
     "ritual_ZN18QTextBlockUserDataC1Ev": ["address"],
-    "ritual_ZN18QTextBlockUserDataC1ERKS_": ["address", "address"]
+    "ritual_ZN18QTextBlockUserDataC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QTextBlockUserData": ["address"]
   }
 }

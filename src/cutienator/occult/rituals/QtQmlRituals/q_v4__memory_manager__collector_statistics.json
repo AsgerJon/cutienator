@@ -46,6 +46,7 @@
     ],
     "ritual_set_3QV413MemoryManager19CollectorStatistics24triggeredByUnmanagedHeap": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QV4_MemoryManager_CollectorStatistics": ["address"]
   }
 }

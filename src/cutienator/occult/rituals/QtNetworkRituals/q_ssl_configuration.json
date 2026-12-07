@@ -181,6 +181,7 @@
     ],
     "ritual_drop_QSslConfiguration__std_optional_QSslKeyingMaterial": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QSslConfiguration": ["address"]
   }
 }

@@ -17,6 +17,7 @@
     ],
     "ritual_set_16QSGBatchRenderer17ClipBatchRootInfo6matrix": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSGBatchRenderer_ClipBatchRootInfo": ["address"]
   }
 }

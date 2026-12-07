@@ -23,6 +23,7 @@
     "ritual_take_QQuickGeoCoordinateAnimationPrivate": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_ZN35QQuickGeoCoordinateAnimationPrivateC1Ev": ["address"]
+    "ritual_ZN35QQuickGeoCoordinateAnimationPrivateC1Ev": ["address"],
+    "ritual_meta_type_QQuickGeoCoordinateAnimationPrivate": ["address"]
   }
 }

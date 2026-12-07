@@ -34,6 +34,9 @@
     ],
     "ritual_ZN11FxTableItemC1ERKS_": ["address", "address"],
     "ritual_get_11FxTableItem4cell": ["address", "address"],
-    "ritual_set_11FxTableItem4cell": ["nothing", "address", "address"]
+    "ritual_set_11FxTableItem4cell": ["nothing", "address", "address"],
+    "ritual_meta_type_FxTableItem": ["address"],
+    "ritual_map_meta_type_QHash_int_FxTableItem_ptr": ["address"],
+    "ritual_map_meta_association_QHash_int_FxTableItem_ptr": ["address"]
   }
 }

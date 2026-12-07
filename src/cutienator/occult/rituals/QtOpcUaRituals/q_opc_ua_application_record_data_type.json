@@ -60,6 +60,7 @@
     ],
     "ritual_ZNK31QOpcUaApplicationRecordDataType27serverCapabilityIdentifiersEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpcUaApplicationRecordDataType": ["address"]
   }
 }

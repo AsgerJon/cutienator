@@ -32,6 +32,9 @@
     ],
     "ritual_list_drop_Scatter3DController__ChangeItem": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_Scatter3DController_ChangeItem": ["address"],
+    "ritual_list_meta_type_Scatter3DController__ChangeItem": ["address"],
+    "ritual_list_meta_sequence_Scatter3DController__ChangeItem": ["address"]
   }
 }

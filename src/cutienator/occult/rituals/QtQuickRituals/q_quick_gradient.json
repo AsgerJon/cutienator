@@ -48,6 +48,8 @@
     "ritual_get_14QQuickGradient13m_orientation": ["int", "address"],
     "ritual_set_14QQuickGradient13m_orientation": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_list_meta_type_QQuickGradient_ptr": ["address"],
+    "ritual_list_meta_sequence_QQuickGradient_ptr": ["address"]
   }
 }

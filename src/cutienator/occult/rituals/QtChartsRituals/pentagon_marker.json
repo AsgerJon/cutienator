@@ -10,6 +10,7 @@
     ],
     "ritual_ZN14PentagonMarker7polygonEdddd": [
       "address", "double", "double", "double", "double"
-    ]
+    ],
+    "ritual_meta_type_PentagonMarker": ["address"]
   }
 }

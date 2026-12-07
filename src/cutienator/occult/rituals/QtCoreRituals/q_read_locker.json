@@ -12,6 +12,7 @@
     "ritual_get_11QReadLocker5q_val": ["unsigned long long", "address"],
     "ritual_set_11QReadLocker5q_val": [
       "nothing", "address", "unsigned long long"
-    ]
+    ],
+    "ritual_meta_type_QReadLocker": ["address"]
   }
 }

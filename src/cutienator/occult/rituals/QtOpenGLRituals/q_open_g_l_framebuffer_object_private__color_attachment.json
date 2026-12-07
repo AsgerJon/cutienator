@@ -34,6 +34,9 @@
     ],
     "ritual_set_31QOpenGLFramebufferObjectPrivate15ColorAttachment5guard": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QOpenGLFramebufferObjectPrivate_ColorAttachment": [
+      "address"
     ]
   }
 }

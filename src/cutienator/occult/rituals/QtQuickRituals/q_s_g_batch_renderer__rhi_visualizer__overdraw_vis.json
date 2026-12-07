@@ -64,6 +64,9 @@
     ],
     "ritual_ZN16QSGBatchRenderer13RhiVisualizer11OverdrawVisD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QSGBatchRenderer_RhiVisualizer_OverdrawVis": [
+      "address"
     ]
   }
 }

@@ -75,6 +75,7 @@
     ],
     "ritual_set_32QAccessibleTableModelChangeEvent12m_lastColumn": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QAccessibleTableModelChangeEvent": ["address"]
   }
 }

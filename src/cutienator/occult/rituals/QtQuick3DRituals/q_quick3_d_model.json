@@ -363,6 +363,8 @@
     "ritual_get_13QQuick3DModel11m_materials": ["address", "address"],
     "ritual_set_13QQuick3DModel11m_materials": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_list_meta_type_QQuick3DModel_ptr": ["address"],
+    "ritual_list_meta_sequence_QQuick3DModel_ptr": ["address"]
   }
 }

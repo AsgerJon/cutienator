@@ -25,6 +25,9 @@
     ],
     "ritual_drop_QtMultimediaPrivate_QRtAudioEngine_PlayCommand__ssp_QtMultimediaPrivate_QRtAudioEngineVoice": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QtMultimediaPrivate_QRtAudioEngine_PlayCommand": [
+      "address"
     ]
   }
 }

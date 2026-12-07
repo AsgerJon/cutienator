@@ -83,6 +83,10 @@
     ],
     "ritual_set_22QBarModelMapperPrivate19m_modelSignalsBlock": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_take_QBarModelMapperPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QBarModelMapperPrivate": ["address"]
   }
 }

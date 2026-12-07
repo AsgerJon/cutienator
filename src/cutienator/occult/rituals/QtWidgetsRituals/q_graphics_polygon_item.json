@@ -73,6 +73,7 @@
     ],
     "ritual_own_ZN20QGraphicsPolygonItem12setExtensionEN13QGraphicsItem9ExtensionERK8QVariant": [
       "nothing", "address", "int", "address"
-    ]
+    ],
+    "ritual_meta_type_QGraphicsPolygonItem": ["address"]
   }
 }

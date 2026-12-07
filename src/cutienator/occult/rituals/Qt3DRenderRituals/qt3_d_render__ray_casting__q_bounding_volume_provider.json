@@ -13,6 +13,9 @@
     ],
     "ritual_drop_Qt3DRender_RayCasting_QBoundingVolumeProvider__QList_Qt3DRender_RayCasting_QBoundingVolume": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_Qt3DRender_RayCasting_QBoundingVolumeProvider": [
+      "address"
     ]
   }
 }

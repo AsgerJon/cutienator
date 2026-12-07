@@ -13,10 +13,11 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from . import QAccessible
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Tuple
+  from typing import Tuple
 
   from ..QtCore import QPoint, QRect
 else:
@@ -39,8 +40,8 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
   'addSelection', 'removeSelection', 'setSelection', 'cursorPosition',
   'setCursorPosition', 'text', 'textBeforeOffset', 'textAfterOffset',
   'textAtOffset', 'characterCount', 'characterRect', 'offsetAtPoint',
-  'scrollToSubstring', 'attributes'. None can be made from Python: one comes
-  out of a function of another class that gives one back.
+  'scrollToSubstring', 'attributes'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,9 +52,7 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  5 of the 22 functions Qt declares: 4 forbidden; 1 the class is abstract, so
-  C++ cannot make one, and the Cute++ class does not fill in every function
-  it leaves open.
+  4 of the 22 functions Qt declares: 4 forbidden.
 
   What to expect
   --------------
@@ -66,9 +65,12 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QAccessibleTextInterface.
-  - Each name of Qt's QAccessibleTextInterface that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - A class of a program built on QAccessibleTextInterface writes a function
+    of '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -89,37 +91,19 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
   __take_ritual__ = 'ritual_take_QAccessibleTextInterface'
 
   #  The functions Qt calls itself that QAccessibleTextInterface is the first
-  #  to declare and that cannot be handed to Python yet, each as Qt declares
-  #  it. A class of a program that writes one of them anew is refused, since
-  #  Qt would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'selection': (
-          'void QAccessibleTextInterface::selection(int, int *, int *) '
-          'const',
-      ),
-      'textBeforeOffset': (
-          'QString QAccessibleTextInterface::textBeforeOffset(int, '
-          'QAccessible::TextBoundaryType, int *, int *) const',
-      ),
-      'textAfterOffset': (
-          'QString QAccessibleTextInterface::textAfterOffset(int, '
-          'QAccessible::TextBoundaryType, int *, int *) const',
-      ),
-      'textAtOffset': (
-          'QString QAccessibleTextInterface::textAtOffset(int, '
-          'QAccessible::TextBoundaryType, int *, int *) const',
-      ),
-      'attributes': (
-          'QString QAccessibleTextInterface::attributes(int, int *, int *) '
-          'const',
-      ),
-  }
-
-  #  The functions Qt calls itself that QAccessibleTextInterface is the first
   #  to declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
   __virtual_functions__ = {
+      'selection': (
+          ('_ZNK24QAccessibleTextInterface9selectionEiPiS0_',
+           ('nothing', 'nothing', ''),
+           (
+               ('int', 'number', ''),
+               ('address', 'number given back', 'int'),
+               ('address', 'number given back', 'int'),
+           )),
+      ),
       'selectionCount': (
           ('_ZNK24QAccessibleTextInterface14selectionCountEv',
            ('int', 'number', ''),
@@ -169,6 +153,39 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
                ('int', 'number', ''),
            )),
       ),
+      'textBeforeOffset': (
+          ('_ZNK24QAccessibleTextInterface16textBeforeOffsetEiN11QAccessibl'
+           'e16TextBoundaryTypeEPiS2_',
+           ('address', 'text', ''),
+           (
+               ('int', 'number', ''),
+               ('int', 'enum', 'QtGui:QAccessible.TextBoundaryType'),
+               ('address', 'number given back', 'int'),
+               ('address', 'number given back', 'int'),
+           )),
+      ),
+      'textAfterOffset': (
+          ('_ZNK24QAccessibleTextInterface15textAfterOffsetEiN11QAccessible'
+           '16TextBoundaryTypeEPiS2_',
+           ('address', 'text', ''),
+           (
+               ('int', 'number', ''),
+               ('int', 'enum', 'QtGui:QAccessible.TextBoundaryType'),
+               ('address', 'number given back', 'int'),
+               ('address', 'number given back', 'int'),
+           )),
+      ),
+      'textAtOffset': (
+          ('_ZNK24QAccessibleTextInterface12textAtOffsetEiN11QAccessible16T'
+           'extBoundaryTypeEPiS2_',
+           ('address', 'text', ''),
+           (
+               ('int', 'number', ''),
+               ('int', 'enum', 'QtGui:QAccessible.TextBoundaryType'),
+               ('address', 'number given back', 'int'),
+               ('address', 'number given back', 'int'),
+           )),
+      ),
       'characterCount': (
           ('_ZNK24QAccessibleTextInterface14characterCountEv',
            ('int', 'number', ''),
@@ -194,6 +211,15 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
            (
                ('int', 'number', ''),
                ('int', 'number', ''),
+           )),
+      ),
+      'attributes': (
+          ('_ZNK24QAccessibleTextInterface10attributesEiPiS0_',
+           ('address', 'text', ''),
+           (
+               ('int', 'number', ''),
+               ('address', 'number given back', 'int'),
+               ('address', 'number given back', 'int'),
            )),
       ),
   }
@@ -296,10 +322,15 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
     #      *endOffset) const
     startOffset = ctypes.c_int()
     endOffset = ctypes.c_int()
-    given = self._callAs(
-        'QAccessibleTextInterface',
+    ritual = (
         'ritual_ZNK24QAccessibleTextInterface16textBeforeOffsetEiN11QAccess'
-        'ible16TextBoundaryTypeEPiS2_',
+        'ible16TextBoundaryTypeEPiS2_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK24QAccessibleTextInterface16textBeforeOffsetEiN11Q'
+          'Accessible16TextBoundaryTypeEPiS2_')
+    given = self._callAs(
+        'QAccessibleTextInterface', ritual,
         offset, boundaryType.value, ctypes.addressof(startOffset),
         ctypes.addressof(endOffset),
     )
@@ -340,10 +371,15 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
     #      *endOffset) const
     startOffset = ctypes.c_int()
     endOffset = ctypes.c_int()
-    given = self._callAs(
-        'QAccessibleTextInterface',
+    ritual = (
         'ritual_ZNK24QAccessibleTextInterface15textAfterOffsetEiN11QAccessi'
-        'ble16TextBoundaryTypeEPiS2_',
+        'ble16TextBoundaryTypeEPiS2_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK24QAccessibleTextInterface15textAfterOffsetEiN11QA'
+          'ccessible16TextBoundaryTypeEPiS2_')
+    given = self._callAs(
+        'QAccessibleTextInterface', ritual,
         offset, boundaryType.value, ctypes.addressof(startOffset),
         ctypes.addressof(endOffset),
     )
@@ -384,10 +420,15 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
     #      *endOffset) const
     startOffset = ctypes.c_int()
     endOffset = ctypes.c_int()
-    given = self._callAs(
-        'QAccessibleTextInterface',
+    ritual = (
         'ritual_ZNK24QAccessibleTextInterface12textAtOffsetEiN11QAccessible'
-        '16TextBoundaryTypeEPiS2_',
+        '16TextBoundaryTypeEPiS2_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK24QAccessibleTextInterface12textAtOffsetEiN11QAcce'
+          'ssible16TextBoundaryTypeEPiS2_')
+    given = self._callAs(
+        'QAccessibleTextInterface', ritual,
         offset, boundaryType.value, ctypes.addressof(startOffset),
         ctypes.addressof(endOffset),
     )
@@ -451,10 +492,14 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
     """
 
   @overload(int)
+  @abstract
   def attributes(self, offset: int) -> Tuple[str, int, int]:
     """
-    Calls Qt's 'QString QAccessibleTextInterface::attributes(int offset, int
-    *startOffset, int *endOffset) const'.
+    Qt's 'QString QAccessibleTextInterface::attributes(int offset, int
+    *startOffset, int *endOffset) const', an abstract method: a class built
+    on QAccessibleTextInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletextinterface.html#attributes
@@ -469,19 +514,9 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
     -------
 
     Tuple[str, int, int]
-      The text Qt gave back. Then what Qt left in 'startOffset' and
-      'endOffset'.
+      The result Qt takes, then the numbers Qt takes back for 'startOffset'
+      and 'endOffset', written nowhere where Qt hands no place for one.
     """
-    #  QString QAccessibleTextInterface::attributes(int offset, int
-    #      *startOffset, int *endOffset) const
-    startOffset = ctypes.c_int()
-    endOffset = ctypes.c_int()
-    given = self._callAs(
-        'QAccessibleTextInterface',
-        'ritual_ZNK24QAccessibleTextInterface10attributesEiPiS0_',
-        offset, ctypes.addressof(startOffset), ctypes.addressof(endOffset),
-    )
-    return given, startOffset.value, endOffset.value
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -548,18 +583,20 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QAccessibleTextInterface::QAccessibleTextInterface()': the class is
-    abstract, so C++ cannot make one, and the Cute++ class does not fill in
-    every function it leaves open.
+    Notes what was given, for Qt's
+    'QAccessibleTextInterface::QAccessibleTextInterface()', which is called
+    at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessibletextinterface.html
     """
-    raise NotImplementedError(
-        "'QAccessibleTextInterface.__init__' has no cute function yet. Qt's "
-        "'QAccessibleTextInterface::QAccessibleTextInterface()': the class "
-        "is abstract, so C++ cannot make one, and the Cute++ class does not "
-        "fill in every function it leaves open.")
+    #  QAccessibleTextInterface::QAccessibleTextInterface()
+    self._noteCreation(QAccessibleTextInterface, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN24QAccessibleTextInterfaceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -582,10 +619,14 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(int)
+  @abstract
   def selection(self, selectionIndex: int) -> Tuple[int, int]:
     """
-    Calls Qt's 'void QAccessibleTextInterface::selection(int selectionIndex,
-    int *startOffset, int *endOffset) const'.
+    Qt's 'void QAccessibleTextInterface::selection(int selectionIndex, int
+    *startOffset, int *endOffset) const', an abstract method: a class built
+    on QAccessibleTextInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qaccessibletextinterface.html#selection
@@ -600,19 +641,9 @@ class QAccessibleTextInterface(CuteMixin, metaclass=MetaCute):
     -------
 
     Tuple[int, int]
-      What Qt left in 'startOffset' and 'endOffset', in that order.
+      The numbers Qt takes back for 'startOffset' and 'endOffset', written
+      nowhere where Qt hands no place for one.
     """
-    #  void QAccessibleTextInterface::selection(int selectionIndex, int
-    #      *startOffset, int *endOffset) const
-    startOffset = ctypes.c_int()
-    endOffset = ctypes.c_int()
-    self._callAs(
-        'QAccessibleTextInterface',
-        'ritual_ZNK24QAccessibleTextInterface9selectionEiPiS0_',
-        selectionIndex, ctypes.addressof(startOffset),
-        ctypes.addressof(endOffset),
-    )
-    return startOffset.value, endOffset.value
 
   @overload(int, int)
   @abstract

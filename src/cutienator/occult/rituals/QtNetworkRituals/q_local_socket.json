@@ -119,6 +119,9 @@
     ],
     "ritual_drop_QLocalSocket__QBindable_QLocalSocket_SocketOptions": [
       "nothing", "address"
+    ],
+    "ritual_own_ZN12QLocalSocket9writeDataEPKcx": [
+      "long long", "address", "chars", "long long"
     ]
   }
 }

@@ -9,6 +9,7 @@
     "ritual_ZN16QFileSystemEntry14FromNativePathC1Ev": ["address"],
     "ritual_ZN16QFileSystemEntry14FromNativePathC1ERKS0_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QFileSystemEntry_FromNativePath": ["address"]
   }
 }

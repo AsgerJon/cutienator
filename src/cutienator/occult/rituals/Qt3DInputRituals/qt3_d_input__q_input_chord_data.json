@@ -15,6 +15,7 @@
     "ritual_get_9Qt3DInput15QInputChordData7timeout": ["int", "address"],
     "ritual_set_9Qt3DInput15QInputChordData7timeout": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_Qt3DInput_QInputChordData": ["address"]
   }
 }

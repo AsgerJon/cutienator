@@ -8,6 +8,13 @@
 #include <QtCore/qmetaobject.h>
 #include <cstring>
 
+//  Only a class built on QNmeaSatelliteInfoSource may call these functions of it.
+//  This one is, and makes them free for the rituals to call.
+struct OwnQNmeaSatelliteInfoSource : QNmeaSatelliteInfoSource {
+  using QNmeaSatelliteInfoSource::parseSatellitesInUseFromNmea;
+  using QNmeaSatelliteInfoSource::parseSatelliteInfoFromNmea;
+};
+
 //  A QNmeaSatelliteInfoSource that Python can take functions over in. Every QNmeaSatelliteInfoSource
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
@@ -19,31 +26,37 @@ typedef const QVariant * (*CuteQNmeaSatelliteInfoSourceCall4)(const void *, cons
 typedef void (*CuteQNmeaSatelliteInfoSourceCall5)(const void *, int *);
 typedef void (*CuteQNmeaSatelliteInfoSourceCall6)(const void *, int *);
 typedef void (*CuteQNmeaSatelliteInfoSourceCall7)(const void *, int, int *);
+#if QT_DEPRECATED_SINCE(7, 0)
+typedef int (*CuteQNmeaSatelliteInfoSourceCall8)(const void *, const char *, int, QList<int> *, int *);
+#endif  // QT_DEPRECATED_SINCE(7, 0)
+#if QT_DEPRECATED_SINCE(7, 0)
+typedef int (*CuteQNmeaSatelliteInfoSourceCall9)(const void *, const char *, int, QList<QGeoSatelliteInfo> *, QGeoSatelliteInfo::SatelliteSystem *, int *);
+#endif  // QT_DEPRECATED_SINCE(7, 0)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQNmeaSatelliteInfoSourceCall8)(const void *, QEvent *, int *);
+typedef bool (*CuteQNmeaSatelliteInfoSourceCall10)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQNmeaSatelliteInfoSourceCall9)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQNmeaSatelliteInfoSourceCall11)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQNmeaSatelliteInfoSourceCall10)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQNmeaSatelliteInfoSourceCall12)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQNmeaSatelliteInfoSourceCall11)(const void *, QChildEvent *, int *);
+typedef void (*CuteQNmeaSatelliteInfoSourceCall13)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQNmeaSatelliteInfoSourceCall12)(const void *, QEvent *, int *);
+typedef void (*CuteQNmeaSatelliteInfoSourceCall14)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQNmeaSatelliteInfoSourceCall13)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQNmeaSatelliteInfoSourceCall15)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQNmeaSatelliteInfoSourceCall14)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQNmeaSatelliteInfoSourceCall16)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 class CuteQNmeaSatelliteInfoSource : public QNmeaSatelliteInfoSource {
 public:
   using QNmeaSatelliteInfoSource::QNmeaSatelliteInfoSource;
-  void *taken[15] = {};
+  void *taken[17] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN23QGeoSatelliteInfoSource17setUpdateIntervalEi")) {
@@ -78,45 +91,57 @@ public:
       taken[7] = call;
       return true;
     }
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
+#if QT_DEPRECATED_SINCE(7, 0)
+    if (!std::strcmp(key, "_ZN24QNmeaSatelliteInfoSource28parseSatellitesInUseFromNmeaEPKciR5QListIiE")) {
       taken[8] = call;
       return true;
     }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
+#endif  // QT_DEPRECATED_SINCE(7, 0)
+#if QT_DEPRECATED_SINCE(7, 0)
+    if (!std::strcmp(key, "_ZN24QNmeaSatelliteInfoSource26parseSatelliteInfoFromNmeaEPKciR5QListI17QGeoSatelliteInfoERNS3_15SatelliteSystemE")) {
       taken[9] = call;
       return true;
     }
-#endif  // !defined(QT_NO_QOBJECT)
+#endif  // QT_DEPRECATED_SINCE(7, 0)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
       taken[10] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[11] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[12] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[13] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[14] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+      taken[15] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[16] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -126,10 +151,10 @@ public:
   //  void QNmeaSatelliteInfoSource::setUpdateInterval(int msec)
   void setUpdateInterval(int msec) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQNmeaSatelliteInfoSourceCall0 call = reinterpret_cast<CuteQNmeaSatelliteInfoSourceCall0>(taken[0]);
-      call(this, msec, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQNmeaSatelliteInfoSourceCall0 cuteCall = reinterpret_cast<CuteQNmeaSatelliteInfoSourceCall0>(taken[0]);
+      cuteCall(this, msec, &cuteHandled);
+      if (cuteHandled) return;
     }
     QNmeaSatelliteInfoSource::setUpdateInterval(msec);
   }
@@ -137,10 +162,10 @@ public:
   //  int QNmeaSatelliteInfoSource::minimumUpdateInterval() const
   int minimumUpdateInterval() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQNmeaSatelliteInfoSourceCall1 call = reinterpret_cast<CuteQNmeaSatelliteInfoSourceCall1>(taken[1]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQNmeaSatelliteInfoSourceCall1 cuteCall = reinterpret_cast<CuteQNmeaSatelliteInfoSourceCall1>(taken[1]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QNmeaSatelliteInfoSource::minimumUpdateInterval();
   }
@@ -148,10 +173,10 @@ public:
   //  Error QNmeaSatelliteInfoSource::error() const
   QGeoSatelliteInfoSource::Error error() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQNmeaSatelliteInfoSourceCall2 call = reinterpret_cast<CuteQNmeaSatelliteInfoSourceCall2>(taken[2]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QGeoSatelliteInfoSource::Error>(given);
+      int cuteHandled = 0;
+      CuteQNmeaSatelliteInfoSourceCall2 cuteCall = reinterpret_cast<CuteQNmeaSatelliteInfoSourceCall2>(taken[2]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QGeoSatelliteInfoSource::Error>(cuteGiven);
     }
     return QNmeaSatelliteInfoSource::error();
   }
@@ -162,10 +187,10 @@ public:
       const QString &name,
       const QVariant &value) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQNmeaSatelliteInfoSourceCall3 call = reinterpret_cast<CuteQNmeaSatelliteInfoSourceCall3>(taken[3]);
-      bool given = call(this, &name, &value, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQNmeaSatelliteInfoSourceCall3 cuteCall = reinterpret_cast<CuteQNmeaSatelliteInfoSourceCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, &name, &value, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QNmeaSatelliteInfoSource::setBackendProperty(name, value);
   }
@@ -174,10 +199,10 @@ public:
   //      &name) const
   QVariant backendProperty(const QString &name) const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQNmeaSatelliteInfoSourceCall4 call = reinterpret_cast<CuteQNmeaSatelliteInfoSourceCall4>(taken[4]);
-      const QVariant * given = call(this, &name, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQNmeaSatelliteInfoSourceCall4 cuteCall = reinterpret_cast<CuteQNmeaSatelliteInfoSourceCall4>(taken[4]);
+      const QVariant * cuteGiven = cuteCall(this, &name, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QNmeaSatelliteInfoSource::backendProperty(name);
   }
@@ -185,10 +210,10 @@ public:
   //  void QNmeaSatelliteInfoSource::startUpdates()
   void startUpdates() override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQNmeaSatelliteInfoSourceCall5 call = reinterpret_cast<CuteQNmeaSatelliteInfoSourceCall5>(taken[5]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQNmeaSatelliteInfoSourceCall5 cuteCall = reinterpret_cast<CuteQNmeaSatelliteInfoSourceCall5>(taken[5]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QNmeaSatelliteInfoSource::startUpdates();
   }
@@ -196,10 +221,10 @@ public:
   //  void QNmeaSatelliteInfoSource::stopUpdates()
   void stopUpdates() override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQNmeaSatelliteInfoSourceCall6 call = reinterpret_cast<CuteQNmeaSatelliteInfoSourceCall6>(taken[6]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQNmeaSatelliteInfoSourceCall6 cuteCall = reinterpret_cast<CuteQNmeaSatelliteInfoSourceCall6>(taken[6]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QNmeaSatelliteInfoSource::stopUpdates();
   }
@@ -207,22 +232,60 @@ public:
   //  void QNmeaSatelliteInfoSource::requestUpdate(int timeout)
   void requestUpdate(int timeout) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQNmeaSatelliteInfoSourceCall7 call = reinterpret_cast<CuteQNmeaSatelliteInfoSourceCall7>(taken[7]);
-      call(this, timeout, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQNmeaSatelliteInfoSourceCall7 cuteCall = reinterpret_cast<CuteQNmeaSatelliteInfoSourceCall7>(taken[7]);
+      cuteCall(this, timeout, &cuteHandled);
+      if (cuteHandled) return;
     }
     QNmeaSatelliteInfoSource::requestUpdate(timeout);
   }
 
+#if QT_DEPRECATED_SINCE(7, 0)
+  //  QGeoSatelliteInfo::SatelliteSystem
+  //      QNmeaSatelliteInfoSource::parseSatellitesInUseFromNmea(const char
+  //      *data, int size, QList<int> &pnrsInUse)
+  QGeoSatelliteInfo::SatelliteSystem parseSatellitesInUseFromNmea(
+      const char *data,
+      int size,
+      QList<int> &pnrsInUse) override {
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQNmeaSatelliteInfoSourceCall8 cuteCall = reinterpret_cast<CuteQNmeaSatelliteInfoSourceCall8>(taken[8]);
+      int cuteGiven = cuteCall(this, data, size, &pnrsInUse, &cuteHandled);
+      if (cuteHandled) return static_cast<QGeoSatelliteInfo::SatelliteSystem>(cuteGiven);
+    }
+    return QNmeaSatelliteInfoSource::parseSatellitesInUseFromNmea(data, size, pnrsInUse);
+  }
+#endif  // QT_DEPRECATED_SINCE(7, 0)
+
+#if QT_DEPRECATED_SINCE(7, 0)
+  //  SatelliteInfoParseStatus
+  //      QNmeaSatelliteInfoSource::parseSatelliteInfoFromNmea(const char
+  //      *data, int size, QList<QGeoSatelliteInfo> &infos,
+  //      QGeoSatelliteInfo::SatelliteSystem &system)
+  QNmeaSatelliteInfoSource::SatelliteInfoParseStatus parseSatelliteInfoFromNmea(
+      const char *data,
+      int size,
+      QList<QGeoSatelliteInfo> &infos,
+      QGeoSatelliteInfo::SatelliteSystem &system) override {
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQNmeaSatelliteInfoSourceCall9 cuteCall = reinterpret_cast<CuteQNmeaSatelliteInfoSourceCall9>(taken[9]);
+      int cuteGiven = cuteCall(this, data, size, &infos, &system, &cuteHandled);
+      if (cuteHandled) return static_cast<QNmeaSatelliteInfoSource::SatelliteInfoParseStatus>(cuteGiven);
+    }
+    return QNmeaSatelliteInfoSource::parseSatelliteInfoFromNmea(data, size, infos, system);
+  }
+#endif  // QT_DEPRECATED_SINCE(7, 0)
+
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQNmeaSatelliteInfoSourceCall8 call = reinterpret_cast<CuteQNmeaSatelliteInfoSourceCall8>(taken[8]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQNmeaSatelliteInfoSourceCall10 cuteCall = reinterpret_cast<CuteQNmeaSatelliteInfoSourceCall10>(taken[10]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -231,11 +294,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQNmeaSatelliteInfoSourceCall9 call = reinterpret_cast<CuteQNmeaSatelliteInfoSourceCall9>(taken[9]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQNmeaSatelliteInfoSourceCall11 cuteCall = reinterpret_cast<CuteQNmeaSatelliteInfoSourceCall11>(taken[11]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -244,11 +307,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQNmeaSatelliteInfoSourceCall10 call = reinterpret_cast<CuteQNmeaSatelliteInfoSourceCall10>(taken[10]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQNmeaSatelliteInfoSourceCall12 cuteCall = reinterpret_cast<CuteQNmeaSatelliteInfoSourceCall12>(taken[12]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -257,11 +320,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteQNmeaSatelliteInfoSourceCall11 call = reinterpret_cast<CuteQNmeaSatelliteInfoSourceCall11>(taken[11]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQNmeaSatelliteInfoSourceCall13 cuteCall = reinterpret_cast<CuteQNmeaSatelliteInfoSourceCall13>(taken[13]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -270,11 +333,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQNmeaSatelliteInfoSourceCall12 call = reinterpret_cast<CuteQNmeaSatelliteInfoSourceCall12>(taken[12]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQNmeaSatelliteInfoSourceCall14 cuteCall = reinterpret_cast<CuteQNmeaSatelliteInfoSourceCall14>(taken[14]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -283,11 +346,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteQNmeaSatelliteInfoSourceCall13 call = reinterpret_cast<CuteQNmeaSatelliteInfoSourceCall13>(taken[13]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteQNmeaSatelliteInfoSourceCall15 cuteCall = reinterpret_cast<CuteQNmeaSatelliteInfoSourceCall15>(taken[15]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -296,11 +359,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[14]) {
-      int handled = 0;
-      CuteQNmeaSatelliteInfoSourceCall14 call = reinterpret_cast<CuteQNmeaSatelliteInfoSourceCall14>(taken[14]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQNmeaSatelliteInfoSourceCall16 cuteCall = reinterpret_cast<CuteQNmeaSatelliteInfoSourceCall16>(taken[16]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -656,3 +719,44 @@ void ritual_set_24QNmeaSatelliteInfoSource1d(
     QNmeaSatelliteInfoSourcePrivate *value) {
   self->d = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_DEPRECATED_SINCE(7, 0)
+//  QGeoSatelliteInfo::SatelliteSystem
+//      QNmeaSatelliteInfoSource::parseSatellitesInUseFromNmea(const char
+//      *data, int size, QList<int> &pnrsInUse)
+extern "C" Q_DECL_EXPORT
+QGeoSatelliteInfo::SatelliteSystem ritual_own_ZN24QNmeaSatelliteInfoSource28parseSatellitesInUseFromNmeaEPKciR5QListIiE(
+    QNmeaSatelliteInfoSource *self,
+    const char *data,
+    int size,
+    QList<int> *pnrsInUse) {
+  return static_cast<OwnQNmeaSatelliteInfoSource *>(self)->OwnQNmeaSatelliteInfoSource::parseSatellitesInUseFromNmea(
+      data,
+      size,
+      *pnrsInUse);
+}
+#endif  // QT_DEPRECATED_SINCE(7, 0)
+
+#if QT_DEPRECATED_SINCE(7, 0)
+//  SatelliteInfoParseStatus
+//      QNmeaSatelliteInfoSource::parseSatelliteInfoFromNmea(const char
+//      *data, int size, QList<QGeoSatelliteInfo> &infos,
+//      QGeoSatelliteInfo::SatelliteSystem &system)
+extern "C" Q_DECL_EXPORT
+QNmeaSatelliteInfoSource::SatelliteInfoParseStatus ritual_own_ZN24QNmeaSatelliteInfoSource26parseSatelliteInfoFromNmeaEPKciR5QListI17QGeoSatelliteInfoERNS3_15SatelliteSystemE(
+    QNmeaSatelliteInfoSource *self,
+    const char *data,
+    int size,
+    QList<QGeoSatelliteInfo> *infos,
+    QGeoSatelliteInfo::SatelliteSystem *system) {
+  return static_cast<OwnQNmeaSatelliteInfoSource *>(self)->OwnQNmeaSatelliteInfoSource::parseSatelliteInfoFromNmea(
+      data,
+      size,
+      *infos,
+      *system);
+}
+#endif  // QT_DEPRECATED_SINCE(7, 0)

@@ -235,3 +235,29 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QOpcUaStructureField__QList_quint32(QList<quint32> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QOpcUaStructureField, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QOpcUaStructureField() {
+  return new QMetaType(QMetaType::fromType<QOpcUaStructureField>());
+}
+
+//  the QMetaType of QList<QOpcUaStructureField>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QOpcUaStructureField() {
+  return new QMetaType(QMetaType::fromType<QList<QOpcUaStructureField>>());
+}
+
+//  the QMetaSequence of QList<QOpcUaStructureField>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QOpcUaStructureField() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QOpcUaStructureField>>());
+}

@@ -139,3 +139,16 @@ void ritual_ZN16QSGBatchRenderer8Renderer21StencilClipCommonDataD1Ev(
     QSGBatchRenderer::Renderer::StencilClipCommonData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QSGBatchRenderer::Renderer::StencilClipCommonData, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSGBatchRenderer_Renderer_StencilClipCommonData() {
+  return new QMetaType(QMetaType::fromType<QSGBatchRenderer::Renderer::StencilClipCommonData>());
+}

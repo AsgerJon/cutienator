@@ -7,6 +7,7 @@
   "sigils": {
     "ritual_ZN24QAbstractDeclarativeDataD1Ev": ["nothing", "address"],
     "ritual_ZN24QAbstractDeclarativeDataC1Ev": ["address"],
-    "ritual_ZN24QAbstractDeclarativeDataC1ERKS_": ["address", "address"]
+    "ritual_ZN24QAbstractDeclarativeDataC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QAbstractDeclarativeData": ["address"]
   }
 }

@@ -150,6 +150,11 @@
     "ritual_qset_add_QQmlType": ["nothing", "address", "address"],
     "ritual_qset_size_QQmlType": ["long long", "address"],
     "ritual_qset_at_QQmlType": ["address", "address", "long long"],
-    "ritual_qset_drop_QQmlType": ["nothing", "address"]
+    "ritual_qset_drop_QQmlType": ["nothing", "address"],
+    "ritual_meta_type_QQmlType": ["address"],
+    "ritual_list_meta_type_QQmlType": ["address"],
+    "ritual_list_meta_sequence_QQmlType": ["address"],
+    "ritual_qset_meta_type_QQmlType": ["address"],
+    "ritual_qset_meta_sequence_QQmlType": ["address"]
   }
 }

@@ -40,6 +40,7 @@
     ],
     "ritual_get_QSSGLightmapWriter__qsp_QIODevice": ["address", "address"],
     "ritual_share_QSSGLightmapWriter__qsp_QIODevice": ["address", "address"],
-    "ritual_drop_QSSGLightmapWriter__qsp_QIODevice": ["nothing", "address"]
+    "ritual_drop_QSSGLightmapWriter__qsp_QIODevice": ["nothing", "address"],
+    "ritual_meta_type_QSSGLightmapWriter": ["address"]
   }
 }

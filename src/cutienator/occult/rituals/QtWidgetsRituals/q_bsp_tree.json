@@ -43,6 +43,7 @@
     "ritual_get_8QBspTree7visited": ["unsigned int", "address"],
     "ritual_set_8QBspTree7visited": ["nothing", "address", "unsigned int"],
     "ritual_get_8QBspTree5nodes": ["address", "address"],
-    "ritual_set_8QBspTree5nodes": ["nothing", "address", "address"]
+    "ritual_set_8QBspTree5nodes": ["nothing", "address", "address"],
+    "ritual_meta_type_QBspTree": ["address"]
   }
 }

@@ -11,6 +11,7 @@
     "ritual_ZN16QQuickBasicTheme11updateThemeEv": ["nothing"],
     "ritual_ZN16QQuickBasicThemeD1Ev": ["nothing", "address"],
     "ritual_ZN16QQuickBasicThemeC1Ev": ["address"],
-    "ritual_ZN16QQuickBasicThemeC1ERKS_": ["address", "address"]
+    "ritual_ZN16QQuickBasicThemeC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QQuickBasicTheme": ["address"]
   }
 }

@@ -48,6 +48,7 @@
     ],
     "ritual_set_31QQmlBindingInstantiationContext21instantiatingProperty": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlBindingInstantiationContext": ["address"]
   }
 }

@@ -48,6 +48,11 @@
     ],
     "ritual_list_drop_Qt3DRender__QShaderGraph__Statement": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_Qt3DRender_QShaderGraph_Statement": ["address"],
+    "ritual_list_meta_type_Qt3DRender__QShaderGraph__Statement": ["address"],
+    "ritual_list_meta_sequence_Qt3DRender__QShaderGraph__Statement": [
+      "address"
     ]
   }
 }

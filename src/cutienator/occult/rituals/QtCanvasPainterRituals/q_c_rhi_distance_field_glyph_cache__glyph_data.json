@@ -41,6 +41,7 @@
     ],
     "ritual_set_28QCRhiDistanceFieldGlyphCache9GlyphData3ref": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QCRhiDistanceFieldGlyphCache_GlyphData": ["address"]
   }
 }

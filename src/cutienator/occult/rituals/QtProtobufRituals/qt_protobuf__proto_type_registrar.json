@@ -11,6 +11,7 @@
     "ritual_ZN10QtProtobuf18ProtoTypeRegistrarD1Ev": ["nothing", "address"],
     "ritual_ZN10QtProtobuf18ProtoTypeRegistrarC1ERKS0_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QtProtobuf_ProtoTypeRegistrar": ["address"]
   }
 }

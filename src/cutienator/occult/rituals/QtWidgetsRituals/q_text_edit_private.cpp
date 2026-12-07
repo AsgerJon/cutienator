@@ -1634,3 +1634,21 @@ void ritual_ZN16QTextEditPrivate16adjustScrollbarsEv(
 
 #endif  // QT_CONFIG(textedit)
 #endif  // QT_CONFIG(textedit)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(textedit)
+#if QT_CONFIG(textedit)
+
+//  the QMetaType of QTextEditPrivate, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QTextEditPrivate() {
+  return new QMetaType(QMetaType::fromType<QTextEditPrivate>());
+}
+
+#endif  // QT_CONFIG(textedit)
+#endif  // QT_CONFIG(textedit)

@@ -9,6 +9,10 @@
     "ritual_get_19QLightSensorPrivate11fieldOfView": ["double", "address"],
     "ritual_set_19QLightSensorPrivate11fieldOfView": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_take_QLightSensorPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QLightSensorPrivate": ["address"]
   }
 }

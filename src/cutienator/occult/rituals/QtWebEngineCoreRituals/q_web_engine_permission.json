@@ -46,6 +46,10 @@
     "ritual_list_at_QWebEnginePermission": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QWebEnginePermission": ["nothing", "address"]
+    "ritual_list_drop_QWebEnginePermission": ["nothing", "address"],
+    "ritual_meta_type_QWebEnginePermission": ["address"],
+    "ritual_method_list_QWebEnginePermission": ["address"],
+    "ritual_list_meta_type_QWebEnginePermission": ["address"],
+    "ritual_list_meta_sequence_QWebEnginePermission": ["address"]
   }
 }

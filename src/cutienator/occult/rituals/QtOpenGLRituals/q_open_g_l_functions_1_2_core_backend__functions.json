@@ -47,6 +47,9 @@
     ],
     "ritual_set_32QOpenGLFunctions_1_2_CoreBackend9Functions10BlendColor": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QOpenGLFunctions_1_2_CoreBackend_Functions": [
+      "address"
     ]
   }
 }

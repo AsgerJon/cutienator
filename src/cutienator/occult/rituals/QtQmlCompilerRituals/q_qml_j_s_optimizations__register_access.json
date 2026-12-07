@@ -26,6 +26,7 @@
     ],
     "ritual_ZN19QQmlJSOptimizations14RegisterAccessD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlJSOptimizations_RegisterAccess": ["address"]
   }
 }

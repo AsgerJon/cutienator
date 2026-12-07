@@ -38,6 +38,7 @@
     ],
     "ritual_set_26QSGDistanceFieldGlyphCache7Metrics9baselineY": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_meta_type_QSGDistanceFieldGlyphCache_Metrics": ["address"]
   }
 }

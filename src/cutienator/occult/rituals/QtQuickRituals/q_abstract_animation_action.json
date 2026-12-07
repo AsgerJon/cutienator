@@ -16,6 +16,7 @@
     "ritual_own_ZNK24QAbstractAnimationAction11debugActionE6QDebugi": [
       "nothing", "address", "address", "int"
     ],
-    "ritual_ZN24QAbstractAnimationActionC1Ev": ["address"]
+    "ritual_ZN24QAbstractAnimationActionC1Ev": ["address"],
+    "ritual_meta_type_QAbstractAnimationAction": ["address"]
   }
 }

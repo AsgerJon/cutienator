@@ -108,6 +108,7 @@
     ],
     "ritual_own_ZNK23QCanvasBoxShadowPrivate6equalsERK19QCanvasBrushPrivate": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QCanvasBoxShadowPrivate": ["address"]
   }
 }

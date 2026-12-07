@@ -21,11 +21,10 @@ from ..QtCore import QList, QObject
 from . import QAbstractState
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
-  from ..QtCore import QEvent, QMetaObject, QVariant
+  from ..QtCore import QBindable, QEvent, QMetaObject, QVariant
   from . import QAbstractTransition, QSignalTransition
-  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -159,7 +158,8 @@ class QState(QAbstractState):
     #  QString QState::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtStateMachine', 'ritual_ZN6QState2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -379,7 +379,8 @@ class QState(QAbstractState):
     """
     #  QState::QState(QState *parent)
     self._noteCreation(QState, lambda: Rituals.callFrom(
-        'QtStateMachine', 'ritual_ZN6QStateC1EPS_', self._addressOf(parent)))
+        'QtStateMachine', 'ritual_ZN6QStateC1EPS_', self._addressOf(parent),
+    ))
 
   @overload(ChildMode)
   @overload(ChildMode, THIS)
@@ -408,7 +409,8 @@ class QState(QAbstractState):
     #  QState::QState(ChildMode childMode, QState *parent)
     self._noteCreation(QState, lambda: Rituals.callFrom(
         'QtStateMachine', 'ritual_ZN6QStateC1ENS_9ChildModeEPS_',
-        childMode.value, self._addressOf(parent)))
+        childMode.value, self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

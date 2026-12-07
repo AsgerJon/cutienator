@@ -61,6 +61,12 @@
     ],
     "ritual_list_drop_QOpcUaUserTokenPolicy__TokenType": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpcUaUserTokenPolicy": ["address"],
+    "ritual_method_list_QOpcUaUserTokenPolicy": ["address"],
+    "ritual_list_meta_type_QOpcUaUserTokenPolicy": ["address"],
+    "ritual_list_meta_sequence_QOpcUaUserTokenPolicy": ["address"],
+    "ritual_list_meta_type_QOpcUaUserTokenPolicy__TokenType": ["address"],
+    "ritual_list_meta_sequence_QOpcUaUserTokenPolicy__TokenType": ["address"]
   }
 }

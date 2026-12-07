@@ -48,6 +48,8 @@
     ],
     "ritual_ZneRK29QSslPreSharedKeyAuthenticatorS1_": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSslPreSharedKeyAuthenticator": ["address"],
+    "ritual_method_list_QSslPreSharedKeyAuthenticator": ["address"]
   }
 }

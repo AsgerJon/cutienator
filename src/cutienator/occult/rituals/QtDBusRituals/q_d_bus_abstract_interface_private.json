@@ -75,6 +75,10 @@
     "ritual_get_29QDBusAbstractInterfacePrivate7isValid": ["bool", "address"],
     "ritual_set_29QDBusAbstractInterfacePrivate7isValid": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_take_QDBusAbstractInterfacePrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QDBusAbstractInterfacePrivate": ["address"]
   }
 }

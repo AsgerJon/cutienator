@@ -125,6 +125,9 @@
     ],
     "ritual_set_32QOpenGLFunctions_1_5_CoreBackend9Functions10GenQueries": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QOpenGLFunctions_1_5_CoreBackend_Functions": [
+      "address"
     ]
   }
 }

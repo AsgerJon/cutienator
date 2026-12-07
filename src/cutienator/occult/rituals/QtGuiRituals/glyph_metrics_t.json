@@ -29,6 +29,7 @@
     "ritual_get_15glyph_metrics_t4xoff": ["address", "address"],
     "ritual_set_15glyph_metrics_t4xoff": ["nothing", "address", "address"],
     "ritual_get_15glyph_metrics_t4yoff": ["address", "address"],
-    "ritual_set_15glyph_metrics_t4yoff": ["nothing", "address", "address"]
+    "ritual_set_15glyph_metrics_t4yoff": ["nothing", "address", "address"],
+    "ritual_meta_type_glyph_metrics_t": ["address"]
   }
 }

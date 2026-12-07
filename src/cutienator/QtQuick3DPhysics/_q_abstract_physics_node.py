@@ -118,6 +118,12 @@ class QAbstractPhysicsNode(QQuick3DNode):
   - Each name of Qt's QAbstractPhysicsNode that has no cute function yet,
     'collisionShapes', 'updateFromPhysicsTransform', holds a function that
     raises 'NotImplementedError', and its docstring says why.
+  - A class of a program built on QAbstractPhysicsNode writes a function of
+    '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   #  The enums Qt writes inside QAbstractPhysicsNode, each a class in here as
@@ -339,12 +345,14 @@ class QAbstractPhysicsNode(QQuick3DNode):
   __take_ritual__ = 'ritual_take_QAbstractPhysicsNode'
 
   #  The functions Qt calls itself that QAbstractPhysicsNode is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  declare. A class of a program built on it can write one anew, and Qt
+  #  then calls that. For each name: the key C++ knows the function by, what
+  #  it gives, and what it takes.
+  __virtual_functions__ = {
       'createPhysXBackend': (
-          'QAbstractPhysXNode *QAbstractPhysicsNode::createPhysXBackend()',
+          ('_ZN20QAbstractPhysicsNode18createPhysXBackendEv',
+           ('address', 'memory', ''),
+           ()),
       ),
   }
 
@@ -997,8 +1005,7 @@ class QAbstractPhysicsNode(QQuick3DNode):
     -------
 
     Optional[int]
-      The address Qt gave back, a 'QAbstractPhysXNode *', as a number; None
-      when Qt gave back no address.
+      The address to give Qt, a whole number, or None for no address.
     """
 
   @overload(int)

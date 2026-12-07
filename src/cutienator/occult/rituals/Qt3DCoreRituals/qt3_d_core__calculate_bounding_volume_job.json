@@ -56,6 +56,7 @@
     ],
     "ritual_ZN8Qt3DCore26CalculateBoundingVolumeJob13removeWatcherE12QWeakPointerINS_26BoundingVolumeJobProcessorEE": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DCore_CalculateBoundingVolumeJob": ["address"]
   }
 }

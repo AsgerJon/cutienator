@@ -26,6 +26,7 @@
     "ritual_get_18AbstractRenderItem10m_rotation": ["address", "address"],
     "ritual_set_18AbstractRenderItem10m_rotation": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_AbstractRenderItem": ["address"]
   }
 }

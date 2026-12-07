@@ -23,6 +23,7 @@
     "ritual_get_16QSGGradientCache11m_freeIndex": ["long long", "address"],
     "ritual_set_16QSGGradientCache11m_freeIndex": [
       "nothing", "address", "long long"
-    ]
+    ],
+    "ritual_meta_type_QSGGradientCache": ["address"]
   }
 }

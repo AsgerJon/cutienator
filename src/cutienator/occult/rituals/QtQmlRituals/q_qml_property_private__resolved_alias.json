@@ -23,6 +23,7 @@
     ],
     "ritual_set_19QQmlPropertyPrivate13ResolvedAlias11targetIndex": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlPropertyPrivate_ResolvedAlias": ["address"]
   }
 }

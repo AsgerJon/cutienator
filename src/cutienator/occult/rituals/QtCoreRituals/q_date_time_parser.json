@@ -164,6 +164,7 @@
     "ritual_get_15QDateTimeParser8calendar": ["address", "address"],
     "ritual_set_15QDateTimeParser8calendar": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QDateTimeParser": ["address"]
   }
 }

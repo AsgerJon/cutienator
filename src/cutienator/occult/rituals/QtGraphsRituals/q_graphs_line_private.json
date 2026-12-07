@@ -59,6 +59,7 @@
       "nothing", "address", "address"
     ],
     "ritual_ZeqRK18QGraphsLinePrivateS1_": ["bool", "address", "address"],
-    "ritual_ZneRK18QGraphsLinePrivateS1_": ["bool", "address", "address"]
+    "ritual_ZneRK18QGraphsLinePrivateS1_": ["bool", "address", "address"],
+    "ritual_meta_type_QGraphsLinePrivate": ["address"]
   }
 }

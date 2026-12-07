@@ -56,6 +56,13 @@
       "address", "address", "address", "address"
     ],
     "ritual_ZN17QQmlColorProviderC1Ev": ["address"],
-    "ritual_ZN17QQmlColorProviderC1ERKS_": ["address", "address"]
+    "ritual_ZN17QQmlColorProviderC1ERKS_": ["address", "address"],
+    "ritual_own_ZN17QQmlColorProvider15colorFromStringERK7QStringPb": [
+      "address", "address", "text", "address"
+    ],
+    "ritual_own_ZN17QQmlColorProvider14rgbaFromStringERK7QStringPb": [
+      "unsigned int", "address", "text", "address"
+    ],
+    "ritual_meta_type_QQmlColorProvider": ["address"]
   }
 }

@@ -35,6 +35,7 @@
     "ritual_get_18ColoredPointVertex5color": ["address", "address"],
     "ritual_set_18ColoredPointVertex5color": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_ColoredPointVertex": ["address"]
   }
 }

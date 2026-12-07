@@ -49,6 +49,7 @@
     ],
     "ritual_own_ZNK29QAccessibleAbstractScrollArea7childAtEii": [
       "address", "address", "int", "int"
-    ]
+    ],
+    "ritual_meta_type_QAccessibleAbstractScrollArea": ["address"]
   }
 }

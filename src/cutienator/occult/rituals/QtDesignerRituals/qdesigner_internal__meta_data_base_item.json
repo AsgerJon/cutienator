@@ -103,6 +103,7 @@
     ],
     "ritual_own_ZN18qdesigner_internal16MetaDataBaseItem11setTabOrderERK5QListIP7QWidgetE": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_qdesigner_internal_MetaDataBaseItem": ["address"]
   }
 }

@@ -79,6 +79,7 @@
     ],
     "ritual_ZN18QDomElementPrivate14setAttributeNSERK7QStringS2_S2_": [
       "nothing", "address", "text", "text", "text"
-    ]
+    ],
+    "ritual_meta_type_QDomElementPrivate": ["address"]
   }
 }

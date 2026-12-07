@@ -247,6 +247,9 @@
     "ritual_method_list_QDesignerFormWindowInterface": ["address"],
     "ritual_own_ZNK28QDesignerFormWindowInterface4coreEv": [
       "address", "address"
+    ],
+    "ritual_ZN28QDesignerFormWindowInterfaceC1EP7QWidget6QFlagsIN2Qt10WindowTypeEE": [
+      "address", "address", "int"
     ]
   }
 }

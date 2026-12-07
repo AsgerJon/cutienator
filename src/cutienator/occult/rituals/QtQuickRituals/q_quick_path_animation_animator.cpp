@@ -444,3 +444,34 @@ void ritual_map_drop_QHash_QQuickItem_ptr_QQuickPathAnimationAnimator_ptr(
 }
 
 #endif  // QT_CONFIG(quick_path)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(quick_path)
+
+//  the QMetaType of QQuickPathAnimationAnimator, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQuickPathAnimationAnimator() {
+  return new QMetaType(QMetaType::fromType<QQuickPathAnimationAnimator>());
+}
+
+//  the QMetaType of QHash<QQuickItem *, QQuickPathAnimationAnimator *>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_QQuickItem_ptr_QQuickPathAnimationAnimator_ptr() {
+  return new QMetaType(QMetaType::fromType<QHash<QQuickItem *, QQuickPathAnimationAnimator *>>());
+}
+
+//  the QMetaAssociation of QHash<QQuickItem *, QQuickPathAnimationAnimator
+//      *>, as QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_QQuickItem_ptr_QQuickPathAnimationAnimator_ptr() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<QQuickItem *, QQuickPathAnimationAnimator *>>());
+}
+
+#endif  // QT_CONFIG(quick_path)

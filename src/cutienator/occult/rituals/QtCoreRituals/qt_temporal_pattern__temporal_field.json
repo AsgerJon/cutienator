@@ -55,6 +55,9 @@
     ],
     "ritual_list_drop_QtTemporalPattern__TemporalField": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QtTemporalPattern_TemporalField": ["address"],
+    "ritual_list_meta_type_QtTemporalPattern__TemporalField": ["address"],
+    "ritual_list_meta_sequence_QtTemporalPattern__TemporalField": ["address"]
   }
 }

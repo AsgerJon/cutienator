@@ -87,6 +87,9 @@ class QSSGRenderCamera(QSSGRenderNode):
   - Each name of Qt's QSSGRenderCamera that has no cute function yet,
     'setCustomProjection', holds a function that raises
     'NotImplementedError', and its docstring says why.
+  - Qt's QSSGRenderCamera has static functions beside functions of the object
+    at 'calculateViewProjectionMatrix'. Through an object, as in C++, a call
+    only a static function takes is handed to it, through the class.
   """
 
   #  The enums Qt writes inside QSSGRenderCamera, each a class in here as in
@@ -1123,6 +1126,22 @@ class QSSGRenderCamera(QSSGRenderNode):
         'atrix4x4RS0_',
         self._valueOf(globalTransform), self._addressOf(outMatrix),
     )
+
+  @overload(QMatrix4x4, QMatrix4x4, QMatrix4x4)
+  def calculateViewProjectionMatrix(
+      self,
+      *args: object,
+      **kwargs: object,
+  ) -> None:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'QSSGRenderCamera.calculateViewProjectionMatrix(...)', which calls Qt's
+    'static void QSSGRenderCamera::calculateViewProjectionMatrix(const
+    QMatrix4x4 &globalTransform, const QMatrix4x4 &projection, QMatrix4x4
+    &outMatrix)'.
+    """
+    return QSSGRenderCamera.calculateViewProjectionMatrix(*args, **kwargs)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -27,6 +27,8 @@
     "ritual_get_12QDragPrivate14default_action": ["int", "address"],
     "ritual_set_12QDragPrivate14default_action": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_take_QDragPrivate": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QDragPrivate": ["address"]
   }
 }

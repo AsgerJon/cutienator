@@ -46,6 +46,9 @@
     ],
     "ritual_set_20QAudioHelperInternal22CatmullRomInterpolator21m_inputFramesConsumed": [
       "nothing", "address", "long long"
+    ],
+    "ritual_meta_type_QAudioHelperInternal_CatmullRomInterpolator": [
+      "address"
     ]
   }
 }

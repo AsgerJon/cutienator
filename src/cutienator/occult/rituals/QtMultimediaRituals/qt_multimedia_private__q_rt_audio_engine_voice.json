@@ -16,6 +16,7 @@
     ],
     "ritual_ZNK19QtMultimediaPrivate19QRtAudioEngineVoice7voiceIdEv": [
       "unsigned long long", "address"
-    ]
+    ],
+    "ritual_meta_type_QtMultimediaPrivate_QRtAudioEngineVoice": ["address"]
   }
 }

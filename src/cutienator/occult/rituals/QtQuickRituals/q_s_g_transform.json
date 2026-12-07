@@ -33,6 +33,7 @@
     ],
     "ritual_get_QSGTransform__qsp_QMatrix4x4": ["address", "address"],
     "ritual_share_QSGTransform__qsp_QMatrix4x4": ["address", "address"],
-    "ritual_drop_QSGTransform__qsp_QMatrix4x4": ["nothing", "address"]
+    "ritual_drop_QSGTransform__qsp_QMatrix4x4": ["nothing", "address"],
+    "ritual_meta_type_QSGTransform": ["address"]
   }
 }

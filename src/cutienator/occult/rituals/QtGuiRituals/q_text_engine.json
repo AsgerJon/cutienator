@@ -224,6 +224,7 @@
     "ritual_get_11QTextEngine6buffer": ["address", "address"],
     "ritual_set_11QTextEngine6buffer": ["nothing", "address", "address"],
     "ritual_get_11QTextEngine7feCache": ["address", "address"],
-    "ritual_set_11QTextEngine7feCache": ["nothing", "address", "address"]
+    "ritual_set_11QTextEngine7feCache": ["nothing", "address", "address"],
+    "ritual_meta_type_QTextEngine": ["address"]
   }
 }

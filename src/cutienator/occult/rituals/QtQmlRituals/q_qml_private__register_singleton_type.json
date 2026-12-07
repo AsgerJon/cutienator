@@ -64,6 +64,7 @@
     ],
     "ritual_set_11QQmlPrivate21RegisterSingletonType8revision": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlPrivate_RegisterSingletonType": ["address"]
   }
 }

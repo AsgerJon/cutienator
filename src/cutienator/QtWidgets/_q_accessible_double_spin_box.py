@@ -16,13 +16,24 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
+from ..cute import WAIT
+from ..occult import Rituals
 from ..QtGui import QAccessible
 from . import QAccessibleAbstractSpinBox
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
-  from . import QDoubleSpinBox
+  from . import QDoubleSpinBox, QWidget
+else:
+  #  The cute classes this file names and is not built on. Each is brought in
+  #  by the program that uses it, and a signature naming it waits until then;
+  #  see 'WAIT'.
+  QWidget = WAIT['QWidget']
+
+#  The class of None, for a signature that takes None in the place of an
+#  object or of text.
+NoneType = type(None)
 
 
 class QAccessibleDoubleSpinBox(QAccessibleAbstractSpinBox):
@@ -38,15 +49,8 @@ class QAccessibleDoubleSpinBox(QAccessibleAbstractSpinBox):
   -----------
 
   Every function of Qt's QAccessibleDoubleSpinBox that has a ritual and that
-  Python can call so far, 2 names in all: 'text', 'doubleSpinBox'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
-
-  What has no ritual
-  ------------------
-
-  1 of the 3 functions Qt declares: 1 leans on 'non-virtual thunk to
-  QAccessibleAbstractSpinBox.
+  Python can call so far, 2 names in all: 'text', 'doubleSpinBox'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What to expect
   --------------
@@ -59,9 +63,6 @@ class QAccessibleDoubleSpinBox(QAccessibleAbstractSpinBox):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QAccessibleDoubleSpinBox.
-  - Each name of Qt's QAccessibleDoubleSpinBox that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -159,22 +160,29 @@ class QAccessibleDoubleSpinBox(QAccessibleAbstractSpinBox):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QWidget)
+  @overload(NoneType)
+  def __init__(self, widget: Optional[QWidget]) -> None:
     """
-    Qt's 'QAccessibleDoubleSpinBox::QAccessibleDoubleSpinBox(QWidget
-    *widget)': leans on 'non-virtual thunk to
-    QAccessibleAbstractSpinBox::attributes(int, int*, int*) const', which
-    Qt's source does not mark for use from outside Qt and has no code for
-    that could be taken.
+    Notes what was given, for Qt's
+    'QAccessibleDoubleSpinBox::QAccessibleDoubleSpinBox(QWidget *widget)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessibledoublespinbox.html
+
+    Parameters
+    ----------
+
+    widget : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QAccessibleDoubleSpinBox.__init__' has no cute function yet. Qt's "
-        "'QAccessibleDoubleSpinBox::QAccessibleDoubleSpinBox(QWidget "
-        "*widget)': leans on 'non-virtual thunk to "
-        "QAccessibleAbstractSpinBox::attributes(int, int*, int*) const', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
+    #  QAccessibleDoubleSpinBox::QAccessibleDoubleSpinBox(QWidget *widget)
+    self._noteCreation(QAccessibleDoubleSpinBox, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN24QAccessibleDoubleSpinBoxC1EP7QWidget',
+        self._addressOf(widget),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -50,6 +50,13 @@
     ],
     "ritual_list_drop_QQmlJSCompilePass__ObjectOrArrayDefinition": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QQmlJSCompilePass_ObjectOrArrayDefinition": ["address"],
+    "ritual_list_meta_type_QQmlJSCompilePass__ObjectOrArrayDefinition": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QQmlJSCompilePass__ObjectOrArrayDefinition": [
+      "address"
     ]
   }
 }

@@ -81,6 +81,13 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
   - Each name of Qt's QTlsPrivate::X509Certificate that has no cute function
     yet, '__init__', 'subjectAlternativeNames', holds a function that raises
     'NotImplementedError', and its docstring says why.
+  - A class of a program built on QTlsPrivate::X509Certificate writes a
+    function of '__virtual_functions__' in the shape of the cute function of
+    its name. Where Qt hands text as C has it, it is handed a 'str'; where Qt
+    hands memory, an address as a whole number, bytes as 'bytes', or memory
+    to fill as a memoryview for the call alone; a number Qt takes back
+    through its address it gives back after its result. See
+    'CuteMixin._turnHanded'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -121,9 +128,6 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
       'subjectAlternativeNames': (
           'QMultiMap<QSsl::AlternativeNameEntryType, QString> '
           'QTlsPrivate::X509Certificate::subjectAlternativeNames() const',
-      ),
-      'handle': (
-          'Qt::HANDLE QTlsPrivate::X509Certificate::handle() const',
       ),
   }
 
@@ -246,6 +250,11 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
       'toText': (
           ('_ZNK11QTlsPrivate15X509Certificate6toTextEv',
            ('address', 'text', ''),
+           ()),
+      ),
+      'handle': (
+          ('_ZNK11QTlsPrivate15X509Certificate6handleEv',
+           ('address', 'memory', ''),
            ()),
       ),
       'hash': (
@@ -748,8 +757,7 @@ class X509Certificate(CuteMixin, metaclass=MetaCute):
     -------
 
     Optional[int]
-      The address Qt gave back, a 'Qt::HANDLE', as a number; None when Qt
-      gave back no address.
+      The address to give Qt, a whole number, or None for no address.
     """
 
   @overload(int)

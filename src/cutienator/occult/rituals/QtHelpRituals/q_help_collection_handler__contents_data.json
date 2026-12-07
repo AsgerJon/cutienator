@@ -42,6 +42,11 @@
     ],
     "ritual_list_drop_QHelpCollectionHandler__ContentsData": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QHelpCollectionHandler_ContentsData": ["address"],
+    "ritual_list_meta_type_QHelpCollectionHandler__ContentsData": ["address"],
+    "ritual_list_meta_sequence_QHelpCollectionHandler__ContentsData": [
+      "address"
     ]
   }
 }

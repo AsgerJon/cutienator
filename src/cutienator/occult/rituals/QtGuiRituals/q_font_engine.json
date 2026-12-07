@@ -382,6 +382,21 @@
       "bool", "address", "address"
     ],
     "ritual_map_get_QHash_QFontEngine_ptr_int": ["int", "address", "address"],
-    "ritual_map_drop_QHash_QFontEngine_ptr_int": ["nothing", "address"]
+    "ritual_map_drop_QHash_QFontEngine_ptr_int": ["nothing", "address"],
+    "ritual_ZN11QFontEngineC1ENS_4TypeE": ["address", "int"],
+    "ritual_own_ZN11QFontEngine15addGlyphsToPathEPjP11QFixedPointiP12QPainterPath6QFlagsIN9QTextItem10RenderFlagEE": [
+      "nothing", "address", "address", "address", "int", "address", "int"
+    ],
+    "ritual_own_ZN11QFontEngine16getGlyphBearingsEjPdS0_": [
+      "nothing", "address", "unsigned int", "address", "address"
+    ],
+    "ritual_own_ZN11QFontEngine17getPointInOutlineEjijP6QFixedS1_Pj": [
+      "int", "address", "unsigned int", "int", "unsigned int", "address", "address", "address"
+    ],
+    "ritual_meta_type_QFontEngine": ["address"],
+    "ritual_list_meta_type_QFontEngine_ptr": ["address"],
+    "ritual_list_meta_sequence_QFontEngine_ptr": ["address"],
+    "ritual_map_meta_type_QHash_QFontEngine_ptr_int": ["address"],
+    "ritual_map_meta_association_QHash_QFontEngine_ptr_int": ["address"]
   }
 }

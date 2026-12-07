@@ -63,6 +63,13 @@ class QBoundingVolume(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ Qt3DRender::RayCasting::QBoundingVolume.
+  - A class of a program built on Qt3DRender::RayCasting::QBoundingVolume
+    writes a function of '__virtual_functions__' in the shape of the cute
+    function of its name. Where Qt hands text as C has it, it is handed a
+    'str'; where Qt hands memory, an address as a whole number, bytes as
+    'bytes', or memory to fill as a memoryview for the call alone; a number
+    Qt takes back through its address it gives back after its result. See
+    'CuteMixin._turnHanded'.
   """
 
   #  The enums Qt writes inside Qt3DRender::RayCasting::QBoundingVolume, each
@@ -96,18 +103,6 @@ class QBoundingVolume(CuteMixin, metaclass=MetaCute):
   __take_ritual__ = 'ritual_take_Qt3DRender_RayCasting_QBoundingVolume'
 
   #  The functions Qt calls itself that
-  #  Qt3DRender::RayCasting::QBoundingVolume is the first to declare and that
-  #  cannot be handed to Python yet, each as Qt declares it. A class of a
-  #  program that writes one of them anew is refused, since Qt would never
-  #  call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'intersects': (
-          'bool Qt3DRender::RayCasting::QBoundingVolume::intersects(const '
-          'QRay3D &, Vector3D *, Vector3D *) const',
-      ),
-  }
-
-  #  The functions Qt calls itself that
   #  Qt3DRender::RayCasting::QBoundingVolume is the first to declare. A class
   #  of a program built on it can write one anew, and Qt then calls that. For
   #  each name: the key C++ knows the function by, what it gives, and what it
@@ -117,6 +112,17 @@ class QBoundingVolume(CuteMixin, metaclass=MetaCute):
           ('_ZNK10Qt3DRender10RayCasting15QBoundingVolume2idEv',
            ('address', 'value', 'Qt3DCore:Qt3DCore.QNodeId'),
            ()),
+      ),
+      'intersects': (
+          ('_ZNK10Qt3DRender10RayCasting15QBoundingVolume10intersectsERKNS0'
+           '_6QRay3DEP9QVector3DS6_',
+           ('bool', 'number', ''),
+           (
+               ('address', 'value',
+                'Qt3DRender:Qt3DRender.RayCasting.QRay3D'),
+               ('address', 'memory', ''),
+               ('address', 'memory', ''),
+           )),
       ),
       'type': (
           ('_ZNK10Qt3DRender10RayCasting15QBoundingVolume4typeEv',
@@ -186,12 +192,12 @@ class QBoundingVolume(CuteMixin, metaclass=MetaCute):
       which stays Python's own.
 
     q : Optional[int]
-      The address of a 'Vector3D', which no cute class stands for, as a
-      number: an int, passed on as it is. None is passed on as no address.
+      The address Qt hands, a whole number, as a 'c_void_p' of ctypes holds
+      it. None where Qt hands no address.
 
     uvw : Optional[int]
-      The address of a 'Vector3D', which no cute class stands for, as a
-      number: an int, passed on as it is. None is passed on as no address.
+      The address Qt hands, a whole number, as a 'c_void_p' of ctypes holds
+      it. None where Qt hands no address.
     """
 
   @abstract

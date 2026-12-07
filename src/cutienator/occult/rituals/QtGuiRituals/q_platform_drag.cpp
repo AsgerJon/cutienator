@@ -256,3 +256,21 @@ void ritual_set_13QPlatformDrag5d_ptr(
 
 #endif  // QT_CONFIG(draganddrop)
 #endif  // QT_CONFIG(draganddrop)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(draganddrop)
+#if QT_CONFIG(draganddrop)
+
+//  the QMetaType of QPlatformDrag, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QPlatformDrag() {
+  return new QMetaType(QMetaType::fromType<QPlatformDrag>());
+}
+
+#endif  // QT_CONFIG(draganddrop)
+#endif  // QT_CONFIG(draganddrop)

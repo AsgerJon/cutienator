@@ -221,6 +221,12 @@
     ],
     "ritual_map_drop_QMultiHash_QString_QQmlJSMetaMethod": [
       "nothing", "address"
+    ],
+    "ritual_list_meta_type_QQmlJSMetaMethod__AbsoluteFunctionIndex": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QQmlJSMetaMethod__AbsoluteFunctionIndex": [
+      "address"
     ]
   }
 }

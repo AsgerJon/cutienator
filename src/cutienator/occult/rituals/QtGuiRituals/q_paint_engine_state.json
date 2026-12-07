@@ -34,6 +34,7 @@
     "ritual_get_17QPaintEngineState10dirtyFlags": ["int", "address"],
     "ritual_set_17QPaintEngineState10dirtyFlags": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QPaintEngineState": ["address"]
   }
 }

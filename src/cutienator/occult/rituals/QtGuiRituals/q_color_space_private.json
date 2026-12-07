@@ -113,6 +113,7 @@
     "ritual_ZN18QColorSpacePrivate14setToXyzMatrixEv": ["nothing", "address"],
     "ritual_ZNK18QColorSpacePrivate26transformationToColorSpaceEPKS_": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QColorSpacePrivate": ["address"]
   }
 }

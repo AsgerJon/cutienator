@@ -162,6 +162,13 @@
     ],
     "ritual_set_19QQuickGraphsSurface12SurfaceModel14selectedVertex": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QQuickGraphsSurface_SurfaceModel": ["address"],
+    "ritual_list_meta_type_QQuickGraphsSurface__SurfaceModel_ptr": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QQuickGraphsSurface__SurfaceModel_ptr": [
+      "address"
     ]
   }
 }

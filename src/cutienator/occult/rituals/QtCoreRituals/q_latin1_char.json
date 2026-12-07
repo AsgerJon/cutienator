@@ -29,6 +29,7 @@
     "ritual_ZN11QLatin1CharD1Ev": ["nothing", "address"],
     "ritual_ZN11QLatin1CharC1ERKS_": ["address", "address"],
     "ritual_get_11QLatin1Char2ch": ["char", "address"],
-    "ritual_set_11QLatin1Char2ch": ["nothing", "address", "char"]
+    "ritual_set_11QLatin1Char2ch": ["nothing", "address", "char"],
+    "ritual_meta_type_QLatin1Char": ["address"]
   }
 }

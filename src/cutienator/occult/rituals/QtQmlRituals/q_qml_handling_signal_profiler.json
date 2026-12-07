@@ -9,6 +9,7 @@
       "address", "address", "address"
     ],
     "ritual_ZN26QQmlHandlingSignalProfilerD1Ev": ["nothing", "address"],
-    "ritual_ZN26QQmlHandlingSignalProfilerC1ERKS_": ["address", "address"]
+    "ritual_ZN26QQmlHandlingSignalProfilerC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QQmlHandlingSignalProfiler": ["address"]
   }
 }

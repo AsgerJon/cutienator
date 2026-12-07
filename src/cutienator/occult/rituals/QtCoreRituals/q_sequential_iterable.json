@@ -63,6 +63,7 @@
     "ritual_ZN19QSequentialIterableC2I5QListIiEEEPT_": [
       "address", "address"
     ],
-    "ritual_ZN19QSequentialIterableD1Ev": ["nothing", "address"]
+    "ritual_ZN19QSequentialIterableD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QSequentialIterable": ["address"]
   }
 }

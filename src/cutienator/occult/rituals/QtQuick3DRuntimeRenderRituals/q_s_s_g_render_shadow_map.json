@@ -64,6 +64,7 @@
     ],
     "ritual_set_19QSSGRenderShadowMap28m_layerRenderPassDescriptors": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGRenderShadowMap": ["address"]
   }
 }

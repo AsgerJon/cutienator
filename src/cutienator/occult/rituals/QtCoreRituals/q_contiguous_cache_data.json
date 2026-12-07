@@ -24,6 +24,7 @@
     "ritual_get_20QContiguousCacheData6offset": ["long long", "address"],
     "ritual_set_20QContiguousCacheData6offset": [
       "nothing", "address", "long long"
-    ]
+    ],
+    "ritual_meta_type_QContiguousCacheData": ["address"]
   }
 }

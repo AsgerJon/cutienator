@@ -44,6 +44,7 @@ struct OwnQAbstractFormBuilder : QAbstractFormBuilder {
   using QAbstractFormBuilder::computeProperties;
   using QAbstractFormBuilder::checkProperty;
   using QAbstractFormBuilder::createProperty;
+  using QAbstractFormBuilder::layoutInfo;
 };
 
 //  A QAbstractFormBuilder that Python can take functions over in. Every QAbstractFormBuilder
@@ -86,10 +87,11 @@ typedef void * (*CuteQAbstractFormBuilderCall33)(const void *, int *);
 typedef const QList<DomProperty *> * (*CuteQAbstractFormBuilderCall34)(const void *, QObject *, int *);
 typedef bool (*CuteQAbstractFormBuilderCall35)(const void *, QObject *, const QString *, int *);
 typedef void * (*CuteQAbstractFormBuilderCall36)(const void *, QObject *, const QString *, const QVariant *, int *);
+typedef void (*CuteQAbstractFormBuilderCall37)(const void *, DomLayout *, QObject *, int *, int *, int *);
 class CuteQAbstractFormBuilder : public QAbstractFormBuilder {
 public:
   using QAbstractFormBuilder::QAbstractFormBuilder;
-  void *taken[37] = {};
+  void *taken[38] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN20QAbstractFormBuilder4loadEP9QIODeviceP7QWidget")) {
@@ -238,6 +240,10 @@ public:
     }
     if (!std::strcmp(key, "_ZN20QAbstractFormBuilder14createPropertyEP7QObjectRK7QStringRK8QVariant")) {
       taken[36] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder10layoutInfoEP9DomLayoutP7QObjectPiS4_")) {
+      taken[37] = call;
       return true;
     }
     return false;
@@ -720,6 +726,22 @@ public:
       if (cuteHandled) return static_cast<DomProperty *>(cuteGiven);
     }
     return QAbstractFormBuilder::createProperty(object, propertyName, value);
+  }
+
+  //  void QAbstractFormBuilder::layoutInfo(DomLayout *layout, QObject
+  //      *parent, int *margin, int *spacing)
+  void layoutInfo(
+      DomLayout *layout,
+      QObject *parent,
+      int *margin,
+      int *spacing) override {
+    if (taken[37]) {
+      int cuteHandled = 0;
+      CuteQAbstractFormBuilderCall37 cuteCall = reinterpret_cast<CuteQAbstractFormBuilderCall37>(taken[37]);
+      cuteCall(this, layout, parent, margin, spacing, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QAbstractFormBuilder::layoutInfo(layout, parent, margin, spacing);
   }
 };
 
@@ -1890,4 +1912,32 @@ QList<DomProperty *> *ritual_own_ZN20QAbstractFormBuilder17computePropertiesEP7Q
   return new QList<DomProperty *>(
       static_cast<OwnQAbstractFormBuilder *>(self)->OwnQAbstractFormBuilder::computeProperties(
           obj));
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  void QAbstractFormBuilder::layoutInfo(DomLayout *layout, QObject *parent,
+//      int *margin, int *spacing)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN20QAbstractFormBuilder10layoutInfoEP9DomLayoutP7QObjectPiS4_(
+    QAbstractFormBuilder *self,
+    DomLayout *layout,
+    QObject *parent,
+    int *margin,
+    int *spacing) {
+  static_cast<OwnQAbstractFormBuilder *>(self)->OwnQAbstractFormBuilder::layoutInfo(
+      layout,
+      parent,
+      margin,
+      spacing);
+}
+
+//  the QMetaType of QAbstractFormBuilder, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QAbstractFormBuilder() {
+  return new QMetaType(QMetaType::fromType<QAbstractFormBuilder>());
 }

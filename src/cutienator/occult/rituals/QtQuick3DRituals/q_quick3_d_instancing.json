@@ -110,6 +110,9 @@
     "ritual_method_list_QQuick3DInstancing": ["address"],
     "ritual_own_ZN18QQuick3DInstancing17updateSpatialNodeEP21QSSGRenderGraphObject": [
       "address", "address", "address"
+    ],
+    "ritual_ZN18QQuick3DInstancingC1EP14QQuick3DObject": [
+      "address", "address"
     ]
   }
 }

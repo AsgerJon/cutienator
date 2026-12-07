@@ -134,3 +134,36 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QOpcUaLocalizedText(QList<QOpcUaLocalizedText> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QOpcUaLocalizedText, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QOpcUaLocalizedText() {
+  return new QMetaType(QMetaType::fromType<QOpcUaLocalizedText>());
+}
+
+//  the meta-object moc wrote for QOpcUaLocalizedText, which Qt marks
+//      Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QOpcUaLocalizedText() {
+  return &QOpcUaLocalizedText::staticMetaObject;
+}
+
+//  the QMetaType of QList<QOpcUaLocalizedText>, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QOpcUaLocalizedText() {
+  return new QMetaType(QMetaType::fromType<QList<QOpcUaLocalizedText>>());
+}
+
+//  the QMetaSequence of QList<QOpcUaLocalizedText>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QOpcUaLocalizedText() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QOpcUaLocalizedText>>());
+}

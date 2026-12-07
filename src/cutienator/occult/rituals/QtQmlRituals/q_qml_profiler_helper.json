@@ -13,6 +13,7 @@
     "ritual_get_18QQmlProfilerHelper8profiler": ["address", "address"],
     "ritual_set_18QQmlProfilerHelper8profiler": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlProfilerHelper": ["address"]
   }
 }

@@ -64,6 +64,7 @@
     "ritual_get_15QToolBarPrivate6layout": ["address", "address"],
     "ritual_set_15QToolBarPrivate6layout": ["nothing", "address", "address"],
     "ritual_get_15QToolBarPrivate5state": ["address", "address"],
-    "ritual_set_15QToolBarPrivate5state": ["nothing", "address", "address"]
+    "ritual_set_15QToolBarPrivate5state": ["nothing", "address", "address"],
+    "ritual_meta_type_QToolBarPrivate": ["address"]
   }
 }

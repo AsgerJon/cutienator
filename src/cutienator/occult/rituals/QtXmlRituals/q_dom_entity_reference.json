@@ -13,6 +13,7 @@
     "ritual_ZN19QDomEntityReferenceC1EP26QDomEntityReferencePrivate": [
       "address", "address"
     ],
-    "ritual_ZN19QDomEntityReferenceD1Ev": ["nothing", "address"]
+    "ritual_ZN19QDomEntityReferenceD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QDomEntityReference": ["address"]
   }
 }

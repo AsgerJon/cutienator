@@ -26,6 +26,7 @@
     ],
     "ritual_set_3QV415ExecutionEngine18ScarceResourceData4node": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_ExecutionEngine_ScarceResourceData": ["address"]
   }
 }

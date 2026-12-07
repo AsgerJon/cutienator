@@ -290,6 +290,14 @@
     ],
     "ritual_map_drop_QHash_QQuickWindow_ptr_QBackingStore_ptr": [
       "nothing", "address"
+    ],
+    "ritual_qset_meta_type_QQuickWindow_ptr": ["address"],
+    "ritual_qset_meta_sequence_QQuickWindow_ptr": ["address"],
+    "ritual_map_meta_type_QHash_QQuickWindow_ptr_QBackingStore_ptr": [
+      "address"
+    ],
+    "ritual_map_meta_association_QHash_QQuickWindow_ptr_QBackingStore_ptr": [
+      "address"
     ]
   }
 }

@@ -25,6 +25,7 @@
     "ritual_get_29QQmlJavaScriptExpressionGuard4next": ["address", "address"],
     "ritual_set_29QQmlJavaScriptExpressionGuard4next": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlJavaScriptExpressionGuard": ["address"]
   }
 }

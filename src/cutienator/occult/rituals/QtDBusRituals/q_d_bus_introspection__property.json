@@ -28,6 +28,7 @@
     "ritual_get_18QDBusIntrospection8Property6access": ["int", "address"],
     "ritual_set_18QDBusIntrospection8Property6access": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QDBusIntrospection_Property": ["address"]
   }
 }

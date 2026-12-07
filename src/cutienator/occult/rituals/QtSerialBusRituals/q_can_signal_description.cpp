@@ -551,3 +551,43 @@ void ritual_map_drop_QHash_QString_QList_QCanSignalDescription__MultiplexValueRa
     QCanSignalDescription::MultiplexSignalValues *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QCanSignalDescription, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QCanSignalDescription() {
+  return new QMetaType(QMetaType::fromType<QCanSignalDescription>());
+}
+
+//  the QMetaType of QList<QCanSignalDescription>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QCanSignalDescription() {
+  return new QMetaType(QMetaType::fromType<QList<QCanSignalDescription>>());
+}
+
+//  the QMetaSequence of QList<QCanSignalDescription>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QCanSignalDescription() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QCanSignalDescription>>());
+}
+
+//  the QMetaType of QHash<QString, QCanSignalDescription>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_QString_QCanSignalDescription() {
+  return new QMetaType(QMetaType::fromType<QHash<QString, QCanSignalDescription>>());
+}
+
+//  the QMetaAssociation of QHash<QString, QCanSignalDescription>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_QString_QCanSignalDescription() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<QString, QCanSignalDescription>>());
+}

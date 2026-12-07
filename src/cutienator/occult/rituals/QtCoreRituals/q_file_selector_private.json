@@ -25,6 +25,10 @@
     "ritual_get_20QFileSelectorPrivate6extras": ["address", "address"],
     "ritual_set_20QFileSelectorPrivate6extras": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QFileSelectorPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QFileSelectorPrivate": ["address"]
   }
 }

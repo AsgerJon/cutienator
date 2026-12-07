@@ -18,6 +18,10 @@
     "ritual_get_25QGraphicsTransformPrivate4item": ["address", "address"],
     "ritual_set_25QGraphicsTransformPrivate4item": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QGraphicsTransformPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QGraphicsTransformPrivate": ["address"]
   }
 }

@@ -72,6 +72,7 @@
     "ritual_get_19QSGTextMaskMaterial6m_size": ["address", "address"],
     "ritual_set_19QSGTextMaskMaterial6m_size": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSGTextMaskMaterial": ["address"]
   }
 }

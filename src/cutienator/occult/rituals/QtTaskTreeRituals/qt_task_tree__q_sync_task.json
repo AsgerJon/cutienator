@@ -7,6 +7,7 @@
   "sigils": {
     "ritual_ZN10QtTaskTree9QSyncTaskD1Ev": ["nothing", "address"],
     "ritual_ZN10QtTaskTree9QSyncTaskC1ERKS0_": ["address", "address"],
-    "ritual_cute_sync_task": ["address", "address", "address", "address"]
+    "ritual_cute_sync_task": ["address", "address", "address", "address"],
+    "ritual_meta_type_QtTaskTree_QSyncTask": ["address"]
   }
 }

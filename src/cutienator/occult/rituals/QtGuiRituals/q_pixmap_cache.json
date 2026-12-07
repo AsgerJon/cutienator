@@ -24,6 +24,7 @@
     "ritual_ZN12QPixmapCache5clearEv": ["nothing"],
     "ritual_ZN12QPixmapCacheD1Ev": ["nothing", "address"],
     "ritual_ZN12QPixmapCacheC1Ev": ["address"],
-    "ritual_ZN12QPixmapCacheC1ERKS_": ["address", "address"]
+    "ritual_ZN12QPixmapCacheC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QPixmapCache": ["address"]
   }
 }

@@ -45,6 +45,7 @@
     ],
     "ritual_own_ZN25QFutureWatcherBasePrivate16postCallOutEventERK19QFutureCallOutEvent": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QFutureWatcherBasePrivate": ["address"]
   }
 }

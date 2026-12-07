@@ -54,6 +54,17 @@ else:
       'QMultiObjectRegistryRef': '_q_multi_object_registry_ref',
       'QObjectRegistryRef': '_q_object_registry_ref',
   }
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_q_object_registry',
+       'QObjectRegistry.TargetGuard'):
+          'QObjectRegistry.TargetGuard',
+      ('_q_object_registry_singleton',
+       'QObjectRegistrySingleton.ObjectGuard'):
+          'QObjectRegistrySingleton.ObjectGuard',
+  }
 
 
   def __getattr__(name: str) -> Any:

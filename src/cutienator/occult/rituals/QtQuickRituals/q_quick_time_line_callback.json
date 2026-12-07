@@ -28,6 +28,7 @@
     "ritual_get_22QQuickTimeLineCallback2d2": ["address", "address"],
     "ritual_set_22QQuickTimeLineCallback2d2": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickTimeLineCallback": ["address"]
   }
 }

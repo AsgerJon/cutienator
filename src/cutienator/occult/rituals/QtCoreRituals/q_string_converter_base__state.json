@@ -40,6 +40,7 @@
     "ritual_get_20QStringConverterBase5State7clearFn": ["address", "address"],
     "ritual_set_20QStringConverterBase5State7clearFn": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QStringConverterBase_State": ["address"]
   }
 }

@@ -29,6 +29,7 @@
     "ritual_get_9QLocaleId12territory_id": ["unsigned short", "address"],
     "ritual_set_9QLocaleId12territory_id": [
       "nothing", "address", "unsigned short"
-    ]
+    ],
+    "ritual_meta_type_QLocaleId": ["address"]
   }
 }

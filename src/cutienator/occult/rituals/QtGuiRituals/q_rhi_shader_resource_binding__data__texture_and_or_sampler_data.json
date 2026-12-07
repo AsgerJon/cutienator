@@ -19,6 +19,9 @@
     ],
     "ritual_set_25QRhiShaderResourceBinding4Data23TextureAndOrSamplerData5count": [
       "nothing", "address", "int"
+    ],
+    "ritual_meta_type_QRhiShaderResourceBinding_Data_TextureAndOrSamplerData": [
+      "address"
     ]
   }
 }

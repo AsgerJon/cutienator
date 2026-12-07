@@ -62,6 +62,7 @@
     ],
     "ritual_set_39QSSGShaderParticleMaterialKeyProperties9m_oitMSAA": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGShaderParticleMaterialKeyProperties": ["address"]
   }
 }

@@ -15,7 +15,7 @@ from unittest import mock
 
 from worktoy.work_test import BaseTest
 
-from cutienator.cute import CuteMixin, MetaCute, WAIT
+from cutienator.cute import CuteMixin, MetaCute
 from cutienator.occult import Rituals, Ugly
 #  QStringList is brought in before a test swaps the table of the
 #  specializations out, which it collects itself into as it is made.
@@ -44,10 +44,13 @@ class TestQListOfLists(BaseTest):
   What to know before adding a test
   ---------------------------------
 
-  - Each test has a fresh record of the classes 'MetaCute' made and a
-    fresh table of the specializations of 'QList'. The made-up classes
-    lie in the made-up part 'QtFake', so their lists run their rituals
-    from it.
+  - Each test has a fresh record of the waiting fields of 'MetaCute', a
+    metaclass of its own based on it, 'self.Meta', which makes its
+    made-up classes and through which a late class is waited for
+    (worktoy keeps one late name for one class of a metaclass and those
+    based on it, for the whole program), and a fresh table of the
+    specializations of 'QList'. The made-up classes lie in the made-up
+    part 'QtFake', so their lists run their rituals from it.
   - No ritual is run. 'Rituals.callFrom' runs the rituals of the lists
     on a list of Python per made-up address, in 'self.lists'; an
     element of either list is the address of its C++ object, and 'at'
@@ -62,18 +65,23 @@ class TestQListOfLists(BaseTest):
   __count__ = 0
 
   def setUp(self) -> None:
-    """A fresh record of the classes made and of the specializations, a
-    value class, its two lists, and the made-up part."""
+    """A fresh record of the waiting fields and of the specializations, a
+    metaclass of the test's own, a value class, its two lists, and the
+    made-up part."""
     super().setUp()
-    for name in ('__made_classes__', '__waiting_fields__'):
-      patcher = mock.patch.object(MetaCute, name, dict())
-      patcher.start()
-      self.addCleanup(patcher.stop)
+    patcher = mock.patch.object(MetaCute, '__waiting_fields__', dict())
+    patcher.start()
+    self.addCleanup(patcher.stop)
     patcher = mock.patch.object(QList, '__list_specializations__', dict())
     patcher.start()
     self.addCleanup(patcher.stop)
 
-    class Item(CuteMixin, metaclass=MetaCute):
+    class Meta(MetaCute):
+      """The metaclass of the classes of one test."""
+
+    self.Meta = Meta
+
+    class Item(CuteMixin, metaclass=Meta):
       __qt_class__ = 'Item'
       __delete_ritual__ = 'item_drop'
 
@@ -147,7 +155,7 @@ class TestQListOfLists(BaseTest):
       space = dict(__qt_class__=name)
       if name == 'Shared':
         space['__qt_part__'] = 'QtFake'
-      brought = MetaCute(name, (CuteMixin,), space)
+      brought = self.Meta(name, (CuteMixin,), space)
       type.__setattr__(brought, '__module__', 'cutienator.QtFake._brought')
       inner = QList.createSpecialization(
           brought, 'value', **_rituals('inner%s' % name))
@@ -252,7 +260,7 @@ class TestQListOfLists(BaseTest):
   def test_named_before_its_class_was_brought_in(self) -> None:
     """'QList[QList[WAIT[...]]]' named before the class is brought in is
     completed by bringing in the class, as the first use does."""
-    outer = QList[QList[WAIT['Later']]]
+    outer = QList[QList[self.Meta.WAIT['Later']]]
     self.assertEqual(outer.__name__, 'QList[QList[Later]]')
     self.assertIsNone(outer.__element_class__)
     made = outer([[]])
@@ -265,7 +273,7 @@ class TestQListOfLists(BaseTest):
     """A list of a class saying its part is kept under the part and the
     name, as a 'WAIT' for it names it, and so completes the list such a
     'WAIT' named."""
-    waiting = QList[WAIT['QtFake:Shared']]
+    waiting = QList[self.Meta.WAIT['QtFake:Shared']]
     made = waiting([])
     self.assertEqual(len(made), 0)
     shared = sys.modules['cutienator.QtFake'].Shared

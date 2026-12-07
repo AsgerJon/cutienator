@@ -16,6 +16,9 @@
     ],
     "ritual_ZN20QQmlJSTypePropagator21ExpectedRegisterStateD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QQmlJSTypePropagator_ExpectedRegisterState": [
+      "address"
     ]
   }
 }

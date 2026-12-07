@@ -19,6 +19,7 @@
     "ritual_get_12QCRHITexture5flags": ["int", "address"],
     "ritual_set_12QCRHITexture5flags": ["nothing", "address", "int"],
     "ritual_get_12QCRHITexture3own": ["bool", "address"],
-    "ritual_set_12QCRHITexture3own": ["nothing", "address", "bool"]
+    "ritual_set_12QCRHITexture3own": ["nothing", "address", "bool"],
+    "ritual_meta_type_QCRHITexture": ["address"]
   }
 }

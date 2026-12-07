@@ -11,6 +11,7 @@
     "ritual_get_19QStaticTextUserData3ref": ["address", "address"],
     "ritual_set_19QStaticTextUserData3ref": ["nothing", "address", "address"],
     "ritual_get_19QStaticTextUserData4type": ["int", "address"],
-    "ritual_set_19QStaticTextUserData4type": ["nothing", "address", "int"]
+    "ritual_set_19QStaticTextUserData4type": ["nothing", "address", "int"],
+    "ritual_meta_type_QStaticTextUserData": ["address"]
   }
 }

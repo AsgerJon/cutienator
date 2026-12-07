@@ -76,6 +76,9 @@
     ],
     "ritual_set_13Qt3DAnimation9Animation19FunctionRangeFinder11m_ascending": [
       "nothing", "address", "bool"
+    ],
+    "ritual_meta_type_Qt3DAnimation_Animation_FunctionRangeFinder": [
+      "address"
     ]
   }
 }

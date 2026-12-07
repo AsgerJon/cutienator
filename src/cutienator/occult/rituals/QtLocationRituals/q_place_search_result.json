@@ -30,6 +30,9 @@
     "ritual_list_add_QPlaceSearchResult": ["nothing", "address", "address"],
     "ritual_list_size_QPlaceSearchResult": ["long long", "address"],
     "ritual_list_at_QPlaceSearchResult": ["address", "address", "long long"],
-    "ritual_list_drop_QPlaceSearchResult": ["nothing", "address"]
+    "ritual_list_drop_QPlaceSearchResult": ["nothing", "address"],
+    "ritual_meta_type_QPlaceSearchResult": ["address"],
+    "ritual_list_meta_type_QPlaceSearchResult": ["address"],
+    "ritual_list_meta_sequence_QPlaceSearchResult": ["address"]
   }
 }

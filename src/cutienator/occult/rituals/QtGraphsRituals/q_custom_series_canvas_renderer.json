@@ -33,6 +33,7 @@
     ],
     "ritual_own_ZN27QCustomSeriesCanvasRenderer14canvasPrePaintEP14QCanvasPainter": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QCustomSeriesCanvasRenderer": ["address"]
   }
 }

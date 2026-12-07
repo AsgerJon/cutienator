@@ -7,6 +7,7 @@
   "sigils": {
     "ritual_ZN22QUtf8BaseTraitsNoAsciiD1Ev": ["nothing", "address"],
     "ritual_ZN22QUtf8BaseTraitsNoAsciiC1Ev": ["address"],
-    "ritual_ZN22QUtf8BaseTraitsNoAsciiC1ERKS_": ["address", "address"]
+    "ritual_ZN22QUtf8BaseTraitsNoAsciiC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QUtf8BaseTraitsNoAscii": ["address"]
   }
 }

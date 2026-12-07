@@ -22,6 +22,10 @@
     "ritual_ZN11QIsciiCodecC1Ei": ["address", "int"],
     "ritual_own_ZNK11QIsciiCodec18convertFromUnicodeEPK5QChariPN20QStringConverterBase5StateE": [
       "address", "address", "address", "int", "address"
-    ]
+    ],
+    "ritual_own_ZNK11QIsciiCodec16convertToUnicodeEPKciPN20QStringConverterBase5StateE": [
+      "text", "address", "chars", "int", "address"
+    ],
+    "ritual_meta_type_QIsciiCodec": ["address"]
   }
 }

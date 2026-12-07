@@ -29,6 +29,7 @@
     ],
     "ritual_ZN26QWebEngineScriptCollectionC1EP33QWebEngineScriptCollectionPrivate": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QWebEngineScriptCollection": ["address"]
   }
 }

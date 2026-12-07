@@ -78,6 +78,9 @@ class QSGBasicInternalImageNode(QSGInternalImageNode):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QSGBasicInternalImageNode.
+  - Qt's QSGBasicInternalImageNode has static functions beside functions of
+    the object at 'updateGeometry'. Through an object, as in C++, a call only
+    a static function takes is handed to it, through the class.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -190,6 +193,35 @@ class QSGBasicInternalImageNode(QSGInternalImageNode):
     self.uglySide.call(
         'ritual_ZN25QSGBasicInternalImageNode14updateGeometryEv',
     )
+
+  @overload(QRectF, QRectF, QRectF, QRectF, QRectF, QSGGeometry)
+  @overload(QRectF, QRectF, QRectF, QRectF, QRectF, NoneType)
+  @overload(QRectF, QRectF, QRectF, QRectF, QRectF, QSGGeometry, bool)
+  @overload(QRectF, QRectF, QRectF, QRectF, QRectF, NoneType, bool)
+  @overload(QRectF, QRectF, QRectF, QRectF, QRectF, QSGGeometry, bool, bool)
+  @overload(QRectF, QRectF, QRectF, QRectF, QRectF, NoneType, bool, bool)
+  @overload(
+      QRectF, QRectF, QRectF, QRectF, QRectF, QSGGeometry, bool, bool, bool,
+  )
+  @overload(
+      QRectF, QRectF, QRectF, QRectF, QRectF, NoneType, bool, bool, bool,
+  )
+  def updateGeometry(
+      self,
+      *args: object,
+      **kwargs: object,
+  ) -> Optional[QSGGeometry]:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'QSGBasicInternalImageNode.updateGeometry(...)', which calls Qt's 'static
+    QSGGeometry *QSGBasicInternalImageNode::updateGeometry(const QRectF
+    &targetRect, const QRectF &innerTargetRect, const QRectF &sourceRect,
+    const QRectF &innerSourceRect, const QRectF &subSourceRect, QSGGeometry
+    *geometry, bool mirrorHorizontally, bool mirrorVertically, bool
+    antialiasing)'.
+    """
+    return QSGBasicInternalImageNode.updateGeometry(*args, **kwargs)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -16,6 +16,7 @@
       "bool", "address", "address"
     ],
     "ritual_ZN25QWindowSystemEventHandlerC1Ev": ["address"],
-    "ritual_ZN25QWindowSystemEventHandlerC1ERKS_": ["address", "address"]
+    "ritual_ZN25QWindowSystemEventHandlerC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QWindowSystemEventHandler": ["address"]
   }
 }

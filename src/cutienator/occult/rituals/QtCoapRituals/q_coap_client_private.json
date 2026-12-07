@@ -26,6 +26,8 @@
     "ritual_get_18QCoapClientPrivate9interface": ["address", "address"],
     "ritual_set_18QCoapClientPrivate9interface": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QCoapClientPrivate": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QCoapClientPrivate": ["address"]
   }
 }

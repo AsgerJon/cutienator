@@ -20,6 +20,7 @@
     "ritual_drop_Qt3DCore_QAbstractFrontEndNodeManager__QList_Qt3DCore_QNode": [
       "nothing", "address"
     ],
-    "ritual_ZN8Qt3DCore28QAbstractFrontEndNodeManagerC1Ev": ["address"]
+    "ritual_ZN8Qt3DCore28QAbstractFrontEndNodeManagerC1Ev": ["address"],
+    "ritual_meta_type_Qt3DCore_QAbstractFrontEndNodeManager": ["address"]
   }
 }

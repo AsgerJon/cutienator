@@ -22,6 +22,9 @@
     "ritual_list_add_QNdefMessage": ["nothing", "address", "address"],
     "ritual_list_size_QNdefMessage": ["long long", "address"],
     "ritual_list_at_QNdefMessage": ["address", "address", "long long"],
-    "ritual_list_drop_QNdefMessage": ["nothing", "address"]
+    "ritual_list_drop_QNdefMessage": ["nothing", "address"],
+    "ritual_meta_type_QNdefMessage": ["address"],
+    "ritual_list_meta_type_QNdefMessage": ["address"],
+    "ritual_list_meta_sequence_QNdefMessage": ["address"]
   }
 }

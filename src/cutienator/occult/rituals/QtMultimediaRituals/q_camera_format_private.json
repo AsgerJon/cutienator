@@ -41,6 +41,7 @@
     "ritual_get_20QCameraFormatPrivate10colorSpace": ["int", "address"],
     "ritual_set_20QCameraFormatPrivate10colorSpace": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QCameraFormatPrivate": ["address"]
   }
 }

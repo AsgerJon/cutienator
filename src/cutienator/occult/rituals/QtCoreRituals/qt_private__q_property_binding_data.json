@@ -70,6 +70,7 @@
     "ritual_cute_pending_binding_list_at": [
       "address", "address", "long long"
     ],
-    "ritual_cute_pending_binding_list_drop": ["nothing", "address"]
+    "ritual_cute_pending_binding_list_drop": ["nothing", "address"],
+    "ritual_meta_type_QtPrivate_QPropertyBindingData": ["address"]
   }
 }

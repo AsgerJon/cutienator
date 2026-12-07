@@ -51,6 +51,13 @@
     ],
     "ritual_ZN23QQuick3DParticleEmitter13BurstEmitDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QQuick3DParticleEmitter_BurstEmitData": ["address"],
+    "ritual_list_meta_type_QQuick3DParticleEmitter__BurstEmitData": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QQuick3DParticleEmitter__BurstEmitData": [
+      "address"
     ]
   }
 }

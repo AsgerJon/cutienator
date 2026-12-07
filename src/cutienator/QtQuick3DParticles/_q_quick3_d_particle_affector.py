@@ -102,6 +102,11 @@ class QQuick3DParticleAffector(QQuick3DNode):
   - Each name of Qt's QQuick3DParticleAffector that has no cute function yet,
     'particles', holds a function that raises 'NotImplementedError', and its
     docstring says why.
+  - Qt's QQuick3DParticleAffector has static functions beside functions of
+    the object at 'appendParticle', 'particleCount', 'particle',
+    'clearParticles', 'replaceParticle', 'removeLastParticle'. Through an
+    object, as in C++, a call only a static function takes is handed to it,
+    through the class.
   """
 
   #  The enums Qt writes inside QQuick3DParticleAffector, each a class in
@@ -401,6 +406,18 @@ class QQuick3DParticleAffector(QQuick3DNode):
     )
 
   @overload(int)
+  @overload(NoneType)
+  def particleCount(self, *args: object, **kwargs: object) -> int:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'QQuick3DParticleAffector.particleCount(...)', which calls Qt's 'static
+    qsizetype QQuick3DParticleAffector::particleCount(
+    QQmlListProperty<QQuick3DParticle> *a0)'.
+    """
+    return QQuick3DParticleAffector.particleCount(*args, **kwargs)
+
+  @overload(int)
   def particle(self, index: int) -> Optional[QQuick3DParticle]:
     """
     Calls Qt's 'QQuick3DParticle
@@ -470,6 +487,23 @@ class QQuick3DParticleAffector(QQuick3DNode):
     )
     from . import QQuick3DParticle
     return QQuick3DParticle._cuteAt(address)
+
+  @overload(int, int)
+  @overload(NoneType, int)
+  def particle(
+      self,
+      *args: object,
+      **kwargs: object,
+  ) -> Optional[QQuick3DParticle]:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'QQuick3DParticleAffector.particle(...)', which calls Qt's 'static
+    QQuick3DParticle
+    *QQuick3DParticleAffector::particle(QQmlListProperty<QQuick3DParticle>
+    *a0, qsizetype a1)'.
+    """
+    return QQuick3DParticleAffector.particle(*args, **kwargs)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -728,6 +762,20 @@ class QQuick3DParticleAffector(QQuick3DNode):
         list, CuteMixin._addressOf(p),
     )
 
+  @overload(int, QQuick3DParticle)
+  @overload(int, NoneType)
+  @overload(NoneType, QQuick3DParticle)
+  @overload(NoneType, NoneType)
+  def appendParticle(self, *args: object, **kwargs: object) -> None:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'QQuick3DParticleAffector.appendParticle(...)', which calls Qt's 'static
+    void QQuick3DParticleAffector::appendParticle(
+    QQmlListProperty<QQuick3DParticle> *a0, QQuick3DParticle *a1)'.
+    """
+    return QQuick3DParticleAffector.appendParticle(*args, **kwargs)
+
   @overload()
   def clearParticles(self) -> None:
     """
@@ -768,6 +816,18 @@ class QQuick3DParticleAffector(QQuick3DNode):
         'pertyI16QQuick3DParticleE',
         list,
     )
+
+  @overload(int)
+  @overload(NoneType)
+  def clearParticles(self, *args: object, **kwargs: object) -> None:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'QQuick3DParticleAffector.clearParticles(...)', which calls Qt's 'static
+    void QQuick3DParticleAffector::clearParticles(
+    QQmlListProperty<QQuick3DParticle> *a0)'.
+    """
+    return QQuick3DParticleAffector.clearParticles(*args, **kwargs)
 
   @overload(int, QQuick3DParticle)
   @overload(int, NoneType)
@@ -844,6 +904,21 @@ class QQuick3DParticleAffector(QQuick3DNode):
         list, i, CuteMixin._addressOf(p),
     )
 
+  @overload(int, int, QQuick3DParticle)
+  @overload(int, int, NoneType)
+  @overload(NoneType, int, QQuick3DParticle)
+  @overload(NoneType, int, NoneType)
+  def replaceParticle(self, *args: object, **kwargs: object) -> None:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'QQuick3DParticleAffector.replaceParticle(...)', which calls Qt's 'static
+    void QQuick3DParticleAffector::replaceParticle(
+    QQmlListProperty<QQuick3DParticle> *a0, qsizetype a1, QQuick3DParticle
+    *a2)'.
+    """
+    return QQuick3DParticleAffector.replaceParticle(*args, **kwargs)
+
   @overload()
   def removeLastParticle(self) -> None:
     """
@@ -884,6 +959,18 @@ class QQuick3DParticleAffector(QQuick3DNode):
         'tPropertyI16QQuick3DParticleE',
         list,
     )
+
+  @overload(int)
+  @overload(NoneType)
+  def removeLastParticle(self, *args: object, **kwargs: object) -> None:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'QQuick3DParticleAffector.removeLastParticle(...)', which calls Qt's
+    'static void QQuick3DParticleAffector::removeLastParticle(
+    QQmlListProperty<QQuick3DParticle> *a0)'.
+    """
+    return QQuick3DParticleAffector.removeLastParticle(*args, **kwargs)
 
   def update(self) -> None:
     """

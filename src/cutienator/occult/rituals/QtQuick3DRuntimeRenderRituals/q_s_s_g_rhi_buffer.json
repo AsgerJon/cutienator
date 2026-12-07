@@ -23,6 +23,7 @@
     "ritual_get_13QSSGRhiBuffer13m_indexFormat": ["int", "address"],
     "ritual_set_13QSSGRhiBuffer13m_indexFormat": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QSSGRhiBuffer": ["address"]
   }
 }

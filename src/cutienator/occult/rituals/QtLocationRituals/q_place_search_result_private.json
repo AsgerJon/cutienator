@@ -36,6 +36,7 @@
     "ritual_get_25QPlaceSearchResultPrivate4icon": ["address", "address"],
     "ritual_set_25QPlaceSearchResultPrivate4icon": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QPlaceSearchResultPrivate": ["address"]
   }
 }

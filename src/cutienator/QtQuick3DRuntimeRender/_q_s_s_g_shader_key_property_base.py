@@ -84,6 +84,9 @@ class QSSGShaderKeyPropertyBase(CuteMixin, metaclass=MetaCute):
   - Each name of Qt's QSSGShaderKeyPropertyBase that has no cute function
     yet, 'getMaskTemplate', holds a function that raises
     'NotImplementedError', and its docstring says why.
+  - Qt's QSSGShaderKeyPropertyBase has static functions beside functions of
+    the object at 'internalToString'. Through an object, as in C++, a call
+    only a static function takes is handed to it, through the class.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -415,6 +418,17 @@ class QSSGShaderKeyPropertyBase(CuteMixin, metaclass=MetaCute):
         'ayRK14QByteArrayViewb',
         CuteMixin._addressOf(ioStr), CuteMixin._valueOf(name), inValue,
     )
+
+  @overload(QByteArray, QByteArrayView, bool)
+  def internalToString(self, *args: object, **kwargs: object) -> None:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'QSSGShaderKeyPropertyBase.internalToString(...)', which calls Qt's
+    'static void QSSGShaderKeyPropertyBase::internalToString(QByteArray
+    &ioStr, const QByteArrayView &name, bool inValue)'.
+    """
+    return QSSGShaderKeyPropertyBase.internalToString(*args, **kwargs)
 
   @staticmethod
   def getMaskTemplate(*__, **_) -> Never:

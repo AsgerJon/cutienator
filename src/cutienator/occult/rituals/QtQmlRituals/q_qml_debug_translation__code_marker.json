@@ -37,6 +37,7 @@
     ],
     "ritual_set_20QQmlDebugTranslation10CodeMarker6column": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QQmlDebugTranslation_CodeMarker": ["address"]
   }
 }

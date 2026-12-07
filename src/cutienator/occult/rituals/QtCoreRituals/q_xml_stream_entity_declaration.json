@@ -60,6 +60,9 @@
     ],
     "ritual_set_27QXmlStreamEntityDeclaration7m_value": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QXmlStreamEntityDeclaration": ["address"],
+    "ritual_list_meta_type_QXmlStreamEntityDeclaration": ["address"],
+    "ritual_list_meta_sequence_QXmlStreamEntityDeclaration": ["address"]
   }
 }

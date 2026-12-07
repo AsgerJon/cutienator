@@ -32,6 +32,7 @@
       "nothing", "address"
     ],
     "ritual_drop_QDomNodeList_It__QDomNodeList_It": ["nothing", "address"],
-    "ritual_ZN12QDomNodeList2ItD1Ev": ["nothing", "address"]
+    "ritual_ZN12QDomNodeList2ItD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QDomNodeList_It": ["address"]
   }
 }

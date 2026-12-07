@@ -229,6 +229,7 @@
     ],
     "ritual_own_ZN11QSvgVisitor29visitFeFilterPrimitiveNodeEndEPK21QSvgFeFilterPrimitive": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSvgVisitor": ["address"]
   }
 }

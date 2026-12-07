@@ -43,6 +43,9 @@
     ],
     "ritual_drop_QLowEnergyControllerPrivateBluezDBus_GattService__qsp_QtBluetoothPrivate_OrgBluezBattery1Interface": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QLowEnergyControllerPrivateBluezDBus_GattService": [
+      "address"
     ]
   }
 }

@@ -206,6 +206,11 @@
     ],
     "ritual_drop_QJsonObject__QtPrivate_QKeyValueRange_const_QJsonObject": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QJsonObject": ["address"],
+    "ritual_map_meta_type_QMap_QString_QJsonObject": ["address"],
+    "ritual_map_meta_association_QMap_QString_QJsonObject": ["address"],
+    "ritual_map_meta_type_QHash_int_QJsonObject": ["address"],
+    "ritual_map_meta_association_QHash_int_QJsonObject": ["address"]
   }
 }

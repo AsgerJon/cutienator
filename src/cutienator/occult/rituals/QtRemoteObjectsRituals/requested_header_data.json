@@ -20,6 +20,9 @@
     "ritual_list_add_RequestedHeaderData": ["nothing", "address", "address"],
     "ritual_list_size_RequestedHeaderData": ["long long", "address"],
     "ritual_list_at_RequestedHeaderData": ["address", "address", "long long"],
-    "ritual_list_drop_RequestedHeaderData": ["nothing", "address"]
+    "ritual_list_drop_RequestedHeaderData": ["nothing", "address"],
+    "ritual_meta_type_RequestedHeaderData": ["address"],
+    "ritual_list_meta_type_RequestedHeaderData": ["address"],
+    "ritual_list_meta_sequence_RequestedHeaderData": ["address"]
   }
 }

@@ -51,6 +51,7 @@
     ],
     "ritual_set_26QQuickPaletteColorProvider17m_resolvedPalette": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickPaletteColorProvider": ["address"]
   }
 }

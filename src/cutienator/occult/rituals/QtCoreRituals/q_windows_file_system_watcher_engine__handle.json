@@ -23,6 +23,7 @@
     ],
     "ritual_set_31QWindowsFileSystemWatcherEngine6Handle5flags": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QWindowsFileSystemWatcherEngine_Handle": ["address"]
   }
 }

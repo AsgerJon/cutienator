@@ -226,11 +226,14 @@ class QBig5Codec(QTextCodec):
     """
     #  QString QBig5Codec::convertToUnicode(const char *a0, int a1,
     #      ConverterState *a2) const
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZNK10QBig5Codec16convertToUnicodeEPKciPN20QStringConverterB'
-        'ase5StateE',
-        chars, len(chars), state,
-    )
+        'ase5StateE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK10QBig5Codec16convertToUnicodeEPKciPN20QStringConv'
+          'erterBase5StateE')
+    return self.uglySide.call(ritual, chars, len(chars), state)
 
   @overload(QChar, int, int)
   @overload(QChar, int, NoneType)

@@ -21,6 +21,7 @@
     ],
     "ritual_own_ZNK16PolarChartLayout21calculateAxisGeometryERK6QRectFRK5QListIP16ChartAxisElementEb": [
       "address", "address", "address", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_PolarChartLayout": ["address"]
   }
 }

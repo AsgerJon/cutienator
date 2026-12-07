@@ -220,3 +220,22 @@ QQuickVector3DValueType *ritual_ZN23QQuickVector3DValueTypeC1ERKS_(
     const QQuickVector3DValueType *other) {
   return new QQuickVector3DValueType(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QQuickVector3DValueType, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQuickVector3DValueType() {
+  return new QMetaType(QMetaType::fromType<QQuickVector3DValueType>());
+}
+
+//  the meta-object moc wrote for QQuickVector3DValueType, which Qt marks
+//      Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QQuickVector3DValueType() {
+  return &QQuickVector3DValueType::staticMetaObject;
+}

@@ -7,6 +7,7 @@
   "sigils": {
     "ritual_ZN22QRhiSwapChainProxyDataD1Ev": ["nothing", "address"],
     "ritual_ZN22QRhiSwapChainProxyDataC1Ev": ["address"],
-    "ritual_ZN22QRhiSwapChainProxyDataC1ERKS_": ["address", "address"]
+    "ritual_ZN22QRhiSwapChainProxyDataC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QRhiSwapChainProxyData": ["address"]
   }
 }

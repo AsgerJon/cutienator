@@ -32,6 +32,7 @@
     "ritual_get_8DomSizeF7m_width": ["double", "address"],
     "ritual_set_8DomSizeF7m_width": ["nothing", "address", "double"],
     "ritual_get_8DomSizeF8m_height": ["double", "address"],
-    "ritual_set_8DomSizeF8m_height": ["nothing", "address", "double"]
+    "ritual_set_8DomSizeF8m_height": ["nothing", "address", "double"],
+    "ritual_meta_type_DomSizeF": ["address"]
   }
 }

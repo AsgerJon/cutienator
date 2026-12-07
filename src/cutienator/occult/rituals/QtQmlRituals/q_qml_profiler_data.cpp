@@ -136,3 +136,32 @@ void ritual_set_16QQmlProfilerData10detailType(
 }
 
 #endif  // !(!QT_CONFIG(qml_debug))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if !(!QT_CONFIG(qml_debug))
+
+//  the QMetaType of QQmlProfilerData, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlProfilerData() {
+  return new QMetaType(QMetaType::fromType<QQmlProfilerData>());
+}
+
+//  the QMetaType of QList<QQmlProfilerData>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QQmlProfilerData() {
+  return new QMetaType(QMetaType::fromType<QList<QQmlProfilerData>>());
+}
+
+//  the QMetaSequence of QList<QQmlProfilerData>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QQmlProfilerData() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QQmlProfilerData>>());
+}
+
+#endif  // !(!QT_CONFIG(qml_debug))

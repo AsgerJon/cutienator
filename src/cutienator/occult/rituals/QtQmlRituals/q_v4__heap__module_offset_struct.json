@@ -15,6 +15,7 @@
     "ritual_get_3QV44Heap18ModuleOffsetStruct9evaluated": ["bool", "address"],
     "ritual_set_3QV44Heap18ModuleOffsetStruct9evaluated": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QV4_Heap_ModuleOffsetStruct": ["address"]
   }
 }

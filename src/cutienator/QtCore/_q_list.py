@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
@@ -46,8 +46,9 @@ class QList(CuteMixin, metaclass=MetaCute):
   - The class of a specialization that holds a class of Qt is completed at
     the end of the file of that class, by 'createSpecialization': there it
     learns its class and its rituals. It is made there as well, unless a
-    class body named it before, as 'QList[QUrl]' with QUrl still a
-    'WAIT'; then it was made on that line, by the name alone.
+    class body named it before, as 'QList[QUrl]' with QUrl still the
+    placeholder 'WAIT' gives; then it was made on that line, by the name
+    alone.
   - The list of text is 'QStringList', as Qt names it, in a file of its
     own. 'QList[str]' is that class.
   - A list of a class or enum Qt writes inside a class is named by it
@@ -196,13 +197,14 @@ class QList(CuteMixin, metaclass=MetaCute):
     'QTextEdit.ExtraSelection', and its part before a colon where two
     parts of Qt have a class of the name, as 'QtGraphs:QBarDataItem',
     as a 'WAIT' for it names it; the name Python has for an enum, as
-    'QLocale.Country'; the name of a 'WAIT', as it waits; for a list of
-    lists the key of the list it holds in 'QList<...>', as
-    'QList<QUrl>'; the name of any other class, as 'str'. None for what
-    is no class.
+    'QLocale.Country'; the name a placeholder of 'WAIT' stands for, as
+    it waits; for a list of lists the key of the list it holds in
+    'QList<...>', as 'QList<QUrl>'; the name of any other class, as
+    'str'. None for what is no class.
     """
-    if isinstance(element, WAIT):
-      return element.getWaitingName()
+    waited = MetaCute.findPlaceholderName(element)
+    if waited is not None:
+      return waited
     if not isinstance(element, type):
       return None
     if QList._isListSpecialization(element):
@@ -321,10 +323,11 @@ class QList(CuteMixin, metaclass=MetaCute):
     element : Any
       What the lists hold: a cute class or enum, 'str' for text, 'int'
       or 'float' for Qt's 'int' or 'qreal', or the name Qt writes any
-      other number by, as 'quint32'. Or a 'WAIT' for a class that is
-      not brought in yet: the specialization is then given by the
-      name alone, and completed later. Or the class of a specialization
-      of a list, for a list of lists, as 'QList[QList[QBarDataItem]]'.
+      other number by, as 'quint32'. Or the placeholder a 'WAIT' gives
+      for a class that is not brought in yet: the specialization is then
+      given by the name alone, and completed later. Or the class of a
+      specialization of a list, for a list of lists, as
+      'QList[QList[QBarDataItem]]'.
 
     Raises
     ------
@@ -343,7 +346,7 @@ class QList(CuteMixin, metaclass=MetaCute):
       return cls._getNumberSpecialization(cls.__number_names__[element])
     if isinstance(element, type) and element in cls.__python_numbers__:
       return cls._getNumberSpecialization(cls.__python_numbers__[element])
-    late = isinstance(element, WAIT)
+    late = MetaCute.findPlaceholderName(element) is not None
     nested = cls._isListSpecialization(element)
     if nested and element.__element_class__ is None:
       #  A list of lists of a class not brought in yet.

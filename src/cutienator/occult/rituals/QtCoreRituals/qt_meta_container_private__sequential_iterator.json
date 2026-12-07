@@ -27,6 +27,7 @@
     ],
     "ritual_ZN22QtMetaContainerPrivate18SequentialIteratorC1ERKS0_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QtMetaContainerPrivate_SequentialIterator": ["address"]
   }
 }

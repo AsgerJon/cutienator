@@ -6,6 +6,7 @@
   "sigils": {
     "ritual_ZN16QJSPrimitiveNullD1Ev": ["nothing", "address"],
     "ritual_ZN16QJSPrimitiveNullC1Ev": ["address"],
-    "ritual_ZN16QJSPrimitiveNullC1ERKS_": ["address", "address"]
+    "ritual_ZN16QJSPrimitiveNullC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QJSPrimitiveNull": ["address"]
   }
 }

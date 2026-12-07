@@ -120,6 +120,12 @@ class QSGRenderContext(QObject):
   - Qt tells when it has removed the C++ QSGRenderContext. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
+  - A class of a program built on QSGRenderContext writes a function of
+    '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   #  The enums Qt writes inside QSGRenderContext, each a class in here as in
@@ -704,18 +710,6 @@ class QSGRenderContext(QObject):
   __take_ritual__ = 'ritual_take_QSGRenderContext'
 
   #  The functions Qt calls itself that QSGRenderContext is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'beginNextFrame': (
-          'void QSGRenderContext::beginNextFrame(QSGRenderer *, const '
-          'QSGRenderTarget &, RenderPassCallback, RenderPassCallback, void '
-          '*)',
-      ),
-  }
-
-  #  The functions Qt calls itself that QSGRenderContext is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
@@ -745,6 +739,18 @@ class QSGRenderContext(QObject):
                ('double', 'number', ''),
                ('address', 'address', 'QtGui:QRhiCommandBuffer'),
                ('address', 'value', 'QtQuick:QQuickGraphicsConfiguration'),
+           )),
+      ),
+      'beginNextFrame': (
+          ('_ZN16QSGRenderContext14beginNextFrameEP11QSGRendererRK15QSGRend'
+           'erTargetPFvPvES7_S5_',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtQuick:QSGRenderer'),
+               ('address', 'value', 'QtQuick:QSGRenderTarget'),
+               ('address', 'memory', ''),
+               ('address', 'memory', ''),
+               ('address', 'memory', ''),
            )),
       ),
       'renderNextFrame': (
@@ -1354,9 +1360,15 @@ class QSGRenderContext(QObject):
     #      mainPassRecordingStart, RenderPassCallback mainPassRecordingEnd,
     #      void *callbackUserData)
     callbackUserData = self._memoryOf(callbackUserData, None, True)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN16QSGRenderContext14beginNextFrameEP11QSGRendererRK15QSGR'
-        'enderTargetPFvPvES7_S5_',
+        'enderTargetPFvPvES7_S5_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN16QSGRenderContext14beginNextFrameEP11QSGRendererRK'
+          '15QSGRenderTargetPFvPvES7_S5_')
+    self.uglySide.call(
+        ritual,
         self._addressOf(renderer), self._valueOf(renderTarget),
         mainPassRecordingStart, mainPassRecordingEnd, callbackUserData[0],
     )

@@ -29,6 +29,7 @@
     ],
     "ritual_set_22QQuickTextInputPrivate13MaskInputData8caseMode": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QQuickTextInputPrivate_MaskInputData": ["address"]
   }
 }

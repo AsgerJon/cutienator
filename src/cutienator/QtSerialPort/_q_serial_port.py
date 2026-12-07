@@ -21,11 +21,10 @@ from ..occult import Rituals
 from ..QtCore import QIODevice, QIODeviceBase, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QBindable, QMetaObject
   from . import QSerialPortInfo, QSerialPortPrivate
-  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -254,7 +253,8 @@ class QSerialPort(QIODevice):
     #  QString QSerialPort::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtSerialPort', 'ritual_ZN11QSerialPort2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -818,7 +818,8 @@ class QSerialPort(QIODevice):
     #  QSerialPort::QSerialPort(QObject *parent)
     self._noteCreation(QSerialPort, lambda: Rituals.callFrom(
         'QtSerialPort', 'ritual_ZN11QSerialPortC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(str)
   @overload(str, QObject)
@@ -842,8 +843,9 @@ class QSerialPort(QIODevice):
     """
     #  QSerialPort::QSerialPort(const QString &name, QObject *parent)
     self._noteCreation(QSerialPort, lambda: Rituals.callFrom(
-        'QtSerialPort', 'ritual_ZN11QSerialPortC1ERK7QStringP7QObject', name,
-        self._addressOf(parent, 'QObject')))
+        'QtSerialPort', 'ritual_ZN11QSerialPortC1ERK7QStringP7QObject',
+        name, self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QSerialPortInfo)
   @overload(QSerialPortInfo, QObject)
@@ -875,7 +877,8 @@ class QSerialPort(QIODevice):
     self._noteCreation(QSerialPort, lambda: Rituals.callFrom(
         'QtSerialPort',
         'ritual_ZN11QSerialPortC1ERK15QSerialPortInfoP7QObject',
-        self._valueOf(info), self._addressOf(parent, 'QObject')))
+        self._valueOf(info), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1336,9 +1339,10 @@ class QSerialPort(QIODevice):
       are.
     """
     #  qint64 QSerialPort::writeData(const char *data, qint64 maxSize)
-    return self.uglySide.call(
-        'ritual_ZN11QSerialPort9writeDataEPKcx', data, len(data),
-    )
+    ritual = 'ritual_ZN11QSerialPort9writeDataEPKcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN11QSerialPort9writeDataEPKcx'
+    return self.uglySide.call(ritual, data, len(data))
 
   def bindableDataBits(self) -> QBindable:
     """

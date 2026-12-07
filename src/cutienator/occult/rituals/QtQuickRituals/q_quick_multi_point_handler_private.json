@@ -64,6 +64,7 @@
     ],
     "ritual_set_30QQuickMultiPointHandlerPrivate9yProperty": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickMultiPointHandlerPrivate": ["address"]
   }
 }

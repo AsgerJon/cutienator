@@ -15,6 +15,7 @@
     "ritual_get_11QRhiTexture10ViewFormat4srgb": ["bool", "address"],
     "ritual_set_11QRhiTexture10ViewFormat4srgb": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QRhiTexture_ViewFormat": ["address"]
   }
 }

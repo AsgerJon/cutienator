@@ -280,6 +280,7 @@
     "ritual_drop_QV4_Object__QV4_ArrayData_Type": ["nothing", "address"],
     "ritual_listed_ZN3QV46Object8arrayPutEjPKNS_5ValueEj": [
       "bool", "address", "unsigned int", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_Object": ["address"]
   }
 }

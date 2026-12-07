@@ -58,6 +58,7 @@
       "nothing", "address", "address", "address"
     ],
     "ritual_ZN28QQuick3DObjectChangeListenerC1Ev": ["address"],
-    "ritual_ZN28QQuick3DObjectChangeListenerC1ERKS_": ["address", "address"]
+    "ritual_ZN28QQuick3DObjectChangeListenerC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QQuick3DObjectChangeListener": ["address"]
   }
 }

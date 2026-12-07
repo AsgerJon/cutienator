@@ -590,3 +590,23 @@ void ritual_qset_drop_Qt3DRender__QShaderProgram__ShaderType(
     QSet<Qt3DRender::QShaderProgram::ShaderType> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QSet<Qt3DRender::QShaderProgram::ShaderType>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_qset_meta_type_Qt3DRender__QShaderProgram__ShaderType() {
+  return new QMetaType(QMetaType::fromType<QSet<Qt3DRender::QShaderProgram::ShaderType>>());
+}
+
+//  the QMetaSequence of QSet<Qt3DRender::QShaderProgram::ShaderType>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_qset_meta_sequence_Qt3DRender__QShaderProgram__ShaderType() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QSet<Qt3DRender::QShaderProgram::ShaderType>>());
+}

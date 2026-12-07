@@ -20,6 +20,7 @@
     "ritual_take_QDesignerActionProviderExtension": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_ZN32QDesignerActionProviderExtensionC1Ev": ["address"]
+    "ritual_ZN32QDesignerActionProviderExtensionC1Ev": ["address"],
+    "ritual_meta_type_QDesignerActionProviderExtension": ["address"]
   }
 }

@@ -20,6 +20,7 @@
     ],
     "ritual_ZN21QStyleKitStylePrivate13SubElementKeyD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QStyleKitStylePrivate_SubElementKey": ["address"]
   }
 }

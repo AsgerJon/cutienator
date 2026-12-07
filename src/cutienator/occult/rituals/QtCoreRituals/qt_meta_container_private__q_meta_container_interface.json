@@ -108,6 +108,9 @@
     ],
     "ritual_set_22QtMetaContainerPrivate23QMetaContainerInterface19diffConstIteratorFn": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QtMetaContainerPrivate_QMetaContainerInterface": [
+      "address"
     ]
   }
 }

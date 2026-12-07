@@ -86,6 +86,7 @@
     ],
     "ritual_own_ZNK21QGeoAreaMonitorSource15backendPropertyERK7QString": [
       "address", "address", "text"
-    ]
+    ],
+    "ritual_ZN21QGeoAreaMonitorSourceC1EP7QObject": ["address", "address"]
   }
 }

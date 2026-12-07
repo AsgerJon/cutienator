@@ -62,6 +62,7 @@
     ],
     "ritual_set_8Qt3DCore27BoundingVolumeComputeResult8m_radius": [
       "nothing", "address", "float"
-    ]
+    ],
+    "ritual_meta_type_Qt3DCore_BoundingVolumeComputeResult": ["address"]
   }
 }

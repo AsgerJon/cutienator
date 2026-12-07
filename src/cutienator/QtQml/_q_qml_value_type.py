@@ -541,10 +541,15 @@ class QQmlValueType(QDynamicMetaObjectData):
     #  int QQmlValueType::metaCall(QObject *obj, QMetaObject::Call type, int
     #      _id, void **argv)
     argv = self._memoryOf(argv, ctypes.c_void_p, True)
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZN13QQmlValueType8metaCallEP7QObjectN11QMetaObject4CallEiPP'
-        'v',
-        self._addressOf(obj, 'QObject'), type.value, _id, argv[0],
+        'v')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN13QQmlValueType8metaCallEP7QObjectN11QMetaObject4Ca'
+          'llEiPPv')
+    return self.uglySide.call(
+        ritual, self._addressOf(obj, 'QObject'), type.value, _id, argv[0],
     )
 
 

@@ -97,6 +97,8 @@
     "ritual_ZNK22QGeoCameraCapabilities7isValidEv": ["bool", "address"],
     "ritual_ZNK22QGeoCameraCapabilities7isEqualERKS_": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QGeoCameraCapabilities": ["address"],
+    "ritual_method_list_QGeoCameraCapabilities": ["address"]
   }
 }

@@ -128,11 +128,14 @@ class QWindowsLocalCodec(QTextCodec):
     """
     #  QString QWindowsLocalCodec::convertToUnicode(const char *a0, int a1,
     #      ConverterState *a2) const
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZNK18QWindowsLocalCodec16convertToUnicodeEPKciPN20QStringCo'
-        'nverterBase5StateE',
-        chars, len(chars), state,
-    )
+        'nverterBase5StateE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK18QWindowsLocalCodec16convertToUnicodeEPKciPN20QSt'
+          'ringConverterBase5StateE')
+    return self.uglySide.call(ritual, chars, len(chars), state)
 
   @overload(QChar, int, int)
   @overload(QChar, int, NoneType)

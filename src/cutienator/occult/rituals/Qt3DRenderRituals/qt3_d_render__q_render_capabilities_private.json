@@ -167,6 +167,10 @@
     ],
     "ritual_set_10Qt3DRender26QRenderCapabilitiesPrivate28m_maxComputeSharedMemorySize": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_take_Qt3DRender_QRenderCapabilitiesPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_Qt3DRender_QRenderCapabilitiesPrivate": ["address"]
   }
 }

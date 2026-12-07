@@ -142,6 +142,8 @@
     ],
     "ritual_drop_QOpcUaMonitoringParameters__QHash_quint32_QOpcUa_UaStatusCode": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpcUaMonitoringParameters": ["address"],
+    "ritual_method_list_QOpcUaMonitoringParameters": ["address"]
   }
 }

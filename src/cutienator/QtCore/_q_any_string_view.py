@@ -9,8 +9,8 @@ QAnyStringView binding of the Qt C++
 #  2026-12-07), '_findLetterRow', 'arg', 'encodeType', 'fromArray',
 #  'fromCharInternal', 'isAsciiOnlyCharsAtCompileTime',
 #  'lengthHelperPointer', 'visit', written by hand on 2026-12-06, and
-#  '__init__', written by hand on 2026-12-07 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '__init__', '__implicit_from__', written by hand on 2026-12-07 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes

@@ -17,6 +17,7 @@
     ],
     "ritual_own_ZNK15QDockWidgetItem11minimumSizeEv": ["address", "address"],
     "ritual_own_ZNK15QDockWidgetItem11maximumSizeEv": ["address", "address"],
-    "ritual_own_ZNK15QDockWidgetItem8sizeHintEv": ["address", "address"]
+    "ritual_own_ZNK15QDockWidgetItem8sizeHintEv": ["address", "address"],
+    "ritual_meta_type_QDockWidgetItem": ["address"]
   }
 }

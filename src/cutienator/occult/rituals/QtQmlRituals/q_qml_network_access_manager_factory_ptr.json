@@ -10,6 +10,7 @@
     ],
     "ritual_ZN34QQmlNetworkAccessManagerFactoryPtr5resetEP31QQmlNetworkAccessManagerFactory": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlNetworkAccessManagerFactoryPtr": ["address"]
   }
 }

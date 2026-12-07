@@ -41,6 +41,10 @@
     ],
     "ritual_set_36QQuickColorDialogImplAttachedPrivate11alphaSlider": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QQuickColorDialogImplAttachedPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QQuickColorDialogImplAttachedPrivate": ["address"]
   }
 }

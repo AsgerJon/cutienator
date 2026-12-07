@@ -8,6 +8,7 @@
       "address", "address"
     ],
     "ritual_ZN10QtTaskTree13UntilIteratorD1Ev": ["nothing", "address"],
-    "ritual_ZN10QtTaskTree13UntilIteratorC1ERKS0_": ["address", "address"]
+    "ritual_ZN10QtTaskTree13UntilIteratorC1ERKS0_": ["address", "address"],
+    "ritual_meta_type_QtTaskTree_UntilIterator": ["address"]
   }
 }

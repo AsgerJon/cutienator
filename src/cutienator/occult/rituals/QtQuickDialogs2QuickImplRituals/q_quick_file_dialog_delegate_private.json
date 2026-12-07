@@ -69,6 +69,7 @@
     ],
     "ritual_set_31QQuickFileDialogDelegatePrivate4file": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickFileDialogDelegatePrivate": ["address"]
   }
 }

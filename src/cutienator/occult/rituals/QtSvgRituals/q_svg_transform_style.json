@@ -33,6 +33,7 @@
     ],
     "ritual_own_ZN18QSvgTransformStyle6revertEP8QPainterR15QSvgExtraStates": [
       "nothing", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSvgTransformStyle": ["address"]
   }
 }

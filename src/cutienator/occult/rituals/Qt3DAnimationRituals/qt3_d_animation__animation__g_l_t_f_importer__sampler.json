@@ -52,6 +52,15 @@
     ],
     "ritual_list_drop_Qt3DAnimation__Animation__GLTFImporter__Sampler": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_Qt3DAnimation_Animation_GLTFImporter_Sampler": [
+      "address"
+    ],
+    "ritual_list_meta_type_Qt3DAnimation__Animation__GLTFImporter__Sampler": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_Qt3DAnimation__Animation__GLTFImporter__Sampler": [
+      "address"
     ]
   }
 }

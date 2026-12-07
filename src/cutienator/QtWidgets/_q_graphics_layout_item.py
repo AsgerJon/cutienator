@@ -83,6 +83,12 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QGraphicsLayoutItem.
+  - A class of a program built on QGraphicsLayoutItem writes a function of
+    '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -109,17 +115,6 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
   __take_ritual__ = 'ritual_take_QGraphicsLayoutItem'
 
   #  The functions Qt calls itself that QGraphicsLayoutItem is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'getContentsMargins': (
-          'void QGraphicsLayoutItem::getContentsMargins(qreal *, qreal *, '
-          'qreal *, qreal *) const',
-      ),
-  }
-
-  #  The functions Qt calls itself that QGraphicsLayoutItem is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
@@ -129,6 +124,16 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
            ('nothing', 'nothing', ''),
            (
                ('address', 'value', 'QtCore:QRectF'),
+           )),
+      ),
+      'getContentsMargins': (
+          ('_ZNK19QGraphicsLayoutItem18getContentsMarginsEPdS0_S0_S0_',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'number given back', 'double'),
+               ('address', 'number given back', 'double'),
+               ('address', 'number given back', 'double'),
+               ('address', 'number given back', 'double'),
            )),
       ),
       'updateGeometry': (
@@ -1057,9 +1062,14 @@ class QGraphicsLayoutItem(CuteMixin, metaclass=MetaCute):
     top = ctypes.c_double()
     right = ctypes.c_double()
     bottom = ctypes.c_double()
+    ritual = (
+        'ritual_ZNK19QGraphicsLayoutItem18getContentsMarginsEPdS0_S0_S0_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK19QGraphicsLayoutItem18getContentsMarginsEPdS0_S0_'
+          'S0_')
     self._callAs(
-        'QGraphicsLayoutItem',
-        'ritual_ZNK19QGraphicsLayoutItem18getContentsMarginsEPdS0_S0_S0_',
+        'QGraphicsLayoutItem', ritual,
         ctypes.addressof(left), ctypes.addressof(top),
         ctypes.addressof(right), ctypes.addressof(bottom),
     )

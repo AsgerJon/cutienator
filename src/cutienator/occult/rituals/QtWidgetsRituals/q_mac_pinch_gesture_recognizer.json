@@ -28,6 +28,7 @@
     "ritual_own_ZN26QMacPinchGestureRecognizer5resetEP8QGesture": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN26QMacPinchGestureRecognizerC1ERKS_": ["address", "address"]
+    "ritual_ZN26QMacPinchGestureRecognizerC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QMacPinchGestureRecognizer": ["address"]
   }
 }

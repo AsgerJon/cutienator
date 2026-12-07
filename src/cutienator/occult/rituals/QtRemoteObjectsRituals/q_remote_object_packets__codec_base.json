@@ -91,6 +91,7 @@
     ],
     "ritual_ZN20QRemoteObjectPackets9CodecBaseC1EOS0_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QRemoteObjectPackets_CodecBase": ["address"]
   }
 }

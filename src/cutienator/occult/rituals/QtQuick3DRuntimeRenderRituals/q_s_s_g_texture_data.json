@@ -17,6 +17,7 @@
       "nothing", "address", "unsigned int"
     ],
     "ritual_get_15QSSGTextureData6format": ["address", "address"],
-    "ritual_set_15QSSGTextureData6format": ["nothing", "address", "address"]
+    "ritual_set_15QSSGTextureData6format": ["nothing", "address", "address"],
+    "ritual_meta_type_QSSGTextureData": ["address"]
   }
 }

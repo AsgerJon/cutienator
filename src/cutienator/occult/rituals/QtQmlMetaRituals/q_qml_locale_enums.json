@@ -7,6 +7,8 @@
   "sigils": {
     "ritual_ZN15QQmlLocaleEnumsD1Ev": ["nothing", "address"],
     "ritual_ZN15QQmlLocaleEnumsC1Ev": ["address"],
-    "ritual_ZN15QQmlLocaleEnumsC1ERKS_": ["address", "address"]
+    "ritual_ZN15QQmlLocaleEnumsC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QQmlLocaleEnums": ["address"],
+    "ritual_method_list_QQmlLocaleEnums": ["address"]
   }
 }

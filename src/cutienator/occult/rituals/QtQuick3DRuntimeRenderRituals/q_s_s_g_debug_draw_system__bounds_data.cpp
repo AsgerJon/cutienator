@@ -99,3 +99,30 @@ void ritual_list_drop_QSSGDebugDrawSystem__BoundsData(
     QList<QSSGDebugDrawSystem::BoundsData> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QSSGDebugDrawSystem::BoundsData, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSSGDebugDrawSystem_BoundsData() {
+  return new QMetaType(QMetaType::fromType<QSSGDebugDrawSystem::BoundsData>());
+}
+
+//  the QMetaType of QList<QSSGDebugDrawSystem::BoundsData>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QSSGDebugDrawSystem__BoundsData() {
+  return new QMetaType(QMetaType::fromType<QList<QSSGDebugDrawSystem::BoundsData>>());
+}
+
+//  the QMetaSequence of QList<QSSGDebugDrawSystem::BoundsData>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QSSGDebugDrawSystem__BoundsData() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QSSGDebugDrawSystem::BoundsData>>());
+}

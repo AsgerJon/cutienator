@@ -45,9 +45,8 @@ class QAbstractAspectJobManager(QObject):
 
   Every function of Qt's Qt3DCore::QAbstractAspectJobManager that has a
   ritual and that Python can call so far, 5 names in all: 'metaObject', 'tr',
-  'initialize', 'waitForAllJobs', 'waitForPerThreadFunction'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  'initialize', 'waitForAllJobs', 'waitForPerThreadFunction'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,9 +63,7 @@ class QAbstractAspectJobManager(QObject):
   What has no ritual
   ------------------
 
-  3 of the 11 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the Cute++ class does not fill in every function
-  it leaves open.
+  2 of the 11 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -83,8 +80,15 @@ class QAbstractAspectJobManager(QObject):
     Every call on the cute object, and every use of it as an argument, then
     raises 'RuntimeError', and nothing reaches C++.
   - Each name of Qt's Qt3DCore::QAbstractAspectJobManager that has no cute
-    function yet, '__init__', 'enqueueJobs', holds a function that raises
+    function yet, 'enqueueJobs', holds a function that raises
     'NotImplementedError', and its docstring says why.
+  - A class of a program built on Qt3DCore::QAbstractAspectJobManager writes
+    a function of '__virtual_functions__' in the shape of the cute function
+    of its name. Where Qt hands text as C has it, it is handed a 'str'; where
+    Qt hands memory, an address as a whole number, bytes as 'bytes', or
+    memory to fill as a memoryview for the call alone; a number Qt takes back
+    through its address it gives back after its result. See
+    'CuteMixin._turnHanded'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -160,11 +164,6 @@ class QAbstractAspectJobManager(QObject):
           'void Qt3DCore::QAbstractAspectJobManager::enqueueJobs(const '
           'std::vector<QAspectJobPtr> &)',
       ),
-      'waitForPerThreadFunction': (
-          'void '
-          'Qt3DCore::QAbstractAspectJobManager::waitForPerThreadFunction(Jo'
-          'bFunction, void *)',
-      ),
   }
 
   #  The functions Qt calls itself that Qt3DCore::QAbstractAspectJobManager
@@ -181,6 +180,15 @@ class QAbstractAspectJobManager(QObject):
           ('_ZN8Qt3DCore25QAbstractAspectJobManager14waitForAllJobsEv',
            ('int', 'number', ''),
            ()),
+      ),
+      'waitForPerThreadFunction': (
+          ('_ZN8Qt3DCore25QAbstractAspectJobManager24waitForPerThreadFuncti'
+           'onEPFvPvES1_',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'memory', ''),
+               ('address', 'memory', ''),
+           )),
       ),
   }
 
@@ -235,20 +243,32 @@ class QAbstractAspectJobManager(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(QObject)
+  @overload(NoneType)
+  def __init__(self, p: Optional[QObject] = None) -> None:
     """
-    Qt's
+    Notes what was given, for Qt's
     'Qt3DCore::QAbstractAspectJobManager::QAbstractAspectJobManager(QObject
-    *p)': the class is abstract, so C++ cannot make one, and the Cute++ class
-    does not fill in every function it leaves open.
+    *p)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qt3dcore-qabstractaspectjobmanager.html
+
+    Parameters
+    ----------
+
+    p : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'Qt3DCore.QAbstractAspectJobManager.__init__' has no cute function "
-        "yet. Qt's "
-        "'Qt3DCore::QAbstractAspectJobManager::QAbstractAspectJobManager(QOb"
-        "ject *p)': the class is abstract, so C++ cannot make one, and the "
-        "Cute++ class does not fill in every function it leaves open.")
+    #  Qt3DCore::QAbstractAspectJobManager::QAbstractAspectJobManager(QObject
+    #      *p)
+    self._noteCreation(QAbstractAspectJobManager, lambda: Rituals.callFrom(
+        'Qt3DCore',
+        'ritual_ZN8Qt3DCore25QAbstractAspectJobManagerC1EP7QObject',
+        self._addressOf(p, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -298,15 +318,19 @@ class QAbstractAspectJobManager(QObject):
 
   @overload(int, object)
   @overload(NoneType, object)
+  @abstract
   def waitForPerThreadFunction(
       self,
       func: Optional[int],
-      arg: object,
+      arg: Optional[int],
   ) -> None:
     """
-    Calls Qt's 'void
+    Qt's 'void
     Qt3DCore::QAbstractAspectJobManager::waitForPerThreadFunction(JobFunction
-    func, void *arg)'.
+    func, void *arg)', an abstract method: a class built on
+    QAbstractAspectJobManager writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qt3dcore-qabstractaspectjobmanager.html
@@ -315,24 +339,13 @@ class QAbstractAspectJobManager(QObject):
     ----------
 
     func : Optional[int]
-      The address of a 'void (*)(void *)', which no cute class stands for, as
-      a number: an int, passed on as it is. None is passed on as no address.
+      The address Qt hands, a whole number, as a 'c_void_p' of ctypes holds
+      it. None where Qt hands no address.
 
-    arg : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+    arg : Optional[int]
+      The address Qt hands, a whole number, as a 'c_void_p' of ctypes holds
+      it. None where Qt hands no address.
     """
-    #  void Qt3DCore::QAbstractAspectJobManager::waitForPerThreadFunction(
-    #      JobFunction func, void *arg)
-    arg = self._memoryOf(arg, None, True)
-    self.uglySide.call(
-        'ritual_ZN8Qt3DCore25QAbstractAspectJobManager24waitForPerThreadFun'
-        'ctionEPFvPvES1_',
-        func, arg[0],
-    )
 
   @staticmethod
   def enqueueJobs(*__, **_) -> Never:

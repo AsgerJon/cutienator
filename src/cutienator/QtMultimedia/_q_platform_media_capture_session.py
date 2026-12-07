@@ -108,6 +108,13 @@ class QPlatformMediaCaptureSession(QObject):
   - Each name of Qt's QPlatformMediaCaptureSession that has no cute function
     yet, 'activeVideoSources', holds a function that raises
     'NotImplementedError', and its docstring says why.
+  - A class of a program built on QPlatformMediaCaptureSession writes a
+    function of '__virtual_functions__' in the shape of the cute function of
+    its name. Where Qt hands text as C has it, it is handed a 'str'; where Qt
+    hands memory, an address as a whole number, bytes as 'bytes', or memory
+    to fill as a memoryview for the call alone; a number Qt takes back
+    through its address it gives back after its result. See
+    'CuteMixin._turnHanded'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -179,33 +186,22 @@ class QPlatformMediaCaptureSession(QObject):
   __take_ritual__ = 'ritual_take_QPlatformMediaCaptureSession'
 
   #  The functions Qt calls itself that QPlatformMediaCaptureSession is the
-  #  first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'camera': (
-          'QPlatformCamera *QPlatformMediaCaptureSession::camera()',
-      ),
-      'setCamera': (
-          'void QPlatformMediaCaptureSession::setCamera(QPlatformCamera *)',
-      ),
-      'imageCapture': (
-          'QPlatformImageCapture '
-          '*QPlatformMediaCaptureSession::imageCapture()',
-      ),
-      'setImageCapture': (
-          'void '
-          'QPlatformMediaCaptureSession::setImageCapture(QPlatformImageCapt'
-          'ure *)',
-      ),
-  }
-
-  #  The functions Qt calls itself that QPlatformMediaCaptureSession is the
   #  first to declare. A class of a program built on it can write one anew,
   #  and Qt then calls that. For each name: the key C++ knows the function
   #  by, what it gives, and what it takes.
   __virtual_functions__ = {
+      'camera': (
+          ('_ZN28QPlatformMediaCaptureSession6cameraEv',
+           ('address', 'memory', ''),
+           ()),
+      ),
+      'setCamera': (
+          ('_ZN28QPlatformMediaCaptureSession9setCameraEP15QPlatformCamera',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'memory', ''),
+           )),
+      ),
       'screenCapture': (
           ('_ZN28QPlatformMediaCaptureSession13screenCaptureEv',
            ('address', 'address', 'QtMultimedia:QPlatformSurfaceCapture'),
@@ -246,6 +242,19 @@ class QPlatformMediaCaptureSession(QObject):
            (
                ('address', 'address',
                 'QtMultimedia:QPlatformVideoFrameInput'),
+           )),
+      ),
+      'imageCapture': (
+          ('_ZN28QPlatformMediaCaptureSession12imageCaptureEv',
+           ('address', 'memory', ''),
+           ()),
+      ),
+      'setImageCapture': (
+          ('_ZN28QPlatformMediaCaptureSession15setImageCaptureEP21QPlatform'
+           'ImageCapture',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'memory', ''),
            )),
       ),
       'mediaRecorder': (
@@ -776,8 +785,7 @@ class QPlatformMediaCaptureSession(QObject):
     -------
 
     Optional[int]
-      The address Qt gave back, a 'QPlatformCamera *', as a number; None when
-      Qt gave back no address.
+      The address to give Qt, a whole number, or None for no address.
     """
 
   def screenCapture(self) -> Optional[QPlatformSurfaceCapture]:
@@ -867,8 +875,7 @@ class QPlatformMediaCaptureSession(QObject):
     -------
 
     Optional[int]
-      The address Qt gave back, a 'QPlatformImageCapture *', as a number;
-      None when Qt gave back no address.
+      The address to give Qt, a whole number, or None for no address.
     """
 
   @abstract

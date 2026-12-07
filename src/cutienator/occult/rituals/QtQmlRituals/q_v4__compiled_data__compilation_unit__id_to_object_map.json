@@ -22,6 +22,9 @@
     ],
     "ritual_ZN3QV412CompiledData15CompilationUnit13IdToObjectMapC1ERKS2_": [
       "address", "address"
+    ],
+    "ritual_meta_type_QV4_CompiledData_CompilationUnit_IdToObjectMap": [
+      "address"
     ]
   }
 }

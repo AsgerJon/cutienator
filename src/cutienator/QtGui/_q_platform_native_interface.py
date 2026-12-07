@@ -90,6 +90,12 @@ class QPlatformNativeInterface(QObject):
   - Qt tells when it has removed the C++ QPlatformNativeInterface. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
+  - A class of a program built on QPlatformNativeInterface writes a function
+    of '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -157,73 +163,110 @@ class QPlatformNativeInterface(QObject):
   __take_ritual__ = 'ritual_take_QPlatformNativeInterface'
 
   #  The functions Qt calls itself that QPlatformNativeInterface is the first
-  #  to declare and that cannot be handed to Python yet, each as Qt declares
-  #  it. A class of a program that writes one of them anew is refused, since
-  #  Qt would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'nativeResourceForIntegration': (
-          'void '
-          '*QPlatformNativeInterface::nativeResourceForIntegration(const '
-          'QByteArray &)',
-      ),
-      'nativeResourceForContext': (
-          'void *QPlatformNativeInterface::nativeResourceForContext(const '
-          'QByteArray &, QOpenGLContext *)',
-      ),
-      'nativeResourceForScreen': (
-          'void *QPlatformNativeInterface::nativeResourceForScreen(const '
-          'QByteArray &, QScreen *)',
-      ),
-      'nativeResourceForWindow': (
-          'void *QPlatformNativeInterface::nativeResourceForWindow(const '
-          'QByteArray &, QWindow *)',
-      ),
-      'nativeResourceForBackingStore': (
-          'void '
-          '*QPlatformNativeInterface::nativeResourceForBackingStore(const '
-          'QByteArray &, QBackingStore *)',
-      ),
-      'nativeResourceForCursor': (
-          'void *QPlatformNativeInterface::nativeResourceForCursor(const '
-          'QByteArray &, const QCursor &)',
-      ),
-      'nativeResourceFunctionForIntegration': (
-          'NativeResourceForIntegrationFunction '
-          'QPlatformNativeInterface::nativeResourceFunctionForIntegration(c'
-          'onst QByteArray &)',
-      ),
-      'nativeResourceFunctionForContext': (
-          'NativeResourceForContextFunction '
-          'QPlatformNativeInterface::nativeResourceFunctionForContext(const'
-          ' QByteArray &)',
-      ),
-      'nativeResourceFunctionForScreen': (
-          'NativeResourceForScreenFunction '
-          'QPlatformNativeInterface::nativeResourceFunctionForScreen(const '
-          'QByteArray &)',
-      ),
-      'nativeResourceFunctionForWindow': (
-          'NativeResourceForWindowFunction '
-          'QPlatformNativeInterface::nativeResourceFunctionForWindow(const '
-          'QByteArray &)',
-      ),
-      'nativeResourceFunctionForBackingStore': (
-          'NativeResourceForBackingStoreFunction '
-          'QPlatformNativeInterface::nativeResourceFunctionForBackingStore('
-          'const QByteArray &)',
-      ),
-      'platformFunction': (
-          'QFunctionPointer '
-          'QPlatformNativeInterface::platformFunction(const QByteArray &) '
-          'const',
-      ),
-  }
-
-  #  The functions Qt calls itself that QPlatformNativeInterface is the first
   #  to declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
   __virtual_functions__ = {
+      'nativeResourceForIntegration': (
+          ('_ZN24QPlatformNativeInterface28nativeResourceForIntegrationERK1'
+           '0QByteArray',
+           ('address', 'memory', ''),
+           (
+               ('address', 'value', 'QtCore:QByteArray'),
+           )),
+      ),
+      'nativeResourceForContext': (
+          ('_ZN24QPlatformNativeInterface24nativeResourceForContextERK10QBy'
+           'teArrayP14QOpenGLContext',
+           ('address', 'memory', ''),
+           (
+               ('address', 'value', 'QtCore:QByteArray'),
+               ('address', 'address', 'QtGui:QOpenGLContext'),
+           )),
+      ),
+      'nativeResourceForScreen': (
+          ('_ZN24QPlatformNativeInterface23nativeResourceForScreenERK10QByt'
+           'eArrayP7QScreen',
+           ('address', 'memory', ''),
+           (
+               ('address', 'value', 'QtCore:QByteArray'),
+               ('address', 'address', 'QtGui:QScreen'),
+           )),
+      ),
+      'nativeResourceForWindow': (
+          ('_ZN24QPlatformNativeInterface23nativeResourceForWindowERK10QByt'
+           'eArrayP7QWindow',
+           ('address', 'memory', ''),
+           (
+               ('address', 'value', 'QtCore:QByteArray'),
+               ('address', 'address', 'QtGui:QWindow'),
+           )),
+      ),
+      'nativeResourceForBackingStore': (
+          ('_ZN24QPlatformNativeInterface29nativeResourceForBackingStoreERK'
+           '10QByteArrayP13QBackingStore',
+           ('address', 'memory', ''),
+           (
+               ('address', 'value', 'QtCore:QByteArray'),
+               ('address', 'address', 'QtGui:QBackingStore'),
+           )),
+      ),
+      'nativeResourceForCursor': (
+          ('_ZN24QPlatformNativeInterface23nativeResourceForCursorERK10QByt'
+           'eArrayRK7QCursor',
+           ('address', 'memory', ''),
+           (
+               ('address', 'value', 'QtCore:QByteArray'),
+               ('address', 'value', 'QtGui:QCursor'),
+           )),
+      ),
+      'nativeResourceFunctionForIntegration': (
+          ('_ZN24QPlatformNativeInterface36nativeResourceFunctionForIntegra'
+           'tionERK10QByteArray',
+           ('address', 'memory', ''),
+           (
+               ('address', 'value', 'QtCore:QByteArray'),
+           )),
+      ),
+      'nativeResourceFunctionForContext': (
+          ('_ZN24QPlatformNativeInterface32nativeResourceFunctionForContext'
+           'ERK10QByteArray',
+           ('address', 'memory', ''),
+           (
+               ('address', 'value', 'QtCore:QByteArray'),
+           )),
+      ),
+      'nativeResourceFunctionForScreen': (
+          ('_ZN24QPlatformNativeInterface31nativeResourceFunctionForScreenE'
+           'RK10QByteArray',
+           ('address', 'memory', ''),
+           (
+               ('address', 'value', 'QtCore:QByteArray'),
+           )),
+      ),
+      'nativeResourceFunctionForWindow': (
+          ('_ZN24QPlatformNativeInterface31nativeResourceFunctionForWindowE'
+           'RK10QByteArray',
+           ('address', 'memory', ''),
+           (
+               ('address', 'value', 'QtCore:QByteArray'),
+           )),
+      ),
+      'nativeResourceFunctionForBackingStore': (
+          ('_ZN24QPlatformNativeInterface37nativeResourceFunctionForBacking'
+           'StoreERK10QByteArray',
+           ('address', 'memory', ''),
+           (
+               ('address', 'value', 'QtCore:QByteArray'),
+           )),
+      ),
+      'platformFunction': (
+          ('_ZNK24QPlatformNativeInterface16platformFunctionERK10QByteArray',
+           ('address', 'memory', ''),
+           (
+               ('address', 'value', 'QtCore:QByteArray'),
+           )),
+      ),
       'windowProperties': (
           ('_ZNK24QPlatformNativeInterface16windowPropertiesEP15QPlatformWi'
            'ndow',
@@ -321,11 +364,14 @@ class QPlatformNativeInterface(QObject):
     """
     #  QFunctionPointer QPlatformNativeInterface::platformFunction(const
     #      QByteArray &function) const
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZNK24QPlatformNativeInterface16platformFunctionERK10QByteAr'
-        'ray',
-        self._valueOf(function),
-    )
+        'ray')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK24QPlatformNativeInterface16platformFunctionERK10Q'
+          'ByteArray')
+    return self.uglySide.call(ritual, self._valueOf(function))
 
   @overload(QPlatformWindow)
   @overload(NoneType)
@@ -850,11 +896,14 @@ class QPlatformNativeInterface(QObject):
     #  NativeResourceForIntegrationFunction
     #      QPlatformNativeInterface::nativeResourceFunctionForIntegration(
     #      const QByteArray &resource)
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZN24QPlatformNativeInterface36nativeResourceFunctionForInte'
-        'grationERK10QByteArray',
-        self._valueOf(resource),
-    )
+        'grationERK10QByteArray')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN24QPlatformNativeInterface36nativeResourceFunctionF'
+          'orIntegrationERK10QByteArray')
+    return self.uglySide.call(ritual, self._valueOf(resource))
 
   @overload(QByteArray)
   def nativeResourceFunctionForContext(
@@ -886,11 +935,14 @@ class QPlatformNativeInterface(QObject):
     #  NativeResourceForContextFunction
     #      QPlatformNativeInterface::nativeResourceFunctionForContext(const
     #      QByteArray &resource)
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZN24QPlatformNativeInterface32nativeResourceFunctionForCont'
-        'extERK10QByteArray',
-        self._valueOf(resource),
-    )
+        'extERK10QByteArray')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN24QPlatformNativeInterface32nativeResourceFunctionF'
+          'orContextERK10QByteArray')
+    return self.uglySide.call(ritual, self._valueOf(resource))
 
   @overload(QByteArray)
   def nativeResourceFunctionForScreen(
@@ -922,11 +974,14 @@ class QPlatformNativeInterface(QObject):
     #  NativeResourceForScreenFunction
     #      QPlatformNativeInterface::nativeResourceFunctionForScreen(const
     #      QByteArray &resource)
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZN24QPlatformNativeInterface31nativeResourceFunctionForScre'
-        'enERK10QByteArray',
-        self._valueOf(resource),
-    )
+        'enERK10QByteArray')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN24QPlatformNativeInterface31nativeResourceFunctionF'
+          'orScreenERK10QByteArray')
+    return self.uglySide.call(ritual, self._valueOf(resource))
 
   @overload(QByteArray)
   def nativeResourceFunctionForWindow(
@@ -958,11 +1013,14 @@ class QPlatformNativeInterface(QObject):
     #  NativeResourceForWindowFunction
     #      QPlatformNativeInterface::nativeResourceFunctionForWindow(const
     #      QByteArray &resource)
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZN24QPlatformNativeInterface31nativeResourceFunctionForWind'
-        'owERK10QByteArray',
-        self._valueOf(resource),
-    )
+        'owERK10QByteArray')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN24QPlatformNativeInterface31nativeResourceFunctionF'
+          'orWindowERK10QByteArray')
+    return self.uglySide.call(ritual, self._valueOf(resource))
 
   @overload(QByteArray)
   def nativeResourceFunctionForBackingStore(
@@ -994,11 +1052,14 @@ class QPlatformNativeInterface(QObject):
     #  NativeResourceForBackingStoreFunction
     #      QPlatformNativeInterface::nativeResourceFunctionForBackingStore(
     #      const QByteArray &resource)
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZN24QPlatformNativeInterface37nativeResourceFunctionForBack'
-        'ingStoreERK10QByteArray',
-        self._valueOf(resource),
-    )
+        'ingStoreERK10QByteArray')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN24QPlatformNativeInterface37nativeResourceFunctionF'
+          'orBackingStoreERK10QByteArray')
+    return self.uglySide.call(ritual, self._valueOf(resource))
 
   @overload(QPlatformWindow, str)
   @overload(NoneType, str)

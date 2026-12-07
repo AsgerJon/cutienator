@@ -400,9 +400,10 @@ class QSaveFile(QFileDevice):
       are.
     """
     #  qint64 QSaveFile::writeData(const char *data, qint64 len)
-    return self.uglySide.call(
-        'ritual_ZN9QSaveFile9writeDataEPKcx', data, len(data),
-    )
+    ritual = 'ritual_ZN9QSaveFile9writeDataEPKcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN9QSaveFile9writeDataEPKcx'
+    return self.uglySide.call(ritual, data, len(data))
 
   def close(self) -> None:
     """

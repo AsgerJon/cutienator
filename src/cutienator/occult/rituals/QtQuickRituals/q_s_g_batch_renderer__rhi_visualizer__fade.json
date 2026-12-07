@@ -47,6 +47,7 @@
     ],
     "ritual_ZN16QSGBatchRenderer13RhiVisualizer4FadeD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QSGBatchRenderer_RhiVisualizer_Fade": ["address"]
   }
 }

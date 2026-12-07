@@ -142,9 +142,10 @@ class QtWidgetsActionPrivate(QActionPrivate):
     """
     #  QShortcutMap::ContextMatcher QtWidgetsActionPrivate::contextMatcher()
     #      const
-    return self.uglySide.call(
-        'ritual_ZNK22QtWidgetsActionPrivate14contextMatcherEv',
-    )
+    ritual = 'ritual_ZNK22QtWidgetsActionPrivate14contextMatcherEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK22QtWidgetsActionPrivate14contextMatcherEv'
+    return self.uglySide.call(ritual)
 
   def menu(self) -> Optional[QObject]:
     """

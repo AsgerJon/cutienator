@@ -46,6 +46,7 @@
     ],
     "ritual_set_10Qt3DRender30QBlendEquationArgumentsPrivate13m_bufferIndex": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_QBlendEquationArgumentsPrivate": ["address"]
   }
 }

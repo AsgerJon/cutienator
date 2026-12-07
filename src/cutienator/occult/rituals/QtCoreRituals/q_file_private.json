@@ -24,6 +24,7 @@
     "ritual_set_12QFilePrivate8fileName": ["nothing", "address", "text"],
     "ritual_own_ZNK12QFilePrivate18writeToDebugStreamER6QDebug": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QFilePrivate": ["address"]
   }
 }

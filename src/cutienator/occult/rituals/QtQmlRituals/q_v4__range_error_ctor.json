@@ -10,6 +10,7 @@
     "ritual_ZNK3QV414RangeErrorCtor1dEv": ["address", "address"],
     "ritual_ZN3QV414RangeErrorCtor16defaultPrototypeEPNS_15ExecutionEngineE": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_RangeErrorCtor": ["address"]
   }
 }

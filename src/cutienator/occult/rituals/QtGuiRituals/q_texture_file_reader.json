@@ -27,6 +27,7 @@
       "nothing", "address", "address"
     ],
     "ritual_get_18QTextureFileReader7checked": ["bool", "address"],
-    "ritual_set_18QTextureFileReader7checked": ["nothing", "address", "bool"]
+    "ritual_set_18QTextureFileReader7checked": ["nothing", "address", "bool"],
+    "ritual_meta_type_QTextureFileReader": ["address"]
   }
 }

@@ -47,6 +47,7 @@
     ],
     "ritual_take_QGraphicsSceneContextMenuEvent": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_meta_type_QGraphicsSceneContextMenuEvent": ["address"]
   }
 }

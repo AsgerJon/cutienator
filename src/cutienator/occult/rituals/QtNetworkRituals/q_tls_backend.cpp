@@ -38,42 +38,46 @@ typedef const QList<QSslCertificate> * (*CuteQTlsBackendCall12)(const void *, in
 typedef void * (*CuteQTlsBackendCall13)(const void *, int *);
 typedef void * (*CuteQTlsBackendCall14)(const void *, class QDtls *, int, int *);
 typedef void * (*CuteQTlsBackendCall15)(const void *, int *);
-typedef const QList<int> * (*CuteQTlsBackendCall16)(const void *, int *);
-typedef int (*CuteQTlsBackendCall17)(const void *, const QString *, int *);
-typedef int (*CuteQTlsBackendCall18)(const void *, const QString *, int *);
-typedef QString * (*CuteQTlsBackendCall19)(const void *, int, int *);
-typedef QString * (*CuteQTlsBackendCall20)(const void *, int, int *);
-typedef bool (*CuteQTlsBackendCall21)(const void *, int, int *);
-typedef int (*CuteQTlsBackendCall22)(const void *, const QByteArray *, QByteArray *, int *);
-typedef int (*CuteQTlsBackendCall23)(const void *, const QByteArray *, QByteArray *, int *);
+typedef void * (*CuteQTlsBackendCall16)(const void *, int *);
+typedef void * (*CuteQTlsBackendCall17)(const void *, int *);
+typedef void * (*CuteQTlsBackendCall18)(const void *, int *);
+typedef void * (*CuteQTlsBackendCall19)(const void *, int *);
+typedef const QList<int> * (*CuteQTlsBackendCall20)(const void *, int *);
+typedef int (*CuteQTlsBackendCall21)(const void *, const QString *, int *);
+typedef int (*CuteQTlsBackendCall22)(const void *, const QString *, int *);
+typedef QString * (*CuteQTlsBackendCall23)(const void *, int, int *);
+typedef QString * (*CuteQTlsBackendCall24)(const void *, int, int *);
+typedef bool (*CuteQTlsBackendCall25)(const void *, int, int *);
+typedef int (*CuteQTlsBackendCall26)(const void *, const QByteArray *, QByteArray *, int *);
+typedef int (*CuteQTlsBackendCall27)(const void *, const QByteArray *, QByteArray *, int *);
 #if QT_CONFIG(ssl)
-typedef void (*CuteQTlsBackendCall24)(const void *, int *);
+typedef void (*CuteQTlsBackendCall28)(const void *, int *);
 #endif  // QT_CONFIG(ssl)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQTlsBackendCall25)(const void *, QEvent *, int *);
+typedef bool (*CuteQTlsBackendCall29)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQTlsBackendCall26)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQTlsBackendCall30)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQTlsBackendCall27)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQTlsBackendCall31)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQTlsBackendCall28)(const void *, QChildEvent *, int *);
+typedef void (*CuteQTlsBackendCall32)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQTlsBackendCall29)(const void *, QEvent *, int *);
+typedef void (*CuteQTlsBackendCall33)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQTlsBackendCall30)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQTlsBackendCall34)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQTlsBackendCall31)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQTlsBackendCall35)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 class CuteQTlsBackend : public QTlsBackend {
 public:
   using QTlsBackend::QTlsBackend;
-  void *taken[32] = {};
+  void *taken[36] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK11QTlsBackend7isValidEv")) {
@@ -140,83 +144,99 @@ public:
       taken[15] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QTlsBackend17ellipticCurvesIdsEv")) {
+    if (!std::strcmp(key, "_ZNK11QTlsBackend12X509VerifierEv")) {
       taken[16] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QTlsBackend20curveIdFromShortNameERK7QString")) {
+    if (!std::strcmp(key, "_ZNK11QTlsBackend13X509PemReaderEv")) {
       taken[17] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QTlsBackend19curveIdFromLongNameERK7QString")) {
+    if (!std::strcmp(key, "_ZNK11QTlsBackend13X509DerReaderEv")) {
       taken[18] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QTlsBackend14shortNameForIdEi")) {
+    if (!std::strcmp(key, "_ZNK11QTlsBackend16X509Pkcs12ReaderEv")) {
       taken[19] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QTlsBackend13longNameForIdEi")) {
+    if (!std::strcmp(key, "_ZNK11QTlsBackend17ellipticCurvesIdsEv")) {
       taken[20] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QTlsBackend15isTlsNamedCurveEi")) {
+    if (!std::strcmp(key, "_ZNK11QTlsBackend20curveIdFromShortNameERK7QString")) {
       taken[21] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QTlsBackend19dhParametersFromDerERK10QByteArrayPS0_")) {
+    if (!std::strcmp(key, "_ZNK11QTlsBackend19curveIdFromLongNameERK7QString")) {
       taken[22] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK11QTlsBackend19dhParametersFromPemERK10QByteArrayPS0_")) {
+    if (!std::strcmp(key, "_ZNK11QTlsBackend14shortNameForIdEi")) {
       taken[23] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK11QTlsBackend13longNameForIdEi")) {
+      taken[24] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK11QTlsBackend15isTlsNamedCurveEi")) {
+      taken[25] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK11QTlsBackend19dhParametersFromDerERK10QByteArrayPS0_")) {
+      taken[26] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK11QTlsBackend19dhParametersFromPemERK10QByteArrayPS0_")) {
+      taken[27] = call;
       return true;
     }
 #if QT_CONFIG(ssl)
     if (!std::strcmp(key, "_ZN11QTlsBackend26forceAutotestSecurityLevelEv")) {
-      taken[24] = call;
+      taken[28] = call;
       return true;
     }
 #endif  // QT_CONFIG(ssl)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[25] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[26] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
-      taken[27] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
-      taken[28] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[29] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[30] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[31] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+      taken[32] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+      taken[33] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+      taken[34] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[35] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -417,11 +437,56 @@ public:
     return QTlsBackend::createDtlsCookieVerifier();
   }
 
-  //  QList<int> QTlsBackend::ellipticCurvesIds() const
-  QList<int> ellipticCurvesIds() const override {
+  //  QTlsPrivate::X509ChainVerifyPtr QTlsBackend::X509Verifier() const
+  QTlsPrivate::X509ChainVerifyPtr X509Verifier() const override {
     if (taken[16]) {
       int cuteHandled = 0;
       CuteQTlsBackendCall16 cuteCall = reinterpret_cast<CuteQTlsBackendCall16>(taken[16]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return reinterpret_cast<QTlsPrivate::X509ChainVerifyPtr>(cuteGiven);
+    }
+    return QTlsBackend::X509Verifier();
+  }
+
+  //  QTlsPrivate::X509PemReaderPtr QTlsBackend::X509PemReader() const
+  QTlsPrivate::X509PemReaderPtr X509PemReader() const override {
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteQTlsBackendCall17 cuteCall = reinterpret_cast<CuteQTlsBackendCall17>(taken[17]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return reinterpret_cast<QTlsPrivate::X509PemReaderPtr>(cuteGiven);
+    }
+    return QTlsBackend::X509PemReader();
+  }
+
+  //  QTlsPrivate::X509DerReaderPtr QTlsBackend::X509DerReader() const
+  QTlsPrivate::X509DerReaderPtr X509DerReader() const override {
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteQTlsBackendCall18 cuteCall = reinterpret_cast<CuteQTlsBackendCall18>(taken[18]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return reinterpret_cast<QTlsPrivate::X509DerReaderPtr>(cuteGiven);
+    }
+    return QTlsBackend::X509DerReader();
+  }
+
+  //  QTlsPrivate::X509Pkcs12ReaderPtr QTlsBackend::X509Pkcs12Reader()
+  //      const
+  QTlsPrivate::X509Pkcs12ReaderPtr X509Pkcs12Reader() const override {
+    if (taken[19]) {
+      int cuteHandled = 0;
+      CuteQTlsBackendCall19 cuteCall = reinterpret_cast<CuteQTlsBackendCall19>(taken[19]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return reinterpret_cast<QTlsPrivate::X509Pkcs12ReaderPtr>(cuteGiven);
+    }
+    return QTlsBackend::X509Pkcs12Reader();
+  }
+
+  //  QList<int> QTlsBackend::ellipticCurvesIds() const
+  QList<int> ellipticCurvesIds() const override {
+    if (taken[20]) {
+      int cuteHandled = 0;
+      CuteQTlsBackendCall20 cuteCall = reinterpret_cast<CuteQTlsBackendCall20>(taken[20]);
       const QList<int> * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -430,9 +495,9 @@ public:
 
   //  int QTlsBackend::curveIdFromShortName(const QString &name) const
   int curveIdFromShortName(const QString &name) const override {
-    if (taken[17]) {
+    if (taken[21]) {
       int cuteHandled = 0;
-      CuteQTlsBackendCall17 cuteCall = reinterpret_cast<CuteQTlsBackendCall17>(taken[17]);
+      CuteQTlsBackendCall21 cuteCall = reinterpret_cast<CuteQTlsBackendCall21>(taken[21]);
       int cuteGiven = cuteCall(this, &name, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -441,9 +506,9 @@ public:
 
   //  int QTlsBackend::curveIdFromLongName(const QString &name) const
   int curveIdFromLongName(const QString &name) const override {
-    if (taken[18]) {
+    if (taken[22]) {
       int cuteHandled = 0;
-      CuteQTlsBackendCall18 cuteCall = reinterpret_cast<CuteQTlsBackendCall18>(taken[18]);
+      CuteQTlsBackendCall22 cuteCall = reinterpret_cast<CuteQTlsBackendCall22>(taken[22]);
       int cuteGiven = cuteCall(this, &name, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -452,9 +517,9 @@ public:
 
   //  QString QTlsBackend::shortNameForId(int cid) const
   QString shortNameForId(int cid) const override {
-    if (taken[19]) {
+    if (taken[23]) {
       int cuteHandled = 0;
-      CuteQTlsBackendCall19 cuteCall = reinterpret_cast<CuteQTlsBackendCall19>(taken[19]);
+      CuteQTlsBackendCall23 cuteCall = reinterpret_cast<CuteQTlsBackendCall23>(taken[23]);
       QString * cuteGiven = cuteCall(this, cid, &cuteHandled);
       if (cuteHandled && cuteGiven) {
         QString cuteBack(*cuteGiven);
@@ -467,9 +532,9 @@ public:
 
   //  QString QTlsBackend::longNameForId(int cid) const
   QString longNameForId(int cid) const override {
-    if (taken[20]) {
+    if (taken[24]) {
       int cuteHandled = 0;
-      CuteQTlsBackendCall20 cuteCall = reinterpret_cast<CuteQTlsBackendCall20>(taken[20]);
+      CuteQTlsBackendCall24 cuteCall = reinterpret_cast<CuteQTlsBackendCall24>(taken[24]);
       QString * cuteGiven = cuteCall(this, cid, &cuteHandled);
       if (cuteHandled && cuteGiven) {
         QString cuteBack(*cuteGiven);
@@ -482,9 +547,9 @@ public:
 
   //  bool QTlsBackend::isTlsNamedCurve(int cid) const
   bool isTlsNamedCurve(int cid) const override {
-    if (taken[21]) {
+    if (taken[25]) {
       int cuteHandled = 0;
-      CuteQTlsBackendCall21 cuteCall = reinterpret_cast<CuteQTlsBackendCall21>(taken[21]);
+      CuteQTlsBackendCall25 cuteCall = reinterpret_cast<CuteQTlsBackendCall25>(taken[25]);
       bool cuteGiven = cuteCall(this, cid, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -496,9 +561,9 @@ public:
   int dhParametersFromDer(
       const QByteArray &derData,
       QByteArray *data) const override {
-    if (taken[22]) {
+    if (taken[26]) {
       int cuteHandled = 0;
-      CuteQTlsBackendCall22 cuteCall = reinterpret_cast<CuteQTlsBackendCall22>(taken[22]);
+      CuteQTlsBackendCall26 cuteCall = reinterpret_cast<CuteQTlsBackendCall26>(taken[26]);
       int cuteGiven = cuteCall(this, &derData, data, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -510,9 +575,9 @@ public:
   int dhParametersFromPem(
       const QByteArray &pemData,
       QByteArray *data) const override {
-    if (taken[23]) {
+    if (taken[27]) {
       int cuteHandled = 0;
-      CuteQTlsBackendCall23 cuteCall = reinterpret_cast<CuteQTlsBackendCall23>(taken[23]);
+      CuteQTlsBackendCall27 cuteCall = reinterpret_cast<CuteQTlsBackendCall27>(taken[27]);
       int cuteGiven = cuteCall(this, &pemData, data, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -522,9 +587,9 @@ public:
 #if QT_CONFIG(ssl)
   //  void QTlsBackend::forceAutotestSecurityLevel()
   void forceAutotestSecurityLevel() override {
-    if (taken[24]) {
+    if (taken[28]) {
       int cuteHandled = 0;
-      CuteQTlsBackendCall24 cuteCall = reinterpret_cast<CuteQTlsBackendCall24>(taken[24]);
+      CuteQTlsBackendCall28 cuteCall = reinterpret_cast<CuteQTlsBackendCall28>(taken[28]);
       cuteCall(this, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -535,9 +600,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[25]) {
+    if (taken[29]) {
       int cuteHandled = 0;
-      CuteQTlsBackendCall25 cuteCall = reinterpret_cast<CuteQTlsBackendCall25>(taken[25]);
+      CuteQTlsBackendCall29 cuteCall = reinterpret_cast<CuteQTlsBackendCall29>(taken[29]);
       bool cuteGiven = cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -548,9 +613,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[26]) {
+    if (taken[30]) {
       int cuteHandled = 0;
-      CuteQTlsBackendCall26 cuteCall = reinterpret_cast<CuteQTlsBackendCall26>(taken[26]);
+      CuteQTlsBackendCall30 cuteCall = reinterpret_cast<CuteQTlsBackendCall30>(taken[30]);
       bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -561,9 +626,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[27]) {
+    if (taken[31]) {
       int cuteHandled = 0;
-      CuteQTlsBackendCall27 cuteCall = reinterpret_cast<CuteQTlsBackendCall27>(taken[27]);
+      CuteQTlsBackendCall31 cuteCall = reinterpret_cast<CuteQTlsBackendCall31>(taken[31]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -574,9 +639,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[28]) {
+    if (taken[32]) {
       int cuteHandled = 0;
-      CuteQTlsBackendCall28 cuteCall = reinterpret_cast<CuteQTlsBackendCall28>(taken[28]);
+      CuteQTlsBackendCall32 cuteCall = reinterpret_cast<CuteQTlsBackendCall32>(taken[32]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -587,9 +652,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[29]) {
+    if (taken[33]) {
       int cuteHandled = 0;
-      CuteQTlsBackendCall29 cuteCall = reinterpret_cast<CuteQTlsBackendCall29>(taken[29]);
+      CuteQTlsBackendCall33 cuteCall = reinterpret_cast<CuteQTlsBackendCall33>(taken[33]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -600,9 +665,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[30]) {
+    if (taken[34]) {
       int cuteHandled = 0;
-      CuteQTlsBackendCall30 cuteCall = reinterpret_cast<CuteQTlsBackendCall30>(taken[30]);
+      CuteQTlsBackendCall34 cuteCall = reinterpret_cast<CuteQTlsBackendCall34>(taken[34]);
       cuteCall(this, &signal, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -613,9 +678,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[31]) {
+    if (taken[35]) {
       int cuteHandled = 0;
-      CuteQTlsBackendCall31 cuteCall = reinterpret_cast<CuteQTlsBackendCall31>(taken[31]);
+      CuteQTlsBackendCall35 cuteCall = reinterpret_cast<CuteQTlsBackendCall35>(taken[35]);
       cuteCall(this, &signal, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1504,4 +1569,33 @@ extern "C" Q_DECL_EXPORT
 QList<int> *ritual_own_ZNK11QTlsBackend17ellipticCurvesIdsEv(
     const QTlsBackend *self) {
   return new QList<int>(self->QTlsBackend::ellipticCurvesIds());
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QTlsPrivate::X509ChainVerifyPtr QTlsBackend::X509Verifier() const
+extern "C" Q_DECL_EXPORT
+void *ritual_own_ZNK11QTlsBackend12X509VerifierEv(const QTlsBackend *self) {
+  return reinterpret_cast<void *>(self->QTlsBackend::X509Verifier());
+}
+
+//  QTlsPrivate::X509PemReaderPtr QTlsBackend::X509PemReader() const
+extern "C" Q_DECL_EXPORT
+void *ritual_own_ZNK11QTlsBackend13X509PemReaderEv(const QTlsBackend *self) {
+  return reinterpret_cast<void *>(self->QTlsBackend::X509PemReader());
+}
+
+//  QTlsPrivate::X509DerReaderPtr QTlsBackend::X509DerReader() const
+extern "C" Q_DECL_EXPORT
+void *ritual_own_ZNK11QTlsBackend13X509DerReaderEv(const QTlsBackend *self) {
+  return reinterpret_cast<void *>(self->QTlsBackend::X509DerReader());
+}
+
+//  QTlsPrivate::X509Pkcs12ReaderPtr QTlsBackend::X509Pkcs12Reader() const
+extern "C" Q_DECL_EXPORT
+void *ritual_own_ZNK11QTlsBackend16X509Pkcs12ReaderEv(
+    const QTlsBackend *self) {
+  return reinterpret_cast<void *>(self->QTlsBackend::X509Pkcs12Reader());
 }

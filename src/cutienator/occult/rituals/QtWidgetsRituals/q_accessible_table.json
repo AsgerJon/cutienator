@@ -172,6 +172,7 @@
     ],
     "ritual_own_ZNK16QAccessibleTable13selectedItemsEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QAccessibleTable": ["address"]
   }
 }

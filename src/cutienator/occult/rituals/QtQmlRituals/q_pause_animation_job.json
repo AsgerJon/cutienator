@@ -30,6 +30,7 @@
     "ritual_get_18QPauseAnimationJob10m_duration": ["int", "address"],
     "ritual_set_18QPauseAnimationJob10m_duration": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QPauseAnimationJob": ["address"]
   }
 }

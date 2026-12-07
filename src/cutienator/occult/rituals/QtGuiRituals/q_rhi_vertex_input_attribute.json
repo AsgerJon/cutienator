@@ -64,6 +64,7 @@
     ],
     "ritual_set_24QRhiVertexInputAttribute13m_matrixSlice": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QRhiVertexInputAttribute": ["address"]
   }
 }

@@ -127,6 +127,7 @@
     "ritual_get_19QRangeModelImplBase12m_rangeModel": ["address", "address"],
     "ritual_set_19QRangeModelImplBase12m_rangeModel": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QRangeModelImplBase": ["address"]
   }
 }

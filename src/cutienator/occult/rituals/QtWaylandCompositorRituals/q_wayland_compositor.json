@@ -184,6 +184,8 @@
     "ritual_list_at_QWaylandCompositor__ShmFormat": [
       "int", "address", "long long"
     ],
-    "ritual_list_drop_QWaylandCompositor__ShmFormat": ["nothing", "address"]
+    "ritual_list_drop_QWaylandCompositor__ShmFormat": ["nothing", "address"],
+    "ritual_list_meta_type_QWaylandCompositor__ShmFormat": ["address"],
+    "ritual_list_meta_sequence_QWaylandCompositor__ShmFormat": ["address"]
   }
 }

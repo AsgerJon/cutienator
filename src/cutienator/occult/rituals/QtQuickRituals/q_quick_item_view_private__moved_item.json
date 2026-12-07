@@ -23,6 +23,7 @@
     ],
     "ritual_set_21QQuickItemViewPrivate9MovedItem7moveKey": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickItemViewPrivate_MovedItem": ["address"]
   }
 }

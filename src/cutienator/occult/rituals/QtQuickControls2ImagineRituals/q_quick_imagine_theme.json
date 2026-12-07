@@ -10,6 +10,7 @@
     ],
     "ritual_ZN18QQuickImagineThemeD1Ev": ["nothing", "address"],
     "ritual_ZN18QQuickImagineThemeC1Ev": ["address"],
-    "ritual_ZN18QQuickImagineThemeC1ERKS_": ["address", "address"]
+    "ritual_ZN18QQuickImagineThemeC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QQuickImagineTheme": ["address"]
   }
 }

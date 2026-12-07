@@ -15,6 +15,7 @@
     "ritual_get_12QOpenGLPoint1x": ["float", "address"],
     "ritual_set_12QOpenGLPoint1x": ["nothing", "address", "float"],
     "ritual_get_12QOpenGLPoint1y": ["float", "address"],
-    "ritual_set_12QOpenGLPoint1y": ["nothing", "address", "float"]
+    "ritual_set_12QOpenGLPoint1y": ["nothing", "address", "float"],
+    "ritual_meta_type_QOpenGLPoint": ["address"]
   }
 }

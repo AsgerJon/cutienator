@@ -20,7 +20,7 @@ from ..QtCore import Qt, QList, QStringList
 from . import QOpenGLContext, QPlatformPixmap
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Optional
+  from typing import Any, Never, Optional
 
   from ..QtCore import QAbstractEventDispatcher, QVariant
   from . import QIcon, QKeyEvent, QOffscreenSurface, QPaintDevice
@@ -255,6 +255,14 @@ class QPlatformIntegration(CuteMixin, metaclass=MetaCute):
            ('address', 'address', 'QtGui:QPlatformOpenGLContext'),
            (
                ('address', 'address', 'QtGui:QOpenGLContext'),
+           )),
+      ),
+      'createPlatformSharedGraphicsCache': (
+          ('_ZNK20QPlatformIntegration33createPlatformSharedGraphicsCacheEP'
+           'Kc',
+           ('address', 'address', 'QtGui:QPlatformSharedGraphicsCache'),
+           (
+               ('address', 'chars', ''),
            )),
       ),
       'createImagePaintEngine': (
@@ -673,11 +681,14 @@ class QPlatformIntegration(CuteMixin, metaclass=MetaCute):
     #  QPlatformSharedGraphicsCache
     #      *QPlatformIntegration::createPlatformSharedGraphicsCache(const
     #      char *cacheId) const
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZNK20QPlatformIntegration33createPlatformSharedGraphicsCach'
-        'eEPKc',
-        self._bytesOf(cacheId),
-    )
+        'eEPKc')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK20QPlatformIntegration33createPlatformSharedGraphi'
+          'csCacheEPKc')
+    address = self.uglySide.call(ritual, self._bytesOf(cacheId))
     from . import QPlatformSharedGraphicsCache
     return QPlatformSharedGraphicsCache._cuteAt(address)
 

@@ -129,6 +129,7 @@
     "ritual_get_22QAbstractButtonPrivate8sizeHint": ["address", "address"],
     "ritual_set_22QAbstractButtonPrivate8sizeHint": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QAbstractButtonPrivate": ["address"]
   }
 }

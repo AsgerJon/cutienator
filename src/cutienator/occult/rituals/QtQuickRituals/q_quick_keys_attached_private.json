@@ -33,6 +33,10 @@
     "ritual_get_25QQuickKeysAttachedPrivate4item": ["address", "address"],
     "ritual_set_25QQuickKeysAttachedPrivate4item": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QQuickKeysAttachedPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QQuickKeysAttachedPrivate": ["address"]
   }
 }

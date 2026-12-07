@@ -96,6 +96,8 @@
     "ritual_Zls6QDebugRK14QSurfaceFormat": ["address", "address", "address"],
     "ritual_drop_QSurfaceFormat__std_pair_int_int": ["nothing", "address"],
     "ritual_get_14QSurfaceFormat1d": ["address", "address"],
-    "ritual_set_14QSurfaceFormat1d": ["nothing", "address", "address"]
+    "ritual_set_14QSurfaceFormat1d": ["nothing", "address", "address"],
+    "ritual_meta_type_QSurfaceFormat": ["address"],
+    "ritual_method_list_QSurfaceFormat": ["address"]
   }
 }

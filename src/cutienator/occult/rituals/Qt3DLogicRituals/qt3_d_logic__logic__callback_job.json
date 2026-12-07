@@ -30,6 +30,7 @@
     ],
     "ritual_set_9Qt3DLogic5Logic11CallbackJob14m_logicManager": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DLogic_Logic_CallbackJob": ["address"]
   }
 }

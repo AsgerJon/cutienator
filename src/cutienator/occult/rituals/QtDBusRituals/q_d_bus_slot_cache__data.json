@@ -16,6 +16,7 @@
     "ritual_get_14QDBusSlotCache4Data9metaTypes": ["address", "address"],
     "ritual_set_14QDBusSlotCache4Data9metaTypes": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QDBusSlotCache_Data": ["address"]
   }
 }

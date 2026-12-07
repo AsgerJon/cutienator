@@ -108,3 +108,23 @@ QWebEngineDesktopMediaRequest *ritual_ZN29QWebEngineDesktopMediaRequestC1EPN15Qt
     QtWebEngineCore::DesktopMediaController *controller) {
   return new QWebEngineDesktopMediaRequest(controller);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QWebEngineDesktopMediaRequest, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QWebEngineDesktopMediaRequest() {
+  return new QMetaType(QMetaType::fromType<QWebEngineDesktopMediaRequest>());
+}
+
+//  the meta-object moc wrote for QWebEngineDesktopMediaRequest, which Qt
+//      marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QWebEngineDesktopMediaRequest() {
+  return &QWebEngineDesktopMediaRequest::staticMetaObject;
+}

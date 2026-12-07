@@ -127,3 +127,21 @@ void ritual_set_17QQuickDragGrabber8m_target(
 
 #endif  // QT_CONFIG(quick_draganddrop)
 #endif  // QT_CONFIG(quick_draganddrop)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(quick_draganddrop)
+#if QT_CONFIG(quick_draganddrop)
+
+//  the QMetaType of QQuickDragGrabber, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQuickDragGrabber() {
+  return new QMetaType(QMetaType::fromType<QQuickDragGrabber>());
+}
+
+#endif  // QT_CONFIG(quick_draganddrop)
+#endif  // QT_CONFIG(quick_draganddrop)

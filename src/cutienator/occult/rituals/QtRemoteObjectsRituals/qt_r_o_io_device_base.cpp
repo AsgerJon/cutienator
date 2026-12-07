@@ -750,3 +750,51 @@ void ritual_map_drop_QHash_QtROIoDeviceBase_ptr_QUrl(
     QHash<QtROIoDeviceBase *, QUrl> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QSet<QtROIoDeviceBase *>, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_qset_meta_type_QtROIoDeviceBase_ptr() {
+  return new QMetaType(QMetaType::fromType<QSet<QtROIoDeviceBase *>>());
+}
+
+//  the QMetaSequence of QSet<QtROIoDeviceBase *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_qset_meta_sequence_QtROIoDeviceBase_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QSet<QtROIoDeviceBase *>>());
+}
+
+//  the QMetaType of QList<QtROIoDeviceBase *>, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QtROIoDeviceBase_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QtROIoDeviceBase *>>());
+}
+
+//  the QMetaSequence of QList<QtROIoDeviceBase *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QtROIoDeviceBase_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QtROIoDeviceBase *>>());
+}
+
+//  the QMetaType of QHash<QtROIoDeviceBase *, QUrl>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_QtROIoDeviceBase_ptr_QUrl() {
+  return new QMetaType(QMetaType::fromType<QHash<QtROIoDeviceBase *, QUrl>>());
+}
+
+//  the QMetaAssociation of QHash<QtROIoDeviceBase *, QUrl>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_QtROIoDeviceBase_ptr_QUrl() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<QtROIoDeviceBase *, QUrl>>());
+}

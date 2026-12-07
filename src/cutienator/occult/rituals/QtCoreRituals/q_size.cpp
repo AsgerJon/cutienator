@@ -411,3 +411,54 @@ extern "C" Q_DECL_EXPORT
 void ritual_map_drop_QMap_int_QSize(QMap<int, QSize> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QSize, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSize() {
+  return new QMetaType(QMetaType::fromType<QSize>());
+}
+
+//  the QMetaType of QList<QSize>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QSize() {
+  return new QMetaType(QMetaType::fromType<QList<QSize>>());
+}
+
+//  the QMetaSequence of QList<QSize>, as QMetaSequence::fromContainer gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QSize() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QSize>>());
+}
+
+//  the QMetaType of QMap<int, QSize>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QMap_int_QSize() {
+  return new QMetaType(QMetaType::fromType<QMap<int, QSize>>());
+}
+
+//  the QMetaAssociation of QMap<int, QSize>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QMap_int_QSize() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QMap<int, QSize>>());
+}
+
+//  the QMetaType of QHash<QString, QSize>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_QString_QSize() {
+  return new QMetaType(QMetaType::fromType<QHash<QString, QSize>>());
+}
+
+//  the QMetaAssociation of QHash<QString, QSize>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_QString_QSize() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<QString, QSize>>());
+}

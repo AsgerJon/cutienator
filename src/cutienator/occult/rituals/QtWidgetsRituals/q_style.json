@@ -160,6 +160,10 @@
     "ritual_map_get_QHash_QStyle__SubControl_QRect": [
       "address", "address", "int"
     ],
-    "ritual_map_drop_QHash_QStyle__SubControl_QRect": ["nothing", "address"]
+    "ritual_map_drop_QHash_QStyle__SubControl_QRect": ["nothing", "address"],
+    "ritual_map_meta_type_QHash_QString_QStyle_ptr": ["address"],
+    "ritual_map_meta_association_QHash_QString_QStyle_ptr": ["address"],
+    "ritual_map_meta_type_QHash_QStyle__SubControl_QRect": ["address"],
+    "ritual_map_meta_association_QHash_QStyle__SubControl_QRect": ["address"]
   }
 }

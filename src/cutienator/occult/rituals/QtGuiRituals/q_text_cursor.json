@@ -153,6 +153,7 @@
     "ritual_ZNK11QTextCursor8isCopyOfERKS_": ["bool", "address", "address"],
     "ritual_ZNK11QTextCursor11blockNumberEv": ["int", "address"],
     "ritual_ZNK11QTextCursor12columnNumberEv": ["int", "address"],
-    "ritual_ZNK11QTextCursor8documentEv": ["address", "address"]
+    "ritual_ZNK11QTextCursor8documentEv": ["address", "address"],
+    "ritual_meta_type_QTextCursor": ["address"]
   }
 }

@@ -139,102 +139,105 @@ typedef const QSizeF * (*Cuteqdesigner_internal_ZoomProxyWidgetCall30)(const voi
 typedef void (*Cuteqdesigner_internal_ZoomProxyWidgetCall31)(const void *, QGraphicsSceneResizeEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*Cuteqdesigner_internal_ZoomProxyWidgetCall32)(const void *, QPainter *, const QStyleOptionGraphicsItem *, QWidget *, int *);
+typedef void (*Cuteqdesigner_internal_ZoomProxyWidgetCall32)(const void *, qreal *, qreal *, qreal *, qreal *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QRectF * (*Cuteqdesigner_internal_ZoomProxyWidgetCall33)(const void *, int *);
+typedef void (*Cuteqdesigner_internal_ZoomProxyWidgetCall33)(const void *, QPainter *, const QStyleOptionGraphicsItem *, QWidget *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QPainterPath * (*Cuteqdesigner_internal_ZoomProxyWidgetCall34)(const void *, int *);
+typedef const QRectF * (*Cuteqdesigner_internal_ZoomProxyWidgetCall34)(const void *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*Cuteqdesigner_internal_ZoomProxyWidgetCall35)(const void *, QStyleOption *, int *);
+typedef const QPainterPath * (*Cuteqdesigner_internal_ZoomProxyWidgetCall35)(const void *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*Cuteqdesigner_internal_ZoomProxyWidgetCall36)(const void *, int *);
+typedef void (*Cuteqdesigner_internal_ZoomProxyWidgetCall36)(const void *, QStyleOption *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QVariant * (*Cuteqdesigner_internal_ZoomProxyWidgetCall37)(const void *, const QString *, const QVariant *, int *);
+typedef void (*Cuteqdesigner_internal_ZoomProxyWidgetCall37)(const void *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*Cuteqdesigner_internal_ZoomProxyWidgetCall38)(const void *, QEvent *, int *);
+typedef const QVariant * (*Cuteqdesigner_internal_ZoomProxyWidgetCall38)(const void *, const QString *, const QVariant *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
 typedef bool (*Cuteqdesigner_internal_ZoomProxyWidgetCall39)(const void *, QEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef int (*Cuteqdesigner_internal_ZoomProxyWidgetCall40)(const void *, const QPointF *, int *);
+typedef bool (*Cuteqdesigner_internal_ZoomProxyWidgetCall40)(const void *, QEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*Cuteqdesigner_internal_ZoomProxyWidgetCall41)(const void *, QEvent *, int *);
+typedef int (*Cuteqdesigner_internal_ZoomProxyWidgetCall41)(const void *, const QPointF *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*Cuteqdesigner_internal_ZoomProxyWidgetCall42)(const void *, QCloseEvent *, int *);
+typedef void (*Cuteqdesigner_internal_ZoomProxyWidgetCall42)(const void *, QEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*Cuteqdesigner_internal_ZoomProxyWidgetCall43)(const void *, QGraphicsSceneMoveEvent *, int *);
+typedef void (*Cuteqdesigner_internal_ZoomProxyWidgetCall43)(const void *, QCloseEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*Cuteqdesigner_internal_ZoomProxyWidgetCall44)(const void *, int *);
+typedef void (*Cuteqdesigner_internal_ZoomProxyWidgetCall44)(const void *, QGraphicsSceneMoveEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*Cuteqdesigner_internal_ZoomProxyWidgetCall45)(const void *, QEvent *, int *);
+typedef void (*Cuteqdesigner_internal_ZoomProxyWidgetCall45)(const void *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
 typedef void (*Cuteqdesigner_internal_ZoomProxyWidgetCall46)(const void *, QEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef void (*Cuteqdesigner_internal_ZoomProxyWidgetCall47)(const void *, QEvent *, int *);
+#endif  // QT_CONFIG(graphicsview)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*Cuteqdesigner_internal_ZoomProxyWidgetCall47)(const void *, QTimerEvent *, int *);
+typedef void (*Cuteqdesigner_internal_ZoomProxyWidgetCall48)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*Cuteqdesigner_internal_ZoomProxyWidgetCall48)(const void *, QChildEvent *, int *);
+typedef void (*Cuteqdesigner_internal_ZoomProxyWidgetCall49)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*Cuteqdesigner_internal_ZoomProxyWidgetCall49)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*Cuteqdesigner_internal_ZoomProxyWidgetCall50)(const void *, const QMetaMethod *, int *);
+typedef void (*Cuteqdesigner_internal_ZoomProxyWidgetCall50)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*Cuteqdesigner_internal_ZoomProxyWidgetCall51)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*Cuteqdesigner_internal_ZoomProxyWidgetCall52)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(graphicsview)
-typedef bool (*Cuteqdesigner_internal_ZoomProxyWidgetCall52)(const void *, int *);
+typedef bool (*Cuteqdesigner_internal_ZoomProxyWidgetCall53)(const void *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*Cuteqdesigner_internal_ZoomProxyWidgetCall53)(const void *, int, int *);
+typedef void (*Cuteqdesigner_internal_ZoomProxyWidgetCall54)(const void *, int, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*Cuteqdesigner_internal_ZoomProxyWidgetCall54)(const void *, const QPointF *, int *);
+typedef bool (*Cuteqdesigner_internal_ZoomProxyWidgetCall55)(const void *, const QPointF *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*Cuteqdesigner_internal_ZoomProxyWidgetCall55)(const void *, const QGraphicsItem *, int, int *);
+typedef bool (*Cuteqdesigner_internal_ZoomProxyWidgetCall56)(const void *, const QGraphicsItem *, int, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*Cuteqdesigner_internal_ZoomProxyWidgetCall56)(const void *, const QPainterPath *, int, int *);
+typedef bool (*Cuteqdesigner_internal_ZoomProxyWidgetCall57)(const void *, const QPainterPath *, int, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*Cuteqdesigner_internal_ZoomProxyWidgetCall57)(const void *, const QGraphicsItem *, int *);
+typedef bool (*Cuteqdesigner_internal_ZoomProxyWidgetCall58)(const void *, const QGraphicsItem *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QPainterPath * (*Cuteqdesigner_internal_ZoomProxyWidgetCall58)(const void *, int *);
+typedef const QPainterPath * (*Cuteqdesigner_internal_ZoomProxyWidgetCall59)(const void *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*Cuteqdesigner_internal_ZoomProxyWidgetCall59)(const void *, QGraphicsItem *, QEvent *, int *);
+typedef bool (*Cuteqdesigner_internal_ZoomProxyWidgetCall60)(const void *, QGraphicsItem *, QEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*Cuteqdesigner_internal_ZoomProxyWidgetCall60)(const void *, int, int *);
+typedef bool (*Cuteqdesigner_internal_ZoomProxyWidgetCall61)(const void *, int, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*Cuteqdesigner_internal_ZoomProxyWidgetCall61)(const void *, int, const QVariant *, int *);
+typedef void (*Cuteqdesigner_internal_ZoomProxyWidgetCall62)(const void *, int, const QVariant *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QVariant * (*Cuteqdesigner_internal_ZoomProxyWidgetCall62)(const void *, const QVariant *, int *);
+typedef const QVariant * (*Cuteqdesigner_internal_ZoomProxyWidgetCall63)(const void *, const QVariant *, int *);
 #endif  // QT_CONFIG(graphicsview)
 class Cuteqdesigner_internal_ZoomProxyWidget : public qdesigner_internal::ZoomProxyWidget {
 public:
   using qdesigner_internal::ZoomProxyWidget::ZoomProxyWidget;
-  void *taken[63] = {};
+  void *taken[64] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(graphicsview)
@@ -446,188 +449,194 @@ public:
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN15QGraphicsWidget16paintWindowFrameEP8QPainterPK24QStyleOptionGraphicsItemP7QWidget")) {
+    if (!std::strcmp(key, "_ZNK19QGraphicsLayoutItem18getContentsMarginsEPdS0_S0_S0_")) {
       taken[32] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem12boundingRectEv")) {
+    if (!std::strcmp(key, "_ZN15QGraphicsWidget16paintWindowFrameEP8QPainterPK24QStyleOptionGraphicsItemP7QWidget")) {
       taken[33] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem5shapeEv")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem12boundingRectEv")) {
       taken[34] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK15QGraphicsWidget15initStyleOptionEP12QStyleOption")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem5shapeEv")) {
       taken[35] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN19QGraphicsLayoutItem14updateGeometryEv")) {
+    if (!std::strcmp(key, "_ZNK15QGraphicsWidget15initStyleOptionEP12QStyleOption")) {
       taken[36] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN15QGraphicsWidget14propertyChangeERK7QStringRK8QVariant")) {
+    if (!std::strcmp(key, "_ZN19QGraphicsLayoutItem14updateGeometryEv")) {
       taken[37] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem10sceneEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN15QGraphicsWidget14propertyChangeERK7QStringRK8QVariant")) {
       taken[38] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN15QGraphicsWidget16windowFrameEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem10sceneEventEP6QEvent")) {
       taken[39] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK15QGraphicsWidget20windowFrameSectionAtERK7QPointF")) {
+    if (!std::strcmp(key, "_ZN15QGraphicsWidget16windowFrameEventEP6QEvent")) {
       taken[40] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN15QGraphicsWidget11changeEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZNK15QGraphicsWidget20windowFrameSectionAtERK7QPointF")) {
       taken[41] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN15QGraphicsWidget10closeEventEP11QCloseEvent")) {
+    if (!std::strcmp(key, "_ZN15QGraphicsWidget11changeEventEP6QEvent")) {
       taken[42] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN15QGraphicsWidget9moveEventEP23QGraphicsSceneMoveEvent")) {
+    if (!std::strcmp(key, "_ZN15QGraphicsWidget10closeEventEP11QCloseEvent")) {
       taken[43] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN15QGraphicsWidget11polishEventEv")) {
+    if (!std::strcmp(key, "_ZN15QGraphicsWidget9moveEventEP23QGraphicsSceneMoveEvent")) {
       taken[44] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN15QGraphicsWidget17grabKeyboardEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN15QGraphicsWidget11polishEventEv")) {
       taken[45] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN15QGraphicsWidget19ungrabKeyboardEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN15QGraphicsWidget17grabKeyboardEventEP6QEvent")) {
       taken[46] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZN15QGraphicsWidget19ungrabKeyboardEventEP6QEvent")) {
+      taken[47] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
-      taken[47] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[48] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[49] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[50] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[51] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[52] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if QT_CONFIG(graphicsview)
     if (!std::strcmp(key, "_ZNK19QGraphicsLayoutItem7isEmptyEv")) {
-      taken[52] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(graphicsview)
-#if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem7advanceEi")) {
       taken[53] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem8containsERK7QPointF")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem7advanceEi")) {
       taken[54] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem16collidesWithItemEPKS_N2Qt17ItemSelectionModeE")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem8containsERK7QPointF")) {
       taken[55] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem16collidesWithPathERK12QPainterPathN2Qt17ItemSelectionModeE")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem16collidesWithItemEPKS_N2Qt17ItemSelectionModeE")) {
       taken[56] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem12isObscuredByEPKS_")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem16collidesWithPathERK12QPainterPathN2Qt17ItemSelectionModeE")) {
       taken[57] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem10opaqueAreaEv")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem12isObscuredByEPKS_")) {
       taken[58] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem16sceneEventFilterEPS_P6QEvent")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem10opaqueAreaEv")) {
       taken[59] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem17supportsExtensionENS_9ExtensionE")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem16sceneEventFilterEPS_P6QEvent")) {
       taken[60] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem12setExtensionENS_9ExtensionERK8QVariant")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem17supportsExtensionENS_9ExtensionE")) {
       taken[61] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem9extensionERK8QVariant")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem12setExtensionENS_9ExtensionERK8QVariant")) {
       taken[62] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem9extensionERK8QVariant")) {
+      taken[63] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
@@ -642,10 +651,10 @@ public:
       QGraphicsItem::GraphicsItemChange change,
       const QVariant &value) override {
     if (taken[0]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall0 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall0>(taken[0]);
-      const QVariant * given = call(this, static_cast<int>(change), &value, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall0 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall0>(taken[0]);
+      const QVariant * cuteGiven = cuteCall(this, static_cast<int>(change), &value, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return qdesigner_internal::ZoomProxyWidget::itemChange(change, value);
   }
@@ -655,10 +664,10 @@ public:
   //  void QGraphicsProxyWidget::setGeometry(const QRectF &rect)
   void setGeometry(const QRectF &rect) override {
     if (taken[1]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall1 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall1>(taken[1]);
-      call(this, &rect, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall1 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall1>(taken[1]);
+      cuteCall(this, &rect, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsProxyWidget::setGeometry(rect);
   }
@@ -672,10 +681,10 @@ public:
       const QStyleOptionGraphicsItem *option,
       QWidget *widget) override {
     if (taken[2]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall2 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall2>(taken[2]);
-      call(this, painter, option, widget, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall2 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall2>(taken[2]);
+      cuteCall(this, painter, option, widget, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsProxyWidget::paint(painter, option, widget);
   }
@@ -685,10 +694,10 @@ public:
   //  int QGraphicsProxyWidget::type() const
   int type() const override {
     if (taken[3]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall3 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall3>(taken[3]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall3 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall3>(taken[3]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsProxyWidget::type();
   }
@@ -699,10 +708,10 @@ public:
   //  bool QGraphicsProxyWidget::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall4 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall4>(taken[4]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall4 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsProxyWidget::event(event);
   }
@@ -715,10 +724,10 @@ public:
   //      *event)
   bool eventFilter(QObject *object, QEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall5 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall5>(taken[5]);
-      bool given = call(this, object, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall5 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, object, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsProxyWidget::eventFilter(object, event);
   }
@@ -729,10 +738,10 @@ public:
   //  void QGraphicsProxyWidget::showEvent(QShowEvent *event)
   void showEvent(QShowEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall6 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall6 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsProxyWidget::showEvent(event);
   }
@@ -742,10 +751,10 @@ public:
   //  void QGraphicsProxyWidget::hideEvent(QHideEvent *event)
   void hideEvent(QHideEvent *event) override {
     if (taken[7]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall7 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall7>(taken[7]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall7 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall7>(taken[7]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsProxyWidget::hideEvent(event);
   }
@@ -758,10 +767,10 @@ public:
   //      vent *event)
   void contextMenuEvent(QGraphicsSceneContextMenuEvent *event) override {
     if (taken[8]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall8 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall8>(taken[8]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall8 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall8>(taken[8]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsProxyWidget::contextMenuEvent(event);
   }
@@ -774,10 +783,10 @@ public:
   //      *event)
   void dragEnterEvent(QGraphicsSceneDragDropEvent *event) override {
     if (taken[9]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall9 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall9>(taken[9]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall9 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall9>(taken[9]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsProxyWidget::dragEnterEvent(event);
   }
@@ -790,10 +799,10 @@ public:
   //      *event)
   void dragLeaveEvent(QGraphicsSceneDragDropEvent *event) override {
     if (taken[10]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall10 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall10>(taken[10]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall10 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall10>(taken[10]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsProxyWidget::dragLeaveEvent(event);
   }
@@ -806,10 +815,10 @@ public:
   //      *event)
   void dragMoveEvent(QGraphicsSceneDragDropEvent *event) override {
     if (taken[11]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall11 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall11>(taken[11]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall11 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall11>(taken[11]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsProxyWidget::dragMoveEvent(event);
   }
@@ -822,10 +831,10 @@ public:
   //      *event)
   void dropEvent(QGraphicsSceneDragDropEvent *event) override {
     if (taken[12]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall12 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall12>(taken[12]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall12 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall12>(taken[12]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsProxyWidget::dropEvent(event);
   }
@@ -837,10 +846,10 @@ public:
   //      *event)
   void hoverEnterEvent(QGraphicsSceneHoverEvent *event) override {
     if (taken[13]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall13 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall13>(taken[13]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall13 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall13>(taken[13]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsProxyWidget::hoverEnterEvent(event);
   }
@@ -851,10 +860,10 @@ public:
   //      *event)
   void hoverLeaveEvent(QGraphicsSceneHoverEvent *event) override {
     if (taken[14]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall14 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall14>(taken[14]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall14 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall14>(taken[14]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsProxyWidget::hoverLeaveEvent(event);
   }
@@ -865,10 +874,10 @@ public:
   //      *event)
   void hoverMoveEvent(QGraphicsSceneHoverEvent *event) override {
     if (taken[15]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall15 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall15>(taken[15]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall15 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall15>(taken[15]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsProxyWidget::hoverMoveEvent(event);
   }
@@ -878,10 +887,10 @@ public:
   //  void QGraphicsProxyWidget::grabMouseEvent(QEvent *event)
   void grabMouseEvent(QEvent *event) override {
     if (taken[16]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall16 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall16>(taken[16]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall16 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall16>(taken[16]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsProxyWidget::grabMouseEvent(event);
   }
@@ -891,10 +900,10 @@ public:
   //  void QGraphicsProxyWidget::ungrabMouseEvent(QEvent *event)
   void ungrabMouseEvent(QEvent *event) override {
     if (taken[17]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall17 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall17>(taken[17]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall17 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall17>(taken[17]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsProxyWidget::ungrabMouseEvent(event);
   }
@@ -905,10 +914,10 @@ public:
   //      *event)
   void mouseMoveEvent(QGraphicsSceneMouseEvent *event) override {
     if (taken[18]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall18 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall18>(taken[18]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall18 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall18>(taken[18]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsProxyWidget::mouseMoveEvent(event);
   }
@@ -919,10 +928,10 @@ public:
   //      *event)
   void mousePressEvent(QGraphicsSceneMouseEvent *event) override {
     if (taken[19]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall19 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall19>(taken[19]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall19 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall19>(taken[19]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsProxyWidget::mousePressEvent(event);
   }
@@ -933,10 +942,10 @@ public:
   //      *event)
   void mouseReleaseEvent(QGraphicsSceneMouseEvent *event) override {
     if (taken[20]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall20 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall20>(taken[20]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall20 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall20>(taken[20]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsProxyWidget::mouseReleaseEvent(event);
   }
@@ -948,10 +957,10 @@ public:
   //      ent *event)
   void mouseDoubleClickEvent(QGraphicsSceneMouseEvent *event) override {
     if (taken[21]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall21 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall21>(taken[21]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall21 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall21>(taken[21]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsProxyWidget::mouseDoubleClickEvent(event);
   }
@@ -963,10 +972,10 @@ public:
   //      *event)
   void wheelEvent(QGraphicsSceneWheelEvent *event) override {
     if (taken[22]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall22 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall22>(taken[22]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall22 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall22>(taken[22]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsProxyWidget::wheelEvent(event);
   }
@@ -977,10 +986,10 @@ public:
   //  void QGraphicsProxyWidget::keyPressEvent(QKeyEvent *event)
   void keyPressEvent(QKeyEvent *event) override {
     if (taken[23]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall23 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall23>(taken[23]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall23 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall23>(taken[23]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsProxyWidget::keyPressEvent(event);
   }
@@ -990,10 +999,10 @@ public:
   //  void QGraphicsProxyWidget::keyReleaseEvent(QKeyEvent *event)
   void keyReleaseEvent(QKeyEvent *event) override {
     if (taken[24]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall24 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall24>(taken[24]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall24 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall24>(taken[24]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsProxyWidget::keyReleaseEvent(event);
   }
@@ -1003,10 +1012,10 @@ public:
   //  void QGraphicsProxyWidget::focusInEvent(QFocusEvent *event)
   void focusInEvent(QFocusEvent *event) override {
     if (taken[25]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall25 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall25>(taken[25]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall25 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall25>(taken[25]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsProxyWidget::focusInEvent(event);
   }
@@ -1016,10 +1025,10 @@ public:
   //  void QGraphicsProxyWidget::focusOutEvent(QFocusEvent *event)
   void focusOutEvent(QFocusEvent *event) override {
     if (taken[26]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall26 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall26>(taken[26]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall26 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall26>(taken[26]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsProxyWidget::focusOutEvent(event);
   }
@@ -1029,10 +1038,10 @@ public:
   //  bool QGraphicsProxyWidget::focusNextPrevChild(bool next)
   bool focusNextPrevChild(bool next) override {
     if (taken[27]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall27 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall27>(taken[27]);
-      bool given = call(this, next, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall27 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall27>(taken[27]);
+      bool cuteGiven = cuteCall(this, next, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsProxyWidget::focusNextPrevChild(next);
   }
@@ -1043,10 +1052,10 @@ public:
   //      query) const
   QVariant inputMethodQuery(Qt::InputMethodQuery query) const override {
     if (taken[28]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall28 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall28>(taken[28]);
-      const QVariant * given = call(this, static_cast<int>(query), &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall28 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall28>(taken[28]);
+      const QVariant * cuteGiven = cuteCall(this, static_cast<int>(query), &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGraphicsProxyWidget::inputMethodQuery(query);
   }
@@ -1056,10 +1065,10 @@ public:
   //  void QGraphicsProxyWidget::inputMethodEvent(QInputMethodEvent *event)
   void inputMethodEvent(QInputMethodEvent *event) override {
     if (taken[29]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall29 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall29>(taken[29]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall29 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall29>(taken[29]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsProxyWidget::inputMethodEvent(event);
   }
@@ -1072,10 +1081,10 @@ public:
       Qt::SizeHint which,
       const QSizeF &constraint) const override {
     if (taken[30]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall30 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall30>(taken[30]);
-      const QSizeF * given = call(this, static_cast<int>(which), &constraint, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall30 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall30>(taken[30]);
+      const QSizeF * cuteGiven = cuteCall(this, static_cast<int>(which), &constraint, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGraphicsProxyWidget::sizeHint(which, constraint);
   }
@@ -1086,12 +1095,30 @@ public:
   //      *event)
   void resizeEvent(QGraphicsSceneResizeEvent *event) override {
     if (taken[31]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall31 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall31>(taken[31]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall31 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall31>(taken[31]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsProxyWidget::resizeEvent(event);
+  }
+#endif  // QT_CONFIG(graphicsview)
+
+#if QT_CONFIG(graphicsview)
+  //  void QGraphicsWidget::getContentsMargins(qreal *left, qreal *top,
+  //      qreal *right, qreal *bottom) const
+  void getContentsMargins(
+      qreal *left,
+      qreal *top,
+      qreal *right,
+      qreal *bottom) const override {
+    if (taken[32]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall32 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall32>(taken[32]);
+      cuteCall(this, left, top, right, bottom, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QGraphicsWidget::getContentsMargins(left, top, right, bottom);
   }
 #endif  // QT_CONFIG(graphicsview)
 
@@ -1102,11 +1129,11 @@ public:
       QPainter *painter,
       const QStyleOptionGraphicsItem *option,
       QWidget *widget) override {
-    if (taken[32]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall32 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall32>(taken[32]);
-      call(this, painter, option, widget, &handled);
-      if (handled) return;
+    if (taken[33]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall33 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall33>(taken[33]);
+      cuteCall(this, painter, option, widget, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsWidget::paintWindowFrame(painter, option, widget);
   }
@@ -1115,11 +1142,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  QRectF QGraphicsWidget::boundingRect() const
   QRectF boundingRect() const override {
-    if (taken[33]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall33 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall33>(taken[33]);
-      const QRectF * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[34]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall34 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall34>(taken[34]);
+      const QRectF * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGraphicsWidget::boundingRect();
   }
@@ -1128,11 +1155,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  QPainterPath QGraphicsWidget::shape() const
   QPainterPath shape() const override {
-    if (taken[34]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall34 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall34>(taken[34]);
-      const QPainterPath * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[35]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall35 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall35>(taken[35]);
+      const QPainterPath * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGraphicsWidget::shape();
   }
@@ -1141,11 +1168,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsWidget::initStyleOption(QStyleOption *option) const
   void initStyleOption(QStyleOption *option) const override {
-    if (taken[35]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall35 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall35>(taken[35]);
-      call(this, option, &handled);
-      if (handled) return;
+    if (taken[36]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall36 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall36>(taken[36]);
+      cuteCall(this, option, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsWidget::initStyleOption(option);
   }
@@ -1154,11 +1181,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsWidget::updateGeometry()
   void updateGeometry() override {
-    if (taken[36]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall36 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall36>(taken[36]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[37]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall37 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall37>(taken[37]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsWidget::updateGeometry();
   }
@@ -1170,11 +1197,11 @@ public:
   QVariant propertyChange(
       const QString &propertyName,
       const QVariant &value) override {
-    if (taken[37]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall37 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall37>(taken[37]);
-      const QVariant * given = call(this, &propertyName, &value, &handled);
-      if (handled && given) return *given;
+    if (taken[38]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall38 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall38>(taken[38]);
+      const QVariant * cuteGiven = cuteCall(this, &propertyName, &value, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGraphicsWidget::propertyChange(propertyName, value);
   }
@@ -1183,11 +1210,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  bool QGraphicsWidget::sceneEvent(QEvent *event)
   bool sceneEvent(QEvent *event) override {
-    if (taken[38]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall38 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall38>(taken[38]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[39]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall39 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall39>(taken[39]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsWidget::sceneEvent(event);
   }
@@ -1196,11 +1223,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  bool QGraphicsWidget::windowFrameEvent(QEvent *e)
   bool windowFrameEvent(QEvent *e) override {
-    if (taken[39]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall39 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall39>(taken[39]);
-      bool given = call(this, e, &handled);
-      if (handled) return given;
+    if (taken[40]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall40 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall40>(taken[40]);
+      bool cuteGiven = cuteCall(this, e, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsWidget::windowFrameEvent(e);
   }
@@ -1211,11 +1238,11 @@ public:
   //      QPointF &pos) const
   Qt::WindowFrameSection windowFrameSectionAt(
       const QPointF &pos) const override {
-    if (taken[40]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall40 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall40>(taken[40]);
-      int given = call(this, &pos, &handled);
-      if (handled) return static_cast<Qt::WindowFrameSection>(given);
+    if (taken[41]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall41 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall41>(taken[41]);
+      int cuteGiven = cuteCall(this, &pos, &cuteHandled);
+      if (cuteHandled) return static_cast<Qt::WindowFrameSection>(cuteGiven);
     }
     return QGraphicsWidget::windowFrameSectionAt(pos);
   }
@@ -1224,11 +1251,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsWidget::changeEvent(QEvent *event)
   void changeEvent(QEvent *event) override {
-    if (taken[41]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall41 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall41>(taken[41]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[42]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall42 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall42>(taken[42]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsWidget::changeEvent(event);
   }
@@ -1237,11 +1264,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsWidget::closeEvent(QCloseEvent *event)
   void closeEvent(QCloseEvent *event) override {
-    if (taken[42]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall42 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall42>(taken[42]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[43]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall43 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall43>(taken[43]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsWidget::closeEvent(event);
   }
@@ -1250,11 +1277,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsWidget::moveEvent(QGraphicsSceneMoveEvent *event)
   void moveEvent(QGraphicsSceneMoveEvent *event) override {
-    if (taken[43]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall43 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall43>(taken[43]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[44]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall44 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall44>(taken[44]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsWidget::moveEvent(event);
   }
@@ -1263,11 +1290,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsWidget::polishEvent()
   void polishEvent() override {
-    if (taken[44]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall44 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall44>(taken[44]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[45]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall45 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall45>(taken[45]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsWidget::polishEvent();
   }
@@ -1276,11 +1303,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsWidget::grabKeyboardEvent(QEvent *event)
   void grabKeyboardEvent(QEvent *event) override {
-    if (taken[45]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall45 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall45>(taken[45]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[46]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall46 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall46>(taken[46]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsWidget::grabKeyboardEvent(event);
   }
@@ -1289,11 +1316,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsWidget::ungrabKeyboardEvent(QEvent *event)
   void ungrabKeyboardEvent(QEvent *event) override {
-    if (taken[46]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall46 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall46>(taken[46]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[47]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall47 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall47>(taken[47]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsWidget::ungrabKeyboardEvent(event);
   }
@@ -1302,11 +1329,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[47]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall47 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall47>(taken[47]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[48]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall48 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall48>(taken[48]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -1315,11 +1342,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[48]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall48 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall48>(taken[48]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[49]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall49 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall49>(taken[49]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -1328,11 +1355,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[49]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall49 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall49>(taken[49]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[50]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall50 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall50>(taken[50]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -1341,11 +1368,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[50]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall50 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall50>(taken[50]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[51]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall51 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall51>(taken[51]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -1354,11 +1381,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[51]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall51 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall51>(taken[51]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[52]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall52 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall52>(taken[52]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -1367,11 +1394,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  bool QGraphicsLayoutItem::isEmpty() const
   bool isEmpty() const override {
-    if (taken[52]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall52 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall52>(taken[52]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[53]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall53 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall53>(taken[53]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsLayoutItem::isEmpty();
   }
@@ -1380,11 +1407,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::advance(int phase)
   void advance(int phase) override {
-    if (taken[53]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall53 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall53>(taken[53]);
-      call(this, phase, &handled);
-      if (handled) return;
+    if (taken[54]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall54 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall54>(taken[54]);
+      cuteCall(this, phase, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::advance(phase);
   }
@@ -1393,11 +1420,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  bool QGraphicsItem::contains(const QPointF &point) const
   bool contains(const QPointF &point) const override {
-    if (taken[54]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall54 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall54>(taken[54]);
-      bool given = call(this, &point, &handled);
-      if (handled) return given;
+    if (taken[55]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall55 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall55>(taken[55]);
+      bool cuteGiven = cuteCall(this, &point, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsItem::contains(point);
   }
@@ -1409,11 +1436,11 @@ public:
   bool collidesWithItem(
       const QGraphicsItem *other,
       Qt::ItemSelectionMode mode) const override {
-    if (taken[55]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall55 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall55>(taken[55]);
-      bool given = call(this, other, static_cast<int>(mode), &handled);
-      if (handled) return given;
+    if (taken[56]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall56 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall56>(taken[56]);
+      bool cuteGiven = cuteCall(this, other, static_cast<int>(mode), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsItem::collidesWithItem(other, mode);
   }
@@ -1425,11 +1452,11 @@ public:
   bool collidesWithPath(
       const QPainterPath &path,
       Qt::ItemSelectionMode mode) const override {
-    if (taken[56]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall56 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall56>(taken[56]);
-      bool given = call(this, &path, static_cast<int>(mode), &handled);
-      if (handled) return given;
+    if (taken[57]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall57 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall57>(taken[57]);
+      bool cuteGiven = cuteCall(this, &path, static_cast<int>(mode), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsItem::collidesWithPath(path, mode);
   }
@@ -1438,11 +1465,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  bool QGraphicsItem::isObscuredBy(const QGraphicsItem *item) const
   bool isObscuredBy(const QGraphicsItem *item) const override {
-    if (taken[57]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall57 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall57>(taken[57]);
-      bool given = call(this, item, &handled);
-      if (handled) return given;
+    if (taken[58]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall58 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall58>(taken[58]);
+      bool cuteGiven = cuteCall(this, item, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsItem::isObscuredBy(item);
   }
@@ -1451,11 +1478,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  QPainterPath QGraphicsItem::opaqueArea() const
   QPainterPath opaqueArea() const override {
-    if (taken[58]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall58 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall58>(taken[58]);
-      const QPainterPath * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[59]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall59 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall59>(taken[59]);
+      const QPainterPath * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGraphicsItem::opaqueArea();
   }
@@ -1465,11 +1492,11 @@ public:
   //  bool QGraphicsItem::sceneEventFilter(QGraphicsItem *watched, QEvent
   //      *event)
   bool sceneEventFilter(QGraphicsItem *watched, QEvent *event) override {
-    if (taken[59]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall59 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall59>(taken[59]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[60]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall60 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall60>(taken[60]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsItem::sceneEventFilter(watched, event);
   }
@@ -1478,11 +1505,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  bool QGraphicsItem::supportsExtension(Extension extension) const
   bool supportsExtension(QGraphicsItem::Extension extension) const override {
-    if (taken[60]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall60 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall60>(taken[60]);
-      bool given = call(this, static_cast<int>(extension), &handled);
-      if (handled) return given;
+    if (taken[61]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall61 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall61>(taken[61]);
+      bool cuteGiven = cuteCall(this, static_cast<int>(extension), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsItem::supportsExtension(extension);
   }
@@ -1494,11 +1521,11 @@ public:
   void setExtension(
       QGraphicsItem::Extension extension,
       const QVariant &variant) override {
-    if (taken[61]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall61 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall61>(taken[61]);
-      call(this, static_cast<int>(extension), &variant, &handled);
-      if (handled) return;
+    if (taken[62]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall62 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall62>(taken[62]);
+      cuteCall(this, static_cast<int>(extension), &variant, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsItem::setExtension(extension, variant);
   }
@@ -1507,11 +1534,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  QVariant QGraphicsItem::extension(const QVariant &variant) const
   QVariant extension(const QVariant &variant) const override {
-    if (taken[62]) {
-      int handled = 0;
-      Cuteqdesigner_internal_ZoomProxyWidgetCall62 call = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall62>(taken[62]);
-      const QVariant * given = call(this, &variant, &handled);
-      if (handled && given) return *given;
+    if (taken[63]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_ZoomProxyWidgetCall63 cuteCall = reinterpret_cast<Cuteqdesigner_internal_ZoomProxyWidgetCall63>(taken[63]);
+      const QVariant * cuteGiven = cuteCall(this, &variant, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QGraphicsItem::extension(variant);
   }

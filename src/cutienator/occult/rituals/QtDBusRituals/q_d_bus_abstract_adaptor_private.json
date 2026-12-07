@@ -27,6 +27,10 @@
     ],
     "ritual_set_27QDBusAbstractAdaptorPrivate16autoRelaySignals": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_take_QDBusAbstractAdaptorPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QDBusAbstractAdaptorPrivate": ["address"]
   }
 }

@@ -67,6 +67,7 @@
     "ritual_get_19QCanvasImageTracker6m_data": ["address", "address"],
     "ritual_set_19QCanvasImageTracker6m_data": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QCanvasImageTracker": ["address"]
   }
 }

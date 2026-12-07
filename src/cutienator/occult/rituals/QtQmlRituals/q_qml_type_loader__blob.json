@@ -80,6 +80,7 @@
     ],
     "ritual_own_ZN14QQmlTypeLoader4Blob18dependencyCompleteERK14QQmlRefPointerI12QQmlDataBlobE": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlTypeLoader_Blob": ["address"]
   }
 }

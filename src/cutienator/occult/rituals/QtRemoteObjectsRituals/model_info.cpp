@@ -98,3 +98,28 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_ModelInfo(QList<ModelInfo> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of ModelInfo, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_ModelInfo() {
+  return new QMetaType(QMetaType::fromType<ModelInfo>());
+}
+
+//  the QMetaType of QList<ModelInfo>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_ModelInfo() {
+  return new QMetaType(QMetaType::fromType<QList<ModelInfo>>());
+}
+
+//  the QMetaSequence of QList<ModelInfo>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_ModelInfo() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<ModelInfo>>());
+}

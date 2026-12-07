@@ -38,6 +38,9 @@
     "ritual_list_at_QHelpDBReader__IndexItem": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QHelpDBReader__IndexItem": ["nothing", "address"]
+    "ritual_list_drop_QHelpDBReader__IndexItem": ["nothing", "address"],
+    "ritual_meta_type_QHelpDBReader_IndexItem": ["address"],
+    "ritual_list_meta_type_QHelpDBReader__IndexItem": ["address"],
+    "ritual_list_meta_sequence_QHelpDBReader__IndexItem": ["address"]
   }
 }

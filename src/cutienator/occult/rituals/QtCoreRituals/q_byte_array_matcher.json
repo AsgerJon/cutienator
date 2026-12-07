@@ -28,6 +28,7 @@
     "ritual_get_17QByteArrayMatcher9q_pattern": ["address", "address"],
     "ritual_set_17QByteArrayMatcher9q_pattern": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QByteArrayMatcher": ["address"]
   }
 }

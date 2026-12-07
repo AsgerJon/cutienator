@@ -14,6 +14,7 @@
     "ritual_ZN3QV412CompiledData5Class5alignEm": ["size_t", "size_t"],
     "ritual_ZN3QV412CompiledData5ClassD1Ev": ["nothing", "address"],
     "ritual_ZN3QV412CompiledData5ClassC1Ev": ["address"],
-    "ritual_ZN3QV412CompiledData5ClassC1ERKS1_": ["address", "address"]
+    "ritual_ZN3QV412CompiledData5ClassC1ERKS1_": ["address", "address"],
+    "ritual_meta_type_QV4_CompiledData_Class": ["address"]
   }
 }

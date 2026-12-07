@@ -85,3 +85,29 @@ QNdefNfcIconRecord *ritual_ZN18QNdefNfcIconRecordC1ERKS_(
     const QNdefNfcIconRecord *other) {
   return new QNdefNfcIconRecord(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QNdefNfcIconRecord, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QNdefNfcIconRecord() {
+  return new QMetaType(QMetaType::fromType<QNdefNfcIconRecord>());
+}
+
+//  the QMetaType of QList<QNdefNfcIconRecord>, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QNdefNfcIconRecord() {
+  return new QMetaType(QMetaType::fromType<QList<QNdefNfcIconRecord>>());
+}
+
+//  the QMetaSequence of QList<QNdefNfcIconRecord>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QNdefNfcIconRecord() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QNdefNfcIconRecord>>());
+}

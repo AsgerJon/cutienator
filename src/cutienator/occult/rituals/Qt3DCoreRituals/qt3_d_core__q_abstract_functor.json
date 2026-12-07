@@ -10,6 +10,7 @@
     "ritual_ZNK8Qt3DCore16QAbstractFunctor2idEv": ["long long", "address"],
     "ritual_take_Qt3DCore_QAbstractFunctor": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DCore_QAbstractFunctor": ["address"]
   }
 }

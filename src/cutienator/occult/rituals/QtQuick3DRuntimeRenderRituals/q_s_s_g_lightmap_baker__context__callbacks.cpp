@@ -31,3 +31,16 @@ QSSGLightmapBaker::Context::Callbacks *ritual_ZN17QSSGLightmapBaker7Context9Call
     const QSSGLightmapBaker::Context::Callbacks *other) {
   return new QSSGLightmapBaker::Context::Callbacks(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QSSGLightmapBaker::Context::Callbacks, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSSGLightmapBaker_Context_Callbacks() {
+  return new QMetaType(QMetaType::fromType<QSSGLightmapBaker::Context::Callbacks>());
+}

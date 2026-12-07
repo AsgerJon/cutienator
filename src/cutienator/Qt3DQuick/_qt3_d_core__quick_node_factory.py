@@ -518,10 +518,10 @@ class QuickNodeFactory(Qt3DCore.QAbstractNodeFactory):
       no object.
     """
     #  QNode *Qt3DCore::QuickNodeFactory::createNode(const char *type)
-    address = self.uglySide.call(
-        'ritual_ZN8Qt3DCore16QuickNodeFactory10createNodeEPKc',
-        self._bytesOf(type),
-    )
+    ritual = 'ritual_ZN8Qt3DCore16QuickNodeFactory10createNodeEPKc'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN8Qt3DCore16QuickNodeFactory10createNodeEPKc'
+    address = self.uglySide.call(ritual, self._bytesOf(type))
     return Qt3DCore.QNode._cuteAt(address)
 
   @overload(str, str, int, int)

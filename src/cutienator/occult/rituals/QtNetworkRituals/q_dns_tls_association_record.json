@@ -39,6 +39,10 @@
     "ritual_list_at_QDnsTlsAssociationRecord": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QDnsTlsAssociationRecord": ["nothing", "address"]
+    "ritual_list_drop_QDnsTlsAssociationRecord": ["nothing", "address"],
+    "ritual_meta_type_QDnsTlsAssociationRecord": ["address"],
+    "ritual_method_list_QDnsTlsAssociationRecord": ["address"],
+    "ritual_list_meta_type_QDnsTlsAssociationRecord": ["address"],
+    "ritual_list_meta_sequence_QDnsTlsAssociationRecord": ["address"]
   }
 }

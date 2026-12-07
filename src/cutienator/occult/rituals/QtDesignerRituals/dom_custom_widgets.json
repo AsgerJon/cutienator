@@ -26,6 +26,7 @@
     "ritual_get_16DomCustomWidgets14m_customWidget": ["address", "address"],
     "ritual_set_16DomCustomWidgets14m_customWidget": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_DomCustomWidgets": ["address"]
   }
 }

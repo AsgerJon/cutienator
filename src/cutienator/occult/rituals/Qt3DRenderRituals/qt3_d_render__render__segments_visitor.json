@@ -52,6 +52,7 @@
     ],
     "ritual_ZN10Qt3DRender6Render15SegmentsVisitor5applyEPKNS0_12PickingProxyEN8Qt3DCore7QNodeIdE": [
       "nothing", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_Render_SegmentsVisitor": ["address"]
   }
 }

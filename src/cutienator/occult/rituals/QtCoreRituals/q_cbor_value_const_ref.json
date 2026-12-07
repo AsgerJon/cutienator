@@ -182,6 +182,7 @@
     "ritual_get_18QCborValueConstRef1d": ["address", "address"],
     "ritual_set_18QCborValueConstRef1d": ["nothing", "address", "address"],
     "ritual_get_18QCborValueConstRef1i": ["long long", "address"],
-    "ritual_set_18QCborValueConstRef1i": ["nothing", "address", "long long"]
+    "ritual_set_18QCborValueConstRef1i": ["nothing", "address", "long long"],
+    "ritual_meta_type_QCborValueConstRef": ["address"]
   }
 }

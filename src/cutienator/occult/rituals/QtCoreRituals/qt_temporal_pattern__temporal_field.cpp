@@ -171,3 +171,36 @@ void ritual_list_drop_QtTemporalPattern__TemporalField(
 
 #endif  // QT_CONFIG(datestring)
 #endif  // QT_CONFIG(datestring)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(datestring)
+#if QT_CONFIG(datestring)
+
+//  the QMetaType of QtTemporalPattern::TemporalField, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QtTemporalPattern_TemporalField() {
+  return new QMetaType(QMetaType::fromType<QtTemporalPattern::TemporalField>());
+}
+
+//  the QMetaType of QList<QtTemporalPattern::TemporalField>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QtTemporalPattern__TemporalField() {
+  return new QMetaType(QMetaType::fromType<QList<QtTemporalPattern::TemporalField>>());
+}
+
+//  the QMetaSequence of QList<QtTemporalPattern::TemporalField>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QtTemporalPattern__TemporalField() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QtTemporalPattern::TemporalField>>());
+}
+
+#endif  // QT_CONFIG(datestring)
+#endif  // QT_CONFIG(datestring)

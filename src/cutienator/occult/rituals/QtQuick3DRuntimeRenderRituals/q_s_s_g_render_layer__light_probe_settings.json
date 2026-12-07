@@ -29,6 +29,7 @@
     ],
     "ritual_set_15QSSGRenderLayer18LightProbeSettings22probeOrientationAngles": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGRenderLayer_LightProbeSettings": ["address"]
   }
 }

@@ -1270,31 +1270,32 @@ typedef float (*CuteQSGSoftwareContextCall24)(const void *, QAnimationDriver *, 
 typedef bool (*CuteQSGSoftwareContextCall25)(const void *, QAnimationDriver *, int *);
 typedef const QSize * (*CuteQSGSoftwareContextCall26)(const void *, int *);
 typedef void * (*CuteQSGSoftwareContextCall27)(const void *, QSGRenderContext *, int *);
+typedef void * (*CuteQSGSoftwareContextCall28)(const void *, QQuickWindow *, const char *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQSGSoftwareContextCall28)(const void *, QEvent *, int *);
+typedef bool (*CuteQSGSoftwareContextCall29)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQSGSoftwareContextCall29)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQSGSoftwareContextCall30)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQSGSoftwareContextCall30)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQSGSoftwareContextCall31)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQSGSoftwareContextCall31)(const void *, QChildEvent *, int *);
+typedef void (*CuteQSGSoftwareContextCall32)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQSGSoftwareContextCall32)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQSGSoftwareContextCall33)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQSGSoftwareContextCall33)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQSGSoftwareContextCall34)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQSGSoftwareContextCall35)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQSGSoftwareContext : public QSGSoftwareContext {
 public:
   using QSGSoftwareContext::QSGSoftwareContext;
-  void *taken[35] = {};
+  void *taken[36] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN10QSGContext19createRenderContextEv")) {
@@ -1411,45 +1412,49 @@ public:
       taken[27] = call;
       return true;
     }
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZNK20QSGRendererInterface11getResourceEP12QQuickWindowPKc")) {
       taken[28] = call;
       return true;
     }
-#endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
       taken[29] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[30] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[31] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[32] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[33] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[34] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[35] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -1459,10 +1464,10 @@ public:
   //  QSGRenderContext *QSGSoftwareContext::createRenderContext()
   QSGRenderContext *createRenderContext() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQSGSoftwareContextCall0 call = reinterpret_cast<CuteQSGSoftwareContextCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QSGRenderContext *>(given);
+      int cuteHandled = 0;
+      CuteQSGSoftwareContextCall0 cuteCall = reinterpret_cast<CuteQSGSoftwareContextCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QSGRenderContext *>(cuteGiven);
     }
     return QSGSoftwareContext::createRenderContext();
   }
@@ -1471,10 +1476,10 @@ public:
   //      *QSGSoftwareContext::createInternalRectangleNode()
   QSGInternalRectangleNode *createInternalRectangleNode() override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQSGSoftwareContextCall1 call = reinterpret_cast<CuteQSGSoftwareContextCall1>(taken[1]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QSGInternalRectangleNode *>(given);
+      int cuteHandled = 0;
+      CuteQSGSoftwareContextCall1 cuteCall = reinterpret_cast<CuteQSGSoftwareContextCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QSGInternalRectangleNode *>(cuteGiven);
     }
     return QSGSoftwareContext::createInternalRectangleNode();
   }
@@ -1485,10 +1490,10 @@ public:
   QSGInternalImageNode *createInternalImageNode(
       QSGRenderContext *renderContext) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQSGSoftwareContextCall2 call = reinterpret_cast<CuteQSGSoftwareContextCall2>(taken[2]);
-      void * given = call(this, renderContext, &handled);
-      if (handled) return static_cast<QSGInternalImageNode *>(given);
+      int cuteHandled = 0;
+      CuteQSGSoftwareContextCall2 cuteCall = reinterpret_cast<CuteQSGSoftwareContextCall2>(taken[2]);
+      void * cuteGiven = cuteCall(this, renderContext, &cuteHandled);
+      if (cuteHandled) return static_cast<QSGInternalImageNode *>(cuteGiven);
     }
     return QSGSoftwareContext::createInternalImageNode(renderContext);
   }
@@ -1497,10 +1502,10 @@ public:
   //      *QSGSoftwareContext::createPainterNode(QQuickPaintedItem *item)
   QSGPainterNode *createPainterNode(QQuickPaintedItem *item) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQSGSoftwareContextCall3 call = reinterpret_cast<CuteQSGSoftwareContextCall3>(taken[3]);
-      void * given = call(this, item, &handled);
-      if (handled) return static_cast<QSGPainterNode *>(given);
+      int cuteHandled = 0;
+      CuteQSGSoftwareContextCall3 cuteCall = reinterpret_cast<CuteQSGSoftwareContextCall3>(taken[3]);
+      void * cuteGiven = cuteCall(this, item, &cuteHandled);
+      if (cuteHandled) return static_cast<QSGPainterNode *>(cuteGiven);
     }
     return QSGSoftwareContext::createPainterNode(item);
   }
@@ -1511,10 +1516,10 @@ public:
       QSGRenderContext *rc,
       QSGTextNode::RenderType renderType) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQSGSoftwareContextCall4 call = reinterpret_cast<CuteQSGSoftwareContextCall4>(taken[4]);
-      void * given = call(this, rc, static_cast<int>(renderType), &handled);
-      if (handled) return static_cast<QSGGlyphNode *>(given);
+      int cuteHandled = 0;
+      CuteQSGSoftwareContextCall4 cuteCall = reinterpret_cast<CuteQSGSoftwareContextCall4>(taken[4]);
+      void * cuteGiven = cuteCall(this, rc, static_cast<int>(renderType), &cuteHandled);
+      if (cuteHandled) return static_cast<QSGGlyphNode *>(cuteGiven);
     }
     return QSGSoftwareContext::createGlyphNode(rc, renderType);
   }
@@ -1523,10 +1528,10 @@ public:
   //      *renderContext)
   QSGLayer *createLayer(QSGRenderContext *renderContext) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQSGSoftwareContextCall5 call = reinterpret_cast<CuteQSGSoftwareContextCall5>(taken[5]);
-      void * given = call(this, renderContext, &handled);
-      if (handled) return static_cast<QSGLayer *>(given);
+      int cuteHandled = 0;
+      CuteQSGSoftwareContextCall5 cuteCall = reinterpret_cast<CuteQSGSoftwareContextCall5>(taken[5]);
+      void * cuteGiven = cuteCall(this, renderContext, &cuteHandled);
+      if (cuteHandled) return static_cast<QSGLayer *>(cuteGiven);
     }
     return QSGSoftwareContext::createLayer(renderContext);
   }
@@ -1534,10 +1539,10 @@ public:
   //  QSurfaceFormat QSGSoftwareContext::defaultSurfaceFormat() const
   QSurfaceFormat defaultSurfaceFormat() const override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQSGSoftwareContextCall6 call = reinterpret_cast<CuteQSGSoftwareContextCall6>(taken[6]);
-      const QSurfaceFormat * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQSGSoftwareContextCall6 cuteCall = reinterpret_cast<CuteQSGSoftwareContextCall6>(taken[6]);
+      const QSurfaceFormat * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QSGSoftwareContext::defaultSurfaceFormat();
   }
@@ -1548,10 +1553,10 @@ public:
   QSGRendererInterface *rendererInterface(
       QSGRenderContext *renderContext) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQSGSoftwareContextCall7 call = reinterpret_cast<CuteQSGSoftwareContextCall7>(taken[7]);
-      void * given = call(this, renderContext, &handled);
-      if (handled) return static_cast<QSGRendererInterface *>(given);
+      int cuteHandled = 0;
+      CuteQSGSoftwareContextCall7 cuteCall = reinterpret_cast<CuteQSGSoftwareContextCall7>(taken[7]);
+      void * cuteGiven = cuteCall(this, renderContext, &cuteHandled);
+      if (cuteHandled) return static_cast<QSGRendererInterface *>(cuteGiven);
     }
     return QSGSoftwareContext::rendererInterface(renderContext);
   }
@@ -1559,10 +1564,10 @@ public:
   //  QSGRectangleNode *QSGSoftwareContext::createRectangleNode()
   QSGRectangleNode *createRectangleNode() override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQSGSoftwareContextCall8 call = reinterpret_cast<CuteQSGSoftwareContextCall8>(taken[8]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QSGRectangleNode *>(given);
+      int cuteHandled = 0;
+      CuteQSGSoftwareContextCall8 cuteCall = reinterpret_cast<CuteQSGSoftwareContextCall8>(taken[8]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QSGRectangleNode *>(cuteGiven);
     }
     return QSGSoftwareContext::createRectangleNode();
   }
@@ -1570,10 +1575,10 @@ public:
   //  QSGImageNode *QSGSoftwareContext::createImageNode()
   QSGImageNode *createImageNode() override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQSGSoftwareContextCall9 call = reinterpret_cast<CuteQSGSoftwareContextCall9>(taken[9]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QSGImageNode *>(given);
+      int cuteHandled = 0;
+      CuteQSGSoftwareContextCall9 cuteCall = reinterpret_cast<CuteQSGSoftwareContextCall9>(taken[9]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QSGImageNode *>(cuteGiven);
     }
     return QSGSoftwareContext::createImageNode();
   }
@@ -1581,10 +1586,10 @@ public:
   //  QSGNinePatchNode *QSGSoftwareContext::createNinePatchNode()
   QSGNinePatchNode *createNinePatchNode() override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQSGSoftwareContextCall10 call = reinterpret_cast<CuteQSGSoftwareContextCall10>(taken[10]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QSGNinePatchNode *>(given);
+      int cuteHandled = 0;
+      CuteQSGSoftwareContextCall10 cuteCall = reinterpret_cast<CuteQSGSoftwareContextCall10>(taken[10]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QSGNinePatchNode *>(cuteGiven);
     }
     return QSGSoftwareContext::createNinePatchNode();
   }
@@ -1593,10 +1598,10 @@ public:
   //  QSGSpriteNode *QSGSoftwareContext::createSpriteNode()
   QSGSpriteNode *createSpriteNode() override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQSGSoftwareContextCall11 call = reinterpret_cast<CuteQSGSoftwareContextCall11>(taken[11]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QSGSpriteNode *>(given);
+      int cuteHandled = 0;
+      CuteQSGSoftwareContextCall11 cuteCall = reinterpret_cast<CuteQSGSoftwareContextCall11>(taken[11]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QSGSpriteNode *>(cuteGiven);
     }
     return QSGSoftwareContext::createSpriteNode();
   }
@@ -1608,10 +1613,10 @@ public:
   QSGTextNode::RenderType processTextRenderType(
       QSGTextNode::RenderType renderType) override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQSGSoftwareContextCall12 call = reinterpret_cast<CuteQSGSoftwareContextCall12>(taken[12]);
-      int given = call(this, static_cast<int>(renderType), &handled);
-      if (handled) return static_cast<QSGTextNode::RenderType>(given);
+      int cuteHandled = 0;
+      CuteQSGSoftwareContextCall12 cuteCall = reinterpret_cast<CuteQSGSoftwareContextCall12>(taken[12]);
+      int cuteGiven = cuteCall(this, static_cast<int>(renderType), &cuteHandled);
+      if (cuteHandled) return static_cast<QSGTextNode::RenderType>(cuteGiven);
     }
     return QSGSoftwareContext::processTextRenderType(renderType);
   }
@@ -1619,10 +1624,10 @@ public:
   //  GraphicsApi QSGSoftwareContext::graphicsApi() const
   QSGRendererInterface::GraphicsApi graphicsApi() const override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQSGSoftwareContextCall13 call = reinterpret_cast<CuteQSGSoftwareContextCall13>(taken[13]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QSGRendererInterface::GraphicsApi>(given);
+      int cuteHandled = 0;
+      CuteQSGSoftwareContextCall13 cuteCall = reinterpret_cast<CuteQSGSoftwareContextCall13>(taken[13]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QSGRendererInterface::GraphicsApi>(cuteGiven);
     }
     return QSGSoftwareContext::graphicsApi();
   }
@@ -1630,10 +1635,10 @@ public:
   //  ShaderType QSGSoftwareContext::shaderType() const
   QSGRendererInterface::ShaderType shaderType() const override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQSGSoftwareContextCall14 call = reinterpret_cast<CuteQSGSoftwareContextCall14>(taken[14]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QSGRendererInterface::ShaderType>(given);
+      int cuteHandled = 0;
+      CuteQSGSoftwareContextCall14 cuteCall = reinterpret_cast<CuteQSGSoftwareContextCall14>(taken[14]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QSGRendererInterface::ShaderType>(cuteGiven);
     }
     return QSGSoftwareContext::shaderType();
   }
@@ -1642,10 +1647,10 @@ public:
   //      const
   QSGRendererInterface::ShaderCompilationTypes shaderCompilationType() const override {
     if (taken[15]) {
-      int handled = 0;
-      CuteQSGSoftwareContextCall15 call = reinterpret_cast<CuteQSGSoftwareContextCall15>(taken[15]);
-      int given = call(this, &handled);
-      if (handled) return QFlags<QSGRendererInterface::ShaderCompilationType>::fromInt(given);
+      int cuteHandled = 0;
+      CuteQSGSoftwareContextCall15 cuteCall = reinterpret_cast<CuteQSGSoftwareContextCall15>(taken[15]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return QFlags<QSGRendererInterface::ShaderCompilationType>::fromInt(cuteGiven);
     }
     return QSGSoftwareContext::shaderCompilationType();
   }
@@ -1653,10 +1658,10 @@ public:
   //  ShaderSourceTypes QSGSoftwareContext::shaderSourceType() const
   QSGRendererInterface::ShaderSourceTypes shaderSourceType() const override {
     if (taken[16]) {
-      int handled = 0;
-      CuteQSGSoftwareContextCall16 call = reinterpret_cast<CuteQSGSoftwareContextCall16>(taken[16]);
-      int given = call(this, &handled);
-      if (handled) return QFlags<QSGRendererInterface::ShaderSourceType>::fromInt(given);
+      int cuteHandled = 0;
+      CuteQSGSoftwareContextCall16 cuteCall = reinterpret_cast<CuteQSGSoftwareContextCall16>(taken[16]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return QFlags<QSGRendererInterface::ShaderSourceType>::fromInt(cuteGiven);
     }
     return QSGSoftwareContext::shaderSourceType();
   }
@@ -1667,10 +1672,10 @@ public:
       QQuickWindow *window,
       QSGRendererInterface::Resource resource) const override {
     if (taken[17]) {
-      int handled = 0;
-      CuteQSGSoftwareContextCall17 call = reinterpret_cast<CuteQSGSoftwareContextCall17>(taken[17]);
-      void * given = call(this, window, static_cast<int>(resource), &handled);
-      if (handled) return static_cast<void *>(given);
+      int cuteHandled = 0;
+      CuteQSGSoftwareContextCall17 cuteCall = reinterpret_cast<CuteQSGSoftwareContextCall17>(taken[17]);
+      void * cuteGiven = cuteCall(this, window, static_cast<int>(resource), &cuteHandled);
+      if (cuteHandled) return static_cast<void *>(cuteGiven);
     }
     return QSGSoftwareContext::getResource(window, resource);
   }
@@ -1679,10 +1684,10 @@ public:
   //      *renderContext)
   void renderContextInitialized(QSGRenderContext *renderContext) override {
     if (taken[18]) {
-      int handled = 0;
-      CuteQSGSoftwareContextCall18 call = reinterpret_cast<CuteQSGSoftwareContextCall18>(taken[18]);
-      call(this, renderContext, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGSoftwareContextCall18 cuteCall = reinterpret_cast<CuteQSGSoftwareContextCall18>(taken[18]);
+      cuteCall(this, renderContext, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGContext::renderContextInitialized(renderContext);
   }
@@ -1691,10 +1696,10 @@ public:
   //      *renderContext)
   void renderContextInvalidated(QSGRenderContext *renderContext) override {
     if (taken[19]) {
-      int handled = 0;
-      CuteQSGSoftwareContextCall19 call = reinterpret_cast<CuteQSGSoftwareContextCall19>(taken[19]);
-      call(this, renderContext, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQSGSoftwareContextCall19 cuteCall = reinterpret_cast<CuteQSGSoftwareContextCall19>(taken[19]);
+      cuteCall(this, renderContext, &cuteHandled);
+      if (cuteHandled) return;
     }
     QSGContext::renderContextInvalidated(renderContext);
   }
@@ -1705,10 +1710,10 @@ public:
   QSGInternalTextNode *createInternalTextNode(
       QSGRenderContext *renderContext) override {
     if (taken[20]) {
-      int handled = 0;
-      CuteQSGSoftwareContextCall20 call = reinterpret_cast<CuteQSGSoftwareContextCall20>(taken[20]);
-      void * given = call(this, renderContext, &handled);
-      if (handled) return static_cast<QSGInternalTextNode *>(given);
+      int cuteHandled = 0;
+      CuteQSGSoftwareContextCall20 cuteCall = reinterpret_cast<CuteQSGSoftwareContextCall20>(taken[20]);
+      void * cuteGiven = cuteCall(this, renderContext, &cuteHandled);
+      if (cuteHandled) return static_cast<QSGInternalTextNode *>(cuteGiven);
     }
     return QSGContext::createInternalTextNode(renderContext);
   }
@@ -1717,10 +1722,10 @@ public:
   //      *QSGContext::createGuiThreadShaderEffectManager()
   QSGGuiThreadShaderEffectManager *createGuiThreadShaderEffectManager() override {
     if (taken[21]) {
-      int handled = 0;
-      CuteQSGSoftwareContextCall21 call = reinterpret_cast<CuteQSGSoftwareContextCall21>(taken[21]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QSGGuiThreadShaderEffectManager *>(given);
+      int cuteHandled = 0;
+      CuteQSGSoftwareContextCall21 cuteCall = reinterpret_cast<CuteQSGSoftwareContextCall21>(taken[21]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QSGGuiThreadShaderEffectManager *>(cuteGiven);
     }
     return QSGContext::createGuiThreadShaderEffectManager();
   }
@@ -1731,10 +1736,10 @@ public:
   QSGShaderEffectNode *createShaderEffectNode(
       QSGRenderContext *renderContext) override {
     if (taken[22]) {
-      int handled = 0;
-      CuteQSGSoftwareContextCall22 call = reinterpret_cast<CuteQSGSoftwareContextCall22>(taken[22]);
-      void * given = call(this, renderContext, &handled);
-      if (handled) return static_cast<QSGShaderEffectNode *>(given);
+      int cuteHandled = 0;
+      CuteQSGSoftwareContextCall22 cuteCall = reinterpret_cast<CuteQSGSoftwareContextCall22>(taken[22]);
+      void * cuteGiven = cuteCall(this, renderContext, &cuteHandled);
+      if (cuteHandled) return static_cast<QSGShaderEffectNode *>(cuteGiven);
     }
     return QSGContext::createShaderEffectNode(renderContext);
   }
@@ -1742,10 +1747,10 @@ public:
   //  QAnimationDriver *QSGContext::createAnimationDriver(QObject *parent)
   QAnimationDriver *createAnimationDriver(QObject *parent) override {
     if (taken[23]) {
-      int handled = 0;
-      CuteQSGSoftwareContextCall23 call = reinterpret_cast<CuteQSGSoftwareContextCall23>(taken[23]);
-      void * given = call(this, parent, &handled);
-      if (handled) return static_cast<QAnimationDriver *>(given);
+      int cuteHandled = 0;
+      CuteQSGSoftwareContextCall23 cuteCall = reinterpret_cast<CuteQSGSoftwareContextCall23>(taken[23]);
+      void * cuteGiven = cuteCall(this, parent, &cuteHandled);
+      if (cuteHandled) return static_cast<QAnimationDriver *>(cuteGiven);
     }
     return QSGContext::createAnimationDriver(parent);
   }
@@ -1754,10 +1759,10 @@ public:
   //      *driver)
   float vsyncIntervalForAnimationDriver(QAnimationDriver *driver) override {
     if (taken[24]) {
-      int handled = 0;
-      CuteQSGSoftwareContextCall24 call = reinterpret_cast<CuteQSGSoftwareContextCall24>(taken[24]);
-      float given = call(this, driver, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSGSoftwareContextCall24 cuteCall = reinterpret_cast<CuteQSGSoftwareContextCall24>(taken[24]);
+      float cuteGiven = cuteCall(this, driver, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSGContext::vsyncIntervalForAnimationDriver(driver);
   }
@@ -1765,10 +1770,10 @@ public:
   //  bool QSGContext::isVSyncDependent(QAnimationDriver *driver)
   bool isVSyncDependent(QAnimationDriver *driver) override {
     if (taken[25]) {
-      int handled = 0;
-      CuteQSGSoftwareContextCall25 call = reinterpret_cast<CuteQSGSoftwareContextCall25>(taken[25]);
-      bool given = call(this, driver, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSGSoftwareContextCall25 cuteCall = reinterpret_cast<CuteQSGSoftwareContextCall25>(taken[25]);
+      bool cuteGiven = cuteCall(this, driver, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSGContext::isVSyncDependent(driver);
   }
@@ -1776,10 +1781,10 @@ public:
   //  QSize QSGContext::minimumFBOSize() const
   QSize minimumFBOSize() const override {
     if (taken[26]) {
-      int handled = 0;
-      CuteQSGSoftwareContextCall26 call = reinterpret_cast<CuteQSGSoftwareContextCall26>(taken[26]);
-      const QSize * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQSGSoftwareContextCall26 cuteCall = reinterpret_cast<CuteQSGSoftwareContextCall26>(taken[26]);
+      const QSize * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QSGContext::minimumFBOSize();
   }
@@ -1788,22 +1793,36 @@ public:
   //      *renderContext)
   QSGTextNode *createTextNode(QSGRenderContext *renderContext) override {
     if (taken[27]) {
-      int handled = 0;
-      CuteQSGSoftwareContextCall27 call = reinterpret_cast<CuteQSGSoftwareContextCall27>(taken[27]);
-      void * given = call(this, renderContext, &handled);
-      if (handled) return static_cast<QSGTextNode *>(given);
+      int cuteHandled = 0;
+      CuteQSGSoftwareContextCall27 cuteCall = reinterpret_cast<CuteQSGSoftwareContextCall27>(taken[27]);
+      void * cuteGiven = cuteCall(this, renderContext, &cuteHandled);
+      if (cuteHandled) return static_cast<QSGTextNode *>(cuteGiven);
     }
     return QSGContext::createTextNode(renderContext);
+  }
+
+  //  void *QSGRendererInterface::getResource(QQuickWindow *window, const
+  //      char *resource) const
+  void *getResource(
+      QQuickWindow *window,
+      const char *resource) const override {
+    if (taken[28]) {
+      int cuteHandled = 0;
+      CuteQSGSoftwareContextCall28 cuteCall = reinterpret_cast<CuteQSGSoftwareContextCall28>(taken[28]);
+      void * cuteGiven = cuteCall(this, window, resource, &cuteHandled);
+      if (cuteHandled) return static_cast<void *>(cuteGiven);
+    }
+    return QSGRendererInterface::getResource(window, resource);
   }
 
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[28]) {
-      int handled = 0;
-      CuteQSGSoftwareContextCall28 call = reinterpret_cast<CuteQSGSoftwareContextCall28>(taken[28]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[29]) {
+      int cuteHandled = 0;
+      CuteQSGSoftwareContextCall29 cuteCall = reinterpret_cast<CuteQSGSoftwareContextCall29>(taken[29]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -1812,11 +1831,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[29]) {
-      int handled = 0;
-      CuteQSGSoftwareContextCall29 call = reinterpret_cast<CuteQSGSoftwareContextCall29>(taken[29]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[30]) {
+      int cuteHandled = 0;
+      CuteQSGSoftwareContextCall30 cuteCall = reinterpret_cast<CuteQSGSoftwareContextCall30>(taken[30]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -1825,11 +1844,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[30]) {
-      int handled = 0;
-      CuteQSGSoftwareContextCall30 call = reinterpret_cast<CuteQSGSoftwareContextCall30>(taken[30]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[31]) {
+      int cuteHandled = 0;
+      CuteQSGSoftwareContextCall31 cuteCall = reinterpret_cast<CuteQSGSoftwareContextCall31>(taken[31]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -1838,11 +1857,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[31]) {
-      int handled = 0;
-      CuteQSGSoftwareContextCall31 call = reinterpret_cast<CuteQSGSoftwareContextCall31>(taken[31]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[32]) {
+      int cuteHandled = 0;
+      CuteQSGSoftwareContextCall32 cuteCall = reinterpret_cast<CuteQSGSoftwareContextCall32>(taken[32]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -1851,11 +1870,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[32]) {
-      int handled = 0;
-      CuteQSGSoftwareContextCall32 call = reinterpret_cast<CuteQSGSoftwareContextCall32>(taken[32]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[33]) {
+      int cuteHandled = 0;
+      CuteQSGSoftwareContextCall33 cuteCall = reinterpret_cast<CuteQSGSoftwareContextCall33>(taken[33]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -1864,11 +1883,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[33]) {
-      int handled = 0;
-      CuteQSGSoftwareContextCall33 call = reinterpret_cast<CuteQSGSoftwareContextCall33>(taken[33]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[34]) {
+      int cuteHandled = 0;
+      CuteQSGSoftwareContextCall34 cuteCall = reinterpret_cast<CuteQSGSoftwareContextCall34>(taken[34]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -1877,11 +1896,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[34]) {
-      int handled = 0;
-      CuteQSGSoftwareContextCall34 call = reinterpret_cast<CuteQSGSoftwareContextCall34>(taken[34]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[35]) {
+      int cuteHandled = 0;
+      CuteQSGSoftwareContextCall35 cuteCall = reinterpret_cast<CuteQSGSoftwareContextCall35>(taken[35]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -2256,4 +2275,16 @@ void *ritual_own_ZNK18QSGSoftwareContext11getResourceEP12QQuickWindowN20QSGRende
     QQuickWindow *window,
     QSGRendererInterface::Resource resource) {
   return self->QSGSoftwareContext::getResource(window, resource);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QSGInternalRectangleNode
+//      *QSGSoftwareContext::createInternalRectangleNode()
+extern "C" Q_DECL_EXPORT
+QSGInternalRectangleNode *ritual_own_ZN18QSGSoftwareContext27createInternalRectangleNodeEv(
+    QSGSoftwareContext *self) {
+  return self->QSGSoftwareContext::createInternalRectangleNode();
 }

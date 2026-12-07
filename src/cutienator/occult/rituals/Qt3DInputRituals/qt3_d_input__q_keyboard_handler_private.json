@@ -32,6 +32,7 @@
     ],
     "ritual_ZN9Qt3DInput23QKeyboardHandlerPrivate8keyEventEPNS_9QKeyEventE": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DInput_QKeyboardHandlerPrivate": ["address"]
   }
 }

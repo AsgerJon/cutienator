@@ -82,6 +82,7 @@
     ],
     "ritual_own_ZNK23QDomDocumentTypePrivate4saveER11QTextStreamii": [
       "nothing", "address", "address", "int", "int"
-    ]
+    ],
+    "ritual_meta_type_QDomDocumentTypePrivate": ["address"]
   }
 }

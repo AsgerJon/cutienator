@@ -41,6 +41,7 @@
     "ritual_get_24QQmlDelegateModelPointer8concrete": ["int", "address"],
     "ritual_set_24QQmlDelegateModelPointer8concrete": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QQmlDelegateModelPointer": ["address"]
   }
 }

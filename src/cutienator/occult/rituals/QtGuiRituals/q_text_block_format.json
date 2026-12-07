@@ -71,6 +71,7 @@
     "ritual_drop_QTextBlockFormat__QList_QTextOption_Tab": [
       "nothing", "address"
     ],
-    "ritual_ZN16QTextBlockFormatC1ERKS_": ["address", "address"]
+    "ritual_ZN16QTextBlockFormatC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QTextBlockFormat": ["address"]
   }
 }

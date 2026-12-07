@@ -17,6 +17,7 @@
     "ritual_ZNK6QQmlSA7Binding8Bindings8constEndEv": ["address", "address"],
     "ritual_drop_QQmlSA_Binding_Bindings__QMultiHash_QString_QQmlSA_Binding_const_iterator": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlSA_Binding_Bindings": ["address"]
   }
 }

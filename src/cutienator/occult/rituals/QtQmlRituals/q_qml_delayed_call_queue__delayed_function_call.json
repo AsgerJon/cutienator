@@ -45,6 +45,13 @@
     ],
     "ritual_ZN20QQmlDelayedCallQueue19DelayedFunctionCallD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QQmlDelayedCallQueue_DelayedFunctionCall": ["address"],
+    "ritual_list_meta_type_QQmlDelayedCallQueue__DelayedFunctionCall": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QQmlDelayedCallQueue__DelayedFunctionCall": [
+      "address"
     ]
   }
 }

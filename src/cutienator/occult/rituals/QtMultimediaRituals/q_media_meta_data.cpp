@@ -293,3 +293,60 @@ void ritual_map_drop_QHash_QMediaMetaData__Key_QVariant(
     QHash<QMediaMetaData::Key, QVariant> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  the QMetaType of QMediaMetaData, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QMediaMetaData() {
+  return new QMetaType(QMetaType::fromType<QMediaMetaData>());
+}
+
+//  the meta-object moc wrote for QMediaMetaData, which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QMediaMetaData() {
+  return &QMediaMetaData::staticMetaObject;
+}
+
+//  the QMetaType of QList<QMediaMetaData::Key>, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QMediaMetaData__Key() {
+  return new QMetaType(QMetaType::fromType<QList<QMediaMetaData::Key>>());
+}
+
+//  the QMetaSequence of QList<QMediaMetaData::Key>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QMediaMetaData__Key() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QMediaMetaData::Key>>());
+}
+
+//  the QMetaType of QList<QMediaMetaData>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QMediaMetaData() {
+  return new QMetaType(QMetaType::fromType<QList<QMediaMetaData>>());
+}
+
+//  the QMetaSequence of QList<QMediaMetaData>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QMediaMetaData() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QMediaMetaData>>());
+}
+
+//  the QMetaType of QHash<QMediaMetaData::Key, QVariant>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_QMediaMetaData__Key_QVariant() {
+  return new QMetaType(QMetaType::fromType<QHash<QMediaMetaData::Key, QVariant>>());
+}
+
+//  the QMetaAssociation of QHash<QMediaMetaData::Key, QVariant>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_QMediaMetaData__Key_QVariant() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<QMediaMetaData::Key, QVariant>>());
+}

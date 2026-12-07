@@ -12,6 +12,7 @@
     "ritual_take_QMediaInputEncoderInterface": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_ZN27QMediaInputEncoderInterfaceC1Ev": ["address"]
+    "ritual_ZN27QMediaInputEncoderInterfaceC1Ev": ["address"],
+    "ritual_meta_type_QMediaInputEncoderInterface": ["address"]
   }
 }

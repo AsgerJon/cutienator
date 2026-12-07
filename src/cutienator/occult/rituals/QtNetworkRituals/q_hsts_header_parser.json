@@ -46,6 +46,7 @@
     ],
     "ritual_ZN17QHstsHeaderParser14parseSTSHeaderEv": ["bool", "address"],
     "ritual_ZN17QHstsHeaderParser14parseDirectiveEv": ["bool", "address"],
-    "ritual_ZN17QHstsHeaderParser9nextTokenEv": ["bool", "address"]
+    "ritual_ZN17QHstsHeaderParser9nextTokenEv": ["bool", "address"],
+    "ritual_meta_type_QHstsHeaderParser": ["address"]
   }
 }

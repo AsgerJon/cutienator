@@ -19,6 +19,7 @@
     "ritual_get_24QSSGRenderResourceLoader6meshes": ["address", "address"],
     "ritual_set_24QSSGRenderResourceLoader6meshes": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGRenderResourceLoader": ["address"]
   }
 }

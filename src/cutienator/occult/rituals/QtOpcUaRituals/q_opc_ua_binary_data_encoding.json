@@ -157,6 +157,7 @@
     ],
     "ritual_cute_opc_ua_encode_value_array_or_scalar": [
       "int", "address", "chars", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpcUaBinaryDataEncoding": ["address"]
   }
 }

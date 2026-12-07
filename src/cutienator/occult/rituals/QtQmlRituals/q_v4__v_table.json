@@ -124,6 +124,8 @@
       "nothing", "address", "address"
     ],
     "ritual_get_3QV46VTable8metacall": ["address", "address"],
-    "ritual_set_3QV46VTable8metacall": ["nothing", "address", "address"]
+    "ritual_set_3QV46VTable8metacall": ["nothing", "address", "address"],
+    "ritual_meta_type_QV4_VTable": ["address"],
+    "ritual_list_meta_type_QV4__VTable": ["address"]
   }
 }

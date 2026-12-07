@@ -38,6 +38,9 @@
     "ritual_get_18QQDMIncubationTask13proxiedObject": ["address", "address"],
     "ritual_set_18QQDMIncubationTask13proxiedObject": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQDMIncubationTask": ["address"],
+    "ritual_list_meta_type_QQDMIncubationTask_ptr": ["address"],
+    "ritual_list_meta_sequence_QQDMIncubationTask_ptr": ["address"]
   }
 }

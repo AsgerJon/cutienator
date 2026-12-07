@@ -14,6 +14,7 @@
     "ritual_get_11QPathVertex1x": ["double", "address"],
     "ritual_set_11QPathVertex1x": ["nothing", "address", "double"],
     "ritual_get_11QPathVertex1y": ["double", "address"],
-    "ritual_set_11QPathVertex1y": ["nothing", "address", "double"]
+    "ritual_set_11QPathVertex1y": ["nothing", "address", "double"],
+    "ritual_meta_type_QPathVertex": ["address"]
   }
 }

@@ -324,6 +324,88 @@ else:
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QV4',)
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_list_layout', 'ListLayout.Role'): 'ListLayout.Role',
+      ('_list_model', 'ListModel.ElementSync'): 'ListModel.ElementSync',
+      ('_q_qml_adaptor_model',
+       'QQmlAdaptorModel.Accessors'):
+          'QQmlAdaptorModel.Accessors',
+      ('_q_qml_change_set', 'QQmlChangeSet.Change'): 'QQmlChangeSet.Change',
+      ('_q_qml_change_set',
+       'QQmlChangeSet.ChangeData'):
+          'QQmlChangeSet.ChangeData',
+      ('_q_qml_change_set',
+       'QQmlChangeSet.MoveKey'):
+          'QQmlChangeSet.MoveKey',
+      ('_q_qml_delegate_model_item',
+       'QQmlDelegateModelItem.ObjectReference'):
+          'QQmlDelegateModelItem.ObjectReference',
+      ('_q_qml_delegate_model_item',
+       'QQmlDelegateModelItem.ObjectSpanReference'):
+          'QQmlDelegateModelItem.ObjectSpanReference',
+      ('_q_qml_delegate_model_item',
+       'QQmlDelegateModelItem.ScriptReference'):
+          'QQmlDelegateModelItem.ScriptReference',
+      ('_q_qml_function_filter_private',
+       'QQmlFunctionFilterPrivate.ParameterCache'):
+          'QQmlFunctionFilterPrivate.ParameterCache',
+      ('_q_qml_function_filter_private',
+       'QQmlFunctionFilterPrivate.ParameterInfo'):
+          'QQmlFunctionFilterPrivate.ParameterInfo',
+      ('_q_qml_list_compositor',
+       'QQmlListCompositor.Change'):
+          'QQmlListCompositor.Change',
+      ('_q_qml_list_compositor',
+       'QQmlListCompositor.Insert'):
+          'QQmlListCompositor.Insert',
+      ('_q_qml_list_compositor',
+       'QQmlListCompositor.MovedFlags'):
+          'QQmlListCompositor.MovedFlags',
+      ('_q_qml_list_compositor',
+       'QQmlListCompositor.Range'):
+          'QQmlListCompositor.Range',
+      ('_q_qml_list_compositor',
+       'QQmlListCompositor.Remove'):
+          'QQmlListCompositor.Remove',
+      ('_q_qml_list_compositor',
+       'QQmlListCompositor.insert_iterator'):
+          'QQmlListCompositor.insert_iterator',
+      ('_q_qml_list_compositor',
+       'QQmlListCompositor.iterator'):
+          'QQmlListCompositor.iterator',
+      ('_q_qml_list_model',
+       'QQmlListModel.ElementSync'):
+          'QQmlListModel.ElementSync',
+      ('_q_qml_list_model_worker_agent',
+       'QQmlListModelWorkerAgent.Sync'):
+          'QQmlListModelWorkerAgent.Sync',
+      ('_q_qml_range_filter',
+       'QQmlRangeFilter.RangeExclusiveBoundary'):
+          'QQmlRangeFilter.RangeExclusiveBoundary',
+      ('_q_qml_reusable_delegate_model_items_pool',
+       'QQmlReusableDelegateModelItemsPool.PoolItem'):
+          'QQmlReusableDelegateModelItemsPool.PoolItem',
+      ('_q_qml_tree_model_to_table_model',
+       'QQmlTreeModelToTableModel.DataChangedParams'):
+          'QQmlTreeModelToTableModel.DataChangedParams',
+      ('_q_qml_tree_model_to_table_model',
+       'QQmlTreeModelToTableModel.SignalFreezer'):
+          'QQmlTreeModelToTableModel.SignalFreezer',
+      ('_q_qml_tree_model_to_table_model',
+       'QQmlTreeModelToTableModel.TreeItem'):
+          'QQmlTreeModelToTableModel.TreeItem',
+      ('_q_sort_filter_proxy_model_helper',
+       'QSortFilterProxyModelHelper.Mapping'):
+          'QSortFilterProxyModelHelper.Mapping',
+      ('_q_v4__heap__model_object', 'ModelObject'): 'QV4.Heap.ModelObject',
+      ('_q_v4__heap__q_qml_delegate_model_item_object',
+       'QQmlDelegateModelItemObject'):
+          'QV4.Heap.QQmlDelegateModelItemObject',
+      ('_q_v4__model_object', 'ModelObject'): 'QV4.ModelObject',
+  }
 
 
   def __getattr__(name: str) -> Any:

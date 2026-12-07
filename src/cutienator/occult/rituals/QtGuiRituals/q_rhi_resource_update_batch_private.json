@@ -50,6 +50,7 @@
     ],
     "ritual_ZN30QRhiResourceUpdateBatchPrivate4freeEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QRhiResourceUpdateBatchPrivate": ["address"]
   }
 }

@@ -38,6 +38,7 @@
     "ritual_get_16QLayoutStyleInfo13m_styleOption": ["address", "address"],
     "ritual_set_16QLayoutStyleInfo13m_styleOption": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QLayoutStyleInfo": ["address"]
   }
 }

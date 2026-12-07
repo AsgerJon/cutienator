@@ -28,6 +28,10 @@
     "ritual_drop_QIconvCodec__iconv_t": ["nothing", "address"],
     "ritual_get_11QIconvCodec10utf16Codec": ["address", "address"],
     "ritual_set_11QIconvCodec10utf16Codec": ["nothing", "address", "address"],
-    "ritual_drop_QIconvCodec__libiconv_t": ["nothing", "address"]
+    "ritual_drop_QIconvCodec__libiconv_t": ["nothing", "address"],
+    "ritual_own_ZNK11QIconvCodec16convertToUnicodeEPKciPN20QStringConverterBase5StateE": [
+      "text", "address", "chars", "int", "address"
+    ],
+    "ritual_meta_type_QIconvCodec": ["address"]
   }
 }

@@ -332,3 +332,42 @@ void ritual_map_drop_QMultiHash_QBluetoothUuid_QByteArray(
     QMultiHash<QBluetoothUuid, QByteArray> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QBluetoothUuid, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QBluetoothUuid() {
+  return new QMetaType(QMetaType::fromType<QBluetoothUuid>());
+}
+
+//  the QMetaType of QList<QBluetoothUuid>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QBluetoothUuid() {
+  return new QMetaType(QMetaType::fromType<QList<QBluetoothUuid>>());
+}
+
+//  the QMetaSequence of QList<QBluetoothUuid>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QBluetoothUuid() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QBluetoothUuid>>());
+}
+
+//  the QMetaType of QMultiHash<QBluetoothUuid, QByteArray>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QMultiHash_QBluetoothUuid_QByteArray() {
+  return new QMetaType(QMetaType::fromType<QMultiHash<QBluetoothUuid, QByteArray>>());
+}
+
+//  the QMetaAssociation of QMultiHash<QBluetoothUuid, QByteArray>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QMultiHash_QBluetoothUuid_QByteArray() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QMultiHash<QBluetoothUuid, QByteArray>>());
+}

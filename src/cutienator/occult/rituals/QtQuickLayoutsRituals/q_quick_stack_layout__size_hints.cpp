@@ -44,3 +44,16 @@ void ritual_ZN17QQuickStackLayout9SizeHintsD1Ev(
     QQuickStackLayout::SizeHints *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QQuickStackLayout::SizeHints, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQuickStackLayout_SizeHints() {
+  return new QMetaType(QMetaType::fromType<QQuickStackLayout::SizeHints>());
+}

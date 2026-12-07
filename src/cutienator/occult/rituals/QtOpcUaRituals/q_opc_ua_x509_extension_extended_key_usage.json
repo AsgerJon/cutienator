@@ -21,6 +21,7 @@
     ],
     "ritual_ZNK35QOpcUaX509ExtensionExtendedKeyUsage8keyUsageENS_8KeyUsageE": [
       "bool", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QOpcUaX509ExtensionExtendedKeyUsage": ["address"]
   }
 }

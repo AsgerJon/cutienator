@@ -180,6 +180,12 @@
     "ritual_get_26QQuickShapeGenericRenderer4m_sp": ["address", "address"],
     "ritual_set_26QQuickShapeGenericRenderer4m_sp": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN26QQuickShapeGenericRenderer9beginSyncEiPb": [
+      "nothing", "address", "int", "address"
+    ],
+    "ritual_own_ZN26QQuickShapeGenericRenderer16setAsyncCallbackEPFvPvES0_": [
+      "nothing", "address", "address", "address"
     ]
   }
 }

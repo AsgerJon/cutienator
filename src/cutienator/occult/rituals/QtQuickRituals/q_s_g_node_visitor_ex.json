@@ -76,6 +76,7 @@
       "nothing", "address", "address"
     ],
     "ritual_take_QSGNodeVisitorEx": ["bool", "address", "chars", "address"],
-    "ritual_ZN16QSGNodeVisitorExC1Ev": ["address"]
+    "ritual_ZN16QSGNodeVisitorExC1Ev": ["address"],
+    "ritual_meta_type_QSGNodeVisitorEx": ["address"]
   }
 }

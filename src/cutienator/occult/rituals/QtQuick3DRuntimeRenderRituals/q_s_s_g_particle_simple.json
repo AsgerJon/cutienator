@@ -23,6 +23,7 @@
     "ritual_get_18QSSGParticleSimple5color": ["address", "address"],
     "ritual_set_18QSSGParticleSimple5color": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGParticleSimple": ["address"]
   }
 }

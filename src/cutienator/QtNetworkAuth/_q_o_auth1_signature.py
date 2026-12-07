@@ -76,6 +76,9 @@ class QOAuth1Signature(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QOAuth1Signature back gives a copy the ritual made
     for Python, in a new cute QOAuth1Signature.
+  - Qt's QOAuth1Signature has static functions beside functions of the object
+    at 'plainText'. Through an object, as in C++, a call only a static
+    function takes is handed to it, through the class.
   """
 
   #  The enums Qt writes inside QOAuth1Signature, each a class in here as in
@@ -378,6 +381,16 @@ class QOAuth1Signature(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QByteArray
     return QByteArray._cuteOwning(address)
+
+  @overload(str, str)
+  def plainText(self, *args: object, **kwargs: object) -> QByteArray:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QOAuth1Signature.plainText(...)',
+    which calls Qt's 'static QByteArray QOAuth1Signature::plainText(const
+    QString &clientSharedSecret, const QString &tokenSecret)'.
+    """
+    return QOAuth1Signature.plainText(*args, **kwargs)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

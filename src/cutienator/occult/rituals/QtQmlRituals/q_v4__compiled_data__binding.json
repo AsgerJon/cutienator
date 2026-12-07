@@ -72,6 +72,7 @@
     ],
     "ritual_set_3QV412CompiledData7Binding13valueLocation": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_CompiledData_Binding": ["address"]
   }
 }

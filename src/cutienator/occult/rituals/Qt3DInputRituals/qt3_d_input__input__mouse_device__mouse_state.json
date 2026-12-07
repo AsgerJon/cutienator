@@ -53,6 +53,7 @@
     ],
     "ritual_set_9Qt3DInput5Input11MouseDevice10MouseState13centerPressed": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_Qt3DInput_Input_MouseDevice_MouseState": ["address"]
   }
 }

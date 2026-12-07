@@ -112,6 +112,7 @@
     ],
     "ritual_set_18qdesigner_internal19DeleteWidgetCommand14m_parentWidget": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_qdesigner_internal_DeleteWidgetCommand": ["address"]
   }
 }

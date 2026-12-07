@@ -13,6 +13,7 @@
     "ritual_own_ZNK17QAccessibleSlider4textEN11QAccessible4TextE": [
       "text", "address", "int"
     ],
-    "ritual_ZN17QAccessibleSliderC1EP7QWidget": ["address", "address"]
+    "ritual_ZN17QAccessibleSliderC1EP7QWidget": ["address", "address"],
+    "ritual_meta_type_QAccessibleSlider": ["address"]
   }
 }

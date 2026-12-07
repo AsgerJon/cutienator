@@ -44,6 +44,10 @@
     "ritual_list_at_QWebEngineExtensionInfo": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QWebEngineExtensionInfo": ["nothing", "address"]
+    "ritual_list_drop_QWebEngineExtensionInfo": ["nothing", "address"],
+    "ritual_meta_type_QWebEngineExtensionInfo": ["address"],
+    "ritual_method_list_QWebEngineExtensionInfo": ["address"],
+    "ritual_list_meta_type_QWebEngineExtensionInfo": ["address"],
+    "ritual_list_meta_sequence_QWebEngineExtensionInfo": ["address"]
   }
 }

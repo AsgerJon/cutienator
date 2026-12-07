@@ -52,6 +52,7 @@
       "nothing", "address", "address"
     ],
     "ritual_get_13QGestureEvent8m_widget": ["address", "address"],
-    "ritual_set_13QGestureEvent8m_widget": ["nothing", "address", "address"]
+    "ritual_set_13QGestureEvent8m_widget": ["nothing", "address", "address"],
+    "ritual_meta_type_QGestureEvent": ["address"]
   }
 }

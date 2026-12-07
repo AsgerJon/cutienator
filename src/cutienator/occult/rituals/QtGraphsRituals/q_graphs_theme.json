@@ -332,6 +332,8 @@
     ],
     "ritual_drop_QGraphsTheme__QQmlListProperty_QObject": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_list_meta_type_QGraphsTheme_ptr": ["address"],
+    "ritual_list_meta_sequence_QGraphsTheme_ptr": ["address"]
   }
 }

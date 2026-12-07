@@ -82,6 +82,9 @@
     ],
     "ritual_set_19QtMultimediaPrivate24QPlatformAudioSinkStream29m_pullIODeviceReentrancyGuard": [
       "nothing", "address", "bool"
+    ],
+    "ritual_meta_type_QtMultimediaPrivate_QPlatformAudioSinkStream": [
+      "address"
     ]
   }
 }

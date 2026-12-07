@@ -21,22 +21,24 @@ from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import WAIT
+from ..occult import Rituals
 from ..QtGui import QAccessible, QAccessibleEditableTextInterface
 from ..QtGui import QAccessibleInterface, QAccessibleTextInterface
 from ..QtGui import QAccessibleValueInterface
 from . import QAccessibleWidgetV2
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
   from ..QtCore import QPoint, QRect, QVariant
-  from . import QAbstractSpinBox
+  from . import QAbstractSpinBox, QWidget
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QPoint = WAIT['QPoint']
   QVariant = WAIT['QVariant']
+  QWidget = WAIT['QWidget']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -71,22 +73,16 @@ class QAccessibleAbstractSpinBox(QAccessibleWidgetV2, QAccessibleValueInterface,
   'selection', 'textBeforeOffset', 'textAfterOffset', 'textAtOffset',
   'removeSelection', 'setCursorPosition', 'setSelection', 'characterCount',
   'scrollToSubstring', 'deleteText', 'insertText', 'replaceText',
-  'abstractSpinBox', 'lineEditIface'. None can be made from Python: one comes
-  out of a function of another class that gives one back. The data members of
-  Qt's QAccessibleAbstractSpinBox that Python can read are attributes, 1 in
-  all: 'lineEdit'; see the section 'NAMESPACE'.
+  'abstractSpinBox', 'lineEditIface'. It can be made from Python, in 1 way;
+  see '__init__'. The data members of Qt's QAccessibleAbstractSpinBox that
+  Python can read are attributes, 1 in all: 'lineEdit'; see the section
+  'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QAccessibleAbstractSpinBox::~QAccessibleAbstractSpinBox()': the
     destructor: Python never removes a C++ QAccessibleAbstractSpinBox.
-
-  What has no ritual
-  ------------------
-
-  1 of the 31 functions Qt declares: 1 leans on 'non-virtual thunk to
-  QAccessibleAbstractSpinBox.
 
   What to expect
   --------------
@@ -99,9 +95,6 @@ class QAccessibleAbstractSpinBox(QAccessibleWidgetV2, QAccessibleValueInterface,
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QAccessibleAbstractSpinBox.
-  - Each name of Qt's QAccessibleAbstractSpinBox that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -361,8 +354,12 @@ class QAccessibleAbstractSpinBox(QAccessibleWidgetV2, QAccessibleValueInterface,
     #      *startOffset, int *endOffset) const
     startOffset = ctypes.c_int()
     endOffset = ctypes.c_int()
+    ritual = 'ritual_ZNK26QAccessibleAbstractSpinBox10attributesEiPiS0_'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK26QAccessibleAbstractSpinBox10attributesEiPiS0_')
     given = self.uglySide.call(
-        'ritual_ZNK26QAccessibleAbstractSpinBox10attributesEiPiS0_',
+        ritual,
         offset, ctypes.addressof(startOffset), ctypes.addressof(endOffset),
     )
     return given, startOffset.value, endOffset.value
@@ -483,9 +480,15 @@ class QAccessibleAbstractSpinBox(QAccessibleWidgetV2, QAccessibleValueInterface,
     #      *startOffset) const
     endOffset = ctypes.c_int()
     startOffset = ctypes.c_int()
-    given = self.uglySide.call(
+    ritual = (
         'ritual_ZNK26QAccessibleAbstractSpinBox16textBeforeOffsetEiN11QAcce'
-        'ssible16TextBoundaryTypeEPiS2_',
+        'ssible16TextBoundaryTypeEPiS2_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK26QAccessibleAbstractSpinBox16textBeforeOffsetEiN1'
+          '1QAccessible16TextBoundaryTypeEPiS2_')
+    given = self.uglySide.call(
+        ritual,
         offset, boundaryType.value, ctypes.addressof(endOffset),
         ctypes.addressof(startOffset),
     )
@@ -526,9 +529,15 @@ class QAccessibleAbstractSpinBox(QAccessibleWidgetV2, QAccessibleValueInterface,
     #      *endOffset) const
     startOffset = ctypes.c_int()
     endOffset = ctypes.c_int()
-    given = self.uglySide.call(
+    ritual = (
         'ritual_ZNK26QAccessibleAbstractSpinBox15textAfterOffsetEiN11QAcces'
-        'sible16TextBoundaryTypeEPiS2_',
+        'sible16TextBoundaryTypeEPiS2_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK26QAccessibleAbstractSpinBox15textAfterOffsetEiN11'
+          'QAccessible16TextBoundaryTypeEPiS2_')
+    given = self.uglySide.call(
+        ritual,
         offset, boundaryType.value, ctypes.addressof(startOffset),
         ctypes.addressof(endOffset),
     )
@@ -569,9 +578,15 @@ class QAccessibleAbstractSpinBox(QAccessibleWidgetV2, QAccessibleValueInterface,
     #      *endOffset) const
     startOffset = ctypes.c_int()
     endOffset = ctypes.c_int()
-    given = self.uglySide.call(
+    ritual = (
         'ritual_ZNK26QAccessibleAbstractSpinBox12textAtOffsetEiN11QAccessib'
-        'le16TextBoundaryTypeEPiS2_',
+        'le16TextBoundaryTypeEPiS2_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK26QAccessibleAbstractSpinBox12textAtOffsetEiN11QAc'
+          'cessible16TextBoundaryTypeEPiS2_')
+    given = self.uglySide.call(
+        ritual,
         offset, boundaryType.value, ctypes.addressof(startOffset),
         ctypes.addressof(endOffset),
     )
@@ -748,23 +763,29 @@ class QAccessibleAbstractSpinBox(QAccessibleWidgetV2, QAccessibleValueInterface,
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QWidget)
+  @overload(NoneType)
+  def __init__(self, w: Optional[QWidget]) -> None:
     """
-    Qt's 'QAccessibleAbstractSpinBox::QAccessibleAbstractSpinBox(QWidget
-    *w)': leans on 'non-virtual thunk to
-    QAccessibleAbstractSpinBox::attributes(int, int*, int*) const', which
-    Qt's source does not mark for use from outside Qt and has no code for
-    that could be taken.
+    Notes what was given, for Qt's
+    'QAccessibleAbstractSpinBox::QAccessibleAbstractSpinBox(QWidget *w)',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qaccessibleabstractspinbox.html
+
+    Parameters
+    ----------
+
+    w : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QAccessibleAbstractSpinBox.__init__' has no cute function yet. "
-        "Qt's "
-        "'QAccessibleAbstractSpinBox::QAccessibleAbstractSpinBox(QWidget "
-        "*w)': leans on 'non-virtual thunk to "
-        "QAccessibleAbstractSpinBox::attributes(int, int*, int*) const', "
-        "which Qt's source does not mark for use from outside Qt and has no "
-        "code for that could be taken.")
+    #  QAccessibleAbstractSpinBox::QAccessibleAbstractSpinBox(QWidget *w)
+    self._noteCreation(QAccessibleAbstractSpinBox, lambda: Rituals.callFrom(
+        'QtWidgets', 'ritual_ZN26QAccessibleAbstractSpinBoxC1EP7QWidget',
+        self._addressOf(w),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -870,8 +891,11 @@ class QAccessibleAbstractSpinBox(QAccessibleWidgetV2, QAccessibleValueInterface,
     #      *startOffset, int *endOffset) const
     startOffset = ctypes.c_int()
     endOffset = ctypes.c_int()
+    ritual = 'ritual_ZNK26QAccessibleAbstractSpinBox9selectionEiPiS0_'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK26QAccessibleAbstractSpinBox9selectionEiPiS0_'
     self.uglySide.call(
-        'ritual_ZNK26QAccessibleAbstractSpinBox9selectionEiPiS0_',
+        ritual,
         selectionIndex, ctypes.addressof(startOffset),
         ctypes.addressof(endOffset),
     )

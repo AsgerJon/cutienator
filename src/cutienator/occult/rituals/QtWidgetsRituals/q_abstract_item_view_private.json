@@ -626,6 +626,10 @@
     ],
     "ritual_set_24QAbstractItemViewPrivate10persistent": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_own_ZN24QAbstractItemViewPrivate6dropOnEP10QDropEventPiS2_P11QModelIndex": [
+      "bool", "address", "address", "address", "address", "address"
+    ],
+    "ritual_meta_type_QAbstractItemViewPrivate": ["address"]
   }
 }

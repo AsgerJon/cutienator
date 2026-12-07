@@ -65,6 +65,7 @@
     "ritual_get_24QQuickVectorImagePrivate9incubator": ["address", "address"],
     "ritual_set_24QQuickVectorImagePrivate9incubator": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickVectorImagePrivate": ["address"]
   }
 }

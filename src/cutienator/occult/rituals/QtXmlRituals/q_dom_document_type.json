@@ -17,6 +17,7 @@
     "ritual_ZN16QDomDocumentTypeC1EP23QDomDocumentTypePrivate": [
       "address", "address"
     ],
-    "ritual_ZN16QDomDocumentTypeD1Ev": ["nothing", "address"]
+    "ritual_ZN16QDomDocumentTypeD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QDomDocumentType": ["address"]
   }
 }

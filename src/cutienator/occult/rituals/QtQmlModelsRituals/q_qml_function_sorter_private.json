@@ -23,6 +23,10 @@
     ],
     "ritual_set_25QQmlFunctionSorterPrivate18m_rhsParameterData": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QQmlFunctionSorterPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QQmlFunctionSorterPrivate": ["address"]
   }
 }

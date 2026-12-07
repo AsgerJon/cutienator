@@ -19,6 +19,7 @@
     "ritual_get_21QMicrophonePermission1U4data": ["address", "address"],
     "ritual_set_21QMicrophonePermission1U4data": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QMicrophonePermission_U": ["address"]
   }
 }

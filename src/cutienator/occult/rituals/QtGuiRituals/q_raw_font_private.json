@@ -28,6 +28,7 @@
     "ritual_get_15QRawFontPrivate3ref": ["address", "address"],
     "ritual_set_15QRawFontPrivate3ref": ["nothing", "address", "address"],
     "ritual_get_15QRawFontPrivate6thread": ["address", "address"],
-    "ritual_set_15QRawFontPrivate6thread": ["nothing", "address", "address"]
+    "ritual_set_15QRawFontPrivate6thread": ["nothing", "address", "address"],
+    "ritual_meta_type_QRawFontPrivate": ["address"]
   }
 }

@@ -150,6 +150,7 @@
     ],
     "ritual_set_28QSGSoftwareRenderListBuilder10m_renderer": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSGSoftwareRenderListBuilder": ["address"]
   }
 }

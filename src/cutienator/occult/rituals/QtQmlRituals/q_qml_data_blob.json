@@ -132,6 +132,9 @@
       "nothing", "address", "address"
     ],
     "ritual_get_12QQmlDataBlob6m_data": ["address", "address"],
-    "ritual_set_12QQmlDataBlob6m_data": ["nothing", "address", "address"]
+    "ritual_set_12QQmlDataBlob6m_data": ["nothing", "address", "address"],
+    "ritual_meta_type_QQmlDataBlob": ["address"],
+    "ritual_list_meta_type_QQmlDataBlob_ptr": ["address"],
+    "ritual_list_meta_sequence_QQmlDataBlob_ptr": ["address"]
   }
 }

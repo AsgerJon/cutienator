@@ -13,6 +13,7 @@
     ],
     "ritual_ZN3QV412SymbolObject16defaultPrototypeEPNS_15ExecutionEngineE": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_SymbolObject": ["address"]
   }
 }

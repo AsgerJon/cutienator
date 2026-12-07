@@ -44,6 +44,10 @@
     "ritual_get_19QLocalServerPrivate13listenBacklog": ["int", "address"],
     "ritual_set_19QLocalServerPrivate13listenBacklog": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_take_QLocalServerPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QLocalServerPrivate": ["address"]
   }
 }

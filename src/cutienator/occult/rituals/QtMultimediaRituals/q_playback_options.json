@@ -40,6 +40,8 @@
     "ritual_ZltRK16QPlaybackOptionsS1_": ["bool", "address", "address"],
     "ritual_ZgtRK16QPlaybackOptionsS1_": ["bool", "address", "address"],
     "ritual_ZleRK16QPlaybackOptionsS1_": ["bool", "address", "address"],
-    "ritual_ZgeRK16QPlaybackOptionsS1_": ["bool", "address", "address"]
+    "ritual_ZgeRK16QPlaybackOptionsS1_": ["bool", "address", "address"],
+    "ritual_meta_type_QPlaybackOptions": ["address"],
+    "ritual_method_list_QPlaybackOptions": ["address"]
   }
 }

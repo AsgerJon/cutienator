@@ -25,6 +25,9 @@
     ],
     "ritual_set_29QHttpNetworkConnectionPrivate19ParseRedirectResult9errorCode": [
       "nothing", "address", "int"
+    ],
+    "ritual_meta_type_QHttpNetworkConnectionPrivate_ParseRedirectResult": [
+      "address"
     ]
   }
 }

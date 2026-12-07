@@ -23,6 +23,7 @@
     ],
     "ritual_ZN21QStyleKitStylePrivate15MetricsCacheKeyD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QStyleKitStylePrivate_MetricsCacheKey": ["address"]
   }
 }

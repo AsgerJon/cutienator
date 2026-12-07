@@ -226,3 +226,20 @@ bool ritual_ZN34QOAuthUriSchemeReplyHandlerPrivate20_q_handleRedirectUrlERK4QUrl
 }
 
 #endif  // QT_CONFIG(urischeme_replyhandler)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(urischeme_replyhandler)
+
+//  the QMetaType of QOAuthUriSchemeReplyHandlerPrivate, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QOAuthUriSchemeReplyHandlerPrivate() {
+  return new QMetaType(QMetaType::fromType<QOAuthUriSchemeReplyHandlerPrivate>());
+}
+
+#endif  // QT_CONFIG(urischeme_replyhandler)

@@ -143,3 +143,32 @@ void ritual_list_drop_QQmlFunctionFilterPrivate__ParameterInfo(
 }
 
 #endif  // QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
+
+//  the QMetaType of QQmlFunctionFilterPrivate::ParameterInfo, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlFunctionFilterPrivate_ParameterInfo() {
+  return new QMetaType(QMetaType::fromType<QQmlFunctionFilterPrivate::ParameterInfo>());
+}
+
+//  the QMetaType of QList<QQmlFunctionFilterPrivate::ParameterInfo>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QQmlFunctionFilterPrivate__ParameterInfo() {
+  return new QMetaType(QMetaType::fromType<QList<QQmlFunctionFilterPrivate::ParameterInfo>>());
+}
+
+//  the QMetaSequence of QList<QQmlFunctionFilterPrivate::ParameterInfo>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QQmlFunctionFilterPrivate__ParameterInfo() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QQmlFunctionFilterPrivate::ParameterInfo>>());
+}
+
+#endif  // QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)

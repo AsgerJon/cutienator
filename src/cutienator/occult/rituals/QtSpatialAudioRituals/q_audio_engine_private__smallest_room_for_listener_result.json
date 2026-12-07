@@ -22,6 +22,9 @@
     ],
     "ritual_ZN19QAudioEnginePrivate29SmallestRoomForListenerResultD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QAudioEnginePrivate_SmallestRoomForListenerResult": [
+      "address"
     ]
   }
 }

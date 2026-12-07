@@ -13,6 +13,7 @@
     ],
     "ritual_ZN10QLocal8BitD1Ev": ["nothing", "address"],
     "ritual_ZN10QLocal8BitC1Ev": ["address"],
-    "ritual_ZN10QLocal8BitC1ERKS_": ["address", "address"]
+    "ritual_ZN10QLocal8BitC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QLocal8Bit": ["address"]
   }
 }

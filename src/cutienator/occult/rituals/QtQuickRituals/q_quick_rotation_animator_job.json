@@ -25,6 +25,7 @@
     "ritual_get_25QQuickRotationAnimatorJob11m_direction": ["int", "address"],
     "ritual_set_25QQuickRotationAnimatorJob11m_direction": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QQuickRotationAnimatorJob": ["address"]
   }
 }

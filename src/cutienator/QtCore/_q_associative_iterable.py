@@ -19,8 +19,10 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from . import QAssociativeConstIterator, QAssociativeIterator
+  from typing import Never
+
   from . import QMetaAssociation, QMetaType, QVariant
+  from . import QAssociativeConstIterator, QAssociativeIterator
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -102,139 +104,6 @@ class QAssociativeIterable(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def begin(self) -> QAssociativeConstIterator:
-    """
-    Calls Qt's 'const_iterator QAssociativeIterable::begin() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qassociativeiterable.html#begin
-
-    Returns
-    -------
-
-    QAssociativeConstIterator
-      A new cute QAssociativeConstIterator around the copy Qt gave back.
-      Python owns it.
-    """
-    #  const_iterator QAssociativeIterable::begin() const
-    address = self.uglySide.call('ritual_ZNK20QAssociativeIterable5beginEv')
-    return self._ownConstIterator(address)
-
-  def end(self) -> QAssociativeConstIterator:
-    """
-    Calls Qt's 'const_iterator QAssociativeIterable::end() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qassociativeiterable.html#end
-
-    Returns
-    -------
-
-    QAssociativeConstIterator
-      A new cute QAssociativeConstIterator around the copy Qt gave back.
-      Python owns it.
-    """
-    #  const_iterator QAssociativeIterable::end() const
-    address = self.uglySide.call('ritual_ZNK20QAssociativeIterable3endEv')
-    return self._ownConstIterator(address)
-
-  def constBegin(self) -> QAssociativeConstIterator:
-    """
-    Calls Qt's 'const_iterator QAssociativeIterable::constBegin() const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qassociativeiterable.html#constBegin
-
-    Returns
-    -------
-
-    QAssociativeConstIterator
-      A new cute QAssociativeConstIterator around the copy Qt gave back.
-      Python owns it.
-    """
-    #  const_iterator QAssociativeIterable::constBegin() const
-    address = self.uglySide.call(
-        'ritual_ZNK20QAssociativeIterable10constBeginEv',
-    )
-    return self._ownConstIterator(address)
-
-  def constEnd(self) -> QAssociativeConstIterator:
-    """
-    Calls Qt's 'const_iterator QAssociativeIterable::constEnd() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qassociativeiterable.html#constEnd
-
-    Returns
-    -------
-
-    QAssociativeConstIterator
-      A new cute QAssociativeConstIterator around the copy Qt gave back.
-      Python owns it.
-    """
-    #  const_iterator QAssociativeIterable::constEnd() const
-    address = self.uglySide.call(
-        'ritual_ZNK20QAssociativeIterable8constEndEv',
-    )
-    return self._ownConstIterator(address)
-
-  @overload(QVariant)
-  def find(self, key: QVariant) -> QAssociativeConstIterator:
-    """
-    Calls Qt's 'const_iterator QAssociativeIterable::find(const QVariant
-    &key) const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qassociativeiterable.html#find
-
-    Parameters
-    ----------
-
-    key : QVariant
-      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
-      own.
-
-    Returns
-    -------
-
-    QAssociativeConstIterator
-      A new cute QAssociativeConstIterator around the copy Qt gave back.
-      Python owns it.
-    """
-    #  const_iterator QAssociativeIterable::find(const QVariant &key) const
-    address = self.uglySide.call(
-        'ritual_ZNK20QAssociativeIterable4findERK8QVariant',
-        self._valueOf(key),
-    )
-    return self._ownConstIterator(address)
-
-  @overload(QVariant)
-  def constFind(self, key: QVariant) -> QAssociativeConstIterator:
-    """
-    Calls Qt's 'const_iterator QAssociativeIterable::constFind(const
-    QVariant &key) const'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qassociativeiterable.html#constFind
-
-    Parameters
-    ----------
-
-    key : QVariant
-      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
-      own.
-
-    Returns
-    -------
-
-    QAssociativeConstIterator
-      A new cute QAssociativeConstIterator around the copy Qt gave back.
-      Python owns it.
-    """
-    #  const_iterator QAssociativeIterable::constFind(const QVariant &key)
-    #      const
-    address = self.uglySide.call(
-        'ritual_ZNK20QAssociativeIterable9constFindERK8QVariant',
-        self._valueOf(key),
-    )
-    return self._ownConstIterator(address)
-
   @overload(QVariant)
   def value(self, key: QVariant) -> QVariant:
     """
@@ -306,14 +175,6 @@ class QAssociativeIterable(CuteMixin, metaclass=MetaCute):
         self._valueOf(key), self._valueOf(mapped),
     )
 
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
   @staticmethod
   def _ownConstIterator(address: int) -> QAssociativeConstIterator:
     """
@@ -344,6 +205,14 @@ class QAssociativeIterable(CuteMixin, metaclass=MetaCute):
     iterator.uglySide.setDeleteRitual(
         'ritual_drop_QAssociativeIterable__QAssociativeIterable_iterator')
     return iterator
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -428,76 +297,6 @@ class QAssociativeIterable(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def mutableBegin(self) -> QAssociativeIterator:
-    """
-    Calls Qt's 'iterator QAssociativeIterable::mutableBegin()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qassociativeiterable.html#mutableBegin
-
-    Returns
-    -------
-
-    QAssociativeIterator
-      A new cute QAssociativeIterator around the copy Qt gave back. Python
-      owns it.
-    """
-    #  iterator QAssociativeIterable::mutableBegin()
-    address = self.uglySide.call(
-        'ritual_ZN20QAssociativeIterable12mutableBeginEv',
-    )
-    return self._ownIterator(address)
-
-  def mutableEnd(self) -> QAssociativeIterator:
-    """
-    Calls Qt's 'iterator QAssociativeIterable::mutableEnd()'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qassociativeiterable.html#mutableEnd
-
-    Returns
-    -------
-
-    QAssociativeIterator
-      A new cute QAssociativeIterator around the copy Qt gave back. Python
-      owns it.
-    """
-    #  iterator QAssociativeIterable::mutableEnd()
-    address = self.uglySide.call(
-        'ritual_ZN20QAssociativeIterable10mutableEndEv',
-    )
-    return self._ownIterator(address)
-
-  @overload(QVariant)
-  def mutableFind(self, key: QVariant) -> QAssociativeIterator:
-    """
-    Calls Qt's 'iterator QAssociativeIterable::mutableFind(const QVariant
-    &key)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qassociativeiterable.html#mutableFind
-
-    Parameters
-    ----------
-
-    key : QVariant
-      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
-      own.
-
-    Returns
-    -------
-
-    QAssociativeIterator
-      A new cute QAssociativeIterator around the copy Qt gave back. Python
-      owns it.
-    """
-    #  iterator QAssociativeIterable::mutableFind(const QVariant &key)
-    address = self.uglySide.call(
-        'ritual_ZN20QAssociativeIterable11mutableFindERK8QVariant',
-        self._valueOf(key),
-    )
-    return self._ownIterator(address)
-
   @overload(QVariant)
   def containsKey(self, key: QVariant) -> bool:
     """
@@ -560,3 +359,242 @@ class QAssociativeIterable(CuteMixin, metaclass=MetaCute):
         'ritual_ZN20QAssociativeIterable9removeKeyERK8QVariant',
         self._valueOf(key),
     )
+
+  def begin(self) -> QAssociativeConstIterator:
+    """
+    Calls Qt's 'const_iterator QAssociativeIterable::begin() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qassociativeiterable.html#begin
+
+    Returns
+    -------
+
+    QAssociativeConstIterator
+      A new cute QAssociativeConstIterator around the copy Qt gave back.
+      Python owns it.
+    """
+    #  const_iterator QAssociativeIterable::begin() const
+    address = self.uglySide.call('ritual_ZNK20QAssociativeIterable5beginEv')
+    iterator = self._ownConstIterator(address)
+    #  Qt's iterator reads its iterable as long as it lives, its
+    #  removal included; see 'CuteMixin._standOn'.
+    iterator._standOn(self)
+    return iterator
+
+  def constBegin(self) -> QAssociativeConstIterator:
+    """
+    Calls Qt's 'const_iterator QAssociativeIterable::constBegin() const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qassociativeiterable.html#constBegin
+
+    Returns
+    -------
+
+    QAssociativeConstIterator
+      A new cute QAssociativeConstIterator around the copy Qt gave back.
+      Python owns it.
+    """
+    #  const_iterator QAssociativeIterable::constBegin() const
+    address = self.uglySide.call(
+        'ritual_ZNK20QAssociativeIterable10constBeginEv',
+    )
+    iterator = self._ownConstIterator(address)
+    #  Qt's iterator reads its iterable as long as it lives, its
+    #  removal included; see 'CuteMixin._standOn'.
+    iterator._standOn(self)
+    return iterator
+
+  def constEnd(self) -> QAssociativeConstIterator:
+    """
+    Calls Qt's 'const_iterator QAssociativeIterable::constEnd() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qassociativeiterable.html#constEnd
+
+    Returns
+    -------
+
+    QAssociativeConstIterator
+      A new cute QAssociativeConstIterator around the copy Qt gave back.
+      Python owns it.
+    """
+    #  const_iterator QAssociativeIterable::constEnd() const
+    address = self.uglySide.call(
+        'ritual_ZNK20QAssociativeIterable8constEndEv',
+    )
+    iterator = self._ownConstIterator(address)
+    #  Qt's iterator reads its iterable as long as it lives, its
+    #  removal included; see 'CuteMixin._standOn'.
+    iterator._standOn(self)
+    return iterator
+
+  @overload(QVariant)
+  def constFind(self, key: QVariant) -> QAssociativeConstIterator:
+    """
+    Calls Qt's 'const_iterator QAssociativeIterable::constFind(const
+    QVariant &key) const'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qassociativeiterable.html#constFind
+
+    Parameters
+    ----------
+
+    key : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    QAssociativeConstIterator
+      A new cute QAssociativeConstIterator around the copy Qt gave back.
+      Python owns it.
+    """
+    #  const_iterator QAssociativeIterable::constFind(const QVariant &key)
+    #      const
+    address = self.uglySide.call(
+        'ritual_ZNK20QAssociativeIterable9constFindERK8QVariant',
+        self._valueOf(key),
+    )
+    iterator = self._ownConstIterator(address)
+    #  Qt's iterator reads its iterable as long as it lives, its
+    #  removal included; see 'CuteMixin._standOn'.
+    iterator._standOn(self)
+    return iterator
+
+  def end(self) -> QAssociativeConstIterator:
+    """
+    Calls Qt's 'const_iterator QAssociativeIterable::end() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qassociativeiterable.html#end
+
+    Returns
+    -------
+
+    QAssociativeConstIterator
+      A new cute QAssociativeConstIterator around the copy Qt gave back.
+      Python owns it.
+    """
+    #  const_iterator QAssociativeIterable::end() const
+    address = self.uglySide.call('ritual_ZNK20QAssociativeIterable3endEv')
+    iterator = self._ownConstIterator(address)
+    #  Qt's iterator reads its iterable as long as it lives, its
+    #  removal included; see 'CuteMixin._standOn'.
+    iterator._standOn(self)
+    return iterator
+
+  @overload(QVariant)
+  def find(self, key: QVariant) -> QAssociativeConstIterator:
+    """
+    Calls Qt's 'const_iterator QAssociativeIterable::find(const QVariant
+    &key) const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qassociativeiterable.html#find
+
+    Parameters
+    ----------
+
+    key : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    QAssociativeConstIterator
+      A new cute QAssociativeConstIterator around the copy Qt gave back.
+      Python owns it.
+    """
+    #  const_iterator QAssociativeIterable::find(const QVariant &key) const
+    address = self.uglySide.call(
+        'ritual_ZNK20QAssociativeIterable4findERK8QVariant',
+        self._valueOf(key),
+    )
+    iterator = self._ownConstIterator(address)
+    #  Qt's iterator reads its iterable as long as it lives, its
+    #  removal included; see 'CuteMixin._standOn'.
+    iterator._standOn(self)
+    return iterator
+
+  def mutableBegin(self) -> QAssociativeIterator:
+    """
+    Calls Qt's 'iterator QAssociativeIterable::mutableBegin()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qassociativeiterable.html#mutableBegin
+
+    Returns
+    -------
+
+    QAssociativeIterator
+      A new cute QAssociativeIterator around the copy Qt gave back. Python
+      owns it.
+    """
+    #  iterator QAssociativeIterable::mutableBegin()
+    address = self.uglySide.call(
+        'ritual_ZN20QAssociativeIterable12mutableBeginEv',
+    )
+    iterator = self._ownIterator(address)
+    #  Qt's iterator reads its iterable as long as it lives, its
+    #  removal included; see 'CuteMixin._standOn'.
+    iterator._standOn(self)
+    return iterator
+
+  def mutableEnd(self) -> QAssociativeIterator:
+    """
+    Calls Qt's 'iterator QAssociativeIterable::mutableEnd()'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qassociativeiterable.html#mutableEnd
+
+    Returns
+    -------
+
+    QAssociativeIterator
+      A new cute QAssociativeIterator around the copy Qt gave back. Python
+      owns it.
+    """
+    #  iterator QAssociativeIterable::mutableEnd()
+    address = self.uglySide.call(
+        'ritual_ZN20QAssociativeIterable10mutableEndEv',
+    )
+    iterator = self._ownIterator(address)
+    #  Qt's iterator reads its iterable as long as it lives, its
+    #  removal included; see 'CuteMixin._standOn'.
+    iterator._standOn(self)
+    return iterator
+
+  @overload(QVariant)
+  def mutableFind(self, key: QVariant) -> QAssociativeIterator:
+    """
+    Calls Qt's 'iterator QAssociativeIterable::mutableFind(const QVariant
+    &key)'.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qassociativeiterable.html#mutableFind
+
+    Parameters
+    ----------
+
+    key : QVariant
+      Passed on as a value: Qt reads the C++ QVariant, which stays Python's
+      own.
+
+    Returns
+    -------
+
+    QAssociativeIterator
+      A new cute QAssociativeIterator around the copy Qt gave back. Python
+      owns it.
+    """
+    #  iterator QAssociativeIterable::mutableFind(const QVariant &key)
+    address = self.uglySide.call(
+        'ritual_ZN20QAssociativeIterable11mutableFindERK8QVariant',
+        self._valueOf(key),
+    )
+    iterator = self._ownIterator(address)
+    #  Qt's iterator reads its iterable as long as it lives, its
+    #  removal included; see 'CuteMixin._standOn'.
+    iterator._standOn(self)
+    return iterator

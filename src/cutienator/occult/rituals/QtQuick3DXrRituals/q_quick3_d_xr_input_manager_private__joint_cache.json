@@ -20,6 +20,7 @@
     ],
     "ritual_ZN29QQuick3DXrInputManagerPrivate10JointCacheD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuick3DXrInputManagerPrivate_JointCache": ["address"]
   }
 }

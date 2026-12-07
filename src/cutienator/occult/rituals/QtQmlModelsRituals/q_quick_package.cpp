@@ -424,3 +424,29 @@ void ritual_map_drop_QMultiHash_QObject_ptr_QQuickPackage_ptr(
 
 #endif  // QT_CONFIG(qml_delegate_model)
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(qml_delegate_model)
+#if QT_CONFIG(qml_delegate_model)
+
+//  the QMetaType of QMultiHash<QObject *, QQuickPackage *>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QMultiHash_QObject_ptr_QQuickPackage_ptr() {
+  return new QMetaType(QMetaType::fromType<QMultiHash<QObject *, QQuickPackage *>>());
+}
+
+//  the QMetaAssociation of QMultiHash<QObject *, QQuickPackage *>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QMultiHash_QObject_ptr_QQuickPackage_ptr() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QMultiHash<QObject *, QQuickPackage *>>());
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)
+#endif  // QT_CONFIG(qml_delegate_model)

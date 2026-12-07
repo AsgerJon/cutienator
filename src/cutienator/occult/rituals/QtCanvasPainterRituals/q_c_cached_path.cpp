@@ -137,3 +137,29 @@ void ritual_map_drop_QHash_quint32_QCCachedPath(
     QHash<uint, QCCachedPath> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QCCachedPath, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QCCachedPath() {
+  return new QMetaType(QMetaType::fromType<QCCachedPath>());
+}
+
+//  the QMetaType of QHash<uint, QCCachedPath>, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_quint32_QCCachedPath() {
+  return new QMetaType(QMetaType::fromType<QHash<uint, QCCachedPath>>());
+}
+
+//  the QMetaAssociation of QHash<uint, QCCachedPath>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_quint32_QCCachedPath() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<uint, QCCachedPath>>());
+}

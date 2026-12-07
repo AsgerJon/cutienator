@@ -30,6 +30,7 @@
     "ritual_get_3QV49Profiling16FunctionLocation6column": ["int", "address"],
     "ritual_set_3QV49Profiling16FunctionLocation6column": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QV4_Profiling_FunctionLocation": ["address"]
   }
 }

@@ -20,6 +20,7 @@
     ],
     "ritual_ZN18QGridLayoutRowInfo18insertOrRemoveRowsEii": [
       "nothing", "address", "int", "int"
-    ]
+    ],
+    "ritual_meta_type_QGridLayoutRowInfo": ["address"]
   }
 }

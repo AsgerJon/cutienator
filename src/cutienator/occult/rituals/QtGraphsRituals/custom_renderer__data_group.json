@@ -31,6 +31,7 @@
     "ritual_set_14CustomRenderer9DataGroup16previousDataItem": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN14CustomRenderer9DataGroupD1Ev": ["nothing", "address"]
+    "ritual_ZN14CustomRenderer9DataGroupD1Ev": ["nothing", "address"],
+    "ritual_meta_type_CustomRenderer_DataGroup": ["address"]
   }
 }

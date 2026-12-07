@@ -421,3 +421,28 @@ double ritual_ZNK15QDoubleVector3D15distanceToPlaneERKS_S1_(
   //  once that has made its normal.
   return QDoubleVector3D::dotProduct(*self - *plane, *normal);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QDoubleVector3D, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QDoubleVector3D() {
+  return new QMetaType(QMetaType::fromType<QDoubleVector3D>());
+}
+
+//  the QMetaType of QList<QDoubleVector3D>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QDoubleVector3D() {
+  return new QMetaType(QMetaType::fromType<QList<QDoubleVector3D>>());
+}
+
+//  the QMetaSequence of QList<QDoubleVector3D>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QDoubleVector3D() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QDoubleVector3D>>());
+}

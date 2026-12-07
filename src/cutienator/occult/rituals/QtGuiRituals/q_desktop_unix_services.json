@@ -102,6 +102,7 @@
     "ritual_get_20QDesktopUnixServices9m_watcher": ["address", "address"],
     "ritual_set_20QDesktopUnixServices9m_watcher": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QDesktopUnixServices": ["address"]
   }
 }

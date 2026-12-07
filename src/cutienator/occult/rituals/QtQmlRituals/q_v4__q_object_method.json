@@ -67,6 +67,7 @@
     ],
     "ritual_listed_ZN3QV413QObjectMethod17resolveOverloadedEPK16QQmlPropertyDataiPPviPK9QMetaType": [
       "address", "address", "address", "int", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_QObjectMethod": ["address"]
   }
 }

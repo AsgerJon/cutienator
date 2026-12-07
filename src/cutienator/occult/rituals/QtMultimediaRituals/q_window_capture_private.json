@@ -19,6 +19,9 @@
     ],
     "ritual_set_21QWindowCapturePrivate14captureSession": [
       "nothing", "address", "address"
+    ],
+    "ritual_take_QWindowCapturePrivate": [
+      "bool", "address", "chars", "address"
     ]
   }
 }

@@ -122,6 +122,7 @@
     ],
     "ritual_ZN15QMenuBarPrivate4initEv": ["nothing", "address"],
     "ritual_ZN15QMenuBarPrivate16updateGeometriesEv": ["nothing", "address"],
-    "ritual_ZNK15QMenuBarPrivate8menuRectEb": ["address", "address", "bool"]
+    "ritual_ZNK15QMenuBarPrivate8menuRectEb": ["address", "address", "bool"],
+    "ritual_meta_type_QMenuBarPrivate": ["address"]
   }
 }

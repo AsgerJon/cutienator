@@ -79,3 +79,19 @@ void ritual_set_12sockaddr_hci11hci_channel(
 }
 
 #endif  // QT_CONFIG(bluez)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(bluez)
+
+//  the QMetaType of sockaddr_hci, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_sockaddr_hci() {
+  return new QMetaType(QMetaType::fromType<sockaddr_hci>());
+}
+
+#endif  // QT_CONFIG(bluez)

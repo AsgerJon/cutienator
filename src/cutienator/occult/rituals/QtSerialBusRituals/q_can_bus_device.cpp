@@ -874,3 +874,23 @@ void ritual_list_drop_QCanBusDevice__ConfigurationKey(
     QList<QCanBusDevice::ConfigurationKey> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QList<QCanBusDevice::ConfigurationKey>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QCanBusDevice__ConfigurationKey() {
+  return new QMetaType(QMetaType::fromType<QList<QCanBusDevice::ConfigurationKey>>());
+}
+
+//  the QMetaSequence of QList<QCanBusDevice::ConfigurationKey>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QCanBusDevice__ConfigurationKey() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QCanBusDevice::ConfigurationKey>>());
+}

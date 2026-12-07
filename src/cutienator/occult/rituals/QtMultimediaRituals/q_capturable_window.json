@@ -29,6 +29,10 @@
     "ritual_list_add_QCapturableWindow": ["nothing", "address", "address"],
     "ritual_list_size_QCapturableWindow": ["long long", "address"],
     "ritual_list_at_QCapturableWindow": ["address", "address", "long long"],
-    "ritual_list_drop_QCapturableWindow": ["nothing", "address"]
+    "ritual_list_drop_QCapturableWindow": ["nothing", "address"],
+    "ritual_meta_type_QCapturableWindow": ["address"],
+    "ritual_method_list_QCapturableWindow": ["address"],
+    "ritual_list_meta_type_QCapturableWindow": ["address"],
+    "ritual_list_meta_sequence_QCapturableWindow": ["address"]
   }
 }

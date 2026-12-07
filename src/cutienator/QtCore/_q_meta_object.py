@@ -6,11 +6,9 @@ QMetaObject binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qobjectdefs.h, Qt 6.12.0. Changes made here are lost, save
 #  'staticMetaObject', 'invokeMethodCallableHelper', written by hand on
-#  2026-12-06, and '__cast_as__', written by hand on 2026-12-07 and kept by
-#  hand; see bin/dev_tooling/by_hand.txt. Also written by hand on
-#  2026-12-07, in the class QMetaObject.Connection written inside:
-#  '__bool__', which ClassGenerator does not keep, as it keeps functions
-#  of the outer class alone: put it back by hand after a class run.
+#  2026-12-06, and '__cast_as__', 'Connection.__bool__',
+#  'Connection.__doc__', 'SuperData.__doc__', written by hand on 2026-12-07
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes

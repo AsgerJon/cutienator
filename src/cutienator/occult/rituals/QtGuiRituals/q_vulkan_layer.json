@@ -20,6 +20,7 @@
     "ritual_get_12QVulkanLayer11description": ["address", "address"],
     "ritual_set_12QVulkanLayer11description": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QVulkanLayer": ["address"]
   }
 }

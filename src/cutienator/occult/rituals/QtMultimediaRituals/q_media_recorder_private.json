@@ -46,6 +46,7 @@
     "ritual_get_21QMediaRecorderPrivate5q_ptr": ["address", "address"],
     "ritual_set_21QMediaRecorderPrivate5q_ptr": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QMediaRecorderPrivate": ["address"]
   }
 }

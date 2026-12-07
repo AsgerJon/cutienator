@@ -33,6 +33,7 @@
     "ritual_ZN18QQuickStylePrivateC1ERKS_": ["address", "address"],
     "ritual_get_QQuickStylePrivate__qsp_QSettings": ["address", "address"],
     "ritual_share_QQuickStylePrivate__qsp_QSettings": ["address", "address"],
-    "ritual_drop_QQuickStylePrivate__qsp_QSettings": ["nothing", "address"]
+    "ritual_drop_QQuickStylePrivate__qsp_QSettings": ["nothing", "address"],
+    "ritual_meta_type_QQuickStylePrivate": ["address"]
   }
 }

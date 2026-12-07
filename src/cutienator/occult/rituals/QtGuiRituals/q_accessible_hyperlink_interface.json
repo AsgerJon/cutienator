@@ -23,6 +23,7 @@
     ],
     "ritual_take_QAccessibleHyperlinkInterface": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_meta_type_QAccessibleHyperlinkInterface": ["address"]
   }
 }

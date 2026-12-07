@@ -67,6 +67,15 @@
     ],
     "ritual_list_drop_QQuick3DParticleModelBlendParticle__TriangleParticleData": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QQuick3DParticleModelBlendParticle_TriangleParticleData": [
+      "address"
+    ],
+    "ritual_list_meta_type_QQuick3DParticleModelBlendParticle__TriangleParticleData": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QQuick3DParticleModelBlendParticle__TriangleParticleData": [
+      "address"
     ]
   }
 }

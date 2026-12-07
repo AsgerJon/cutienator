@@ -366,6 +366,10 @@
     ],
     "ritual_drop_QGuiApplicationPrivate__ssp_QColorTrcLut": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_own_ZN22QGuiApplicationPrivate20handlePaletteChangedEPKc": [
+      "nothing", "address", "chars"
+    ],
+    "ritual_meta_type_QGuiApplicationPrivate": ["address"]
   }
 }

@@ -41,6 +41,7 @@
     ],
     "ritual_set_22QVideoFrameTexturePool13m_currentSlot": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QVideoFrameTexturePool": ["address"]
   }
 }

@@ -93,6 +93,7 @@
     "ritual_ZN16QMetaAssociation13fromContainerI4QMapI7QStringiEEES_v": [
       "address"
     ],
-    "ritual_ZN16QMetaAssociationC1ERKS_": ["address", "address"]
+    "ritual_ZN16QMetaAssociationC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QMetaAssociation": ["address"]
   }
 }

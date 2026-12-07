@@ -17,6 +17,7 @@
     ],
     "ritual_set_3QV44Moth5Instr23instr_PushScriptContext5index": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QV4_Moth_Instr_instr_PushScriptContext": ["address"]
   }
 }

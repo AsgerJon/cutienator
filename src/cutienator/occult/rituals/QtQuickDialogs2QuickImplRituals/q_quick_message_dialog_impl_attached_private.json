@@ -23,6 +23,10 @@
     ],
     "ritual_set_38QQuickMessageDialogImplAttachedPrivate18detailedTextButton": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QQuickMessageDialogImplAttachedPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QQuickMessageDialogImplAttachedPrivate": ["address"]
   }
 }

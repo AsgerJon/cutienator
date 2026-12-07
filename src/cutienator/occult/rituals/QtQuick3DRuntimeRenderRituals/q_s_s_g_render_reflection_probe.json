@@ -51,6 +51,7 @@
     "ritual_get_25QSSGRenderReflectionProbe7texture": ["address", "address"],
     "ritual_set_25QSSGRenderReflectionProbe7texture": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGRenderReflectionProbe": ["address"]
   }
 }

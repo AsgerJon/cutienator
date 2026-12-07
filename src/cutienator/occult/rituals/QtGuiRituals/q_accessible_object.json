@@ -26,6 +26,7 @@
       "address", "address", "int", "int"
     ],
     "ritual_get_17QAccessibleObject1d": ["address", "address"],
-    "ritual_set_17QAccessibleObject1d": ["nothing", "address", "address"]
+    "ritual_set_17QAccessibleObject1d": ["nothing", "address", "address"],
+    "ritual_meta_type_QAccessibleObject": ["address"]
   }
 }

@@ -540,3 +540,34 @@ QByteArray *ritual_ZN14QMimeMagicRule8typeNameENS_4TypeE(
 
 #endif  // QT_CONFIG(mimetype)
 #endif  // QT_CONFIG(mimetype)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(mimetype)
+#if QT_CONFIG(mimetype)
+
+//  the QMetaType of QMimeMagicRule, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QMimeMagicRule() {
+  return new QMetaType(QMetaType::fromType<QMimeMagicRule>());
+}
+
+//  the QMetaType of QList<QMimeMagicRule>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QMimeMagicRule() {
+  return new QMetaType(QMetaType::fromType<QList<QMimeMagicRule>>());
+}
+
+//  the QMetaSequence of QList<QMimeMagicRule>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QMimeMagicRule() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QMimeMagicRule>>());
+}
+
+#endif  // QT_CONFIG(mimetype)
+#endif  // QT_CONFIG(mimetype)

@@ -65,3 +65,30 @@ void ritual_ZN20QLottieFreeFormShape10VertexInfoD1Ev(
     QLottieFreeFormShape::VertexInfo *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QLottieFreeFormShape::VertexInfo, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QLottieFreeFormShape_VertexInfo() {
+  return new QMetaType(QMetaType::fromType<QLottieFreeFormShape::VertexInfo>());
+}
+
+//  the QMetaType of QList<QLottieFreeFormShape::VertexInfo>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QLottieFreeFormShape__VertexInfo() {
+  return new QMetaType(QMetaType::fromType<QList<QLottieFreeFormShape::VertexInfo>>());
+}
+
+//  the QMetaSequence of QList<QLottieFreeFormShape::VertexInfo>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QLottieFreeFormShape__VertexInfo() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QLottieFreeFormShape::VertexInfo>>());
+}

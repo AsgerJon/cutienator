@@ -19,11 +19,10 @@ from ..occult import Rituals
 from . import QAbstractState
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
-  from ..QtCore import QEvent, QMetaObject
+  from ..QtCore import QBindable, QEvent, QMetaObject
   from . import QAbstractTransition, QState
-  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -148,7 +147,8 @@ class QHistoryState(QAbstractState):
     #  QString QHistoryState::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtStateMachine', 'ritual_ZN13QHistoryState2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -367,7 +367,8 @@ class QHistoryState(QAbstractState):
     #  QHistoryState::QHistoryState(QState *parent)
     self._noteCreation(QHistoryState, lambda: Rituals.callFrom(
         'QtStateMachine', 'ritual_ZN13QHistoryStateC1EP6QState',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   @overload(HistoryType)
   @overload(HistoryType, QState)
@@ -396,8 +397,9 @@ class QHistoryState(QAbstractState):
     #  QHistoryState::QHistoryState(HistoryType type, QState *parent)
     self._noteCreation(QHistoryState, lambda: Rituals.callFrom(
         'QtStateMachine',
-        'ritual_ZN13QHistoryStateC1ENS_11HistoryTypeEP6QState', type.value,
-        self._addressOf(parent)))
+        'ritual_ZN13QHistoryStateC1ENS_11HistoryTypeEP6QState',
+        type.value, self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

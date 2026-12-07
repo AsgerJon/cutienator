@@ -488,3 +488,43 @@ void ritual_qset_drop_QtGraphicsAnchorLayout__AnchorData_ptr(
 
 #endif  // QT_CONFIG(graphicsview)
 #endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+
+//  the QMetaType of QSet<QtGraphicsAnchorLayout::AnchorData *>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_qset_meta_type_QtGraphicsAnchorLayout__AnchorData_ptr() {
+  return new QMetaType(QMetaType::fromType<QSet<QtGraphicsAnchorLayout::AnchorData *>>());
+}
+
+//  the QMetaSequence of QSet<QtGraphicsAnchorLayout::AnchorData *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_qset_meta_sequence_QtGraphicsAnchorLayout__AnchorData_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QSet<QtGraphicsAnchorLayout::AnchorData *>>());
+}
+
+//  the QMetaType of QList<QtGraphicsAnchorLayout::AnchorData *>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QtGraphicsAnchorLayout__AnchorData_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QtGraphicsAnchorLayout::AnchorData *>>());
+}
+
+//  the QMetaSequence of QList<QtGraphicsAnchorLayout::AnchorData *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QtGraphicsAnchorLayout__AnchorData_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QtGraphicsAnchorLayout::AnchorData *>>());
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)

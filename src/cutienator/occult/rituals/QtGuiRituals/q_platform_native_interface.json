@@ -102,6 +102,24 @@
     "ritual_ZN24QPlatformNativeInterfaceC1Ev": ["address"],
     "ritual_own_ZNK24QPlatformNativeInterface16windowPropertiesEP15QPlatformWindow": [
       "address", "address", "address"
+    ],
+    "ritual_own_ZN24QPlatformNativeInterface36nativeResourceFunctionForIntegrationERK10QByteArray": [
+      "address", "address", "address"
+    ],
+    "ritual_own_ZN24QPlatformNativeInterface32nativeResourceFunctionForContextERK10QByteArray": [
+      "address", "address", "address"
+    ],
+    "ritual_own_ZN24QPlatformNativeInterface31nativeResourceFunctionForScreenERK10QByteArray": [
+      "address", "address", "address"
+    ],
+    "ritual_own_ZN24QPlatformNativeInterface31nativeResourceFunctionForWindowERK10QByteArray": [
+      "address", "address", "address"
+    ],
+    "ritual_own_ZN24QPlatformNativeInterface37nativeResourceFunctionForBackingStoreERK10QByteArray": [
+      "address", "address", "address"
+    ],
+    "ritual_own_ZNK24QPlatformNativeInterface16platformFunctionERK10QByteArray": [
+      "address", "address", "address"
     ]
   }
 }

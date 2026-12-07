@@ -28,6 +28,7 @@
 #include <QtNetwork/qnetworkinterface.h>
 #if !defined(QT_NO_NETWORKPROXY)
 #include <QtCore/qdebug.h>
+#include <cstring>
 #endif
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
@@ -84,6 +85,41 @@ inline QHttpSocketEnginePrivate::~QHttpSocketEnginePrivate()
 #endif  // !defined(QT_NO_NETWORKPROXY)
 //  -----------------------------------------------------------------------
 
+//  A QHttpSocketEnginePrivate that Python can take functions over in. Every QHttpSocketEnginePrivate
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQHttpSocketEnginePrivateCall0)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+class CuteQHttpSocketEnginePrivate : public QHttpSocketEnginePrivate {
+public:
+  using QHttpSocketEnginePrivate::QHttpSocketEnginePrivate;
+  void *taken[1] = {};
+
+  bool take(const char *key, void *call) {
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[0] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+    return false;
+  }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQHttpSocketEnginePrivateCall0 cuteCall = reinterpret_cast<CuteQHttpSocketEnginePrivateCall0>(taken[0]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+};
+
 //  QHttpSocketEngine *QHttpSocketEnginePrivate::q_func()
 extern "C" Q_DECL_EXPORT
 QHttpSocketEngine *ritual_ZN24QHttpSocketEnginePrivate6q_funcEv(
@@ -101,7 +137,7 @@ const QHttpSocketEngine *ritual_ZNK24QHttpSocketEnginePrivate6q_funcEv(
 //  QHttpSocketEnginePrivate::QHttpSocketEnginePrivate()
 extern "C" Q_DECL_EXPORT
 QHttpSocketEnginePrivate *ritual_ZN24QHttpSocketEnginePrivateC1Ev() {
-  return new QHttpSocketEnginePrivate();
+  return new CuteQHttpSocketEnginePrivate();
 }
 
 //  QHttpSocketEnginePrivate::~QHttpSocketEnginePrivate()
@@ -350,6 +386,37 @@ void ritual_set_24QHttpSocketEnginePrivate19pendingResponseData(
     QHttpSocketEnginePrivate *self,
     uint value) {
   self->pendingResponseData = value;
+}
+
+#endif  // !defined(QT_NO_NETWORKPROXY)
+#endif  // QT_CONFIG(http)
+#endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(http)
+#if QT_CONFIG(http)
+#if !defined(QT_NO_NETWORKPROXY)
+
+//  a Python function taken by a CuteQHttpSocketEnginePrivate, for the
+//      function named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QHttpSocketEnginePrivate(
+    QHttpSocketEnginePrivate *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQHttpSocketEnginePrivate *>(self)->take(key, call);
+}
+
+//  the QMetaType of QHttpSocketEnginePrivate, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QHttpSocketEnginePrivate() {
+  return new QMetaType(QMetaType::fromType<QHttpSocketEnginePrivate>());
 }
 
 #endif  // !defined(QT_NO_NETWORKPROXY)

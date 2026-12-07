@@ -41,6 +41,11 @@
     ],
     "ritual_ZN17QPdfEnginePrivate14AttachmentInfoD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QPdfEnginePrivate_AttachmentInfo": ["address"],
+    "ritual_list_meta_type_QPdfEnginePrivate__AttachmentInfo": ["address"],
+    "ritual_list_meta_sequence_QPdfEnginePrivate__AttachmentInfo": [
+      "address"
     ]
   }
 }

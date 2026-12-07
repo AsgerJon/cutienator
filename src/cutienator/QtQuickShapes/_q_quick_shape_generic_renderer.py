@@ -2135,10 +2135,13 @@ class QQuickShapeGenericRenderer(QQuickAbstractPathRenderer):
     #  void QQuickShapeGenericRenderer::setAsyncCallback(void (*)(void *) a0,
     #      void *a1)
     data = self._memoryOf(data, None, True)
-    self.uglySide.call(
-        'ritual_ZN26QQuickShapeGenericRenderer16setAsyncCallbackEPFvPvES0_',
-        a0, data[0],
-    )
+    ritual = (
+        'ritual_ZN26QQuickShapeGenericRenderer16setAsyncCallbackEPFvPvES0_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN26QQuickShapeGenericRenderer16setAsyncCallbackEPFvP'
+          'vES0_')
+    self.uglySide.call(ritual, a0, data[0])
 
   @overload(QQuickShapeGenericNode)
   @overload(NoneType)
@@ -2246,10 +2249,10 @@ class QQuickShapeGenericRenderer(QQuickAbstractPathRenderer):
     #  void QQuickShapeGenericRenderer::beginSync(int totalCount, bool
     #      *countChanged)
     countChanged = ctypes.c_bool()
-    self.uglySide.call(
-        'ritual_ZN26QQuickShapeGenericRenderer9beginSyncEiPb',
-        totalCount, ctypes.addressof(countChanged),
-    )
+    ritual = 'ritual_ZN26QQuickShapeGenericRenderer9beginSyncEiPb'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN26QQuickShapeGenericRenderer9beginSyncEiPb'
+    self.uglySide.call(ritual, totalCount, ctypes.addressof(countChanged))
     return countChanged.value
 
   @overload(bool)

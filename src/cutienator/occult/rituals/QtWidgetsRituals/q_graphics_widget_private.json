@@ -212,6 +212,7 @@
     "ritual_get_22QGraphicsWidgetPrivate7actions": ["address", "address"],
     "ritual_set_22QGraphicsWidgetPrivate7actions": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QGraphicsWidgetPrivate": ["address"]
   }
 }

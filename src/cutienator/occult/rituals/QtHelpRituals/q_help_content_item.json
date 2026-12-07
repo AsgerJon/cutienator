@@ -18,6 +18,7 @@
       "address", "text", "address", "address"
     ],
     "ritual_get_16QHelpContentItem1d": ["address", "address"],
-    "ritual_set_16QHelpContentItem1d": ["nothing", "address", "address"]
+    "ritual_set_16QHelpContentItem1d": ["nothing", "address", "address"],
+    "ritual_meta_type_QHelpContentItem": ["address"]
   }
 }

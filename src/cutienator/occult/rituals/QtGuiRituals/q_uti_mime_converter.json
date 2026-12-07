@@ -32,6 +32,7 @@
     "ritual_ZN17QUtiMimeConverterC1Ev": ["address"],
     "ritual_ZN17QUtiMimeConverterC1E6QFlagsINS_16HandlerScopeFlagEE": [
       "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QUtiMimeConverter": ["address"]
   }
 }

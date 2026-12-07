@@ -48,6 +48,7 @@
     "ritual_get_8Scroller9m_lastPos": ["address", "address"],
     "ritual_set_8Scroller9m_lastPos": ["nothing", "address", "address"],
     "ritual_get_8Scroller10m_treshold": ["double", "address"],
-    "ritual_set_8Scroller10m_treshold": ["nothing", "address", "double"]
+    "ritual_set_8Scroller10m_treshold": ["nothing", "address", "double"],
+    "ritual_meta_type_Scroller": ["address"]
   }
 }

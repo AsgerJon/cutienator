@@ -36,6 +36,8 @@
     ],
     "ritual_ZN9QGeoShape12dataStreamInER11QDataStreamRS_": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QGeoShape": ["address"],
+    "ritual_method_list_QGeoShape": ["address"]
   }
 }

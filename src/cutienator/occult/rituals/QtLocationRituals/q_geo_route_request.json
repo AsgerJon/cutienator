@@ -102,6 +102,15 @@
     ],
     "ritual_map_drop_QMap_QGeoRouteRequest__FeatureType_QGeoRouteRequest__FeatureWeight": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QGeoRouteRequest": ["address"],
+    "ritual_list_meta_type_QGeoRouteRequest__FeatureType": ["address"],
+    "ritual_list_meta_sequence_QGeoRouteRequest__FeatureType": ["address"],
+    "ritual_map_meta_type_QMap_QGeoRouteRequest__FeatureType_QGeoRouteRequest__FeatureWeight": [
+      "address"
+    ],
+    "ritual_map_meta_association_QMap_QGeoRouteRequest__FeatureType_QGeoRouteRequest__FeatureWeight": [
+      "address"
     ]
   }
 }

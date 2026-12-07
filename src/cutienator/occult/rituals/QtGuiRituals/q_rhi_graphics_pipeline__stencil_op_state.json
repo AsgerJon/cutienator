@@ -35,6 +35,7 @@
     ],
     "ritual_set_20QRhiGraphicsPipeline14StencilOpState9compareOp": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QRhiGraphicsPipeline_StencilOpState": ["address"]
   }
 }

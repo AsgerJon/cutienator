@@ -125,6 +125,7 @@
     ],
     "ritual_set_31QQuickSelectionRectanglePrivate15m_draggedHandle": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickSelectionRectanglePrivate": ["address"]
   }
 }

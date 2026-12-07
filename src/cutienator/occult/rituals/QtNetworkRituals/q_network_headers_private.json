@@ -93,6 +93,7 @@
     "ritual_get_22QNetworkHeadersPrivate10attributes": ["address", "address"],
     "ritual_set_22QNetworkHeadersPrivate10attributes": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QNetworkHeadersPrivate": ["address"]
   }
 }

@@ -49,6 +49,7 @@
     ],
     "ritual_ZN19QQmlJSOptimizations33removeReadsFromErasedInstructionsERKN8QFlatMapIiN17QQmlJSCompilePass21InstructionAnnotationESt4lessIiE5QListIiES5_IS2_EE14const_iteratorE": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlJSOptimizations": ["address"]
   }
 }

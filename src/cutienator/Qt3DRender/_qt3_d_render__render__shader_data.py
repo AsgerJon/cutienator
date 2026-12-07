@@ -95,6 +95,9 @@ class ShaderData(Qt3DRender.Render.BackendNode):
   - Each name of Qt's Qt3DRender::Render::ShaderData that has no cute
     function yet, 'properties', 'propertyValuesForBlock', holds a function
     that raises 'NotImplementedError', and its docstring says why.
+  - Qt's Qt3DRender::Render::ShaderData has static functions beside functions
+    of the object at 'lookupResource'. Through an object, as in C++, a call
+    only a static function takes is handed to it, through the class.
   """
 
   #  The enums Qt writes inside Qt3DRender::Render::ShaderData, each a class
@@ -525,6 +528,23 @@ class ShaderData(Qt3DRender.Render.BackendNode):
         self._valueOf(id),
     )
     return ShaderData._cuteAt(address)
+
+  @overload(WAIT['Qt3DRender.Render.NodeManagers'], WAIT['Qt3DCore.QNodeId'])
+  @overload(NoneType, WAIT['Qt3DCore.QNodeId'])
+  def lookupResource(
+      self,
+      *args: object,
+      **kwargs: object,
+  ) -> Optional[ShaderData]:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'Qt3DRender.Render.ShaderData.lookupResource(...)', which calls Qt's
+    'static ShaderData
+    *Qt3DRender::Render::ShaderData::lookupResource(NodeManagers *managers,
+    Qt3DCore::QNodeId id)'.
+    """
+    return Qt3DRender.Render.ShaderData.lookupResource(*args, **kwargs)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

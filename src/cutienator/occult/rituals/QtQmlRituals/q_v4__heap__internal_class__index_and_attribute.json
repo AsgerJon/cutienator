@@ -26,6 +26,7 @@
     ],
     "ritual_set_3QV44Heap13InternalClass17IndexAndAttribute5attrs": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_Heap_InternalClass_IndexAndAttribute": ["address"]
   }
 }

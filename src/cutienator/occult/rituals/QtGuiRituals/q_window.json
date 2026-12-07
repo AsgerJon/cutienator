@@ -392,6 +392,11 @@
     ],
     "ritual_ZNK7QWindow15nativeInterfaceIN16QNativeInterface7Private11QWasmWindowENS2_15NativeInterfaceIS3_EES_Lb1EEEPT_v": [
       "address", "address"
-    ]
+    ],
+    "ritual_own_ZN7QWindow11nativeEventERK10QByteArrayPvPx": [
+      "bool", "address", "address", "address", "address"
+    ],
+    "ritual_list_meta_type_QWindow_ptr": ["address"],
+    "ritual_list_meta_sequence_QWindow_ptr": ["address"]
   }
 }

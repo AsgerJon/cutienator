@@ -138,6 +138,7 @@
     ],
     "ritual_set_32QSSGPipelineStateOverrideCommand14m_targetBlend7": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGPipelineStateOverrideCommand": ["address"]
   }
 }

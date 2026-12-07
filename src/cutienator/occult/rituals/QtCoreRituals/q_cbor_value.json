@@ -167,6 +167,10 @@
     "ritual_get_10QCborValue9container": ["address", "address"],
     "ritual_set_10QCborValue9container": ["nothing", "address", "address"],
     "ritual_get_10QCborValue1t": ["int", "address"],
-    "ritual_set_10QCborValue1t": ["nothing", "address", "int"]
+    "ritual_set_10QCborValue1t": ["nothing", "address", "int"],
+    "ritual_meta_type_QCborValue": ["address"],
+    "ritual_method_list_QCborValue": ["address"],
+    "ritual_list_meta_type_QCborValue": ["address"],
+    "ritual_list_meta_sequence_QCborValue": ["address"]
   }
 }

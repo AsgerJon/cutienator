@@ -28,6 +28,7 @@
     "ritual_get_11QFontEngine5Glyph6format": ["signed char", "address"],
     "ritual_set_11QFontEngine5Glyph6format": [
       "nothing", "address", "signed char"
-    ]
+    ],
+    "ritual_meta_type_QFontEngine_Glyph": ["address"]
   }
 }

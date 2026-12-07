@@ -31,6 +31,7 @@
     ],
     "ritual_set_13Qt3DAnimation9Animation11BackendNode9m_handler": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DAnimation_Animation_BackendNode": ["address"]
   }
 }

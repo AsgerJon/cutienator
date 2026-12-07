@@ -37,6 +37,9 @@
     ],
     "ritual_set_25QRhiShaderResourceBinding4Data17UniformBufferData16hasDynamicOffset": [
       "nothing", "address", "bool"
+    ],
+    "ritual_meta_type_QRhiShaderResourceBinding_Data_UniformBufferData": [
+      "address"
     ]
   }
 }

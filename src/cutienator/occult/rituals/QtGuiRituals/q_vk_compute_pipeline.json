@@ -31,6 +31,7 @@
     "ritual_set_18QVkComputePipeline10generation": [
       "nothing", "address", "unsigned int"
     ],
-    "ritual_ZN18QVkComputePipeline6createEv": ["bool", "address"]
+    "ritual_ZN18QVkComputePipeline6createEv": ["bool", "address"],
+    "ritual_meta_type_QVkComputePipeline": ["address"]
   }
 }

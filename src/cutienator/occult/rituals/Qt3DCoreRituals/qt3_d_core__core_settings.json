@@ -18,6 +18,7 @@
     "ritual_get_8Qt3DCore12CoreSettings8m_aspect": ["address", "address"],
     "ritual_set_8Qt3DCore12CoreSettings8m_aspect": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DCore_CoreSettings": ["address"]
   }
 }

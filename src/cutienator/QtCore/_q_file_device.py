@@ -737,9 +737,10 @@ class QFileDevice(QIODevice):
       are.
     """
     #  qint64 QFileDevice::writeData(const char *data, qint64 len)
-    return self.uglySide.call(
-        'ritual_ZN11QFileDevice9writeDataEPKcx', data, len(data),
-    )
+    ritual = 'ritual_ZN11QFileDevice9writeDataEPKcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN11QFileDevice9writeDataEPKcx'
+    return self.uglySide.call(ritual, data, len(data))
 
   @overload(object, int)
   def readLineData(self, data: object, maxlen: int) -> int:

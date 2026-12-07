@@ -273,6 +273,23 @@ else:
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QOpcUa',)
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_q_opc_ua_generic_struct_handler_private',
+       'QOpcUaGenericStructHandlerPrivate.EnumMapEntry'):
+          'QOpcUaGenericStructHandlerPrivate.EnumMapEntry',
+      ('_q_opc_ua_generic_struct_handler_private',
+       'QOpcUaGenericStructHandlerPrivate.StructMapEntry'):
+          'QOpcUaGenericStructHandlerPrivate.StructMapEntry',
+      ('_q_opc_ua_monitoring_parameters',
+       'QOpcUaMonitoringParameters.DataChangeFilter'):
+          'QOpcUaMonitoringParameters.DataChangeFilter',
+      ('_q_opc_ua_monitoring_parameters',
+       'QOpcUaMonitoringParameters.EventFilter'):
+          'QOpcUaMonitoringParameters.EventFilter',
+  }
 
 
   def __getattr__(name: str) -> Any:

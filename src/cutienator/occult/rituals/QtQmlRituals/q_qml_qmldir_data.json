@@ -19,6 +19,7 @@
     "ritual_set_14QQmlQmldirData9m_content": ["nothing", "address", "text"],
     "ritual_ZN14QQmlQmldirData11setPriorityEPN14QQmlTypeLoader4BlobERKSt10shared_ptrINS1_13PendingImportEEi": [
       "nothing", "address", "address", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QQmlQmldirData": ["address"]
   }
 }

@@ -24,6 +24,7 @@
     "ritual_set_12QSvgFeOffset4m_dy": ["nothing", "address", "double"],
     "ritual_own_ZNK12QSvgFeOffset5applyERK4QMapI7QString6QImageEP8QPainterRK6QRectFSA_N5QtSvg9UnitTypesESC_": [
       "address", "address", "address", "address", "address", "address", "unsigned int", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QSvgFeOffset": ["address"]
   }
 }

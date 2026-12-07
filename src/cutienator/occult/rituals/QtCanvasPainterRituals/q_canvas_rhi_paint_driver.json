@@ -32,6 +32,7 @@
     "ritual_cute_canvas_rhi_paint_driver_grab_canvas": [
       "bool", "address", "address", "address", "address", "address",
       "address"
-    ]
+    ],
+    "ritual_meta_type_QCanvasRhiPaintDriver": ["address"]
   }
 }

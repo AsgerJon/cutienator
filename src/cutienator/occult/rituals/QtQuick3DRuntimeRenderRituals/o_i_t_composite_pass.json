@@ -45,6 +45,7 @@
     ],
     "ritual_drop_OITCompositePass__ssp_QSSGRhiShaderPipeline": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_OITCompositePass": ["address"]
   }
 }

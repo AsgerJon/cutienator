@@ -35,6 +35,7 @@
     ],
     "ritual_drop_QFileSystemEngine__std_unique_ptr_QAbstractFileEngine": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QFileSystemEngine": ["address"]
   }
 }

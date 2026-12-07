@@ -48,6 +48,13 @@
     ],
     "ritual_list_drop_QRemoteObjectInternalTypes__ClassProperty": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QRemoteObjectInternalTypes_ClassProperty": ["address"],
+    "ritual_list_meta_type_QRemoteObjectInternalTypes__ClassProperty": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QRemoteObjectInternalTypes__ClassProperty": [
+      "address"
     ]
   }
 }

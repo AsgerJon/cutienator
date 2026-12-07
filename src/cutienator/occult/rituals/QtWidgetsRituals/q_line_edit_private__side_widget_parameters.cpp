@@ -110,3 +110,22 @@ void ritual_set_16QLineEditPrivate20SideWidgetParameters6margin(
 
 #endif  // QT_CONFIG(lineedit)
 #endif  // QT_CONFIG(lineedit)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(lineedit)
+#if QT_CONFIG(lineedit)
+
+//  the QMetaType of QLineEditPrivate::SideWidgetParameters, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QLineEditPrivate_SideWidgetParameters() {
+  return new QMetaType(QMetaType::fromType<QLineEditPrivate::SideWidgetParameters>());
+}
+
+#endif  // QT_CONFIG(lineedit)
+#endif  // QT_CONFIG(lineedit)

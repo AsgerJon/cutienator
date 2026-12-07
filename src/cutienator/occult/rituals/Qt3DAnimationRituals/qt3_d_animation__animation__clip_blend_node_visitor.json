@@ -46,6 +46,9 @@
     ],
     "ritual_set_13Qt3DAnimation9Animation20ClipBlendNodeVisitor8m_filter": [
       "nothing", "address", "int"
+    ],
+    "ritual_meta_type_Qt3DAnimation_Animation_ClipBlendNodeVisitor": [
+      "address"
     ]
   }
 }

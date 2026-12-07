@@ -23,6 +23,7 @@
     ],
     "ritual_set_27QDesignerPromotionInterface13PromotedClass12promotedItem": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QDesignerPromotionInterface_PromotedClass": ["address"]
   }
 }

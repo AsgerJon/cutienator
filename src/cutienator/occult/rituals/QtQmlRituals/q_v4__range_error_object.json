@@ -9,6 +9,7 @@
       "address", "address"
     ],
     "ritual_ZNK3QV416RangeErrorObject1dEv": ["address", "address"],
-    "ritual_ZN3QV416RangeErrorObject1dEv": ["address", "address"]
+    "ritual_ZN3QV416RangeErrorObject1dEv": ["address", "address"],
+    "ritual_meta_type_QV4_RangeErrorObject": ["address"]
   }
 }

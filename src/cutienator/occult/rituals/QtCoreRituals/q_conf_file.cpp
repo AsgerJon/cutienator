@@ -301,3 +301,26 @@ void ritual_set_9QConfFile11removedKeys(
 }
 
 #endif  // QT_CONFIG(settings)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(settings)
+
+//  the QMetaType of QList<QConfFile *>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QConfFile_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QConfFile *>>());
+}
+
+//  the QMetaSequence of QList<QConfFile *>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QConfFile_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QConfFile *>>());
+}
+
+#endif  // QT_CONFIG(settings)

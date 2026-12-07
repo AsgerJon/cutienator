@@ -95,6 +95,7 @@
     "ritual_get_10QJsonArray8iterator4item": ["address", "address"],
     "ritual_set_10QJsonArray8iterator4item": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QJsonArray_iterator": ["address"]
   }
 }

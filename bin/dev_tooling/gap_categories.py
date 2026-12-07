@@ -73,9 +73,12 @@ KINDS = (
     ('QDBusReply<T>', r'QDBusReply'),
     ('Standard-library types (std::string, vector, optional, ...)',
      r'std::'),
+    #  A name ending in 'Array' is a class, not a list: 'QByteArray',
+    #  'QBitArray', 'QJsonArray', 'QCborArray'; the array of Qt that is
+    #  a list is the template 'QVarLengthArray<'.
     ('Lists, maps, sets of kinds not made yet',
      r'\bQ(?:Vector|List|VarLengthArray|Hash|Map|MultiHash|MultiMap|Set|'
-     r'Queue|Stack|Cache|ContiguousCache)<|\w+(?:List|Array|Hash|Map|'
+     r'Queue|Stack|Cache|ContiguousCache)<|\w+(?:List|Hash|Map|'
      r'Vector|Set|Values|Descriptions|Stops)\b'),
     ('Values moved in (&&)', r'&&'),
     ('Pointers to pointers, references to pointers', r'\*\s*&|\*\s*\*'),
@@ -187,16 +190,95 @@ def readOverloads(text: str) -> dict:
   return kinds
 
 
-def countStaticAndBound(text: str) -> int:
+CLASS_LINE = re.compile(r'^class (\w+)\(([^)]*)\)', re.M)
+
+
+def readAncestors(package: str) -> dict:
+  """Every class a class of a class file of the package is built on,
+  through however many steps, each by its name, by the name of the
+  class: the classes written at the top of the files of every part, as
+  their class statements name them. Two parts with a class of one name
+  give it the classes of both."""
+  bases = collections.defaultdict(set)
+  for part in sorted(os.listdir(package)):
+    folder = os.path.join(package, part)
+    if not part.startswith('Qt') or not os.path.isdir(folder):
+      continue
+    for name in os.listdir(folder):
+      if not name.endswith('.py') or name == '__init__.py':
+        continue
+      with open(os.path.join(folder, name)) as file:
+        for className, named in CLASS_LINE.findall(file.read()):
+          bases[className].update(
+              one.strip().rpartition('.')[2] for one in named.split(',')
+              if one.strip() and '=' not in one)
+  ancestors = {}
+  for className in bases:
+    found, waiting = set(), [*bases[className]]
+    while waiting:
+      one = waiting.pop()
+      if one not in found:
+        found.add(one)
+        waiting.extend(bases.get(one, ()))
+    ancestors[className] = found
+  return ancestors
+
+
+def splitSignature(signature: str) -> list:
+  """The entries of a signature as 'readOverloads' gives it, split where
+  no bracket is open; each as the class it names: 'builtins.' and a
+  'WAIT[...]' around it taken off, and a part before a colon."""
+  entries, depth, now = [], 0, ''
+  for letter in signature:
+    depth += 1 if letter in '[(' else -1 if letter in '])' else 0
+    if letter == ',' and depth == 0:
+      entries.append(now)
+      now = ''
+    else:
+      now += letter
+  if now:
+    entries.append(now)
+  named = []
+  for entry in entries:
+    waited = re.match(r"^WAIT\['(?:[^':]+:)?([^']+)'\]$", entry)
+    entry = waited.group(1) if waited else entry
+    named.append(entry[len('builtins.'):] if entry.startswith(
+        'builtins.') else entry)
+  return named
+
+
+def takesEvery(bound: str, static: str, ancestors: dict) -> bool:
+  """Whether a bound signature takes every call a static signature
+  takes, as 'ClassText._takesEvery' has it: as many entries, and at each
+  place 'object', the same class, or a class the class of the static one
+  is built on."""
+  boundEntries, staticEntries = splitSignature(bound), splitSignature(
+      static)
+  if len(boundEntries) != len(staticEntries):
+    return False
+  for one, other in zip(boundEntries, staticEntries):
+    if one == other or one == 'object':
+      continue
+    if one.rpartition('.')[2] not in ancestors.get(
+        other.rpartition('.')[2], ()):
+      return False
+  return True
+
+
+def countStaticAndBound(text: str, ancestors: dict) -> int:
   """The names of a class file that have both static and bound
   overloads (stubs left out) and a static signature no bound function
-  of the name is given: called through an object, such a call is
-  refused. A name whose every static signature has a bound declaration,
-  as a bound twin gives it (see 'ClassText._findTwins'), is done."""
+  of the name is given, and no bound signature takes every call of (see
+  'takesEvery'): called through an object, such a call is refused. A
+  name whose every static signature has a bound declaration, as a bound
+  twin gives it (see 'ClassText._findTwins'), is done."""
   count = 0
   for held in readOverloads(text).values():
     bound = held.get('bound', [])
-    if bound and any(one not in bound for one in held.get('static', ())):
+    if bound and any(
+        one not in bound and not any(
+            takesEvery(other, one, ancestors) for other in bound)
+        for one in held.get('static', ())):
       count += 1
   return count
 
@@ -329,6 +411,7 @@ def main() -> None:
     counts[category][0 if pub == 'pub' else 1] += 1
     if category.endswith(OTHER_CLASS) or 'Unsorted' in category:
       unsorted.append('%s\t%s\t%s\t%s' % (category, path, func, info))
+  ancestors = readAncestors(package)
   for part in sorted(os.listdir(package)):
     folder = os.path.join(package, part)
     if not part.startswith('Qt') or not os.path.isdir(folder):
@@ -348,7 +431,8 @@ def main() -> None:
         category = categoryOfOperator(func, text)
         if category:
           counts[category][side] += 1
-      counts[STATIC_CATEGORY][side] += countStaticAndBound(text)
+      counts[STATIC_CATEGORY][side] += countStaticAndBound(
+          text, ancestors)
       for block in re.finditer(
           r'^( *)__virtual_left_out__ = (\{.*?\n\1\})', text, re.M | re.S):
         for written in ast.literal_eval(block.group(2)).values():

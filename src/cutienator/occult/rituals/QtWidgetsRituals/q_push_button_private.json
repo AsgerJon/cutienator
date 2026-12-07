@@ -60,6 +60,7 @@
       "nothing", "address", "unsigned int"
     ],
     "ritual_get_18QPushButtonPrivate4menu": ["address", "address"],
-    "ritual_set_18QPushButtonPrivate4menu": ["nothing", "address", "address"]
+    "ritual_set_18QPushButtonPrivate4menu": ["nothing", "address", "address"],
+    "ritual_meta_type_QPushButtonPrivate": ["address"]
   }
 }

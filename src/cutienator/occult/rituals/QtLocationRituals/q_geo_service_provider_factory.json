@@ -40,6 +40,7 @@
     ],
     "ritual_own_ZNK26QGeoServiceProviderFactory24createPlaceManagerEngineERK4QMapI7QString8QVariantEPN19QGeoServiceProvider5ErrorEPS1_": [
       "address", "address", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QGeoServiceProviderFactory": ["address"]
   }
 }

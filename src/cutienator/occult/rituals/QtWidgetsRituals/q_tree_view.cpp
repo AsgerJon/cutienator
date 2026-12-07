@@ -363,26 +363,27 @@ typedef void (*CuteQTreeViewCall81)(const void *, QActionEvent *, int *);
 #endif  // !defined(QT_NO_ACTION)
 typedef void (*CuteQTreeViewCall82)(const void *, QShowEvent *, int *);
 typedef void (*CuteQTreeViewCall83)(const void *, QHideEvent *, int *);
-typedef int (*CuteQTreeViewCall84)(const void *, int, int *);
-typedef void (*CuteQTreeViewCall85)(const void *, QPainter *, int *);
-typedef void * (*CuteQTreeViewCall86)(const void *, QPoint *, int *);
-typedef void * (*CuteQTreeViewCall87)(const void *, int *);
+typedef bool (*CuteQTreeViewCall84)(const void *, const QByteArray *, void *, qintptr *, int *);
+typedef int (*CuteQTreeViewCall85)(const void *, int, int *);
+typedef void (*CuteQTreeViewCall86)(const void *, QPainter *, int *);
+typedef void * (*CuteQTreeViewCall87)(const void *, QPoint *, int *);
+typedef void * (*CuteQTreeViewCall88)(const void *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQTreeViewCall88)(const void *, QChildEvent *, int *);
+typedef void (*CuteQTreeViewCall89)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQTreeViewCall89)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQTreeViewCall90)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQTreeViewCall90)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQTreeViewCall91)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQTreeViewCall92)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQTreeView : public QTreeView {
 public:
   using QTreeView::QTreeView;
-  void *taken[92] = {};
+  void *taken[93] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(itemviews)
@@ -941,43 +942,47 @@ public:
       taken[83] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice6metricENS_17PaintDeviceMetricE")) {
+    if (!std::strcmp(key, "_ZN7QWidget11nativeEventERK10QByteArrayPvPx")) {
       taken[84] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice11initPainterEP8QPainter")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice6metricENS_17PaintDeviceMetricE")) {
       taken[85] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice10redirectedEP6QPoint")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice11initPainterEP8QPainter")) {
       taken[86] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK12QPaintDevice13sharedPainterEv")) {
+    if (!std::strcmp(key, "_ZNK12QPaintDevice10redirectedEP6QPoint")) {
       taken[87] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK12QPaintDevice13sharedPainterEv")) {
+      taken[88] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
-      taken[88] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[89] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[90] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[91] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[92] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -2177,11 +2182,26 @@ public:
     QWidget::hideEvent(event);
   }
 
-  //  int QWidget::metric(PaintDeviceMetric a0) const
-  int metric(QPaintDevice::PaintDeviceMetric a0) const override {
+  //  bool QWidget::nativeEvent(const QByteArray &eventType, void *message,
+  //      qintptr *result)
+  bool nativeEvent(
+      const QByteArray &eventType,
+      void *message,
+      qintptr *result) override {
     if (taken[84]) {
       int cuteHandled = 0;
       CuteQTreeViewCall84 cuteCall = reinterpret_cast<CuteQTreeViewCall84>(taken[84]);
+      bool cuteGiven = cuteCall(this, &eventType, message, result, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QWidget::nativeEvent(eventType, message, result);
+  }
+
+  //  int QWidget::metric(PaintDeviceMetric a0) const
+  int metric(QPaintDevice::PaintDeviceMetric a0) const override {
+    if (taken[85]) {
+      int cuteHandled = 0;
+      CuteQTreeViewCall85 cuteCall = reinterpret_cast<CuteQTreeViewCall85>(taken[85]);
       int cuteGiven = cuteCall(this, static_cast<int>(a0), &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -2190,9 +2210,9 @@ public:
 
   //  void QWidget::initPainter(QPainter *painter) const
   void initPainter(QPainter *painter) const override {
-    if (taken[85]) {
+    if (taken[86]) {
       int cuteHandled = 0;
-      CuteQTreeViewCall85 cuteCall = reinterpret_cast<CuteQTreeViewCall85>(taken[85]);
+      CuteQTreeViewCall86 cuteCall = reinterpret_cast<CuteQTreeViewCall86>(taken[86]);
       cuteCall(this, painter, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -2201,9 +2221,9 @@ public:
 
   //  QPaintDevice *QWidget::redirected(QPoint *offset) const
   QPaintDevice *redirected(QPoint *offset) const override {
-    if (taken[86]) {
+    if (taken[87]) {
       int cuteHandled = 0;
-      CuteQTreeViewCall86 cuteCall = reinterpret_cast<CuteQTreeViewCall86>(taken[86]);
+      CuteQTreeViewCall87 cuteCall = reinterpret_cast<CuteQTreeViewCall87>(taken[87]);
       void * cuteGiven = cuteCall(this, offset, &cuteHandled);
       if (cuteHandled) return static_cast<QPaintDevice *>(cuteGiven);
     }
@@ -2212,9 +2232,9 @@ public:
 
   //  QPainter *QWidget::sharedPainter() const
   QPainter *sharedPainter() const override {
-    if (taken[87]) {
+    if (taken[88]) {
       int cuteHandled = 0;
-      CuteQTreeViewCall87 cuteCall = reinterpret_cast<CuteQTreeViewCall87>(taken[87]);
+      CuteQTreeViewCall88 cuteCall = reinterpret_cast<CuteQTreeViewCall88>(taken[88]);
       void * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return static_cast<QPainter *>(cuteGiven);
     }
@@ -2224,9 +2244,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[88]) {
+    if (taken[89]) {
       int cuteHandled = 0;
-      CuteQTreeViewCall88 cuteCall = reinterpret_cast<CuteQTreeViewCall88>(taken[88]);
+      CuteQTreeViewCall89 cuteCall = reinterpret_cast<CuteQTreeViewCall89>(taken[89]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -2237,9 +2257,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[89]) {
+    if (taken[90]) {
       int cuteHandled = 0;
-      CuteQTreeViewCall89 cuteCall = reinterpret_cast<CuteQTreeViewCall89>(taken[89]);
+      CuteQTreeViewCall90 cuteCall = reinterpret_cast<CuteQTreeViewCall90>(taken[90]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -2250,9 +2270,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[90]) {
+    if (taken[91]) {
       int cuteHandled = 0;
-      CuteQTreeViewCall90 cuteCall = reinterpret_cast<CuteQTreeViewCall90>(taken[90]);
+      CuteQTreeViewCall91 cuteCall = reinterpret_cast<CuteQTreeViewCall91>(taken[91]);
       cuteCall(this, &signal, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -2263,9 +2283,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[91]) {
+    if (taken[92]) {
       int cuteHandled = 0;
-      CuteQTreeViewCall91 cuteCall = reinterpret_cast<CuteQTreeViewCall91>(taken[91]);
+      CuteQTreeViewCall92 cuteCall = reinterpret_cast<CuteQTreeViewCall92>(taken[92]);
       cuteCall(this, &signal, &cuteHandled);
       if (cuteHandled) return;
     }

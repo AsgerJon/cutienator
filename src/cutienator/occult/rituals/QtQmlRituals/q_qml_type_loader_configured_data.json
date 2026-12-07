@@ -41,6 +41,7 @@
     ],
     "ritual_set_28QQmlTypeLoaderConfiguredData11initialized": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QQmlTypeLoaderConfiguredData": ["address"]
   }
 }

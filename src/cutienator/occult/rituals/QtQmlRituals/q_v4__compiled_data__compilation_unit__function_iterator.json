@@ -43,6 +43,9 @@
     ],
     "ritual_set_3QV412CompiledData15CompilationUnit16FunctionIterator5index": [
       "nothing", "address", "int"
+    ],
+    "ritual_meta_type_QV4_CompiledData_CompilationUnit_FunctionIterator": [
+      "address"
     ]
   }
 }

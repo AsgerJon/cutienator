@@ -5,10 +5,8 @@ QCborError binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qcborcommon.h, Qt 6.12.0. Changes made here are lost, save
-#  '__eq__', '__ne__', '_setC', written by hand on 2026-12-07 and kept by
-#  hand; see bin/dev_tooling/by_hand.txt. 'Code.__class_resolve__', in
-#  the enum, is written by hand on 2026-12-07 as well, and a class run
-#  drops it: it is put back by hand.
+#  '__eq__', '__ne__', '_setC', 'Code.__class_resolve__', written by hand on
+#  2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

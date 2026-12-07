@@ -62,6 +62,7 @@
     "ritual_get_13DocumentModel4Send11contentexpr": ["text", "address"],
     "ritual_set_13DocumentModel4Send11contentexpr": [
       "nothing", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_DocumentModel_Send": ["address"]
   }
 }

@@ -69,6 +69,7 @@
     "ritual_set_15QSSGShaderCache33m_persistentShaderStorageFileName": [
       "nothing", "address", "text"
     ],
-    "ritual_get_15QSSGShaderCache16m_builtInShaders": ["address", "address"]
+    "ritual_get_15QSSGShaderCache16m_builtInShaders": ["address", "address"],
+    "ritual_meta_type_QSSGShaderCache": ["address"]
   }
 }

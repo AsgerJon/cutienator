@@ -56,6 +56,7 @@
     ],
     "ritual_set_20QGraphicsItemPrivate13TransformData13onlyTransform": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QGraphicsItemPrivate_TransformData": ["address"]
   }
 }

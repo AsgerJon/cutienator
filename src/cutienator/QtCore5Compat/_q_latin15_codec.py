@@ -130,11 +130,14 @@ class QLatin15Codec(QTextCodec):
     """
     #  QString QLatin15Codec::convertToUnicode(const char *a0, int a1,
     #      ConverterState *a2) const
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZNK13QLatin15Codec16convertToUnicodeEPKciPN20QStringConvert'
-        'erBase5StateE',
-        chars, len(chars), a2,
-    )
+        'erBase5StateE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK13QLatin15Codec16convertToUnicodeEPKciPN20QStringC'
+          'onverterBase5StateE')
+    return self.uglySide.call(ritual, chars, len(chars), a2)
 
   @overload(QChar, int, int)
   @overload(QChar, int, NoneType)

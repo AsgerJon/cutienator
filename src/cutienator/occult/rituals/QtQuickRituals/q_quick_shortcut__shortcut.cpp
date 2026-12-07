@@ -157,3 +157,34 @@ void ritual_ZN14QQuickShortcut8ShortcutD1Ev(QQuickShortcut::Shortcut *self) {
 }
 
 #endif  // QT_CONFIG(shortcut)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(shortcut)
+
+//  the QMetaType of QQuickShortcut::Shortcut, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQuickShortcut_Shortcut() {
+  return new QMetaType(QMetaType::fromType<QQuickShortcut::Shortcut>());
+}
+
+//  the QMetaType of QList<QQuickShortcut::Shortcut>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QQuickShortcut__Shortcut() {
+  return new QMetaType(QMetaType::fromType<QList<QQuickShortcut::Shortcut>>());
+}
+
+//  the QMetaSequence of QList<QQuickShortcut::Shortcut>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QQuickShortcut__Shortcut() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QQuickShortcut::Shortcut>>());
+}
+
+#endif  // QT_CONFIG(shortcut)

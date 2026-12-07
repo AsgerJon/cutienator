@@ -22,6 +22,10 @@
     "ritual_own_ZNK12QLatin1Codec4nameEv": ["address", "address"],
     "ritual_own_ZNK12QLatin1Codec7mibEnumEv": ["int", "address"],
     "ritual_ZN12QLatin1CodecC1Ev": ["address"],
-    "ritual_own_ZNK12QLatin1Codec7aliasesEv": ["address", "address"]
+    "ritual_own_ZNK12QLatin1Codec7aliasesEv": ["address", "address"],
+    "ritual_own_ZNK12QLatin1Codec16convertToUnicodeEPKciPN20QStringConverterBase5StateE": [
+      "text", "address", "chars", "int", "address"
+    ],
+    "ritual_meta_type_QLatin1Codec": ["address"]
   }
 }

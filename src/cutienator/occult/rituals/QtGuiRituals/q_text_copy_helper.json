@@ -42,6 +42,7 @@
     "ritual_get_15QTextCopyHelper3src": ["address", "address"],
     "ritual_set_15QTextCopyHelper3src": ["nothing", "address", "address"],
     "ritual_get_15QTextCopyHelper16formatCollection": ["address", "address"],
-    "ritual_get_15QTextCopyHelper12originalText": ["text", "address"]
+    "ritual_get_15QTextCopyHelper12originalText": ["text", "address"],
+    "ritual_meta_type_QTextCopyHelper": ["address"]
   }
 }

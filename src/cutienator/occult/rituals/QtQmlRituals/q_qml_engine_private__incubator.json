@@ -11,6 +11,7 @@
     "ritual_get_17QQmlEnginePrivate9Incubator4next": ["address", "address"],
     "ritual_set_17QQmlEnginePrivate9Incubator4next": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlEnginePrivate_Incubator": ["address"]
   }
 }

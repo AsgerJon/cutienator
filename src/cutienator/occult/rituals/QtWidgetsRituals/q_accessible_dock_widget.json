@@ -36,6 +36,7 @@
       "int", "address"
     ],
     "ritual_own_ZNK21QAccessibleDockWidget4rectEv": ["address", "address"],
-    "ritual_own_ZNK21QAccessibleDockWidget4roleEv": ["int", "address"]
+    "ritual_own_ZNK21QAccessibleDockWidget4roleEv": ["int", "address"],
+    "ritual_meta_type_QAccessibleDockWidget": ["address"]
   }
 }

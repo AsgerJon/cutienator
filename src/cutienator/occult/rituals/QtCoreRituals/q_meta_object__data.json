@@ -34,6 +34,7 @@
     "ritual_get_11QMetaObject4Data9extradata": ["address", "address"],
     "ritual_set_11QMetaObject4Data9extradata": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QMetaObject_Data": ["address"]
   }
 }

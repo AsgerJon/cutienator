@@ -85,6 +85,12 @@ class QPaintEnginePrivate(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPaintEnginePrivate back gives a copy the ritual made
     for Python, in a new cute QPaintEnginePrivate.
+  - A class of a program built on QPaintEnginePrivate writes a function of
+    '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -139,16 +145,6 @@ class QPaintEnginePrivate(CuteMixin, metaclass=MetaCute):
   __take_ritual__ = 'ritual_take_QPaintEnginePrivate'
 
   #  The functions Qt calls itself that QPaintEnginePrivate is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'nativeHandle': (
-          'Qt::HANDLE QPaintEnginePrivate::nativeHandle()',
-      ),
-  }
-
-  #  The functions Qt calls itself that QPaintEnginePrivate is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
@@ -161,6 +157,11 @@ class QPaintEnginePrivate(CuteMixin, metaclass=MetaCute):
       'aggregateEngine': (
           ('_ZN19QPaintEnginePrivate15aggregateEngineEv',
            ('address', 'address', 'QtGui:QPaintEngine'),
+           ()),
+      ),
+      'nativeHandle': (
+          ('_ZN19QPaintEnginePrivate12nativeHandleEv',
+           ('address', 'memory', ''),
            ()),
       ),
   }

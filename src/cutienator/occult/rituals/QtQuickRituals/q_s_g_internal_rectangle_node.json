@@ -70,6 +70,7 @@
     "ritual_own_ZN24QSGInternalRectangleNode6acceptEP16QSGNodeVisitorEx": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN24QSGInternalRectangleNodeC1Ev": ["address"]
+    "ritual_ZN24QSGInternalRectangleNodeC1Ev": ["address"],
+    "ritual_meta_type_QSGInternalRectangleNode": ["address"]
   }
 }

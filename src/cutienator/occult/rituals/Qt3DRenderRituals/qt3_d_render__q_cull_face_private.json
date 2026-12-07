@@ -18,6 +18,7 @@
     "ritual_get_10Qt3DRender16QCullFacePrivate6m_mode": ["int", "address"],
     "ritual_set_10Qt3DRender16QCullFacePrivate6m_mode": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_QCullFacePrivate": ["address"]
   }
 }

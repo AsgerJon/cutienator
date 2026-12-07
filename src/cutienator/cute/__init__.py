@@ -18,10 +18,6 @@ from ._cute_num_space import CuteNumSpace
 from ._cute import Cute
 from ._cute_num import CuteNum
 from ._cute_load_hook import CuteLoadHook
-from ._waiting_overload import WaitingOverload
-from ._waiting_signature import WaitingSignature
-from ._wait import WAIT
-from ._cute_overload import CuteOverload
 from ._cute_number import CuteNumber
 from ._sized_numbers import (
     quint8, qint16, quint16, qint32, quint32, qint64, quint64)
@@ -32,6 +28,12 @@ from ._class_info import ClassInfo
 from ._signal import Signal
 from ._cute_space import CuteSpace
 from ._meta_cute import MetaCute
+
+#  worktoy's 'WAIT' read through 'MetaCute': 'WAIT['QThread']' stands in
+#  a signature for the cute class 'QThread' until it is made; see
+#  'MetaCute'.
+WAIT = MetaCute.WAIT
+
 from ._event_classes import EventClasses
 from ._cute_mixin import CuteMixin
 from ._cute_map import CuteMap
@@ -49,10 +51,6 @@ __all__ = (
     'Cute',
     'CuteNum',
     'CuteLoadHook',
-    'WaitingOverload',
-    'WaitingSignature',
-    'WAIT',
-    'CuteOverload',
     'CuteNumber',
     'quint8',
     'qint16',
@@ -69,6 +67,7 @@ __all__ = (
     'CuteSpace',
     'EventClasses',
     'MetaCute',
+    'WAIT',
     'CuteMixin',
     'CuteMap',
 )

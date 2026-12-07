@@ -942,3 +942,61 @@ void ritual_map_drop_QHash_QAccessibleInterface_ptr_quint32(
 }
 
 #endif  // QT_CONFIG(accessibility)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(accessibility)
+
+//  the QMetaType of QAccessibleInterface, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QAccessibleInterface() {
+  return new QMetaType(QMetaType::fromType<QAccessibleInterface>());
+}
+
+//  the QMetaType of QList<QAccessibleInterface *>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QAccessibleInterface_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QAccessibleInterface *>>());
+}
+
+//  the QMetaSequence of QList<QAccessibleInterface *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QAccessibleInterface_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QAccessibleInterface *>>());
+}
+
+//  the QMetaType of QHash<QAccessible::Id, QAccessibleInterface *>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_quint32_QAccessibleInterface_ptr() {
+  return new QMetaType(QMetaType::fromType<QHash<QAccessible::Id, QAccessibleInterface *>>());
+}
+
+//  the QMetaAssociation of QHash<QAccessible::Id, QAccessibleInterface *>,
+//      as QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_quint32_QAccessibleInterface_ptr() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<QAccessible::Id, QAccessibleInterface *>>());
+}
+
+//  the QMetaType of QHash<QAccessibleInterface *, QAccessible::Id>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_QAccessibleInterface_ptr_quint32() {
+  return new QMetaType(QMetaType::fromType<QHash<QAccessibleInterface *, QAccessible::Id>>());
+}
+
+//  the QMetaAssociation of QHash<QAccessibleInterface *, QAccessible::Id>,
+//      as QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_QAccessibleInterface_ptr_quint32() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<QAccessibleInterface *, QAccessible::Id>>());
+}
+
+#endif  // QT_CONFIG(accessibility)

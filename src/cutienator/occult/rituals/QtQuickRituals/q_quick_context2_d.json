@@ -201,6 +201,8 @@
     ],
     "ritual_ZN15QQuickContext2D12createPixmapERK4QUrl6QSizeF": [
       "address", "address", "address", "address"
-    ]
+    ],
+    "ritual_list_meta_type_QQuickContext2D__PaintCommand": ["address"],
+    "ritual_list_meta_sequence_QQuickContext2D__PaintCommand": ["address"]
   }
 }

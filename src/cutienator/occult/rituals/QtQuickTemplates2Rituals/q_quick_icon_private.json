@@ -32,6 +32,7 @@
     "ritual_get_17QQuickIconPrivate5color": ["address", "address"],
     "ritual_set_17QQuickIconPrivate5color": ["nothing", "address", "address"],
     "ritual_get_17QQuickIconPrivate5cache": ["bool", "address"],
-    "ritual_set_17QQuickIconPrivate5cache": ["nothing", "address", "bool"]
+    "ritual_set_17QQuickIconPrivate5cache": ["nothing", "address", "bool"],
+    "ritual_meta_type_QQuickIconPrivate": ["address"]
   }
 }

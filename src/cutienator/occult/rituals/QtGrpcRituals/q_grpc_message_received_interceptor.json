@@ -7,6 +7,11 @@
     "ritual_ZN31QGrpcMessageReceivedInterceptorD1Ev": ["nothing", "address"],
     "ritual_ZN31QGrpcMessageReceivedInterceptor17onMessageReceivedER24QGrpcInterceptionContextR10QByteArray": [
       "nothing", "address", "address", "address"
-    ]
+    ],
+    "ritual_ZN31QGrpcMessageReceivedInterceptorC1Ev": ["address"],
+    "ritual_take_QGrpcMessageReceivedInterceptor": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QGrpcMessageReceivedInterceptor": ["address"]
   }
 }

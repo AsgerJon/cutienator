@@ -156,3 +156,19 @@ QX11Info *ritual_ZN8QX11InfoC1ERKS_(const QX11Info *other) {
 }
 
 #endif  // defined(Q_OS_UNIX) && (QT_CONFIG(xcb))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if defined(Q_OS_UNIX) && (QT_CONFIG(xcb))
+
+//  the QMetaType of QX11Info, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QX11Info() {
+  return new QMetaType(QMetaType::fromType<QX11Info>());
+}
+
+#endif  // defined(Q_OS_UNIX) && (QT_CONFIG(xcb))

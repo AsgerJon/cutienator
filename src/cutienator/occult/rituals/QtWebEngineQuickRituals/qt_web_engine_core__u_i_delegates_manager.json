@@ -121,6 +121,7 @@
     ],
     "ritual_set_15QtWebEngineCore18UIDelegatesManager22autofillPopupComponent": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QtWebEngineCore_UIDelegatesManager": ["address"]
   }
 }

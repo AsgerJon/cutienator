@@ -28,6 +28,7 @@
     ],
     "ritual_drop_QAccessibleGroupBox__QList_std_pair_QAccessibleInterface_QAccessible_Relation": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QAccessibleGroupBox": ["address"]
   }
 }

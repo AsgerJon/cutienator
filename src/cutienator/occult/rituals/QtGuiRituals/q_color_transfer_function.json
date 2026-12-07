@@ -73,6 +73,7 @@
     "ritual_get_22QColorTransferFunction7m_flags": ["int", "address"],
     "ritual_set_22QColorTransferFunction7m_flags": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QColorTransferFunction": ["address"]
   }
 }

@@ -196,9 +196,15 @@ class QFontEngineBox(QFontEngine):
     #  int QFontEngineBox::stringToCMap(const QChar *str, int len,
     #      QGlyphLayout *glyphs, int *nglyphs, ShaperFlags flags) const
     nglyphs = ctypes.c_int()
-    given = self.uglySide.call(
+    ritual = (
         'ritual_ZNK14QFontEngineBox12stringToCMapEPK5QChariP12QGlyphLayoutP'
-        'i6QFlagsIN11QFontEngine10ShaperFlagEE',
+        'i6QFlagsIN11QFontEngine10ShaperFlagEE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK14QFontEngineBox12stringToCMapEPK5QChariP12QGlyphL'
+          'ayoutPi6QFlagsIN11QFontEngine10ShaperFlagEE')
+    given = self.uglySide.call(
+        ritual,
         self._addressOf(str), len, self._addressOf(glyphs, 'QGlyphLayout'),
         ctypes.addressof(nglyphs), flags.value,
     )

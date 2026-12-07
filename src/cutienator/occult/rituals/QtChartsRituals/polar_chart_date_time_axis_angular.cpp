@@ -86,43 +86,43 @@ typedef void (*CutePolarChartDateTimeAxisAngularCall31)(const void *, const QMet
 typedef void (*CutePolarChartDateTimeAxisAngularCall32)(const void *, const QRectF *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CutePolarChartDateTimeAxisAngularCall33)(const void *, int *);
+typedef void (*CutePolarChartDateTimeAxisAngularCall33)(const void *, qreal *, qreal *, qreal *, qreal *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CutePolarChartDateTimeAxisAngularCall34)(const void *, int, int *);
+typedef bool (*CutePolarChartDateTimeAxisAngularCall34)(const void *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QPainterPath * (*CutePolarChartDateTimeAxisAngularCall35)(const void *, int *);
+typedef void (*CutePolarChartDateTimeAxisAngularCall35)(const void *, int, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CutePolarChartDateTimeAxisAngularCall36)(const void *, const QPointF *, int *);
+typedef const QPainterPath * (*CutePolarChartDateTimeAxisAngularCall36)(const void *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CutePolarChartDateTimeAxisAngularCall37)(const void *, const QGraphicsItem *, int, int *);
+typedef bool (*CutePolarChartDateTimeAxisAngularCall37)(const void *, const QPointF *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CutePolarChartDateTimeAxisAngularCall38)(const void *, const QPainterPath *, int, int *);
+typedef bool (*CutePolarChartDateTimeAxisAngularCall38)(const void *, const QGraphicsItem *, int, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CutePolarChartDateTimeAxisAngularCall39)(const void *, const QGraphicsItem *, int *);
+typedef bool (*CutePolarChartDateTimeAxisAngularCall39)(const void *, const QPainterPath *, int, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QPainterPath * (*CutePolarChartDateTimeAxisAngularCall40)(const void *, int *);
+typedef bool (*CutePolarChartDateTimeAxisAngularCall40)(const void *, const QGraphicsItem *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef int (*CutePolarChartDateTimeAxisAngularCall41)(const void *, int *);
+typedef const QPainterPath * (*CutePolarChartDateTimeAxisAngularCall41)(const void *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CutePolarChartDateTimeAxisAngularCall42)(const void *, QGraphicsItem *, QEvent *, int *);
+typedef int (*CutePolarChartDateTimeAxisAngularCall42)(const void *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CutePolarChartDateTimeAxisAngularCall43)(const void *, QEvent *, int *);
+typedef bool (*CutePolarChartDateTimeAxisAngularCall43)(const void *, QGraphicsItem *, QEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CutePolarChartDateTimeAxisAngularCall44)(const void *, QGraphicsSceneContextMenuEvent *, int *);
+typedef bool (*CutePolarChartDateTimeAxisAngularCall44)(const void *, QEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CutePolarChartDateTimeAxisAngularCall45)(const void *, QGraphicsSceneDragDropEvent *, int *);
+typedef void (*CutePolarChartDateTimeAxisAngularCall45)(const void *, QGraphicsSceneContextMenuEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
 typedef void (*CutePolarChartDateTimeAxisAngularCall46)(const void *, QGraphicsSceneDragDropEvent *, int *);
@@ -134,13 +134,13 @@ typedef void (*CutePolarChartDateTimeAxisAngularCall47)(const void *, QGraphicsS
 typedef void (*CutePolarChartDateTimeAxisAngularCall48)(const void *, QGraphicsSceneDragDropEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CutePolarChartDateTimeAxisAngularCall49)(const void *, QFocusEvent *, int *);
+typedef void (*CutePolarChartDateTimeAxisAngularCall49)(const void *, QGraphicsSceneDragDropEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
 typedef void (*CutePolarChartDateTimeAxisAngularCall50)(const void *, QFocusEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CutePolarChartDateTimeAxisAngularCall51)(const void *, QGraphicsSceneHoverEvent *, int *);
+typedef void (*CutePolarChartDateTimeAxisAngularCall51)(const void *, QFocusEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
 typedef void (*CutePolarChartDateTimeAxisAngularCall52)(const void *, QGraphicsSceneHoverEvent *, int *);
@@ -149,13 +149,13 @@ typedef void (*CutePolarChartDateTimeAxisAngularCall52)(const void *, QGraphicsS
 typedef void (*CutePolarChartDateTimeAxisAngularCall53)(const void *, QGraphicsSceneHoverEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CutePolarChartDateTimeAxisAngularCall54)(const void *, QKeyEvent *, int *);
+typedef void (*CutePolarChartDateTimeAxisAngularCall54)(const void *, QGraphicsSceneHoverEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
 typedef void (*CutePolarChartDateTimeAxisAngularCall55)(const void *, QKeyEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CutePolarChartDateTimeAxisAngularCall56)(const void *, QGraphicsSceneMouseEvent *, int *);
+typedef void (*CutePolarChartDateTimeAxisAngularCall56)(const void *, QKeyEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
 typedef void (*CutePolarChartDateTimeAxisAngularCall57)(const void *, QGraphicsSceneMouseEvent *, int *);
@@ -167,30 +167,33 @@ typedef void (*CutePolarChartDateTimeAxisAngularCall58)(const void *, QGraphicsS
 typedef void (*CutePolarChartDateTimeAxisAngularCall59)(const void *, QGraphicsSceneMouseEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CutePolarChartDateTimeAxisAngularCall60)(const void *, QGraphicsSceneWheelEvent *, int *);
+typedef void (*CutePolarChartDateTimeAxisAngularCall60)(const void *, QGraphicsSceneMouseEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CutePolarChartDateTimeAxisAngularCall61)(const void *, QInputMethodEvent *, int *);
+typedef void (*CutePolarChartDateTimeAxisAngularCall61)(const void *, QGraphicsSceneWheelEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QVariant * (*CutePolarChartDateTimeAxisAngularCall62)(const void *, int, int *);
+typedef void (*CutePolarChartDateTimeAxisAngularCall62)(const void *, QInputMethodEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QVariant * (*CutePolarChartDateTimeAxisAngularCall63)(const void *, int, const QVariant *, int *);
+typedef const QVariant * (*CutePolarChartDateTimeAxisAngularCall63)(const void *, int, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CutePolarChartDateTimeAxisAngularCall64)(const void *, int, int *);
+typedef const QVariant * (*CutePolarChartDateTimeAxisAngularCall64)(const void *, int, const QVariant *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CutePolarChartDateTimeAxisAngularCall65)(const void *, int, const QVariant *, int *);
+typedef bool (*CutePolarChartDateTimeAxisAngularCall65)(const void *, int, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QVariant * (*CutePolarChartDateTimeAxisAngularCall66)(const void *, const QVariant *, int *);
+typedef void (*CutePolarChartDateTimeAxisAngularCall66)(const void *, int, const QVariant *, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef const QVariant * (*CutePolarChartDateTimeAxisAngularCall67)(const void *, const QVariant *, int *);
 #endif  // QT_CONFIG(graphicsview)
 class CutePolarChartDateTimeAxisAngular : public PolarChartDateTimeAxisAngular {
 public:
   using PolarChartDateTimeAxisAngular::PolarChartDateTimeAxisAngular;
-  void *taken[67] = {};
+  void *taken[68] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK16ChartAxisElement15calculateLayoutEv")) {
@@ -352,206 +355,212 @@ public:
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK19QGraphicsLayoutItem7isEmptyEv")) {
+    if (!std::strcmp(key, "_ZNK19QGraphicsLayoutItem18getContentsMarginsEPdS0_S0_S0_")) {
       taken[33] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem7advanceEi")) {
+    if (!std::strcmp(key, "_ZNK19QGraphicsLayoutItem7isEmptyEv")) {
       taken[34] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem5shapeEv")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem7advanceEi")) {
       taken[35] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem8containsERK7QPointF")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem5shapeEv")) {
       taken[36] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem16collidesWithItemEPKS_N2Qt17ItemSelectionModeE")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem8containsERK7QPointF")) {
       taken[37] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem16collidesWithPathERK12QPainterPathN2Qt17ItemSelectionModeE")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem16collidesWithItemEPKS_N2Qt17ItemSelectionModeE")) {
       taken[38] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem12isObscuredByEPKS_")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem16collidesWithPathERK12QPainterPathN2Qt17ItemSelectionModeE")) {
       taken[39] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem10opaqueAreaEv")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem12isObscuredByEPKS_")) {
       taken[40] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem4typeEv")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem10opaqueAreaEv")) {
       taken[41] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem16sceneEventFilterEPS_P6QEvent")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem4typeEv")) {
       taken[42] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem10sceneEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem16sceneEventFilterEPS_P6QEvent")) {
       taken[43] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem16contextMenuEventEP30QGraphicsSceneContextMenuEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem10sceneEventEP6QEvent")) {
       taken[44] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem14dragEnterEventEP27QGraphicsSceneDragDropEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem16contextMenuEventEP30QGraphicsSceneContextMenuEvent")) {
       taken[45] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem14dragLeaveEventEP27QGraphicsSceneDragDropEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem14dragEnterEventEP27QGraphicsSceneDragDropEvent")) {
       taken[46] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem13dragMoveEventEP27QGraphicsSceneDragDropEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem14dragLeaveEventEP27QGraphicsSceneDragDropEvent")) {
       taken[47] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem9dropEventEP27QGraphicsSceneDragDropEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem13dragMoveEventEP27QGraphicsSceneDragDropEvent")) {
       taken[48] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem12focusInEventEP11QFocusEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem9dropEventEP27QGraphicsSceneDragDropEvent")) {
       taken[49] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem13focusOutEventEP11QFocusEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem12focusInEventEP11QFocusEvent")) {
       taken[50] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem15hoverEnterEventEP24QGraphicsSceneHoverEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem13focusOutEventEP11QFocusEvent")) {
       taken[51] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem14hoverMoveEventEP24QGraphicsSceneHoverEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem15hoverEnterEventEP24QGraphicsSceneHoverEvent")) {
       taken[52] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem15hoverLeaveEventEP24QGraphicsSceneHoverEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem14hoverMoveEventEP24QGraphicsSceneHoverEvent")) {
       taken[53] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem13keyPressEventEP9QKeyEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem15hoverLeaveEventEP24QGraphicsSceneHoverEvent")) {
       taken[54] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem15keyReleaseEventEP9QKeyEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem13keyPressEventEP9QKeyEvent")) {
       taken[55] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem15mousePressEventEP24QGraphicsSceneMouseEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem15keyReleaseEventEP9QKeyEvent")) {
       taken[56] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem14mouseMoveEventEP24QGraphicsSceneMouseEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem15mousePressEventEP24QGraphicsSceneMouseEvent")) {
       taken[57] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem17mouseReleaseEventEP24QGraphicsSceneMouseEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem14mouseMoveEventEP24QGraphicsSceneMouseEvent")) {
       taken[58] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem21mouseDoubleClickEventEP24QGraphicsSceneMouseEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem17mouseReleaseEventEP24QGraphicsSceneMouseEvent")) {
       taken[59] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem10wheelEventEP24QGraphicsSceneWheelEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem21mouseDoubleClickEventEP24QGraphicsSceneMouseEvent")) {
       taken[60] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem16inputMethodEventEP17QInputMethodEvent")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem10wheelEventEP24QGraphicsSceneWheelEvent")) {
       taken[61] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem16inputMethodQueryEN2Qt16InputMethodQueryE")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem16inputMethodEventEP17QInputMethodEvent")) {
       taken[62] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem10itemChangeENS_18GraphicsItemChangeERK8QVariant")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem16inputMethodQueryEN2Qt16InputMethodQueryE")) {
       taken[63] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem17supportsExtensionENS_9ExtensionE")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem10itemChangeENS_18GraphicsItemChangeERK8QVariant")) {
       taken[64] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN13QGraphicsItem12setExtensionENS_9ExtensionERK8QVariant")) {
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem17supportsExtensionENS_9ExtensionE")) {
       taken[65] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK13QGraphicsItem9extensionERK8QVariant")) {
+    if (!std::strcmp(key, "_ZN13QGraphicsItem12setExtensionENS_9ExtensionERK8QVariant")) {
       taken[66] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZNK13QGraphicsItem9extensionERK8QVariant")) {
+      taken[67] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
@@ -962,11 +971,29 @@ public:
 #endif  // QT_CONFIG(graphicsview)
 
 #if QT_CONFIG(graphicsview)
-  //  bool QGraphicsLayoutItem::isEmpty() const
-  bool isEmpty() const override {
+  //  void QGraphicsLayoutItem::getContentsMargins(qreal *left, qreal *top,
+  //      qreal *right, qreal *bottom) const
+  void getContentsMargins(
+      qreal *left,
+      qreal *top,
+      qreal *right,
+      qreal *bottom) const override {
     if (taken[33]) {
       int cuteHandled = 0;
       CutePolarChartDateTimeAxisAngularCall33 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall33>(taken[33]);
+      cuteCall(this, left, top, right, bottom, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QGraphicsLayoutItem::getContentsMargins(left, top, right, bottom);
+  }
+#endif  // QT_CONFIG(graphicsview)
+
+#if QT_CONFIG(graphicsview)
+  //  bool QGraphicsLayoutItem::isEmpty() const
+  bool isEmpty() const override {
+    if (taken[34]) {
+      int cuteHandled = 0;
+      CutePolarChartDateTimeAxisAngularCall34 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall34>(taken[34]);
       bool cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -977,9 +1004,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::advance(int phase)
   void advance(int phase) override {
-    if (taken[34]) {
+    if (taken[35]) {
       int cuteHandled = 0;
-      CutePolarChartDateTimeAxisAngularCall34 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall34>(taken[34]);
+      CutePolarChartDateTimeAxisAngularCall35 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall35>(taken[35]);
       cuteCall(this, phase, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -990,9 +1017,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  QPainterPath QGraphicsItem::shape() const
   QPainterPath shape() const override {
-    if (taken[35]) {
+    if (taken[36]) {
       int cuteHandled = 0;
-      CutePolarChartDateTimeAxisAngularCall35 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall35>(taken[35]);
+      CutePolarChartDateTimeAxisAngularCall36 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall36>(taken[36]);
       const QPainterPath * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -1003,9 +1030,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  bool QGraphicsItem::contains(const QPointF &point) const
   bool contains(const QPointF &point) const override {
-    if (taken[36]) {
+    if (taken[37]) {
       int cuteHandled = 0;
-      CutePolarChartDateTimeAxisAngularCall36 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall36>(taken[36]);
+      CutePolarChartDateTimeAxisAngularCall37 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall37>(taken[37]);
       bool cuteGiven = cuteCall(this, &point, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1019,9 +1046,9 @@ public:
   bool collidesWithItem(
       const QGraphicsItem *other,
       Qt::ItemSelectionMode mode) const override {
-    if (taken[37]) {
+    if (taken[38]) {
       int cuteHandled = 0;
-      CutePolarChartDateTimeAxisAngularCall37 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall37>(taken[37]);
+      CutePolarChartDateTimeAxisAngularCall38 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall38>(taken[38]);
       bool cuteGiven = cuteCall(this, other, static_cast<int>(mode), &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1035,9 +1062,9 @@ public:
   bool collidesWithPath(
       const QPainterPath &path,
       Qt::ItemSelectionMode mode) const override {
-    if (taken[38]) {
+    if (taken[39]) {
       int cuteHandled = 0;
-      CutePolarChartDateTimeAxisAngularCall38 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall38>(taken[38]);
+      CutePolarChartDateTimeAxisAngularCall39 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall39>(taken[39]);
       bool cuteGiven = cuteCall(this, &path, static_cast<int>(mode), &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1048,9 +1075,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  bool QGraphicsItem::isObscuredBy(const QGraphicsItem *item) const
   bool isObscuredBy(const QGraphicsItem *item) const override {
-    if (taken[39]) {
+    if (taken[40]) {
       int cuteHandled = 0;
-      CutePolarChartDateTimeAxisAngularCall39 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall39>(taken[39]);
+      CutePolarChartDateTimeAxisAngularCall40 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall40>(taken[40]);
       bool cuteGiven = cuteCall(this, item, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1061,9 +1088,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  QPainterPath QGraphicsItem::opaqueArea() const
   QPainterPath opaqueArea() const override {
-    if (taken[40]) {
+    if (taken[41]) {
       int cuteHandled = 0;
-      CutePolarChartDateTimeAxisAngularCall40 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall40>(taken[40]);
+      CutePolarChartDateTimeAxisAngularCall41 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall41>(taken[41]);
       const QPainterPath * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -1074,9 +1101,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  int QGraphicsItem::type() const
   int type() const override {
-    if (taken[41]) {
+    if (taken[42]) {
       int cuteHandled = 0;
-      CutePolarChartDateTimeAxisAngularCall41 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall41>(taken[41]);
+      CutePolarChartDateTimeAxisAngularCall42 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall42>(taken[42]);
       int cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1088,9 +1115,9 @@ public:
   //  bool QGraphicsItem::sceneEventFilter(QGraphicsItem *watched, QEvent
   //      *event)
   bool sceneEventFilter(QGraphicsItem *watched, QEvent *event) override {
-    if (taken[42]) {
+    if (taken[43]) {
       int cuteHandled = 0;
-      CutePolarChartDateTimeAxisAngularCall42 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall42>(taken[42]);
+      CutePolarChartDateTimeAxisAngularCall43 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall43>(taken[43]);
       bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1101,9 +1128,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  bool QGraphicsItem::sceneEvent(QEvent *event)
   bool sceneEvent(QEvent *event) override {
-    if (taken[43]) {
+    if (taken[44]) {
       int cuteHandled = 0;
-      CutePolarChartDateTimeAxisAngularCall43 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall43>(taken[43]);
+      CutePolarChartDateTimeAxisAngularCall44 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall44>(taken[44]);
       bool cuteGiven = cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1115,9 +1142,9 @@ public:
   //  void QGraphicsItem::contextMenuEvent(QGraphicsSceneContextMenuEvent
   //      *event)
   void contextMenuEvent(QGraphicsSceneContextMenuEvent *event) override {
-    if (taken[44]) {
+    if (taken[45]) {
       int cuteHandled = 0;
-      CutePolarChartDateTimeAxisAngularCall44 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall44>(taken[44]);
+      CutePolarChartDateTimeAxisAngularCall45 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall45>(taken[45]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1129,9 +1156,9 @@ public:
   //  void QGraphicsItem::dragEnterEvent(QGraphicsSceneDragDropEvent
   //      *event)
   void dragEnterEvent(QGraphicsSceneDragDropEvent *event) override {
-    if (taken[45]) {
+    if (taken[46]) {
       int cuteHandled = 0;
-      CutePolarChartDateTimeAxisAngularCall45 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall45>(taken[45]);
+      CutePolarChartDateTimeAxisAngularCall46 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall46>(taken[46]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1143,9 +1170,9 @@ public:
   //  void QGraphicsItem::dragLeaveEvent(QGraphicsSceneDragDropEvent
   //      *event)
   void dragLeaveEvent(QGraphicsSceneDragDropEvent *event) override {
-    if (taken[46]) {
+    if (taken[47]) {
       int cuteHandled = 0;
-      CutePolarChartDateTimeAxisAngularCall46 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall46>(taken[46]);
+      CutePolarChartDateTimeAxisAngularCall47 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall47>(taken[47]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1156,9 +1183,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::dragMoveEvent(QGraphicsSceneDragDropEvent *event)
   void dragMoveEvent(QGraphicsSceneDragDropEvent *event) override {
-    if (taken[47]) {
+    if (taken[48]) {
       int cuteHandled = 0;
-      CutePolarChartDateTimeAxisAngularCall47 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall47>(taken[47]);
+      CutePolarChartDateTimeAxisAngularCall48 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall48>(taken[48]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1169,9 +1196,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::dropEvent(QGraphicsSceneDragDropEvent *event)
   void dropEvent(QGraphicsSceneDragDropEvent *event) override {
-    if (taken[48]) {
+    if (taken[49]) {
       int cuteHandled = 0;
-      CutePolarChartDateTimeAxisAngularCall48 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall48>(taken[48]);
+      CutePolarChartDateTimeAxisAngularCall49 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall49>(taken[49]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1182,9 +1209,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::focusInEvent(QFocusEvent *event)
   void focusInEvent(QFocusEvent *event) override {
-    if (taken[49]) {
+    if (taken[50]) {
       int cuteHandled = 0;
-      CutePolarChartDateTimeAxisAngularCall49 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall49>(taken[49]);
+      CutePolarChartDateTimeAxisAngularCall50 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall50>(taken[50]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1195,9 +1222,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::focusOutEvent(QFocusEvent *event)
   void focusOutEvent(QFocusEvent *event) override {
-    if (taken[50]) {
+    if (taken[51]) {
       int cuteHandled = 0;
-      CutePolarChartDateTimeAxisAngularCall50 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall50>(taken[50]);
+      CutePolarChartDateTimeAxisAngularCall51 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall51>(taken[51]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1208,9 +1235,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::hoverEnterEvent(QGraphicsSceneHoverEvent *event)
   void hoverEnterEvent(QGraphicsSceneHoverEvent *event) override {
-    if (taken[51]) {
+    if (taken[52]) {
       int cuteHandled = 0;
-      CutePolarChartDateTimeAxisAngularCall51 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall51>(taken[51]);
+      CutePolarChartDateTimeAxisAngularCall52 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall52>(taken[52]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1221,9 +1248,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::hoverMoveEvent(QGraphicsSceneHoverEvent *event)
   void hoverMoveEvent(QGraphicsSceneHoverEvent *event) override {
-    if (taken[52]) {
+    if (taken[53]) {
       int cuteHandled = 0;
-      CutePolarChartDateTimeAxisAngularCall52 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall52>(taken[52]);
+      CutePolarChartDateTimeAxisAngularCall53 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall53>(taken[53]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1234,9 +1261,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::hoverLeaveEvent(QGraphicsSceneHoverEvent *event)
   void hoverLeaveEvent(QGraphicsSceneHoverEvent *event) override {
-    if (taken[53]) {
+    if (taken[54]) {
       int cuteHandled = 0;
-      CutePolarChartDateTimeAxisAngularCall53 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall53>(taken[53]);
+      CutePolarChartDateTimeAxisAngularCall54 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall54>(taken[54]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1247,9 +1274,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::keyPressEvent(QKeyEvent *event)
   void keyPressEvent(QKeyEvent *event) override {
-    if (taken[54]) {
+    if (taken[55]) {
       int cuteHandled = 0;
-      CutePolarChartDateTimeAxisAngularCall54 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall54>(taken[54]);
+      CutePolarChartDateTimeAxisAngularCall55 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall55>(taken[55]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1260,9 +1287,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::keyReleaseEvent(QKeyEvent *event)
   void keyReleaseEvent(QKeyEvent *event) override {
-    if (taken[55]) {
+    if (taken[56]) {
       int cuteHandled = 0;
-      CutePolarChartDateTimeAxisAngularCall55 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall55>(taken[55]);
+      CutePolarChartDateTimeAxisAngularCall56 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall56>(taken[56]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1273,9 +1300,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::mousePressEvent(QGraphicsSceneMouseEvent *event)
   void mousePressEvent(QGraphicsSceneMouseEvent *event) override {
-    if (taken[56]) {
+    if (taken[57]) {
       int cuteHandled = 0;
-      CutePolarChartDateTimeAxisAngularCall56 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall56>(taken[56]);
+      CutePolarChartDateTimeAxisAngularCall57 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall57>(taken[57]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1286,9 +1313,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::mouseMoveEvent(QGraphicsSceneMouseEvent *event)
   void mouseMoveEvent(QGraphicsSceneMouseEvent *event) override {
-    if (taken[57]) {
+    if (taken[58]) {
       int cuteHandled = 0;
-      CutePolarChartDateTimeAxisAngularCall57 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall57>(taken[57]);
+      CutePolarChartDateTimeAxisAngularCall58 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall58>(taken[58]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1300,9 +1327,9 @@ public:
   //  void QGraphicsItem::mouseReleaseEvent(QGraphicsSceneMouseEvent
   //      *event)
   void mouseReleaseEvent(QGraphicsSceneMouseEvent *event) override {
-    if (taken[58]) {
+    if (taken[59]) {
       int cuteHandled = 0;
-      CutePolarChartDateTimeAxisAngularCall58 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall58>(taken[58]);
+      CutePolarChartDateTimeAxisAngularCall59 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall59>(taken[59]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1314,9 +1341,9 @@ public:
   //  void QGraphicsItem::mouseDoubleClickEvent(QGraphicsSceneMouseEvent
   //      *event)
   void mouseDoubleClickEvent(QGraphicsSceneMouseEvent *event) override {
-    if (taken[59]) {
+    if (taken[60]) {
       int cuteHandled = 0;
-      CutePolarChartDateTimeAxisAngularCall59 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall59>(taken[59]);
+      CutePolarChartDateTimeAxisAngularCall60 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall60>(taken[60]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1327,9 +1354,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::wheelEvent(QGraphicsSceneWheelEvent *event)
   void wheelEvent(QGraphicsSceneWheelEvent *event) override {
-    if (taken[60]) {
+    if (taken[61]) {
       int cuteHandled = 0;
-      CutePolarChartDateTimeAxisAngularCall60 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall60>(taken[60]);
+      CutePolarChartDateTimeAxisAngularCall61 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall61>(taken[61]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1340,9 +1367,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsItem::inputMethodEvent(QInputMethodEvent *event)
   void inputMethodEvent(QInputMethodEvent *event) override {
-    if (taken[61]) {
+    if (taken[62]) {
       int cuteHandled = 0;
-      CutePolarChartDateTimeAxisAngularCall61 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall61>(taken[61]);
+      CutePolarChartDateTimeAxisAngularCall62 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall62>(taken[62]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1354,9 +1381,9 @@ public:
   //  QVariant QGraphicsItem::inputMethodQuery(Qt::InputMethodQuery query)
   //      const
   QVariant inputMethodQuery(Qt::InputMethodQuery query) const override {
-    if (taken[62]) {
+    if (taken[63]) {
       int cuteHandled = 0;
-      CutePolarChartDateTimeAxisAngularCall62 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall62>(taken[62]);
+      CutePolarChartDateTimeAxisAngularCall63 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall63>(taken[63]);
       const QVariant * cuteGiven = cuteCall(this, static_cast<int>(query), &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -1370,9 +1397,9 @@ public:
   QVariant itemChange(
       QGraphicsItem::GraphicsItemChange change,
       const QVariant &value) override {
-    if (taken[63]) {
+    if (taken[64]) {
       int cuteHandled = 0;
-      CutePolarChartDateTimeAxisAngularCall63 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall63>(taken[63]);
+      CutePolarChartDateTimeAxisAngularCall64 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall64>(taken[64]);
       const QVariant * cuteGiven = cuteCall(this, static_cast<int>(change), &value, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -1383,9 +1410,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  bool QGraphicsItem::supportsExtension(Extension extension) const
   bool supportsExtension(QGraphicsItem::Extension extension) const override {
-    if (taken[64]) {
+    if (taken[65]) {
       int cuteHandled = 0;
-      CutePolarChartDateTimeAxisAngularCall64 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall64>(taken[64]);
+      CutePolarChartDateTimeAxisAngularCall65 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall65>(taken[65]);
       bool cuteGiven = cuteCall(this, static_cast<int>(extension), &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1399,9 +1426,9 @@ public:
   void setExtension(
       QGraphicsItem::Extension extension,
       const QVariant &variant) override {
-    if (taken[65]) {
+    if (taken[66]) {
       int cuteHandled = 0;
-      CutePolarChartDateTimeAxisAngularCall65 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall65>(taken[65]);
+      CutePolarChartDateTimeAxisAngularCall66 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall66>(taken[66]);
       cuteCall(this, static_cast<int>(extension), &variant, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1412,9 +1439,9 @@ public:
 #if QT_CONFIG(graphicsview)
   //  QVariant QGraphicsItem::extension(const QVariant &variant) const
   QVariant extension(const QVariant &variant) const override {
-    if (taken[66]) {
+    if (taken[67]) {
       int cuteHandled = 0;
-      CutePolarChartDateTimeAxisAngularCall66 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall66>(taken[66]);
+      CutePolarChartDateTimeAxisAngularCall67 cuteCall = reinterpret_cast<CutePolarChartDateTimeAxisAngularCall67>(taken[67]);
       const QVariant * cuteGiven = cuteCall(this, &variant, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }

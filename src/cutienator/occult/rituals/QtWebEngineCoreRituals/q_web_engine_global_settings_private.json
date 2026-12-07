@@ -25,6 +25,7 @@
     ],
     "ritual_get_31QWebEngineGlobalSettingsPrivate33additionalInsecureDnsTypesEnabled": [
       "bool", "address"
-    ]
+    ],
+    "ritual_meta_type_QWebEngineGlobalSettingsPrivate": ["address"]
   }
 }

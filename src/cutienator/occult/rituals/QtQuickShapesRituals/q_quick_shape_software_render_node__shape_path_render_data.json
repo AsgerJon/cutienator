@@ -55,6 +55,15 @@
     ],
     "ritual_ZN29QQuickShapeSoftwareRenderNode19ShapePathRenderDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QQuickShapeSoftwareRenderNode_ShapePathRenderData": [
+      "address"
+    ],
+    "ritual_list_meta_type_QQuickShapeSoftwareRenderNode__ShapePathRenderData": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QQuickShapeSoftwareRenderNode__ShapePathRenderData": [
+      "address"
     ]
   }
 }

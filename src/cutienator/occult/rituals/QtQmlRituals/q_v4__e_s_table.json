@@ -44,6 +44,7 @@
     "ritual_get_3QV47ESTable10m_capacity": ["unsigned int", "address"],
     "ritual_set_3QV47ESTable10m_capacity": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QV4_ESTable": ["address"]
   }
 }

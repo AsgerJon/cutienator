@@ -34,6 +34,9 @@
     ],
     "ritual_set_3QV48Compiler7Codegen23VolatileMemoryLocations17specificLocations": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QV4_Compiler_Codegen_VolatileMemoryLocations": [
+      "address"
     ]
   }
 }

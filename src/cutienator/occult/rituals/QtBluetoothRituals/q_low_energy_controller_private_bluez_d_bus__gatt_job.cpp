@@ -197,3 +197,35 @@ void ritual_drop_QLowEnergyControllerPrivateBluezDBus_GattJob__qsp_QLowEnergySer
 }
 
 #endif  // (QT_CONFIG(bluez)) && (QT_CONFIG(bluez_le))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if (QT_CONFIG(bluez)) && (QT_CONFIG(bluez_le))
+
+//  the QMetaType of QLowEnergyControllerPrivateBluezDBus::GattJob, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QLowEnergyControllerPrivateBluezDBus_GattJob() {
+  return new QMetaType(QMetaType::fromType<QLowEnergyControllerPrivateBluezDBus::GattJob>());
+}
+
+//  the QMetaType of QList<QLowEnergyControllerPrivateBluezDBus::GattJob>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QLowEnergyControllerPrivateBluezDBus__GattJob() {
+  return new QMetaType(QMetaType::fromType<QList<QLowEnergyControllerPrivateBluezDBus::GattJob>>());
+}
+
+//  the QMetaSequence of
+//      QList<QLowEnergyControllerPrivateBluezDBus::GattJob>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QLowEnergyControllerPrivateBluezDBus__GattJob() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QLowEnergyControllerPrivateBluezDBus::GattJob>>());
+}
+
+#endif  // (QT_CONFIG(bluez)) && (QT_CONFIG(bluez_le))

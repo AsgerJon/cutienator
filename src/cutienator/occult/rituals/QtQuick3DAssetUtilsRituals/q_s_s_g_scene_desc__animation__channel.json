@@ -33,6 +33,7 @@
     ],
     "ritual_set_13QSSGSceneDesc9Animation7Channel14targetProperty": [
       "nothing", "address", "unsigned char"
-    ]
+    ],
+    "ritual_meta_type_QSSGSceneDesc_Animation_Channel": ["address"]
   }
 }

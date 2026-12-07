@@ -32,6 +32,7 @@
     ],
     "ritual_set_11QQmlPrivate19AOTCompiledFunction11functionPtr": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlPrivate_AOTCompiledFunction": ["address"]
   }
 }

@@ -64,6 +64,9 @@
     "ritual_get_13DomConnection6m_slot": ["text", "address"],
     "ritual_set_13DomConnection6m_slot": ["nothing", "address", "text"],
     "ritual_get_13DomConnection7m_hints": ["address", "address"],
-    "ritual_set_13DomConnection7m_hints": ["nothing", "address", "address"]
+    "ritual_set_13DomConnection7m_hints": ["nothing", "address", "address"],
+    "ritual_meta_type_DomConnection": ["address"],
+    "ritual_list_meta_type_DomConnection_ptr": ["address"],
+    "ritual_list_meta_sequence_DomConnection_ptr": ["address"]
   }
 }

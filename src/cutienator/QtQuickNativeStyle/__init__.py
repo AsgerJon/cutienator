@@ -112,6 +112,111 @@ else:
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QQC2',)
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_q_q_c2__q_common_style', 'QCommonStyle'): 'QQC2.QCommonStyle',
+      ('_q_q_c2__q_common_style_private',
+       'QCommonStylePrivate'):
+          'QQC2.QCommonStylePrivate',
+      ('_q_q_c2__q_mac_style', 'QMacStyle'): 'QQC2.QMacStyle',
+      ('_q_q_c2__q_style', 'QStyle'): 'QQC2.QStyle',
+      ('_q_q_c2__q_style_hint_return',
+       'QStyleHintReturn'):
+          'QQC2.QStyleHintReturn',
+      ('_q_q_c2__q_style_hint_return_mask',
+       'QStyleHintReturnMask'):
+          'QQC2.QStyleHintReturnMask',
+      ('_q_q_c2__q_style_hint_return_variant',
+       'QStyleHintReturnVariant'):
+          'QQC2.QStyleHintReturnVariant',
+      ('_q_q_c2__q_style_option', 'QStyleOption'): 'QQC2.QStyleOption',
+      ('_q_q_c2__q_style_option_button',
+       'QStyleOptionButton'):
+          'QQC2.QStyleOptionButton',
+      ('_q_q_c2__q_style_option_combo_box',
+       'QStyleOptionComboBox'):
+          'QQC2.QStyleOptionComboBox',
+      ('_q_q_c2__q_style_option_complex',
+       'QStyleOptionComplex'):
+          'QQC2.QStyleOptionComplex',
+      ('_q_q_c2__q_style_option_dock_widget',
+       'QStyleOptionDockWidget'):
+          'QQC2.QStyleOptionDockWidget',
+      ('_q_q_c2__q_style_option_focus_rect',
+       'QStyleOptionFocusRect'):
+          'QQC2.QStyleOptionFocusRect',
+      ('_q_q_c2__q_style_option_frame',
+       'QStyleOptionFrame'):
+          'QQC2.QStyleOptionFrame',
+      ('_q_q_c2__q_style_option_graphics_item',
+       'QStyleOptionGraphicsItem'):
+          'QQC2.QStyleOptionGraphicsItem',
+      ('_q_q_c2__q_style_option_group_box',
+       'QStyleOptionGroupBox'):
+          'QQC2.QStyleOptionGroupBox',
+      ('_q_q_c2__q_style_option_header',
+       'QStyleOptionHeader'):
+          'QQC2.QStyleOptionHeader',
+      ('_q_q_c2__q_style_option_menu_item',
+       'QStyleOptionMenuItem'):
+          'QQC2.QStyleOptionMenuItem',
+      ('_q_q_c2__q_style_option_progress_bar',
+       'QStyleOptionProgressBar'):
+          'QQC2.QStyleOptionProgressBar',
+      ('_q_q_c2__q_style_option_rubber_band',
+       'QStyleOptionRubberBand'):
+          'QQC2.QStyleOptionRubberBand',
+      ('_q_q_c2__q_style_option_search_field',
+       'QStyleOptionSearchField'):
+          'QQC2.QStyleOptionSearchField',
+      ('_q_q_c2__q_style_option_size_grip',
+       'QStyleOptionSizeGrip'):
+          'QQC2.QStyleOptionSizeGrip',
+      ('_q_q_c2__q_style_option_slider',
+       'QStyleOptionSlider'):
+          'QQC2.QStyleOptionSlider',
+      ('_q_q_c2__q_style_option_spin_box',
+       'QStyleOptionSpinBox'):
+          'QQC2.QStyleOptionSpinBox',
+      ('_q_q_c2__q_style_option_tab',
+       'QStyleOptionTab'):
+          'QQC2.QStyleOptionTab',
+      ('_q_q_c2__q_style_option_tab_bar_base',
+       'QStyleOptionTabBarBase'):
+          'QQC2.QStyleOptionTabBarBase',
+      ('_q_q_c2__q_style_option_tab_v4',
+       'QStyleOptionTabV4'):
+          'QQC2.QStyleOptionTabV4',
+      ('_q_q_c2__q_style_option_tab_widget_frame',
+       'QStyleOptionTabWidgetFrame'):
+          'QQC2.QStyleOptionTabWidgetFrame',
+      ('_q_q_c2__q_style_option_title_bar',
+       'QStyleOptionTitleBar'):
+          'QQC2.QStyleOptionTitleBar',
+      ('_q_q_c2__q_style_option_tool_bar',
+       'QStyleOptionToolBar'):
+          'QQC2.QStyleOptionToolBar',
+      ('_q_q_c2__q_style_option_tool_box',
+       'QStyleOptionToolBox'):
+          'QQC2.QStyleOptionToolBox',
+      ('_q_q_c2__q_style_option_tool_button',
+       'QStyleOptionToolButton'):
+          'QQC2.QStyleOptionToolButton',
+      ('_q_q_c2__q_style_option_view_item',
+       'QStyleOptionViewItem'):
+          'QQC2.QStyleOptionViewItem',
+      ('_q_q_c2__q_style_private', 'QStylePrivate'): 'QQC2.QStylePrivate',
+      ('_q_q_c2__q_tile_rules', 'QTileRules'): 'QQC2.QTileRules',
+      ('_q_q_c2__q_windows_style', 'QWindowsStyle'): 'QQC2.QWindowsStyle',
+      ('_q_q_c2__q_windows_style_private',
+       'QWindowsStylePrivate'):
+          'QQC2.QWindowsStylePrivate',
+      ('_q_q_c2__q_windows_x_p_style',
+       'QWindowsXPStyle'):
+          'QQC2.QWindowsXPStyle',
+  }
 
 
   def __getattr__(name: str) -> Any:

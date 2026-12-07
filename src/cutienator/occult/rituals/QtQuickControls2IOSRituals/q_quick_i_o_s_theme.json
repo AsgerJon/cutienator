@@ -10,6 +10,7 @@
     ],
     "ritual_ZN14QQuickIOSThemeC1Ev": ["address"],
     "ritual_ZN14QQuickIOSThemeC1ERKS_": ["address", "address"],
-    "ritual_ZN14QQuickIOSThemeD1Ev": ["nothing", "address"]
+    "ritual_ZN14QQuickIOSThemeD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QQuickIOSTheme": ["address"]
   }
 }

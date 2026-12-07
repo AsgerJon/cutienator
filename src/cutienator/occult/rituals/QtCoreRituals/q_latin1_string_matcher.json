@@ -34,6 +34,7 @@
       "nothing", "address", "address"
     ],
     "ritual_get_20QLatin1StringMatcher4m_cs": ["int", "address"],
-    "ritual_set_20QLatin1StringMatcher4m_cs": ["nothing", "address", "int"]
+    "ritual_set_20QLatin1StringMatcher4m_cs": ["nothing", "address", "int"],
+    "ritual_meta_type_QLatin1StringMatcher": ["address"]
   }
 }

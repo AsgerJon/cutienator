@@ -19,6 +19,7 @@
       "address",
       "address"
     ],
-    "ritual_ZN6QQmlJS3AST9StatementC1Ev": ["address", "address"]
+    "ritual_ZN6QQmlJS3AST9StatementC1Ev": ["address", "address"],
+    "ritual_meta_type_QQmlJS_AST_Statement": ["address"]
   }
 }

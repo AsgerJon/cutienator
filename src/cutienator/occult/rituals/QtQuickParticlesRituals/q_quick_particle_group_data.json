@@ -53,6 +53,7 @@
     "ritual_get_23QQuickParticleGroupData8freeList": ["address", "address"],
     "ritual_set_23QQuickParticleGroupData8freeList": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickParticleGroupData": ["address"]
   }
 }

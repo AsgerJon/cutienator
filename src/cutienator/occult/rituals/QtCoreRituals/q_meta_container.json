@@ -65,6 +65,7 @@
     "ritual_ZN14QMetaContainerD1Ev": ["nothing", "address"],
     "ritual_ZN14QMetaContainerC1ERKS_": ["address", "address"],
     "ritual_get_14QMetaContainer5d_ptr": ["address", "address"],
-    "ritual_set_14QMetaContainer5d_ptr": ["nothing", "address", "address"]
+    "ritual_set_14QMetaContainer5d_ptr": ["nothing", "address", "address"],
+    "ritual_meta_type_QMetaContainer": ["address"]
   }
 }

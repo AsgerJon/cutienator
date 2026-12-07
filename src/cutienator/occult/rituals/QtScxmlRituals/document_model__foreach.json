@@ -30,6 +30,7 @@
     "ritual_get_13DocumentModel7Foreach5block": ["address", "address"],
     "ritual_set_13DocumentModel7Foreach5block": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_DocumentModel_Foreach": ["address"]
   }
 }

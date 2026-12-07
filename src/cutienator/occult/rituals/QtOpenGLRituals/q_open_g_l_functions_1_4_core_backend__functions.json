@@ -53,6 +53,9 @@
     ],
     "ritual_set_32QOpenGLFunctions_1_4_CoreBackend9Functions17BlendFuncSeparate": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QOpenGLFunctions_1_4_CoreBackend_Functions": [
+      "address"
     ]
   }
 }

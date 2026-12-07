@@ -96,6 +96,7 @@
     "ritual_get_17QQmlJSShadowCheck15m_adjustedTypes": ["address", "address"],
     "ritual_set_17QQmlJSShadowCheck15m_adjustedTypes": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlJSShadowCheck": ["address"]
   }
 }

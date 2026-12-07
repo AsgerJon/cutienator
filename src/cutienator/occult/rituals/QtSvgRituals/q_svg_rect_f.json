@@ -44,6 +44,7 @@
     "ritual_get_9QSvgRectF7m_unitW": ["unsigned int", "address"],
     "ritual_set_9QSvgRectF7m_unitW": ["nothing", "address", "unsigned int"],
     "ritual_get_9QSvgRectF7m_unitH": ["unsigned int", "address"],
-    "ritual_set_9QSvgRectF7m_unitH": ["nothing", "address", "unsigned int"]
+    "ritual_set_9QSvgRectF7m_unitH": ["nothing", "address", "unsigned int"],
+    "ritual_meta_type_QSvgRectF": ["address"]
   }
 }

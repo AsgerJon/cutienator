@@ -27,6 +27,9 @@
     "ritual_get_17QTextHtmlImporter4List4list": ["address", "address"],
     "ritual_set_17QTextHtmlImporter4List4list": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QTextHtmlImporter_List": ["address"],
+    "ritual_list_meta_type_QTextHtmlImporter__List": ["address"],
+    "ritual_list_meta_sequence_QTextHtmlImporter__List": ["address"]
   }
 }

@@ -14,6 +14,10 @@
     "ritual_ZN32QOpcUaHistoryReadResponsePrivateC1EP29QOpcUaHistoryReadResponseImpl": [
       "address", "address"
     ],
-    "ritual_ZN32QOpcUaHistoryReadResponsePrivateD1Ev": ["nothing", "address"]
+    "ritual_ZN32QOpcUaHistoryReadResponsePrivateD1Ev": ["nothing", "address"],
+    "ritual_take_QOpcUaHistoryReadResponsePrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QOpcUaHistoryReadResponsePrivate": ["address"]
   }
 }

@@ -28,6 +28,7 @@
     ],
     "ritual_ZN10Qt3DRender6Render15LoadSkeletonJob19loadSkeletonFromUrlEPNS0_8SkeletonE": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_Render_LoadSkeletonJob": ["address"]
   }
 }

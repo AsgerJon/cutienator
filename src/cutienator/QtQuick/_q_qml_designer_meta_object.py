@@ -359,9 +359,11 @@ class QQmlDesignerMetaObject(QQmlOpenMetaObject):
     """
     #  int QQmlDesignerMetaObject::createProperty(const char *name, const
     #      char *passAlong)
+    ritual = 'ritual_ZN22QQmlDesignerMetaObject14createPropertyEPKcS1_'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN22QQmlDesignerMetaObject14createPropertyEPKcS1_'
     return self.uglySide.call(
-        'ritual_ZN22QQmlDesignerMetaObject14createPropertyEPKcS1_',
-        self._bytesOf(name), self._bytesOf(passAlong),
+        ritual, self._bytesOf(name), self._bytesOf(passAlong),
     )
 
   @overload(QObject, QMetaObject.Call, int, builtins.object)

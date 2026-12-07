@@ -28,6 +28,7 @@
     "ritual_get_19QRhiGles2InitParams12shareContext": ["address", "address"],
     "ritual_set_19QRhiGles2InitParams12shareContext": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QRhiGles2InitParams": ["address"]
   }
 }

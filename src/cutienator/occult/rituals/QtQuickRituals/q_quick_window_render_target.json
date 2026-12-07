@@ -10,6 +10,7 @@
     ],
     "ritual_ZN24QQuickWindowRenderTargetD1Ev": ["nothing", "address"],
     "ritual_ZN24QQuickWindowRenderTargetC1Ev": ["address"],
-    "ritual_ZN24QQuickWindowRenderTargetC1ERKS_": ["address", "address"]
+    "ritual_ZN24QQuickWindowRenderTargetC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QQuickWindowRenderTarget": ["address"]
   }
 }

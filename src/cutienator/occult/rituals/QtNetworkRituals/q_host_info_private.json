@@ -17,6 +17,7 @@
     "ritual_get_16QHostInfoPrivate8hostName": ["text", "address"],
     "ritual_set_16QHostInfoPrivate8hostName": ["nothing", "address", "text"],
     "ritual_get_16QHostInfoPrivate8lookupId": ["int", "address"],
-    "ritual_set_16QHostInfoPrivate8lookupId": ["nothing", "address", "int"]
+    "ritual_set_16QHostInfoPrivate8lookupId": ["nothing", "address", "int"],
+    "ritual_meta_type_QHostInfoPrivate": ["address"]
   }
 }

@@ -32,6 +32,9 @@
     ],
     "ritual_list_drop_QRhiVulkan__DeferredReleaseEntry": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QRhiVulkan_DeferredReleaseEntry": ["address"],
+    "ritual_list_meta_type_QRhiVulkan__DeferredReleaseEntry": ["address"],
+    "ritual_list_meta_sequence_QRhiVulkan__DeferredReleaseEntry": ["address"]
   }
 }

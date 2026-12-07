@@ -37,6 +37,8 @@
     ],
     "ritual_ZN16QSystemSemaphore15legacyNativeKeyERK7QStringN13QNativeIpcKey4TypeE": [
       "address", "text", "unsigned short"
-    ]
+    ],
+    "ritual_meta_type_QSystemSemaphore": ["address"],
+    "ritual_method_list_QSystemSemaphore": ["address"]
   }
 }

@@ -353,3 +353,21 @@ void ritual_ZN21QReadWriteLockPrivate15recursiveUnlockEv(
 
 #endif  // QT_CONFIG(thread)
 #endif  // QT_CONFIG(thread)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(thread)
+#if QT_CONFIG(thread)
+
+//  the QMetaType of QReadWriteLockPrivate, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QReadWriteLockPrivate() {
+  return new QMetaType(QMetaType::fromType<QReadWriteLockPrivate>());
+}
+
+#endif  // QT_CONFIG(thread)
+#endif  // QT_CONFIG(thread)

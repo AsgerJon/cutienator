@@ -19,7 +19,7 @@ from ..occult import Rituals
 from ..QtCore import Qt, QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Callable, Optional, Tuple
+  from typing import Any, Callable, Never, Optional, Tuple
 
   from ..QtCore import QObject, QSize
   from ..QtGui import QColor, QMatrix4x4, QRhiCommandBuffer, QRhiRenderTarget

@@ -27,6 +27,7 @@
     "ritual_get_13QMetalTexture19lastActiveFrameSlot": ["int", "address"],
     "ritual_set_13QMetalTexture19lastActiveFrameSlot": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QMetalTexture": ["address"]
   }
 }

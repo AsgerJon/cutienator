@@ -69,6 +69,7 @@
     "ritual_cute_cache_meta_data_raw_headers": ["address", "address"],
     "ritual_cute_cache_meta_data_set_raw_headers": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QNetworkCacheMetaData": ["address"]
   }
 }

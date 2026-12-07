@@ -280,6 +280,9 @@
       "nothing", "address", "unsigned long long"
     ],
     "ritual_get_11DomProperty7m_brush": ["address", "address"],
-    "ritual_set_11DomProperty7m_brush": ["nothing", "address", "address"]
+    "ritual_set_11DomProperty7m_brush": ["nothing", "address", "address"],
+    "ritual_meta_type_DomProperty": ["address"],
+    "ritual_list_meta_type_DomProperty_ptr": ["address"],
+    "ritual_list_meta_sequence_DomProperty_ptr": ["address"]
   }
 }

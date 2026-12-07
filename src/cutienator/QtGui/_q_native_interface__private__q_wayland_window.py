@@ -363,10 +363,6 @@ class QWaylandWindow(QObject):
   #  a program that writes one of them anew is refused, since Qt would never
   #  call what it wrote; see 'CuteMixin._refuseLeftOut'.
   __virtual_left_out__ = {
-      'surface': (
-          'wl_surface '
-          '*QNativeInterface::Private::QWaylandWindow::surface() const',
-      ),
       '_surfaceRole': (
           'std::any '
           'QNativeInterface::Private::QWaylandWindow::_surfaceRole() const',
@@ -379,6 +375,11 @@ class QWaylandWindow(QObject):
   #  that. For each name: the key C++ knows the function by, what it gives,
   #  and what it takes.
   __virtual_functions__ = {
+      'surface': (
+          ('_ZNK16QNativeInterface7Private14QWaylandWindow7surfaceEv',
+           ('address', 'memory', ''),
+           ()),
+      ),
       'setCustomMargins': (
           ('_ZN16QNativeInterface7Private14QWaylandWindow16setCustomMargins'
            'ERK8QMargins',
@@ -472,8 +473,7 @@ class QWaylandWindow(QObject):
     -------
 
     Optional[int]
-      The address Qt gave back, a 'wl_surface *', as a number; None when Qt
-      gave back no address.
+      The address to give Qt, a whole number, or None for no address.
     """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

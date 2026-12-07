@@ -21,6 +21,7 @@
     ],
     "ritual_own_ZNK24QSGSmoothTextureMaterial12createShaderEN20QSGRendererInterface10RenderModeE": [
       "address", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QSGSmoothTextureMaterial": ["address"]
   }
 }

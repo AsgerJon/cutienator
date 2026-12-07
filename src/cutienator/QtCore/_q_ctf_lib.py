@@ -12,7 +12,6 @@ QCtfLib binding of the Qt C++
 #  the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
-import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import abstract, overload
@@ -22,7 +21,7 @@ from ..occult import Rituals
 from . import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QByteArray, QCtfTracePointEvent, QMetaObject
 else:
@@ -50,9 +49,8 @@ class QCtfLib(QObject):
 
   Every function of Qt's QCtfLib that has a ritual and that Python can call
   so far, 7 names in all: 'metaObject', 'tr', 'tracepointEnabled',
-  'doTracepoint', 'sessionEnabled', 'initializeTracepoint', 'shutdown'. None
-  can be made from Python: one comes out of a function of another class that
-  gives one back.
+  'doTracepoint', 'sessionEnabled', 'initializeTracepoint', 'shutdown'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,9 +65,7 @@ class QCtfLib(QObject):
   What has no ritual
   ------------------
 
-  5 of the 15 functions Qt declares: 2 not a gap; 2 forbidden; 1 the class is
-  abstract, so C++ cannot make one, and the Cute++ class does not fill in
-  every function it leaves open.
+  4 of the 15 functions Qt declares: 2 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -84,9 +80,12 @@ class QCtfLib(QObject):
   - Qt tells when it has removed the C++ QCtfLib. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QCtfLib that has no cute function yet, '__init__',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+  - A class of a program built on QCtfLib writes a function of
+    '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -148,20 +147,6 @@ class QCtfLib(QObject):
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QCtfLib'
 
-  #  The functions Qt calls itself that QCtfLib is the first to declare and
-  #  that cannot be handed to Python yet, each as Qt declares it. A class of
-  #  a program that writes one of them anew is refused, since Qt would never
-  #  call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'initializeTracepoint': (
-          'QCtfTracePointPrivate *QCtfLib::initializeTracepoint(const '
-          'QCtfTracePointEvent &)',
-      ),
-      'shutdown': (
-          'void QCtfLib::shutdown(bool *)',
-      ),
-  }
-
   #  The functions Qt calls itself that QCtfLib is the first to declare. A
   #  class of a program built on it can write one anew, and Qt then calls
   #  that. For each name: the key C++ knows the function by, what it gives,
@@ -186,6 +171,20 @@ class QCtfLib(QObject):
           ('_ZN7QCtfLib14sessionEnabledEv',
            ('bool', 'number', ''),
            ()),
+      ),
+      'initializeTracepoint': (
+          ('_ZN7QCtfLib20initializeTracepointERK19QCtfTracePointEvent',
+           ('address', 'memory', ''),
+           (
+               ('address', 'value', 'QtCore:QCtfTracePointEvent'),
+           )),
+      ),
+      'shutdown': (
+          ('_ZN7QCtfLib8shutdownEPb',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'number given back', 'bool'),
+           )),
       ),
   }
 
@@ -235,18 +234,28 @@ class QCtfLib(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(QObject)
+  @overload(NoneType)
+  def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Qt's 'QCtfLib::QCtfLib(QObject *parent)': the class is abstract, so C++
-    cannot make one, and the Cute++ class does not fill in every function it
-    leaves open.
+    Notes what was given, for Qt's 'QCtfLib::QCtfLib(QObject *parent)', which
+    is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qctflib.html#QCtfLib
+
+    Parameters
+    ----------
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QCtfLib.__init__' has no cute function yet. Qt's "
-        "'QCtfLib::QCtfLib(QObject *parent)': the class is abstract, so C++ "
-        "cannot make one, and the Cute++ class does not fill in every "
-        "function it leaves open.")
+    #  QCtfLib::QCtfLib(QObject *parent)
+    self._noteCreation(QCtfLib, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN7QCtfLibC1EP7QObject',
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -324,7 +333,7 @@ class QCtfLib(QObject):
     Qt's own words: https://doc.qt.io/qt-6/qctflib.html#sessionEnabled
     """
 
-  @overload(QCtfTracePointEvent)
+  @overload(object)
   @abstract
   def initializeTracepoint(
       self,
@@ -349,13 +358,15 @@ class QCtfLib(QObject):
     -------
 
     Optional[int]
-      The address Qt gave back, a 'QCtfTracePointPrivate *', as a number;
-      None when Qt gave back no address.
+      The address to give Qt, a whole number, or None for no address.
     """
 
+  @abstract
   def shutdown(self) -> bool:
     """
-    Calls Qt's 'void QCtfLib::shutdown(bool *shutdown)'.
+    Qt's 'void QCtfLib::shutdown(bool *shutdown)', an abstract method: a
+    class built on QCtfLib writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qctflib.html#shutdown
 
@@ -363,11 +374,6 @@ class QCtfLib(QObject):
     -------
 
     bool
-      What Qt left in 'shutdown', in that order.
+      The number Qt takes back for 'shutdown', written nowhere where Qt hands
+      no place for it.
     """
-    #  void QCtfLib::shutdown(bool *shutdown)
-    shutdown = ctypes.c_bool()
-    self.uglySide.call(
-        'ritual_ZN7QCtfLib8shutdownEPb', ctypes.addressof(shutdown),
-    )
-    return shutdown.value

@@ -144,6 +144,7 @@
     ],
     "ritual_set_19QMetalCommandBuffer17currentStencilRef": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QMetalCommandBuffer": ["address"]
   }
 }

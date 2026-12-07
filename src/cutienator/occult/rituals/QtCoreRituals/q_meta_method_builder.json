@@ -55,6 +55,7 @@
     "ritual_get_18QMetaMethodBuilder6_index": ["int", "address"],
     "ritual_set_18QMetaMethodBuilder6_index": ["nothing", "address", "int"],
     "ritual_get_18QMetaMethodBuilder5_type": ["int", "address"],
-    "ritual_set_18QMetaMethodBuilder5_type": ["nothing", "address", "int"]
+    "ritual_set_18QMetaMethodBuilder5_type": ["nothing", "address", "int"],
+    "ritual_meta_type_QMetaMethodBuilder": ["address"]
   }
 }

@@ -296,10 +296,15 @@ class QQmlDMObjectDataMetaObject(QAbstractDynamicMetaObject):
     #  int QQmlDMObjectDataMetaObject::metaCall(QObject *o, QMetaObject::Call
     #      call, int id, void **arguments)
     arguments = self._memoryOf(arguments, ctypes.c_void_p, True)
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZN26QQmlDMObjectDataMetaObject8metaCallEP7QObjectN11QMetaOb'
-        'ject4CallEiPPv',
-        self._addressOf(o, 'QObject'), call.value, id, arguments[0],
+        'ject4CallEiPPv')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN26QQmlDMObjectDataMetaObject8metaCallEP7QObjectN11Q'
+          'MetaObject4CallEiPPv')
+    return self.uglySide.call(
+        ritual, self._addressOf(o, 'QObject'), call.value, id, arguments[0],
     )
 
   @overload(str, str)

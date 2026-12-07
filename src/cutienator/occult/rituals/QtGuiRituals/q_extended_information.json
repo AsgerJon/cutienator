@@ -45,6 +45,7 @@
     "ritual_get_20QExtendedInformation9mFileInfo": ["address", "address"],
     "ritual_set_20QExtendedInformation9mFileInfo": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QExtendedInformation": ["address"]
   }
 }

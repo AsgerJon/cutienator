@@ -16,6 +16,8 @@
     ],
     "ritual_ZN12QLibraryInfoC1Ev": ["address"],
     "ritual_ZN12QLibraryInfoD1Ev": ["nothing", "address"],
-    "ritual_ZN12QLibraryInfoC1ERKS_": ["address", "address"]
+    "ritual_ZN12QLibraryInfoC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QLibraryInfo": ["address"],
+    "ritual_method_list_QLibraryInfo": ["address"]
   }
 }

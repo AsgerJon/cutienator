@@ -11,6 +11,7 @@
     "ritual_get_11QDitherInfo1x": ["int", "address"],
     "ritual_set_11QDitherInfo1x": ["nothing", "address", "int"],
     "ritual_get_11QDitherInfo1y": ["int", "address"],
-    "ritual_set_11QDitherInfo1y": ["nothing", "address", "int"]
+    "ritual_set_11QDitherInfo1y": ["nothing", "address", "int"],
+    "ritual_meta_type_QDitherInfo": ["address"]
   }
 }

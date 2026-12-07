@@ -94,6 +94,10 @@ class Value(QV4.StaticValue):
   - Each name of Qt's QV4::Value that has no cute function yet, 'as_',
     'cast', 'heapObject', holds a function that raises 'NotImplementedError',
     and its docstring says why.
+  - Qt's QV4::Value has static functions beside functions of the object at
+    'toInt32', 'toUInt32', 'toInteger', 'toNumberImpl', 'toString',
+    'toObject'. Through an object, as in C++, a call only a static function
+    takes is handed to it, through the class.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -225,6 +229,15 @@ class Value(QV4.StaticValue):
     """
     #  double QV4::Value::toNumberImpl() const
     return self.uglySide.call('ritual_ZNK3QV45Value12toNumberImplEv')
+
+  @overload(THIS)
+  def toNumberImpl(self, *args: object, **kwargs: object) -> float:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QV4.Value.toNumberImpl(...)', which
+    calls Qt's 'static double QV4::Value::toNumberImpl(Value v)'.
+    """
+    return QV4.Value.toNumberImpl(*args, **kwargs)
 
   @staticmethod
   @overload(int)
@@ -598,6 +611,15 @@ class Value(QV4.StaticValue):
     #  int QV4::Value::toInt32(double d)
     return Rituals.callFrom('QtQml', 'ritual_ZN3QV45Value7toInt32Ed', d)
 
+  @overload(float)
+  def toInt32(self, *args: object, **kwargs: object) -> int:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QV4.Value.toInt32(...)', which calls
+    Qt's 'static int QV4::Value::toInt32(double d)'.
+    """
+    return QV4.Value.toInt32(*args, **kwargs)
+
   @overload()
   def toUInt32(self) -> int:
     """
@@ -624,6 +646,15 @@ class Value(QV4.StaticValue):
     """
     #  unsigned int QV4::Value::toUInt32(double d)
     return Rituals.callFrom('QtQml', 'ritual_ZN3QV45Value8toUInt32Ed', d)
+
+  @overload(float)
+  def toUInt32(self, *args: object, **kwargs: object) -> int:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QV4.Value.toUInt32(...)', which
+    calls Qt's 'static unsigned int QV4::Value::toUInt32(double d)'.
+    """
+    return QV4.Value.toUInt32(*args, **kwargs)
 
   def toLength(self) -> int:
     """
@@ -678,6 +709,15 @@ class Value(QV4.StaticValue):
     """
     #  double QV4::Value::toInteger(double d)
     return Rituals.callFrom('QtQml', 'ritual_ZN3QV45Value9toIntegerEd', d)
+
+  @overload(float)
+  def toInteger(self, *args: object, **kwargs: object) -> float:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QV4.Value.toInteger(...)', which
+    calls Qt's 'static double QV4::Value::toInteger(double d)'.
+    """
+    return QV4.Value.toInteger(*args, **kwargs)
 
   def convertedToNumber(self) -> int:
     """
@@ -798,6 +838,21 @@ class Value(QV4.StaticValue):
     )
     return QV4.Heap.String._cuteAt(address)
 
+  @overload(WAIT['QV4.ExecutionEngine'], THIS)
+  @overload(NoneType, THIS)
+  def toString(
+      self,
+      *args: object,
+      **kwargs: object,
+  ) -> Optional[QV4.Heap.String]:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QV4.Value.toString(...)', which
+    calls Qt's 'static Heap::String *QV4::Value::toString(ExecutionEngine *e,
+    Value val)'.
+    """
+    return QV4.Value.toString(*args, **kwargs)
+
   @overload(WAIT['QV4.ExecutionEngine'])
   @overload(NoneType)
   def toPropertyKey(
@@ -901,6 +956,21 @@ class Value(QV4.StaticValue):
         CuteMixin._addressOf(e), CuteMixin._valueOf(val),
     )
     return QV4.Heap.Object._cuteAt(address)
+
+  @overload(WAIT['QV4.ExecutionEngine'], THIS)
+  @overload(NoneType, THIS)
+  def toObject(
+      self,
+      *args: object,
+      **kwargs: object,
+  ) -> Optional[QV4.Heap.Object]:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QV4.Value.toObject(...)', which
+    calls Qt's 'static Heap::Object *QV4::Value::toObject(ExecutionEngine *e,
+    Value val)'.
+    """
+    return QV4.Value.toObject(*args, **kwargs)
 
   def isPrimitive(self) -> bool:
     """

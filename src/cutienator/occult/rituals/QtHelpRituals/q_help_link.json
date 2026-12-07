@@ -15,6 +15,9 @@
     "ritual_get_9QHelpLink3url": ["address", "address"],
     "ritual_set_9QHelpLink3url": ["nothing", "address", "address"],
     "ritual_get_9QHelpLink5title": ["text", "address"],
-    "ritual_set_9QHelpLink5title": ["nothing", "address", "text"]
+    "ritual_set_9QHelpLink5title": ["nothing", "address", "text"],
+    "ritual_meta_type_QHelpLink": ["address"],
+    "ritual_list_meta_type_QHelpLink": ["address"],
+    "ritual_list_meta_sequence_QHelpLink": ["address"]
   }
 }

@@ -64,6 +64,8 @@
       "address", "address", "address"
     ],
     "ritual_take_QActionGroup": ["bool", "address", "chars", "address"],
-    "ritual_method_list_QActionGroup": ["address"]
+    "ritual_method_list_QActionGroup": ["address"],
+    "ritual_map_meta_type_QHash_QString_QActionGroup_ptr": ["address"],
+    "ritual_map_meta_association_QHash_QString_QActionGroup_ptr": ["address"]
   }
 }

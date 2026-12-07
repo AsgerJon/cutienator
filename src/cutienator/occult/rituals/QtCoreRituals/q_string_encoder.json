@@ -46,6 +46,7 @@
     "ritual_ZN14QStringEncoderclIvEENS_11DecodedDataIRK7QStringEES4_": ["address", "address", "text"],
     "ritual_ZN14QStringEncoderclE11QStringView": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QStringEncoder": ["address"]
   }
 }

@@ -43,6 +43,7 @@
     ],
     "ritual_set_9Qt3DInput5Input18MouseDeviceFunctor9m_handler": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DInput_Input_MouseDeviceFunctor": ["address"]
   }
 }

@@ -30,6 +30,13 @@
     ],
     "ritual_list_drop_QQmlJSImportVisitor__UnfinishedBinding": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QQmlJSImportVisitor_UnfinishedBinding": ["address"],
+    "ritual_list_meta_type_QQmlJSImportVisitor__UnfinishedBinding": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QQmlJSImportVisitor__UnfinishedBinding": [
+      "address"
     ]
   }
 }

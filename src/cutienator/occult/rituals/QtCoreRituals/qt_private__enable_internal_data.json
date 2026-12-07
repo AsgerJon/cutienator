@@ -12,6 +12,7 @@
     "ritual_cute_weak_pointer_of": ["address", "address"],
     "ritual_cute_weak_pointer_drop": ["nothing", "address"],
     "ritual_ZN9QtPrivate18EnableInternalDataC1Ev": ["address"],
-    "ritual_ZN9QtPrivate18EnableInternalDataC1ERKS0_": ["address", "address"]
+    "ritual_ZN9QtPrivate18EnableInternalDataC1ERKS0_": ["address", "address"],
+    "ritual_meta_type_QtPrivate_EnableInternalData": ["address"]
   }
 }

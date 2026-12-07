@@ -53,6 +53,7 @@
       "nothing", "address", "unsigned int"
     ],
     "ritual_get_8QFontDef8reserved": ["unsigned int", "address"],
-    "ritual_set_8QFontDef8reserved": ["nothing", "address", "unsigned int"]
+    "ritual_set_8QFontDef8reserved": ["nothing", "address", "unsigned int"],
+    "ritual_meta_type_QFontDef": ["address"]
   }
 }

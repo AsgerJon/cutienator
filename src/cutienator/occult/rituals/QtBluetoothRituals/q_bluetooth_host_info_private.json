@@ -17,6 +17,7 @@
     "ritual_get_25QBluetoothHostInfoPrivate6m_name": ["text", "address"],
     "ritual_set_25QBluetoothHostInfoPrivate6m_name": [
       "nothing", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_QBluetoothHostInfoPrivate": ["address"]
   }
 }

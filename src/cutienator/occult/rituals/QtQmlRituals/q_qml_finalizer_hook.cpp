@@ -107,3 +107,29 @@ void ritual_list_drop_QQmlFinalizerHook_ptr(
     QList<QQmlFinalizerHook *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QQmlFinalizerHook, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlFinalizerHook() {
+  return new QMetaType(QMetaType::fromType<QQmlFinalizerHook>());
+}
+
+//  the QMetaType of QList<QQmlFinalizerHook *>, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QQmlFinalizerHook_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QQmlFinalizerHook *>>());
+}
+
+//  the QMetaSequence of QList<QQmlFinalizerHook *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QQmlFinalizerHook_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QQmlFinalizerHook *>>());
+}

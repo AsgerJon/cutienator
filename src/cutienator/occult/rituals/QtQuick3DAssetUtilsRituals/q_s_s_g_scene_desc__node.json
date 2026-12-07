@@ -45,6 +45,7 @@
     "ritual_get_13QSSGSceneDesc4Node8nodeType": ["unsigned char", "address"],
     "ritual_set_13QSSGSceneDesc4Node8nodeType": [
       "nothing", "address", "unsigned char"
-    ]
+    ],
+    "ritual_meta_type_QSSGSceneDesc_Node": ["address"]
   }
 }

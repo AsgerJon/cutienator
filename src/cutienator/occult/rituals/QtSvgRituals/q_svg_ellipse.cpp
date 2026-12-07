@@ -346,3 +346,15 @@ QRectF *ritual_own_ZNK11QSvgEllipse23decoratedInternalBoundsEP8QPainterR15QSvgEx
     QSvgExtraStates *states) {
   return new QRectF(self->QSvgEllipse::decoratedInternalBounds(p, *states));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QSvgEllipse, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSvgEllipse() {
+  return new QMetaType(QMetaType::fromType<QSvgEllipse>());
+}

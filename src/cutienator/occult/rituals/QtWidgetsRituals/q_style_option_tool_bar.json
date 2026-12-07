@@ -36,6 +36,7 @@
     "ritual_get_19QStyleOptionToolBar12midLineWidth": ["int", "address"],
     "ritual_set_19QStyleOptionToolBar12midLineWidth": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QStyleOptionToolBar": ["address"]
   }
 }

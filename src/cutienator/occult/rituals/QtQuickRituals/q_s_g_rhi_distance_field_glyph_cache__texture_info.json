@@ -55,6 +55,13 @@
     ],
     "ritual_ZN29QSGRhiDistanceFieldGlyphCache11TextureInfoD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QSGRhiDistanceFieldGlyphCache_TextureInfo": ["address"],
+    "ritual_list_meta_type_QSGRhiDistanceFieldGlyphCache__TextureInfo": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QSGRhiDistanceFieldGlyphCache__TextureInfo": [
+      "address"
     ]
   }
 }

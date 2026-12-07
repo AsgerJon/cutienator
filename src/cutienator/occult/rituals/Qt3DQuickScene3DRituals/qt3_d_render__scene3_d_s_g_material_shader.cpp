@@ -12,6 +12,7 @@
 #include <QtGui/qopenglfunctions.h>
 #include <QtGui/qsurfaceformat.h>
 #include <Qt3DQuickScene3D/private/scene3dsgmaterial_p.h>
+#include <cstring>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -121,10 +122,45 @@ inline void Scene3DSGMaterialShader::updateSampledImage(QSGMaterialShader::Rende
 }  // namespace Qt3DRender
 //  -----------------------------------------------------------------------
 
+//  A Qt3DRender::Scene3DSGMaterialShader that Python can take functions over in. Every Qt3DRender::Scene3DSGMaterialShader
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+typedef bool (*CuteQt3DRender_Scene3DSGMaterialShaderCall0)(const void *, QSGMaterialShader::RenderState *, QSGMaterialShader::GraphicsPipelineState *, QSGMaterial *, QSGMaterial *, int *);
+class CuteQt3DRender_Scene3DSGMaterialShader : public Qt3DRender::Scene3DSGMaterialShader {
+public:
+  using Qt3DRender::Scene3DSGMaterialShader::Scene3DSGMaterialShader;
+  void *taken[1] = {};
+
+  bool take(const char *key, void *call) {
+    if (!std::strcmp(key, "_ZN17QSGMaterialShader27updateGraphicsPipelineStateERNS_11RenderStateEPNS_21GraphicsPipelineStateEP11QSGMaterialS5_")) {
+      taken[0] = call;
+      return true;
+    }
+    return false;
+  }
+
+  //  bool QSGMaterialShader::updateGraphicsPipelineState(RenderState
+  //      &state, GraphicsPipelineState *ps, QSGMaterial *newMaterial,
+  //      QSGMaterial *oldMaterial)
+  bool updateGraphicsPipelineState(
+      QSGMaterialShader::RenderState &state,
+      QSGMaterialShader::GraphicsPipelineState *ps,
+      QSGMaterial *newMaterial,
+      QSGMaterial *oldMaterial) override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQt3DRender_Scene3DSGMaterialShaderCall0 cuteCall = reinterpret_cast<CuteQt3DRender_Scene3DSGMaterialShaderCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, &state, ps, newMaterial, oldMaterial, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QSGMaterialShader::updateGraphicsPipelineState(state, ps, newMaterial, oldMaterial);
+  }
+};
+
 //  Qt3DRender::Scene3DSGMaterialShader::Scene3DSGMaterialShader()
 extern "C" Q_DECL_EXPORT
 Qt3DRender::Scene3DSGMaterialShader *ritual_ZN10Qt3DRender23Scene3DSGMaterialShaderC1Ev() {
-  return new Qt3DRender::Scene3DSGMaterialShader();
+  return new CuteQt3DRender_Scene3DSGMaterialShader();
 }
 
 //  bool Qt3DRender::Scene3DSGMaterialShader::updateUniformData(RenderState
@@ -155,4 +191,27 @@ void ritual_ZN10Qt3DRender23Scene3DSGMaterialShader18updateSampledImageERN17QSGM
       texture,
       newMaterial,
       oldMaterial);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  a Python function taken by a CuteQt3DRender_Scene3DSGMaterialShader, for
+//      the function named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_Qt3DRender_Scene3DSGMaterialShader(
+    Qt3DRender::Scene3DSGMaterialShader *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQt3DRender_Scene3DSGMaterialShader *>(self)->take(key, call);
+}
+
+//  the QMetaType of Qt3DRender::Scene3DSGMaterialShader, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_Qt3DRender_Scene3DSGMaterialShader() {
+  return new QMetaType(QMetaType::fromType<Qt3DRender::Scene3DSGMaterialShader>());
 }

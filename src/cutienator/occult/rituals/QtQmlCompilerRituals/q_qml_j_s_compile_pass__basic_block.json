@@ -45,6 +45,7 @@
     ],
     "ritual_set_17QQmlJSCompilePass10BasicBlock12isThrowBlock": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QQmlJSCompilePass_BasicBlock": ["address"]
   }
 }

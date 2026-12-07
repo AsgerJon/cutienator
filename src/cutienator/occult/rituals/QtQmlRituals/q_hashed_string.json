@@ -35,6 +35,7 @@
     "ritual_get_13QHashedString6m_hash": ["unsigned int", "address"],
     "ritual_set_13QHashedString6m_hash": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QHashedString": ["address"]
   }
 }

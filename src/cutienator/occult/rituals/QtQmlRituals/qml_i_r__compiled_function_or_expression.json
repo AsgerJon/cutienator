@@ -48,6 +48,11 @@
     ],
     "ritual_list_drop_QmlIR__CompiledFunctionOrExpression": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QmlIR_CompiledFunctionOrExpression": ["address"],
+    "ritual_list_meta_type_QmlIR__CompiledFunctionOrExpression": ["address"],
+    "ritual_list_meta_sequence_QmlIR__CompiledFunctionOrExpression": [
+      "address"
     ]
   }
 }

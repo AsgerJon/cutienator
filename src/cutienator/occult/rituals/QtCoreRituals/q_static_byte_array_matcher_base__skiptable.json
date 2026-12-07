@@ -7,6 +7,7 @@
     "ritual_ZN27QStaticByteArrayMatcherBase9SkiptableC1Ev": ["address"],
     "ritual_ZN27QStaticByteArrayMatcherBase9SkiptableD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QStaticByteArrayMatcherBase_Skiptable": ["address"]
   }
 }

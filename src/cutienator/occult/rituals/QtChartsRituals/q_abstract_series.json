@@ -75,6 +75,10 @@
     "ritual_map_get_QHash_QAbstractSeries_ptr_int": [
       "int", "address", "address"
     ],
-    "ritual_map_drop_QHash_QAbstractSeries_ptr_int": ["nothing", "address"]
+    "ritual_map_drop_QHash_QAbstractSeries_ptr_int": ["nothing", "address"],
+    "ritual_list_meta_type_QAbstractSeries_ptr": ["address"],
+    "ritual_list_meta_sequence_QAbstractSeries_ptr": ["address"],
+    "ritual_map_meta_type_QHash_QAbstractSeries_ptr_int": ["address"],
+    "ritual_map_meta_association_QHash_QAbstractSeries_ptr_int": ["address"]
   }
 }

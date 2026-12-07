@@ -44,6 +44,7 @@
     ],
     "ritual_set_29QSvgAnimatedPropertyTransform16m_transformCount": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QSvgAnimatedPropertyTransform": ["address"]
   }
 }

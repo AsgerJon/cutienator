@@ -339,6 +339,7 @@
     ],
     "ritual_drop_QFileDialogPrivate__qsp_QFileDialogOptions": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QFileDialogPrivate": ["address"]
   }
 }

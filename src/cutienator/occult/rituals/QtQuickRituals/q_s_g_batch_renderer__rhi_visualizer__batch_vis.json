@@ -44,6 +44,7 @@
     ],
     "ritual_ZN16QSGBatchRenderer13RhiVisualizer8BatchVisD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QSGBatchRenderer_RhiVisualizer_BatchVis": ["address"]
   }
 }

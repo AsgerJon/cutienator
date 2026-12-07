@@ -22,6 +22,8 @@ from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never
+
   from . import QVersionNumber
 
 
@@ -188,6 +190,17 @@ class QOperatingSystemVersionBase(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(
         'ritual_ZNK27QOperatingSystemVersionBase4nameEv',
     )
+
+  @overload(THIS)
+  def name(self, *args: object, **kwargs: object) -> str:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'QOperatingSystemVersionBase.name(...)', which calls Qt's 'static QString
+    QOperatingSystemVersionBase::name(QOperatingSystemVersionBase
+    osversion)'.
+    """
+    return QOperatingSystemVersionBase.name(*args, **kwargs)
 
   @staticmethod
   def currentType() -> OSType:
@@ -460,14 +473,6 @@ class QOperatingSystemVersionBase(CuteMixin, metaclass=MetaCute):
         'ritual_set_27QOperatingSystemVersionBase7m_micro', value,
     )
 
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
   @staticmethod
   def _osTypeNumber(name: str, item: OSType) -> int:
     """
@@ -494,6 +499,14 @@ class QOperatingSystemVersionBase(CuteMixin, metaclass=MetaCute):
       %d."""
       raise OverflowError(' '.join((infoSpec % item.value).split()))
     return item.value
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   def __copy__(self) -> QOperatingSystemVersionBase:
     """

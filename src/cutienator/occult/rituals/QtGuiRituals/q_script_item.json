@@ -36,6 +36,9 @@
     "ritual_list_add_QScriptItem": ["nothing", "address", "address"],
     "ritual_list_size_QScriptItem": ["long long", "address"],
     "ritual_list_at_QScriptItem": ["address", "address", "long long"],
-    "ritual_list_drop_QScriptItem": ["nothing", "address"]
+    "ritual_list_drop_QScriptItem": ["nothing", "address"],
+    "ritual_meta_type_QScriptItem": ["address"],
+    "ritual_list_meta_type_QScriptItem": ["address"],
+    "ritual_list_meta_sequence_QScriptItem": ["address"]
   }
 }

@@ -33,6 +33,7 @@
     "ritual_get_19QSSGRhiParticleData7sorting": ["bool", "address"],
     "ritual_set_19QSSGRhiParticleData7sorting": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QSSGRhiParticleData": ["address"]
   }
 }

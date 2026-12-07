@@ -134,7 +134,8 @@ class QHelpSearchQueryWidget(QWidget):
     #      n)
     return Rituals.callFrom(
         'QtHelp', 'ritual_ZN22QHelpSearchQueryWidget2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -356,7 +357,8 @@ class QHelpSearchQueryWidget(QWidget):
     #  QHelpSearchQueryWidget::QHelpSearchQueryWidget(QWidget *parent)
     self._noteCreation(QHelpSearchQueryWidget, lambda: Rituals.callFrom(
         'QtHelp', 'ritual_ZN22QHelpSearchQueryWidgetC1EP7QWidget',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

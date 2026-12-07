@@ -9,6 +9,7 @@
     "ritual_get_19QtMultimediaPrivate8QrcMedia3url": ["address", "address"],
     "ritual_set_19QtMultimediaPrivate8QrcMedia3url": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QtMultimediaPrivate_QrcMedia": ["address"]
   }
 }

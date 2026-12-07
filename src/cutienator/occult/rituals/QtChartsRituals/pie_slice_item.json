@@ -134,6 +134,10 @@
     ],
     "ritual_map_drop_QHash_QPieSlice_ptr_PieSliceItem_ptr": [
       "nothing", "address"
+    ],
+    "ritual_map_meta_type_QHash_QPieSlice_ptr_PieSliceItem_ptr": ["address"],
+    "ritual_map_meta_association_QHash_QPieSlice_ptr_PieSliceItem_ptr": [
+      "address"
     ]
   }
 }

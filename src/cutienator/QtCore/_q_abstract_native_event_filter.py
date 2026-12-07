@@ -5,20 +5,22 @@ QAbstractNativeEventFilter binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qabstractnativeeventfilter.h, Qt 6.12.0. Changes made here are
-#  lost.
+#  lost, save '__init__', 'nativeEventFilter', '__take_ritual__',
+#  '__virtual_functions__', written by hand on 2026-12-07 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
-import ctypes
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
+from worktoy.dispatch import abstract, overload
 from worktoy.desc import Field
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 from . import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
   from . import QByteArray
 else:
@@ -37,10 +39,10 @@ class QAbstractNativeEventFilter(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QAbstractNativeEventFilter that has a ritual and
-  that Python can call so far, 1 name in all: 'nativeEventFilter'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back. The data members of Qt's QAbstractNativeEventFilter that
-  Python can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+  that Python can call so far, 1 name in all: 'nativeEventFilter'. It can be
+  made from Python; see '__init__'. The data members of Qt's
+  QAbstractNativeEventFilter that Python can read are attributes, 1 in all:
+  'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,9 +56,7 @@ class QAbstractNativeEventFilter(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 5 functions Qt declares: 2 forbidden; 1 the class is abstract, so
-  C++ cannot make one, and the Cute++ class does not fill in every function
-  it leaves open.
+  2 of the 5 functions Qt declares: 2 forbidden.
 
   What to expect
   --------------
@@ -69,9 +69,11 @@ class QAbstractNativeEventFilter(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QAbstractNativeEventFilter.
-  - Each name of Qt's QAbstractNativeEventFilter that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+  - A class of a program built on QAbstractNativeEventFilter writes
+    'nativeEventFilter', worktoy's abstract method, and Qt calls what it
+    wrote: an event dispatcher, or the application, it is installed in
+    hands it each native event. Keep the object for as long as it is
+    installed.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -86,15 +88,29 @@ class QAbstractNativeEventFilter(CuteMixin, metaclass=MetaCute):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QAbstractNativeEventFilter'
 
+  #  A C++ QAbstractNativeEventFilter Python makes is of a Cute++ class, in
+  #  which Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'. Written by hand on 2026-12-07.
+  __take_ritual__ = 'ritual_take_QAbstractNativeEventFilter'
+
   #  The functions Qt calls itself that QAbstractNativeEventFilter is the
-  #  first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  first to declare. A class of a program built on it can write one anew,
+  #  and Qt then calls that. For each name: the key C++ knows the function
+  #  by, what it gives, and what it takes. Written by hand on 2026-12-07:
+  #  the message is raw memory, 'memory', and the result a number Qt takes
+  #  back through its address, 'number given back', of the type of C 'long
+  #  long' that 'qintptr' is: no argument, given back after the answer, in
+  #  the shape of QWidget.nativeEvent.
+  __virtual_functions__ = {
       'nativeEventFilter': (
-          'bool QAbstractNativeEventFilter::nativeEventFilter(const '
-          'QByteArray &, void *, qintptr *)',
+          ('_ZN26QAbstractNativeEventFilter17nativeEventFilterERK10QByteArr'
+           'ayPvPx',
+           ('bool', 'number', ''),
+           (
+               ('address', 'value', 'QtCore:QByteArray'),
+               ('address', 'memory', ''),
+               ('address', 'number given back', 'long long'),
+           )),
       ),
   }
 
@@ -142,18 +158,25 @@ class QAbstractNativeEventFilter(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QAbstractNativeEventFilter::QAbstractNativeEventFilter()': the
-    class is abstract, so C++ cannot make one, and the Cute++ class does not
-    fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'QAbstractNativeEventFilter::QAbstractNativeEventFilter()', which is
+    called at the first use. Written by hand on 2026-12-07.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qabstractnativeeventfilter.html
+
+    QAbstractNativeEventFilter has an abstract method, 'nativeEventFilter',
+    so worktoy refuses 'QAbstractNativeEventFilter()' itself with
+    'MissingImplementation': only an object of a class built on it that
+    writes 'nativeEventFilter' is made, and the C++ object of a Cute++
+    class calls that 'nativeEventFilter'.
     """
-    raise NotImplementedError(
-        "'QAbstractNativeEventFilter.__init__' has no cute function yet. "
-        "Qt's 'QAbstractNativeEventFilter::QAbstractNativeEventFilter()': "
-        "the class is abstract, so C++ cannot make one, and the Cute++ "
-        "class does not fill in every function it leaves open.")
+    #  QAbstractNativeEventFilter::QAbstractNativeEventFilter()
+    self._noteCreation(QAbstractNativeEventFilter, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN26QAbstractNativeEventFilterC1Ev'))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -175,49 +198,51 @@ class QAbstractNativeEventFilter(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(QByteArray, object)
+  #  Written with 'object' alone: a signature naming the waiting
+  #  QByteArray would hide the declaration from worktoy's 'ABCMeta' as
+  #  the class is made, and no object would be refused.
+  @overload(object, object)
+  @abstract
   def nativeEventFilter(
       self,
       eventType: QByteArray,
-      message: object,
+      message: Optional[int],
   ) -> Tuple[bool, int]:
     """
-    Calls Qt's 'bool QAbstractNativeEventFilter::nativeEventFilter(const
-    QByteArray &eventType, void *message, qintptr *result)'.
+    Qt's 'bool QAbstractNativeEventFilter::nativeEventFilter(const
+    QByteArray &eventType, void *message, qintptr *result)', an abstract
+    method: every class built on QAbstractNativeEventFilter writes it, and
+    only an object of such a class is made, as worktoy's '@abstract' and
+    'ABCMeta' hold it. Written by hand on 2026-12-07.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qabstractnativeeventfilter.html#nativeEventFilter
+
+    Qt calls it with each native event of the system it is installed for,
+    and gives the event to no one else when it gives True. It gives back
+    whether to stop the event, and then the result Qt hands on where the
+    system asks for one, as '(True, 0)', in the shape of
+    'QWidget.nativeEvent': Qt's 'qintptr *result' is no argument.
 
     Parameters
     ----------
 
     eventType : QByteArray
-      Passed on as a value: Qt reads the C++ QByteArray, which stays Python's
-      own.
+      The kind of the event, as b'xcb_generic_event_t': Qt's own, for the
+      call alone. Keep a copy, 'QByteArray(eventType)', in its place.
 
-    message : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+    message : Optional[int]
+      The address of the event, a whole number, as the system made it, as
+      'ctypes.c_void_p' holds it. None where Qt hands no address.
 
     Returns
     -------
 
     Tuple[bool, int]
-      What Qt gave back. Then what Qt left in 'result'.
+      Whether to stop the event, and the result, written where Qt keeps
+      its result, and nowhere where Qt hands no place for it. A result C++
+      cannot hold in a 'qintptr' is refused with 'OverflowError'.
     """
-    #  bool QAbstractNativeEventFilter::nativeEventFilter(const QByteArray
-    #      &eventType, void *message, qintptr *result)
-    message = self._memoryOf(message, None, True)
-    result = ctypes.c_longlong()
-    given = self.uglySide.call(
-        'ritual_ZN26QAbstractNativeEventFilter17nativeEventFilterERK10QByte'
-        'ArrayPvPx',
-        self._valueOf(eventType), message[0], ctypes.addressof(result),
-    )
-    return given, result.value
 
 
 #  Qt's 'QList<QAbstractNativeEventFilter *>': the list of

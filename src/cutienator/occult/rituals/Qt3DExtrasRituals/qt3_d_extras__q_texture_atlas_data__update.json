@@ -33,6 +33,13 @@
     ],
     "ritual_ZN10Qt3DExtras17QTextureAtlasData6UpdateD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_Qt3DExtras_QTextureAtlasData_Update": ["address"],
+    "ritual_list_meta_type_Qt3DExtras__QTextureAtlasData__Update": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_Qt3DExtras__QTextureAtlasData__Update": [
+      "address"
     ]
   }
 }

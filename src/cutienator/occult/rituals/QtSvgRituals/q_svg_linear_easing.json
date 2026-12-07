@@ -13,6 +13,7 @@
     "ritual_own_ZNK16QSvgLinearEasing8progressEd": [
       "double", "address", "double"
     ],
-    "ritual_ZN16QSvgLinearEasingC1Ev": ["address"]
+    "ritual_ZN16QSvgLinearEasingC1Ev": ["address"],
+    "ritual_meta_type_QSvgLinearEasing": ["address"]
   }
 }

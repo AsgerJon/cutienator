@@ -276,3 +276,23 @@ void ritual_drop_QAccessibleGroupBox__QList_std_pair_QAccessibleInterface_QAcces
 #endif  // QT_CONFIG(groupbox)
 #endif  // QT_CONFIG(accessibility)
 #endif  // QT_CONFIG(accessibility)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(accessibility)
+#if QT_CONFIG(accessibility)
+#if QT_CONFIG(groupbox)
+
+//  the QMetaType of QAccessibleGroupBox, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QAccessibleGroupBox() {
+  return new QMetaType(QMetaType::fromType<QAccessibleGroupBox>());
+}
+
+#endif  // QT_CONFIG(groupbox)
+#endif  // QT_CONFIG(accessibility)
+#endif  // QT_CONFIG(accessibility)

@@ -29,6 +29,7 @@
     ],
     "ritual_set_16QQuick3DGeometry15TargetAttribute6stride": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QQuick3DGeometry_TargetAttribute": ["address"]
   }
 }

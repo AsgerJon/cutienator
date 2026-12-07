@@ -72,6 +72,9 @@
     ],
     "ritual_set_17QJSPrimitiveValue24QJSPrimitiveValuePrivate6m_type": [
       "nothing", "address", "unsigned char"
+    ],
+    "ritual_meta_type_QJSPrimitiveValue_QJSPrimitiveValuePrivate": [
+      "address"
     ]
   }
 }

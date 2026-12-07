@@ -29,6 +29,9 @@
     "ritual_list_at_QFontEngine__KernPair": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QFontEngine__KernPair": ["nothing", "address"]
+    "ritual_list_drop_QFontEngine__KernPair": ["nothing", "address"],
+    "ritual_meta_type_QFontEngine_KernPair": ["address"],
+    "ritual_list_meta_type_QFontEngine__KernPair": ["address"],
+    "ritual_list_meta_sequence_QFontEngine__KernPair": ["address"]
   }
 }

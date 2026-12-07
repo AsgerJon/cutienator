@@ -1557,9 +1557,10 @@ class QAbstractSocket(QIODevice):
       are.
     """
     #  qint64 QAbstractSocket::writeData(const char *data, qint64 len)
-    return self.uglySide.call(
-        'ritual_ZN15QAbstractSocket9writeDataEPKcx', data, len(data),
-    )
+    ritual = 'ritual_ZN15QAbstractSocket9writeDataEPKcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN15QAbstractSocket9writeDataEPKcx'
+    return self.uglySide.call(ritual, data, len(data))
 
   def d_func(self) -> Optional[QAbstractSocketPrivate]:
     """

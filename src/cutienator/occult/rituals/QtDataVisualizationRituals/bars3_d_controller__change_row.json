@@ -24,6 +24,9 @@
     "ritual_list_at_Bars3DController__ChangeRow": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_Bars3DController__ChangeRow": ["nothing", "address"]
+    "ritual_list_drop_Bars3DController__ChangeRow": ["nothing", "address"],
+    "ritual_meta_type_Bars3DController_ChangeRow": ["address"],
+    "ritual_list_meta_type_Bars3DController__ChangeRow": ["address"],
+    "ritual_list_meta_sequence_Bars3DController__ChangeRow": ["address"]
   }
 }

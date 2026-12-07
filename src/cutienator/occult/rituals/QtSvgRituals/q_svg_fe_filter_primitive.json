@@ -74,6 +74,7 @@
     ],
     "ritual_ZN21QSvgFeFilterPrimitiveC1EP8QSvgNodeRK7QStringS4_RK9QSvgRectF": [
       "address", "address", "text", "text", "address"
-    ]
+    ],
+    "ritual_meta_type_QSvgFeFilterPrimitive": ["address"]
   }
 }

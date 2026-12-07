@@ -630,6 +630,7 @@
     ],
     "ritual_set_19QQmlJSImportVisitor16m_signalHandlers": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlJSImportVisitor": ["address"]
   }
 }

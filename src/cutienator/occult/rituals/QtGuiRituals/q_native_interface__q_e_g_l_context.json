@@ -24,6 +24,7 @@
     ],
     "ritual_take_QNativeInterface_QEGLContext": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_meta_type_QNativeInterface_QEGLContext": ["address"]
   }
 }

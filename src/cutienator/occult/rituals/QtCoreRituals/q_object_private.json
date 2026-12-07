@@ -90,6 +90,11 @@
     "ritual_get_14QObjectPrivate9extraData": ["address", "address"],
     "ritual_set_14QObjectPrivate9extraData": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_own_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug": [
+      "nothing", "address", "address"
+    ],
+    "ritual_take_QObjectPrivate": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QObjectPrivate": ["address"]
   }
 }

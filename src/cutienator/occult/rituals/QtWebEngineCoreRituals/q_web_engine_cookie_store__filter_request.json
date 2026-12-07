@@ -41,6 +41,7 @@
     ],
     "ritual_set_21QWebEngineCookieStore13FilterRequest13_reservedType": [
       "nothing", "address", "unsigned short"
-    ]
+    ],
+    "ritual_meta_type_QWebEngineCookieStore_FilterRequest": ["address"]
   }
 }

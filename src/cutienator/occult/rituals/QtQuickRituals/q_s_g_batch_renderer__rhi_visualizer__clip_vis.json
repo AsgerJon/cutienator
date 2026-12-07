@@ -50,6 +50,7 @@
     ],
     "ritual_ZN16QSGBatchRenderer13RhiVisualizer7ClipVisD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QSGBatchRenderer_RhiVisualizer_ClipVis": ["address"]
   }
 }

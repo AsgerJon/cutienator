@@ -20,7 +20,7 @@ from ..occult import Rituals
 from ..QtCore import QList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from ..QtCore import QVariant
   from . import QOpcUaAttributeOperand, QOpcUaElementOperand

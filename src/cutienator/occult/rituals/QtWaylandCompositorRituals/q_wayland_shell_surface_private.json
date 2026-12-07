@@ -15,6 +15,10 @@
     "ritual_get_27QWaylandShellSurfacePrivate5modal": ["bool", "address"],
     "ritual_set_27QWaylandShellSurfacePrivate5modal": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_take_QWaylandShellSurfacePrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QWaylandShellSurfacePrivate": ["address"]
   }
 }

@@ -29,6 +29,7 @@
     ],
     "ritual_set_17QSSGLightmapBaker7Context8Settings16quitWhenFinished": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QSSGLightmapBaker_Context_Settings": ["address"]
   }
 }

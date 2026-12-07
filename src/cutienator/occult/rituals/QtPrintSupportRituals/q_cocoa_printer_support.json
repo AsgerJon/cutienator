@@ -38,6 +38,7 @@
     "ritual_ZN20QCocoaPrinterSupportC1ERKS_": ["address", "address"],
     "ritual_own_ZNK20QCocoaPrinterSupport23availablePrintDeviceIdsEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QCocoaPrinterSupport": ["address"]
   }
 }

@@ -11,6 +11,7 @@
     "ritual_get_6QCClip9transform": ["address", "address"],
     "ritual_set_6QCClip9transform": ["nothing", "address", "address"],
     "ritual_get_6QCClip4rect": ["address", "address"],
-    "ritual_set_6QCClip4rect": ["nothing", "address", "address"]
+    "ritual_set_6QCClip4rect": ["nothing", "address", "address"],
+    "ritual_meta_type_QCClip": ["address"]
   }
 }

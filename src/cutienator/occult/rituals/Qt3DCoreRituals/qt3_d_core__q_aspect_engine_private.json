@@ -111,6 +111,7 @@
     ],
     "ritual_drop_Qt3DCore_QAspectEnginePrivate__qsp_Qt3DCore_QEntity": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DCore_QAspectEnginePrivate": ["address"]
   }
 }

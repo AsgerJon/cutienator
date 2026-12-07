@@ -323,6 +323,7 @@
     ],
     "ritual_set_18QRhiImplementation22pendingDeleteResources": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QRhiImplementation": ["address"]
   }
 }

@@ -106,6 +106,7 @@
     ],
     "ritual_ZN10Qt3DRender6Render12UniformValue11fromVariantERK8QVariant": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_Render_UniformValue": ["address"]
   }
 }

@@ -12,6 +12,11 @@
     "ritual_get_29QSGDistanceFieldGlyphConsumer4node": ["address", "address"],
     "ritual_set_29QSGDistanceFieldGlyphConsumer4node": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN29QSGDistanceFieldGlyphConsumerC1Ev": ["address"],
+    "ritual_take_QSGDistanceFieldGlyphConsumer": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QSGDistanceFieldGlyphConsumer": ["address"]
   }
 }

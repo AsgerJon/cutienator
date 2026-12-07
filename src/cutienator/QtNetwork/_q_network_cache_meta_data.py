@@ -20,7 +20,7 @@ from ..QtCore import QHash
 from . import QNetworkRequest
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Iterable, List, Sequence, Tuple
+  from typing import Iterable, List, Never, Sequence, Tuple
 
   from ..QtCore import QByteArray, QDateTime, QUrl, QVariant
   from . import QHttpHeaders

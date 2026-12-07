@@ -7,6 +7,7 @@
   "sigils": {
     "ritual_ZN18qdesigner_internal7CETypesD1Ev": ["nothing", "address"],
     "ritual_ZN18qdesigner_internal7CETypesC1Ev": ["address"],
-    "ritual_ZN18qdesigner_internal7CETypesC1ERKS0_": ["address", "address"]
+    "ritual_ZN18qdesigner_internal7CETypesC1ERKS0_": ["address", "address"],
+    "ritual_meta_type_qdesigner_internal_CETypes": ["address"]
   }
 }

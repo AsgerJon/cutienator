@@ -71,6 +71,7 @@
     "ritual_list_add_QEventPoint": ["nothing", "address", "address"],
     "ritual_list_size_QEventPoint": ["long long", "address"],
     "ritual_list_at_QEventPoint": ["address", "address", "long long"],
-    "ritual_list_drop_QEventPoint": ["nothing", "address"]
+    "ritual_list_drop_QEventPoint": ["nothing", "address"],
+    "ritual_method_list_QEventPoint": ["address"]
   }
 }

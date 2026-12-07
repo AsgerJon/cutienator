@@ -22,6 +22,10 @@
       "address", "address", "address", "int", "address"
     ],
     "ritual_own_ZNK18QWindowsLocalCodec4nameEv": ["address", "address"],
-    "ritual_own_ZNK18QWindowsLocalCodec7mibEnumEv": ["int", "address"]
+    "ritual_own_ZNK18QWindowsLocalCodec7mibEnumEv": ["int", "address"],
+    "ritual_own_ZNK18QWindowsLocalCodec16convertToUnicodeEPKciPN20QStringConverterBase5StateE": [
+      "text", "address", "chars", "int", "address"
+    ],
+    "ritual_meta_type_QWindowsLocalCodec": ["address"]
   }
 }

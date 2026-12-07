@@ -51,6 +51,17 @@ else:
       'QQuickStarShapePrivate': '_q_quick_star_shape_private',
       'QQuickRectangleShapePrivate': '_q_quick_rectangle_shape_private',
   }
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_q_quick_ellipse_shape_private',
+       'QQuickEllipseShapePrivate.RoundedCorner'):
+          'QQuickEllipseShapePrivate.RoundedCorner',
+      ('_q_quick_ellipse_shape_private',
+       'QQuickEllipseShapePrivate.RoundedCornerArray'):
+          'QQuickEllipseShapePrivate.RoundedCornerArray',
+  }
 
 
   def __getattr__(name: str) -> Any:

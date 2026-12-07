@@ -25,6 +25,7 @@
     "ritual_get_12QtConcurrent6Median5valid": ["bool", "address"],
     "ritual_set_12QtConcurrent6Median5valid": ["nothing", "address", "bool"],
     "ritual_get_12QtConcurrent6Median5dirty": ["bool", "address"],
-    "ritual_set_12QtConcurrent6Median5dirty": ["nothing", "address", "bool"]
+    "ritual_set_12QtConcurrent6Median5dirty": ["nothing", "address", "bool"],
+    "ritual_meta_type_QtConcurrent_Median": ["address"]
   }
 }

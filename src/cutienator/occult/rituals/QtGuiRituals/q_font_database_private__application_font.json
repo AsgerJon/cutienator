@@ -48,6 +48,13 @@
     ],
     "ritual_list_drop_QFontDatabasePrivate__ApplicationFont": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QFontDatabasePrivate_ApplicationFont": ["address"],
+    "ritual_list_meta_type_QFontDatabasePrivate__ApplicationFont": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QFontDatabasePrivate__ApplicationFont": [
+      "address"
     ]
   }
 }

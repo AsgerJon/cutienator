@@ -10,6 +10,7 @@
     ],
     "ritual_ZN3QV47Runtime11CreateClassD1Ev": ["nothing", "address"],
     "ritual_ZN3QV47Runtime11CreateClassC1Ev": ["address"],
-    "ritual_ZN3QV47Runtime11CreateClassC1ERKS1_": ["address", "address"]
+    "ritual_ZN3QV47Runtime11CreateClassC1ERKS1_": ["address", "address"],
+    "ritual_meta_type_QV4_Runtime_CreateClass": ["address"]
   }
 }

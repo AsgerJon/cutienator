@@ -113,6 +113,7 @@
     ],
     "ritual_set_14QScxmlInternal18GeneratedTableData7theName": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QScxmlInternal_GeneratedTableData": ["address"]
   }
 }

@@ -50,6 +50,10 @@
     "ritual_list_add_QGeoRouteSegment": ["nothing", "address", "address"],
     "ritual_list_size_QGeoRouteSegment": ["long long", "address"],
     "ritual_list_at_QGeoRouteSegment": ["address", "address", "long long"],
-    "ritual_list_drop_QGeoRouteSegment": ["nothing", "address"]
+    "ritual_list_drop_QGeoRouteSegment": ["nothing", "address"],
+    "ritual_meta_type_QGeoRouteSegment": ["address"],
+    "ritual_method_list_QGeoRouteSegment": ["address"],
+    "ritual_list_meta_type_QGeoRouteSegment": ["address"],
+    "ritual_list_meta_sequence_QGeoRouteSegment": ["address"]
   }
 }

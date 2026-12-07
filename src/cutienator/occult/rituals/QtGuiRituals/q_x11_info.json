@@ -29,6 +29,7 @@
     ],
     "ritual_ZN8QX11InfoC1Ev": ["address"],
     "ritual_ZN8QX11InfoD1Ev": ["nothing", "address"],
-    "ritual_ZN8QX11InfoC1ERKS_": ["address", "address"]
+    "ritual_ZN8QX11InfoC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QX11Info": ["address"]
   }
 }

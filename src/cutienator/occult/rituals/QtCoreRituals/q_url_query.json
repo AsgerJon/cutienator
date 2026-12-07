@@ -67,6 +67,7 @@
       "nothing", "address"
     ],
     "ritual_cute_url_query_items": ["address", "address", "int"],
-    "ritual_cute_url_query_set_items": ["nothing", "address", "address"]
+    "ritual_cute_url_query_set_items": ["nothing", "address", "address"],
+    "ritual_meta_type_QUrlQuery": ["address"]
   }
 }

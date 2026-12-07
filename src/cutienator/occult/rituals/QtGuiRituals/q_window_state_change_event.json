@@ -26,6 +26,7 @@
     "ritual_get_23QWindowStateChangeEvent10m_override": ["bool", "address"],
     "ritual_set_23QWindowStateChangeEvent10m_override": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QWindowStateChangeEvent": ["address"]
   }
 }

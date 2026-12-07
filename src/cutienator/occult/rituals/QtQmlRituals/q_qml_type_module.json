@@ -59,6 +59,7 @@
     "ritual_get_14QQmlTypeModule11m_lockLevel": ["address", "address"],
     "ritual_set_14QQmlTypeModule11m_lockLevel": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlTypeModule": ["address"]
   }
 }

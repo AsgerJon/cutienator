@@ -30,6 +30,7 @@
     ],
     "ritual_set_15QPluginMetaData6Header24plugin_arch_requirements": [
       "nothing", "address", "unsigned char"
-    ]
+    ],
+    "ritual_meta_type_QPluginMetaData_Header": ["address"]
   }
 }

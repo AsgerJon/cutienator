@@ -59,6 +59,8 @@
       "bool", "address", "address"
     ],
     "ritual_ZN23QQuickVector2DValueTypeD1Ev": ["nothing", "address"],
-    "ritual_ZN23QQuickVector2DValueTypeC1ERKS_": ["address", "address"]
+    "ritual_ZN23QQuickVector2DValueTypeC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QQuickVector2DValueType": ["address"],
+    "ritual_method_list_QQuickVector2DValueType": ["address"]
   }
 }

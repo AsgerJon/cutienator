@@ -38,6 +38,7 @@
     "ritual_get_12QTextureData4type": ["int", "address"],
     "ritual_set_12QTextureData4type": ["nothing", "address", "int"],
     "ritual_get_12QTextureData11const_alpha": ["int", "address"],
-    "ritual_set_12QTextureData11const_alpha": ["nothing", "address", "int"]
+    "ritual_set_12QTextureData11const_alpha": ["nothing", "address", "int"],
+    "ritual_meta_type_QTextureData": ["address"]
   }
 }

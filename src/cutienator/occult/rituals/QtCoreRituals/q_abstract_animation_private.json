@@ -69,6 +69,10 @@
     "ritual_get_25QAbstractAnimationPrivate5group": ["address", "address"],
     "ritual_set_25QAbstractAnimationPrivate5group": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QAbstractAnimationPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QAbstractAnimationPrivate": ["address"]
   }
 }

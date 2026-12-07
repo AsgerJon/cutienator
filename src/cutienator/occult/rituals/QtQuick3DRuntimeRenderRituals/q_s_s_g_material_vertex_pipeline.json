@@ -206,6 +206,7 @@
     ],
     "ritual_ZN26QSSGMaterialVertexPipeline19endVertexGenerationEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGMaterialVertexPipeline": ["address"]
   }
 }

@@ -38,6 +38,8 @@
       "nothing", "address", "address"
     ],
     "ritual_take_QWaylandWlShell": ["bool", "address", "chars", "address"],
-    "ritual_own_ZN15QWaylandWlShell10initializeEv": ["nothing", "address"]
+    "ritual_own_ZN15QWaylandWlShell10initializeEv": ["nothing", "address"],
+    "ritual_meta_type_QWaylandWlShell": ["address"],
+    "ritual_method_list_QWaylandWlShell": ["address"]
   }
 }

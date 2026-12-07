@@ -44,6 +44,7 @@
     ],
     "ritual_ZN6QQmlSA11GenericPass10sourceCodeENS_14SourceLocationE": [
       "text", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlSA_GenericPass": ["address"]
   }
 }

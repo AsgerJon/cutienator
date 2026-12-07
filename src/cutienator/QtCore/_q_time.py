@@ -81,6 +81,9 @@ class QTime(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QTime back gives a copy the ritual made for Python,
     in a new cute QTime.
+  - Qt's QTime has static functions beside functions of the object at
+    'isValid'. Through an object, as in C++, a call only a static function
+    takes is handed to it, through the class.
   """
 
   #  The enums Qt writes inside QTime, each a class in here as in C++, and
@@ -292,6 +295,16 @@ class QTime(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN5QTime7isValidEiiii', h, m, s, ms,
     )
+
+  @overload(int, int, int)
+  @overload(int, int, int, int)
+  def isValid(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QTime.isValid(...)', which calls
+    Qt's 'static bool QTime::isValid(int h, int m, int s, int ms)'.
+    """
+    return QTime.isValid(*args, **kwargs)
 
   def hour(self) -> int:
     """

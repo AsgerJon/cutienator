@@ -25,3 +25,15 @@ QAdoptSharedDataTag *ritual_ZN19QAdoptSharedDataTagC1ERKS_(
     const QAdoptSharedDataTag *other) {
   return new QAdoptSharedDataTag(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QAdoptSharedDataTag, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QAdoptSharedDataTag() {
+  return new QMetaType(QMetaType::fromType<QAdoptSharedDataTag>());
+}

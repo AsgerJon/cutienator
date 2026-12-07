@@ -231,6 +231,7 @@
     ],
     "ritual_set_11QAccessible5State11qt_reserved": [
       "nothing", "address", "unsigned long long"
-    ]
+    ],
+    "ritual_meta_type_QAccessible_State": ["address"]
   }
 }

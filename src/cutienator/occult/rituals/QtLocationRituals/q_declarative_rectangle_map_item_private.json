@@ -43,6 +43,7 @@
     ],
     "ritual_get_35QDeclarativeRectangleMapItemPrivate6m_rect": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QDeclarativeRectangleMapItemPrivate": ["address"]
   }
 }

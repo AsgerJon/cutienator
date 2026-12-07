@@ -30,6 +30,9 @@
     "ritual_get_12QIconDirInfo7context": ["unsigned char", "address"],
     "ritual_set_12QIconDirInfo7context": [
       "nothing", "address", "unsigned char"
-    ]
+    ],
+    "ritual_meta_type_QIconDirInfo": ["address"],
+    "ritual_list_meta_type_QIconDirInfo": ["address"],
+    "ritual_list_meta_sequence_QIconDirInfo": ["address"]
   }
 }

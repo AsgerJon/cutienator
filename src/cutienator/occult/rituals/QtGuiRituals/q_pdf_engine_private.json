@@ -250,6 +250,7 @@
     "ritual_get_17QPdfEnginePrivate9fileCache": ["address", "address"],
     "ritual_set_17QPdfEnginePrivate9fileCache": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QPdfEnginePrivate": ["address"]
   }
 }

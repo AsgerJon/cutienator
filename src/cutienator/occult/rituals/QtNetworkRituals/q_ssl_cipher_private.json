@@ -41,6 +41,7 @@
       "nothing", "address", "text"
     ],
     "ritual_get_17QSslCipherPrivate8protocol": ["int", "address"],
-    "ritual_set_17QSslCipherPrivate8protocol": ["nothing", "address", "int"]
+    "ritual_set_17QSslCipherPrivate8protocol": ["nothing", "address", "int"],
+    "ritual_meta_type_QSslCipherPrivate": ["address"]
   }
 }

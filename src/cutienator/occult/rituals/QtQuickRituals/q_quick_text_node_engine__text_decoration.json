@@ -48,6 +48,11 @@
     ],
     "ritual_ZN20QQuickTextNodeEngine14TextDecorationD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QQuickTextNodeEngine_TextDecoration": ["address"],
+    "ritual_list_meta_type_QQuickTextNodeEngine__TextDecoration": ["address"],
+    "ritual_list_meta_sequence_QQuickTextNodeEngine__TextDecoration": [
+      "address"
     ]
   }
 }

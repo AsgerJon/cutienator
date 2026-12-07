@@ -183,6 +183,9 @@
     "ritual_drop_QSerialPort__QBindable_QSerialPort_SerialPortError": [
       "nothing", "address"
     ],
-    "ritual_drop_QSerialPort__QBindable_bool": ["nothing", "address"]
+    "ritual_drop_QSerialPort__QBindable_bool": ["nothing", "address"],
+    "ritual_own_ZN11QSerialPort9writeDataEPKcx": [
+      "long long", "address", "chars", "long long"
+    ]
   }
 }

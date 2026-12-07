@@ -29,6 +29,9 @@
     "ritual_list_add_ScatterRenderItem": ["nothing", "address", "address"],
     "ritual_list_size_ScatterRenderItem": ["long long", "address"],
     "ritual_list_at_ScatterRenderItem": ["address", "address", "long long"],
-    "ritual_list_drop_ScatterRenderItem": ["nothing", "address"]
+    "ritual_list_drop_ScatterRenderItem": ["nothing", "address"],
+    "ritual_meta_type_ScatterRenderItem": ["address"],
+    "ritual_list_meta_type_ScatterRenderItem": ["address"],
+    "ritual_list_meta_sequence_ScatterRenderItem": ["address"]
   }
 }

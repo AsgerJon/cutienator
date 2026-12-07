@@ -38,6 +38,20 @@ else:
       'QSpirvShader': '_q_spirv_shader',
       'QSpirvShaderRemapper': '_q_spirv_shader_remapper',
   }
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_q_spirv_shader',
+       'QSpirvShader.MultiViewInfo'):
+          'QSpirvShader.MultiViewInfo',
+      ('_q_spirv_shader',
+       'QSpirvShader.SeparateToCombinedImageSamplerMapping'):
+          'QSpirvShader.SeparateToCombinedImageSamplerMapping',
+      ('_q_spirv_shader',
+       'QSpirvShader.TessellationInfo'):
+          'QSpirvShader.TessellationInfo',
+  }
 
 
   def __getattr__(name: str) -> Any:

@@ -82,6 +82,9 @@
     ],
     "ritual_ZN25QSGSoftwareRenderableNode20RenderableNodeHandleD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QSGSoftwareRenderableNode_RenderableNodeHandle": [
+      "address"
     ]
   }
 }

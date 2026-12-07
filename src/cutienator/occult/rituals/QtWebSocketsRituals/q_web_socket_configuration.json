@@ -31,6 +31,7 @@
     "ritual_get_23QWebSocketConfiguration9m_pSocket": ["address", "address"],
     "ritual_set_23QWebSocketConfiguration9m_pSocket": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QWebSocketConfiguration": ["address"]
   }
 }

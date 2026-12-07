@@ -120,6 +120,9 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
     'objectType', 'setAttachedBinding', 'setGroupBinding', 'setInterceptor',
     'setObject', 'setValueSource', 'valueSourceType', holds a function that
     raises 'NotImplementedError', and its docstring says why.
+  - Qt's QQmlJSMetaPropertyBinding has static functions beside functions of
+    the object at 'isLiteralBinding'. Through an object, as in C++, a call
+    only a static function takes is handed to it, through the class.
   """
 
   #  The classes Qt writes inside QQmlJSMetaPropertyBinding, each a class in
@@ -4182,6 +4185,17 @@ class QQmlJSMetaPropertyBinding(CuteMixin, metaclass=MetaCute):
         'indingTypeE',
         type.value,
     )
+
+  @overload(QQmlSA.BindingType)
+  def isLiteralBinding(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'QQmlJSMetaPropertyBinding.isLiteralBinding(...)', which calls Qt's
+    'static bool QQmlJSMetaPropertyBinding::isLiteralBinding(BindingType
+    type)'.
+    """
+    return QQmlJSMetaPropertyBinding.isLiteralBinding(*args, **kwargs)
 
   def propertyName(self) -> str:
     """

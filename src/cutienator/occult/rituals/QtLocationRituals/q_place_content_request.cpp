@@ -191,3 +191,15 @@ const QPlaceContentRequestPrivate *ritual_ZNK20QPlaceContentRequest6d_funcEv(
     const QPlaceContentRequest *self) {
   return self->d_func();
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QPlaceContentRequest, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QPlaceContentRequest() {
+  return new QMetaType(QMetaType::fromType<QPlaceContentRequest>());
+}

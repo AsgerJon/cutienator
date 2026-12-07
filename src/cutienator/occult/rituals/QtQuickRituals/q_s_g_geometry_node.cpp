@@ -271,3 +271,29 @@ extern "C" Q_DECL_EXPORT
 void ritual_map_drop_QHash_int_QSGGeometryNode_ptr(QHash<int, QSGGeometryNode *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QSGGeometryNode, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSGGeometryNode() {
+  return new QMetaType(QMetaType::fromType<QSGGeometryNode>());
+}
+
+//  the QMetaType of QHash<int, QSGGeometryNode *>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_int_QSGGeometryNode_ptr() {
+  return new QMetaType(QMetaType::fromType<QHash<int, QSGGeometryNode *>>());
+}
+
+//  the QMetaAssociation of QHash<int, QSGGeometryNode *>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_int_QSGGeometryNode_ptr() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<int, QSGGeometryNode *>>());
+}

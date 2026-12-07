@@ -1891,3 +1891,174 @@ void ritual_map_drop_QHash_quint32_QVariant(
     QHash<unsigned int, QVariant> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  the QMetaType of QVariant, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QVariant() {
+  return new QMetaType(QMetaType::fromType<QVariant>());
+}
+
+//  the QMetaType of QList<QVariant>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QVariant() {
+  return new QMetaType(QMetaType::fromType<QList<QVariant>>());
+}
+
+//  the QMetaSequence of QList<QVariant>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QVariant() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QVariant>>());
+}
+
+//  the QMetaType of QList<QList<QVariant>>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QList_QVariant() {
+  return new QMetaType(QMetaType::fromType<QList<QList<QVariant>>>());
+}
+
+//  the QMetaSequence of QList<QList<QVariant>>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QList_QVariant() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QList<QVariant>>>());
+}
+
+//  the QMetaType of QHash<int, QVariant>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_int_QVariant() {
+  return new QMetaType(QMetaType::fromType<QHash<int, QVariant>>());
+}
+
+//  the QMetaAssociation of QHash<int, QVariant>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_int_QVariant() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<int, QVariant>>());
+}
+
+//  the QMetaType of QHash<QString, QVariant>, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_QString_QVariant() {
+  return new QMetaType(QMetaType::fromType<QHash<QString, QVariant>>());
+}
+
+//  the QMetaAssociation of QHash<QString, QVariant>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_QString_QVariant() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<QString, QVariant>>());
+}
+
+//  the QMetaType of QMap<QString, QVariant>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QMap_QString_QVariant() {
+  return new QMetaType(QMetaType::fromType<QMap<QString, QVariant>>());
+}
+
+//  the QMetaAssociation of QMap<QString, QVariant>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QMap_QString_QVariant() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QMap<QString, QVariant>>());
+}
+
+//  the QMetaType of QMultiMap<QString, QVariant>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QMultiMap_QString_QVariant() {
+  return new QMetaType(QMetaType::fromType<QMultiMap<QString, QVariant>>());
+}
+
+//  the QMetaAssociation of QMultiMap<QString, QVariant>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QMultiMap_QString_QVariant() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QMultiMap<QString, QVariant>>());
+}
+
+//  the QMetaType of QHash<QByteArray, QVariant>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_QByteArray_QVariant() {
+  return new QMetaType(QMetaType::fromType<QHash<QByteArray, QVariant>>());
+}
+
+//  the QMetaAssociation of QHash<QByteArray, QVariant>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_QByteArray_QVariant() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<QByteArray, QVariant>>());
+}
+
+//  the QMetaType of QMap<int, QVariant>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QMap_int_QVariant() {
+  return new QMetaType(QMetaType::fromType<QMap<int, QVariant>>());
+}
+
+//  the QMetaAssociation of QMap<int, QVariant>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QMap_int_QVariant() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QMap<int, QVariant>>());
+}
+
+//  the QMetaType of QMap<QByteArray, QVariant>, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QMap_QByteArray_QVariant() {
+  return new QMetaType(QMetaType::fromType<QMap<QByteArray, QVariant>>());
+}
+
+//  the QMetaAssociation of QMap<QByteArray, QVariant>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QMap_QByteArray_QVariant() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QMap<QByteArray, QVariant>>());
+}
+
+//  the QMetaType of QMap<quint16, QVariant>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QMap_quint16_QVariant() {
+  return new QMetaType(QMetaType::fromType<QMap<quint16, QVariant>>());
+}
+
+//  the QMetaAssociation of QMap<quint16, QVariant>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QMap_quint16_QVariant() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QMap<quint16, QVariant>>());
+}
+
+//  the QMetaType of QMap<QUrl, QVariant>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QMap_QUrl_QVariant() {
+  return new QMetaType(QMetaType::fromType<QMap<QUrl, QVariant>>());
+}
+
+//  the QMetaAssociation of QMap<QUrl, QVariant>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QMap_QUrl_QVariant() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QMap<QUrl, QVariant>>());
+}
+
+//  the QMetaType of QHash<unsigned int, QVariant>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_quint32_QVariant() {
+  return new QMetaType(QMetaType::fromType<QHash<unsigned int, QVariant>>());
+}
+
+//  the QMetaAssociation of QHash<unsigned int, QVariant>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_quint32_QVariant() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<unsigned int, QVariant>>());
+}

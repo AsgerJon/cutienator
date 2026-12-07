@@ -24,6 +24,10 @@
     "ritual_list_add_QQmlLocale__DayOfWeek": ["nothing", "address", "int"],
     "ritual_list_size_QQmlLocale__DayOfWeek": ["long long", "address"],
     "ritual_list_at_QQmlLocale__DayOfWeek": ["int", "address", "long long"],
-    "ritual_list_drop_QQmlLocale__DayOfWeek": ["nothing", "address"]
+    "ritual_list_drop_QQmlLocale__DayOfWeek": ["nothing", "address"],
+    "ritual_meta_type_QQmlLocale": ["address"],
+    "ritual_method_list_QQmlLocale": ["address"],
+    "ritual_list_meta_type_QQmlLocale__DayOfWeek": ["address"],
+    "ritual_list_meta_sequence_QQmlLocale__DayOfWeek": ["address"]
   }
 }

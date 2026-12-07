@@ -41,6 +41,7 @@
       "nothing", "address", "float"
     ],
     "ritual_get_19QPlatformAudioInput5muted": ["bool", "address"],
-    "ritual_set_19QPlatformAudioInput5muted": ["nothing", "address", "bool"]
+    "ritual_set_19QPlatformAudioInput5muted": ["nothing", "address", "bool"],
+    "ritual_meta_type_QPlatformAudioInput": ["address"]
   }
 }

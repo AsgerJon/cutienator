@@ -23,6 +23,7 @@
     ],
     "ritual_take_QAccessibleValueInterface": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_meta_type_QAccessibleValueInterface": ["address"]
   }
 }

@@ -123,3 +123,30 @@ void ritual_list_drop_QRemoteObjectInternalTypes__ClassSlot(
     QList<QRemoteObjectInternalTypes::ClassSlot> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QRemoteObjectInternalTypes::ClassSlot, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QRemoteObjectInternalTypes_ClassSlot() {
+  return new QMetaType(QMetaType::fromType<QRemoteObjectInternalTypes::ClassSlot>());
+}
+
+//  the QMetaType of QList<QRemoteObjectInternalTypes::ClassSlot>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QRemoteObjectInternalTypes__ClassSlot() {
+  return new QMetaType(QMetaType::fromType<QList<QRemoteObjectInternalTypes::ClassSlot>>());
+}
+
+//  the QMetaSequence of QList<QRemoteObjectInternalTypes::ClassSlot>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QRemoteObjectInternalTypes__ClassSlot() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QRemoteObjectInternalTypes::ClassSlot>>());
+}

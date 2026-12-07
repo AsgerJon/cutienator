@@ -101,6 +101,7 @@
     "ritual_get_23QSGRhiTextureGlyphCache6m_bgra": ["bool", "address"],
     "ritual_set_23QSGRhiTextureGlyphCache6m_bgra": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QSGRhiTextureGlyphCache": ["address"]
   }
 }

@@ -93,6 +93,9 @@
     "ritual_list_add_QBrush": ["nothing", "address", "address"],
     "ritual_list_size_QBrush": ["long long", "address"],
     "ritual_list_at_QBrush": ["address", "address", "long long"],
-    "ritual_list_drop_QBrush": ["nothing", "address"]
+    "ritual_list_drop_QBrush": ["nothing", "address"],
+    "ritual_meta_type_QBrush": ["address"],
+    "ritual_list_meta_type_QBrush": ["address"],
+    "ritual_list_meta_sequence_QBrush": ["address"]
   }
 }

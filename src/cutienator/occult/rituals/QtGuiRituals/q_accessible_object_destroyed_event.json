@@ -17,6 +17,7 @@
     "ritual_ZN31QAccessibleObjectDestroyedEventD1Ev": ["nothing", "address"],
     "ritual_take_QAccessibleObjectDestroyedEvent": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_meta_type_QAccessibleObjectDestroyedEvent": ["address"]
   }
 }

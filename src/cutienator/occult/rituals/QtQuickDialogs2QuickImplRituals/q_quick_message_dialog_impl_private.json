@@ -47,6 +47,7 @@
     ],
     "ritual_drop_QQuickMessageDialogImplPrivate__qsp_QMessageDialogOptions": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickMessageDialogImplPrivate": ["address"]
   }
 }

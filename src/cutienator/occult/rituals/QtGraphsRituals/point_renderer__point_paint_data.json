@@ -47,6 +47,9 @@
     "ritual_list_at_PointRenderer__PointPaintData": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_PointRenderer__PointPaintData": ["nothing", "address"]
+    "ritual_list_drop_PointRenderer__PointPaintData": ["nothing", "address"],
+    "ritual_meta_type_PointRenderer_PointPaintData": ["address"],
+    "ritual_list_meta_type_PointRenderer__PointPaintData": ["address"],
+    "ritual_list_meta_sequence_PointRenderer__PointPaintData": ["address"]
   }
 }

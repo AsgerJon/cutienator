@@ -13,6 +13,7 @@
     ],
     "ritual_own_ZN16QProximityFilter6filterEP14QSensorReading": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QProximityFilter": ["address"]
   }
 }

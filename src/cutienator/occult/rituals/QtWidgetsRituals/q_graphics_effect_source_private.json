@@ -84,6 +84,7 @@
     ],
     "ritual_set_28QGraphicsEffectSourcePrivate10m_cacheKey": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QGraphicsEffectSourcePrivate": ["address"]
   }
 }

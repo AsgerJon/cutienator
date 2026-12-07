@@ -30,6 +30,10 @@
     ],
     "ritual_set_30QGraphicsColorizeEffectPrivate7padding": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_take_QGraphicsColorizeEffectPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QGraphicsColorizeEffectPrivate": ["address"]
   }
 }

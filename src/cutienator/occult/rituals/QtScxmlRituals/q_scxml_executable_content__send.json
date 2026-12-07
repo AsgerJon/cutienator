@@ -82,6 +82,7 @@
     ],
     "ritual_set_23QScxmlExecutableContent4Send11contentexpr": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QScxmlExecutableContent_Send": ["address"]
   }
 }

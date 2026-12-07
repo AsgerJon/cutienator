@@ -83,6 +83,7 @@
     ],
     "ritual_set_16QQmlJSScopesById25m_valueTypesAreAssertable": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QQmlJSScopesById": ["address"]
   }
 }

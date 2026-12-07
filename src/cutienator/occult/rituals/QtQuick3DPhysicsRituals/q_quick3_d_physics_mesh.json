@@ -47,6 +47,7 @@
     "ritual_get_19QQuick3DPhysicsMesh8refCount": ["int", "address"],
     "ritual_set_19QQuick3DPhysicsMesh8refCount": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QQuick3DPhysicsMesh": ["address"]
   }
 }

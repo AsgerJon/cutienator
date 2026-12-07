@@ -131,6 +131,7 @@
     ],
     "ritual_ZN11QTextStreamlsEPKc": ["address", "address", "chars"],
     "ritual_ZN11QTextStreamlsEPKv": ["address", "address", "address"],
-    "ritual_ZNK11QTextStreamcvbEv": ["bool", "address"]
+    "ritual_ZNK11QTextStreamcvbEv": ["bool", "address"],
+    "ritual_meta_type_QTextStream": ["address"]
   }
 }

@@ -3,12 +3,11 @@
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
+import ast
 import collections
-import io
 import keyword
 import os
 import re
-import tokenize
 from typing import TYPE_CHECKING
 
 from worktoy.waitaminute import MissingVariable, TypeException
@@ -79,6 +78,9 @@ class ClassGenerator:
   - 'setWorkFolder': the folder of the package 'cutienator'. The file
     goes into the folder of its part of Qt there. Required before
     'write' only.
+  - 'setKeptFolder', once for every generator: the folder of the
+    package whose class files hold the hand work to keep, as
+    'src/cutienator'. Optional; without it nothing is kept.
 
   How a type of Qt looks in Python
   --------------------------------
@@ -139,7 +141,7 @@ class ClassGenerator:
     as 'from ..QtGui import QFont'. A type checker reads those lines
     and Python does not run them, so they bring nothing in. Why a
     call never meets a signature that still waits is told in the
-    docstring of 'cutienator.cute.WAIT'.
+    docstring of 'cutienator.cute.MetaCute', whose 'WAIT' it is.
   - Each constructor of Qt is one '__init__', which notes what it was
     given. The C++ object is made at the first use. Qt's application,
     'QCoreApplication' and every class built on it, is made at once:
@@ -173,7 +175,14 @@ class ClassGenerator:
     included. A function of it naming an enum of the class around it,
     or a class beside it, is left out, and the docstring says so.
   - The getters decide and write nothing. Only 'write' touches a file,
-    and it replaces the file whole.
+    and it replaces the file whole, with the hand work of the file of
+    the folder of 'setKeptFolder' kept in it as its heading says: each
+    name it keeps, the class docstring, what it brings in, what the
+    hand put below the class, and each member at a name nothing is
+    written at.
+    A file a hand wrote whole stays as it is. Where the hand's work and
+    what is written now meet, the hand's stands; see 'getWrittenText'
+    and 'getMeetings'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -216,6 +225,8 @@ class ClassGenerator:
   __shadowed_names__ = frozenset()  # type: FrozenSet[str]
   #  The folder of 'setKeptFolder', or None.
   __kept_folder__ = None  # type: Optional[str]
+  #  Where the hand work kept met what is written now; see 'getMeetings'.
+  __kept_meetings__ = None  # type: Optional[Tuple[str, ...]]
   #  The classes of Python a signature may name; see 'getShadowedNames'.
   __python_names__ = (
       'object', 'int', 'float', 'bool', 'str', 'bytes', 'list', 'dict',
@@ -865,18 +876,30 @@ class ClassGenerator:
 
   def getKeptNames(self) -> Tuple[str, ...]:
     """
-    Gives the names whose functions a hand wrote and keeps in the class
-    file of the folder of 'setKeptFolder', as the heading of that file
-    names them: "save '__bytes__', written by hand on ... and kept by
-    hand". 'write' puts the hand's functions at each of these names in
-    the place of what is written here; see '_keepByHand'. No name for a
-    class Qt writes inside another, whose functions no hand keeps, nor
-    where no folder is set or its file keeps nothing.
+    Gives the names of the members of the class a hand wrote and keeps
+    in the class file of the folder of 'setKeptFolder', as the heading
+    of that file names them: "save '__bytes__', written by hand on ...
+    and kept by hand"; see 'readHeading'. For a class Qt writes inside
+    another, those the heading names after its name and a dot, as
+    'Connection.__init__'. 'write' puts the hand's member at each of
+    these names in the place of what is written here; see
+    'getWrittenText'. No name where no folder is set, or its file keeps
+    nothing or was written whole by hand.
     """
-    if self.isNested():
-      return ()
     found = self._readKept()
-    return () if found is None else found[3]
+    if found is None or found[2] != 'ClassGenerator':
+      return ()
+    #  How the heading reaches the class from the class of the file.
+    inside = self.getDottedName().partition('.')[2]
+    names = []  # type: List[str]
+    for name in found[3]:
+      if inside:
+        if not name.startswith('%s.' % inside):
+          continue
+        name = name[len(inside) + 1:]
+      if '.' not in name:
+        names.append(name)
+    return (*names,)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2128,7 +2151,9 @@ class ClassGenerator:
     """
     Writes the file of the cute class into the folder of its part of
     Qt, replacing the one written before, and the file of each enum Qt
-    writes inside the class beside it.
+    writes inside the class beside it. What it writes is the text of
+    'getWrittenText': where a folder is set by 'setKeptFolder', the hand
+    work of the class file there is kept.
 
     Returns
     -------
@@ -2144,233 +2169,30 @@ class ClassGenerator:
 
     LookupError
       The tree has no class of that name.
+
+    ValueError
+      The class file of the folder of 'setKeptFolder' keeps by hand
+      what it does not hold, or another generator wrote it.
     """
     classFile = self.getClassFile()
-    text = self._keepByHand(self.getClassText())
+    text = self.getWrittenText()
     with open(classFile, 'w') as file:
       file.write(text)
     return classFile
-
-  @classmethod
-  def setKeptFolder(cls, folder: Optional[str]) -> None:
-    """
-    Sets the folder of the package 'cutienator' whose class files may
-    hold functions written by hand and kept by hand, as
-    'src/cutienator', or None. 'write' keeps each such function, and
-    the heading saying so; see '_keepByHand'.
-    """
-    if folder is not None and not os.path.isdir(folder):
-      raise FileNotFoundError(folder)
-    cls.__kept_folder__ = folder
-
-  @staticmethod
-  def _findBlocks(text: str, name: str) -> List[Tuple[int, int]]:
-    """Gives where each function of a name stands in the body of the
-    class of a file, its decorators with it: (start, end) each."""
-    found = []  # type: List[Tuple[int, int]]
-    pattern = re.compile(r'^(?:  @.*\n)*  def %s\(' % re.escape(name), re.M)
-    for match in pattern.finditer(text):
-      end = text.find('\n', match.end())
-      while end != -1:
-        after = text.find('\n', end + 1)
-        line = text[end + 1:after if after != -1 else len(text)]
-        if line.strip() and not line.startswith(('   ', '  )')):
-          break
-        end = after
-      end = len(text) if end == -1 else end + 1
-      #  The empty lines before the next member stay where they are.
-      while text[match.start():end].endswith('\n\n'):
-        end -= 1
-      found.append((match.start(), end))
-    return found
-
-  def _readKept(self) -> Optional[Tuple[str, str, str, List[str]]]:
-    """
-    Reads the class file of the folder of 'setKeptFolder', for what a
-    hand keeps in it: None where no folder is set, the folder has no
-    file of the class, or the heading of the file keeps nothing.
-
-    Returns
-    -------
-
-    Optional[Tuple[str, str, str, List[str]]]
-      The path of the file, its text, its heading (all before 'from
-      __future__ import annotations'), and the names the heading keeps,
-      in the order it names them.
-    """
-    folder = self.__kept_folder__
-    if folder is None:
-      return None
-    path = os.path.join(
-        folder, self.getPartName(), os.path.basename(self.getClassFile()))
-    if not os.path.isfile(path):
-      return None
-    with open(path) as file:
-      kept = file.read()
-    marker = 'from __future__ import annotations'
-    head = kept.partition(marker)[0]
-    said = ' '.join(
-        line.lstrip('#').strip() for line in head.split('\n')
-        if line.startswith('#'))
-    found = re.search(r"save (.+?), written by hand on \S+ and kept by hand",
-                      said)
-    if found is None:
-      return None
-    return path, kept, head, re.findall(r"'([^']+)'", found.group(1))
-
-  def _keepByHand(self, text: str) -> str:
-    """
-    Gives the text of the class file with each function a hand wrote and
-    keeps, as 'QByteArray.__bytes__', taken from the class file of the
-    folder of 'setKeptFolder', in the place of what the generator wrote
-    at its name, with the heading of that file, which names them:
-    "save '__bytes__', written by hand on ... and kept by hand".
-
-    Raises
-    ------
-
-    ValueError
-      The heading names a function the file does not hold.
-    """
-    found = self._readKept()
-    if found is None:
-      return text
-    path, kept, head, keptNames = found
-    #  Where the next function the generator wrote nothing at goes: after
-    #  the banner of the section 'Python API', each after the one before,
-    #  in the order the heading names them.
-    added = None  # type: Optional[int]
-    for name in keptNames:
-      blocks = self._findBlocks(kept, name)
-      if not blocks:
-        infoSpec = """The heading of '%s' keeps '%s' by hand, and the
-        file has no function of that name."""
-        raise ValueError(' '.join((infoSpec % (path, name)).split()))
-      #  Several functions of one name, as the overloads of
-      #  'QDBusConnection.connect', stand an empty line apart.
-      hand = '\n'.join(kept[start:end] for start, end in blocks)
-      ours = self._findBlocks(text, name)
-      between = ''.join(text[ours[index][1]:ours[index + 1][0]]
-                        for index in range(len(ours) - 1))
-      if ours and not between.strip():
-        text = text[:ours[0][0]] + hand + text[ours[-1][1]:]
-      elif ours:
-        start = ours[0][0]
-        for begin, end in reversed(ours):
-          text = text[:begin] + text[end:]
-        text = text[:start] + hand + text[start:]
-      else:
-        banner = text.find('  #  Python API')
-        if banner < 0:
-          raise ValueError('%s has no section Python API' % path)
-        at = added
-        if at is None:
-          at = text.find('\n', text.find('\n', banner) + 1) + 1
-        text = '%s\n%s%s' % (text[:at], hand, text[at:])
-        added = at + 1 + len(hand)
-    #  What the functions kept use of Python's own modules, brought in
-    #  at the top as the file of the generator brings in its own.
-    marker = 'from __future__ import annotations\n'
-    handWritten = ''.join(
-        kept[start:end] for name in keptNames
-        for start, end in self._findBlocks(kept, name))
-    for module in ('ctypes', 'os'):
-      line = 'import %s\n' % module
-      if '%s.' % module in handWritten and line not in text:
-        text = text.replace(
-            '%s\n' % marker, '%s\n%s' % (marker, line), 1)
-    #  The classes of 'collections.abc' the kept file brings in, as
-    #  'Callable' for an overload taking a function, before the line
-    #  bringing in from 'typing'.
-    for line in re.findall(
-        r'^from collections\.abc import [^\n]+\n', kept, re.M):
-      if line not in text:
-        at = text.find('from typing import')
-        at = at if at >= 0 else text.find('\n\n', text.find(marker)) + 2
-        text = '%s%s%s' % (text[:at], line, text[at:])
-    #  The names of 'typing' the kept file brings in for its hints, as
-    #  'Any', joined to those the generator brings in.
-    text = self._joinTypingNames(text, kept)
-    #  What they use of cutienator's own, as 'CuteJoin' in the options
-    #  of 'QUrl._formattingOf', joins the names the file brings in.
-    text = self._joinCuteNames(text, handWritten, path)
-    marker = marker.strip()
-    #  The heading of the kept file, which says what a hand keeps.
-    ownHead = text.partition(marker)[0]
-    keptStart = head.find('#  Written by dev_tooling.ClassGenerator')
-    ownStart = ownHead.find('#  Written by dev_tooling.ClassGenerator')
-    if keptStart < 0 or ownStart < 0:
-      raise ValueError('%s has no heading of the generator' % path)
-    return '%s%s%s' % (
-        ownHead[:ownStart], head[keptStart:], text[len(ownHead):])
-
-  @staticmethod
-  def _joinTypingNames(text: str, kept: str) -> str:
-    """Gives the text of a class file with the names the kept file
-    brings in from 'typing' for its hints, under 'TYPE_CHECKING', joined
-    to those the generator brings in there, in order."""
-    pattern = re.compile(r'^  from typing import ([^\n]+)\n', re.M)
-    keptLine, ownLine = pattern.search(kept), pattern.search(text)
-    if keptLine is None or ownLine is None:
-      return text
-    names = {name.strip() for name in keptLine.group(1).split(',')}
-    names.update(name.strip() for name in ownLine.group(1).split(','))
-    line = '  from typing import %s\n' % ', '.join(sorted(names))
-    return '%s%s%s' % (text[:ownLine.start()], line, text[ownLine.end():])
-
-  @staticmethod
-  def _joinCuteNames(text: str, handWritten: str, path: str) -> str:
-    """
-    Gives the text of a class file with the names of 'cutienator.cute'
-    that the functions a hand keeps use, and the file does not bring in
-    yet, joined to its line 'from ..cute import ...', after the names
-    the generator brings in.
-
-    Raises
-    ------
-
-    ValueError
-      The functions kept use such a name, and the file has no such line.
-    """
-    names = (
-        'CuteMixin', 'CuteFlags', 'CuteNum', 'CuteJoin', 'MetaCute', 'WAIT',
-        'DoorNumber', 'UnsupportedMeta', 'Signal', 'CuteMap',
-    )
-    #  The names the code reads, not words of its docstrings or
-    #  comments.
-    tokens = [*tokenize.generate_tokens(
-        io.StringIO(handWritten).readline)]
-    #  A name read after a dot, as 'MethodType.Signal', is an attribute,
-    #  not the name of the module.
-    read = {token.string for place, token in enumerate(tokens)
-            if token.type == tokenize.NAME and not (
-                place and tokens[place - 1].string == '.')}
-    used = [name for name in names if name in read]
-    found = re.search(r'^from \.\.cute import ([^\n]+)\n', text, re.M)
-    if found is None:
-      if used:
-        infoSpec = """The functions kept by hand in %s use %s of
-        cutienator.cute, and the file has no line bringing in from
-        it."""
-        info = infoSpec % (path, ', '.join(used))
-        raise ValueError(' '.join(info.split()))
-      return text
-    have = [name.strip() for name in found.group(1).split(',')]
-    more = [name for name in used if name not in have]
-    if not more:
-      return text
-    line = 'from ..cute import %s\n' % ', '.join([*have, *more])
-    if len(line) > 78:
-      line = 'from ..cute import (\n%s)\n' % ''.join(
-          '    %s,\n' % name for name in [*have, *more])
-    return '%s%s%s' % (text[:found.start()], line, text[found.end():])
 
   def writeStandIn(self, reason: str) -> str:
     """
     Writes, for a class of Qt that has no cute class, the class standing
     in for it into the file the cute class would have, replacing the
     one written before; see 'getStandInText'. 'reason' says why the
-    class has none, as what 'write' raised.
+    class has none, as what 'write' raised. Where the folder of
+    'setKeptFolder' has a class file of the class that is no stand-in,
+    that file is written as it is instead, a meeting; see
+    'getMeetings': a file holding hand work, as 'getKeptFile' names
+    it, and a cute class ClassGenerator wrote before alike. A class run
+    never puts a stand-in over a cute class, as where the compiler
+    refuses a ritual file as RitualGenerator writes it now, and the
+    shipped ritual file is the one Summon builds from.
 
     Returns
     -------
@@ -2379,7 +2201,963 @@ class ClassGenerator:
       The full path of the file, which now exists.
     """
     classFile = self.getClassFile()
-    text = self.getStandInText(reason)
+    keptFile = self.getKeptFile()
+    found = self._readKept()
+    self.__kept_meetings__ = ()
+    if keptFile is not None:
+      with open(keptFile) as file:
+        text = file.read()
+      infoSpec = """- holds hand work, and is kept as it is in the place of
+      a stand-in: %s"""
+      info = ' '.join((infoSpec % reason).split())
+      self.__kept_meetings__ = (info[:300],)
+    elif found is not None and not self.isStandIn(found[1]):
+      text = found[1]
+      infoSpec = """- is a cute class, and is kept as it is in the place
+      of a stand-in: %s"""
+      info = ' '.join((infoSpec % reason).split())
+      self.__kept_meetings__ = (info[:300],)
+    else:
+      text = self.getStandInText(reason)
     with open(classFile, 'w') as file:
       file.write(text)
     return classFile
+
+  @staticmethod
+  def isStandIn(text: str) -> bool:
+    """Says whether the text of a class file is a stand-in, as
+    'getStandInText' writes one: 'UnsupportedMeta' makes its class."""
+    found = re.search(r'^class \w+\(metaclass=UnsupportedMeta\):', text,
+                      re.M)
+    return found is not None
+
+  @classmethod
+  def setKeptFolder(cls, folder: Optional[str]) -> None:
+    """
+    Sets the folder of the package 'cutienator' whose class files hold
+    the hand work to keep, as 'src/cutienator', or None. 'write' and
+    'writeStandIn' keep it; see 'getWrittenText'. 'PackageGenerator'
+    reads the package files there too.
+    """
+    if folder is not None and not os.path.isdir(folder):
+      raise FileNotFoundError(folder)
+    cls.__kept_folder__ = folder
+
+  @classmethod
+  def getKeptFolder(cls) -> Optional[str]:
+    """Gives the folder 'setKeptFolder' set, or None."""
+    return cls.__kept_folder__
+
+  @staticmethod
+  def readHeading(text: str) -> Tuple[str, Tuple[str, ...]]:
+    """
+    Reads the first comment of a class file, all of it before 'from
+    __future__ import annotations', for who wrote the file and what a
+    hand keeps in it. The lines of the comment are read as one
+    sentence, wherever they are wrapped.
+
+    Returns
+    -------
+
+    Tuple[str, Tuple[str, ...]]
+      Who wrote the file: the generator the comment names, as
+      'ClassGenerator' for "Written by dev_tooling.ClassGenerator", or
+      'hand' where it names none; and every name in quotes after
+      "Changes made here are lost, save", up to the first '; see ' or
+      the end of the comment, each once, in the order named. Each is a
+      member of the class, or one of a class written inside it, as
+      'Code.__class_resolve__'; '__doc__' is the class docstring.
+
+    Raises
+    ------
+
+    ValueError
+      Something in quotes there is no name.
+    """
+    head = text.partition('from __future__ import annotations')[0]
+    said = ' '.join(
+        line.lstrip('#').strip() for line in head.split('\n')
+        if line.startswith('#'))
+    found = re.search(r'Written by dev_tooling\.(\w+)', said)
+    writer = 'hand' if found is None else found.group(1)
+    saved = re.search(r'Changes made here are lost, save (.*)', said)
+    if saved is None:
+      return writer, ()
+    names = []  # type: List[str]
+    for name in re.findall(r"'([^']*)'", saved.group(1).split('; see ')[0]):
+      if not re.match(r'^[A-Za-z_]\w*(\.[A-Za-z_]\w*)*$', name):
+        infoSpec = """The heading keeps '%s' by hand, which is no name of
+        a member of the class: '%s'."""
+        raise ValueError(' '.join((infoSpec % (name, said)).split()))
+      if name not in names:
+        names.append(name)
+    return writer, (*names,)
+
+  @staticmethod
+  def readTakenOut(text: str) -> Tuple[str, ...]:
+    """
+    Reads the first comment of a class file for what a hand took out of
+    it, which ClassGenerator writes: each name in quotes after "Taken out
+    by hand", as "Taken out by hand on 2026-12-07: '__virtual_left_out__'.",
+    a member of the class or, with a dot, of a class written inside it.
+    'write' writes nothing at these names.
+    """
+    head = text.partition('from __future__ import annotations')[0]
+    said = ' '.join(
+        line.lstrip('#').strip() for line in head.split('\n')
+        if line.startswith('#'))
+    found = re.search(
+        r"Taken out by hand[^:']*:((\s*(and\s*)?'[^']*',?)+)", said)
+    if found is None:
+      return ()
+    return (*re.findall(r"'([^']*)'", found.group(1)),)
+
+  def _readKept(self) -> Optional[Tuple[str, str, str, Tuple[str, ...]]]:
+    """
+    Reads the class file of the folder of 'setKeptFolder', for the hand
+    work in it: None where no folder is set or the folder has no file
+    of the class.
+
+    Returns
+    -------
+
+    Optional[Tuple[str, str, str, Tuple[str, ...]]]
+      The path of the file, its text, who wrote it and the names its
+      heading keeps, as 'readHeading' gives them.
+
+    Raises
+    ------
+
+    ValueError
+      Another generator than ClassGenerator wrote the file.
+    """
+    folder = self.__kept_folder__
+    if folder is None:
+      return None
+    #  The file of the class around a class Qt writes inside another.
+    path = os.path.join(
+        folder, self.getPartName(), '%s.py' % self.getFileStem())
+    if not os.path.isfile(path):
+      return None
+    with open(path) as file:
+      kept = file.read()
+    writer, names = self.readHeading(kept)
+    if writer not in ('ClassGenerator', 'hand'):
+      infoSpec = """'%s' is written by dev_tooling.%s, and ClassGenerator
+      does not write over it."""
+      raise ValueError(' '.join((infoSpec % (path, writer)).split()))
+    return path, kept, writer, names
+
+  def getKeptFile(self) -> Optional[str]:
+    """
+    Gives the path of the class file of the folder of 'setKeptFolder'
+    when it holds hand work: a hand wrote it whole, or its heading keeps
+    something by hand; None otherwise.
+    """
+    found = self._readKept()
+    if found is None or (found[2] == 'ClassGenerator' and not found[3] and (
+        not self.readTakenOut(found[1]))):
+      return None
+    return found[0]
+
+  def getMeetings(self) -> Tuple[str, ...]:
+    """
+    Gives each place where the hand work of the kept class file met what
+    ClassGenerator writes now, and the hand's was kept, as the last
+    'getWrittenText' or 'writeStandIn' found them: one sentence each,
+    starting with the name, or with '-' for the whole file.
+
+    Raises
+    ------
+
+    MissingVariable
+      Neither 'getWrittenText' nor 'writeStandIn' has run yet.
+    """
+    if self.__kept_meetings__ is None:
+      raise MissingVariable(self, '__kept_meetings__', tuple)
+    return self.__kept_meetings__
+
+  def getWrittenText(self) -> str:
+    """
+    Gives the whole text 'write' writes into the class file, without
+    writing it.
+
+    Where no folder is set by 'setKeptFolder', or its class file holds
+    no hand work, the text is that of 'getClassText'. Where a hand wrote
+    that file whole (its heading names no generator), it is that file
+    as it is. Otherwise it is the text of 'getClassText' with the hand
+    work of that file put back, as its heading says:
+
+    - Each name the heading keeps, as "save 'fromVersion', written by
+      hand on ... and kept by hand": every function of that name, or
+      the class variable or the class written inside of that name; for
+      'Code.__class_resolve__', the member of the class 'Code' written
+      inside. Each as the hand wrote it: where ClassGenerator writes
+      that name now, or else after the member it followed, or under the
+      banner it stood under. '__doc__' is the class docstring,
+      'Code.__doc__' that of 'Code'.
+    - Nothing at a name the heading says a hand took out, as "Taken
+      out by hand on ...: '__virtual_left_out__'."; see 'readTakenOut'.
+    - Each member at a name ClassGenerator writes nothing at, in the
+      class or in a class written inside it that both have: it can only
+      be the hand's, as a helper of a function kept, or a class variable
+      the hand's work reads, and nothing stands in its way.
+    - The class docstring, with whatever else the heading keeps: it
+      tells of the hand's work.
+    - Every name the file brings in at its top, as the file brings it
+      in: what the hand's work uses. A name brought in for good there
+      is bound to no 'WAIT'.
+    - Each block of statements below the class that is the hand's, a
+      line of it saying "by hand", as "#  ... completed here, by hand
+      on ...", which ClassGenerator never writes there: after the block
+      it followed, or, where ClassGenerator writes a statement doing the
+      same, as making the same specialization of a list, in the place
+      of that. A block stands between two empty lines and the next two.
+    - The heading of the file, which says all this.
+
+    What is kept stands line for line as the hand wrote it. Each place
+    where ClassGenerator writes something now that the hand's work
+    stands in the place of is a meeting; see 'getMeetings'.
+
+    Raises
+    ------
+
+    ValueError
+      The heading keeps a name the file does not hold, or another
+      generator wrote the file.
+    """
+    self.__kept_meetings__ = ()
+    found = self._readKept()
+    if found is not None and found[2] == 'hand':
+      self.__kept_meetings__ = (
+          '- written whole by hand, and kept as it is in the place of what '
+          'ClassGenerator writes',)
+      return found[1]
+    text = self.getClassText()
+    taken = () if found is None else self.readTakenOut(found[1])
+    if found is None or not (found[3] or taken):
+      return text
+    meetings = []  # type: List[str]
+    names = (*found[3], *(
+        '%s.-%s' % name.rpartition('.')[::2] if '.' in name else '-%s' % name
+        for name in taken))
+    text = self._keepByHand(text, found[1], names, found[0], meetings)
+    self.__kept_meetings__ = (*meetings,)
+    return text
+
+  @classmethod
+  def _keepByHand(
+      cls,
+      text: str,
+      kept: str,
+      names: Tuple[str, ...],
+      path: str,
+      meetings: List[str],
+  ) -> str:
+    """
+    Gives the text ClassGenerator writes now with the hand work of the
+    kept class file put back, as 'getWrittenText' tells, and notes each
+    meeting in 'meetings'.
+
+    Raises
+    ------
+
+    ValueError
+      The heading keeps a name the kept file does not hold.
+    """
+    className = re.search(r'^class (\w+)', text, re.M).group(1)
+    own = cls._splitFile(text, className, '<ClassGenerator>')
+    held = cls._splitFile(kept, className, path)
+    keptNames = [*names]
+    if '__doc__' not in keptNames and ast.get_docstring(held['node']):
+      keptNames.insert(0, '__doc__')
+    met = []  # type: List[Tuple[str, Optional[List[str]]]]
+    body = cls._keepMembers(
+        own, held, own['node'], held['node'], own['end'], held['end'],
+        keptNames, '', met)
+    for name, anew in met:
+      if anew is None:
+        meetings.append(
+            "'%s': ClassGenerator writes it otherwise now" % name)
+      elif not anew:
+        meetings.append(
+            "'%s': taken out by hand, and ClassGenerator writes it" % name)
+      else:
+        meetings.append(
+            "'%s': kept as the hand wrote it, where ClassGenerator writes "
+            "anew %s" % (name, ', '.join("'%s'" % one for one in anew[:4])))
+    lines = held['lines'][:held['future']]
+    lines.extend(cls._keepImports(own, held, meetings))
+    lines.extend(own['lines'][own['topEnd']:own['start']])
+    lines.extend(body)
+    lines.extend(cls._keepBelow(own, held, meetings))
+    return '\n'.join(lines)
+
+  @classmethod
+  def _splitFile(cls, text: str, className: str, path: str) -> Record:
+    """
+    Gives what a class file is made of, each line counted from 0:
+    'lines', its lines; 'path', where it is; 'future', the line 'from
+    __future__ import annotations'; 'topEnd', the line after the last
+    one before the class that is not empty; 'start', the class statement
+    of 'className'; 'node', what 'ast' made of the class; 'end', the
+    line after the last of its body; 'below', each statement below it,
+    as (node, first, end).
+    """
+    lines = text.split('\n')
+    body = ast.parse(text, path).body
+    found = [index for index, node in enumerate(body)
+             if isinstance(node, ast.ClassDef) and node.name == className]
+    if not found:
+      infoSpec = """'%s' has no class '%s' at its top."""
+      raise ValueError(' '.join((infoSpec % (path, className)).split()))
+    node = body[found[0]]
+    later = body[found[0] + 1:]
+    spans = cls._findSpans(lines, later, '', len(lines))
+    end = spans[0][0] if spans else len(lines)
+    while end > node.lineno and (
+        not lines[end - 1].strip() or lines[end - 1].startswith('#')):
+      end -= 1
+    start = min(
+        [node.lineno, *(one.lineno for one in node.decorator_list)]) - 1
+    future = lines.index('from __future__ import annotations')
+    topEnd = start
+    while topEnd > future and not lines[topEnd - 1].strip():
+      topEnd -= 1
+    below = [(one, first, last) for one, (first, last) in zip(later, spans)]
+    return dict(
+        lines=lines, path=path, future=future, topEnd=topEnd, start=start,
+        node=node, end=end, below=below)
+
+  @staticmethod
+  def _isMarker(line: str, indent: str) -> bool:
+    """Says whether a comment line at an indent heads what follows, as
+    a banner or the label '#  Public Variables', and goes with no
+    member."""
+    said = line[len(indent):]
+    return said.startswith('# #') or bool(re.match(
+        r'#  (\S.*  # #|(Class|Fallback|Private|Public|Virtual) '
+        r'Variables$)', said))
+
+  @classmethod
+  def _findSpans(
+      cls,
+      lines: List[str],
+      nodes: List[Any],
+      indent: str,
+      stop: int,
+  ) -> List[Tuple[int, int]]:
+    """
+    Gives where each of a run of statements at one indent stands in the
+    lines of a file, as (first, end), counted from 0, end not included:
+    from the comment lines right above it at its indent, save a banner
+    or a label, and its decorators, to its last line before the next.
+    The last ends at 'stop' at the latest.
+    """
+    starts = []  # type: List[int]
+    for node in nodes:
+      first = node.lineno
+      for one in getattr(node, 'decorator_list', ()):
+        first = min(first, one.lineno)
+      starts.append(first - 1)
+    spans = []  # type: List[Tuple[int, int]]
+    comment = '%s#' % indent
+    for index, start in enumerate(starts):
+      end = starts[index + 1] if index + 1 < len(starts) else stop
+      while end > start + 1 and (
+          not lines[end - 1].strip() or lines[end - 1].startswith(comment)):
+        end -= 1
+      first = start
+      while first > 0 and lines[first - 1].startswith(comment) and (
+          not cls._isMarker(lines[first - 1], indent)):
+        first -= 1
+      if spans:
+        first = max(first, spans[-1][1])
+      spans.append((first, end))
+    return spans
+
+  @staticmethod
+  def _nameOf(node: Any, index: int) -> Optional[str]:
+    """Gives the name a statement of a class body stands at: that of a
+    function, a class or a class variable, '__doc__' for the docstring;
+    None for any other."""
+    if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef,
+                         ast.ClassDef)):
+      return node.name
+    if isinstance(node, ast.Assign) and len(node.targets) == 1 and (
+        isinstance(node.targets[0], ast.Name)):
+      return node.targets[0].id
+    if isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
+      return node.target.id
+    said = getattr(node, 'value', None)
+    if not index and isinstance(node, ast.Expr) and isinstance(
+        getattr(said, 'value', getattr(said, 's', None)), str):
+      return '__doc__'
+    return None
+
+  @classmethod
+  def _findMembers(
+      cls,
+      lines: List[str],
+      node: Any,
+      end: int,
+      indent: str,
+  ) -> List[List[Any]]:
+    """
+    Gives a class, from its class statement to 'end', the line after its
+    body, as segments in order: each member, ['member', name, lines,
+    first], a statement of the body with the comment right above it, at
+    the name '_nameOf' gives; and what stands between members, the class
+    statement and the banners, ['between', None, lines, first]. 'indent'
+    is that of the class statement; first counts from 0.
+    """
+    inner = '%s  ' % indent
+    spans = cls._findSpans(lines, node.body, inner, end)
+    at = min([node.lineno, *(one.lineno for one in node.decorator_list)]) - 1
+    segments = []  # type: List[List[Any]]
+    for index, (one, (first, last)) in enumerate(zip(node.body, spans)):
+      if first > at:
+        segments.append(['between', None, lines[at:first], at])
+      segments.append(
+          ['member', cls._nameOf(one, index), lines[first:last], first])
+      at = last
+    if end > at:
+      segments.append(['between', None, lines[at:end], at])
+    return segments
+
+  @staticmethod
+  def _isStub(lines: List[str]) -> bool:
+    """Says whether the lines of a function are those ClassGenerator
+    writes at a name that has no cute function: it raises
+    'NotImplementedError', and does nothing else."""
+    text = '\n'.join(lines)
+    return 'raise NotImplementedError(' in text and bool(re.search(
+        r'def \w+\(\*__, \*\*_\) -> Never:', text))
+
+  @classmethod
+  def _keepMembers(
+      cls,
+      own: Record,
+      held: Record,
+      ownNode: Any,
+      keptNode: Any,
+      ownEnd: int,
+      keptEnd: int,
+      names: List[str],
+      where: str,
+      meetings: List[Tuple[str, Optional[List[str]]]],
+  ) -> List[str]:
+    """
+    Gives the lines of a class of the text ClassGenerator writes now,
+    from its class statement to 'ownEnd', with the members of 'names'
+    put back as the kept file has the class, to 'keptEnd', and each
+    member there at a name it writes nothing at. A name with a dot, as
+    'Code.__doc__', is that of a member of the class 'Code' written
+    inside; one with a '-' before its last part, as '-__doc__', that of
+    a member a hand took out. 'where' is how the class is named before
+    a name: '' for the class of the file, 'Code.' for one inside it.
+    Each meeting goes into 'meetings' with what ClassGenerator writes
+    anew: None for a member it writes otherwise now, as ('Code.tag',
+    None); nothing for one taken out that it writes, as ('x', []);
+    for a docstring, the names it writes anew in its class, as
+    ('__doc__', ['connect']), and only where there are any.
+    """
+    indent = ' ' * ownNode.col_offset
+    result = cls._findMembers(own['lines'], ownNode, ownEnd, indent)
+    kept = cls._findMembers(held['lines'], keptNode, keptEnd, indent)
+    inner = collections.OrderedDict()  # type: Dict[str, List[str]]
+    whole = []  # type: List[str]
+    taken = []  # type: List[str]
+    for name in names:
+      first, _, rest = name.partition('.')
+      if rest:
+        inner.setdefault(first, []).append(rest)
+      elif first.startswith('-'):
+        taken.append(first[1:])
+      elif first not in whole:
+        whole.append(first)
+    #  What a hand took out: nothing is written at its name.
+    for name in taken:
+      if any(one[1] == name for one in kept):
+        infoSpec = """The heading of '%s' says a hand took '%s%s' out, and
+        the file has it."""
+        info = infoSpec % (held['path'], where, name)
+        raise ValueError(' '.join(info.split()))
+      at = [index for index, one in enumerate(result) if one[1] == name]
+      for index in reversed(at):
+        del result[index]
+        if result[index - 1][0] == 'between' and not any(
+            line.strip() for line in result[index - 1][2]):
+          del result[index - 1]
+      if at:
+        meetings.append(('%s%s' % (where, name), []))
+    #  A member at a name ClassGenerator writes nothing at can only be the
+    #  hand's: it is kept too. A class written inside that both have may
+    #  hold such members.
+    written = {one[1] for one in result if one[0] == 'member'}
+    classes = {one.name for one in keptNode.body
+               if isinstance(one, ast.ClassDef)}
+    #  In the order of the kept file, so that each finds the one it
+    #  followed there in its place.
+    order = []  # type: List[str]
+    for kind, name, _, _ in kept:
+      if kind == 'member' and name is not None and name not in order and (
+          name in whole or name in inner or name not in written or (
+              name in classes)):
+        order.append(name)
+    for name in (*whole, *inner):
+      if name not in order:
+        infoSpec = """The heading of '%s' keeps '%s%s' by hand, and the
+        file has nothing of that name there."""
+        info = infoSpec % (held['path'], where, name)
+        raise ValueError(' '.join(info.split()))
+    #  What ClassGenerator writes anew in the class, a name more or a
+    #  function more at a name, which a docstring kept may not tell of.
+    counts = collections.Counter()  # type: Dict[str, int]
+    for side, segments in ((1, result), (-1, kept)):
+      for kind, name, _, _ in segments:
+        if kind == 'member' and name not in (None, '__doc__') and (
+            name not in whole and name not in inner):
+          counts[name] += side
+    anew = [name for name, count in counts.items() if count > 0]
+    for name in order:
+      if name not in whole and name in written and cls._keepInner(
+          own, held, result, kept, name, inner.get(name, []), where,
+          meetings):
+        continue
+      if name not in whole and name not in inner and name in written:
+        #  A class written inside that ClassGenerator writes otherwise:
+        #  its own.
+        continue
+      if not cls._keepMember(result, kept, name, where):
+        continue
+      #  A docstring meets what ClassGenerator writes where it writes
+      #  anew what the hand's does not tell of.
+      if name != '__doc__':
+        meetings.append(('%s%s' % (where, name), None))
+      elif anew:
+        meetings.append(('%s%s' % (where, name), anew))
+    return [line for segment in result for line in segment[2]]
+
+  @classmethod
+  def _keepInner(
+      cls,
+      own: Record,
+      held: Record,
+      result: List[List[Any]],
+      kept: List[List[Any]],
+      name: str,
+      names: List[str],
+      where: str,
+      meetings: List[Tuple[str, Optional[List[str]]]],
+  ) -> bool:
+    """Puts the members of 'names' of a class written inside, of the
+    name 'name', back in the one ClassGenerator writes now; see
+    '_keepMembers'. Says False, and does nothing, where ClassGenerator
+    writes no such class now, or the kept file has none: the kept one
+    then stands whole."""
+    ownAt = [at for at, one in enumerate(result) if one[1] == name]
+    keptAt = [at for at, one in enumerate(kept) if one[1] == name]
+    if len(ownAt) != 1 or len(keptAt) != 1:
+      return False
+    mine, theirs = result[ownAt[0]], kept[keptAt[0]]
+    ownNode = cls._findNode(own['node'], name, mine[3], mine[3] + len(
+        mine[2]))
+    keptNode = cls._findNode(held['node'], name, theirs[3], theirs[3] + len(
+        theirs[2]))
+    if ownNode is None or keptNode is None:
+      return False
+    ownStart = min(
+        [ownNode.lineno, *(one.lineno for one in ownNode.decorator_list)])
+    lines = cls._keepMembers(
+        own, held, ownNode, keptNode, mine[3] + len(mine[2]),
+        theirs[3] + len(theirs[2]), names, '%s%s.' % (where, name),
+        meetings)
+    mine[2] = [*mine[2][:ownStart - 1 - mine[3]], *lines]
+    return True
+
+  @staticmethod
+  def _findNode(node: Any, name: str, first: int, end: int) -> Any:
+    """Gives the class of a name written right inside a class whose
+    statement stands between two lines, counted from 0; None if
+    there is none."""
+    for one in ast.walk(node):
+      if isinstance(one, ast.ClassDef) and one.name == name and (
+          first < one.lineno <= end):
+        return one
+    return None
+
+  @classmethod
+  def _keepMember(
+      cls,
+      result: List[List[Any]],
+      kept: List[List[Any]],
+      name: str,
+      where: str,
+  ) -> bool:
+    """
+    Puts the kept member of a name, every statement at it, into 'result',
+    the segments of the class ClassGenerator writes now: in the place of
+    what it writes at that name, or after the member it followed in the
+    kept file, or as the first under the banner it stood under there.
+
+    Returns
+    -------
+
+    bool
+      Whether this is a meeting: ClassGenerator writes something at the
+      name that the kept member does not hold as it is, save the stub of
+      a name that has no cute function.
+    """
+    keptAt = [at for at, one in enumerate(kept)
+              if one[0] == 'member' and one[1] == name]
+    lines = list(kept[keptAt[0]][2])
+    for before, after in zip(keptAt, keptAt[1:]):
+      gap = [line for one in kept[before + 1:after] for line in one[2]]
+      if any(line.strip() for line in gap):
+        gap = ['']
+      lines.extend((*gap, *kept[after][2]))
+    ownAt = [at for at, one in enumerate(result)
+             if one[0] == 'member' and one[1] == name]
+    if ownAt:
+      written = [result[at][2] for at in ownAt]
+      keptText = '\n'.join(lines)
+      met = not all(cls._isStub(one) for one in written) and not all(
+          '\n'.join(one) in keptText for one in written)
+      for at in reversed(ownAt[1:]):
+        del result[at]
+        if result[at - 1][0] == 'between' and not any(
+            line.strip() for line in result[at - 1][2]):
+          del result[at - 1]
+      result[ownAt[0]][2] = lines
+      return met
+    #  ClassGenerator writes nothing at the name: after the member that
+    #  stood before it in the kept file, the nearest that stands here.
+    for at in range(keptAt[0] - 1, -1, -1):
+      before = kept[at][1]
+      if kept[at][0] != 'member' or before is None:
+        continue
+      placed = [index for index, one in enumerate(result)
+                if one[0] == 'member' and one[1] == before]
+      if placed:
+        result[placed[-1] + 1:placed[-1] + 1] = [
+            ['between', None, [''], None], ['member', name, lines, None]]
+        return False
+    #  Else as the first under the banner it stood under.
+    banners = [line for one in kept[:keptAt[0]] if one[0] == 'between'
+               for line in one[2] if re.match(r'\s*#  \S.*  # #', line)]
+    for one in result:
+      if one[0] == 'between' and banners and banners[-1] in one[2]:
+        at = one[2].index(banners[-1]) + 2
+        one[2][at:at] = ['', *lines]
+        return False
+    infoSpec = """There is no place in the class for '%s%s', which a hand
+    keeps."""
+    raise ValueError(' '.join((infoSpec % (where, name)).split()))
+
+  @staticmethod
+  def _bindingsOf(node: Any) -> List[str]:
+    """Gives the names a statement at the top of a file binds."""
+    if isinstance(node, ast.Import):
+      return [alias.asname or alias.name.split('.')[0]
+              for alias in node.names]
+    if isinstance(node, ast.ImportFrom):
+      return [alias.asname or alias.name for alias in node.names]
+    if isinstance(node, ast.Assign):
+      return [one.id for one in node.targets if isinstance(one, ast.Name)]
+    return []
+
+  @classmethod
+  def _readTop(cls, found: Record) -> Record:
+    """
+    Gives the statements at the top of a class file, between 'from
+    __future__ import annotations' and the class, by block: 'top', the
+    file's own, 'checking', those under 'if TYPE_CHECKING:', and 'else',
+    those under its 'else:'; each as (node, first, end, names bound),
+    counted from 0. Also the line of 'if TYPE_CHECKING:', 'checking',
+    and of 'else:', 'else', None where there is none.
+    """
+    lines = found['lines']
+    tree = ast.parse('\n'.join(lines[:found['topEnd']]))
+    body = [node for node in tree.body if node.lineno - 1 > found['future']]
+    top = dict(top=[], checking=[])  # type: Record
+    top['else'] = []
+    marks = dict(checkingAt=None, elseAt=None)  # type: Record
+    for node, (first, end) in zip(body, cls._findSpans(
+        lines, body, '', found['topEnd'])):
+      if isinstance(node, ast.If) and getattr(
+          node.test, 'id', None) == 'TYPE_CHECKING':
+        marks['checkingAt'] = node.lineno - 1
+        stop = end
+        if node.orelse:
+          stop = [at for at in range(node.body[-1].lineno, end)
+                  if lines[at] == 'else:'][0]
+          marks['elseAt'] = stop
+          for one, (head, tail) in zip(node.orelse, cls._findSpans(
+              lines, node.orelse, '  ', end)):
+            top['else'].append((one, head, tail, cls._bindingsOf(one)))
+        for one, (head, tail) in zip(node.body, cls._findSpans(
+            lines, node.body, '  ', stop)):
+          top['checking'].append((one, head, tail, cls._bindingsOf(one)))
+        continue
+      top['top'].append((node, first, end, cls._bindingsOf(node)))
+    top.update(marks)
+    return top
+
+  @classmethod
+  def _keepImports(
+      cls,
+      own: Record,
+      held: Record,
+      meetings: List[str],
+  ) -> List[str]:
+    """
+    Gives the lines of the top of the text ClassGenerator writes now,
+    from 'from __future__ import annotations' to the last before the
+    class, with every name the kept file brings in there that it does
+    not, brought in as the kept file brings it in: joined to the line
+    bringing in from the same place where it fits, or on a line of its
+    own after what stood before it in the kept file. A name the kept
+    file binds for good is not bound to a 'WAIT' too: a meeting.
+    """
+    lines, keptLines = own['lines'], held['lines']
+    mine, theirs = cls._readTop(own), cls._readTop(held)
+    names = dict(top=set(), checking=set())  # type: Dict[str, Set[str]]
+    names['else'] = set()
+    for block in names:
+      for one in mine[block]:
+        names[block].update(one[3])
+    running = names['top'] | names['else']
+    #  The lines put after a line of the text, by its number, and those
+    #  put in its place; None takes it out.
+    after = collections.defaultdict(list)  # type: Dict[int, List[str]]
+    instead = dict()  # type: Dict[int, Optional[str]]
+    for block in ('top', 'checking', 'else'):
+      at = None  # type: Optional[int]
+      for node, first, end, bound in theirs[block]:
+        text = keptLines[first:end]
+        if block == 'top':
+          missing = [name for name in bound if name not in names['top']]
+        elif block == 'else':
+          missing = [name for name in bound if name not in running]
+        else:
+          missing = [name for name in bound if name not in running and (
+              name not in names['checking'])]
+        if not bound and text not in [
+            lines[one[1]:one[2]] for one in mine[block]]:
+          missing = ['']
+        for name in missing if block == 'top' else ():
+          for one in mine['else']:
+            if name in one[3]:
+              instead.update(
+                  (line, None) for line in range(one[0].lineno - 1, one[2]))
+              meetings.append(
+                  "'%s' (brought in by hand at the top, where "
+                  "ClassGenerator has it wait)" % name)
+        if not missing:
+          found = [one[2] - 1 for one in mine[block]
+                   if set(bound) & set(one[3]) or text == lines[
+                       one[1]:one[2]]]
+          at = found[-1] if found else at
+          continue
+        #  A comment above it that the text has already stays once.
+        while len(text) > 1 and text[0].lstrip().startswith('#') and (
+            text[0] in lines[own['future']:own['topEnd']]):
+          text = text[1:]
+        place = at
+        if isinstance(node, ast.ImportFrom):
+          text, beside = cls._joinImport(
+              node, missing, mine[block], lines, instead)
+          if not text:
+            continue
+          place = beside if beside is not None else place
+        if place is None:
+          place = cls._findBlockStart(mine, block, lines, after)
+        after[place].extend(text)
+    result = []  # type: List[str]
+    for number in range(own['future'], own['topEnd']):
+      if instead.get(number, lines[number]) is not None:
+        result.append(instead.get(number, lines[number]))
+      result.extend(after.get(number, ()))
+    #  An 'else:' all of whose 'WAIT' went has nothing to do.
+    if 'else:' in result:
+      at = result.index('else:')
+      under = at + 1
+      while under < len(result) and (
+          result[under].startswith('  ') or not result[under].strip()):
+        under += 1
+      while under > at + 1 and not result[under - 1].strip():
+        under -= 1
+      if not any(not line.strip().startswith('#')
+                 for line in result[at + 1:under] if line.strip()):
+        del result[at:under]
+    return result
+
+  @staticmethod
+  def _joinImport(
+      node: Any,
+      missing: List[str],
+      statements: List[Tuple[Any, int, int, List[str]]],
+      lines: List[str],
+      instead: Dict[int, Optional[str]],
+  ) -> Tuple[List[str], Optional[int]]:
+    """
+    Gives the lines bringing in the names of 'missing' as the kept
+    statement 'node' does, and the line of the text ClassGenerator
+    writes they go after: the last bringing in from the same place, or
+    None. No lines where they are joined to that line, which 'instead'
+    then holds, as long as it fits in 77 letters; names that stood in
+    order there are put in order.
+    """
+    aliases = [alias for alias in node.names
+               if (alias.asname or alias.name) in missing]
+    shown = [alias.name if alias.asname is None else '%s as %s' % (
+        alias.name, alias.asname) for alias in aliases]
+    module = '%s%s' % ('.' * node.level, node.module or '')
+    indent = ' ' * node.col_offset
+    same = [one for one in statements
+            if isinstance(one[0], ast.ImportFrom) and one[2] - one[1] == 1
+            and (one[0].module, one[0].level) == (node.module, node.level)]
+    number = None  # type: Optional[int]
+    if same:
+      number = same[-1][2] - 1
+      line = instead.get(number) or lines[number]
+      if '(' not in line and '#' not in line:
+        have = [one.strip() for one in line.split(' import ', 1)[1].split(
+            ',')]
+        joined = [*have, *shown]
+        if have == sorted(have):
+          joined = sorted(joined)
+        line = '%sfrom %s import %s' % (indent, module, ', '.join(joined))
+        if len(line) <= 77:
+          instead[number] = line
+          return [], number
+    line = '%sfrom %s import %s' % (indent, module, ', '.join(shown))
+    if len(line) <= 77:
+      return [line], number
+    wrapped = ['%sfrom %s import (' % (indent, module)]
+    wrapped.extend('%s    %s,' % (indent, one) for one in shown)
+    wrapped.append('%s)' % indent)
+    return wrapped, number
+
+  @staticmethod
+  def _findBlockStart(
+      mine: Record,
+      block: str,
+      lines: List[str],
+      after: Dict[int, List[str]],
+  ) -> int:
+    """
+    Gives the line after which the first statement of a block goes in
+    the text ClassGenerator writes now: before the first statement of
+    the file's own, under 'if TYPE_CHECKING:' or 'else:' for those
+    there. A block the text lacks is begun, after the one before it.
+    """
+    if block == 'top':
+      return mine['top'][0][1] - 1
+    if block == 'checking' and mine['checkingAt'] is not None:
+      return mine['checkingAt']
+    if block == 'else' and mine['elseAt'] is not None:
+      return mine['elseAt']
+    if block == 'checking':
+      at = mine['top'][-1][2] - 1
+      after[at].extend(
+          ('', 'if TYPE_CHECKING:  # pragma: no cover, no mutate'))
+      mine['checkingAt'] = at
+      return at
+    if mine['checkingAt'] is None:
+      at = mine['top'][-1][2] - 1
+      after[at].extend(
+          ('', 'if TYPE_CHECKING:  # pragma: no cover, no mutate',
+           '  pass'))
+    else:
+      at = max([mine['checkingAt'], *(one[2] - 1 for one in mine[
+          'checking'])])
+    after[at].append('else:')
+    mine['elseAt'] = at
+    return at
+
+  @classmethod
+  def _keepBelow(
+      cls,
+      own: Record,
+      held: Record,
+      meetings: List[str],
+  ) -> List[str]:
+    """
+    Gives the lines below the class of the text ClassGenerator writes
+    now, with each block of statements of the kept file there that is
+    the hand's put back: in the place of the statements ClassGenerator
+    writes doing the same, as making the same specialization of a list,
+    or after the block it followed in the kept file, two empty lines
+    above. A block is what stands between two empty lines and the next
+    two, as ClassGenerator writes each statement; it is the hand's where
+    a line of it says "by hand", which ClassGenerator never writes there.
+    See '_doesOf'.
+    """
+    mine, theirs = cls._findBlocks(own), cls._findBlocks(held)
+    changed = False
+    at = -1
+    for does, text in theirs:
+      same = [index for index, one in enumerate(mine)
+              if set(one[0]) & set(does)]
+      said = ' '.join(line.strip().lstrip('#') for line in text)
+      if 'by hand' not in ' '.join(said.lower().split()):
+        #  ClassGenerator's own, as it wrote it then: what it writes now
+        #  stands.
+        at = same[0] if same else at
+        continue
+      changed = True
+      if not same:
+        mine.insert(at + 1, [does, text])
+        at += 1
+        continue
+      if [line for index in same for line in mine[index][1]] != text:
+        shown = [line for line in text if not line.startswith('#')]
+        meetings.append(
+            "below the class, '%s': ClassGenerator writes it otherwise "
+            "now" % shown[0].strip()[:50])
+      mine[same[0]] = [does, text]
+      for index in reversed(same[1:]):
+        del mine[index]
+      at = same[0]
+    if not changed:
+      return own['lines'][own['end']:]
+    result = []  # type: List[str]
+    for _, text in mine:
+      result.extend(('', '', *text))
+    return [*result, '']
+
+  @classmethod
+  def _findBlocks(cls, found: Record) -> List[List[Any]]:
+    """Gives the statements below the class of a file as blocks, each
+    what stands between two empty lines and the next two: [what each
+    statement does, as '_doesOf' says, and the lines]."""
+    lines = found['lines']
+    blocks = []  # type: List[List[Any]]
+    last = found['end']
+    for node, first, end in found['below']:
+      gap = sum(1 for line in lines[last:first] if not line.strip())
+      if blocks and gap < 2:
+        blocks[-1][0].append(cls._doesOf(node))
+        blocks[-1][1].extend(lines[last:end])
+      else:
+        blocks.append([[cls._doesOf(node)], lines[first:end]])
+      last = end
+    return blocks
+
+  @staticmethod
+  def _doesOf(node: Any) -> str:
+    """Gives what a statement below a class does, by which two are the
+    same: a call by what it calls and the arguments it gives by place,
+    as the classes of a specialization, an import by what it binds, any
+    other by its text as 'ast' reads it."""
+    value = getattr(node, 'value', None)
+    if isinstance(node, (ast.Expr, ast.Assign)) and isinstance(
+        value, ast.Call):
+      return 'call %s %s' % (ast.dump(value.func), ' '.join(
+          ast.dump(one) for one in value.args))
+    if isinstance(node, (ast.Import, ast.ImportFrom)):
+      return 'import %s' % ' '.join(
+          alias.asname or alias.name for alias in node.names)
+    return ast.dump(node)

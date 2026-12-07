@@ -29,6 +29,7 @@
     ],
     "ritual_ZN10QHstsCache15updateKnownHostERK7QStringRK9QDateTimeb": [
       "nothing", "address", "text", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QHstsCache": ["address"]
   }
 }

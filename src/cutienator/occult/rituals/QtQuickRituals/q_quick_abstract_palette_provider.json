@@ -18,6 +18,7 @@
     "ritual_own_ZNK29QQuickAbstractPaletteProvider13parentPaletteERK8QPalette": [
       "address", "address", "address"
     ],
-    "ritual_ZN29QQuickAbstractPaletteProviderC1Ev": ["address"]
+    "ritual_ZN29QQuickAbstractPaletteProviderC1Ev": ["address"],
+    "ritual_meta_type_QQuickAbstractPaletteProvider": ["address"]
   }
 }

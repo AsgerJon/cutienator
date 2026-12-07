@@ -661,3 +661,28 @@ void ritual_ZN9QFileInfo7setFileINSt10filesystem7__cxx114pathELi0EEEvRKT_(
   self->setFile<std::filesystem::path>(*file);
 }
 #endif  // QT_CONFIG(cxx17_filesystem)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QFileInfo, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QFileInfo() {
+  return new QMetaType(QMetaType::fromType<QFileInfo>());
+}
+
+//  the QMetaType of QList<QFileInfo>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QFileInfo() {
+  return new QMetaType(QMetaType::fromType<QList<QFileInfo>>());
+}
+
+//  the QMetaSequence of QList<QFileInfo>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QFileInfo() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QFileInfo>>());
+}

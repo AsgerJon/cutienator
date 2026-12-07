@@ -55,6 +55,7 @@
     ],
     "ritual_set_26QRemoteObjectInternalTypes9ClassData8baseMeta": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QRemoteObjectInternalTypes_ClassData": ["address"]
   }
 }

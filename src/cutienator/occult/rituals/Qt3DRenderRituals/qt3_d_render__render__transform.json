@@ -66,6 +66,7 @@
     ],
     "ritual_ZN10Qt3DRender6Render9Transform12updateMatrixEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_Render_Transform": ["address"]
   }
 }

@@ -26,6 +26,7 @@
     ],
     "ritual_set_10Qt3DRender17QLineWidthPrivate8m_smooth": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_QLineWidthPrivate": ["address"]
   }
 }

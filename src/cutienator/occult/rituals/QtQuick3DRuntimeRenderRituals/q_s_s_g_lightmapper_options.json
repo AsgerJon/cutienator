@@ -67,6 +67,7 @@
     ],
     "ritual_set_22QSSGLightmapperOptions13texelsPerUnit": [
       "nothing", "address", "float"
-    ]
+    ],
+    "ritual_meta_type_QSSGLightmapperOptions": ["address"]
   }
 }

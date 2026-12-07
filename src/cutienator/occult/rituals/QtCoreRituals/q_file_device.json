@@ -75,6 +75,9 @@
     ],
     "ritual_ZN11QFileDevice3mapExx6QFlagsINS_13MemoryMapFlagEE": [
       "address", "address", "long long", "long long", "int"
+    ],
+    "ritual_own_ZN11QFileDevice9writeDataEPKcx": [
+      "long long", "address", "chars", "long long"
     ]
   }
 }

@@ -59,6 +59,7 @@
     ],
     "ritual_set_22QDBusConnectionPrivate10SignalHook9matchRule": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QDBusConnectionPrivate_SignalHook": ["address"]
   }
 }

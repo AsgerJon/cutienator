@@ -50,6 +50,7 @@
     ],
     "ritual_drop_QQmlPropertyCacheVector__QQmlPropertyCache_Ptr": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlPropertyCacheVector": ["address"]
   }
 }

@@ -25,6 +25,7 @@
     "ritual_get_12QNullTexture10generation": ["unsigned int", "address"],
     "ritual_set_12QNullTexture10generation": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QNullTexture": ["address"]
   }
 }

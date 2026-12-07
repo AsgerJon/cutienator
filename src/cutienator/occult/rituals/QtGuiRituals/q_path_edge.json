@@ -32,6 +32,7 @@
     "ritual_get_9QPathEdge5angle": ["double", "address"],
     "ritual_set_9QPathEdge5angle": ["nothing", "address", "double"],
     "ritual_get_9QPathEdge8invAngle": ["double", "address"],
-    "ritual_set_9QPathEdge8invAngle": ["nothing", "address", "double"]
+    "ritual_set_9QPathEdge8invAngle": ["nothing", "address", "double"],
+    "ritual_meta_type_QPathEdge": ["address"]
   }
 }

@@ -35,6 +35,7 @@
     ],
     "ritual_drop_QGeoTileRequestManager__qsp_QGeoTileTexture": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QGeoTileRequestManager": ["address"]
   }
 }

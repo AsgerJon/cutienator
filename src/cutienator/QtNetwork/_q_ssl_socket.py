@@ -1171,14 +1171,6 @@ class QSslSocket(QTcpSocket):
         fileName, algorithm.value, format.value, self._valueOf(passPhrase),
     )
 
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
   @staticmethod
   def _createSslEnumLists() -> None:
     """
@@ -1204,6 +1196,14 @@ class QSslSocket(QTcpSocket):
           at='ritual_cute_%s_list_at' % stem,
           drop='ritual_cute_%s_list_drop' % stem,
       )
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1909,9 +1909,10 @@ class QSslSocket(QTcpSocket):
       are.
     """
     #  qint64 QSslSocket::writeData(const char *data, qint64 len)
-    return self.uglySide.call(
-        'ritual_ZN10QSslSocket9writeDataEPKcx', data, len(data),
-    )
+    ritual = 'ritual_ZN10QSslSocket9writeDataEPKcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN10QSslSocket9writeDataEPKcx'
+    return self.uglySide.call(ritual, data, len(data))
 
   def d_func(self) -> Optional[QSslSocketPrivate]:
     """

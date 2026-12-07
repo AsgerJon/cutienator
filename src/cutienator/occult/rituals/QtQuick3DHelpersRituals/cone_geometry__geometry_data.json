@@ -30,6 +30,7 @@
     "ritual_set_12ConeGeometry12GeometryData9boundsMax": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN12ConeGeometry12GeometryDataD1Ev": ["nothing", "address"]
+    "ritual_ZN12ConeGeometry12GeometryDataD1Ev": ["nothing", "address"],
+    "ritual_meta_type_ConeGeometry_GeometryData": ["address"]
   }
 }

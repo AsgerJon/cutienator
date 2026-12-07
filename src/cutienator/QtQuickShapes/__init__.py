@@ -116,6 +116,26 @@ else:
       'QQuickShapeRadialGradientMaterial': '_q_quick_shape_radial_gradient_material',
       'QQuickShapeTextureFillMaterial': '_q_quick_shape_texture_fill_material',
   }
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_q_quick_shape_curve_renderer',
+       'QQuickShapeCurveRenderer.PathData'):
+          'QQuickShapeCurveRenderer.PathData',
+      ('_q_quick_shape_generic_renderer',
+       'QQuickShapeGenericRenderer.Color4ub'):
+          'QQuickShapeGenericRenderer.Color4ub',
+      ('_q_quick_shape_generic_renderer',
+       'QQuickShapeGenericRenderer.ShapePathData'):
+          'QQuickShapeGenericRenderer.ShapePathData',
+      ('_q_quick_shape_software_render_node',
+       'QQuickShapeSoftwareRenderNode.ShapePathRenderData'):
+          'QQuickShapeSoftwareRenderNode.ShapePathRenderData',
+      ('_q_quick_shape_software_renderer',
+       'QQuickShapeSoftwareRenderer.ShapePathGuiData'):
+          'QQuickShapeSoftwareRenderer.ShapePathGuiData',
+  }
 
 
   def __getattr__(name: str) -> Any:

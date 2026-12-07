@@ -131,3 +131,34 @@ void ritual_list_drop_QV4__Profiling__MemoryAllocationProperties(
 }
 
 #endif  // !(!QT_CONFIG(qml_debug))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if !(!QT_CONFIG(qml_debug))
+
+//  the QMetaType of QV4::Profiling::MemoryAllocationProperties, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QV4_Profiling_MemoryAllocationProperties() {
+  return new QMetaType(QMetaType::fromType<QV4::Profiling::MemoryAllocationProperties>());
+}
+
+//  the QMetaType of QList<QV4::Profiling::MemoryAllocationProperties>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QV4__Profiling__MemoryAllocationProperties() {
+  return new QMetaType(QMetaType::fromType<QList<QV4::Profiling::MemoryAllocationProperties>>());
+}
+
+//  the QMetaSequence of QList<QV4::Profiling::MemoryAllocationProperties>,
+//      as QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QV4__Profiling__MemoryAllocationProperties() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QV4::Profiling::MemoryAllocationProperties>>());
+}
+
+#endif  // !(!QT_CONFIG(qml_debug))

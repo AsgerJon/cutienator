@@ -17,6 +17,7 @@
     "ritual_take_QQuickAttachedPropertyPropagatorTarget": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_ZN38QQuickAttachedPropertyPropagatorTargetC1Ev": ["address"]
+    "ritual_ZN38QQuickAttachedPropertyPropagatorTargetC1Ev": ["address"],
+    "ritual_meta_type_QQuickAttachedPropertyPropagatorTarget": ["address"]
   }
 }

@@ -17,6 +17,7 @@
     "ritual_get_18QIntrusiveListNode5_prev": ["address", "address"],
     "ritual_set_18QIntrusiveListNode5_prev": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QIntrusiveListNode": ["address"]
   }
 }

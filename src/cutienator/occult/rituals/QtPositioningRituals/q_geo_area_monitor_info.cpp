@@ -288,3 +288,29 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QGeoAreaMonitorInfo(QList<QGeoAreaMonitorInfo> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QGeoAreaMonitorInfo, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QGeoAreaMonitorInfo() {
+  return new QMetaType(QMetaType::fromType<QGeoAreaMonitorInfo>());
+}
+
+//  the QMetaType of QList<QGeoAreaMonitorInfo>, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QGeoAreaMonitorInfo() {
+  return new QMetaType(QMetaType::fromType<QList<QGeoAreaMonitorInfo>>());
+}
+
+//  the QMetaSequence of QList<QGeoAreaMonitorInfo>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QGeoAreaMonitorInfo() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QGeoAreaMonitorInfo>>());
+}

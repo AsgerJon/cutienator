@@ -32,6 +32,7 @@
     "ritual_get_20QStyleOptionGroupBox12midLineWidth": ["int", "address"],
     "ritual_set_20QStyleOptionGroupBox12midLineWidth": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QStyleOptionGroupBox": ["address"]
   }
 }

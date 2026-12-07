@@ -101,6 +101,7 @@
     ],
     "ritual_set_23QColrPaintGraphRenderer15m_oldTransforms": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QColrPaintGraphRenderer": ["address"]
   }
 }

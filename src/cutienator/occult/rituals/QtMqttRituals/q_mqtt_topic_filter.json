@@ -28,6 +28,7 @@
     ],
     "ritual_ZeqRK16QMqttTopicFilterS1_": ["bool", "address", "address"],
     "ritual_ZneRK16QMqttTopicFilterS1_": ["bool", "address", "address"],
-    "ritual_ZltRK16QMqttTopicFilterS1_": ["bool", "address", "address"]
+    "ritual_ZltRK16QMqttTopicFilterS1_": ["bool", "address", "address"],
+    "ritual_meta_type_QMqttTopicFilter": ["address"]
   }
 }

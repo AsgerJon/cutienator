@@ -14,13 +14,13 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 from worktoy.desc import Field
 
-from ..cute import CuteMixin, MetaCute, WAIT, CuteNum
+from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
-  from . import Qt, QObject
+  from . import QObject, Qt
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;

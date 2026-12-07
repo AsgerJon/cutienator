@@ -79,6 +79,7 @@
     "ritual_get_9QCContext17cachedStrokePaths": ["address", "address"],
     "ritual_set_9QCContext17cachedStrokePaths": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QCContext": ["address"]
   }
 }

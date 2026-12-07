@@ -392,3 +392,19 @@ void ritual_set_23QSystemSemaphoreSystemV16createdSemaphore(
 #endif  // QT_CONFIG(sysv_sem)
 
 #endif  // QT_CONFIG(systemsemaphore)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(systemsemaphore)
+
+//  the QMetaType of QSystemSemaphoreSystemV, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSystemSemaphoreSystemV() {
+  return new QMetaType(QMetaType::fromType<QSystemSemaphoreSystemV>());
+}
+
+#endif  // QT_CONFIG(systemsemaphore)

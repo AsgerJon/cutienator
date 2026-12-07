@@ -66,6 +66,80 @@ else:
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QVirtualKeyboardFeatures', 'QtVirtualKeyboard',)
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_qt_virtual_keyboard__abstract_input_panel',
+       'AbstractInputPanel'):
+          'QtVirtualKeyboard.AbstractInputPanel',
+      ('_qt_virtual_keyboard__app_input_panel',
+       'AppInputPanel'):
+          'QtVirtualKeyboard.AppInputPanel',
+      ('_qt_virtual_keyboard__app_input_panel_private',
+       'AppInputPanelPrivate'):
+          'QtVirtualKeyboard.AppInputPanelPrivate',
+      ('_qt_virtual_keyboard__desktop_input_panel',
+       'DesktopInputPanel'):
+          'QtVirtualKeyboard.DesktopInputPanel',
+      ('_qt_virtual_keyboard__desktop_input_selection_control',
+       'DesktopInputSelectionControl'):
+          'QtVirtualKeyboard.DesktopInputSelectionControl',
+      ('_qt_virtual_keyboard__enter_key_action',
+       'EnterKeyAction'):
+          'QtVirtualKeyboard.EnterKeyAction',
+      ('_qt_virtual_keyboard__enter_key_action_attached_type',
+       'EnterKeyActionAttachedType'):
+          'QtVirtualKeyboard.EnterKeyActionAttachedType',
+      ('_qt_virtual_keyboard__fallback_input_method',
+       'FallbackInputMethod'):
+          'QtVirtualKeyboard.FallbackInputMethod',
+      ('_qt_virtual_keyboard__gesture_recognizer',
+       'GestureRecognizer'):
+          'QtVirtualKeyboard.GestureRecognizer',
+      ('_qt_virtual_keyboard__handwriting_gesture_recognizer',
+       'HandwritingGestureRecognizer'):
+          'QtVirtualKeyboard.HandwritingGestureRecognizer',
+      ('_qt_virtual_keyboard__input_method',
+       'InputMethod'):
+          'QtVirtualKeyboard.InputMethod',
+      ('_qt_virtual_keyboard__input_method_private',
+       'InputMethodPrivate'):
+          'QtVirtualKeyboard.InputMethodPrivate',
+      ('_qt_virtual_keyboard__input_selection_handle',
+       'InputSelectionHandle'):
+          'QtVirtualKeyboard.InputSelectionHandle',
+      ('_qt_virtual_keyboard__input_view',
+       'InputView'):
+          'QtVirtualKeyboard.InputView',
+      ('_qt_virtual_keyboard__plain_input_method',
+       'PlainInputMethod'):
+          'QtVirtualKeyboard.PlainInputMethod',
+      ('_qt_virtual_keyboard__platform_input_context',
+       'PlatformInputContext'):
+          'QtVirtualKeyboard.PlatformInputContext',
+      ('_qt_virtual_keyboard__recursive_method_guard',
+       'RecursiveMethodGuard'):
+          'QtVirtualKeyboard.RecursiveMethodGuard',
+      ('_qt_virtual_keyboard__settings',
+       'Settings'):
+          'QtVirtualKeyboard.Settings',
+      ('_qt_virtual_keyboard__shadow_input_context',
+       'ShadowInputContext'):
+          'QtVirtualKeyboard.ShadowInputContext',
+      ('_qt_virtual_keyboard__shift_handler',
+       'ShiftHandler'):
+          'QtVirtualKeyboard.ShiftHandler',
+      ('_qt_virtual_keyboard__unipen_trace',
+       'UnipenTrace'):
+          'QtVirtualKeyboard.UnipenTrace',
+      ('_qt_virtual_keyboard__virtual_keyboard',
+       'VirtualKeyboard'):
+          'QtVirtualKeyboard.VirtualKeyboard',
+      ('_qt_virtual_keyboard__virtual_keyboard_attached_type',
+       'VirtualKeyboardAttachedType'):
+          'QtVirtualKeyboard.VirtualKeyboardAttachedType',
+  }
 
 
   def __getattr__(name: str) -> Any:

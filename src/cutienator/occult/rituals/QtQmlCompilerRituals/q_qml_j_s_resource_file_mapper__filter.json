@@ -23,6 +23,7 @@
     "ritual_get_24QQmlJSResourceFileMapper6Filter5flags": ["int", "address"],
     "ritual_set_24QQmlJSResourceFileMapper6Filter5flags": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QQmlJSResourceFileMapper_Filter": ["address"]
   }
 }

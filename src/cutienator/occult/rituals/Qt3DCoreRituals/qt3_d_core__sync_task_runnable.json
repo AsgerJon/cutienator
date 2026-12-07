@@ -71,6 +71,7 @@
     "ritual_get_8Qt3DCore16SyncTaskRunnable4m_id": ["int", "address"],
     "ritual_set_8Qt3DCore16SyncTaskRunnable4m_id": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_Qt3DCore_SyncTaskRunnable": ["address"]
   }
 }

@@ -15,7 +15,43 @@
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtQmlModels/private/qqmlinstantiator_p_p.h>
 #include <QtQmlModels/private/qqmlchangeset_p.h>
+#include <cstring>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  A QQmlInstantiatorPrivate that Python can take functions over in. Every QQmlInstantiatorPrivate
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQQmlInstantiatorPrivateCall0)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+class CuteQQmlInstantiatorPrivate : public QQmlInstantiatorPrivate {
+public:
+  using QQmlInstantiatorPrivate::QQmlInstantiatorPrivate;
+  void *taken[1] = {};
+
+  bool take(const char *key, void *call) {
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[0] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+    return false;
+  }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQQmlInstantiatorPrivateCall0 cuteCall = reinterpret_cast<CuteQQmlInstantiatorPrivateCall0>(taken[0]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+};
 
 //  QQmlInstantiator *QQmlInstantiatorPrivate::q_func()
 extern "C" Q_DECL_EXPORT
@@ -34,7 +70,7 @@ const QQmlInstantiator *ritual_ZNK23QQmlInstantiatorPrivate6q_funcEv(
 //  QQmlInstantiatorPrivate::QQmlInstantiatorPrivate()
 extern "C" Q_DECL_EXPORT
 QQmlInstantiatorPrivate *ritual_ZN23QQmlInstantiatorPrivateC1Ev() {
-  return new QQmlInstantiatorPrivate();
+  return new CuteQQmlInstantiatorPrivate();
 }
 
 //  void QQmlInstantiatorPrivate::clear()
@@ -257,6 +293,34 @@ void ritual_set_23QQmlInstantiatorPrivate5model(
     QQmlInstantiatorPrivate *self,
     QQmlInstanceModel *value) {
   self->model = QPointer<QQmlInstanceModel>(value);
+}
+
+#endif  // QT_CONFIG(qml_object_model)
+#endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(qml_delegate_model)
+#if QT_CONFIG(qml_object_model)
+
+//  a Python function taken by a CuteQQmlInstantiatorPrivate, for the
+//      function named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QQmlInstantiatorPrivate(
+    QQmlInstantiatorPrivate *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQQmlInstantiatorPrivate *>(self)->take(key, call);
+}
+
+//  the QMetaType of QQmlInstantiatorPrivate, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlInstantiatorPrivate() {
+  return new QMetaType(QMetaType::fromType<QQmlInstantiatorPrivate>());
 }
 
 #endif  // QT_CONFIG(qml_object_model)

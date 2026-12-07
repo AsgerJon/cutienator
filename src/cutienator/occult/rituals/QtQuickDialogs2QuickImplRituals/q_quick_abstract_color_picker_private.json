@@ -83,6 +83,7 @@
     ],
     "ritual_set_32QQuickAbstractColorPickerPrivate5m_hsl": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QQuickAbstractColorPickerPrivate": ["address"]
   }
 }

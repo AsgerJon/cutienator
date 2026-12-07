@@ -113,6 +113,7 @@
     "ritual_get_17QRhiWidgetPrivate14pendingDeletes": ["address", "address"],
     "ritual_set_17QRhiWidgetPrivate14pendingDeletes": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QRhiWidgetPrivate": ["address"]
   }
 }

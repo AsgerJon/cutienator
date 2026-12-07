@@ -45,6 +45,7 @@
     ],
     "ritual_set_21QQuickTreeViewPrivate15m_assignedModel": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickTreeViewPrivate": ["address"]
   }
 }

@@ -15,6 +15,7 @@
     ],
     "ritual_set_24QScopedScopeLevelCounter10threadData": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QScopedScopeLevelCounter": ["address"]
   }
 }

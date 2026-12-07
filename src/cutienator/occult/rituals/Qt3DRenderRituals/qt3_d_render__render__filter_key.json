@@ -41,6 +41,7 @@
     "ritual_get_10Qt3DRender6Render9FilterKey6m_name": ["text", "address"],
     "ritual_set_10Qt3DRender6Render9FilterKey6m_name": [
       "nothing", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_Render_FilterKey": ["address"]
   }
 }

@@ -32,6 +32,7 @@
     ],
     "ritual_set_22QStyleOptionDockWidget16verticalTitleBar": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QStyleOptionDockWidget": ["address"]
   }
 }

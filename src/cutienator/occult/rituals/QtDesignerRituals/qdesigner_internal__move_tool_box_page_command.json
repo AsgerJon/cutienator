@@ -40,6 +40,7 @@
     ],
     "ritual_set_18qdesigner_internal22MoveToolBoxPageCommand10m_oldIndex": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_qdesigner_internal_MoveToolBoxPageCommand": ["address"]
   }
 }

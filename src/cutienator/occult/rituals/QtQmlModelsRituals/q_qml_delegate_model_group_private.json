@@ -54,6 +54,10 @@
     ],
     "ritual_set_29QQmlDelegateModelGroupPrivate5model": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QQmlDelegateModelGroupPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QQmlDelegateModelGroupPrivate": ["address"]
   }
 }

@@ -30,6 +30,9 @@
     "ritual_list_at_QHelpDBReader__FileItem": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QHelpDBReader__FileItem": ["nothing", "address"]
+    "ritual_list_drop_QHelpDBReader__FileItem": ["nothing", "address"],
+    "ritual_meta_type_QHelpDBReader_FileItem": ["address"],
+    "ritual_list_meta_type_QHelpDBReader__FileItem": ["address"],
+    "ritual_list_meta_sequence_QHelpDBReader__FileItem": ["address"]
   }
 }

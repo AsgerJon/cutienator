@@ -41,6 +41,7 @@
     "ritual_get_12DepthMapPass15m_multisampling": ["bool", "address"],
     "ritual_set_12DepthMapPass15m_multisampling": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_DepthMapPass": ["address"]
   }
 }

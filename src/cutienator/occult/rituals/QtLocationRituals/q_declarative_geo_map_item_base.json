@@ -192,6 +192,8 @@
     "ritual_get_26QDeclarativeGeoMapItemBase4map_": ["address", "address"],
     "ritual_set_26QDeclarativeGeoMapItemBase4map_": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_list_meta_type_QDeclarativeGeoMapItemBase_ptr": ["address"],
+    "ritual_list_meta_sequence_QDeclarativeGeoMapItemBase_ptr": ["address"]
   }
 }

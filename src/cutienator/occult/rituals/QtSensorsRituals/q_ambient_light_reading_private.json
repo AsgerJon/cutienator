@@ -13,6 +13,7 @@
     ],
     "ritual_set_27QAmbientLightReadingPrivate10lightLevel": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QAmbientLightReadingPrivate": ["address"]
   }
 }

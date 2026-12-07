@@ -64,6 +64,7 @@
     ],
     "ritual_ZN13Qt3DAnimation9Animation13ClipBlendNodeC1ENS1_9BlendTypeE": [
       "address", "int"
-    ]
+    ],
+    "ritual_meta_type_Qt3DAnimation_Animation_ClipBlendNode": ["address"]
   }
 }

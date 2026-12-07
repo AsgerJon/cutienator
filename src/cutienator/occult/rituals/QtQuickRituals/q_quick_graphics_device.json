@@ -30,6 +30,7 @@
     ],
     "ritual_ZN20QQuickGraphicsDevice6detachEv": ["nothing", "address"],
     "ritual_get_20QQuickGraphicsDevice1d": ["address", "address"],
-    "ritual_set_20QQuickGraphicsDevice1d": ["nothing", "address", "address"]
+    "ritual_set_20QQuickGraphicsDevice1d": ["nothing", "address", "address"],
+    "ritual_meta_type_QQuickGraphicsDevice": ["address"]
   }
 }

@@ -102,6 +102,7 @@
     "ritual_get_14QSSGRenderNode15debugObjectName": ["text", "address"],
     "ritual_set_14QSSGRenderNode15debugObjectName": [
       "nothing", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_QSSGRenderNode": ["address"]
   }
 }

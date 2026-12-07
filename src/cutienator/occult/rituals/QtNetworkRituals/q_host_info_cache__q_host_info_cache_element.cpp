@@ -68,3 +68,20 @@ void ritual_ZN14QHostInfoCache21QHostInfoCacheElementD1Ev(
 }
 
 #endif  // defined(QT_BUILD_INTERNAL) || QT_CONFIG(hostinfocache)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if defined(QT_BUILD_INTERNAL) || QT_CONFIG(hostinfocache)
+
+//  the QMetaType of QHostInfoCache::QHostInfoCacheElement, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QHostInfoCache_QHostInfoCacheElement() {
+  return new QMetaType(QMetaType::fromType<QHostInfoCache::QHostInfoCacheElement>());
+}
+
+#endif  // defined(QT_BUILD_INTERNAL) || QT_CONFIG(hostinfocache)

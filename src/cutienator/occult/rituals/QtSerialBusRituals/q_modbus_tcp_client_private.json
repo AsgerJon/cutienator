@@ -53,6 +53,7 @@
     ],
     "ritual_set_23QModbusTcpClientPrivate15m_transactionId": [
       "nothing", "address", "unsigned short"
-    ]
+    ],
+    "ritual_meta_type_QModbusTcpClientPrivate": ["address"]
   }
 }

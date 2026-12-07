@@ -46,6 +46,9 @@
     "ritual_list_at_QToolBarAreaLayoutItem": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QToolBarAreaLayoutItem": ["nothing", "address"]
+    "ritual_list_drop_QToolBarAreaLayoutItem": ["nothing", "address"],
+    "ritual_meta_type_QToolBarAreaLayoutItem": ["address"],
+    "ritual_list_meta_type_QToolBarAreaLayoutItem": ["address"],
+    "ritual_list_meta_sequence_QToolBarAreaLayoutItem": ["address"]
   }
 }

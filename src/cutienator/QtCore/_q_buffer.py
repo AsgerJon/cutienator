@@ -545,9 +545,10 @@ class QBuffer(QIODevice):
       are.
     """
     #  qint64 QBuffer::writeData(const char *data, qint64 len)
-    return self.uglySide.call(
-        'ritual_ZN7QBuffer9writeDataEPKcx', data, len(data),
-    )
+    ritual = 'ritual_ZN7QBuffer9writeDataEPKcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN7QBuffer9writeDataEPKcx'
+    return self.uglySide.call(ritual, data, len(data))
 
   def d_func(self) -> Optional[int]:
     """

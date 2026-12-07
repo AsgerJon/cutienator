@@ -41,6 +41,7 @@
     ],
     "ritual_set_30QSSGShaderResourceMergeContext7Sampler7binding": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QSSGShaderResourceMergeContext_Sampler": ["address"]
   }
 }

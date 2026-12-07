@@ -377,3 +377,15 @@ extern "C" Q_DECL_EXPORT
 QNoDebug *ritual_cute_logger_no_debug(const QMessageLogger *self) {
   return new QNoDebug(self->noDebug());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QMessageLogger, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QMessageLogger() {
+  return new QMetaType(QMetaType::fromType<QMessageLogger>());
+}

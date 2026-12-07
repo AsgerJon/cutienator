@@ -74,6 +74,7 @@
     ],
     "ritual_set_10Qt3DRender6Render15BlitFramebuffer21m_interpolationMethod": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_Render_BlitFramebuffer": ["address"]
   }
 }

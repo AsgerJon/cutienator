@@ -20,6 +20,9 @@
     "ritual_list_at_QGraphicsSceneBspTree__Node": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QGraphicsSceneBspTree__Node": ["nothing", "address"]
+    "ritual_list_drop_QGraphicsSceneBspTree__Node": ["nothing", "address"],
+    "ritual_meta_type_QGraphicsSceneBspTree_Node": ["address"],
+    "ritual_list_meta_type_QGraphicsSceneBspTree__Node": ["address"],
+    "ritual_list_meta_sequence_QGraphicsSceneBspTree__Node": ["address"]
   }
 }

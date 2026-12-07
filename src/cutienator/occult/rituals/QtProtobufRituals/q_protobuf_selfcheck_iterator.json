@@ -69,6 +69,7 @@
     "ritual_get_26QProtobufSelfcheckIterator4m_it": ["address", "address"],
     "ritual_set_26QProtobufSelfcheckIterator4m_it": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QProtobufSelfcheckIterator": ["address"]
   }
 }

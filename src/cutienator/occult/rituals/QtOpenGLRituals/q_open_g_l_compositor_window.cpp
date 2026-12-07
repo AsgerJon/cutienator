@@ -253,3 +253,33 @@ QOpenGLCompositorWindow *ritual_ZN23QOpenGLCompositorWindowC1Ev() {
 }
 
 #endif  // QT_CONFIG(egl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(egl)
+
+//  the QMetaType of QOpenGLCompositorWindow, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QOpenGLCompositorWindow() {
+  return new QMetaType(QMetaType::fromType<QOpenGLCompositorWindow>());
+}
+
+//  the QMetaType of QList<QOpenGLCompositorWindow *>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QOpenGLCompositorWindow_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QOpenGLCompositorWindow *>>());
+}
+
+//  the QMetaSequence of QList<QOpenGLCompositorWindow *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QOpenGLCompositorWindow_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QOpenGLCompositorWindow *>>());
+}
+
+#endif  // QT_CONFIG(egl)

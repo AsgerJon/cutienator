@@ -84,6 +84,7 @@
     ],
     "ritual_ZN20QModbusClientPrivate41processReadWriteMultipleRegistersResponseERK15QModbusResponseP15QModbusDataUnit": [
       "bool", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QModbusClientPrivate": ["address"]
   }
 }

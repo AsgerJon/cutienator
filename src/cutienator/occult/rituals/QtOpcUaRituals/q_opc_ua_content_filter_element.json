@@ -58,6 +58,9 @@
     "ritual_list_at_QOpcUaContentFilterElement": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QOpcUaContentFilterElement": ["nothing", "address"]
+    "ritual_list_drop_QOpcUaContentFilterElement": ["nothing", "address"],
+    "ritual_meta_type_QOpcUaContentFilterElement": ["address"],
+    "ritual_list_meta_type_QOpcUaContentFilterElement": ["address"],
+    "ritual_list_meta_sequence_QOpcUaContentFilterElement": ["address"]
   }
 }

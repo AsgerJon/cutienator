@@ -16,6 +16,8 @@
     ],
     "ritual_ZN25QScxmlStateMachineForeignD1Ev": ["nothing", "address"],
     "ritual_ZN25QScxmlStateMachineForeignC1Ev": ["address"],
-    "ritual_ZN25QScxmlStateMachineForeignC1ERKS_": ["address", "address"]
+    "ritual_ZN25QScxmlStateMachineForeignC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QScxmlStateMachineForeign": ["address"],
+    "ritual_method_list_QScxmlStateMachineForeign": ["address"]
   }
 }

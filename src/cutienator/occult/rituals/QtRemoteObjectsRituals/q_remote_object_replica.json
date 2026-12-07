@@ -99,6 +99,8 @@
     ],
     "ritual_cute_replica_set_properties": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_list_meta_type_QRemoteObjectReplica_ptr": ["address"],
+    "ritual_list_meta_sequence_QRemoteObjectReplica_ptr": ["address"]
   }
 }

@@ -33,6 +33,13 @@
     ],
     "ritual_ZN26QSGDistanceFieldGlyphCache13GlyphPositionD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QSGDistanceFieldGlyphCache_GlyphPosition": ["address"],
+    "ritual_list_meta_type_QSGDistanceFieldGlyphCache__GlyphPosition": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QSGDistanceFieldGlyphCache__GlyphPosition": [
+      "address"
     ]
   }
 }

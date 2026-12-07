@@ -11,6 +11,7 @@
     "ritual_get_16QVkCommandBuffer7Command3cmd": ["int", "address"],
     "ritual_set_16QVkCommandBuffer7Command3cmd": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QVkCommandBuffer_Command": ["address"]
   }
 }

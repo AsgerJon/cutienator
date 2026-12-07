@@ -78,6 +78,7 @@
     "ritual_get_14QDeadlineTimer4type": ["unsigned int", "address"],
     "ritual_set_14QDeadlineTimer4type": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QDeadlineTimer": ["address"]
   }
 }

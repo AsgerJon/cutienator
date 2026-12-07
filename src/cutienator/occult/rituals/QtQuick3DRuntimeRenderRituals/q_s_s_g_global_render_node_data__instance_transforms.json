@@ -25,6 +25,9 @@
     ],
     "ritual_set_24QSSGGlobalRenderNodeData18InstanceTransforms6global": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QSSGGlobalRenderNodeData_InstanceTransforms": [
+      "address"
     ]
   }
 }

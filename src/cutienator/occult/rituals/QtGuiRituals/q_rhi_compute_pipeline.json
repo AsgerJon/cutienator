@@ -39,6 +39,7 @@
     ],
     "ritual_set_19QRhiComputePipeline24m_shaderResourceBindings": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QRhiComputePipeline": ["address"]
   }
 }

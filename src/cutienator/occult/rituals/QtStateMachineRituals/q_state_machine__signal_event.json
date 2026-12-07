@@ -39,6 +39,7 @@
     ],
     "ritual_set_13QStateMachine11SignalEvent11m_arguments": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QStateMachine_SignalEvent": ["address"]
   }
 }

@@ -72,6 +72,7 @@
     ],
     "ritual_ZNK13Qt3DAnimation9Animation6FCurve21evaluateAtTimeAsSlerpEfifff": [
       "float", "address", "float", "int", "float", "float", "float"
-    ]
+    ],
+    "ritual_meta_type_Qt3DAnimation_Animation_FCurve": ["address"]
   }
 }

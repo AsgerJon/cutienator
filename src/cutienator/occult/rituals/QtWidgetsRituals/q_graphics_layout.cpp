@@ -12,89 +12,98 @@
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteQGraphicsLayoutCall0)(const void *, int *);
+typedef void (*CuteQGraphicsLayoutCall0)(const void *, qreal *, qreal *, qreal *, qreal *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
 typedef void (*CuteQGraphicsLayoutCall1)(const void *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteQGraphicsLayoutCall2)(const void *, QEvent *, int *);
+typedef void (*CuteQGraphicsLayoutCall2)(const void *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef int (*CuteQGraphicsLayoutCall3)(const void *, int *);
+typedef void (*CuteQGraphicsLayoutCall3)(const void *, QEvent *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void * (*CuteQGraphicsLayoutCall4)(const void *, int, int *);
+typedef int (*CuteQGraphicsLayoutCall4)(const void *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteQGraphicsLayoutCall5)(const void *, int, int *);
+typedef void * (*CuteQGraphicsLayoutCall5)(const void *, int, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteQGraphicsLayoutCall6)(const void *, const QRectF *, int *);
+typedef void (*CuteQGraphicsLayoutCall6)(const void *, int, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CuteQGraphicsLayoutCall7)(const void *, int *);
+typedef void (*CuteQGraphicsLayoutCall7)(const void *, const QRectF *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef const QSizeF * (*CuteQGraphicsLayoutCall8)(const void *, int, const QSizeF *, int *);
+typedef bool (*CuteQGraphicsLayoutCall8)(const void *, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef const QSizeF * (*CuteQGraphicsLayoutCall9)(const void *, int, const QSizeF *, int *);
 #endif  // QT_CONFIG(graphicsview)
 class CuteQGraphicsLayout : public QGraphicsLayout {
 public:
   using QGraphicsLayout::QGraphicsLayout;
-  void *taken[9] = {};
+  void *taken[10] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN15QGraphicsLayout10invalidateEv")) {
+    if (!std::strcmp(key, "_ZNK19QGraphicsLayoutItem18getContentsMarginsEPdS0_S0_S0_")) {
       taken[0] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN19QGraphicsLayoutItem14updateGeometryEv")) {
+    if (!std::strcmp(key, "_ZN15QGraphicsLayout10invalidateEv")) {
       taken[1] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN15QGraphicsLayout11widgetEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN19QGraphicsLayoutItem14updateGeometryEv")) {
       taken[2] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK15QGraphicsLayout5countEv")) {
+    if (!std::strcmp(key, "_ZN15QGraphicsLayout11widgetEventEP6QEvent")) {
       taken[3] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK15QGraphicsLayout6itemAtEi")) {
+    if (!std::strcmp(key, "_ZNK15QGraphicsLayout5countEv")) {
       taken[4] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN15QGraphicsLayout8removeAtEi")) {
+    if (!std::strcmp(key, "_ZNK15QGraphicsLayout6itemAtEi")) {
       taken[5] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN19QGraphicsLayoutItem11setGeometryERK6QRectF")) {
+    if (!std::strcmp(key, "_ZN15QGraphicsLayout8removeAtEi")) {
       taken[6] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK19QGraphicsLayoutItem7isEmptyEv")) {
+    if (!std::strcmp(key, "_ZN19QGraphicsLayoutItem11setGeometryERK6QRectF")) {
       taken[7] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK19QGraphicsLayoutItem8sizeHintEN2Qt8SizeHintERK6QSizeF")) {
+    if (!std::strcmp(key, "_ZNK19QGraphicsLayoutItem7isEmptyEv")) {
       taken[8] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZNK19QGraphicsLayoutItem8sizeHintEN2Qt8SizeHintERK6QSizeF")) {
+      taken[9] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
@@ -102,13 +111,31 @@ public:
   }
 
 #if QT_CONFIG(graphicsview)
+  //  void QGraphicsLayout::getContentsMargins(qreal *left, qreal *top,
+  //      qreal *right, qreal *bottom) const
+  void getContentsMargins(
+      qreal *left,
+      qreal *top,
+      qreal *right,
+      qreal *bottom) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQGraphicsLayoutCall0 cuteCall = reinterpret_cast<CuteQGraphicsLayoutCall0>(taken[0]);
+      cuteCall(this, left, top, right, bottom, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QGraphicsLayout::getContentsMargins(left, top, right, bottom);
+  }
+#endif  // QT_CONFIG(graphicsview)
+
+#if QT_CONFIG(graphicsview)
   //  void QGraphicsLayout::invalidate()
   void invalidate() override {
-    if (taken[0]) {
-      int handled = 0;
-      CuteQGraphicsLayoutCall0 call = reinterpret_cast<CuteQGraphicsLayoutCall0>(taken[0]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQGraphicsLayoutCall1 cuteCall = reinterpret_cast<CuteQGraphicsLayoutCall1>(taken[1]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsLayout::invalidate();
   }
@@ -117,11 +144,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsLayout::updateGeometry()
   void updateGeometry() override {
-    if (taken[1]) {
-      int handled = 0;
-      CuteQGraphicsLayoutCall1 call = reinterpret_cast<CuteQGraphicsLayoutCall1>(taken[1]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQGraphicsLayoutCall2 cuteCall = reinterpret_cast<CuteQGraphicsLayoutCall2>(taken[2]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsLayout::updateGeometry();
   }
@@ -130,11 +157,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsLayout::widgetEvent(QEvent *e)
   void widgetEvent(QEvent *e) override {
-    if (taken[2]) {
-      int handled = 0;
-      CuteQGraphicsLayoutCall2 call = reinterpret_cast<CuteQGraphicsLayoutCall2>(taken[2]);
-      call(this, e, &handled);
-      if (handled) return;
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQGraphicsLayoutCall3 cuteCall = reinterpret_cast<CuteQGraphicsLayoutCall3>(taken[3]);
+      cuteCall(this, e, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsLayout::widgetEvent(e);
   }
@@ -143,37 +170,37 @@ public:
 #if QT_CONFIG(graphicsview)
   //  int QGraphicsLayout::count() const
   int count() const override {
-    if (taken[3]) {
-      int handled = 0;
-      CuteQGraphicsLayoutCall3 call = reinterpret_cast<CuteQGraphicsLayoutCall3>(taken[3]);
-      int given = call(this, &handled);
-      if (handled) return given;
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQGraphicsLayoutCall4 cuteCall = reinterpret_cast<CuteQGraphicsLayoutCall4>(taken[4]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return int();
   }
 #endif  // QT_CONFIG(graphicsview)
 
 #if QT_CONFIG(graphicsview)
   //  QGraphicsLayoutItem *QGraphicsLayout::itemAt(int i) const
   QGraphicsLayoutItem *itemAt(int i) const override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQGraphicsLayoutCall4 call = reinterpret_cast<CuteQGraphicsLayoutCall4>(taken[4]);
-      void * given = call(this, i, &handled);
-      if (handled) return static_cast<QGraphicsLayoutItem *>(given);
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQGraphicsLayoutCall5 cuteCall = reinterpret_cast<CuteQGraphicsLayoutCall5>(taken[5]);
+      void * cuteGiven = cuteCall(this, i, &cuteHandled);
+      if (cuteHandled) return static_cast<QGraphicsLayoutItem *>(cuteGiven);
     }
-    return {};
+    return nullptr;
   }
 #endif  // QT_CONFIG(graphicsview)
 
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsLayout::removeAt(int index)
   void removeAt(int index) override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQGraphicsLayoutCall5 call = reinterpret_cast<CuteQGraphicsLayoutCall5>(taken[5]);
-      call(this, index, &handled);
-      if (handled) return;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQGraphicsLayoutCall6 cuteCall = reinterpret_cast<CuteQGraphicsLayoutCall6>(taken[6]);
+      cuteCall(this, index, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 #endif  // QT_CONFIG(graphicsview)
@@ -181,11 +208,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsLayoutItem::setGeometry(const QRectF &rect)
   void setGeometry(const QRectF &rect) override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQGraphicsLayoutCall6 call = reinterpret_cast<CuteQGraphicsLayoutCall6>(taken[6]);
-      call(this, &rect, &handled);
-      if (handled) return;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQGraphicsLayoutCall7 cuteCall = reinterpret_cast<CuteQGraphicsLayoutCall7>(taken[7]);
+      cuteCall(this, &rect, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsLayoutItem::setGeometry(rect);
   }
@@ -194,11 +221,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  bool QGraphicsLayoutItem::isEmpty() const
   bool isEmpty() const override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQGraphicsLayoutCall7 call = reinterpret_cast<CuteQGraphicsLayoutCall7>(taken[7]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQGraphicsLayoutCall8 cuteCall = reinterpret_cast<CuteQGraphicsLayoutCall8>(taken[8]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsLayoutItem::isEmpty();
   }
@@ -210,13 +237,13 @@ public:
   QSizeF sizeHint(
       Qt::SizeHint which,
       const QSizeF &constraint) const override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQGraphicsLayoutCall8 call = reinterpret_cast<CuteQGraphicsLayoutCall8>(taken[8]);
-      const QSizeF * given = call(this, static_cast<int>(which), &constraint, &handled);
-      if (handled && given) return *given;
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQGraphicsLayoutCall9 cuteCall = reinterpret_cast<CuteQGraphicsLayoutCall9>(taken[9]);
+      const QSizeF * cuteGiven = cuteCall(this, static_cast<int>(which), &constraint, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
-    return {};
+    return QSizeF();
   }
 #endif  // QT_CONFIG(graphicsview)
 };
@@ -386,6 +413,36 @@ void ritual_own_ZN15QGraphicsLayout11widgetEventEP6QEvent(
     QGraphicsLayout *self,
     QEvent *e) {
   self->QGraphicsLayout::widgetEvent(e);
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+
+//  void QGraphicsLayout::getContentsMargins(qreal *left, qreal *top, qreal
+//      *right, qreal *bottom) const
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZNK15QGraphicsLayout18getContentsMarginsEPdS0_S0_S0_(
+    const QGraphicsLayout *self,
+    qreal *left,
+    qreal *top,
+    qreal *right,
+    qreal *bottom) {
+  self->QGraphicsLayout::getContentsMargins(left, top, right, bottom);
+}
+
+//  the QMetaType of QGraphicsLayout, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QGraphicsLayout() {
+  return new QMetaType(QMetaType::fromType<QGraphicsLayout>());
 }
 
 #endif  // QT_CONFIG(graphicsview)

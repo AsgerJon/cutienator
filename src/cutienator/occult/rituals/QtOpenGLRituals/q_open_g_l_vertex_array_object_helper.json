@@ -52,6 +52,7 @@
     ],
     "ritual_set_30QOpenGLVertexArrayObjectHelper13IsVertexArray": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpenGLVertexArrayObjectHelper": ["address"]
   }
 }

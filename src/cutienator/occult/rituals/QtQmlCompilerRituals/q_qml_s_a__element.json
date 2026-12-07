@@ -69,6 +69,7 @@
     "ritual_ZN6QQmlSA7Element4swapERS0_": ["nothing", "address", "address"],
     "ritual_drop_QQmlSA_Element__QList_QQmlSA_Binding": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlSA_Element": ["address"]
   }
 }

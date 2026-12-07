@@ -45,6 +45,7 @@
     "ritual_ZN21QOpcUaAxisInformation12axisStepsRefEv": [
       "address", "address"
     ],
-    "ritual_drop_QOpcUaAxisInformation__QList_double": ["nothing", "address"]
+    "ritual_drop_QOpcUaAxisInformation__QList_double": ["nothing", "address"],
+    "ritual_meta_type_QOpcUaAxisInformation": ["address"]
   }
 }

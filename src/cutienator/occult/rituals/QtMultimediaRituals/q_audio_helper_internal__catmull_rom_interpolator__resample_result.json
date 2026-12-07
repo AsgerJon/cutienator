@@ -13,6 +13,9 @@
     ],
     "ritual_ZN20QAudioHelperInternal22CatmullRomInterpolator14ResampleResultC1ERKS1_": [
       "address", "address"
+    ],
+    "ritual_meta_type_QAudioHelperInternal_CatmullRomInterpolator_ResampleResult": [
+      "address"
     ]
   }
 }

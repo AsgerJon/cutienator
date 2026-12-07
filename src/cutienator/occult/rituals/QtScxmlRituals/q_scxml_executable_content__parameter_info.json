@@ -42,6 +42,13 @@
     ],
     "ritual_list_drop_QScxmlExecutableContent__ParameterInfo": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QScxmlExecutableContent_ParameterInfo": ["address"],
+    "ritual_list_meta_type_QScxmlExecutableContent__ParameterInfo": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QScxmlExecutableContent__ParameterInfo": [
+      "address"
     ]
   }
 }

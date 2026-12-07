@@ -35,6 +35,9 @@
     "ritual_method_list_Qt3DCore_QAbstractAspectJobManager": ["address"],
     "ritual_own_ZN8Qt3DCore25QAbstractAspectJobManager10initializeEv": [
       "nothing", "address"
+    ],
+    "ritual_ZN8Qt3DCore25QAbstractAspectJobManagerC1EP7QObject": [
+      "address", "address"
     ]
   }
 }

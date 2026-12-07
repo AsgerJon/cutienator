@@ -20,6 +20,7 @@
     ],
     "ritual_set_9Qt3DInput5Input13InputSettings13m_eventSource": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DInput_Input_InputSettings": ["address"]
   }
 }

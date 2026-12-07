@@ -29,6 +29,7 @@
     "ritual_take_QDesignerMetaMethodInterface": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_ZN28QDesignerMetaMethodInterfaceC1Ev": ["address"]
+    "ritual_ZN28QDesignerMetaMethodInterfaceC1Ev": ["address"],
+    "ritual_meta_type_QDesignerMetaMethodInterface": ["address"]
   }
 }

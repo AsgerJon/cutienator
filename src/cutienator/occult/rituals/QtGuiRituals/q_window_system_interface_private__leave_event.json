@@ -19,6 +19,7 @@
     ],
     "ritual_set_29QWindowSystemInterfacePrivate10LeaveEvent5leave": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QWindowSystemInterfacePrivate_LeaveEvent": ["address"]
   }
 }

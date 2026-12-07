@@ -222,7 +222,8 @@ class QImage(QPaintDevice):
     #  QTransform QImage::trueMatrix(const QTransform &a0, int w, int h)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN6QImage10trueMatrixERK10QTransformii',
-        CuteMixin._valueOf(matrix), w, h)
+        CuteMixin._valueOf(matrix), w, h,
+    )
     from . import QTransform
     return QTransform._cuteOwning(address)
 
@@ -257,7 +258,8 @@ class QImage(QPaintDevice):
     #  QImage QImage::fromData(QByteArrayView data, const char *format)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN6QImage8fromDataE14QByteArrayViewPKc',
-        CuteMixin._valueOf(data), CuteMixin._bytesOf(format))
+        CuteMixin._valueOf(data), CuteMixin._bytesOf(format),
+    )
     return QImage._cuteOwning(address)
 
   @staticmethod
@@ -291,7 +293,8 @@ class QImage(QPaintDevice):
     #  QImage QImage::fromData(const QByteArray &data, const char *format)
     address = Rituals.callFrom(
         'QtGui', 'ritual_ZN6QImage8fromDataERK10QByteArrayPKc',
-        CuteMixin._valueOf(data), CuteMixin._bytesOf(format))
+        CuteMixin._valueOf(data), CuteMixin._bytesOf(format),
+    )
     return QImage._cuteOwning(address)
 
   @staticmethod
@@ -336,8 +339,9 @@ class QImage(QPaintDevice):
     #      *format)
     data = CuteMixin._memoryOf(data, ctypes.c_ubyte, False)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QImage8fromDataEPKhiPKc', data[0], size,
-        CuteMixin._bytesOf(format))
+        'QtGui', 'ritual_ZN6QImage8fromDataEPKhiPKc',
+        data[0], size, CuteMixin._bytesOf(format),
+    )
     return QImage._cuteOwning(address)
 
   @staticmethod
@@ -362,7 +366,8 @@ class QImage(QPaintDevice):
     """
     #  QPixelFormat QImage::toPixelFormat(QImage::Format format)
     address = Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QImage13toPixelFormatENS_6FormatE', format.value)
+        'QtGui', 'ritual_ZN6QImage13toPixelFormatENS_6FormatE', format.value,
+    )
     from . import QPixelFormat
     return QPixelFormat._cuteOwning(address)
 
@@ -391,7 +396,8 @@ class QImage(QPaintDevice):
     #  QImage::Format QImage::toImageFormat(QPixelFormat format)
     return QImage.Format(Rituals.callFrom(
         'QtGui', 'ritual_ZN6QImage13toImageFormatE12QPixelFormat',
-        CuteMixin._valueOf(format)))
+        CuteMixin._valueOf(format),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2375,7 +2381,8 @@ class QImage(QPaintDevice):
     """
     #  QImage::QImage()
     self._noteCreation(QImage, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QImageC1Ev'))
+        'QtGui', 'ritual_ZN6QImageC1Ev',
+    ))
 
   @overload(QSize, Format)
   def __init__(self, size: QSize, format: Format) -> None:
@@ -2397,7 +2404,8 @@ class QImage(QPaintDevice):
     #  QImage::QImage(const QSize &size, Format format)
     self._noteCreation(QImage, lambda: Rituals.callFrom(
         'QtGui', 'ritual_ZN6QImageC1ERK5QSizeNS_6FormatE',
-        self._valueOf(size), format.value))
+        self._valueOf(size), format.value,
+    ))
 
   @overload(int, int, Format)
   def __init__(self, width: int, height: int, format: Format) -> None:
@@ -2421,8 +2429,9 @@ class QImage(QPaintDevice):
     """
     #  QImage::QImage(int width, int height, Format format)
     self._noteCreation(QImage, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QImageC1EiiNS_6FormatE', width, height,
-        format.value))
+        'QtGui', 'ritual_ZN6QImageC1EiiNS_6FormatE',
+        width, height, format.value,
+    ))
 
   @overload(str)
   @overload(str, str)
@@ -2446,8 +2455,9 @@ class QImage(QPaintDevice):
     """
     #  QImage::QImage(const QString &fileName, const char *format)
     self._noteCreation(QImage, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QImageC1ERK7QStringPKc', fileName,
-        self._bytesOf(format)))
+        'QtGui', 'ritual_ZN6QImageC1ERK7QStringPKc',
+        fileName, self._bytesOf(format),
+    ))
 
   @overload(THIS)
   def __init__(self, a0: QImage) -> None:
@@ -2466,7 +2476,8 @@ class QImage(QPaintDevice):
     """
     #  QImage::QImage(const QImage &a0)
     self._noteCreation(QImage, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QImageC1ERKS_', self._valueOf(a0)))
+        'QtGui', 'ritual_ZN6QImageC1ERKS_', self._valueOf(a0),
+    ))
 
   @overload(object, int, int, Format)
   @overload(object, int, int, Format, int)
@@ -2525,8 +2536,10 @@ class QImage(QPaintDevice):
     data = self._memoryOf(data, ctypes.c_ubyte, False)
     cleanupInfo = self._memoryOf(cleanupInfo, None, True)
     self._noteCreation(QImage, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QImageC1EPKhiiNS_6FormatEPFvPvES3_', data[0],
-        width, height, format.value, cleanupFunction, cleanupInfo[0]))
+        'QtGui', 'ritual_ZN6QImageC1EPKhiiNS_6FormatEPFvPvES3_',
+        data[0], width, height, format.value, cleanupFunction,
+        cleanupInfo[0],
+    ))
 
   @overload(object, int, int, int, Format)
   @overload(object, int, int, int, Format, int)
@@ -2591,9 +2604,10 @@ class QImage(QPaintDevice):
     data = self._memoryOf(data, ctypes.c_ubyte, False)
     cleanupInfo = self._memoryOf(cleanupInfo, None, True)
     self._noteCreation(QImage, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QImageC1EPKhiixNS_6FormatEPFvPvES3_', data[0],
-        width, height, bytesPerLine, format.value, cleanupFunction,
-        cleanupInfo[0]))
+        'QtGui', 'ritual_ZN6QImageC1EPKhiixNS_6FormatEPFvPvES3_',
+        data[0], width, height, bytesPerLine, format.value, cleanupFunction,
+        cleanupInfo[0],
+    ))
 
   @overload(object)
   def __init__(self, xpm: object) -> None:
@@ -2617,7 +2631,8 @@ class QImage(QPaintDevice):
     #  QImage::QImage(const char *const *xpm)
     xpm = self._memoryOf(xpm, ctypes.c_char_p, False)
     self._noteCreation(QImage, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN6QImageC1EPKPKc', xpm[0]))
+        'QtGui', 'ritual_ZN6QImageC1EPKPKc', xpm[0],
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -3224,9 +3239,8 @@ QList.createSpecialization(
 )
 
 
-#  Qt's 'QHash<int, QImage>': the QHash from a number to QImage, which
-#  'QHash[int, QImage]' gives. It is completed here, in the file of the class
-#  of its values.
+#  Qt's 'QHash<int, QImage>', which 'QHash[int, QImage]' gives. It is
+#  completed here, in the file of the class whose rituals it has.
 QHash.createSpecialization(
     int, QImage, 'value',
     make='ritual_map_make_QHash_int_QImage',
@@ -3240,9 +3254,8 @@ QHash.createSpecialization(
 )
 
 
-#  Qt's 'QMap<QString, QImage>': the QMap from text to QImage, which
-#  'QMap[str, QImage]' gives. It is completed here, in the file of the class
-#  of its values.
+#  Qt's 'QMap<QString, QImage>', which 'QMap[str, QImage]' gives. It is
+#  completed here, in the file of the class whose rituals it has.
 QMap.createSpecialization(
     str, QImage, 'value',
     make='ritual_map_make_QMap_QString_QImage',
@@ -3256,9 +3269,8 @@ QMap.createSpecialization(
 )
 
 
-#  Qt's 'QMap<int, QImage>': the QMap from a number to QImage, which
-#  'QMap[int, QImage]' gives. It is completed here, in the file of the class
-#  of its values.
+#  Qt's 'QMap<int, QImage>', which 'QMap[int, QImage]' gives. It is completed
+#  here, in the file of the class whose rituals it has.
 QMap.createSpecialization(
     int, QImage, 'value',
     make='ritual_map_make_QMap_int_QImage',

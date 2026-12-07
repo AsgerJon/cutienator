@@ -264,3 +264,29 @@ void ritual_set_19QQmlJSMetaParameter8m_isList(
     bool value) {
   self->m_isList = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QQmlJSMetaParameter, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlJSMetaParameter() {
+  return new QMetaType(QMetaType::fromType<QQmlJSMetaParameter>());
+}
+
+//  the QMetaType of QList<QQmlJSMetaParameter>, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QQmlJSMetaParameter() {
+  return new QMetaType(QMetaType::fromType<QList<QQmlJSMetaParameter>>());
+}
+
+//  the QMetaSequence of QList<QQmlJSMetaParameter>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QQmlJSMetaParameter() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QQmlJSMetaParameter>>());
+}

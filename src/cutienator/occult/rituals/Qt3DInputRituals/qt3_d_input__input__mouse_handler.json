@@ -36,6 +36,7 @@
     ],
     "ritual_set_9Qt3DInput5Input12MouseHandler14m_inputHandler": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DInput_Input_MouseHandler": ["address"]
   }
 }

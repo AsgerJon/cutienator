@@ -9,12 +9,48 @@
 #include <QtCore/QtCore>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/private/qabstractanimation_p.h>
+#include <cstring>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
+
+//  A QAnimationDriverPrivate that Python can take functions over in. Every QAnimationDriverPrivate
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQAnimationDriverPrivateCall0)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+class CuteQAnimationDriverPrivate : public QAnimationDriverPrivate {
+public:
+  using QAnimationDriverPrivate::QAnimationDriverPrivate;
+  void *taken[1] = {};
+
+  bool take(const char *key, void *call) {
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[0] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+    return false;
+  }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQAnimationDriverPrivateCall0 cuteCall = reinterpret_cast<CuteQAnimationDriverPrivateCall0>(taken[0]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+};
 
 //  QAnimationDriverPrivate::QAnimationDriverPrivate()
 extern "C" Q_DECL_EXPORT
 QAnimationDriverPrivate *ritual_ZN23QAnimationDriverPrivateC1Ev() {
-  return new QAnimationDriverPrivate();
+  return new CuteQAnimationDriverPrivate();
 }
 
 //  QAnimationDriverPrivate::~QAnimationDriverPrivate()
@@ -62,6 +98,34 @@ void ritual_set_23QAnimationDriverPrivate7running(
     QAnimationDriverPrivate *self,
     bool value) {
   self->running = value;
+}
+
+#endif  // QT_CONFIG(animation)
+#endif  // QT_CONFIG(animation)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(animation)
+#if QT_CONFIG(animation)
+
+//  a Python function taken by a CuteQAnimationDriverPrivate, for the
+//      function named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QAnimationDriverPrivate(
+    QAnimationDriverPrivate *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQAnimationDriverPrivate *>(self)->take(key, call);
+}
+
+//  the QMetaType of QAnimationDriverPrivate, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QAnimationDriverPrivate() {
+  return new QMetaType(QMetaType::fromType<QAnimationDriverPrivate>());
 }
 
 #endif  // QT_CONFIG(animation)

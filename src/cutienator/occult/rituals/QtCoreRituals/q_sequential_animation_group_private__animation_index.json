@@ -22,6 +22,9 @@
     ],
     "ritual_set_32QSequentialAnimationGroupPrivate14AnimationIndex10timeOffset": [
       "nothing", "address", "int"
+    ],
+    "ritual_meta_type_QSequentialAnimationGroupPrivate_AnimationIndex": [
+      "address"
     ]
   }
 }

@@ -36,6 +36,7 @@
     "ritual_get_24QSSGRhiRenderableTexture2rt": ["address", "address"],
     "ritual_set_24QSSGRhiRenderableTexture2rt": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGRhiRenderableTexture": ["address"]
   }
 }

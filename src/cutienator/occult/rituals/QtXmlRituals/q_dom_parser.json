@@ -16,6 +16,7 @@
     "ritual_set_10QDomParser6reader": ["nothing", "address", "address"],
     "ritual_get_10QDomParser10domBuilder": ["address", "address"],
     "ritual_set_10QDomParser10domBuilder": ["nothing", "address", "address"],
-    "ritual_ZN10QDomParser15parseMarkupDeclEv": ["bool", "address"]
+    "ritual_ZN10QDomParser15parseMarkupDeclEv": ["bool", "address"],
+    "ritual_meta_type_QDomParser": ["address"]
   }
 }

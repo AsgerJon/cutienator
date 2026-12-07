@@ -19,6 +19,7 @@
     "ritual_get_28QAccelerometerReadingPrivate1z": ["double", "address"],
     "ritual_set_28QAccelerometerReadingPrivate1z": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_meta_type_QAccelerometerReadingPrivate": ["address"]
   }
 }

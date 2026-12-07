@@ -34,6 +34,7 @@
     "ritual_get_20QFormDataPartBuilder7m_index": ["size_t", "address"],
     "ritual_set_20QFormDataPartBuilder7m_index": [
       "nothing", "address", "size_t"
-    ]
+    ],
+    "ritual_meta_type_QFormDataPartBuilder": ["address"]
   }
 }

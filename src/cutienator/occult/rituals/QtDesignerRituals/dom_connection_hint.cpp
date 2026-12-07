@@ -230,3 +230,29 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_17DomConnectionHint3m_y(DomConnectionHint *self, int value) {
   self->m_y = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of DomConnectionHint, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_DomConnectionHint() {
+  return new QMetaType(QMetaType::fromType<DomConnectionHint>());
+}
+
+//  the QMetaType of QList<DomConnectionHint *>, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_DomConnectionHint_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<DomConnectionHint *>>());
+}
+
+//  the QMetaSequence of QList<DomConnectionHint *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_DomConnectionHint_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<DomConnectionHint *>>());
+}

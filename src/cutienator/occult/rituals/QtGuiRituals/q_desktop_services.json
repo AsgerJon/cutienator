@@ -13,6 +13,7 @@
     ],
     "ritual_ZN16QDesktopServicesD1Ev": ["nothing", "address"],
     "ritual_ZN16QDesktopServicesC1Ev": ["address"],
-    "ritual_ZN16QDesktopServicesC1ERKS_": ["address", "address"]
+    "ritual_ZN16QDesktopServicesC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QDesktopServices": ["address"]
   }
 }

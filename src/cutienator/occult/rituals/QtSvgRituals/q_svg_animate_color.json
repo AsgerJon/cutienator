@@ -10,6 +10,7 @@
     "ritual_ZN16QSvgAnimateColorD1Ev": ["nothing", "address"],
     "ritual_ZNK16QSvgAnimateColor4typeEv": ["int", "address"],
     "ritual_take_QSvgAnimateColor": ["bool", "address", "chars", "address"],
-    "ritual_own_ZNK16QSvgAnimateColor4typeEv": ["int", "address"]
+    "ritual_own_ZNK16QSvgAnimateColor4typeEv": ["int", "address"],
+    "ritual_meta_type_QSvgAnimateColor": ["address"]
   }
 }

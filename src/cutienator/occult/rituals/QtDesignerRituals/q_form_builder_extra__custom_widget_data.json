@@ -38,6 +38,7 @@
     ],
     "ritual_set_17QFormBuilderExtra16CustomWidgetData11isContainer": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QFormBuilderExtra_CustomWidgetData": ["address"]
   }
 }

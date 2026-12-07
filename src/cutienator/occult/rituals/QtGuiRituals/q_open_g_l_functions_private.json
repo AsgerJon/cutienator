@@ -9,6 +9,7 @@
     "ritual_ZN23QOpenGLFunctionsPrivateC1ERKS_": ["address", "address"],
     "ritual_cute_open_gl_functions_private_init": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpenGLFunctionsPrivate": ["address"]
   }
 }

@@ -14,11 +14,11 @@ from worktoy.dispatch import overload
 
 from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
-from ..QtCore import QMap
+from ..QtCore import QMap, QObject
 from . import QScxmlDataModel
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QVariant
   from . import QScxmlCppDataModelPrivate, QScxmlEvent
@@ -49,8 +49,8 @@ class QScxmlCppDataModel(QScxmlDataModel):
   can call so far, 13 names in all: 'metaObject', 'tr', 'd_func', 'setup',
   'evaluateAssignment', 'evaluateInitialization', 'evaluateForeach',
   'setScxmlEvent', 'scxmlEvent', 'scxmlProperty', 'hasScxmlProperty',
-  'setScxmlProperty', 'inState'. None can be made from Python: one comes out
-  of a function of another class that gives one back.
+  'setScxmlProperty', 'inState'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,9 +66,7 @@ class QScxmlCppDataModel(QScxmlDataModel):
   What has no ritual
   ------------------
 
-  3 of the 19 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the Cute++ class does not fill in every function
-  it leaves open.
+  2 of the 19 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -84,9 +82,6 @@ class QScxmlCppDataModel(QScxmlDataModel):
   - Qt tells when it has removed the C++ QScxmlCppDataModel. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QScxmlCppDataModel that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -346,18 +341,30 @@ class QScxmlCppDataModel(QScxmlDataModel):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(QObject)
+  @overload(NoneType)
+  def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Qt's 'QScxmlCppDataModel::QScxmlCppDataModel(QObject *parent)': the class
-    is abstract, so C++ cannot make one, and the Cute++ class does not fill
-    in every function it leaves open.
+    Notes what was given, for Qt's
+    'QScxmlCppDataModel::QScxmlCppDataModel(QObject *parent)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qscxmlcppdatamodel.html#QScxmlCppDataModel
+
+    Parameters
+    ----------
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QScxmlCppDataModel.__init__' has no cute function yet. Qt's "
-        "'QScxmlCppDataModel::QScxmlCppDataModel(QObject *parent)': the "
-        "class is abstract, so C++ cannot make one, and the Cute++ class "
-        "does not fill in every function it leaves open.")
+    #  QScxmlCppDataModel::QScxmlCppDataModel(QObject *parent)
+    self._noteCreation(QScxmlCppDataModel, lambda: Rituals.callFrom(
+        'QtScxml', 'ritual_ZN18QScxmlCppDataModelC1EP7QObject',
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -446,10 +453,10 @@ class QScxmlCppDataModel(QScxmlDataModel):
     #  void QScxmlCppDataModel::evaluateAssignment(QScxmlExecutableContent::
     #      EvaluatorId id, bool *ok)
     ok = ctypes.c_bool()
-    self.uglySide.call(
-        'ritual_ZN18QScxmlCppDataModel18evaluateAssignmentEiPb',
-        id, ctypes.addressof(ok),
-    )
+    ritual = 'ritual_ZN18QScxmlCppDataModel18evaluateAssignmentEiPb'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN18QScxmlCppDataModel18evaluateAssignmentEiPb'
+    self.uglySide.call(ritual, id, ctypes.addressof(ok))
     return ok.value
 
   @overload(int)
@@ -477,10 +484,11 @@ class QScxmlCppDataModel(QScxmlDataModel):
     #  void QScxmlCppDataModel::evaluateInitialization(
     #      QScxmlExecutableContent::EvaluatorId id, bool *ok)
     ok = ctypes.c_bool()
-    self.uglySide.call(
-        'ritual_ZN18QScxmlCppDataModel22evaluateInitializationEiPb',
-        id, ctypes.addressof(ok),
-    )
+    ritual = 'ritual_ZN18QScxmlCppDataModel22evaluateInitializationEiPb'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN18QScxmlCppDataModel22evaluateInitializationEiPb')
+    self.uglySide.call(ritual, id, ctypes.addressof(ok))
     return ok.value
 
   @overload(int, QScxmlDataModel.ForeachLoopBody)
@@ -517,9 +525,14 @@ class QScxmlCppDataModel(QScxmlDataModel):
     #  void QScxmlCppDataModel::evaluateForeach(QScxmlExecutableContent::
     #      EvaluatorId id, bool *ok, ForeachLoopBody *body)
     ok = ctypes.c_bool()
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN18QScxmlCppDataModel15evaluateForeachEiPbPN15QScxmlDataMo'
-        'del15ForeachLoopBodyE',
-        id, ctypes.addressof(ok), self._addressOf(body),
+        'del15ForeachLoopBodyE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN18QScxmlCppDataModel15evaluateForeachEiPbPN15QScxml'
+          'DataModel15ForeachLoopBodyE')
+    self.uglySide.call(
+        ritual, id, ctypes.addressof(ok), self._addressOf(body),
     )
     return ok.value

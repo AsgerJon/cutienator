@@ -24,6 +24,8 @@
     "ritual_get_14QCameraPrivate12cameraFormat": ["address", "address"],
     "ritual_set_14QCameraPrivate12cameraFormat": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QCameraPrivate": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QCameraPrivate": ["address"]
   }
 }

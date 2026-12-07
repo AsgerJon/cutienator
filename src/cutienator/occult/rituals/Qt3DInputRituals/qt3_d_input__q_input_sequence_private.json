@@ -26,6 +26,7 @@
     ],
     "ritual_set_9Qt3DInput21QInputSequencePrivate11m_sequences": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DInput_QInputSequencePrivate": ["address"]
   }
 }

@@ -413,3 +413,15 @@ QV4::ReturnedValue ritual_ZN3QV414QObjectWrapper18wrapConst_slowPathEPNS_15Execu
     QObject *object) {
   return QV4::QObjectWrapper::wrapConst_slowPath(engine, object);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QV4::QObjectWrapper, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QV4_QObjectWrapper() {
+  return new QMetaType(QMetaType::fromType<QV4::QObjectWrapper>());
+}

@@ -22,6 +22,9 @@
     ],
     "ritual_own_ZN10Qt3DRender6Render5Quick23Quick3DParameterPrivate8setValueERK8QVariant": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_Qt3DRender_Render_Quick_Quick3DParameterPrivate": [
+      "address"
     ]
   }
 }

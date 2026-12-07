@@ -31,6 +31,7 @@
     "ritual_get_25QAbstractDataProxyPrivate8m_series": ["address", "address"],
     "ritual_set_25QAbstractDataProxyPrivate8m_series": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QAbstractDataProxyPrivate": ["address"]
   }
 }

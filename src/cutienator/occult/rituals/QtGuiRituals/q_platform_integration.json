@@ -185,6 +185,10 @@
     "ritual_cute_integration_call_wgl_module_handle": ["address", "address"],
     "ritual_cute_integration_call_wgl_create_context": [
       "address", "address", "address", "address", "address"
-    ]
+    ],
+    "ritual_own_ZNK20QPlatformIntegration33createPlatformSharedGraphicsCacheEPKc": [
+      "address", "address", "chars"
+    ],
+    "ritual_meta_type_QPlatformIntegration": ["address"]
   }
 }

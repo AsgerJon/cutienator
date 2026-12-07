@@ -202,3 +202,23 @@ void ritual_list_drop_QQuick3DParticleTrailEmitter_ptr(
     QList<QQuick3DParticleTrailEmitter *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QList<QQuick3DParticleTrailEmitter *>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QQuick3DParticleTrailEmitter_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QQuick3DParticleTrailEmitter *>>());
+}
+
+//  the QMetaSequence of QList<QQuick3DParticleTrailEmitter *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QQuick3DParticleTrailEmitter_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QQuick3DParticleTrailEmitter *>>());
+}

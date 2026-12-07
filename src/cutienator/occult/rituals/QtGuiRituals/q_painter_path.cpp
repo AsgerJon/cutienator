@@ -839,3 +839,42 @@ void ritual_list_drop_QPainterPath__ElementType(
     QList<QPainterPath::ElementType> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QPainterPath, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QPainterPath() {
+  return new QMetaType(QMetaType::fromType<QPainterPath>());
+}
+
+//  the QMetaType of QList<QPainterPath>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QPainterPath() {
+  return new QMetaType(QMetaType::fromType<QList<QPainterPath>>());
+}
+
+//  the QMetaSequence of QList<QPainterPath>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QPainterPath() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QPainterPath>>());
+}
+
+//  the QMetaType of QList<QPainterPath::ElementType>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QPainterPath__ElementType() {
+  return new QMetaType(QMetaType::fromType<QList<QPainterPath::ElementType>>());
+}
+
+//  the QMetaSequence of QList<QPainterPath::ElementType>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QPainterPath__ElementType() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QPainterPath::ElementType>>());
+}

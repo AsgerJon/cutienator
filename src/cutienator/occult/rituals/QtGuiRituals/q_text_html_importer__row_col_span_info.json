@@ -28,6 +28,7 @@
     ],
     "ritual_ZN17QTextHtmlImporter14RowColSpanInfoD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QTextHtmlImporter_RowColSpanInfo": ["address"]
   }
 }

@@ -13,6 +13,7 @@
     "ritual_ZNK18QXmlParseException10lineNumberEv": ["int", "address"],
     "ritual_ZNK18QXmlParseException8publicIdEv": ["text", "address"],
     "ritual_ZNK18QXmlParseException8systemIdEv": ["text", "address"],
-    "ritual_ZNK18QXmlParseException7messageEv": ["text", "address"]
+    "ritual_ZNK18QXmlParseException7messageEv": ["text", "address"],
+    "ritual_meta_type_QXmlParseException": ["address"]
   }
 }

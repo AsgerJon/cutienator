@@ -278,6 +278,7 @@
     ],
     "ritual_drop_QScxmlStateMachinePrivate__std_vector_int": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QScxmlStateMachinePrivate": ["address"]
   }
 }

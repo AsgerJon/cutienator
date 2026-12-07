@@ -66,6 +66,7 @@
     "ritual_ZN16QOAuth1SignatureaSEOS_": ["address", "address", "address"],
     "ritual_drop_QOAuth1Signature__QMultiMap_QString_QVariant": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QOAuth1Signature": ["address"]
   }
 }

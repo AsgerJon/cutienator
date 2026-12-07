@@ -22,6 +22,9 @@
     "ritual_list_at_QSSGSkyIblFaceTargets": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QSSGSkyIblFaceTargets": ["nothing", "address"]
+    "ritual_list_drop_QSSGSkyIblFaceTargets": ["nothing", "address"],
+    "ritual_meta_type_QSSGSkyIblFaceTargets": ["address"],
+    "ritual_list_meta_type_QSSGSkyIblFaceTargets": ["address"],
+    "ritual_list_meta_sequence_QSSGSkyIblFaceTargets": ["address"]
   }
 }

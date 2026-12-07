@@ -2576,3 +2576,13 @@ void ritual_set_3QV415ExecutionEngine15m_extensionData(
     const QList<QV4::ExecutionEngine::Deletable *> *value) {
   self->m_extensionData = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  the QMetaType of QV4::ExecutionEngine, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QV4_ExecutionEngine() {
+  return new QMetaType(QMetaType::fromType<QV4::ExecutionEngine>());
+}

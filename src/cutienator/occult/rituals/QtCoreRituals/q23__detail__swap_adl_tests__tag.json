@@ -9,6 +9,7 @@
     "ritual_ZN3q236detail14swap_adl_tests3tagC1Ev": ["address"],
     "ritual_ZN3q236detail14swap_adl_tests3tagC1ERKS2_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_q23_detail_swap_adl_tests_tag": ["address"]
   }
 }

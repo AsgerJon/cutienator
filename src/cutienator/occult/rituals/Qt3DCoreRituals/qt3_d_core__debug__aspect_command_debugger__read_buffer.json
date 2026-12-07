@@ -40,6 +40,9 @@
     ],
     "ritual_set_8Qt3DCore5Debug21AspectCommandDebugger10ReadBuffer6endIdx": [
       "nothing", "address", "long long"
+    ],
+    "ritual_meta_type_Qt3DCore_Debug_AspectCommandDebugger_ReadBuffer": [
+      "address"
     ]
   }
 }

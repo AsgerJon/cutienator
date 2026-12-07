@@ -28,6 +28,7 @@
     ],
     "ritual_set_10Qt3DExtras17QTextureAtlasData9m_updates": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DExtras_QTextureAtlasData": ["address"]
   }
 }

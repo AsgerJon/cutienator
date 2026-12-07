@@ -41,6 +41,7 @@
     "ritual_get_15CandlestickData13m_seriesCount": ["int", "address"],
     "ritual_set_15CandlestickData13m_seriesCount": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_CandlestickData": ["address"]
   }
 }

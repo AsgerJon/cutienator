@@ -109,6 +109,10 @@
     ],
     "ritual_set_37QOAuth2DeviceAuthorizationFlowPrivate17currentTokenReply": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QOAuth2DeviceAuthorizationFlowPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QOAuth2DeviceAuthorizationFlowPrivate": ["address"]
   }
 }

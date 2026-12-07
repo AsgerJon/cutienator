@@ -16,6 +16,7 @@
       "nothing", "address", "address", "address", "address"
     ],
     "ritual_own_ZNK16QRhiBackingStore6formatEv": ["int", "address"],
-    "ritual_ZN16QRhiBackingStoreC1ERKS_": ["address", "address"]
+    "ritual_ZN16QRhiBackingStoreC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QRhiBackingStore": ["address"]
   }
 }

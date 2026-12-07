@@ -312,3 +312,15 @@ void ritual_ZN17QSvgStructureNode8addChildEP12QSvgDocumentSt10unique_ptrI8QSvgNo
     const QString *id) {
   self->addChild(doc, std::unique_ptr<QSvgNode>(child), *id);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QSvgStructureNode, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSvgStructureNode() {
+  return new QMetaType(QMetaType::fromType<QSvgStructureNode>());
+}

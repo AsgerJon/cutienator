@@ -25,6 +25,9 @@
     "ritual_list_add_QMqttTopicName": ["nothing", "address", "address"],
     "ritual_list_size_QMqttTopicName": ["long long", "address"],
     "ritual_list_at_QMqttTopicName": ["address", "address", "long long"],
-    "ritual_list_drop_QMqttTopicName": ["nothing", "address"]
+    "ritual_list_drop_QMqttTopicName": ["nothing", "address"],
+    "ritual_meta_type_QMqttTopicName": ["address"],
+    "ritual_list_meta_type_QMqttTopicName": ["address"],
+    "ritual_list_meta_sequence_QMqttTopicName": ["address"]
   }
 }

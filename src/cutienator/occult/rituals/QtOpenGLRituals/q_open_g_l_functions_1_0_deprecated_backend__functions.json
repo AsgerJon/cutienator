@@ -1561,6 +1561,9 @@
     ],
     "ritual_set_38QOpenGLFunctions_1_0_DeprecatedBackend9Functions7NewList": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QOpenGLFunctions_1_0_DeprecatedBackend_Functions": [
+      "address"
     ]
   }
 }

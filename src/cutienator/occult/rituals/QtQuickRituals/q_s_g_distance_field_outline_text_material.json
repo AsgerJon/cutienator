@@ -23,6 +23,7 @@
     ],
     "ritual_own_ZNK35QSGDistanceFieldOutlineTextMaterial12createShaderEN20QSGRendererInterface10RenderModeE": [
       "address", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QSGDistanceFieldOutlineTextMaterial": ["address"]
   }
 }

@@ -30,6 +30,7 @@
     "ritual_drop_QQsbCollection__QQsbCollection_EntryMap": [
       "nothing", "address"
     ],
-    "ritual_ZN14QQsbCollectionC1Ev": ["address"]
+    "ritual_ZN14QQsbCollectionC1Ev": ["address"],
+    "ritual_meta_type_QQsbCollection": ["address"]
   }
 }

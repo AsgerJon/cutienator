@@ -70,6 +70,13 @@
     "ritual_list_drop_QSize": ["nothing", "address"],
     "ritual_ZN5QSize6rwidthEv": ["address", "address"],
     "ritual_ZN5QSize7rheightEv": ["address", "address"],
-    "ritual_ZN5QSizeC1ERKS_": ["address", "address"]
+    "ritual_ZN5QSizeC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QSize": ["address"],
+    "ritual_list_meta_type_QSize": ["address"],
+    "ritual_list_meta_sequence_QSize": ["address"],
+    "ritual_map_meta_type_QMap_int_QSize": ["address"],
+    "ritual_map_meta_association_QMap_int_QSize": ["address"],
+    "ritual_map_meta_type_QHash_QString_QSize": ["address"],
+    "ritual_map_meta_association_QHash_QString_QSize": ["address"]
   }
 }

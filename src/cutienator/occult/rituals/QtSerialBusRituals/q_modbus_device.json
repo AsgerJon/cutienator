@@ -60,6 +60,8 @@
     ],
     "ritual_list_drop_QModbusDevice__IntermediateError": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_list_meta_type_QModbusDevice__IntermediateError": ["address"],
+    "ritual_list_meta_sequence_QModbusDevice__IntermediateError": ["address"]
   }
 }

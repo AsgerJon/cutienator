@@ -57,6 +57,7 @@
     ],
     "ritual_set_24QGraphicsLayoutStyleInfo13m_styleOption": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QGraphicsLayoutStyleInfo": ["address"]
   }
 }

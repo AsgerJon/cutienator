@@ -28,6 +28,7 @@
     ],
     "ritual_own_ZN18qdesigner_internal20DeleteTabPageCommand4undoEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_qdesigner_internal_DeleteTabPageCommand": ["address"]
   }
 }

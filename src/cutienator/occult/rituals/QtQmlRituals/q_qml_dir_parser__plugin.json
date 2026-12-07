@@ -27,6 +27,9 @@
     "ritual_list_at_QQmlDirParser__Plugin": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QQmlDirParser__Plugin": ["nothing", "address"]
+    "ritual_list_drop_QQmlDirParser__Plugin": ["nothing", "address"],
+    "ritual_meta_type_QQmlDirParser_Plugin": ["address"],
+    "ritual_list_meta_type_QQmlDirParser__Plugin": ["address"],
+    "ritual_list_meta_sequence_QQmlDirParser__Plugin": ["address"]
   }
 }

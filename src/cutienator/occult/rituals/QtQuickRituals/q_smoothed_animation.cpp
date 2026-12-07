@@ -1059,3 +1059,23 @@ void ritual_map_drop_QHash_QQmlProperty_QSmoothedAnimation_ptr(
     QHash<QQmlProperty, QSmoothedAnimation *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QHash<QQmlProperty, QSmoothedAnimation *>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_QQmlProperty_QSmoothedAnimation_ptr() {
+  return new QMetaType(QMetaType::fromType<QHash<QQmlProperty, QSmoothedAnimation *>>());
+}
+
+//  the QMetaAssociation of QHash<QQmlProperty, QSmoothedAnimation *>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_QQmlProperty_QSmoothedAnimation_ptr() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<QQmlProperty, QSmoothedAnimation *>>());
+}

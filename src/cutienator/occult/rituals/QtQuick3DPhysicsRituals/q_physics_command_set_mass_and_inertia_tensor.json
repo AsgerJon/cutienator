@@ -22,6 +22,10 @@
     ],
     "ritual_set_38QPhysicsCommandSetMassAndInertiaTensor7inertia": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QPhysicsCommandSetMassAndInertiaTensor": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QPhysicsCommandSetMassAndInertiaTensor": ["address"]
   }
 }

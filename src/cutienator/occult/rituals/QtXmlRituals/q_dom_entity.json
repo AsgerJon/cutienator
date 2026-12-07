@@ -12,6 +12,7 @@
     "ritual_ZNK10QDomEntity12notationNameEv": ["text", "address"],
     "ritual_ZNK10QDomEntity8nodeTypeEv": ["int", "address"],
     "ritual_ZN10QDomEntityC1EP17QDomEntityPrivate": ["address", "address"],
-    "ritual_ZN10QDomEntityD1Ev": ["nothing", "address"]
+    "ritual_ZN10QDomEntityD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QDomEntity": ["address"]
   }
 }

@@ -175,3 +175,32 @@ void ritual_set_12QIconDirInfo7context(
 }
 
 #endif  // !defined(QT_NO_ICON)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if !defined(QT_NO_ICON)
+
+//  the QMetaType of QIconDirInfo, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QIconDirInfo() {
+  return new QMetaType(QMetaType::fromType<QIconDirInfo>());
+}
+
+//  the QMetaType of QList<QIconDirInfo>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QIconDirInfo() {
+  return new QMetaType(QMetaType::fromType<QList<QIconDirInfo>>());
+}
+
+//  the QMetaSequence of QList<QIconDirInfo>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QIconDirInfo() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QIconDirInfo>>());
+}
+
+#endif  // !defined(QT_NO_ICON)

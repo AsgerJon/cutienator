@@ -41,6 +41,9 @@
     "ritual_list_at_QQuick3DProfilerData": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QQuick3DProfilerData": ["nothing", "address"]
+    "ritual_list_drop_QQuick3DProfilerData": ["nothing", "address"],
+    "ritual_meta_type_QQuick3DProfilerData": ["address"],
+    "ritual_list_meta_type_QQuick3DProfilerData": ["address"],
+    "ritual_list_meta_sequence_QQuick3DProfilerData": ["address"]
   }
 }

@@ -63,6 +63,7 @@
     ],
     "ritual_set_14QQuick3DXrView10TouchState10uvPosition": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuick3DXrView_TouchState": ["address"]
   }
 }

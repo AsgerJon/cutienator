@@ -123,6 +123,9 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
   - Each name of Qt's qdesigner_internal::QLayoutSupport that has no cute
     function yet, 'setCurrentCell', holds a function that raises
     'NotImplementedError', and its docstring says why.
+  - Qt's qdesigner_internal::QLayoutSupport has static functions beside
+    functions of the object at 'findItemAt'. Through an object, as in C++, a
+    call only a static function takes is handed to it, through the class.
   """
 
   #  The enums Qt writes inside qdesigner_internal::QLayoutSupport, each a
@@ -760,6 +763,18 @@ class QLayoutSupport(QObject, QDesignerLayoutDecorationExtension):
         'Layoutii',
         CuteMixin._addressOf(gridLayout), row, column,
     )
+
+  @overload(QGridLayout, int, int)
+  @overload(NoneType, int, int)
+  def findItemAt(self, *args: object, **kwargs: object) -> int:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'qdesigner_internal.QLayoutSupport.findItemAt(...)', which calls Qt's
+    'static int qdesigner_internal::QLayoutSupport::findItemAt(QGridLayout
+    *a0, int row, int column)'.
+    """
+    return qdesigner_internal.QLayoutSupport.findItemAt(*args, **kwargs)
 
   @overload(QWidget)
   @overload(NoneType)

@@ -28,6 +28,7 @@
       "address",
       "address"
     ],
-    "ritual_ZN6QQmlJS3AST14ExpressionNodeC1Ev": ["address", "address"]
+    "ritual_ZN6QQmlJS3AST14ExpressionNodeC1Ev": ["address", "address"],
+    "ritual_meta_type_QQmlJS_AST_ExpressionNode": ["address"]
   }
 }

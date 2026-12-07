@@ -47,6 +47,7 @@
     ],
     "ritual_set_27QSortFilterProxyModelHelper7Mapping13source_parent": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSortFilterProxyModelHelper_Mapping": ["address"]
   }
 }

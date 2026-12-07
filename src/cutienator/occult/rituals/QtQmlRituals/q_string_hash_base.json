@@ -71,6 +71,7 @@
       "unsigned int", "address"
     ],
     "ritual_ZN15QStringHashBaseC1Ev": ["address"],
-    "ritual_ZN15QStringHashBaseC1ERKS_": ["address", "address"]
+    "ritual_ZN15QStringHashBaseC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QStringHashBase": ["address"]
   }
 }

@@ -20,6 +20,7 @@
     "ritual_get_20QHttpHeaderRangeSpec3end": ["address", "address"],
     "ritual_set_20QHttpHeaderRangeSpec3end": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QHttpHeaderRangeSpec": ["address"]
   }
 }

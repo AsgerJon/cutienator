@@ -19,6 +19,10 @@
     ],
     "ritual_ZN22QScxmlDataModelPrivate34_qt_property_m_stateMachine_offsetEv": [
       "size_t"
-    ]
+    ],
+    "ritual_take_QScxmlDataModelPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QScxmlDataModelPrivate": ["address"]
   }
 }

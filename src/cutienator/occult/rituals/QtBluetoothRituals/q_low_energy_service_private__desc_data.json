@@ -23,6 +23,7 @@
     ],
     "ritual_set_24QLowEnergyServicePrivate8DescData4uuid": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QLowEnergyServicePrivate_DescData": ["address"]
   }
 }

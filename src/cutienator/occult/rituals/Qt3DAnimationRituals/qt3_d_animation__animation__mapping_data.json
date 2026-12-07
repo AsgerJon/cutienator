@@ -78,6 +78,13 @@
     ],
     "ritual_list_drop_Qt3DAnimation__Animation__MappingData": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_Qt3DAnimation_Animation_MappingData": ["address"],
+    "ritual_list_meta_type_Qt3DAnimation__Animation__MappingData": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_Qt3DAnimation__Animation__MappingData": [
+      "address"
     ]
   }
 }

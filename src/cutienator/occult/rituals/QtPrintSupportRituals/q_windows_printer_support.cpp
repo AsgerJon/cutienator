@@ -251,3 +251,21 @@ QList<QString> *ritual_own_ZNK22QWindowsPrinterSupport23availablePrintDeviceIdsE
 
 #endif  // !defined(QT_NO_PRINTER)
 #endif  // defined(Q_OS_WIN)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if defined(Q_OS_WIN)
+#if !defined(QT_NO_PRINTER)
+
+//  the QMetaType of QWindowsPrinterSupport, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QWindowsPrinterSupport() {
+  return new QMetaType(QMetaType::fromType<QWindowsPrinterSupport>());
+}
+
+#endif  // !defined(QT_NO_PRINTER)
+#endif  // defined(Q_OS_WIN)

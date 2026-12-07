@@ -23,6 +23,7 @@
     "ritual_ZNK3QV410DateObject8toStringEv": ["text", "address"],
     "ritual_ZN3QV410DateObject21componentsToTimestampEdddddddPNS_15ExecutionEngineE": [
       "double", "double", "double", "double", "double", "double", "double", "double", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_DateObject": ["address"]
   }
 }

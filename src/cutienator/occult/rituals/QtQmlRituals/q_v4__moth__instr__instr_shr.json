@@ -9,6 +9,7 @@
     "ritual_ZN3QV44Moth5Instr9instr_ShrC1Ev": ["address"],
     "ritual_ZN3QV44Moth5Instr9instr_ShrC1ERKS2_": ["address", "address"],
     "ritual_get_3QV44Moth5Instr9instr_Shr3lhs": ["int", "address"],
-    "ritual_set_3QV44Moth5Instr9instr_Shr3lhs": ["nothing", "address", "int"]
+    "ritual_set_3QV44Moth5Instr9instr_Shr3lhs": ["nothing", "address", "int"],
+    "ritual_meta_type_QV4_Moth_Instr_instr_Shr": ["address"]
   }
 }

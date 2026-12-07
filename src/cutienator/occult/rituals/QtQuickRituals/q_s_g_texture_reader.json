@@ -16,6 +16,7 @@
     "ritual_get_16QSGTextureReader8m_reader": ["address", "address"],
     "ritual_set_16QSGTextureReader8m_reader": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSGTextureReader": ["address"]
   }
 }

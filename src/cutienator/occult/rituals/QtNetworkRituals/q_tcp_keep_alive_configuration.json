@@ -32,6 +32,7 @@
     "ritual_get_26QTcpKeepAliveConfiguration10probeCount": ["int", "address"],
     "ritual_set_26QTcpKeepAliveConfiguration10probeCount": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QTcpKeepAliveConfiguration": ["address"]
   }
 }

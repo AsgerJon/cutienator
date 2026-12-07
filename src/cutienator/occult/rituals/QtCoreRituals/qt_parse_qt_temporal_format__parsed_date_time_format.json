@@ -19,6 +19,9 @@
     ],
     "ritual_set_23QtParseQtTemporalFormat20ParsedDateTimeFormat6fields": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QtParseQtTemporalFormat_ParsedDateTimeFormat": [
+      "address"
     ]
   }
 }

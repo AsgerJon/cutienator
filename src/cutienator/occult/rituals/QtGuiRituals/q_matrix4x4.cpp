@@ -872,3 +872,32 @@ void ritual_set_10QMatrix4x48flagBits(QMatrix4x4 *self, int value) {
 }
 
 #endif  // !defined(QT_NO_MATRIX4X4)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if !defined(QT_NO_MATRIX4X4)
+
+//  the QMetaType of QMatrix4x4, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QMatrix4x4() {
+  return new QMetaType(QMetaType::fromType<QMatrix4x4>());
+}
+
+//  the QMetaType of QList<QMatrix4x4>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QMatrix4x4() {
+  return new QMetaType(QMetaType::fromType<QList<QMatrix4x4>>());
+}
+
+//  the QMetaSequence of QList<QMatrix4x4>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QMatrix4x4() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QMatrix4x4>>());
+}
+
+#endif  // !defined(QT_NO_MATRIX4X4)

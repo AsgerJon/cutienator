@@ -1445,6 +1445,137 @@ else:
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QDrawBorderPixmap', 'QMdi', 'QStyleHelper', 'QTest', 'QtGraphicsAnchorLayout',)
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_q_bsp_tree', 'QBspTree.Data'): 'QBspTree.Data',
+      ('_q_bsp_tree', 'QBspTree.Node'): 'QBspTree.Node',
+      ('_q_dock_widget_private',
+       'QDockWidgetPrivate.DragState'):
+          'QDockWidgetPrivate.DragState',
+      ('_q_file_dialog_private',
+       'QFileDialogPrivate.HistoryItem'):
+          'QFileDialogPrivate.HistoryItem',
+      ('_q_form_layout',
+       'QFormLayout.TakeRowResult'):
+          'QFormLayout.TakeRowResult',
+      ('_q_gesture_manager',
+       'QGestureManager.ObjectGesture'):
+          'QGestureManager.ObjectGesture',
+      ('_q_graphics_anchor_layout_private',
+       'QGraphicsAnchorLayoutPrivate.GraphParts'):
+          'QGraphicsAnchorLayoutPrivate.GraphParts',
+      ('_q_graphics_item_cache',
+       'QGraphicsItemCache.DeviceData'):
+          'QGraphicsItemCache.DeviceData',
+      ('_q_graphics_item_private',
+       'QGraphicsItemPrivate.ExtraStruct'):
+          'QGraphicsItemPrivate.ExtraStruct',
+      ('_q_graphics_item_private',
+       'QGraphicsItemPrivate.TransformData'):
+          'QGraphicsItemPrivate.TransformData',
+      ('_q_graphics_scene_bsp_tree',
+       'QGraphicsSceneBspTree.Node'):
+          'QGraphicsSceneBspTree.Node',
+      ('_q_graphics_scene_private',
+       'QGraphicsScenePrivate.UpdatedRectsCmp'):
+          'QGraphicsScenePrivate.UpdatedRectsCmp',
+      ('_q_graphics_widget_private',
+       'QGraphicsWidgetPrivate.WindowData'):
+          'QGraphicsWidgetPrivate.WindowData',
+      ('_q_header_view_private',
+       'QHeaderViewPrivate.LayoutChangeItem'):
+          'QHeaderViewPrivate.LayoutChangeItem',
+      ('_q_header_view_private',
+       'QHeaderViewPrivate.SectionItem'):
+          'QHeaderViewPrivate.SectionItem',
+      ('_q_line_edit_private',
+       'QLineEditPrivate.SideWidgetEntry'):
+          'QLineEditPrivate.SideWidgetEntry',
+      ('_q_line_edit_private',
+       'QLineEditPrivate.SideWidgetLocation'):
+          'QLineEditPrivate.SideWidgetLocation',
+      ('_q_line_edit_private',
+       'QLineEditPrivate.SideWidgetParameters'):
+          'QLineEditPrivate.SideWidgetParameters',
+      ('_q_mdi__control_container',
+       'ControlContainer'):
+          'QMdi.ControlContainer',
+      ('_q_mdi__icon_tiler', 'IconTiler'): 'QMdi.IconTiler',
+      ('_q_mdi__min_overlap_placer',
+       'MinOverlapPlacer'):
+          'QMdi.MinOverlapPlacer',
+      ('_q_mdi__placer', 'Placer'): 'QMdi.Placer',
+      ('_q_mdi__rearranger', 'Rearranger'): 'QMdi.Rearranger',
+      ('_q_mdi__regular_tiler', 'RegularTiler'): 'QMdi.RegularTiler',
+      ('_q_mdi__simple_cascader', 'SimpleCascader'): 'QMdi.SimpleCascader',
+      ('_q_mdi_sub_window_private',
+       'QMdiSubWindowPrivate.OperationInfo'):
+          'QMdiSubWindowPrivate.OperationInfo',
+      ('_q_menu_private',
+       'QMenuPrivate.DelayState'):
+          'QMenuPrivate.DelayState',
+      ('_q_menu_private',
+       'QMenuPrivate.QMenuCaused'):
+          'QMenuPrivate.QMenuCaused',
+      ('_q_menu_private',
+       'QMenuPrivate.QMenuScroller'):
+          'QMenuPrivate.QMenuScroller',
+      ('_q_menu_private',
+       'QMenuPrivate.ScrollerTearOffItem'):
+          'QMenuPrivate.ScrollerTearOffItem',
+      ('_q_scroller_private',
+       'QScrollerPrivate.ScrollSegment'):
+          'QScrollerPrivate.ScrollSegment',
+      ('_q_size_policy', 'QSizePolicy.Bits'): 'QSizePolicy.Bits',
+      ('_q_span_collection', 'QSpanCollection.Span'): 'QSpanCollection.Span',
+      ('_q_tab_bar_private', 'QTabBarPrivate.Tab'): 'QTabBarPrivate.Tab',
+      ('_q_tab_bar_private',
+       'QTabBarPrivate.Tab.TabBarAnimation'):
+          'QTabBarPrivate.Tab.TabBarAnimation',
+      ('_q_test__q_touch_event_widget_sequence',
+       'QTouchEventWidgetSequence'):
+          'QTest.QTouchEventWidgetSequence',
+      ('_q_text_edit',
+       'QTextEdit.ExtraSelection'):
+          'QTextEdit.ExtraSelection',
+      ('_q_tool_bar_private',
+       'QToolBarPrivate.DragState'):
+          'QToolBarPrivate.DragState',
+      ('_q_tree_model', 'QTreeModel.SkipSorting'): 'QTreeModel.SkipSorting',
+      ('_q_tree_view_private',
+       'QTreeViewPrivate.AnimatedOperation'):
+          'QTreeViewPrivate.AnimatedOperation',
+      ('_q_url_model', 'QUrlModel.WatchItem'): 'QUrlModel.WatchItem',
+      ('_q_widget_line_control',
+       'QWidgetLineControl.Command'):
+          'QWidgetLineControl.Command',
+      ('_q_widget_line_control',
+       'QWidgetLineControl.MaskInputData'):
+          'QWidgetLineControl.MaskInputData',
+      ('_q_widget_private',
+       'QWidgetPrivate.TextureData'):
+          'QWidgetPrivate.TextureData',
+      ('_qt_graphics_anchor_layout__anchor_data',
+       'AnchorData'):
+          'QtGraphicsAnchorLayout.AnchorData',
+      ('_qt_graphics_anchor_layout__anchor_vertex',
+       'AnchorVertex'):
+          'QtGraphicsAnchorLayout.AnchorVertex',
+      ('_qt_graphics_anchor_layout__anchor_vertex_pair',
+       'AnchorVertexPair'):
+          'QtGraphicsAnchorLayout.AnchorVertexPair',
+      ('_qt_graphics_anchor_layout__graph_path',
+       'GraphPath'):
+          'QtGraphicsAnchorLayout.GraphPath',
+      ('_qt_graphics_anchor_layout__parallel_anchor_data',
+       'ParallelAnchorData'):
+          'QtGraphicsAnchorLayout.ParallelAnchorData',
+      ('_qt_graphics_anchor_layout__sequential_anchor_data',
+       'SequentialAnchorData'):
+          'QtGraphicsAnchorLayout.SequentialAnchorData',
+  }
 
 
   def __getattr__(name: str) -> Any:

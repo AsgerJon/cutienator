@@ -184,6 +184,9 @@
     ],
     "ritual_set_10Qt3DExtras32QNormalDiffuseMapMaterialPrivate11m_filterKey": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_Qt3DExtras_QNormalDiffuseMapMaterialPrivate": [
+      "address"
     ]
   }
 }

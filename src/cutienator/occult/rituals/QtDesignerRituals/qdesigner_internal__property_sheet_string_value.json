@@ -31,6 +31,9 @@
     ],
     "ritual_set_18qdesigner_internal24PropertySheetStringValue7m_value": [
       "nothing", "address", "text"
+    ],
+    "ritual_meta_type_qdesigner_internal_PropertySheetStringValue": [
+      "address"
     ]
   }
 }

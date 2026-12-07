@@ -19,6 +19,9 @@
     ],
     "ritual_set_39QSSGShaderParticleMaterialKeyProperties17StringSizeVisitor4size": [
       "nothing", "address", "long long"
+    ],
+    "ritual_meta_type_QSSGShaderParticleMaterialKeyProperties_StringSizeVisitor": [
+      "address"
     ]
   }
 }

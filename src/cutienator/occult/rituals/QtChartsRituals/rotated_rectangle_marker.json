@@ -10,6 +10,7 @@
     ],
     "ritual_ZN22RotatedRectangleMarker7polygonEdddd": [
       "address", "double", "double", "double", "double"
-    ]
+    ],
+    "ritual_meta_type_RotatedRectangleMarker": ["address"]
   }
 }

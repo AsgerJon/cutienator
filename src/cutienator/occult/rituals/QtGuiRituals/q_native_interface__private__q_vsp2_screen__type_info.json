@@ -10,6 +10,9 @@
     ],
     "ritual_ZN16QNativeInterface7Private11QVsp2Screen8TypeInfoD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QNativeInterface_Private_QVsp2Screen_TypeInfo": [
+      "address"
     ]
   }
 }

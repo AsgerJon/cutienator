@@ -23,6 +23,7 @@
     "ritual_get_27QMetalSwapChainRenderTarget1d": ["address", "address"],
     "ritual_set_27QMetalSwapChainRenderTarget1d": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QMetalSwapChainRenderTarget": ["address"]
   }
 }

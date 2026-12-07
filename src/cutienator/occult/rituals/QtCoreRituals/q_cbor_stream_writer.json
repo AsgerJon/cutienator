@@ -76,6 +76,7 @@
     "ritual_ZN17QCborStreamWriter8startMapEy": [
       "nothing", "address", "unsigned long long"
     ],
-    "ritual_ZN17QCborStreamWriter6endMapEv": ["bool", "address"]
+    "ritual_ZN17QCborStreamWriter6endMapEv": ["bool", "address"],
+    "ritual_meta_type_QCborStreamWriter": ["address"]
   }
 }

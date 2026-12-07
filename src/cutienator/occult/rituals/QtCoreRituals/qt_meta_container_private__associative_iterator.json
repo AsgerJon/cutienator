@@ -30,6 +30,9 @@
     ],
     "ritual_ZN22QtMetaContainerPrivate19AssociativeIteratorC1ERKS0_": [
       "address", "address"
+    ],
+    "ritual_meta_type_QtMetaContainerPrivate_AssociativeIterator": [
+      "address"
     ]
   }
 }

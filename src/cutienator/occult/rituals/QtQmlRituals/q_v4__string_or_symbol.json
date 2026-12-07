@@ -19,6 +19,7 @@
     "ritual_ZNK3QV414StringOrSymbol13toPropertyKeyEv": [
       "address", "address"
     ],
-    "ritual_ZNK3QV414StringOrSymbol9toQStringEv": ["text", "address"]
+    "ritual_ZNK3QV414StringOrSymbol9toQStringEv": ["text", "address"],
+    "ritual_meta_type_QV4_StringOrSymbol": ["address"]
   }
 }

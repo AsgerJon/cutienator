@@ -32,6 +32,7 @@
     ],
     "ritual_set_26QQmlInstantiationInterrupt8runWhile": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlInstantiationInterrupt": ["address"]
   }
 }

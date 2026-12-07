@@ -41,6 +41,14 @@ else:
       'QPdfViewPrivate': '_q_pdf_view_private',
       'QPdfPageSelectorSpinBox': '_q_pdf_page_selector_spin_box',
   }
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_q_pdf_view_private',
+       'QPdfViewPrivate.DocumentLayout'):
+          'QPdfViewPrivate.DocumentLayout',
+  }
 
 
   def __getattr__(name: str) -> Any:

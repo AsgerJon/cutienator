@@ -19,6 +19,8 @@ from ..occult import Rituals
 from ..QtCore import QHash
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never
+
   from ..QtCore import QDebug, QVariant
   from . import QOpcUaStructureDefinition
 else:

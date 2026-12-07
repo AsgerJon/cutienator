@@ -176,3 +176,19 @@ void ritual_set_10QIconTheme7m_valid(QIconTheme *self, bool value) {
 }
 
 #endif  // !defined(QT_NO_ICON)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if !defined(QT_NO_ICON)
+
+//  the QMetaType of QIconTheme, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QIconTheme() {
+  return new QMetaType(QMetaType::fromType<QIconTheme>());
+}
+
+#endif  // !defined(QT_NO_ICON)

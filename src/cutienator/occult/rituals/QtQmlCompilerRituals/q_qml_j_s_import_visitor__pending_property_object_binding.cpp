@@ -127,3 +127,32 @@ void ritual_ZN19QQmlJSImportVisitor28PendingPropertyObjectBindingD1Ev(
     QQmlJSImportVisitor::PendingPropertyObjectBinding *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QQmlJSImportVisitor::PendingPropertyObjectBinding, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlJSImportVisitor_PendingPropertyObjectBinding() {
+  return new QMetaType(QMetaType::fromType<QQmlJSImportVisitor::PendingPropertyObjectBinding>());
+}
+
+//  the QMetaType of
+//      QList<QQmlJSImportVisitor::PendingPropertyObjectBinding>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QQmlJSImportVisitor__PendingPropertyObjectBinding() {
+  return new QMetaType(QMetaType::fromType<QList<QQmlJSImportVisitor::PendingPropertyObjectBinding>>());
+}
+
+//  the QMetaSequence of
+//      QList<QQmlJSImportVisitor::PendingPropertyObjectBinding>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QQmlJSImportVisitor__PendingPropertyObjectBinding() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QQmlJSImportVisitor::PendingPropertyObjectBinding>>());
+}

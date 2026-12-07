@@ -29,6 +29,7 @@
     "ritual_get_10QLocalTime17SystemMillisRange7maxClip": ["bool", "address"],
     "ritual_set_10QLocalTime17SystemMillisRange7maxClip": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QLocalTime_SystemMillisRange": ["address"]
   }
 }

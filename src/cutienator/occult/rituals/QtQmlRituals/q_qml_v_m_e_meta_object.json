@@ -222,6 +222,10 @@
     "ritual_get_17QQmlVMEMetaObject12m_numAliases": ["int", "address"],
     "ritual_set_17QQmlVMEMetaObject12m_numAliases": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_own_ZN17QQmlVMEMetaObject8metaCallEP7QObjectN11QMetaObject4CallEiPPv": [
+      "int", "address", "address", "int", "int", "address"
+    ],
+    "ritual_meta_type_QQmlVMEMetaObject": ["address"]
   }
 }

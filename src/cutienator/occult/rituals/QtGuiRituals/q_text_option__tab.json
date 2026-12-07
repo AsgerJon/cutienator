@@ -24,6 +24,9 @@
     "ritual_list_add_QTextOption__Tab": ["nothing", "address", "address"],
     "ritual_list_size_QTextOption__Tab": ["long long", "address"],
     "ritual_list_at_QTextOption__Tab": ["address", "address", "long long"],
-    "ritual_list_drop_QTextOption__Tab": ["nothing", "address"]
+    "ritual_list_drop_QTextOption__Tab": ["nothing", "address"],
+    "ritual_meta_type_QTextOption_Tab": ["address"],
+    "ritual_list_meta_type_QTextOption__Tab": ["address"],
+    "ritual_list_meta_sequence_QTextOption__Tab": ["address"]
   }
 }

@@ -58,6 +58,8 @@
     "ritual_ZN8QGeoPath6d_funcEv": ["address", "address"],
     "ritual_ZNK8QGeoPath6d_funcEv": ["address", "address"],
     "ritual_ZlsR11QDataStreamRK8QGeoPath": ["address", "address", "address"],
-    "ritual_ZrsR11QDataStreamR8QGeoPath": ["address", "address", "address"]
+    "ritual_ZrsR11QDataStreamR8QGeoPath": ["address", "address", "address"],
+    "ritual_meta_type_QGeoPath": ["address"],
+    "ritual_method_list_QGeoPath": ["address"]
   }
 }

@@ -18,6 +18,7 @@
     "ritual_set_16QLottieTextLayer8CharInfo9glyphPath": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN16QLottieTextLayer8CharInfoD1Ev": ["nothing", "address"]
+    "ritual_ZN16QLottieTextLayer8CharInfoD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QLottieTextLayer_CharInfo": ["address"]
   }
 }

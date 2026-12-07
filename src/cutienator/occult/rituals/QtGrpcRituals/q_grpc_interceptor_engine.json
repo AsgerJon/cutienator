@@ -43,6 +43,7 @@
     ],
     "ritual_get_22QGrpcInterceptorEngine15m_parentChannel": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QGrpcInterceptorEngine": ["address"]
   }
 }

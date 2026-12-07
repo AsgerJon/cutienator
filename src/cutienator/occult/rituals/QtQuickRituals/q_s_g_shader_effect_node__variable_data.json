@@ -42,6 +42,11 @@
     ],
     "ritual_list_drop_QSGShaderEffectNode__VariableData": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QSGShaderEffectNode_VariableData": ["address"],
+    "ritual_list_meta_type_QSGShaderEffectNode__VariableData": ["address"],
+    "ritual_list_meta_sequence_QSGShaderEffectNode__VariableData": [
+      "address"
     ]
   }
 }

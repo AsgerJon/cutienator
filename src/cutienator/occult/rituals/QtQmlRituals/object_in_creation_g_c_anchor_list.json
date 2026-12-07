@@ -22,6 +22,7 @@
     ],
     "ritual_set_28ObjectInCreationGCAnchorList15allocationScope": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_ObjectInCreationGCAnchorList": ["address"]
   }
 }

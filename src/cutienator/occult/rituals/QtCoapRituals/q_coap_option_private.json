@@ -13,6 +13,7 @@
     "ritual_get_18QCoapOptionPrivate5value": ["address", "address"],
     "ritual_set_18QCoapOptionPrivate5value": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QCoapOptionPrivate": ["address"]
   }
 }

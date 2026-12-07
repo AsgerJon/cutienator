@@ -88,6 +88,13 @@ class QWaylandCompositorExtension(QWaylandObject):
   - Qt tells when it has removed the C++ QWaylandCompositorExtension. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
+  - A class of a program built on QWaylandCompositorExtension writes a
+    function of '__virtual_functions__' in the shape of the cute function of
+    its name. Where Qt hands text as C has it, it is handed a 'str'; where Qt
+    hands memory, an address as a whole number, bytes as 'bytes', or memory
+    to fill as a memoryview for the call alone; a number Qt takes back
+    through its address it gives back after its result. See
+    'CuteMixin._turnHanded'.
   """
 
   #  The enums Qt writes inside QWaylandCompositorExtension, each a class in
@@ -176,18 +183,6 @@ class QWaylandCompositorExtension(QWaylandObject):
   __take_ritual__ = 'ritual_take_QWaylandCompositorExtension'
 
   #  The functions Qt calls itself that QWaylandCompositorExtension is the
-  #  first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'extensionInterface': (
-          'const struct wl_interface '
-          '*QWaylandCompositorExtension::extensionInterface() const',
-      ),
-  }
-
-  #  The functions Qt calls itself that QWaylandCompositorExtension is the
   #  first to declare. A class of a program built on it can write one anew,
   #  and Qt then calls that. For each name: the key C++ knows the function
   #  by, what it gives, and what it takes.
@@ -195,6 +190,11 @@ class QWaylandCompositorExtension(QWaylandObject):
       'initialize': (
           ('_ZN27QWaylandCompositorExtension10initializeEv',
            ('nothing', 'nothing', ''),
+           ()),
+      ),
+      'extensionInterface': (
+          ('_ZNK27QWaylandCompositorExtension18extensionInterfaceEv',
+           ('address', 'memory', ''),
            ()),
       ),
   }
@@ -283,8 +283,7 @@ class QWaylandCompositorExtension(QWaylandObject):
     -------
 
     Optional[int]
-      The address Qt gave back, a 'const struct wl_interface *', as a number;
-      None when Qt gave back no address.
+      The address to give Qt, a whole number, or None for no address.
     """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

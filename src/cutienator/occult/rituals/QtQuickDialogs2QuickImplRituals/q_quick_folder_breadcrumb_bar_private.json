@@ -164,6 +164,7 @@
     ],
     "ritual_set_32QQuickFolderBreadcrumbBarPrivate12repopulating": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QQuickFolderBreadcrumbBarPrivate": ["address"]
   }
 }

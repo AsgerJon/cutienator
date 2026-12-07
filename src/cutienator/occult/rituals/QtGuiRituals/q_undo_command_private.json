@@ -23,6 +23,7 @@
     "ritual_get_19QUndoCommandPrivate8obsolete": ["bool", "address"],
     "ritual_set_19QUndoCommandPrivate8obsolete": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QUndoCommandPrivate": ["address"]
   }
 }

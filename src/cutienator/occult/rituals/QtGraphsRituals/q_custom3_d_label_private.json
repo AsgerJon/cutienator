@@ -57,6 +57,10 @@
     ],
     "ritual_set_21QCustom3DLabelPrivate19m_facingCameraDirty": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_take_QCustom3DLabelPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QCustom3DLabelPrivate": ["address"]
   }
 }

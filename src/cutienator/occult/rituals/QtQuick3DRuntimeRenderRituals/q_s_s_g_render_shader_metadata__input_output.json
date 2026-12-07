@@ -51,6 +51,13 @@
     ],
     "ritual_list_drop_QSSGRenderShaderMetadata__InputOutput": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QSSGRenderShaderMetadata_InputOutput": ["address"],
+    "ritual_list_meta_type_QSSGRenderShaderMetadata__InputOutput": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QSSGRenderShaderMetadata__InputOutput": [
+      "address"
     ]
   }
 }

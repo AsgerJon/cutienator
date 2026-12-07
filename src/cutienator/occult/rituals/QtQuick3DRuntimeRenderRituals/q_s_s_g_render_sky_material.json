@@ -134,6 +134,7 @@
     ],
     "ritual_drop_QSSGRenderSkyMaterial__ssp_QSSGRhiShaderPipeline": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGRenderSkyMaterial": ["address"]
   }
 }

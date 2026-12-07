@@ -69,6 +69,7 @@
     "ritual_get_19QStorageInfoPrivate5ready": ["bool", "address"],
     "ritual_set_19QStorageInfoPrivate5ready": ["nothing", "address", "bool"],
     "ritual_get_19QStorageInfoPrivate5valid": ["bool", "address"],
-    "ritual_set_19QStorageInfoPrivate5valid": ["nothing", "address", "bool"]
+    "ritual_set_19QStorageInfoPrivate5valid": ["nothing", "address", "bool"],
+    "ritual_meta_type_QStorageInfoPrivate": ["address"]
   }
 }

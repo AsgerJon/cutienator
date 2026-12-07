@@ -342,6 +342,80 @@ else:
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('Qt3DRender',)
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_qt3_d_render__quick_render_node_factory',
+       'QuickRenderNodeFactory'):
+          'Qt3DRender.QuickRenderNodeFactory',
+      ('_qt3_d_render__quick_render_node_factory',
+       'QuickRenderNodeFactory.Type'):
+          'Qt3DRender.QuickRenderNodeFactory.Type',
+      ('_qt3_d_render__render__quick__quick3_d_effect',
+       'Quick3DEffect'):
+          'Qt3DRender.Render.Quick.Quick3DEffect',
+      ('_qt3_d_render__render__quick__quick3_d_layer_filter',
+       'Quick3DLayerFilter'):
+          'Qt3DRender.Render.Quick.Quick3DLayerFilter',
+      ('_qt3_d_render__render__quick__quick3_d_material',
+       'Quick3DMaterial'):
+          'Qt3DRender.Render.Quick.Quick3DMaterial',
+      ('_qt3_d_render__render__quick__quick3_d_memory_barrier',
+       'Quick3DMemoryBarrier'):
+          'Qt3DRender.Render.Quick.Quick3DMemoryBarrier',
+      ('_qt3_d_render__render__quick__quick3_d_parameter',
+       'Quick3DParameter'):
+          'Qt3DRender.Render.Quick.Quick3DParameter',
+      ('_qt3_d_render__render__quick__quick3_d_parameter_private',
+       'Quick3DParameterPrivate'):
+          'Qt3DRender.Render.Quick.Quick3DParameterPrivate',
+      ('_qt3_d_render__render__quick__quick3_d_ray_caster',
+       'Quick3DRayCaster'):
+          'Qt3DRender.Render.Quick.Quick3DRayCaster',
+      ('_qt3_d_render__render__quick__quick3_d_ray_caster_private',
+       'Quick3DRayCasterPrivate'):
+          'Qt3DRender.Render.Quick.Quick3DRayCasterPrivate',
+      ('_qt3_d_render__render__quick__quick3_d_render_pass',
+       'Quick3DRenderPass'):
+          'Qt3DRender.Render.Quick.Quick3DRenderPass',
+      ('_qt3_d_render__render__quick__quick3_d_render_pass_filter',
+       'Quick3DRenderPassFilter'):
+          'Qt3DRender.Render.Quick.Quick3DRenderPassFilter',
+      ('_qt3_d_render__render__quick__quick3_d_render_target_output',
+       'Quick3DRenderTargetOutput'):
+          'Qt3DRender.Render.Quick.Quick3DRenderTargetOutput',
+      ('_qt3_d_render__render__quick__quick3_d_scene',
+       'Quick3DScene'):
+          'Qt3DRender.Render.Quick.Quick3DScene',
+      ('_qt3_d_render__render__quick__quick3_d_screen_ray_caster',
+       'Quick3DScreenRayCaster'):
+          'Qt3DRender.Render.Quick.Quick3DScreenRayCaster',
+      ('_qt3_d_render__render__quick__quick3_d_screen_ray_caster_private',
+       'Quick3DScreenRayCasterPrivate'):
+          'Qt3DRender.Render.Quick.Quick3DScreenRayCasterPrivate',
+      ('_qt3_d_render__render__quick__quick3_d_shader_data',
+       'Quick3DShaderData'):
+          'Qt3DRender.Render.Quick.Quick3DShaderData',
+      ('_qt3_d_render__render__quick__quick3_d_shader_data_array',
+       'Quick3DShaderDataArray'):
+          'Qt3DRender.Render.Quick.Quick3DShaderDataArray',
+      ('_qt3_d_render__render__quick__quick3_d_state_set',
+       'Quick3DStateSet'):
+          'Qt3DRender.Render.Quick.Quick3DStateSet',
+      ('_qt3_d_render__render__quick__quick3_d_technique',
+       'Quick3DTechnique'):
+          'Qt3DRender.Render.Quick.Quick3DTechnique',
+      ('_qt3_d_render__render__quick__quick3_d_technique_filter',
+       'Quick3DTechniqueFilter'):
+          'Qt3DRender.Render.Quick.Quick3DTechniqueFilter',
+      ('_qt3_d_render__render__quick__quick3_d_texture_extension',
+       'Quick3DTextureExtension'):
+          'Qt3DRender.Render.Quick.Quick3DTextureExtension',
+      ('_qt3_d_render__render__quick__quick3_d_viewport',
+       'Quick3DViewport'):
+          'Qt3DRender.Render.Quick.Quick3DViewport',
+  }
 
 
   def __getattr__(name: str) -> Any:

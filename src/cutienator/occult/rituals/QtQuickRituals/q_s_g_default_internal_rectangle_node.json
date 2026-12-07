@@ -17,6 +17,7 @@
     ],
     "ritual_own_ZN31QSGDefaultInternalRectangleNode22updateMaterialBlendingEP6QFlagsIN7QSGNode13DirtyStateBitEE": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSGDefaultInternalRectangleNode": ["address"]
   }
 }

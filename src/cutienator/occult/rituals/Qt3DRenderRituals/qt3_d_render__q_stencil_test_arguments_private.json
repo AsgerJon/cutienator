@@ -37,6 +37,10 @@
     ],
     "ritual_set_10Qt3DRender28QStencilTestArgumentsPrivate17m_stencilFunction": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_take_Qt3DRender_QStencilTestArgumentsPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_Qt3DRender_QStencilTestArgumentsPrivate": ["address"]
   }
 }

@@ -99,6 +99,7 @@
     ],
     "ritual_ZN17QtProtobufPrivate14QProtobufOneofaSEOS0_": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QtProtobufPrivate_QProtobufOneof": ["address"]
   }
 }

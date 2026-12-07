@@ -42,6 +42,7 @@
     "ritual_get_10Qt3DRender6Render9Parameter8m_nameId": ["int", "address"],
     "ritual_set_10Qt3DRender6Render9Parameter8m_nameId": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_Render_Parameter": ["address"]
   }
 }

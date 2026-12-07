@@ -45,6 +45,7 @@
     "ritual_get_6QQmlSA19DocumentEditPrivate5q_ptr": ["address", "address"],
     "ritual_set_6QQmlSA19DocumentEditPrivate5q_ptr": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlSA_DocumentEditPrivate": ["address"]
   }
 }

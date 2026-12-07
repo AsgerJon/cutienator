@@ -52,6 +52,7 @@
     ],
     "ritual_ZN23QMqttLastWillProperties17setUserPropertiesERK19QMqttUserProperties": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QMqttLastWillProperties": ["address"]
   }
 }

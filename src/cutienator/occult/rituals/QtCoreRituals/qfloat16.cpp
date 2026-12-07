@@ -1751,3 +1751,13 @@ extern "C" Q_DECL_EXPORT
 float ritual_cute_qfloat16_to_float(const qfloat16 *self) {
   return static_cast<float>(*self);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  the QMetaType of qfloat16, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_qfloat16() {
+  return new QMetaType(QMetaType::fromType<qfloat16>());
+}

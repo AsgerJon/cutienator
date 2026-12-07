@@ -27,6 +27,7 @@
     "ritual_own_ZNK15QAccessibleMenu4roleEv": ["int", "address"],
     "ritual_own_ZNK15QAccessibleMenu12indexOfChildEPK20QAccessibleInterface": [
       "int", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QAccessibleMenu": ["address"]
   }
 }

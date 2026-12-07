@@ -20,6 +20,7 @@
     ],
     "ritual_set_33QWebSocketHandshakeOptionsPrivate12subprotocols": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QWebSocketHandshakeOptionsPrivate": ["address"]
   }
 }

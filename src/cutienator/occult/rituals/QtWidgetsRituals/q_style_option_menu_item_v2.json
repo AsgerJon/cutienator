@@ -18,6 +18,7 @@
     "ritual_get_22QStyleOptionMenuItemV26unused": ["int", "address"],
     "ritual_set_22QStyleOptionMenuItemV26unused": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QStyleOptionMenuItemV2": ["address"]
   }
 }

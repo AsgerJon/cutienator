@@ -33,6 +33,11 @@
     ],
     "ritual_ZN17QQmlJSShadowCheck15ResettableStoreD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QQmlJSShadowCheck_ResettableStore": ["address"],
+    "ritual_list_meta_type_QQmlJSShadowCheck__ResettableStore": ["address"],
+    "ritual_list_meta_sequence_QQmlJSShadowCheck__ResettableStore": [
+      "address"
     ]
   }
 }

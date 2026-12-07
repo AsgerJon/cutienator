@@ -9,86 +9,103 @@
 //  A QQmlEngineExtensionPlugin that Python can take functions over in. Every QQmlEngineExtensionPlugin
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
+typedef void (*CuteQQmlEngineExtensionPluginCall0)(const void *, QQmlEngine *, const char *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQQmlEngineExtensionPluginCall0)(const void *, QEvent *, int *);
+typedef bool (*CuteQQmlEngineExtensionPluginCall1)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQQmlEngineExtensionPluginCall1)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQQmlEngineExtensionPluginCall2)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQmlEngineExtensionPluginCall2)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQQmlEngineExtensionPluginCall3)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQmlEngineExtensionPluginCall3)(const void *, QChildEvent *, int *);
+typedef void (*CuteQQmlEngineExtensionPluginCall4)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQmlEngineExtensionPluginCall4)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQQmlEngineExtensionPluginCall5)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQQmlEngineExtensionPluginCall5)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQQmlEngineExtensionPluginCall6)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQQmlEngineExtensionPluginCall7)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQQmlEngineExtensionPlugin : public QQmlEngineExtensionPlugin {
 public:
   using QQmlEngineExtensionPlugin::QQmlEngineExtensionPlugin;
-  void *taken[7] = {};
+  void *taken[8] = {};
 
   bool take(const char *key, void *call) {
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN28QQmlEngineExtensionInterface16initializeEngineEP10QQmlEnginePKc")) {
       taken[0] = call;
       return true;
     }
-#endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
       taken[1] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[2] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[3] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[4] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[5] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[6] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[7] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
     return false;
   }
 
+  //  void QQmlEngineExtensionPlugin::initializeEngine(QQmlEngine *engine,
+  //      const char *uri)
+  void initializeEngine(QQmlEngine *engine, const char *uri) override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQQmlEngineExtensionPluginCall0 cuteCall = reinterpret_cast<CuteQQmlEngineExtensionPluginCall0>(taken[0]);
+      cuteCall(this, engine, uri, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QQmlEngineExtensionPlugin::initializeEngine(engine, uri);
+  }
+
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[0]) {
-      int handled = 0;
-      CuteQQmlEngineExtensionPluginCall0 call = reinterpret_cast<CuteQQmlEngineExtensionPluginCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQQmlEngineExtensionPluginCall1 cuteCall = reinterpret_cast<CuteQQmlEngineExtensionPluginCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -97,11 +114,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[1]) {
-      int handled = 0;
-      CuteQQmlEngineExtensionPluginCall1 call = reinterpret_cast<CuteQQmlEngineExtensionPluginCall1>(taken[1]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQQmlEngineExtensionPluginCall2 cuteCall = reinterpret_cast<CuteQQmlEngineExtensionPluginCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -110,11 +127,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[2]) {
-      int handled = 0;
-      CuteQQmlEngineExtensionPluginCall2 call = reinterpret_cast<CuteQQmlEngineExtensionPluginCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQQmlEngineExtensionPluginCall3 cuteCall = reinterpret_cast<CuteQQmlEngineExtensionPluginCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -123,11 +140,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[3]) {
-      int handled = 0;
-      CuteQQmlEngineExtensionPluginCall3 call = reinterpret_cast<CuteQQmlEngineExtensionPluginCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQQmlEngineExtensionPluginCall4 cuteCall = reinterpret_cast<CuteQQmlEngineExtensionPluginCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -136,11 +153,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQQmlEngineExtensionPluginCall4 call = reinterpret_cast<CuteQQmlEngineExtensionPluginCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQQmlEngineExtensionPluginCall5 cuteCall = reinterpret_cast<CuteQQmlEngineExtensionPluginCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -149,11 +166,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQQmlEngineExtensionPluginCall5 call = reinterpret_cast<CuteQQmlEngineExtensionPluginCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQQmlEngineExtensionPluginCall6 cuteCall = reinterpret_cast<CuteQQmlEngineExtensionPluginCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -162,11 +179,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQQmlEngineExtensionPluginCall6 call = reinterpret_cast<CuteQQmlEngineExtensionPluginCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQQmlEngineExtensionPluginCall7 cuteCall = reinterpret_cast<CuteQQmlEngineExtensionPluginCall7>(taken[7]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -304,4 +321,18 @@ bool ritual_take_QQmlEngineExtensionPlugin(
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QQmlEngineExtensionPlugin() {
   return &QQmlEngineExtensionPlugin::staticMetaObject;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QQmlEngineExtensionPlugin::initializeEngine(QQmlEngine *engine,
+//      const char *uri)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN25QQmlEngineExtensionPlugin16initializeEngineEP10QQmlEnginePKc(
+    QQmlEngineExtensionPlugin *self,
+    QQmlEngine *engine,
+    const char *uri) {
+  self->QQmlEngineExtensionPlugin::initializeEngine(engine, uri);
 }

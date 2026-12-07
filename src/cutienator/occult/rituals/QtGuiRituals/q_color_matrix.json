@@ -37,6 +37,7 @@
     "ritual_get_12QColorMatrix1g": ["address", "address"],
     "ritual_set_12QColorMatrix1g": ["nothing", "address", "address"],
     "ritual_get_12QColorMatrix1b": ["address", "address"],
-    "ritual_set_12QColorMatrix1b": ["nothing", "address", "address"]
+    "ritual_set_12QColorMatrix1b": ["nothing", "address", "address"],
+    "ritual_meta_type_QColorMatrix": ["address"]
   }
 }

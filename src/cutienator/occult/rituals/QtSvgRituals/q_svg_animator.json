@@ -21,6 +21,7 @@
     ],
     "ritual_own_ZN12QSvgAnimator15setAnimatorTimeEx": [
       "nothing", "address", "long long"
-    ]
+    ],
+    "ritual_meta_type_QSvgAnimator": ["address"]
   }
 }

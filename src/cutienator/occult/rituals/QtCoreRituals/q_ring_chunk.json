@@ -45,6 +45,9 @@
     "ritual_list_add_QRingChunk": ["nothing", "address", "address"],
     "ritual_list_size_QRingChunk": ["long long", "address"],
     "ritual_list_at_QRingChunk": ["address", "address", "long long"],
-    "ritual_list_drop_QRingChunk": ["nothing", "address"]
+    "ritual_list_drop_QRingChunk": ["nothing", "address"],
+    "ritual_meta_type_QRingChunk": ["address"],
+    "ritual_list_meta_type_QRingChunk": ["address"],
+    "ritual_list_meta_sequence_QRingChunk": ["address"]
   }
 }

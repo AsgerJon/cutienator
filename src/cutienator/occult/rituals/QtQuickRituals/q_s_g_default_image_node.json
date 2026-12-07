@@ -111,6 +111,7 @@
     ],
     "ritual_set_19QSGDefaultImageNode13m_ownsTexture": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QSGDefaultImageNode": ["address"]
   }
 }

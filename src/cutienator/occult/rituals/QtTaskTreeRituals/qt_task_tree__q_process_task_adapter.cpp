@@ -49,3 +49,22 @@ QtTaskTree::QProcessTaskAdapter *ritual_ZN10QtTaskTree19QProcessTaskAdapterC1ERK
 
 #endif  // QT_CONFIG(process)
 #endif  // (QT_CONFIG(process)) || (!QT_CONFIG(process))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if (QT_CONFIG(process)) || (!QT_CONFIG(process))
+#if QT_CONFIG(process)
+
+//  the QMetaType of QtTaskTree::QProcessTaskAdapter, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QtTaskTree_QProcessTaskAdapter() {
+  return new QMetaType(QMetaType::fromType<QtTaskTree::QProcessTaskAdapter>());
+}
+
+#endif  // QT_CONFIG(process)
+#endif  // (QT_CONFIG(process)) || (!QT_CONFIG(process))

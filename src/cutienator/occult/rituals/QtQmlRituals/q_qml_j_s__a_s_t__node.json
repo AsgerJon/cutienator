@@ -114,6 +114,9 @@
       "address", "address", "long long"
     ],
     "ritual_qset_drop_QQmlJS__AST__Node_ptr": ["nothing", "address"],
-    "ritual_ZN6QQmlJS3AST4NodeD1Ev": ["nothing", "address"]
+    "ritual_ZN6QQmlJS3AST4NodeD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QQmlJS_AST_Node": ["address"],
+    "ritual_qset_meta_type_QQmlJS__AST__Node_ptr": ["address"],
+    "ritual_qset_meta_sequence_QQmlJS__AST__Node_ptr": ["address"]
   }
 }

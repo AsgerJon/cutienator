@@ -36,6 +36,7 @@
     "ritual_ZN14QOpcUaArgument14setDescriptionERK19QOpcUaLocalizedText": [
       "nothing", "address", "address"
     ],
-    "ritual_drop_QOpcUaArgument__QList_quint32": ["nothing", "address"]
+    "ritual_drop_QOpcUaArgument__QList_quint32": ["nothing", "address"],
+    "ritual_meta_type_QOpcUaArgument": ["address"]
   }
 }

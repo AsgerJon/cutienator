@@ -7,15 +7,15 @@ QXmlReader binding of the Qt C++
 #  QtCore5Compat/qxml.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
-import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import abstract, overload
 
 from ..cute import CuteMixin, MetaCute, WAIT
+from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
   from . import QXmlContentHandler, QXmlDTDHandler, QXmlDeclHandler
   from . import QXmlEntityResolver, QXmlErrorHandler, QXmlInputSource
@@ -50,22 +50,14 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
   'property', 'setProperty', 'hasProperty', 'setEntityResolver',
   'entityResolver', 'setDTDHandler', 'DTDHandler', 'setContentHandler',
   'contentHandler', 'setErrorHandler', 'errorHandler', 'setLexicalHandler',
-  'lexicalHandler', 'setDeclHandler', 'declHandler', 'parse'. None can be
-  made from Python: one comes out of a function of another class that gives
-  one back.
+  'lexicalHandler', 'setDeclHandler', 'declHandler', 'parse'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QXmlReader::~QXmlReader()': the destructor: Python never removes a
     C++ QXmlReader.
-
-  What has no ritual
-  ------------------
-
-  1 of the 22 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the Cute++ class does not fill in every function it leaves
-  open.
 
   What to expect
   --------------
@@ -77,9 +69,12 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QXmlReader.
-  - Each name of Qt's QXmlReader that has no cute function yet, '__init__',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+  - A class of a program built on QXmlReader writes a function of
+    '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -99,27 +94,19 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QXmlReader'
 
-  #  The functions Qt calls itself that QXmlReader is the first to declare
-  #  and that cannot be handed to Python yet, each as Qt declares it. A class
-  #  of a program that writes one of them anew is refused, since Qt would
-  #  never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'feature': (
-          'bool QXmlReader::feature(const QString &, bool *) const',
-      ),
-      'property': (
-          'void *QXmlReader::property(const QString &, bool *) const',
-      ),
-      'setProperty': (
-          'void QXmlReader::setProperty(const QString &, void *)',
-      ),
-  }
-
   #  The functions Qt calls itself that QXmlReader is the first to declare. A
   #  class of a program built on it can write one anew, and Qt then calls
   #  that. For each name: the key C++ knows the function by, what it gives,
   #  and what it takes.
   __virtual_functions__ = {
+      'feature': (
+          ('_ZNK10QXmlReader7featureERK7QStringPb',
+           ('bool', 'number', ''),
+           (
+               ('address', 'text', ''),
+               ('address', 'number given back', 'bool'),
+           )),
+      ),
       'setFeature': (
           ('_ZN10QXmlReader10setFeatureERK7QStringb',
            ('nothing', 'nothing', ''),
@@ -133,6 +120,22 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
            ('bool', 'number', ''),
            (
                ('address', 'text', ''),
+           )),
+      ),
+      'property': (
+          ('_ZNK10QXmlReader8propertyERK7QStringPb',
+           ('address', 'memory', ''),
+           (
+               ('address', 'text', ''),
+               ('address', 'number given back', 'bool'),
+           )),
+      ),
+      'setProperty': (
+          ('_ZN10QXmlReader11setPropertyERK7QStringPv',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'text', ''),
+               ('address', 'memory', ''),
            )),
       ),
       'hasProperty': (
@@ -241,10 +244,13 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(str)
+  @abstract
   def feature(self, name: str) -> Tuple[bool, bool]:
     """
-    Calls Qt's 'bool QXmlReader::feature(const QString &name, bool *ok)
-    const'.
+    Qt's 'bool QXmlReader::feature(const QString &name, bool *ok) const', an
+    abstract method: a class built on QXmlReader writes it, and Qt calls what
+    it wrote. worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#feature
 
@@ -258,15 +264,9 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
     -------
 
     Tuple[bool, bool]
-      What Qt gave back. Then what Qt left in 'ok'.
+      The result Qt takes, then the number Qt takes back for 'ok', written
+      nowhere where Qt hands no place for it.
     """
-    #  bool QXmlReader::feature(const QString &name, bool *ok) const
-    ok = ctypes.c_bool()
-    given = self.uglySide.call(
-        'ritual_ZNK10QXmlReader7featureERK7QStringPb',
-        name, ctypes.addressof(ok),
-    )
-    return given, ok.value
 
   @overload(str)
   @abstract
@@ -287,10 +287,13 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
     """
 
   @overload(str)
+  @abstract
   def property(self, name: str) -> Tuple[Optional[int], bool]:
     """
-    Calls Qt's 'void *QXmlReader::property(const QString &name, bool *ok)
-    const'.
+    Qt's 'void *QXmlReader::property(const QString &name, bool *ok) const',
+    an abstract method: a class built on QXmlReader writes it, and Qt calls
+    what it wrote. worktoy's '@abstract' makes no object of a class that
+    leaves it unwritten.
 
     Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#property
 
@@ -304,16 +307,9 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
     -------
 
     Tuple[Optional[int], bool]
-      The address Qt gave back, a 'void *', as a number; None when Qt gave
-      back no address. Then what Qt left in 'ok'.
+      The result Qt takes, then the number Qt takes back for 'ok', written
+      nowhere where Qt hands no place for it.
     """
-    #  void *QXmlReader::property(const QString &name, bool *ok) const
-    ok = ctypes.c_bool()
-    given = self.uglySide.call(
-        'ritual_ZNK10QXmlReader8propertyERK7QStringPb',
-        name, ctypes.addressof(ok),
-    )
-    return given, ok.value
 
   @overload(str)
   @abstract
@@ -468,7 +464,7 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
 
   @overload(str, object)
   @abstract
-  def setProperty(self, name: str, value: object) -> None:
+  def setProperty(self, name: str, value: Optional[int]) -> None:
     """
     Qt's 'void QXmlReader::setProperty(const QString &name, void *value)', an
     abstract method: a class built on QXmlReader writes it, and Qt calls what
@@ -483,12 +479,9 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
     name : str
       Passed on as it is: a QString is made of it for the call.
 
-    value : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+    value : Optional[int]
+      The address Qt hands, a whole number, as a 'c_void_p' of ctypes holds
+      it. None where Qt hands no address.
     """
 
   @overload(QXmlEntityResolver)
@@ -623,18 +616,18 @@ class QXmlReader(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QXmlReader::QXmlReader()': the class is abstract, so C++ cannot
-    make one, and the Cute++ class does not fill in every function it leaves
-    open.
+    Notes what was given, for Qt's 'QXmlReader::QXmlReader()', which is
+    called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qxmlreader.html#QXmlReader
     """
-    raise NotImplementedError(
-        "'QXmlReader.__init__' has no cute function yet. Qt's "
-        "'QXmlReader::QXmlReader()': the class is abstract, so C++ cannot "
-        "make one, and the Cute++ class does not fill in every function it "
-        "leaves open.")
+    #  QXmlReader::QXmlReader()
+    self._noteCreation(QXmlReader, lambda: Rituals.callFrom(
+        'QtCore5Compat', 'ritual_ZN10QXmlReaderC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

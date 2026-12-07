@@ -89,6 +89,7 @@
     ],
     "ritual_own_ZNK25QCanvasGridPatternPrivate6equalsERK19QCanvasBrushPrivate": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QCanvasGridPatternPrivate": ["address"]
   }
 }

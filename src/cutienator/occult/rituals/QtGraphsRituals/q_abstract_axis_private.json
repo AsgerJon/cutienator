@@ -102,6 +102,7 @@
     "ritual_get_20QAbstractAxisPrivate7m_color": ["address", "address"],
     "ritual_set_20QAbstractAxisPrivate7m_color": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QAbstractAxisPrivate": ["address"]
   }
 }

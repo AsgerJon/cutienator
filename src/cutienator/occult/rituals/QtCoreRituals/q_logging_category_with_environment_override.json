@@ -10,6 +10,7 @@
     ],
     "ritual_ZN39QLoggingCategoryWithEnvironmentOverride16registerOverrideEPKcS1_": [
       "chars", "chars", "chars"
-    ]
+    ],
+    "ritual_meta_type_QLoggingCategoryWithEnvironmentOverride": ["address"]
   }
 }

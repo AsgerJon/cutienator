@@ -109,6 +109,12 @@ class QQuickFlickablePrivate(QQuickItemPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQuickFlickablePrivate.
+  - A class of a program built on QQuickFlickablePrivate writes a function of
+    '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   #  The enums Qt writes inside QQuickFlickablePrivate, each a class in here
@@ -1759,21 +1765,25 @@ class QQuickFlickablePrivate(QQuickItemPrivate):
   __qt_class__ = 'QQuickFlickablePrivate'
 
   #  The functions Qt calls itself that QQuickFlickablePrivate is the first
-  #  to declare and that cannot be handed to Python yet, each as Qt declares
-  #  it. A class of a program that writes one of them anew is refused, since
-  #  Qt would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'flick': (
-          'bool QQuickFlickablePrivate::flick(AxisData &, qreal, qreal, '
-          'qreal, QQuickTimeLineCallback::Callback, QEvent::Type, qreal)',
-      ),
-  }
-
-  #  The functions Qt calls itself that QQuickFlickablePrivate is the first
   #  to declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
   __virtual_functions__ = {
+      'flick': (
+          ('_ZN22QQuickFlickablePrivate5flickERNS_8AxisDataEdddPFvPvEN6QEve'
+           'nt4TypeEd',
+           ('bool', 'number', ''),
+           (
+               ('address', 'address',
+                'QtQuick:QQuickFlickablePrivate.AxisData'),
+               ('double', 'number', ''),
+               ('double', 'number', ''),
+               ('double', 'number', ''),
+               ('address', 'memory', ''),
+               ('int', 'enum', 'QtCore:QEvent.Type'),
+               ('double', 'number', ''),
+           )),
+      ),
       'fixup': (
           ('_ZN22QQuickFlickablePrivate5fixupERNS_8AxisDataEdd',
            ('nothing', 'nothing', ''),
@@ -3026,9 +3036,15 @@ class QQuickFlickablePrivate(QQuickItemPrivate):
     #  bool QQuickFlickablePrivate::flick(AxisData &data, qreal minExtent,
     #      qreal maxExtent, qreal vSize, QQuickTimeLineCallback::Callback
     #      fixupCallback, QEvent::Type eventType, qreal velocity)
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZN22QQuickFlickablePrivate5flickERNS_8AxisDataEdddPFvPvEN6Q'
-        'Event4TypeEd',
+        'Event4TypeEd')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN22QQuickFlickablePrivate5flickERNS_8AxisDataEdddPFv'
+          'PvEN6QEvent4TypeEd')
+    return self.uglySide.call(
+        ritual,
         self._addressOf(data), minExtent, maxExtent, vSize, fixupCallback,
         eventType.value, velocity,
     )

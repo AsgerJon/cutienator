@@ -4247,13 +4247,18 @@ typedef int (*CuteQCP949CodecCall2)(const void *, int *);
 #endif  // QT_CONFIG(textcodec)
 #if QT_CONFIG(textcodec)
 #if QT_CONFIG(big_codecs)
-typedef const QByteArray * (*CuteQCP949CodecCall3)(const void *, const QChar *, int, QTextCodec::ConverterState *, int *);
+typedef QString * (*CuteQCP949CodecCall3)(const void *, const char *, int, QTextCodec::ConverterState *, int *);
+#endif  // QT_CONFIG(big_codecs)
+#endif  // QT_CONFIG(textcodec)
+#if QT_CONFIG(textcodec)
+#if QT_CONFIG(big_codecs)
+typedef const QByteArray * (*CuteQCP949CodecCall4)(const void *, const QChar *, int, QTextCodec::ConverterState *, int *);
 #endif  // QT_CONFIG(big_codecs)
 #endif  // QT_CONFIG(textcodec)
 class CuteQCP949Codec : public QCP949Codec {
 public:
   using QCP949Codec::QCP949Codec;
-  void *taken[4] = {};
+  void *taken[5] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(textcodec)
@@ -4282,8 +4287,16 @@ public:
 #endif  // QT_CONFIG(textcodec)
 #if QT_CONFIG(textcodec)
 #if QT_CONFIG(big_codecs)
-    if (!std::strcmp(key, "_ZNK10QTextCodec18convertFromUnicodeEPK5QChariPN20QStringConverterBase5StateE")) {
+    if (!std::strcmp(key, "_ZNK10QTextCodec16convertToUnicodeEPKciPN20QStringConverterBase5StateE")) {
       taken[3] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(big_codecs)
+#endif  // QT_CONFIG(textcodec)
+#if QT_CONFIG(textcodec)
+#if QT_CONFIG(big_codecs)
+    if (!std::strcmp(key, "_ZNK10QTextCodec18convertFromUnicodeEPK5QChariPN20QStringConverterBase5StateE")) {
+      taken[4] = call;
       return true;
     }
 #endif  // QT_CONFIG(big_codecs)
@@ -4338,15 +4351,38 @@ public:
 
 #if QT_CONFIG(textcodec)
 #if QT_CONFIG(big_codecs)
+  //  QString QCP949Codec::convertToUnicode(const char *a0, int a1,
+  //      ConverterState *a2) const
+  QString convertToUnicode(
+      const char *a0,
+      int a1,
+      QTextCodec::ConverterState *a2) const override {
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQCP949CodecCall3 cuteCall = reinterpret_cast<CuteQCP949CodecCall3>(taken[3]);
+      QString * cuteGiven = cuteCall(this, a0, a1, a2, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
+      }
+    }
+    return QCP949Codec::convertToUnicode(a0, a1, a2);
+  }
+#endif  // QT_CONFIG(big_codecs)
+#endif  // QT_CONFIG(textcodec)
+
+#if QT_CONFIG(textcodec)
+#if QT_CONFIG(big_codecs)
   //  QByteArray QCP949Codec::convertFromUnicode(const QChar *a0, int a1,
   //      ConverterState *a2) const
   QByteArray convertFromUnicode(
       const QChar *a0,
       int a1,
       QTextCodec::ConverterState *a2) const override {
-    if (taken[3]) {
+    if (taken[4]) {
       int cuteHandled = 0;
-      CuteQCP949CodecCall3 cuteCall = reinterpret_cast<CuteQCP949CodecCall3>(taken[3]);
+      CuteQCP949CodecCall4 cuteCall = reinterpret_cast<CuteQCP949CodecCall4>(taken[4]);
       const QByteArray * cuteGiven = cuteCall(this, a0, a1, a2, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -4479,6 +4515,35 @@ extern "C" Q_DECL_EXPORT
 QList<QByteArray> *ritual_own_ZNK11QCP949Codec7aliasesEv(
     const QCP949Codec *self) {
   return new QList<QByteArray>(self->QCP949Codec::aliases());
+}
+
+#endif  // QT_CONFIG(big_codecs)
+#endif  // QT_CONFIG(big_codecs) && QT_CONFIG(textcodec) && !QT_CONFIG(icu)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(big_codecs) && QT_CONFIG(textcodec) && !QT_CONFIG(icu)
+#if QT_CONFIG(big_codecs)
+
+//  QString QCP949Codec::convertToUnicode(const char *a0, int a1,
+//      ConverterState *a2) const
+extern "C" Q_DECL_EXPORT
+QString *ritual_own_ZNK11QCP949Codec16convertToUnicodeEPKciPN20QStringConverterBase5StateE(
+    const QCP949Codec *self,
+    const char *a0,
+    int a1,
+    QTextCodec::ConverterState *a2) {
+  return new QString(self->QCP949Codec::convertToUnicode(a0, a1, a2));
+}
+
+//  the QMetaType of QCP949Codec, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QCP949Codec() {
+  return new QMetaType(QMetaType::fromType<QCP949Codec>());
 }
 
 #endif  // QT_CONFIG(big_codecs)

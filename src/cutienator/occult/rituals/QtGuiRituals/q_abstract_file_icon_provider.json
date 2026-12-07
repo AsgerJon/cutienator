@@ -40,6 +40,8 @@
     "ritual_own_ZN25QAbstractFileIconProvider10setOptionsE6QFlagsINS_6OptionEE": [
       "nothing", "address", "int"
     ],
-    "ritual_own_ZNK25QAbstractFileIconProvider7optionsEv": ["int", "address"]
+    "ritual_own_ZNK25QAbstractFileIconProvider7optionsEv": ["int", "address"],
+    "ritual_meta_type_QAbstractFileIconProvider": ["address"],
+    "ritual_method_list_QAbstractFileIconProvider": ["address"]
   }
 }

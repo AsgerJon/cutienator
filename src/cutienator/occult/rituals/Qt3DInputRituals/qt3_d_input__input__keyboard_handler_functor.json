@@ -37,6 +37,7 @@
     ],
     "ritual_own_ZNK9Qt3DInput5Input22KeyboardHandlerFunctor6createEN8Qt3DCore7QNodeIdE": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DInput_Input_KeyboardHandlerFunctor": ["address"]
   }
 }

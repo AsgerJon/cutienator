@@ -37,6 +37,10 @@
     "ritual_method_list_QQmlExtensionPlugin": ["address"],
     "ritual_own_ZN19QQmlExtensionPlugin15unregisterTypesEv": [
       "nothing", "address"
+    ],
+    "ritual_ZN19QQmlExtensionPluginC1EP7QObject": ["address", "address"],
+    "ritual_own_ZN19QQmlExtensionPlugin16initializeEngineEP10QQmlEnginePKc": [
+      "nothing", "address", "address", "chars"
     ]
   }
 }

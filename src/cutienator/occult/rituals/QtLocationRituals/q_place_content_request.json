@@ -43,6 +43,7 @@
       "bool", "address", "address"
     ],
     "ritual_ZN20QPlaceContentRequest6d_funcEv": ["address", "address"],
-    "ritual_ZNK20QPlaceContentRequest6d_funcEv": ["address", "address"]
+    "ritual_ZNK20QPlaceContentRequest6d_funcEv": ["address", "address"],
+    "ritual_meta_type_QPlaceContentRequest": ["address"]
   }
 }

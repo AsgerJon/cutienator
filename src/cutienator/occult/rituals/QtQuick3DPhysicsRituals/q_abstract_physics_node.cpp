@@ -955,3 +955,37 @@ void ritual_qset_drop_QAbstractPhysicsNode_ptr(
     QSet<QAbstractPhysicsNode *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QList<QAbstractPhysicsNode *>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QAbstractPhysicsNode_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QAbstractPhysicsNode *>>());
+}
+
+//  the QMetaSequence of QList<QAbstractPhysicsNode *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QAbstractPhysicsNode_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QAbstractPhysicsNode *>>());
+}
+
+//  the QMetaType of QSet<QAbstractPhysicsNode *>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_qset_meta_type_QAbstractPhysicsNode_ptr() {
+  return new QMetaType(QMetaType::fromType<QSet<QAbstractPhysicsNode *>>());
+}
+
+//  the QMetaSequence of QSet<QAbstractPhysicsNode *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_qset_meta_sequence_QAbstractPhysicsNode_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QSet<QAbstractPhysicsNode *>>());
+}

@@ -53,6 +53,9 @@
     ],
     "ritual_set_25QSSGRenderMotionVectorMap16MotionResultData22prevMorphWeightTexture": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QSSGRenderMotionVectorMap_MotionResultData": [
+      "address"
     ]
   }
 }

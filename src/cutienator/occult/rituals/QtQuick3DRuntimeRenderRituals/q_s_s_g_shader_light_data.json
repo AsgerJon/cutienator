@@ -87,6 +87,7 @@
     "ritual_get_19QSSGShaderLightData12shadowMapFar": ["float", "address"],
     "ritual_set_19QSSGShaderLightData12shadowMapFar": [
       "nothing", "address", "float"
-    ]
+    ],
+    "ritual_meta_type_QSSGShaderLightData": ["address"]
   }
 }

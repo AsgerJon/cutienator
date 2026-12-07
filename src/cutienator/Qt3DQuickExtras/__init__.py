@@ -150,6 +150,35 @@ else:
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('Qt3DExtras',)
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_qt3_d_extras__extras__quick__q_sprite_sheet_foreign',
+       'QSpriteSheetForeign'):
+          'Qt3DExtras.Extras.Quick.QSpriteSheetForeign',
+      ('_qt3_d_extras__extras__quick__quick3_d_level_of_detail_loader',
+       'Quick3DLevelOfDetailLoader'):
+          'Qt3DExtras.Extras.Quick.Quick3DLevelOfDetailLoader',
+      ('_qt3_d_extras__extras__quick__quick3_d_level_of_detail_loader_private',
+       'Quick3DLevelOfDetailLoaderPrivate'):
+          'Qt3DExtras.Extras.Quick.Quick3DLevelOfDetailLoaderPrivate',
+      ('_qt3_d_extras__extras__quick__quick3_d_sprite_sheet',
+       'Quick3DSpriteSheet'):
+          'Qt3DExtras.Extras.Quick.Quick3DSpriteSheet',
+      ('_qt3_d_extras__quick__qt3_d_quick_window',
+       'Qt3DQuickWindow'):
+          'Qt3DExtras.Quick.Qt3DQuickWindow',
+      ('_qt3_d_extras__quick__qt3_d_quick_window_private',
+       'Qt3DQuickWindowPrivate'):
+          'Qt3DExtras.Quick.Qt3DQuickWindowPrivate',
+      ('_qt3_d_extras__quick_extras_node_factory',
+       'QuickExtrasNodeFactory'):
+          'Qt3DExtras.QuickExtrasNodeFactory',
+      ('_qt3_d_extras__quick_extras_node_factory',
+       'QuickExtrasNodeFactory.Type'):
+          'Qt3DExtras.QuickExtrasNodeFactory.Type',
+  }
 
 
   def __getattr__(name: str) -> Any:

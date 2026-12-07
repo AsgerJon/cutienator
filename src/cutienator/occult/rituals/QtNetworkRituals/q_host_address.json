@@ -91,6 +91,10 @@
     "ritual_drop_QHostAddress__std_pair_QHostAddress_int": [
       "nothing", "address"
     ],
-    "ritual_cute_host_address_parse_subnet": ["address", "text", "address"]
+    "ritual_cute_host_address_parse_subnet": ["address", "text", "address"],
+    "ritual_meta_type_QHostAddress": ["address"],
+    "ritual_method_list_QHostAddress": ["address"],
+    "ritual_list_meta_type_QHostAddress": ["address"],
+    "ritual_list_meta_sequence_QHostAddress": ["address"]
   }
 }

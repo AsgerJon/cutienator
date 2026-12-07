@@ -6,6 +6,7 @@
   "sigils": {
     "ritual_ZN20QUntypedPropertyDataD1Ev": ["nothing", "address"],
     "ritual_ZN20QUntypedPropertyDataC1Ev": ["address"],
-    "ritual_ZN20QUntypedPropertyDataC1ERKS_": ["address", "address"]
+    "ritual_ZN20QUntypedPropertyDataC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QUntypedPropertyData": ["address"]
   }
 }

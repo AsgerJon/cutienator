@@ -30,6 +30,10 @@
     "ritual_get_22QtWidgetsActionPrivate6m_menu": ["address", "address"],
     "ritual_set_22QtWidgetsActionPrivate6m_menu": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_own_ZNK22QtWidgetsActionPrivate14contextMatcherEv": [
+      "address", "address"
+    ],
+    "ritual_meta_type_QtWidgetsActionPrivate": ["address"]
   }
 }

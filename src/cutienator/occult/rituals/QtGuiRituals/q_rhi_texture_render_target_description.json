@@ -98,6 +98,7 @@
     ],
     "ritual_cute_rhi_set_color_attachments": [
       "nothing", "address", "address", "long long"
-    ]
+    ],
+    "ritual_meta_type_QRhiTextureRenderTargetDescription": ["address"]
   }
 }

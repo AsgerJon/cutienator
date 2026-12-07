@@ -53,6 +53,7 @@
       "nothing", "address", "bool"
     ],
     "ritual_get_20QSharedMemoryPrivate5error": ["int", "address"],
-    "ritual_set_20QSharedMemoryPrivate5error": ["nothing", "address", "int"]
+    "ritual_set_20QSharedMemoryPrivate5error": ["nothing", "address", "int"],
+    "ritual_meta_type_QSharedMemoryPrivate": ["address"]
   }
 }

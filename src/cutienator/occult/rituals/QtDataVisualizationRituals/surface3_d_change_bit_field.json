@@ -33,6 +33,7 @@
     ],
     "ritual_set_23Surface3DChangeBitField21surfaceTextureChanged": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_Surface3DChangeBitField": ["address"]
   }
 }

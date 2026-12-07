@@ -246,3 +246,16 @@ QJsonValueConstRef *ritual_get_11QJsonObject14const_iterator4item(
     QJsonObject::const_iterator *self) {
   return &self->item;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QJsonObject::const_iterator, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QJsonObject_const_iterator() {
+  return new QMetaType(QMetaType::fromType<QJsonObject::const_iterator>());
+}

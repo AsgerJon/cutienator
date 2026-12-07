@@ -11,6 +11,7 @@
     "ritual_ZN3QV410RegExpCtor9lastMatchEv": ["address", "address"],
     "ritual_ZN3QV410RegExpCtor9lastInputEv": ["address", "address"],
     "ritual_ZN3QV410RegExpCtor14lastMatchStartEv": ["int", "address"],
-    "ritual_ZN3QV410RegExpCtor12lastMatchEndEv": ["int", "address"]
+    "ritual_ZN3QV410RegExpCtor12lastMatchEndEv": ["int", "address"],
+    "ritual_meta_type_QV4_RegExpCtor": ["address"]
   }
 }

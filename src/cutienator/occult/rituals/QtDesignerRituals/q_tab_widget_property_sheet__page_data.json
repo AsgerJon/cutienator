@@ -30,6 +30,7 @@
     "ritual_set_23QTabWidgetPropertySheet8PageData4icon": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN23QTabWidgetPropertySheet8PageDataD1Ev": ["nothing", "address"]
+    "ritual_ZN23QTabWidgetPropertySheet8PageDataD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QTabWidgetPropertySheet_PageData": ["address"]
   }
 }

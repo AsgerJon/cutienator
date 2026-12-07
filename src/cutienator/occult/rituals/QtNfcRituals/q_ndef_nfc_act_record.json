@@ -12,6 +12,7 @@
     ],
     "ritual_ZNK17QNdefNfcActRecord6actionEv": ["int", "address"],
     "ritual_ZN17QNdefNfcActRecordD1Ev": ["nothing", "address"],
-    "ritual_ZN17QNdefNfcActRecordC1ERKS_": ["address", "address"]
+    "ritual_ZN17QNdefNfcActRecordC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QNdefNfcActRecord": ["address"]
   }
 }

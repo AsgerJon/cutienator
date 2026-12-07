@@ -53,6 +53,7 @@
     ],
     "ritual_ZNK26QCoapSecurityConfiguration10privateKeyEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QCoapSecurityConfiguration": ["address"]
   }
 }

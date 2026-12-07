@@ -16,6 +16,7 @@
     "ritual_own_ZNK18QSGTextureMaterial12createShaderEN20QSGRendererInterface10RenderModeE": [
       "address", "address", "int"
     ],
-    "ritual_ZN18QSGTextureMaterialC1Ev": ["address"]
+    "ritual_ZN18QSGTextureMaterialC1Ev": ["address"],
+    "ritual_meta_type_QSGTextureMaterial": ["address"]
   }
 }

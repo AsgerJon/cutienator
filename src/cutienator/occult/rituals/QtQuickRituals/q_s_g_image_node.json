@@ -49,6 +49,7 @@
       "nothing", "address", "address", "address", "address", "int"
     ],
     "ritual_take_QSGImageNode": ["bool", "address", "chars", "address"],
-    "ritual_ZN12QSGImageNodeC1Ev": ["address"]
+    "ritual_ZN12QSGImageNodeC1Ev": ["address"],
+    "ritual_meta_type_QSGImageNode": ["address"]
   }
 }

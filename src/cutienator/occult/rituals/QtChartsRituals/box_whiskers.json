@@ -178,6 +178,12 @@
     ],
     "ritual_map_drop_QHash_QBoxSet_ptr_BoxWhiskers_ptr": [
       "nothing", "address"
+    ],
+    "ritual_list_meta_type_BoxWhiskers_ptr": ["address"],
+    "ritual_list_meta_sequence_BoxWhiskers_ptr": ["address"],
+    "ritual_map_meta_type_QHash_QBoxSet_ptr_BoxWhiskers_ptr": ["address"],
+    "ritual_map_meta_association_QHash_QBoxSet_ptr_BoxWhiskers_ptr": [
+      "address"
     ]
   }
 }

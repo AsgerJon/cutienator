@@ -68,6 +68,8 @@
     "ritual_get_18QWaylandIviSurface10m_children": ["address", "address"],
     "ritual_set_18QWaylandIviSurface10m_children": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QWaylandIviSurface": ["address"],
+    "ritual_method_list_QWaylandIviSurface": ["address"]
   }
 }

@@ -455,9 +455,10 @@ class QIOQnxSource(QIODevice):
       are.
     """
     #  qint64 QIOQnxSource::writeData(const char *a0, qint64 a1)
-    return self.uglySide.call(
-        'ritual_ZN12QIOQnxSource9writeDataEPKcx', data, len(data),
-    )
+    ritual = 'ritual_ZN12QIOQnxSource9writeDataEPKcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN12QIOQnxSource9writeDataEPKcx'
+    return self.uglySide.call(ritual, data, len(data))
 
   @overload(QIODeviceBase.OpenMode)
   def open(self, openMode: QIODeviceBase.OpenMode) -> bool:

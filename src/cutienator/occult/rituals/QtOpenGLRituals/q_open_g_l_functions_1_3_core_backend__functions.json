@@ -65,6 +65,9 @@
     ],
     "ritual_set_32QOpenGLFunctions_1_3_CoreBackend9Functions13ActiveTexture": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QOpenGLFunctions_1_3_CoreBackend_Functions": [
+      "address"
     ]
   }
 }

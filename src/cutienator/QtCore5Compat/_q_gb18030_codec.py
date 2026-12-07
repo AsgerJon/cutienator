@@ -228,11 +228,14 @@ class QGb18030Codec(QTextCodec):
     """
     #  QString QGb18030Codec::convertToUnicode(const char *a0, int a1,
     #      ConverterState *a2) const
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZNK13QGb18030Codec16convertToUnicodeEPKciPN20QStringConvert'
-        'erBase5StateE',
-        chars, len(chars), state,
-    )
+        'erBase5StateE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK13QGb18030Codec16convertToUnicodeEPKciPN20QStringC'
+          'onverterBase5StateE')
+    return self.uglySide.call(ritual, chars, len(chars), state)
 
   @overload(QChar, int, int)
   @overload(QChar, int, NoneType)

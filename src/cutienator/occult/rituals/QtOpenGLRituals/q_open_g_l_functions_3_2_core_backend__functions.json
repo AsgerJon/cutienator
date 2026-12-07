@@ -125,6 +125,9 @@
     ],
     "ritual_set_32QOpenGLFunctions_3_2_CoreBackend9Functions15GetInteger64i_v": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QOpenGLFunctions_3_2_CoreBackend_Functions": [
+      "address"
     ]
   }
 }

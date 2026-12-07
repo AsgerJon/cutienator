@@ -376,6 +376,7 @@
     "ritual_get_20QQuickControlPrivate12resolvedFont": ["address", "address"],
     "ritual_set_20QQuickControlPrivate12resolvedFont": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickControlPrivate": ["address"]
   }
 }

@@ -55,8 +55,7 @@ class QAccessibleTextEdit(QAccessibleTextWidget):
   What has no ritual
   ------------------
 
-  1 of the 12 functions Qt declares: 1 leans on 'non-virtual thunk to
-  QAccessibleTextWidget.
+  1 of the 12 functions Qt declares: 1 leans on 'QAccessibleTextWidget.
 
   What to expect
   --------------
@@ -327,16 +326,16 @@ class QAccessibleTextEdit(QAccessibleTextWidget):
   def __init__(*__, **_) -> Never:
     """
     Qt's 'QAccessibleTextEdit::QAccessibleTextEdit(QWidget *o)': leans on
-    'non-virtual thunk to QAccessibleTextWidget::attributes(int, int*, int*)
-    const', which Qt's source does not mark for use from outside Qt and has
-    no code for that could be taken.
+    'QAccessibleTextWidget::attributes(int, int*, int*) const', which Qt's
+    source does not mark for use from outside Qt and has no code for that
+    could be taken.
     """
     raise NotImplementedError(
         "'QAccessibleTextEdit.__init__' has no cute function yet. Qt's "
         "'QAccessibleTextEdit::QAccessibleTextEdit(QWidget *o)': leans on "
-        "'non-virtual thunk to QAccessibleTextWidget::attributes(int, int*, "
-        "int*) const', which Qt's source does not mark for use from outside "
-        "Qt and has no code for that could be taken.")
+        "'QAccessibleTextWidget::attributes(int, int*, int*) const', which "
+        "Qt's source does not mark for use from outside Qt and has no code "
+        "for that could be taken.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

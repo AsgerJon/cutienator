@@ -227,11 +227,14 @@ class QCP949Codec(QTextCodec):
     """
     #  QString QCP949Codec::convertToUnicode(const char *a0, int a1,
     #      ConverterState *a2) const
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZNK11QCP949Codec16convertToUnicodeEPKciPN20QStringConverter'
-        'Base5StateE',
-        chars, len(chars), state,
-    )
+        'Base5StateE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZNK11QCP949Codec16convertToUnicodeEPKciPN20QStringCon'
+          'verterBase5StateE')
+    return self.uglySide.call(ritual, chars, len(chars), state)
 
   @overload(QChar, int, int)
   @overload(QChar, int, NoneType)

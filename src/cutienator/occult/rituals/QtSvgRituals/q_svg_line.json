@@ -43,6 +43,7 @@
     ],
     "ritual_own_ZNK8QSvgLine23decoratedInternalBoundsEP8QPainterR15QSvgExtraStates": [
       "address", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSvgLine": ["address"]
   }
 }

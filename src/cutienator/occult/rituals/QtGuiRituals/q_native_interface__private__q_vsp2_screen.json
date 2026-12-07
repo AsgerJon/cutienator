@@ -29,6 +29,8 @@
     ],
     "ritual_take_QNativeInterface_Private_QVsp2Screen": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_ZN16QNativeInterface7Private11QVsp2ScreenC1Ev": ["address"],
+    "ritual_meta_type_QNativeInterface_Private_QVsp2Screen": ["address"]
   }
 }

@@ -28,6 +28,7 @@
     "ritual_get_18QMemoryVideoBuffer6m_data": ["address", "address"],
     "ritual_set_18QMemoryVideoBuffer6m_data": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QMemoryVideoBuffer": ["address"]
   }
 }

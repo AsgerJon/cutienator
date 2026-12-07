@@ -180,3 +180,20 @@ void ritual_set_31QWindowsFileSystemWatcherEngine8PathInfo12lastModified(
 }
 
 #endif  // QT_CONFIG(filesystemwatcher) && defined(Q_OS_WIN)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(filesystemwatcher) && defined(Q_OS_WIN)
+
+//  the QMetaType of QWindowsFileSystemWatcherEngine::PathInfo, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QWindowsFileSystemWatcherEngine_PathInfo() {
+  return new QMetaType(QMetaType::fromType<QWindowsFileSystemWatcherEngine::PathInfo>());
+}
+
+#endif  // QT_CONFIG(filesystemwatcher) && defined(Q_OS_WIN)

@@ -9,6 +9,7 @@
     "ritual_ZN18QBinaryJsonPrivate6String4DataC1Ev": ["address"],
     "ritual_ZN18QBinaryJsonPrivate6String4DataC1ERKS1_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QBinaryJsonPrivate_String_Data": ["address"]
   }
 }

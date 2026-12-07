@@ -166,6 +166,9 @@
     ],
     "ritual_set_24QQuick3DRandomInstancing13m_gridSpacing": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN24QQuick3DRandomInstancing17getInstanceBufferEPi": [
+      "address", "address", "address"
     ]
   }
 }

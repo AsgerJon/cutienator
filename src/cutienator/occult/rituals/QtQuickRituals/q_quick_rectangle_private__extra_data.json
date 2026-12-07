@@ -53,6 +53,7 @@
     ],
     "ritual_set_22QQuickRectanglePrivate9ExtraData22isBottomRightRadiusSet": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QQuickRectanglePrivate_ExtraData": ["address"]
   }
 }

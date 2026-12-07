@@ -20,7 +20,7 @@ from ..occult import Rituals
 from . import Qt, QEventLoop, QObject, QStringList, QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Optional
+  from typing import Any, Never, Optional
 
   from . import QAbstractEventDispatcher, QAbstractNativeEventFilter
   from . import QCoreApplicationPrivate, QDeadlineTimer, QEvent, QMetaObject

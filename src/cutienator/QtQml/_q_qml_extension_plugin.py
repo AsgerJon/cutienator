@@ -17,7 +17,7 @@ from ..QtCore import QObject
 from . import QQmlExtensionInterface
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QUrl
   from . import QQmlEngine, QQmlExtensionPluginPrivate
@@ -47,9 +47,8 @@ class QQmlExtensionPlugin(QObject, QQmlExtensionInterface):
 
   Every function of Qt's QQmlExtensionPlugin that has a ritual and that
   Python can call so far, 7 names in all: 'metaObject', 'tr', 'd_func',
-  'baseUrl', 'registerTypes', 'unregisterTypes', 'initializeEngine'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back.
+  'baseUrl', 'registerTypes', 'unregisterTypes', 'initializeEngine'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,9 +66,7 @@ class QQmlExtensionPlugin(QObject, QQmlExtensionInterface):
   What has no ritual
   ------------------
 
-  5 of the 16 functions Qt declares: 2 not a gap; 2 forbidden; 1 the class is
-  abstract, so C++ cannot make one, and the Cute++ class does not fill in
-  every function it leaves open.
+  4 of the 16 functions Qt declares: 2 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -85,9 +82,6 @@ class QQmlExtensionPlugin(QObject, QQmlExtensionInterface):
   - Qt tells when it has removed the C++ QQmlExtensionPlugin. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QQmlExtensionPlugin that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -237,18 +231,30 @@ class QQmlExtensionPlugin(QObject, QQmlExtensionInterface):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(QObject)
+  @overload(NoneType)
+  def __init__(self, parent: Optional[QObject] = None) -> None:
     """
-    Qt's 'QQmlExtensionPlugin::QQmlExtensionPlugin(QObject *parent)': the
-    class is abstract, so C++ cannot make one, and the Cute++ class does not
-    fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'QQmlExtensionPlugin::QQmlExtensionPlugin(QObject *parent)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlextensionplugin.html#QQmlExtensionPlugin
+
+    Parameters
+    ----------
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
     """
-    raise NotImplementedError(
-        "'QQmlExtensionPlugin.__init__' has no cute function yet. Qt's "
-        "'QQmlExtensionPlugin::QQmlExtensionPlugin(QObject *parent)': the "
-        "class is abstract, so C++ cannot make one, and the Cute++ class "
-        "does not fill in every function it leaves open.")
+    #  QQmlExtensionPlugin::QQmlExtensionPlugin(QObject *parent)
+    self._noteCreation(QQmlExtensionPlugin, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN19QQmlExtensionPluginC1EP7QObject',
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -350,7 +356,10 @@ class QQmlExtensionPlugin(QObject, QQmlExtensionInterface):
     """
     #  void QQmlExtensionPlugin::initializeEngine(QQmlEngine *engine, const
     #      char *uri)
-    self.uglySide.call(
-        'ritual_ZN19QQmlExtensionPlugin16initializeEngineEP10QQmlEnginePKc',
-        self._addressOf(engine), self._bytesOf(uri),
-    )
+    ritual = (
+        'ritual_ZN19QQmlExtensionPlugin16initializeEngineEP10QQmlEnginePKc')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN19QQmlExtensionPlugin16initializeEngineEP10QQmlEngi'
+          'nePKc')
+    self.uglySide.call(ritual, self._addressOf(engine), self._bytesOf(uri))

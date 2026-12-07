@@ -23,6 +23,7 @@
     ],
     "ritual_ZN16QLineEditPrivate18SideWidgetLocationD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QLineEditPrivate_SideWidgetLocation": ["address"]
   }
 }

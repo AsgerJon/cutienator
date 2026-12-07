@@ -133,6 +133,12 @@ class QGraphicsView(QAbstractScrollArea):
   - Qt tells when it has removed the C++ QGraphicsView. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
+  - A class of a program built on QGraphicsView writes a function of
+    '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   #  The enums Qt writes inside QGraphicsView, each a class in here as in
@@ -264,17 +270,6 @@ class QGraphicsView(QAbstractScrollArea):
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QGraphicsView'
 
-  #  The functions Qt calls itself that QGraphicsView is the first to declare
-  #  and that cannot be handed to Python yet, each as Qt declares it. A class
-  #  of a program that writes one of them anew is refused, since Qt would
-  #  never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'drawItems': (
-          'void QGraphicsView::drawItems(QPainter *, int, QGraphicsItem '
-          '**, const QStyleOptionGraphicsItem *)',
-      ),
-  }
-
   #  The functions Qt calls itself that QGraphicsView is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
@@ -294,6 +289,17 @@ class QGraphicsView(QAbstractScrollArea):
            (
                ('address', 'address', 'QtGui:QPainter'),
                ('address', 'value', 'QtCore:QRectF'),
+           )),
+      ),
+      'drawItems': (
+          ('_ZN13QGraphicsView9drawItemsEP8QPainteriPP13QGraphicsItemPK24QS'
+           'tyleOptionGraphicsItem',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtGui:QPainter'),
+               ('int', 'number', ''),
+               ('address', 'memory', ''),
+               ('address', 'address', 'QtWidgets:QStyleOptionGraphicsItem'),
            )),
       ),
   }
@@ -3045,9 +3051,15 @@ class QGraphicsView(QAbstractScrollArea):
     #  void QGraphicsView::drawItems(QPainter *painter, int numItems,
     #      QGraphicsItem **items, const QStyleOptionGraphicsItem *options)
     items = self._memoryOf(items, ctypes.c_void_p, True)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN13QGraphicsView9drawItemsEP8QPainteriPP13QGraphicsItemPK2'
-        '4QStyleOptionGraphicsItem',
+        '4QStyleOptionGraphicsItem')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN13QGraphicsView9drawItemsEP8QPainteriPP13QGraphicsI'
+          'temPK24QStyleOptionGraphicsItem')
+    self.uglySide.call(
+        ritual,
         self._addressOf(painter), numItems, items[0],
         self._addressOf(options),
     )

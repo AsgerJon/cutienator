@@ -44,6 +44,10 @@
     "ritual_get_19QIOOperationPrivate4file": ["address", "address"],
     "ritual_set_19QIOOperationPrivate4file": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QIOOperationPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QIOOperationPrivate": ["address"]
   }
 }

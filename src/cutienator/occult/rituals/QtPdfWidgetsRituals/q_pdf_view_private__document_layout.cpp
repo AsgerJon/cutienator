@@ -49,3 +49,16 @@ void ritual_set_15QPdfViewPrivate14DocumentLayout12documentSize(
     const QSize *value) {
   self->documentSize = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QPdfViewPrivate::DocumentLayout, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QPdfViewPrivate_DocumentLayout() {
+  return new QMetaType(QMetaType::fromType<QPdfViewPrivate::DocumentLayout>());
+}

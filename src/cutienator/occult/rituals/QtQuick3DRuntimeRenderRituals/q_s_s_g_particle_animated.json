@@ -33,6 +33,7 @@
     ],
     "ritual_set_20QSSGParticleAnimated13unusedPadding": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGParticleAnimated": ["address"]
   }
 }

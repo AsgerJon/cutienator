@@ -322,3 +322,23 @@ void ritual_set_20QQuick3DXrController14m_inputManager(
     QQuick3DXrInputManager *value) {
   self->m_inputManager = QPointer<QQuick3DXrInputManager>(value);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QSet<QQuick3DXrController *>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_qset_meta_type_QQuick3DXrController_ptr() {
+  return new QMetaType(QMetaType::fromType<QSet<QQuick3DXrController *>>());
+}
+
+//  the QMetaSequence of QSet<QQuick3DXrController *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_qset_meta_sequence_QQuick3DXrController_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QSet<QQuick3DXrController *>>());
+}

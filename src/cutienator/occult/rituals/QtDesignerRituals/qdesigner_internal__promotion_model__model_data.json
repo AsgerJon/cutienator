@@ -34,6 +34,9 @@
     ],
     "ritual_set_18qdesigner_internal14PromotionModel9ModelData10referenced": [
       "nothing", "address", "bool"
+    ],
+    "ritual_meta_type_qdesigner_internal_PromotionModel_ModelData": [
+      "address"
     ]
   }
 }

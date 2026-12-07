@@ -721,9 +721,10 @@ class Codegen(QQmlJS.AST.Visitor):
     What exists
     -----------
 
-    No function of Qt's QV4::Compiler::Codegen::OptionalChainState yet. It
-    can be made from Python, in 1 way; see '__init__'. The data members of
-    Qt's QV4::Compiler::Codegen::OptionalChainState that Python can read are
+    No function of Qt's QV4::Compiler::Codegen::OptionalChainState yet. None
+    can be made from Python: one comes out of a function of another class
+    that gives one back. The data members of Qt's
+    QV4::Compiler::Codegen::OptionalChainState that Python can read are
     attributes, 2 in all: 'tailNodeOfChain', 'actuallyHasOptionals'; see the
     section 'NAMESPACE'.
 
@@ -739,7 +740,7 @@ class Codegen(QQmlJS.AST.Visitor):
     What has no ritual
     ------------------
 
-    1 of the 3 functions Qt declares: 1 the compiler refuses code it writes
+    2 of the 3 functions Qt declares: 2 the compiler refuses code it writes
     itself for the class, where the file stands, and names no line of the
     ritual.
 
@@ -756,6 +757,9 @@ class Codegen(QQmlJS.AST.Visitor):
     - A function giving a QV4::Compiler::Codegen::OptionalChainState back
       gives a copy the ritual made for Python, in a new cute
       QV4::Compiler::Codegen::OptionalChainState.
+    - Each name of Qt's QV4::Compiler::Codegen::OptionalChainState that has
+      no cute function yet, '__init__', holds a function that raises
+      'NotImplementedError', and its docstring says why.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -875,22 +879,33 @@ class Codegen(QQmlJS.AST.Visitor):
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @overload()
-    def __init__(self) -> None:
+    @staticmethod
+    def __init__(*__, **_) -> Never:
       """
-      Notes what was given, for Qt's
-      'QV4::Compiler::Codegen::OptionalChainState::OptionalChainState()',
-      which is called at the first use.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qv4-compiler-codegen-optionalchainstate.html
+      - Qt's
+        'QV4::Compiler::Codegen::OptionalChainState::OptionalChainState(const
+        QV4::Compiler::Codegen::OptionalChainState &other)': the compiler
+        refuses code it writes itself for the class, where the file stands,
+        and names no line of the ritual: call to deleted constructor of
+        'QV4::Moth::BytecodeGenerator::Jump'.
+      - Qt's
+        'QV4::Compiler::Codegen::OptionalChainState::OptionalChainState()':
+        the compiler refuses code it writes itself for the class, where the
+        file stands, and names no line of the ritual: call to deleted
+        constructor of 'QV4::Moth::BytecodeGenerator::Jump'.
       """
-      #  QV4::Compiler::Codegen::OptionalChainState::OptionalChainState()
-      self._noteCreation(
-          Codegen.OptionalChainState, lambda: Rituals.callFrom(
-              'QtQml',
-              'ritual_ZN3QV48Compiler7Codegen18OptionalChainStateC1Ev',
-          ))
+      raise NotImplementedError(
+          "'QV4.Compiler.Codegen.OptionalChainState.__init__' has no cute "
+          "function yet. Qt's "
+          "'QV4::Compiler::Codegen::OptionalChainState::OptionalChainState(c"
+          "onst QV4::Compiler::Codegen::OptionalChainState &other)': the "
+          "compiler refuses code it writes itself for the class, where the "
+          "file stands, and names no line of the ritual: call to deleted "
+          "constructor of 'QV4::Moth::BytecodeGenerator::Jump'. Qt's "
+          "'QV4::Compiler::Codegen::OptionalChainState::OptionalChainState()"
+          "': the compiler refuses code it writes itself for the class, "
+          "where the file stands, and names no line of the ritual: call to "
+          "deleted constructor of 'QV4::Moth::BytecodeGenerator::Jump'.")
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

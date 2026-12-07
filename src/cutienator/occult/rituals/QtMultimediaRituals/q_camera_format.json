@@ -24,6 +24,10 @@
     "ritual_list_add_QCameraFormat": ["nothing", "address", "address"],
     "ritual_list_size_QCameraFormat": ["long long", "address"],
     "ritual_list_at_QCameraFormat": ["address", "address", "long long"],
-    "ritual_list_drop_QCameraFormat": ["nothing", "address"]
+    "ritual_list_drop_QCameraFormat": ["nothing", "address"],
+    "ritual_meta_type_QCameraFormat": ["address"],
+    "ritual_method_list_QCameraFormat": ["address"],
+    "ritual_list_meta_type_QCameraFormat": ["address"],
+    "ritual_list_meta_sequence_QCameraFormat": ["address"]
   }
 }

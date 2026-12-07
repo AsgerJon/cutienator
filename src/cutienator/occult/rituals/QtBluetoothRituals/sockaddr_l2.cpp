@@ -97,3 +97,19 @@ void ritual_set_11sockaddr_l214l2_bdaddr_type(
 #endif  // !defined(QT_BLUEZ_NO_BTLE)
 
 #endif  // QT_CONFIG(bluez)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(bluez)
+
+//  the QMetaType of sockaddr_l2, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_sockaddr_l2() {
+  return new QMetaType(QMetaType::fromType<sockaddr_l2>());
+}
+
+#endif  // QT_CONFIG(bluez)

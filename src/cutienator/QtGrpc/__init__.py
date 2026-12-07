@@ -119,6 +119,34 @@ else:
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QtGrpc', 'QtGrpcPrivate',)
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_q_grpc_bidi_stream',
+       'QGrpcBidiStream.PrivateConstructor'):
+          'QGrpcBidiStream.PrivateConstructor',
+      ('_q_grpc_call_reply',
+       'QGrpcCallReply.PrivateConstructor'):
+          'QGrpcCallReply.PrivateConstructor',
+      ('_q_grpc_client_stream',
+       'QGrpcClientStream.PrivateConstructor'):
+          'QGrpcClientStream.PrivateConstructor',
+      ('_q_grpc_interceptor_chain_private',
+       'QGrpcInterceptorChainPrivate.Entry'):
+          'QGrpcInterceptorChainPrivate.Entry',
+      ('_q_grpc_operation_context',
+       'QGrpcOperationContext.PrivateConstructor'):
+          'QGrpcOperationContext.PrivateConstructor',
+      ('_q_grpc_server_stream',
+       'QGrpcServerStream.PrivateConstructor'):
+          'QGrpcServerStream.PrivateConstructor',
+      ('_qt_grpc__multi_value_t', 'MultiValue_t'): 'QtGrpc.MultiValue_t',
+      ('_qt_grpc__rpc_descriptor', 'RpcDescriptor'): 'QtGrpc.RpcDescriptor',
+      ('_qt_grpc_private__interceptor_capability_binding',
+       'InterceptorCapabilityBinding'):
+          'QtGrpcPrivate.InterceptorCapabilityBinding',
+  }
 
 
   def __getattr__(name: str) -> Any:

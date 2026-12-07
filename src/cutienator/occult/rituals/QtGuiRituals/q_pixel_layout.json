@@ -43,6 +43,7 @@
     "ritual_get_12QPixelLayout14storeFromRGB32": ["address", "address"],
     "ritual_set_12QPixelLayout14storeFromRGB32": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QPixelLayout": ["address"]
   }
 }

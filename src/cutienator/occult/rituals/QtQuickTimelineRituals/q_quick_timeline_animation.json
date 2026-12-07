@@ -64,6 +64,8 @@
     ],
     "ritual_set_23QQuickTimelineAnimation14m_originalLoop": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_list_meta_type_QQuickTimelineAnimation_ptr": ["address"],
+    "ritual_list_meta_sequence_QQuickTimelineAnimation_ptr": ["address"]
   }
 }

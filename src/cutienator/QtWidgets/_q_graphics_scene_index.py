@@ -95,6 +95,12 @@ class QGraphicsSceneIndex(QObject):
   - Each name of Qt's QGraphicsSceneIndex that has no cute function yet,
     '__init__', holds a function that raises 'NotImplementedError', and its
     docstring says why.
+  - A class of a program built on QGraphicsSceneIndex writes a function of
+    '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -113,17 +119,6 @@ class QGraphicsSceneIndex(QObject):
   #  Python can take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QGraphicsSceneIndex'
-
-  #  The functions Qt calls itself that QGraphicsSceneIndex is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'itemChange': (
-          'void QGraphicsSceneIndex::itemChange(const QGraphicsItem *, '
-          'QGraphicsItem::GraphicsItemChange, const void *const)',
-      ),
-  }
 
   #  The functions Qt calls itself that QGraphicsSceneIndex is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
@@ -229,6 +224,16 @@ class QGraphicsSceneIndex(QObject):
            ('nothing', 'nothing', ''),
            (
                ('address', 'address', 'QtWidgets:QGraphicsItem'),
+           )),
+      ),
+      'itemChange': (
+          ('_ZN19QGraphicsSceneIndex10itemChangeEPK13QGraphicsItemNS0_18Gra'
+           'phicsItemChangeEPKv',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtWidgets:QGraphicsItem'),
+               ('int', 'enum', 'QtWidgets:QGraphicsItem.GraphicsItemChange'),
+               ('address', 'memory', ''),
            )),
       ),
       'prepareBoundingRectChange': (
@@ -868,9 +873,15 @@ class QGraphicsSceneIndex(QObject):
     #  void QGraphicsSceneIndex::itemChange(const QGraphicsItem *item,
     #      QGraphicsItem::GraphicsItemChange a1, const void *const value)
     value = self._memoryOf(value, None, False)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN19QGraphicsSceneIndex10itemChangeEPK13QGraphicsItemNS0_18'
-        'GraphicsItemChangeEPKv',
+        'GraphicsItemChangeEPKv')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN19QGraphicsSceneIndex10itemChangeEPK13QGraphicsItem'
+          'NS0_18GraphicsItemChangeEPKv')
+    self.uglySide.call(
+        ritual,
         self._addressOf(item, 'QGraphicsItem'), change.value, value[0],
     )
 

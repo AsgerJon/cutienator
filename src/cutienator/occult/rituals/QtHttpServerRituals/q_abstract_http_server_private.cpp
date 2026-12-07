@@ -31,6 +31,7 @@
 #include <QtHttpServer/private/qhttpserverhttp2protocolhandler_p.h>
 #endif
 #include <algorithm>
+#include <cstring>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -115,6 +116,41 @@ inline void QAbstractHttpServerPrivate::socketDisconnected()
 }
 //  -----------------------------------------------------------------------
 
+//  A QAbstractHttpServerPrivate that Python can take functions over in. Every QAbstractHttpServerPrivate
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQAbstractHttpServerPrivateCall0)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+class CuteQAbstractHttpServerPrivate : public QAbstractHttpServerPrivate {
+public:
+  using QAbstractHttpServerPrivate::QAbstractHttpServerPrivate;
+  void *taken[1] = {};
+
+  bool take(const char *key, void *call) {
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[0] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+    return false;
+  }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQAbstractHttpServerPrivateCall0 cuteCall = reinterpret_cast<CuteQAbstractHttpServerPrivateCall0>(taken[0]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+};
+
 //  QAbstractHttpServer *QAbstractHttpServerPrivate::q_func()
 extern "C" Q_DECL_EXPORT
 QAbstractHttpServer *ritual_ZN26QAbstractHttpServerPrivate6q_funcEv(
@@ -132,7 +168,7 @@ const QAbstractHttpServer *ritual_ZNK26QAbstractHttpServerPrivate6q_funcEv(
 //  QAbstractHttpServerPrivate::QAbstractHttpServerPrivate()
 extern "C" Q_DECL_EXPORT
 QAbstractHttpServerPrivate *ritual_ZN26QAbstractHttpServerPrivateC1Ev() {
-  return new QAbstractHttpServerPrivate();
+  return new CuteQAbstractHttpServerPrivate();
 }
 
 //  void QAbstractHttpServerPrivate::restartHeartbeatTimer()
@@ -239,4 +275,27 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN26QAbstractHttpServerPrivate18socketDisconnectedEv(
     QAbstractHttpServerPrivate *self) {
   self->socketDisconnected();
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  a Python function taken by a CuteQAbstractHttpServerPrivate, for the
+//      function named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QAbstractHttpServerPrivate(
+    QAbstractHttpServerPrivate *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQAbstractHttpServerPrivate *>(self)->take(key, call);
+}
+
+//  the QMetaType of QAbstractHttpServerPrivate, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QAbstractHttpServerPrivate() {
+  return new QMetaType(QMetaType::fromType<QAbstractHttpServerPrivate>());
 }

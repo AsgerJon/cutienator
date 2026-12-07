@@ -21,6 +21,7 @@
     "ritual_ZNK19QOpcUaComplexNumber9imaginaryEv": ["float", "address"],
     "ritual_ZN19QOpcUaComplexNumber12setImaginaryEf": [
       "nothing", "address", "float"
-    ]
+    ],
+    "ritual_meta_type_QOpcUaComplexNumber": ["address"]
   }
 }

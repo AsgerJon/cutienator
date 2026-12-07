@@ -136,3 +136,27 @@ void ritual_set_38QWaylandTextInputManagerQuickExtension9m_objects(
 }
 
 #endif  // QT_CONFIG(wayland_compositor_quick)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(wayland_compositor_quick)
+
+//  the QMetaType of QWaylandTextInputManagerQuickExtension, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QWaylandTextInputManagerQuickExtension() {
+  return new QMetaType(QMetaType::fromType<QWaylandTextInputManagerQuickExtension>());
+}
+
+//  the meta-object moc wrote for QWaylandTextInputManagerQuickExtension,
+//      which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QWaylandTextInputManagerQuickExtension() {
+  return &QWaylandTextInputManagerQuickExtension::staticMetaObject;
+}
+
+#endif  // QT_CONFIG(wayland_compositor_quick)

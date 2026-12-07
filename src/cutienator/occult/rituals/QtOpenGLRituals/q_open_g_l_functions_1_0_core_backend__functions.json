@@ -296,6 +296,9 @@
     ],
     "ritual_set_32QOpenGLFunctions_1_0_CoreBackend9Functions8CullFace": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QOpenGLFunctions_1_0_CoreBackend_Functions": [
+      "address"
     ]
   }
 }

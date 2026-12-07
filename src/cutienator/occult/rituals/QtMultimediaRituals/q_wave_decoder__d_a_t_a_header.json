@@ -12,6 +12,7 @@
     ],
     "ritual_set_12QWaveDecoder10DATAHeader10descriptor": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QWaveDecoder_DATAHeader": ["address"]
   }
 }

@@ -53,6 +53,7 @@
     ],
     "ritual_ZN19QBasicReadWriteLock19fastTryLockForWriteERP21QReadWriteLockPrivate": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QBasicReadWriteLock": ["address"]
   }
 }

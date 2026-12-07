@@ -40,6 +40,7 @@
     "ritual_get_9QMarginsF7m_right": ["double", "address"],
     "ritual_set_9QMarginsF7m_right": ["nothing", "address", "double"],
     "ritual_get_9QMarginsF8m_bottom": ["double", "address"],
-    "ritual_set_9QMarginsF8m_bottom": ["nothing", "address", "double"]
+    "ritual_set_9QMarginsF8m_bottom": ["nothing", "address", "double"],
+    "ritual_meta_type_QMarginsF": ["address"]
   }
 }

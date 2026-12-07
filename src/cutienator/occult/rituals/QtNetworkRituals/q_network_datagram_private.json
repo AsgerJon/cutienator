@@ -20,6 +20,7 @@
     "ritual_get_23QNetworkDatagramPrivate6header": ["address", "address"],
     "ritual_set_23QNetworkDatagramPrivate6header": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QNetworkDatagramPrivate": ["address"]
   }
 }

@@ -35,6 +35,7 @@
     "ritual_ZN25QOpcUaApplicationIdentity18setApplicationTypeEN28QOpcUaApplicationDescription15ApplicationTypeE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZNK25QOpcUaApplicationIdentity7isValidEv": ["bool", "address"]
+    "ritual_ZNK25QOpcUaApplicationIdentity7isValidEv": ["bool", "address"],
+    "ritual_meta_type_QOpcUaApplicationIdentity": ["address"]
   }
 }

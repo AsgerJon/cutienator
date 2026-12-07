@@ -50,6 +50,9 @@
     ],
     "ritual_list_drop_QQuick3DGeometryPrivate__Subset": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuick3DGeometryPrivate_Subset": ["address"],
+    "ritual_list_meta_type_QQuick3DGeometryPrivate__Subset": ["address"],
+    "ritual_list_meta_sequence_QQuick3DGeometryPrivate__Subset": ["address"]
   }
 }

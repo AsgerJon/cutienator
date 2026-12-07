@@ -85,14 +85,13 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
   'hasUnreliableGlyphOutline', 'expectsGammaCorrectedBlending',
   'disableEmojiSegmenter', 'setDefaultHintStyle', 'loadKerningPairs',
   'firstLeftBearing', 'lastRightBearing', 'calculatedCapHeight',
-  'initializeHeightMetrics', 'processHheaTable', 'processOS2Table'. None can
-  be made from Python: one comes out of a function of another class that
-  gives one back. The data members of Qt's QFontEngine that Python can read
-  are attributes, 17 in all: 'm_type', 'ref', 'fontDef', 'cache_cost',
-  'fsType', 'symbol', 'isSmoothlyScalable', 'kerning_pairs', 'glyphFormat',
-  'm_subPixelPositionCount', 'm_ascent', 'm_descent', 'm_leading',
-  'm_heightMetricsQueried', 'm_minLeftBearing', 'm_minRightBearing',
-  'm_hasHinting'; see the section 'NAMESPACE'.
+  'initializeHeightMetrics', 'processHheaTable', 'processOS2Table'. It can be
+  made from Python, in 1 way; see '__init__'. The data members of Qt's
+  QFontEngine that Python can read are attributes, 17 in all: 'm_type',
+  'ref', 'fontDef', 'cache_cost', 'fsType', 'symbol', 'isSmoothlyScalable',
+  'kerning_pairs', 'glyphFormat', 'm_subPixelPositionCount', 'm_ascent',
+  'm_descent', 'm_leading', 'm_heightMetricsQueried', 'm_minLeftBearing',
+  'm_minRightBearing', 'm_hasHinting'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -105,13 +104,6 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     &positions)': names 'QVarLengthArray<glyph_t>', which has no cute class
     yet.
 
-  What has no ritual
-  ------------------
-
-  1 of the 90 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the Cute++ class does not fill in every function it leaves
-  open.
-
   What to expect
   --------------
 
@@ -123,9 +115,15 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QFontEngine.
-  - Each name of Qt's QFontEngine that has no cute function yet, '__init__',
+  - Each name of Qt's QFontEngine that has no cute function yet,
     'getGlyphPositions', holds a function that raises 'NotImplementedError',
     and its docstring says why.
+  - A class of a program built on QFontEngine writes a function of
+    '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   #  The enums Qt writes inside QFontEngine, each a class in here as in C++,
@@ -2348,24 +2346,6 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
       'getSfntTableData': (
           'bool QFontEngine::getSfntTableData(uint, uchar *, uint *) const',
       ),
-      'stringToCMap': (
-          'int QFontEngine::stringToCMap(const QChar *, int, QGlyphLayout '
-          '*, int *, ShaperFlags) const',
-      ),
-      'addGlyphsToPath': (
-          'void QFontEngine::addGlyphsToPath(glyph_t *, QFixedPoint *, '
-          'int, QPainterPath *, QTextItem::RenderFlags)',
-      ),
-      'getGlyphBearings': (
-          'void QFontEngine::getGlyphBearings(glyph_t, qreal *, qreal *)',
-      ),
-      'handle': (
-          'Qt::HANDLE QFontEngine::handle() const',
-      ),
-      'getPointInOutline': (
-          'int QFontEngine::getPointInOutline(glyph_t, int, quint32, '
-          'QFixed *, QFixed *, quint32 *)',
-      ),
   }
 
   #  The functions Qt calls itself that QFontEngine is the first to declare.
@@ -2427,6 +2407,18 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
                ('unsigned int', 'number', ''),
            )),
       ),
+      'stringToCMap': (
+          ('_ZNK11QFontEngine12stringToCMapEPK5QChariP12QGlyphLayoutPi6QFla'
+           'gsINS_10ShaperFlagEE',
+           ('int', 'number', ''),
+           (
+               ('address', 'address', 'QtCore:QChar'),
+               ('int', 'number', ''),
+               ('address', 'address', 'QtGui:QGlyphLayout'),
+               ('address', 'number given back', 'int'),
+               ('int', 'flags', 'QtGui:QFontEngine.ShaperFlag'),
+           )),
+      ),
       'recalcAdvances': (
           ('_ZNK11QFontEngine14recalcAdvancesEP12QGlyphLayout6QFlagsINS_10S'
            'haperFlagEE',
@@ -2443,6 +2435,18 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
            (
                ('address', 'address', 'QtGui:QGlyphLayout'),
                ('int', 'flags', 'QtGui:QFontEngine.ShaperFlag'),
+           )),
+      ),
+      'addGlyphsToPath': (
+          ('_ZN11QFontEngine15addGlyphsToPathEPjP11QFixedPointiP12QPainterP'
+           'ath6QFlagsIN9QTextItem10RenderFlagEE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'number given back', 'unsigned int'),
+               ('address', 'address', 'QtGui:QFixedPoint'),
+               ('int', 'number', ''),
+               ('address', 'address', 'QtGui:QPainterPath'),
+               ('int', 'flags', 'QtGui:QTextItem.RenderFlag'),
            )),
       ),
       'addOutlineToPath': (
@@ -2612,6 +2616,15 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
            ('double', 'number', ''),
            ()),
       ),
+      'getGlyphBearings': (
+          ('_ZN11QFontEngine16getGlyphBearingsEjPdS0_',
+           ('nothing', 'nothing', ''),
+           (
+               ('unsigned int', 'number', ''),
+               ('address', 'number given back', 'double'),
+               ('address', 'number given back', 'double'),
+           )),
+      ),
       'canRender': (
           ('_ZNK11QFontEngine9canRenderEPK5QChari',
            ('bool', 'number', ''),
@@ -2646,6 +2659,11 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
                ('double', 'number', ''),
            )),
       ),
+      'handle': (
+          ('_ZNK11QFontEngine6handleEv',
+           ('address', 'memory', ''),
+           ()),
+      ),
       'variableAxes': (
           ('_ZNK11QFontEngine12variableAxesEv',
            ('address', 'list', 'QList|QtGui:QFontVariableAxis'),
@@ -2663,6 +2681,18 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
            ('unsigned int', 'number', ''),
            (
                ('address', 'value', 'QtCore:QLatin1String'),
+           )),
+      ),
+      'getPointInOutline': (
+          ('_ZN11QFontEngine17getPointInOutlineEjijP6QFixedS1_Pj',
+           ('int', 'number', ''),
+           (
+               ('unsigned int', 'number', ''),
+               ('int', 'number', ''),
+               ('unsigned int', 'number', ''),
+               ('address', 'address', 'QtGui:QFixed'),
+               ('address', 'address', 'QtGui:QFixed'),
+               ('address', 'number given back', 'unsigned int'),
            )),
       ),
       'hasUnreliableGlyphOutline': (
@@ -3200,6 +3230,14 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
 
     Qt's own words: https://doc.qt.io/qt-6/qfontengine.html#stringToCMap
 
+    In Qt it is an abstract method: a class built on QFontEngine writes it,
+    and Qt calls what it wrote, in the shape of this function. It is no
+    worktoy '@abstract': 'QFontEngineBox' and 'QFontEngineMulti', built on
+    QFontEngine, write it anew taking other signatures, or none, which that
+    would leave abstract. So a class of a program leaving it unwritten is
+    made, and its C++ object answers Qt with what the type of the answer is
+    made of from nothing.
+
     Parameters
     ----------
 
@@ -3222,9 +3260,22 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
 
     Tuple[int, int]
       What Qt gave back. Then what Qt left in 'nglyphs'.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QFontEngine, as
+      'super().stringToCMap(str, len, glyphs, flags)': Qt has no
+      'stringToCMap' of its own to run.
     """
     #  int QFontEngine::stringToCMap(const QChar *str, int len, QGlyphLayout
     #      *glyphs, int *nglyphs, ShaperFlags flags) const
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QFontEngine has no 'stringToCMap' of its own: it
+      is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
     nglyphs = ctypes.c_int()
     given = self.uglySide.call(
         'ritual_ZNK11QFontEngine12stringToCMapEPK5QChariP12QGlyphLayoutPi6Q'
@@ -4119,18 +4170,24 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(Type)
+  def __init__(self, type: Type) -> None:
     """
-    Qt's 'QFontEngine::QFontEngine(Type type)': the class is abstract, so C++
-    cannot make one, and the Cute++ class does not fill in every function it
-    leaves open.
+    Notes what was given, for Qt's 'QFontEngine::QFontEngine(Type type)',
+    which is called at the first use.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfontengine.html#QFontEngine
+
+    Parameters
+    ----------
+
+    type : Type
+      Passed on as its number.
     """
-    raise NotImplementedError(
-        "'QFontEngine.__init__' has no cute function yet. Qt's "
-        "'QFontEngine::QFontEngine(Type type)': the class is abstract, so "
-        "C++ cannot make one, and the Cute++ class does not fill in every "
-        "function it leaves open.")
+    #  QFontEngine::QFontEngine(Type type)
+    self._noteCreation(QFontEngine, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN11QFontEngineC1ENS_4TypeE', type.value,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -4311,9 +4368,15 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     #      *positions, int nglyphs, QPainterPath *path,
     #      QTextItem::RenderFlags flags)
     glyphs = ctypes.c_uint()
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN11QFontEngine15addGlyphsToPathEPjP11QFixedPointiP12QPaint'
-        'erPath6QFlagsIN9QTextItem10RenderFlagEE',
+        'erPath6QFlagsIN9QTextItem10RenderFlagEE')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN11QFontEngine15addGlyphsToPathEPjP11QFixedPointiP12'
+          'QPainterPath6QFlagsIN9QTextItem10RenderFlagEE')
+    self.uglySide.call(
+        ritual,
         ctypes.addressof(glyphs), self._addressOf(positions), nglyphs,
         self._addressOf(path), flags.value,
     )
@@ -5021,8 +5084,11 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     #      qreal *rightBearing)
     leftBearing = ctypes.c_double()
     rightBearing = ctypes.c_double()
+    ritual = 'ritual_ZN11QFontEngine16getGlyphBearingsEjPdS0_'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN11QFontEngine16getGlyphBearingsEjPdS0_'
     self.uglySide.call(
-        'ritual_ZN11QFontEngine16getGlyphBearingsEjPdS0_',
+        ritual,
         glyph, ctypes.addressof(leftBearing), ctypes.addressof(rightBearing),
     )
     return leftBearing.value, rightBearing.value
@@ -5093,8 +5159,12 @@ class QFontEngine(CuteMixin, metaclass=MetaCute):
     #  int QFontEngine::getPointInOutline(glyph_t glyph, int flags, quint32
     #      point, QFixed *xpos, QFixed *ypos, quint32 *nPoints)
     nPoints = ctypes.c_uint()
+    ritual = 'ritual_ZN11QFontEngine17getPointInOutlineEjijP6QFixedS1_Pj'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN11QFontEngine17getPointInOutlineEjijP6QFixedS1_Pj')
     given = self.uglySide.call(
-        'ritual_ZN11QFontEngine17getPointInOutlineEjijP6QFixedS1_Pj',
+        ritual,
         glyph, flags, point, self._addressOf(xpos), self._addressOf(ypos),
         ctypes.addressof(nPoints),
     )

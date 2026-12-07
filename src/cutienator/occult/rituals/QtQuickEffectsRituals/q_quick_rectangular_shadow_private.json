@@ -107,6 +107,7 @@
     ],
     "ritual_set_30QQuickRectangularShadowPrivate13m_initialized": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QQuickRectangularShadowPrivate": ["address"]
   }
 }

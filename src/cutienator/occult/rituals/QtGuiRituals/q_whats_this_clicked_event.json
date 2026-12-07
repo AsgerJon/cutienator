@@ -19,6 +19,7 @@
     "ritual_get_22QWhatsThisClickedEvent6m_href": ["text", "address"],
     "ritual_set_22QWhatsThisClickedEvent6m_href": [
       "nothing", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_QWhatsThisClickedEvent": ["address"]
   }
 }

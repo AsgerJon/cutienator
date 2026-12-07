@@ -41,6 +41,7 @@
     ],
     "ritual_set_9Qt3DInput5Input11ActionInput14m_sourceDevice": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DInput_Input_ActionInput": ["address"]
   }
 }

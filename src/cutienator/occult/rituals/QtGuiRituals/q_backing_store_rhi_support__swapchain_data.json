@@ -29,6 +29,7 @@
     ],
     "ritual_ZN23QBackingStoreRhiSupport13SwapchainDataD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QBackingStoreRhiSupport_SwapchainData": ["address"]
   }
 }

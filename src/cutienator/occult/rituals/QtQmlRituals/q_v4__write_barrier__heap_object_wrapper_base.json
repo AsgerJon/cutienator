@@ -20,6 +20,7 @@
     ],
     "ritual_set_3QV412WriteBarrier21HeapObjectWrapperBase7wrapped": [
       "nothing", "address", "unsigned long long"
-    ]
+    ],
+    "ritual_meta_type_QV4_WriteBarrier_HeapObjectWrapperBase": ["address"]
   }
 }

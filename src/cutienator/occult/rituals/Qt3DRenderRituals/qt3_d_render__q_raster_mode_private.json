@@ -26,6 +26,7 @@
     ],
     "ritual_set_10Qt3DRender18QRasterModePrivate10m_faceMode": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_QRasterModePrivate": ["address"]
   }
 }

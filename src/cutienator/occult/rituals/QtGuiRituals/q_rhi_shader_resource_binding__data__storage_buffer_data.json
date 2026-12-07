@@ -31,6 +31,9 @@
     ],
     "ritual_set_25QRhiShaderResourceBinding4Data17StorageBufferData9maybeSize": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_meta_type_QRhiShaderResourceBinding_Data_StorageBufferData": [
+      "address"
     ]
   }
 }

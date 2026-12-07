@@ -72,3 +72,15 @@ extern "C" Q_DECL_EXPORT
 ChartConfig *ritual_ZN11ChartConfigC1ERKS_(const ChartConfig *other) {
   return new ChartConfig(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of ChartConfig, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_ChartConfig() {
+  return new QMetaType(QMetaType::fromType<ChartConfig>());
+}

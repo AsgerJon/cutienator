@@ -39,6 +39,7 @@
     ],
     "ritual_own_ZNK22QWindowsPrinterSupport23availablePrintDeviceIdsEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QWindowsPrinterSupport": ["address"]
   }
 }

@@ -28,6 +28,7 @@
     ],
     "ritual_drop_Qt3DRender_QTextureImageDataGenerator__qsp_Qt3DRender_QTextureImageData": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_QTextureImageDataGenerator": ["address"]
   }
 }

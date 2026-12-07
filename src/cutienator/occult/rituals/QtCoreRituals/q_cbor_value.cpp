@@ -809,3 +809,34 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_10QCborValue1t(QCborValue *self, QCborValue::Type value) {
   self->t = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QCborValue, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QCborValue() {
+  return new QMetaType(QMetaType::fromType<QCborValue>());
+}
+
+//  the meta-object moc wrote for QCborValue, which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QCborValue() {
+  return &QCborValue::staticMetaObject;
+}
+
+//  the QMetaType of QList<QCborValue>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QCborValue() {
+  return new QMetaType(QMetaType::fromType<QList<QCborValue>>());
+}
+
+//  the QMetaSequence of QList<QCborValue>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QCborValue() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QCborValue>>());
+}

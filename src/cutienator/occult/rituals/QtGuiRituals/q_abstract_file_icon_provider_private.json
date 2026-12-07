@@ -46,6 +46,7 @@
     ],
     "ritual_set_32QAbstractFileIconProviderPrivate7options": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QAbstractFileIconProviderPrivate": ["address"]
   }
 }

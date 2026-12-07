@@ -15,6 +15,7 @@
     "ritual_get_23QScxmlExecutableContent5Raise5event": ["int", "address"],
     "ritual_set_23QScxmlExecutableContent5Raise5event": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QScxmlExecutableContent_Raise": ["address"]
   }
 }

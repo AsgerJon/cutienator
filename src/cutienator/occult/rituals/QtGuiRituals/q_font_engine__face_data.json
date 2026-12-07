@@ -17,6 +17,7 @@
     ],
     "ritual_set_11QFontEngine8FaceData14get_font_table": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QFontEngine_FaceData": ["address"]
   }
 }

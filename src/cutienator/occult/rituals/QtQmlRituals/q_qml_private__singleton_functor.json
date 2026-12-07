@@ -23,6 +23,7 @@
     ],
     "ritual_set_11QQmlPrivate16SingletonFunctor8m_object": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlPrivate_SingletonFunctor": ["address"]
   }
 }

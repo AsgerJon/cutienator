@@ -1120,3 +1120,56 @@ void ritual_map_drop_QHash_QSSGRenderLayer_ptr_quint32(
     QHash<QSSGRenderLayer *, uint32_t> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QSSGRenderLayer, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSSGRenderLayer() {
+  return new QMetaType(QMetaType::fromType<QSSGRenderLayer>());
+}
+
+//  the QMetaType of QSet<QSSGRenderLayer *>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_qset_meta_type_QSSGRenderLayer_ptr() {
+  return new QMetaType(QMetaType::fromType<QSet<QSSGRenderLayer *>>());
+}
+
+//  the QMetaSequence of QSet<QSSGRenderLayer *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_qset_meta_sequence_QSSGRenderLayer_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QSet<QSSGRenderLayer *>>());
+}
+
+//  the QMetaType of QList<QSSGRenderLayer *>, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QSSGRenderLayer_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QSSGRenderLayer *>>());
+}
+
+//  the QMetaSequence of QList<QSSGRenderLayer *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QSSGRenderLayer_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QSSGRenderLayer *>>());
+}
+
+//  the QMetaType of QHash<QSSGRenderLayer *, uint32_t>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_QSSGRenderLayer_ptr_quint32() {
+  return new QMetaType(QMetaType::fromType<QHash<QSSGRenderLayer *, uint32_t>>());
+}
+
+//  the QMetaAssociation of QHash<QSSGRenderLayer *, uint32_t>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_QSSGRenderLayer_ptr_quint32() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<QSSGRenderLayer *, uint32_t>>());
+}

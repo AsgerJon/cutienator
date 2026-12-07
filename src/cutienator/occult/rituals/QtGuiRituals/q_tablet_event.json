@@ -40,6 +40,7 @@
     "ritual_get_12QTabletEvent7m_yTilt": ["float", "address"],
     "ritual_set_12QTabletEvent7m_yTilt": ["nothing", "address", "float"],
     "ritual_get_12QTabletEvent3m_z": ["float", "address"],
-    "ritual_set_12QTabletEvent3m_z": ["nothing", "address", "float"]
+    "ritual_set_12QTabletEvent3m_z": ["nothing", "address", "float"],
+    "ritual_meta_type_QTabletEvent": ["address"]
   }
 }

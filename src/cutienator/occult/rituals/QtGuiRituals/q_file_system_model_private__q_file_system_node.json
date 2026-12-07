@@ -133,6 +133,7 @@
     ],
     "ritual_set_23QFileSystemModelPrivate15QFileSystemNode9isVisible": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QFileSystemModelPrivate_QFileSystemNode": ["address"]
   }
 }

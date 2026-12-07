@@ -19,6 +19,9 @@
     "ritual_get_18QTextObjectHandler5iface": ["address", "address"],
     "ritual_set_18QTextObjectHandler5iface": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QTextObjectHandler": ["address"],
+    "ritual_map_meta_type_QHash_int_QTextObjectHandler": ["address"],
+    "ritual_map_meta_association_QHash_int_QTextObjectHandler": ["address"]
   }
 }

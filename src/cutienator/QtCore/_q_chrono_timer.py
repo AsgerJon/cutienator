@@ -21,10 +21,9 @@ from ..occult import Rituals
 from . import Qt, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
-  from . import QMetaObject, QTimerEvent, QTimerPrivate
-  from . import QBindable
+  from . import QBindable, QMetaObject, QTimerEvent, QTimerPrivate
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -136,7 +135,8 @@ class QChronoTimer(QObject):
     #  QString QChronoTimer::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN12QChronoTimer2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -372,7 +372,9 @@ class QChronoTimer(QObject):
     self._noteCreation(QChronoTimer, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN12QChronoTimerC1ENSt6chrono8durationIlSt5ratioILl1ELl1000'
-        '000000EEEEP7QObject', nsec, self._addressOf(parent, 'QObject')))
+        '000000EEEEP7QObject',
+        nsec, self._addressOf(parent, 'QObject'),
+    ))
 
   @overload()
   @overload(QObject)
@@ -394,7 +396,8 @@ class QChronoTimer(QObject):
     #  QChronoTimer::QChronoTimer(QObject *parent)
     self._noteCreation(QChronoTimer, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN12QChronoTimerC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -67,6 +67,9 @@
     ],
     "ritual_ZN10Qt3DRender6Render12PickingUtils24HierarchicalEntityPicker11collectHitsEPNS0_12NodeManagersEPNS0_6EntityE": [
       "bool", "address", "address", "address"
+    ],
+    "ritual_meta_type_Qt3DRender_Render_PickingUtils_HierarchicalEntityPicker": [
+      "address"
     ]
   }
 }

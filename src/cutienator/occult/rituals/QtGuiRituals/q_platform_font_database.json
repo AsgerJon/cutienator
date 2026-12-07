@@ -135,6 +135,7 @@
     ],
     "ritual_own_ZNK21QPlatformFontDatabase13standardSizesEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QPlatformFontDatabase": ["address"]
   }
 }

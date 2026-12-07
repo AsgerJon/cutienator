@@ -89,6 +89,7 @@
     "ritual_get_20QDateTimeAxisPrivate11m_visualMax": ["double", "address"],
     "ritual_set_20QDateTimeAxisPrivate11m_visualMax": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_meta_type_QDateTimeAxisPrivate": ["address"]
   }
 }

@@ -59,6 +59,7 @@
     "ritual_get_23QQuickBulkValueAnimator6easing": ["address", "address"],
     "ritual_set_23QQuickBulkValueAnimator6easing": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickBulkValueAnimator": ["address"]
   }
 }

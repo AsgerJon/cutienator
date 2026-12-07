@@ -4,6 +4,12 @@
 //  out, with its row. Qt declares it, private, and defines it nowhere,
 //  so the library offers no such function and linking refused it.
 //  Kept as it is when the generator runs again.
+//  Edited by hand on 2026-12-07: 'ritual_meta_type_QSample' taken out, which
+//  the finishing class run of 2026-12-07 added (MetaTypeExpert): the linker
+//  refuses the QMetaType Qt's template 'QMetaType::fromType' makes of
+//  QSample, as it needs 'QSample::QSample()', which no library of Qt offers,
+//  and refuses it at no ritual alone, so Summon left the whole file out. A
+//  retake adds it again; take it out again by hand.
 #include <QtMultimedia/private/qtmultimediaglobal_p.h>
 #include <QtMultimedia/QtMultimedia>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -176,3 +182,9 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QSample__QSpan_const_float(QSpan<const float> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>

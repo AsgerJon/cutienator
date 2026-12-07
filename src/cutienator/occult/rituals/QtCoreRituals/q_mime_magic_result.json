@@ -12,6 +12,7 @@
     "ritual_get_16QMimeMagicResult9candidate": ["text", "address"],
     "ritual_set_16QMimeMagicResult9candidate": ["nothing", "address", "text"],
     "ritual_get_16QMimeMagicResult8accuracy": ["int", "address"],
-    "ritual_set_16QMimeMagicResult8accuracy": ["nothing", "address", "int"]
+    "ritual_set_16QMimeMagicResult8accuracy": ["nothing", "address", "int"],
+    "ritual_meta_type_QMimeMagicResult": ["address"]
   }
 }

@@ -6,6 +6,7 @@
   ],
   "sigils": {
     "ritual_ZNK18QAccessibleSpinBox7spinBoxEv": ["address", "address"],
-    "ritual_take_QAccessibleSpinBox": ["bool", "address", "chars", "address"]
+    "ritual_take_QAccessibleSpinBox": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QAccessibleSpinBox": ["address"]
   }
 }

@@ -18,7 +18,7 @@ from ..occult import Rituals
 from . import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from . import QAbstractItemModel, QItemSelection
   from . import QItemSelectionModelPrivate, QMetaObject, QModelIndex
@@ -167,7 +167,8 @@ class QItemSelectionModel(QObject):
     #  QString QItemSelectionModel::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN19QItemSelectionModel2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -675,7 +676,8 @@ class QItemSelectionModel(QObject):
     #  QItemSelectionModel::QItemSelectionModel(QAbstractItemModel *model)
     self._noteCreation(QItemSelectionModel, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN19QItemSelectionModelC1EP18QAbstractItemModel',
-        self._addressOf(model)))
+        self._addressOf(model),
+    ))
 
   @overload(QAbstractItemModel, QObject)
   @overload(QAbstractItemModel, NoneType)
@@ -710,7 +712,8 @@ class QItemSelectionModel(QObject):
     self._noteCreation(QItemSelectionModel, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN19QItemSelectionModelC1EP18QAbstractItemModelP7QObject',
-        self._addressOf(model), self._addressOf(parent, 'QObject')))
+        self._addressOf(model), self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QItemSelectionModelPrivate, QAbstractItemModel)
   @overload(QItemSelectionModelPrivate, NoneType)
@@ -743,7 +746,9 @@ class QItemSelectionModel(QObject):
     self._noteCreation(QItemSelectionModel, lambda: Rituals.callFrom(
         'QtCore',
         'ritual_ZN19QItemSelectionModelC1ER26QItemSelectionModelPrivateP18Q'
-        'AbstractItemModel', self._addressOf(dd), self._addressOf(model)))
+        'AbstractItemModel',
+        self._addressOf(dd), self._addressOf(model),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

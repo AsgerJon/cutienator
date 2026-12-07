@@ -96,6 +96,9 @@ class QTextHtmlParser(CuteMixin, metaclass=MetaCute):
   - Each name of Qt's QTextHtmlParser that has no cute function yet, 'parse',
     'parseTag', holds a function that raises 'NotImplementedError', and its
     docstring says why.
+  - Qt's QTextHtmlParser has static functions beside functions of the object
+    at 'parseEntity'. Through an object, as in C++, a call only a static
+    function takes is handed to it, through the class.
   """
 
   #  The enums Qt writes inside QTextHtmlParser, each a class in here as in
@@ -452,6 +455,16 @@ class QTextHtmlParser(CuteMixin, metaclass=MetaCute):
     """
     #  QString QTextHtmlParser::parseEntity()
     return self.uglySide.call('ritual_ZN15QTextHtmlParser11parseEntityEv')
+
+  @overload(str)
+  def parseEntity(self, *args: object, **kwargs: object) -> str:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QTextHtmlParser.parseEntity(...)',
+    which calls Qt's 'static QString QTextHtmlParser::parseEntity(QStringView
+    entity)'.
+    """
+    return QTextHtmlParser.parseEntity(*args, **kwargs)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

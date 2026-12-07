@@ -27,6 +27,7 @@
     "ritual_get_11QFontEngine6Holder12destroy_func": ["address", "address"],
     "ritual_set_11QFontEngine6Holder12destroy_func": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QFontEngine_Holder": ["address"]
   }
 }

@@ -126,6 +126,7 @@
     "ritual_ZN16QTextEditPrivate4initERK7QString": [
       "nothing", "address", "text"
     ],
-    "ritual_ZN16QTextEditPrivate16adjustScrollbarsEv": ["nothing", "address"]
+    "ritual_ZN16QTextEditPrivate16adjustScrollbarsEv": ["nothing", "address"],
+    "ritual_meta_type_QTextEditPrivate": ["address"]
   }
 }

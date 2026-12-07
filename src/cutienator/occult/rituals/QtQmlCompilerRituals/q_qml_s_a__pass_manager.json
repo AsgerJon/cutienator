@@ -44,6 +44,7 @@
     ],
     "ritual_cute_pass_manager_bindings_take": [
       "nothing", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlSA_PassManager": ["address"]
   }
 }

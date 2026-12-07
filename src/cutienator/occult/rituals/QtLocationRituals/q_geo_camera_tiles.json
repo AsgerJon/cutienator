@@ -34,6 +34,7 @@
     "ritual_ZN15QGeoCameraTiles13setMapVersionEi": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN15QGeoCameraTiles11createTilesEv": ["address", "address"]
+    "ritual_ZN15QGeoCameraTiles11createTilesEv": ["address", "address"],
+    "ritual_meta_type_QGeoCameraTiles": ["address"]
   }
 }

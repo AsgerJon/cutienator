@@ -73,6 +73,15 @@
     ],
     "ritual_ZN27QQuickShapeSoftwareRenderer16ShapePathGuiDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QQuickShapeSoftwareRenderer_ShapePathGuiData": [
+      "address"
+    ],
+    "ritual_list_meta_type_QQuickShapeSoftwareRenderer__ShapePathGuiData": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QQuickShapeSoftwareRenderer__ShapePathGuiData": [
+      "address"
     ]
   }
 }

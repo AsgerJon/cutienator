@@ -200,3 +200,50 @@ void ritual_list_drop_QOpcUaUserTokenPolicy__TokenType(
     QList<QOpcUaUserTokenPolicy::TokenType> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QOpcUaUserTokenPolicy, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QOpcUaUserTokenPolicy() {
+  return new QMetaType(QMetaType::fromType<QOpcUaUserTokenPolicy>());
+}
+
+//  the meta-object moc wrote for QOpcUaUserTokenPolicy, which Qt marks
+//      Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QOpcUaUserTokenPolicy() {
+  return &QOpcUaUserTokenPolicy::staticMetaObject;
+}
+
+//  the QMetaType of QList<QOpcUaUserTokenPolicy>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QOpcUaUserTokenPolicy() {
+  return new QMetaType(QMetaType::fromType<QList<QOpcUaUserTokenPolicy>>());
+}
+
+//  the QMetaSequence of QList<QOpcUaUserTokenPolicy>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QOpcUaUserTokenPolicy() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QOpcUaUserTokenPolicy>>());
+}
+
+//  the QMetaType of QList<QOpcUaUserTokenPolicy::TokenType>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QOpcUaUserTokenPolicy__TokenType() {
+  return new QMetaType(QMetaType::fromType<QList<QOpcUaUserTokenPolicy::TokenType>>());
+}
+
+//  the QMetaSequence of QList<QOpcUaUserTokenPolicy::TokenType>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QOpcUaUserTokenPolicy__TokenType() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QOpcUaUserTokenPolicy::TokenType>>());
+}

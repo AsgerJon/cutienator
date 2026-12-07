@@ -53,6 +53,13 @@
     ],
     "ritual_map_drop_QMap_QGeoSatelliteInfo__SatelliteSystem_SatelliteInfo": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_SatelliteInfo": ["address"],
+    "ritual_map_meta_type_QMap_QGeoSatelliteInfo__SatelliteSystem_SatelliteInfo": [
+      "address"
+    ],
+    "ritual_map_meta_association_QMap_QGeoSatelliteInfo__SatelliteSystem_SatelliteInfo": [
+      "address"
     ]
   }
 }

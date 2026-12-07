@@ -47,6 +47,10 @@
     "ritual_get_22QQmlDesignerMetaObject9m_context": ["address", "address"],
     "ritual_set_22QQmlDesignerMetaObject9m_context": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_own_ZN22QQmlDesignerMetaObject14createPropertyEPKcS1_": [
+      "int", "address", "chars", "chars"
+    ],
+    "ritual_meta_type_QQmlDesignerMetaObject": ["address"]
   }
 }

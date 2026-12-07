@@ -61,6 +61,7 @@
     "ritual_get_23QRasterPaintEngineState5dirty": ["unsigned int", "address"],
     "ritual_set_23QRasterPaintEngineState5dirty": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QRasterPaintEngineState": ["address"]
   }
 }

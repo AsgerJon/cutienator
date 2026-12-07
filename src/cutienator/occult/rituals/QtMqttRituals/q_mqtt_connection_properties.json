@@ -64,6 +64,7 @@
     ],
     "ritual_ZN25QMqttConnectionProperties21setAuthenticationDataERK10QByteArray": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QMqttConnectionProperties": ["address"]
   }
 }

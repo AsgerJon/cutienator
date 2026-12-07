@@ -1452,6 +1452,16 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
     )
     return QCborValue._cuteOwning(address)
 
+  @overload(THIS)
+  def concrete(self, *args: object, **kwargs: object) -> QCborValue:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QCborValueConstRef.concrete(...)',
+    which calls Qt's 'static QCborValue
+    QCborValueConstRef::concrete(QCborValueConstRef that)'.
+    """
+    return QCborValueConstRef.concrete(*args, **kwargs)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

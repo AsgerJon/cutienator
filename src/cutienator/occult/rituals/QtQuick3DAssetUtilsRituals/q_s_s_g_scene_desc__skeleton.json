@@ -11,6 +11,7 @@
     "ritual_get_13QSSGSceneDesc8Skeleton8maxIndex": ["size_t", "address"],
     "ritual_set_13QSSGSceneDesc8Skeleton8maxIndex": [
       "nothing", "address", "size_t"
-    ]
+    ],
+    "ritual_meta_type_QSSGSceneDesc_Skeleton": ["address"]
   }
 }

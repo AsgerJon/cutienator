@@ -536,6 +536,7 @@
     ],
     "ritual_set_25QSSGRenderDefaultMaterial15debugObjectName": [
       "nothing", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_QSSGRenderDefaultMaterial": ["address"]
   }
 }

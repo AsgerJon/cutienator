@@ -37,6 +37,7 @@
     "ritual_get_22QSplitterHandlePrivate7pressed": ["bool", "address"],
     "ritual_set_22QSplitterHandlePrivate7pressed": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QSplitterHandlePrivate": ["address"]
   }
 }

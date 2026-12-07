@@ -378,10 +378,15 @@ class QQuickGridMesh(QQuickShaderEffectMesh):
     #  bool QQuickGridMesh::validateAttributes(const QList<QByteArray>
     #      &attributes, int *posIndex)
     posIndex = ctypes.c_int()
-    given = self.uglySide.call(
+    ritual = (
         'ritual_ZN14QQuickGridMesh18validateAttributesERK5QListI10QByteArra'
-        'yEPi',
-        self._valueOf(attributes), ctypes.addressof(posIndex),
+        'yEPi')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN14QQuickGridMesh18validateAttributesERK5QListI10QBy'
+          'teArrayEPi')
+    given = self.uglySide.call(
+        ritual, self._valueOf(attributes), ctypes.addressof(posIndex),
     )
     return given, posIndex.value
 

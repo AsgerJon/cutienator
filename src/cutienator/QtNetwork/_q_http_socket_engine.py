@@ -773,9 +773,10 @@ class QHttpSocketEngine(QAbstractSocketEngine):
       are.
     """
     #  qint64 QHttpSocketEngine::write(const char *data, qint64 len)
-    return self.uglySide.call(
-        'ritual_ZN17QHttpSocketEngine5writeEPKcx', data, len(data),
-    )
+    ritual = 'ritual_ZN17QHttpSocketEngine5writeEPKcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN17QHttpSocketEngine5writeEPKcx'
+    return self.uglySide.call(ritual, data, len(data))
 
   @overload(QHostAddress, QNetworkInterface)
   def joinMulticastGroup(
@@ -926,11 +927,14 @@ class QHttpSocketEngine(QAbstractSocketEngine):
     """
     #  qint64 QHttpSocketEngine::writeDatagram(const char *data, qint64 len,
     #      const QIpPacketHeader &a2)
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZN17QHttpSocketEngine13writeDatagramEPKcxRK15QIpPacketHeade'
-        'r',
-        data, len(data), self._valueOf(a2),
-    )
+        'r')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN17QHttpSocketEngine13writeDatagramEPKcxRK15QIpPacke'
+          'tHeader')
+    return self.uglySide.call(ritual, data, len(data), self._valueOf(a2))
 
   @overload(QDeadlineTimer)
   def waitForRead(self, deadline: QDeadlineTimer) -> Tuple[bool, bool]:
@@ -956,9 +960,12 @@ class QHttpSocketEngine(QAbstractSocketEngine):
     #  bool QHttpSocketEngine::waitForRead(QDeadlineTimer deadline, bool
     #      *timedOut)
     timedOut = ctypes.c_bool()
+    ritual = 'ritual_ZN17QHttpSocketEngine11waitForReadE14QDeadlineTimerPb'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN17QHttpSocketEngine11waitForReadE14QDeadlineTimerPb')
     given = self.uglySide.call(
-        'ritual_ZN17QHttpSocketEngine11waitForReadE14QDeadlineTimerPb',
-        self._valueOf(deadline), ctypes.addressof(timedOut),
+        ritual, self._valueOf(deadline), ctypes.addressof(timedOut),
     )
     return given, timedOut.value
 
@@ -987,9 +994,13 @@ class QHttpSocketEngine(QAbstractSocketEngine):
     #  bool QHttpSocketEngine::waitForWrite(QDeadlineTimer deadline, bool
     #      *timedOut)
     timedOut = ctypes.c_bool()
+    ritual = 'ritual_ZN17QHttpSocketEngine12waitForWriteE14QDeadlineTimerPb'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN17QHttpSocketEngine12waitForWriteE14QDeadlineTimerP'
+          'b')
     given = self.uglySide.call(
-        'ritual_ZN17QHttpSocketEngine12waitForWriteE14QDeadlineTimerPb',
-        self._valueOf(deadline), ctypes.addressof(timedOut),
+        ritual, self._valueOf(deadline), ctypes.addressof(timedOut),
     )
     return given, timedOut.value
 
@@ -1034,9 +1045,15 @@ class QHttpSocketEngine(QAbstractSocketEngine):
     readyToRead = ctypes.c_bool()
     readyToWrite = ctypes.c_bool()
     timedOut = ctypes.c_bool()
-    given = self.uglySide.call(
+    ritual = (
         'ritual_ZN17QHttpSocketEngine18waitForReadOrWriteEPbS0_bb14QDeadlin'
-        'eTimerS0_',
+        'eTimerS0_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN17QHttpSocketEngine18waitForReadOrWriteEPbS0_bb14QD'
+          'eadlineTimerS0_')
+    given = self.uglySide.call(
+        ritual,
         ctypes.addressof(readyToRead), ctypes.addressof(readyToWrite),
         checkRead, checkWrite, self._valueOf(deadline),
         ctypes.addressof(timedOut),

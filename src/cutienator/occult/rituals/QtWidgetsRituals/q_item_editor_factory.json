@@ -33,6 +33,7 @@
     "ritual_get_18QItemEditorFactory10creatorMap": ["address", "address"],
     "ritual_set_18QItemEditorFactory10creatorMap": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QItemEditorFactory": ["address"]
   }
 }

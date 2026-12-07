@@ -48,6 +48,7 @@
     ],
     "ritual_cute_rhi_set_vertex_attributes": [
       "nothing", "address", "address", "long long"
-    ]
+    ],
+    "ritual_meta_type_QRhiVertexInputLayout": ["address"]
   }
 }

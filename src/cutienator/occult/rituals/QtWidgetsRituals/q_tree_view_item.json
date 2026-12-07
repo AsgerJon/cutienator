@@ -44,6 +44,9 @@
     "ritual_list_add_QTreeViewItem": ["nothing", "address", "address"],
     "ritual_list_size_QTreeViewItem": ["long long", "address"],
     "ritual_list_at_QTreeViewItem": ["address", "address", "long long"],
-    "ritual_list_drop_QTreeViewItem": ["nothing", "address"]
+    "ritual_list_drop_QTreeViewItem": ["nothing", "address"],
+    "ritual_meta_type_QTreeViewItem": ["address"],
+    "ritual_list_meta_type_QTreeViewItem": ["address"],
+    "ritual_list_meta_sequence_QTreeViewItem": ["address"]
   }
 }

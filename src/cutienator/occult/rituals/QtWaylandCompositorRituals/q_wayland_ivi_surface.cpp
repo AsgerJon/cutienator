@@ -269,3 +269,21 @@ void ritual_set_18QWaylandIviSurface10m_children(
   self->m_children = *value;
 }
 #endif  // QT_CONFIG(wayland_compositor_quick)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QWaylandIviSurface, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QWaylandIviSurface() {
+  return new QMetaType(QMetaType::fromType<QWaylandIviSurface>());
+}
+
+//  the meta-object moc wrote for QWaylandIviSurface, which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QWaylandIviSurface() {
+  return &QWaylandIviSurface::staticMetaObject;
+}

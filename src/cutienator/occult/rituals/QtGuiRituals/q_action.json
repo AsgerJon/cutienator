@@ -142,6 +142,10 @@
     "ritual_ZN7QAction7setMenuIP7QObjectEEvT_": [
       "nothing", "address", "address"
     ],
-    "ritual_ZNK7QAction12parentWidgetIP7QObjectEET_v": ["address", "address"]
+    "ritual_ZNK7QAction12parentWidgetIP7QObjectEET_v": ["address", "address"],
+    "ritual_list_meta_type_QAction_ptr": ["address"],
+    "ritual_list_meta_sequence_QAction_ptr": ["address"],
+    "ritual_map_meta_type_QHash_QString_QAction_ptr": ["address"],
+    "ritual_map_meta_association_QHash_QString_QAction_ptr": ["address"]
   }
 }

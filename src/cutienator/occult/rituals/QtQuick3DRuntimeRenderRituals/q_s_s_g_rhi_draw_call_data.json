@@ -60,6 +60,13 @@
     ],
     "ritual_map_drop_QHash_QSSGRhiDrawCallDataKey_QSSGRhiDrawCallData": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QSSGRhiDrawCallData": ["address"],
+    "ritual_map_meta_type_QHash_QSSGRhiDrawCallDataKey_QSSGRhiDrawCallData": [
+      "address"
+    ],
+    "ritual_map_meta_association_QHash_QSSGRhiDrawCallDataKey_QSSGRhiDrawCallData": [
+      "address"
     ]
   }
 }

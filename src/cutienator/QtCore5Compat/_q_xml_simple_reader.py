@@ -157,10 +157,10 @@ class QXmlSimpleReader(QXmlReader):
     """
     #  bool QXmlSimpleReader::feature(const QString &name, bool *ok) const
     ok = ctypes.c_bool()
-    given = self.uglySide.call(
-        'ritual_ZNK16QXmlSimpleReader7featureERK7QStringPb',
-        name, ctypes.addressof(ok),
-    )
+    ritual = 'ritual_ZNK16QXmlSimpleReader7featureERK7QStringPb'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK16QXmlSimpleReader7featureERK7QStringPb'
+    given = self.uglySide.call(ritual, name, ctypes.addressof(ok))
     return given, ok.value
 
   @overload(str)
@@ -206,10 +206,10 @@ class QXmlSimpleReader(QXmlReader):
     """
     #  void *QXmlSimpleReader::property(const QString &name, bool *ok) const
     ok = ctypes.c_bool()
-    given = self.uglySide.call(
-        'ritual_ZNK16QXmlSimpleReader8propertyERK7QStringPb',
-        name, ctypes.addressof(ok),
-    )
+    ritual = 'ritual_ZNK16QXmlSimpleReader8propertyERK7QStringPb'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK16QXmlSimpleReader8propertyERK7QStringPb'
+    given = self.uglySide.call(ritual, name, ctypes.addressof(ok))
     return given, ok.value
 
   @overload(str)

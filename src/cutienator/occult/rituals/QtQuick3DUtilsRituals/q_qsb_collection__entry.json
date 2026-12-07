@@ -35,6 +35,9 @@
     "ritual_qset_at_QQsbCollection__Entry": [
       "address", "address", "long long"
     ],
-    "ritual_qset_drop_QQsbCollection__Entry": ["nothing", "address"]
+    "ritual_qset_drop_QQsbCollection__Entry": ["nothing", "address"],
+    "ritual_meta_type_QQsbCollection_Entry": ["address"],
+    "ritual_qset_meta_type_QQsbCollection__Entry": ["address"],
+    "ritual_qset_meta_sequence_QQsbCollection__Entry": ["address"]
   }
 }

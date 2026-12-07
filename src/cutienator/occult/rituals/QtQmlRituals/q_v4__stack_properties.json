@@ -19,6 +19,7 @@
     "ritual_get_3QV415StackProperties9hardLimit": ["address", "address"],
     "ritual_set_3QV415StackProperties9hardLimit": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_StackProperties": ["address"]
   }
 }

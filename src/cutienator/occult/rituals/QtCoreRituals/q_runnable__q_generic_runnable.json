@@ -15,6 +15,7 @@
     "ritual_take_QRunnable_QGenericRunnable": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_own_ZN9QRunnable16QGenericRunnable3runEv": ["nothing", "address"]
+    "ritual_own_ZN9QRunnable16QGenericRunnable3runEv": ["nothing", "address"],
+    "ritual_meta_type_QRunnable_QGenericRunnable": ["address"]
   }
 }

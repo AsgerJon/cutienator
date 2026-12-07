@@ -53,6 +53,7 @@
     ],
     "ritual_take_QDesignerFormWindowCursorInterface": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_meta_type_QDesignerFormWindowCursorInterface": ["address"]
   }
 }

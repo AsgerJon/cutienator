@@ -95,6 +95,7 @@
     ],
     "ritual_ZN19QGraphsThemePrivate21QGraphsCustomBitFieldD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QGraphsThemePrivate_QGraphsCustomBitField": ["address"]
   }
 }

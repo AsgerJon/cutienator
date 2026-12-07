@@ -29,6 +29,10 @@
     "ritual_get_21QWaylandKeymapPrivate7m_model": ["text", "address"],
     "ritual_set_21QWaylandKeymapPrivate7m_model": [
       "nothing", "address", "text"
-    ]
+    ],
+    "ritual_take_QWaylandKeymapPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QWaylandKeymapPrivate": ["address"]
   }
 }

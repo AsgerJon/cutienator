@@ -15,6 +15,7 @@
     "ritual_get_7QCColor1b": ["float", "address"],
     "ritual_set_7QCColor1b": ["nothing", "address", "float"],
     "ritual_get_7QCColor1a": ["float", "address"],
-    "ritual_set_7QCColor1a": ["nothing", "address", "float"]
+    "ritual_set_7QCColor1a": ["nothing", "address", "float"],
+    "ritual_meta_type_QCColor": ["address"]
   }
 }

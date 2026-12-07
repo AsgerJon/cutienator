@@ -13,6 +13,7 @@
       "nothing", "address", "unsigned int"
     ],
     "ritual_get_5QmlIR7Binding4next": ["address", "address"],
-    "ritual_set_5QmlIR7Binding4next": ["nothing", "address", "address"]
+    "ritual_set_5QmlIR7Binding4next": ["nothing", "address", "address"],
+    "ritual_meta_type_QmlIR_Binding": ["address"]
   }
 }

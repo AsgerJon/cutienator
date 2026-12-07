@@ -54,6 +54,7 @@
     ],
     "ritual_drop_QQmlJSTypeResolverDependencies__ssp_QQmlJSLogger": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlJSTypeResolverDependencies": ["address"]
   }
 }

@@ -40,6 +40,9 @@
     ],
     "ritual_ZN23QQmlAbstractColumnModel18ColumnRoleMetadataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QQmlAbstractColumnModel_ColumnRoleMetadata": [
+      "address"
     ]
   }
 }

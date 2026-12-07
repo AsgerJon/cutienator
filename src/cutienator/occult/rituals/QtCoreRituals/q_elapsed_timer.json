@@ -40,6 +40,7 @@
     "ritual_get_13QElapsedTimer2t1": ["long long", "address"],
     "ritual_set_13QElapsedTimer2t1": ["nothing", "address", "long long"],
     "ritual_get_13QElapsedTimer2t2": ["long long", "address"],
-    "ritual_set_13QElapsedTimer2t2": ["nothing", "address", "long long"]
+    "ritual_set_13QElapsedTimer2t2": ["nothing", "address", "long long"],
+    "ritual_meta_type_QElapsedTimer": ["address"]
   }
 }

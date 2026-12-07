@@ -34,6 +34,9 @@
     ],
     "ritual_set_21QSvgAnimationProperty14easingFunction": [
       "nothing", "address", "unsigned char"
-    ]
+    ],
+    "ritual_meta_type_QSvgAnimationProperty": ["address"],
+    "ritual_list_meta_type_QSvgAnimationProperty": ["address"],
+    "ritual_list_meta_sequence_QSvgAnimationProperty": ["address"]
   }
 }

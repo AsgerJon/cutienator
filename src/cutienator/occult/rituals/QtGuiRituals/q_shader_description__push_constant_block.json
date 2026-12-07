@@ -42,6 +42,13 @@
     ],
     "ritual_list_drop_QShaderDescription__PushConstantBlock": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QShaderDescription_PushConstantBlock": ["address"],
+    "ritual_list_meta_type_QShaderDescription__PushConstantBlock": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QShaderDescription__PushConstantBlock": [
+      "address"
     ]
   }
 }

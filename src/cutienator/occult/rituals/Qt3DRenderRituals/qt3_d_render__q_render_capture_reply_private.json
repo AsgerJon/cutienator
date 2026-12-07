@@ -29,6 +29,10 @@
     ],
     "ritual_set_10Qt3DRender26QRenderCaptureReplyPrivate10m_complete": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_take_Qt3DRender_QRenderCaptureReplyPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_Qt3DRender_QRenderCaptureReplyPrivate": ["address"]
   }
 }

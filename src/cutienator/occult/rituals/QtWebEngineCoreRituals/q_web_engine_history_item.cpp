@@ -156,3 +156,29 @@ void ritual_list_drop_QWebEngineHistoryItem(
     QList<QWebEngineHistoryItem> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QWebEngineHistoryItem, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QWebEngineHistoryItem() {
+  return new QMetaType(QMetaType::fromType<QWebEngineHistoryItem>());
+}
+
+//  the QMetaType of QList<QWebEngineHistoryItem>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QWebEngineHistoryItem() {
+  return new QMetaType(QMetaType::fromType<QList<QWebEngineHistoryItem>>());
+}
+
+//  the QMetaSequence of QList<QWebEngineHistoryItem>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QWebEngineHistoryItem() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QWebEngineHistoryItem>>());
+}

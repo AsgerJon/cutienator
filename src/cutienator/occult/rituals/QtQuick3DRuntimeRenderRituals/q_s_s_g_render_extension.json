@@ -35,6 +35,9 @@
     "ritual_ZN19QSSGRenderExtensionC1Ev": ["address"],
     "ritual_ZN19QSSGRenderExtensionC1EN21QSSGRenderGraphObject4TypeEj": [
       "address", "unsigned int", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QSSGRenderExtension": ["address"],
+    "ritual_list_meta_type_QSSGRenderExtension_ptr": ["address"],
+    "ritual_list_meta_sequence_QSSGRenderExtension_ptr": ["address"]
   }
 }

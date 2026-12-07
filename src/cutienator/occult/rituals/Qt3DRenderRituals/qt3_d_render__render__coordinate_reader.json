@@ -43,6 +43,7 @@
     ],
     "ritual_ZN10Qt3DRender6Render16CoordinateReader13getCoordinateEj": [
       "address", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_Render_CoordinateReader": ["address"]
   }
 }

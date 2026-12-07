@@ -15,6 +15,7 @@
     "ritual_ZN9Qt3DInput21QuickInputNodeFactoryC1Ev": ["address"],
     "ritual_ZN9Qt3DInput21QuickInputNodeFactoryC1ERKS0_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DInput_QuickInputNodeFactory": ["address"]
   }
 }

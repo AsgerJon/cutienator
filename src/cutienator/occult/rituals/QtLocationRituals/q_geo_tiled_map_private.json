@@ -103,6 +103,7 @@
     "ritual_get_19QGeoTiledMapPrivate15m_prefetchStyle": ["int", "address"],
     "ritual_set_19QGeoTiledMapPrivate15m_prefetchStyle": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QGeoTiledMapPrivate": ["address"]
   }
 }

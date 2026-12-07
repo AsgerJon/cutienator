@@ -77,6 +77,10 @@
     "ritual_set_14QFontEngineBox5_size": ["nothing", "address", "int"],
     "ritual_own_ZN14QFontEngineBox11boundingBoxERK12QGlyphLayout": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_own_ZNK14QFontEngineBox12stringToCMapEPK5QChariP12QGlyphLayoutPi6QFlagsIN11QFontEngine10ShaperFlagEE": [
+      "int", "address", "address", "int", "address", "address", "int"
+    ],
+    "ritual_meta_type_QFontEngineBox": ["address"]
   }
 }

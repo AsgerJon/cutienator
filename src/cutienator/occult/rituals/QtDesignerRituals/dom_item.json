@@ -47,6 +47,9 @@
     "ritual_get_7DomItem10m_property": ["address", "address"],
     "ritual_set_7DomItem10m_property": ["nothing", "address", "address"],
     "ritual_get_7DomItem6m_item": ["address", "address"],
-    "ritual_set_7DomItem6m_item": ["nothing", "address", "address"]
+    "ritual_set_7DomItem6m_item": ["nothing", "address", "address"],
+    "ritual_meta_type_DomItem": ["address"],
+    "ritual_list_meta_type_DomItem_ptr": ["address"],
+    "ritual_list_meta_sequence_DomItem_ptr": ["address"]
   }
 }

@@ -55,6 +55,9 @@
     "ritual_get_10DomInclude19m_has_attr_impldecl": ["bool", "address"],
     "ritual_set_10DomInclude19m_has_attr_impldecl": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_DomInclude": ["address"],
+    "ritual_list_meta_type_DomInclude_ptr": ["address"],
+    "ritual_list_meta_sequence_DomInclude_ptr": ["address"]
   }
 }

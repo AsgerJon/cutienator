@@ -539,10 +539,12 @@ class QuickRenderNodeFactory(Qt3DCore.QAbstractNodeFactory):
     """
     #  Qt3DCore::QNode *Qt3DRender::QuickRenderNodeFactory::createNode(const
     #      char *type)
-    address = self.uglySide.call(
-        'ritual_ZN10Qt3DRender22QuickRenderNodeFactory10createNodeEPKc',
-        self._bytesOf(type),
-    )
+    ritual = 'ritual_ZN10Qt3DRender22QuickRenderNodeFactory10createNodeEPKc'
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN10Qt3DRender22QuickRenderNodeFactory10createNodeEPK'
+          'c')
+    address = self.uglySide.call(ritual, self._bytesOf(type))
     return Qt3DCore.QNode._cuteAt(address)
 
   @overload(str, str, int, int)

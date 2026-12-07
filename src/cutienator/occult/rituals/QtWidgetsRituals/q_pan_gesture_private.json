@@ -47,6 +47,8 @@
     "ritual_get_18QPanGesturePrivate10pointCount": ["int", "address"],
     "ritual_set_18QPanGesturePrivate10pointCount": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_take_QPanGesturePrivate": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QPanGesturePrivate": ["address"]
   }
 }

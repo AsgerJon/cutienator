@@ -19,6 +19,7 @@
     ],
     "ritual_take_QAccessibleEditableTextInterface": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_meta_type_QAccessibleEditableTextInterface": ["address"]
   }
 }

@@ -36,6 +36,7 @@
     "ritual_ZN12QLottieGroupC1ERKS_": ["address", "address"],
     "ritual_own_ZNK12QLottieGroup6renderER15QLottieRenderer": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QLottieGroup": ["address"]
   }
 }

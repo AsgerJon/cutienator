@@ -123,3 +123,34 @@ void ritual_list_drop_QOpenGLProgramBinaryCache__ShaderDesc(
 }
 
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(opengl)
+
+//  the QMetaType of QOpenGLProgramBinaryCache::ShaderDesc, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QOpenGLProgramBinaryCache_ShaderDesc() {
+  return new QMetaType(QMetaType::fromType<QOpenGLProgramBinaryCache::ShaderDesc>());
+}
+
+//  the QMetaType of QList<QOpenGLProgramBinaryCache::ShaderDesc>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QOpenGLProgramBinaryCache__ShaderDesc() {
+  return new QMetaType(QMetaType::fromType<QList<QOpenGLProgramBinaryCache::ShaderDesc>>());
+}
+
+//  the QMetaSequence of QList<QOpenGLProgramBinaryCache::ShaderDesc>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QOpenGLProgramBinaryCache__ShaderDesc() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QOpenGLProgramBinaryCache::ShaderDesc>>());
+}
+
+#endif  // QT_CONFIG(opengl)

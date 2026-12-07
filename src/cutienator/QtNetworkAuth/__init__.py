@@ -83,6 +83,23 @@ else:
       'QOAuth2DeviceAuthorizationFlow': '_q_o_auth2_device_authorization_flow',
       'QOAuthHttpServerReplyHandlerPrivate': '_q_o_auth_http_server_reply_handler_private',
   }
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_q_abstract_o_auth2_private',
+       'QAbstractOAuth2Private.CallerInfo'):
+          'QAbstractOAuth2Private.CallerInfo',
+      ('_q_abstract_o_auth2_private',
+       'QAbstractOAuth2Private.RequestAndBody'):
+          'QAbstractOAuth2Private.RequestAndBody',
+      ('_q_o_auth1_private',
+       'QOAuth1Private.OAuth1KeyString'):
+          'QOAuth1Private.OAuth1KeyString',
+      ('_q_o_auth_http_server_reply_handler_private',
+       'QOAuthHttpServerReplyHandlerPrivate.QHttpRequest'):
+          'QOAuthHttpServerReplyHandlerPrivate.QHttpRequest',
+  }
 
 
   def __getattr__(name: str) -> Any:

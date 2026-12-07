@@ -109,3 +109,23 @@ QWebEngineCertificateError *ritual_ZN26QWebEngineCertificateErrorC1ERK14QSharedP
     const QSharedPointer<QtWebEngineCore::CertificateErrorController> *controller) {
   return new QWebEngineCertificateError(*controller);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QWebEngineCertificateError, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QWebEngineCertificateError() {
+  return new QMetaType(QMetaType::fromType<QWebEngineCertificateError>());
+}
+
+//  the meta-object moc wrote for QWebEngineCertificateError, which Qt marks
+//      Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QWebEngineCertificateError() {
+  return &QWebEngineCertificateError::staticMetaObject;
+}

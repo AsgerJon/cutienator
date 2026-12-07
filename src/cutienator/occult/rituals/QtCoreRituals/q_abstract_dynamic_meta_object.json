@@ -28,6 +28,16 @@
       "address", "address", "address"
     ],
     "ritual_ZN26QAbstractDynamicMetaObjectC1Ev": ["address"],
-    "ritual_ZN26QAbstractDynamicMetaObjectC1ERKS_": ["address", "address"]
+    "ritual_ZN26QAbstractDynamicMetaObjectC1ERKS_": ["address", "address"],
+    "ritual_own_ZN26QAbstractDynamicMetaObject14createPropertyEPKcS1_": [
+      "int", "address", "chars", "chars"
+    ],
+    "ritual_own_ZN26QAbstractDynamicMetaObject8metaCallEP7QObjectN11QMetaObject4CallEiPPv": [
+      "int", "address", "address", "int", "int", "address"
+    ],
+    "ritual_own_ZN26QAbstractDynamicMetaObject8metaCallEN11QMetaObject4CallEiPPv": [
+      "int", "address", "int", "int", "address"
+    ],
+    "ritual_meta_type_QAbstractDynamicMetaObject": ["address"]
   }
 }

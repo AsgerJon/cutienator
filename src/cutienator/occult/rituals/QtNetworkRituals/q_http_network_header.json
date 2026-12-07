@@ -26,6 +26,7 @@
       "nothing", "address", "address", "address"
     ],
     "ritual_take_QHttpNetworkHeader": ["bool", "address", "chars", "address"],
-    "ritual_ZN18QHttpNetworkHeaderC1Ev": ["address"]
+    "ritual_ZN18QHttpNetworkHeaderC1Ev": ["address"],
+    "ritual_meta_type_QHttpNetworkHeader": ["address"]
   }
 }

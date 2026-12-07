@@ -169,3 +169,20 @@ void ritual_set_25QXmlStreamPrivateTagStack8tagsDone(
 }
 
 #endif  // QT_CONFIG(xmlstream)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(xmlstream)
+
+//  the QMetaType of QXmlStreamPrivateTagStack, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QXmlStreamPrivateTagStack() {
+  return new QMetaType(QMetaType::fromType<QXmlStreamPrivateTagStack>());
+}
+
+#endif  // QT_CONFIG(xmlstream)

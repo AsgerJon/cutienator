@@ -6,6 +6,7 @@
   ],
   "sigils": {
     "ritual_ZN8QtObject8ContextsC1Ev": ["address"],
-    "ritual_ZN8QtObject8ContextsD1Ev": ["nothing", "address"]
+    "ritual_ZN8QtObject8ContextsD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QtObject_Contexts": ["address"]
   }
 }

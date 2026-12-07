@@ -21,6 +21,7 @@
     ],
     "ritual_own_ZNK17QFileIconProvider4iconERK9QFileInfo": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QFileIconProvider": ["address"]
   }
 }

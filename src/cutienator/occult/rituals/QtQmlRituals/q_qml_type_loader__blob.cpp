@@ -552,3 +552,15 @@ void ritual_own_ZN14QQmlTypeLoader4Blob18dependencyCompleteERK14QQmlRefPointerI1
     const QQmlDataBlob::Ptr *a0) {
   self->QQmlTypeLoader::Blob::dependencyComplete(*a0);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QQmlTypeLoader::Blob, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlTypeLoader_Blob() {
+  return new QMetaType(QMetaType::fromType<QQmlTypeLoader::Blob>());
+}

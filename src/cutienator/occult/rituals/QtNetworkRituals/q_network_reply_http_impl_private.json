@@ -272,6 +272,7 @@
     ],
     "ritual_ZNK28QNetworkReplyHttpImplPrivate9canResumeEv": [
       "bool", "address"
-    ]
+    ],
+    "ritual_meta_type_QNetworkReplyHttpImplPrivate": ["address"]
   }
 }

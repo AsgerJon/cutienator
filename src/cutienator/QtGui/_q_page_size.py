@@ -68,6 +68,10 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QPageSize back gives a copy the ritual made for
     Python, in a new cute QPageSize.
+  - Qt's QPageSize has static functions beside functions of the object at
+    'key', 'name', 'id', 'windowsId', 'definitionSize', 'definitionUnits',
+    'size', 'sizePoints', 'sizePixels'. Through an object, as in C++, a call
+    only a static function takes is handed to it, through the class.
   """
 
   #  The enums Qt writes inside QPageSize, each a class in here as in C++,
@@ -330,6 +334,15 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
         pageSizeId.value,
     )
 
+  @overload(PageSizeId)
+  def key(self, *args: object, **kwargs: object) -> str:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QPageSize.key(...)', which calls
+    Qt's 'static QString QPageSize::key(PageSizeId pageSizeId)'.
+    """
+    return QPageSize.key(*args, **kwargs)
+
   @overload()
   def name(self) -> str:
     """
@@ -371,6 +384,15 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_ZN9QPageSize4nameENS_10PageSizeIdE',
         pageSizeId.value,
     )
+
+  @overload(PageSizeId)
+  def name(self, *args: object, **kwargs: object) -> str:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QPageSize.name(...)', which calls
+    Qt's 'static QString QPageSize::name(PageSizeId pageSizeId)'.
+    """
+    return QPageSize.name(*args, **kwargs)
 
   @overload()
   def id(self) -> PageSizeId:
@@ -501,6 +523,24 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_ZN9QPageSize2idEi', windowsId,
     ))
 
+  @overload(QSize)
+  @overload(QSize, SizeMatchPolicy)
+  @overload(QSizeF, Unit)
+  @overload(QSizeF, Unit, SizeMatchPolicy)
+  @overload(int)
+  def id(self, *args: object, **kwargs: object) -> PageSizeId:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QPageSize.id(...)', which calls one
+    of:
+    - Qt's 'static PageSizeId QPageSize::id(const QSize &pointSize,
+      SizeMatchPolicy matchPolicy)'
+    - Qt's 'static PageSizeId QPageSize::id(const QSizeF &size, Unit units,
+      SizeMatchPolicy matchPolicy)'
+    - Qt's 'static PageSizeId QPageSize::id(int windowsId)'
+    """
+    return QPageSize.id(*args, **kwargs)
+
   @overload()
   def windowsId(self) -> int:
     """
@@ -530,6 +570,15 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_ZN9QPageSize9windowsIdENS_10PageSizeIdE',
         pageSizeId.value,
     )
+
+  @overload(PageSizeId)
+  def windowsId(self, *args: object, **kwargs: object) -> int:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QPageSize.windowsId(...)', which
+    calls Qt's 'static int QPageSize::windowsId(PageSizeId pageSizeId)'.
+    """
+    return QPageSize.windowsId(*args, **kwargs)
 
   @overload()
   def definitionSize(self) -> QSizeF:
@@ -577,6 +626,16 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QSizeF
     return QSizeF._cuteOwning(address)
 
+  @overload(PageSizeId)
+  def definitionSize(self, *args: object, **kwargs: object) -> QSizeF:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QPageSize.definitionSize(...)',
+    which calls Qt's 'static QSizeF QPageSize::definitionSize(PageSizeId
+    pageSizeId)'.
+    """
+    return QPageSize.definitionSize(*args, **kwargs)
+
   @overload()
   def definitionUnits(self) -> Unit:
     """
@@ -622,6 +681,16 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
         'QtGui', 'ritual_ZN9QPageSize15definitionUnitsENS_10PageSizeIdE',
         pageSizeId.value,
     ))
+
+  @overload(PageSizeId)
+  def definitionUnits(self, *args: object, **kwargs: object) -> Unit:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QPageSize.definitionUnits(...)',
+    which calls Qt's 'static Unit QPageSize::definitionUnits(PageSizeId
+    pageSizeId)'.
+    """
+    return QPageSize.definitionUnits(*args, **kwargs)
 
   @overload(Unit)
   def size(self, units: Unit) -> QSizeF:
@@ -680,6 +749,15 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QSizeF
     return QSizeF._cuteOwning(address)
 
+  @overload(PageSizeId, Unit)
+  def size(self, *args: object, **kwargs: object) -> QSizeF:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QPageSize.size(...)', which calls
+    Qt's 'static QSizeF QPageSize::size(PageSizeId pageSizeId, Unit units)'.
+    """
+    return QPageSize.size(*args, **kwargs)
+
   @overload()
   def sizePoints(self) -> QSize:
     """
@@ -725,6 +803,15 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QSize
     return QSize._cuteOwning(address)
+
+  @overload(PageSizeId)
+  def sizePoints(self, *args: object, **kwargs: object) -> QSize:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QPageSize.sizePoints(...)', which
+    calls Qt's 'static QSize QPageSize::sizePoints(PageSizeId pageSizeId)'.
+    """
+    return QPageSize.sizePoints(*args, **kwargs)
 
   @overload(int)
   def sizePixels(self, resolution: int) -> QSize:
@@ -783,6 +870,16 @@ class QPageSize(CuteMixin, metaclass=MetaCute):
     )
     from ..QtCore import QSize
     return QSize._cuteOwning(address)
+
+  @overload(PageSizeId, int)
+  def sizePixels(self, *args: object, **kwargs: object) -> QSize:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QPageSize.sizePixels(...)', which
+    calls Qt's 'static QSize QPageSize::sizePixels(PageSizeId pageSizeId, int
+    resolution)'.
+    """
+    return QPageSize.sizePixels(*args, **kwargs)
 
   @overload(Unit)
   def rect(self, units: Unit) -> QRectF:

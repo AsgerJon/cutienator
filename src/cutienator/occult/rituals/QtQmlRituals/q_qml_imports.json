@@ -109,6 +109,7 @@
     ],
     "ritual_ZN11QQmlImports17addImplicitImportEP14QQmlTypeLoaderP7QStringP5QListI9QQmlErrorE": [
       "address", "address", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlImports": ["address"]
   }
 }

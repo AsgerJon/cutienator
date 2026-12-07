@@ -73,6 +73,7 @@
     ],
     "ritual_set_24QOpenGL2PaintEngineState13rectangleClip": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpenGL2PaintEngineState": ["address"]
   }
 }

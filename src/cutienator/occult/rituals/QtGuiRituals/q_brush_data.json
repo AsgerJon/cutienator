@@ -17,6 +17,7 @@
     "ritual_get_10QBrushData5color": ["address", "address"],
     "ritual_set_10QBrushData5color": ["nothing", "address", "address"],
     "ritual_get_10QBrushData9transform": ["address", "address"],
-    "ritual_set_10QBrushData9transform": ["nothing", "address", "address"]
+    "ritual_set_10QBrushData9transform": ["nothing", "address", "address"],
+    "ritual_meta_type_QBrushData": ["address"]
   }
 }

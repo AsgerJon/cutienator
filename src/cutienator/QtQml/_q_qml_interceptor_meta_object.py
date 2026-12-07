@@ -579,10 +579,15 @@ class QQmlInterceptorMetaObject(QDynamicMetaObjectData):
     #  int QQmlInterceptorMetaObject::metaCall(QObject *o, QMetaObject::Call
     #      c, int id, void **a)
     a = self._memoryOf(a, ctypes.c_void_p, True)
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZN25QQmlInterceptorMetaObject8metaCallEP7QObjectN11QMetaObj'
-        'ect4CallEiPPv',
-        self._addressOf(o, 'QObject'), c.value, id, a[0],
+        'ect4CallEiPPv')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN25QQmlInterceptorMetaObject8metaCallEP7QObjectN11QM'
+          'etaObject4CallEiPPv')
+    return self.uglySide.call(
+        ritual, self._addressOf(o, 'QObject'), c.value, id, a[0],
     )
 
   @overload(QMetaObject.Call, int, object)

@@ -44,6 +44,8 @@
     "ritual_ZNK10QQuickIcon5cacheEv": ["bool", "address"],
     "ritual_ZN10QQuickIcon8setCacheEb": ["nothing", "address", "bool"],
     "ritual_ZN10QQuickIcon10resetCacheEv": ["nothing", "address"],
-    "ritual_ZNK10QQuickIcon7resolveERKS_": ["address", "address", "address"]
+    "ritual_ZNK10QQuickIcon7resolveERKS_": ["address", "address", "address"],
+    "ritual_meta_type_QQuickIcon": ["address"],
+    "ritual_method_list_QQuickIcon": ["address"]
   }
 }

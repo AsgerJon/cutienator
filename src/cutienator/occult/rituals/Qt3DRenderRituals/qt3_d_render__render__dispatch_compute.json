@@ -23,6 +23,7 @@
     ],
     "ritual_own_ZN10Qt3DRender6Render15DispatchCompute16syncFromFrontEndEPKN8Qt3DCore5QNodeEb": [
       "nothing", "address", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_Render_DispatchCompute": ["address"]
   }
 }

@@ -121,6 +121,46 @@ class TestStubsByHandG09QtCoreMore(BaseTest):
     del made, fromMeta
     self.assertEqual(given.key().value(), 'a')
 
+  def test_an_association_let_go_of_before_its_iterators(self) -> None:
+    """The C++ Association its iterators stand on is removed after them,
+    also when its Ugly goes first, as Python's collector may have it in
+    a cycle: here its watch is run first, by hand, and its C++ object
+    stays until both iterators are removed."""
+    import gc
+    from unittest import mock
+    from cutienator.occult import Rituals
+    from cutienator.QtCore import (QAssociativeIterator, QMap,
+                                   QMetaAssociation, QMetaType,
+                                   QtMetaContainerPrivate)
+    removing = (
+        'ritual_ZN22QtMetaContainerPrivate11AssociationD1Ev',
+        'ritual_drop_QtMetaContainerPrivate_Association__QtMetaContainer'
+        'Private_Association_Iterator',
+        'ritual_ZN20QAssociativeIteratorD1Ev',
+    )
+    mapped = self._map()
+    #  What earlier tests left to the collector goes first, so that only
+    #  the removals of this test are seen.
+    gc.collect()
+    with mock.patch.object(
+        Rituals, 'callFrom', wraps=Rituals.callFrom) as callFrom:
+      association = QtMetaContainerPrivate.Association(
+          QMetaAssociation.fromContainer(QMap[str, str]),
+          QMetaType.fromType(QMap[str, str]), mapped.uglySide.getAddress())
+      given = association.mutableBegin()
+      made = QAssociativeIterator(given)
+      self.assertEqual(given.__stands_on__, (association,))
+      self.assertEqual(made.__stands_on__, (association,))
+      association.uglySide.__delete_watch__()
+      self.assertEqual(made.key().value(), 'a')
+      self.assertEqual(given.key().value(), 'a')
+      del made, given, association
+      gc.collect()
+      removed = [call[0][1] for call in callFrom.call_args_list
+                 if call[0][1] in removing]
+    self.assertEqual(sorted(removed), sorted(removing))
+    self.assertEqual(removed[-1], removing[0])
+
   def test_associative_iterator_refusals(self) -> None:
     """Nothing but an iterator built on QIterator<QMetaAssociation>."""
     from cutienator.QtCore import (QAssociativeIterable,

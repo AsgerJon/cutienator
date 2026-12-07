@@ -29,6 +29,7 @@
     ],
     "ritual_set_9QtPrivate22BindingEvaluationState12currentState": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QtPrivate_BindingEvaluationState": ["address"]
   }
 }

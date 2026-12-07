@@ -98,6 +98,7 @@
     ],
     "ritual_set_19QPaintEnginePrivate17hasSystemViewport": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QPaintEnginePrivate": ["address"]
   }
 }

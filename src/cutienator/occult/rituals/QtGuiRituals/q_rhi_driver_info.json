@@ -21,6 +21,7 @@
       "nothing", "address", "unsigned long long"
     ],
     "ritual_get_14QRhiDriverInfo10deviceType": ["int", "address"],
-    "ritual_set_14QRhiDriverInfo10deviceType": ["nothing", "address", "int"]
+    "ritual_set_14QRhiDriverInfo10deviceType": ["nothing", "address", "int"],
+    "ritual_meta_type_QRhiDriverInfo": ["address"]
   }
 }

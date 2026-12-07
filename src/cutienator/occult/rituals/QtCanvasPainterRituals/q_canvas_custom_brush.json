@@ -65,6 +65,7 @@
     "ritual_Zls6QDebugRK18QCanvasCustomBrush": [
       "address", "address", "address"
     ],
-    "ritual_cute_custom_brush_detach": ["nothing", "address"]
+    "ritual_cute_custom_brush_detach": ["nothing", "address"],
+    "ritual_meta_type_QCanvasCustomBrush": ["address"]
   }
 }

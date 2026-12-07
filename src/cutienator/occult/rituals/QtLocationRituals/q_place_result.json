@@ -22,6 +22,7 @@
       "nothing", "address", "bool"
     ],
     "ritual_ZNK12QPlaceResult6d_funcEv": ["address", "address"],
-    "ritual_ZN12QPlaceResultC1ERKS_": ["address", "address"]
+    "ritual_ZN12QPlaceResultC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QPlaceResult": ["address"]
   }
 }

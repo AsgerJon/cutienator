@@ -62,6 +62,7 @@
     ],
     "ritual_ZN18qdesigner_internalgeERKNS_20PreviewConfigurationES2_": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_qdesigner_internal_PreviewConfiguration": ["address"]
   }
 }

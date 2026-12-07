@@ -7,6 +7,9 @@
   "sigils": {
     "ritual_ZN9Qt3DInput5Input31GenericDeviceBackendNodeManagerC1Ev": [
       "address"
+    ],
+    "ritual_meta_type_Qt3DInput_Input_GenericDeviceBackendNodeManager": [
+      "address"
     ]
   }
 }

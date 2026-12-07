@@ -22,6 +22,7 @@
       "nothing", "address", "unsigned int"
     ],
     "ritual_get_11DomIncludes9m_include": ["address", "address"],
-    "ritual_set_11DomIncludes9m_include": ["nothing", "address", "address"]
+    "ritual_set_11DomIncludes9m_include": ["nothing", "address", "address"],
+    "ritual_meta_type_DomIncludes": ["address"]
   }
 }

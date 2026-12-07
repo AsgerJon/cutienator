@@ -15,6 +15,7 @@
     ],
     "ritual_ZN9QInternalD1Ev": ["nothing", "address"],
     "ritual_ZN9QInternalC1Ev": ["address"],
-    "ritual_ZN9QInternalC1ERKS_": ["address", "address"]
+    "ritual_ZN9QInternalC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QInternal": ["address"]
   }
 }

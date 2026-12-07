@@ -45,6 +45,9 @@
     "ritual_get_17QTextHtmlImporter5Table5frame": ["address", "address"],
     "ritual_set_17QTextHtmlImporter5Table5frame": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QTextHtmlImporter_Table": ["address"],
+    "ritual_list_meta_type_QTextHtmlImporter__Table": ["address"],
+    "ritual_list_meta_sequence_QTextHtmlImporter__Table": ["address"]
   }
 }

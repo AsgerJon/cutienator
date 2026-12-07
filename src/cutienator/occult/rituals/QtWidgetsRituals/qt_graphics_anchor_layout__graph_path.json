@@ -21,6 +21,7 @@
     ],
     "ritual_set_22QtGraphicsAnchorLayout9GraphPath9negatives": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QtGraphicsAnchorLayout_GraphPath": ["address"]
   }
 }

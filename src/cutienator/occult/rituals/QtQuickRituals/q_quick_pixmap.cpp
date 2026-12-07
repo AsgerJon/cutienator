@@ -510,3 +510,42 @@ extern "C" Q_DECL_EXPORT
 void ritual_map_drop_QMap_int_QQuickPixmap_ptr(QMap<int, QQuickPixmap *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QQuickPixmap, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQuickPixmap() {
+  return new QMetaType(QMetaType::fromType<QQuickPixmap>());
+}
+
+//  the QMetaType of QList<QQuickPixmap *>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QQuickPixmap_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QQuickPixmap *>>());
+}
+
+//  the QMetaSequence of QList<QQuickPixmap *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QQuickPixmap_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QQuickPixmap *>>());
+}
+
+//  the QMetaType of QMap<int, QQuickPixmap *>, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QMap_int_QQuickPixmap_ptr() {
+  return new QMetaType(QMetaType::fromType<QMap<int, QQuickPixmap *>>());
+}
+
+//  the QMetaAssociation of QMap<int, QQuickPixmap *>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QMap_int_QQuickPixmap_ptr() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QMap<int, QQuickPixmap *>>());
+}

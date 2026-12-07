@@ -22,6 +22,7 @@
     ],
     "ritual_set_37QQmlTranslationPropertyBindingFunctor7binding": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlTranslationPropertyBindingFunctor": ["address"]
   }
 }

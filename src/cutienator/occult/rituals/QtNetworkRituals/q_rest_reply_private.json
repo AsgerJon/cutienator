@@ -9,6 +9,7 @@
     "ritual_ZN17QRestReplyPrivateD1Ev": ["nothing", "address"],
     "ritual_ZN17QRestReplyPrivate14contentCharsetEPK13QNetworkReply": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QRestReplyPrivate": ["address"]
   }
 }

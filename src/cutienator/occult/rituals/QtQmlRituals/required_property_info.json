@@ -25,6 +25,7 @@
     ],
     "ritual_set_20RequiredPropertyInfo17aliasesToRequired": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_RequiredPropertyInfo": ["address"]
   }
 }

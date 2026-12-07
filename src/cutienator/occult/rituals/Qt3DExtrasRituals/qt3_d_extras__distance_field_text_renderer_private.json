@@ -70,6 +70,9 @@
     ],
     "ritual_set_10Qt3DExtras32DistanceFieldTextRendererPrivate10m_material": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_Qt3DExtras_DistanceFieldTextRendererPrivate": [
+      "address"
     ]
   }
 }

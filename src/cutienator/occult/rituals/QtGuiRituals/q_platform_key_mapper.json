@@ -22,6 +22,7 @@
     "ritual_ZN18QPlatformKeyMapperC1ERKS_": ["address", "address"],
     "ritual_own_ZNK18QPlatformKeyMapper23possibleKeyCombinationsEPK9QKeyEvent": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QPlatformKeyMapper": ["address"]
   }
 }

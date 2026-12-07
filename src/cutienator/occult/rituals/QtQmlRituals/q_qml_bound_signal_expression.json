@@ -42,6 +42,7 @@
     "ritual_get_25QQmlBoundSignalExpression8m_target": ["address", "address"],
     "ritual_set_25QQmlBoundSignalExpression8m_target": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlBoundSignalExpression": ["address"]
   }
 }

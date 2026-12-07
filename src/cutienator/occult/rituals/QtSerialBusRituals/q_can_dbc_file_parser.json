@@ -28,6 +28,7 @@
     "ritual_ZN17QCanDbcFileParser19uniqueIdDescriptionEv": ["address"],
     "ritual_drop_QCanDbcFileParser__QCanDbcFileParser_MessageValueDescriptions": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QCanDbcFileParser": ["address"]
   }
 }

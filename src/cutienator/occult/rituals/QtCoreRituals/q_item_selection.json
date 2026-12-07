@@ -22,6 +22,7 @@
       "nothing", "address", "address", "address"
     ],
     "ritual_ZN14QItemSelectionD1Ev": ["nothing", "address"],
-    "ritual_ZN14QItemSelectionC1ERKS_": ["address", "address"]
+    "ritual_ZN14QItemSelectionC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QItemSelection": ["address"]
   }
 }

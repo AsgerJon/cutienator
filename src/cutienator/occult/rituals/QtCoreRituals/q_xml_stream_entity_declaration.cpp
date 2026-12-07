@@ -217,3 +217,36 @@ void ritual_set_27QXmlStreamEntityDeclaration7m_value(
 
 #endif  // QT_CONFIG(xmlstream)
 #endif  // QT_CONFIG(xmlstream)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(xmlstream)
+#if QT_CONFIG(xmlstream)
+
+//  the QMetaType of QXmlStreamEntityDeclaration, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QXmlStreamEntityDeclaration() {
+  return new QMetaType(QMetaType::fromType<QXmlStreamEntityDeclaration>());
+}
+
+//  the QMetaType of QList<QXmlStreamEntityDeclaration>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QXmlStreamEntityDeclaration() {
+  return new QMetaType(QMetaType::fromType<QList<QXmlStreamEntityDeclaration>>());
+}
+
+//  the QMetaSequence of QList<QXmlStreamEntityDeclaration>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QXmlStreamEntityDeclaration() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QXmlStreamEntityDeclaration>>());
+}
+
+#endif  // QT_CONFIG(xmlstream)
+#endif  // QT_CONFIG(xmlstream)

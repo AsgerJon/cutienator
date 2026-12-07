@@ -79,6 +79,8 @@
       "nothing", "address", "double"
     ],
     "ritual_ZN20QQuickColorValueTypeD1Ev": ["nothing", "address"],
-    "ritual_ZN20QQuickColorValueTypeC1ERKS_": ["address", "address"]
+    "ritual_ZN20QQuickColorValueTypeC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QQuickColorValueType": ["address"],
+    "ritual_method_list_QQuickColorValueType": ["address"]
   }
 }

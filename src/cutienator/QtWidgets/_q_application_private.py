@@ -1552,10 +1552,10 @@ class QApplicationPrivate(QGuiApplicationPrivate):
       be left out, as in Qt: it is then None.
     """
     #  void QApplicationPrivate::handlePaletteChanged(const char *className)
-    self.uglySide.call(
-        'ritual_ZN19QApplicationPrivate20handlePaletteChangedEPKc',
-        self._bytesOf(className),
-    )
+    ritual = 'ritual_ZN19QApplicationPrivate20handlePaletteChangedEPKc'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN19QApplicationPrivate20handlePaletteChangedEPKc'
+    self.uglySide.call(ritual, self._bytesOf(className))
 
   @overload(QDrag)
   @overload(NoneType)

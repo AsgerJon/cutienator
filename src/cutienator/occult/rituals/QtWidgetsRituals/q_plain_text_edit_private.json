@@ -166,6 +166,7 @@
     ],
     "ritual_ZN21QPlainTextEditPrivate6appendERK7QStringN2Qt10TextFormatE": [
       "nothing", "address", "text", "int"
-    ]
+    ],
+    "ritual_meta_type_QPlainTextEditPrivate": ["address"]
   }
 }

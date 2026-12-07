@@ -473,3 +473,28 @@ void ritual_cute_alternative_names_drop(
     QMultiMap<QSsl::AlternativeNameEntryType, QString> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QSslCertificate, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSslCertificate() {
+  return new QMetaType(QMetaType::fromType<QSslCertificate>());
+}
+
+//  the QMetaType of QList<QSslCertificate>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QSslCertificate() {
+  return new QMetaType(QMetaType::fromType<QList<QSslCertificate>>());
+}
+
+//  the QMetaSequence of QList<QSslCertificate>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QSslCertificate() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QSslCertificate>>());
+}

@@ -25,6 +25,7 @@
     ],
     "ritual_set_20QMetalShadingRateMap19lastActiveFrameSlot": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QMetalShadingRateMap": ["address"]
   }
 }

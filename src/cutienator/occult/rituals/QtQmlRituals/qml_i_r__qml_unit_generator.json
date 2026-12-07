@@ -13,6 +13,7 @@
       "address", "address", "address", "address", "chars"
     ],
     "ritual_ZN5QmlIR16QmlUnitGeneratorC1Ev": ["address"],
-    "ritual_ZN5QmlIR16QmlUnitGeneratorC1ERKS0_": ["address", "address"]
+    "ritual_ZN5QmlIR16QmlUnitGeneratorC1ERKS0_": ["address", "address"],
+    "ritual_meta_type_QmlIR_QmlUnitGenerator": ["address"]
   }
 }

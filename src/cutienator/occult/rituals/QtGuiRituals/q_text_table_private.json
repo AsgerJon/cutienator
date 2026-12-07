@@ -38,6 +38,7 @@
     ],
     "ritual_set_17QTextTablePrivate20blockFragmentUpdates": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QTextTablePrivate": ["address"]
   }
 }

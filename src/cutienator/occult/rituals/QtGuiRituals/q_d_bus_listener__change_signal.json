@@ -16,6 +16,7 @@
     "ritual_set_13QDBusListener12ChangeSignal7setting": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN13QDBusListener12ChangeSignalD1Ev": ["nothing", "address"]
+    "ritual_ZN13QDBusListener12ChangeSignalD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QDBusListener_ChangeSignal": ["address"]
   }
 }

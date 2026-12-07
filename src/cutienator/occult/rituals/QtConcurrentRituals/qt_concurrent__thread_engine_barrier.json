@@ -26,6 +26,7 @@
     ],
     "ritual_set_12QtConcurrent19ThreadEngineBarrier5count": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QtConcurrent_ThreadEngineBarrier": ["address"]
   }
 }

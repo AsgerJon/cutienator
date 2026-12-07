@@ -28,6 +28,7 @@
     "ritual_get_12QtFontFamily5count": ["int", "address"],
     "ritual_set_12QtFontFamily5count": ["nothing", "address", "int"],
     "ritual_get_12QtFontFamily9foundries": ["address", "address"],
-    "ritual_set_12QtFontFamily9foundries": ["nothing", "address", "address"]
+    "ritual_set_12QtFontFamily9foundries": ["nothing", "address", "address"],
+    "ritual_meta_type_QtFontFamily": ["address"]
   }
 }

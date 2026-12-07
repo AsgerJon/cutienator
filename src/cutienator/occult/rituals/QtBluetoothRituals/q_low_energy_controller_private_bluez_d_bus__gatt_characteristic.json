@@ -55,6 +55,15 @@
     ],
     "ritual_drop_QLowEnergyControllerPrivateBluezDBus_GattCharacteristic__qsp_QtBluetoothPrivate_OrgFreedesktopDBusPropertiesInterface": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QLowEnergyControllerPrivateBluezDBus_GattCharacteristic": [
+      "address"
+    ],
+    "ritual_list_meta_type_QLowEnergyControllerPrivateBluezDBus__GattCharacteristic": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QLowEnergyControllerPrivateBluezDBus__GattCharacteristic": [
+      "address"
     ]
   }
 }

@@ -115,6 +115,7 @@
     "ritual_get_22QQuickPopupItemPrivate5popup": ["address", "address"],
     "ritual_set_22QQuickPopupItemPrivate5popup": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickPopupItemPrivate": ["address"]
   }
 }

@@ -34,6 +34,7 @@
     ],
     "ritual_own_ZNK26QAccessibleWindowContainer5childEi": [
       "address", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QAccessibleWindowContainer": ["address"]
   }
 }

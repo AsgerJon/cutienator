@@ -4,7 +4,10 @@ QIODevice binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qiodevice.h, Qt 6.12.0. Changes made here are lost.
+#  QtCore/qiodevice.h, Qt 6.12.0. Changes made here are lost, save
+#  '__init__', 'readData', 'writeData', '__virtual_functions__' (with
+#  'readData', 'readLineData', 'writeData'), written by hand on 2026-12-07
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -17,7 +20,7 @@ from ..occult import Rituals
 from . import QHash, QIODeviceBase, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QByteArray, QIODevicePrivate, QMetaObject
 else:
@@ -25,6 +28,7 @@ else:
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
   QByteArray = WAIT['QByteArray']
+  QIODevicePrivate = WAIT['QIODevicePrivate']
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -57,8 +61,7 @@ class QIODevice(QObject, QIODeviceBase):
   'getChar', 'errorString', 'readyRead', 'channelReadyRead', 'bytesWritten',
   'channelBytesWritten', 'aboutToClose', 'readChannelFinished', 'readData',
   'readLineData', 'skipData', 'writeData', 'setOpenMode', 'setErrorString',
-  'd_func'. None can be made from Python: one comes out of a function of
-  another class that gives one back.
+  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,9 +84,9 @@ class QIODevice(QObject, QIODeviceBase):
   What has no ritual
   ------------------
 
-  7 of the 74 functions Qt declares: 3 the class is abstract, so C++ cannot
-  make one, and the Cute++ class does not fill in every function it leaves
-  open; 2 not a gap; 2 forbidden.
+  5 of the 74 functions Qt declares: 1 not written by hand on 2026-12-07,
+  'QIODevice::QIODevice(QIODevicePrivate &dd, QObject *parent)', by which
+  Qt's own classes hand their private data over; 2 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -98,9 +101,14 @@ class QIODevice(QObject, QIODeviceBase):
   - Qt tells when it has removed the C++ QIODevice. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
-  - Each name of Qt's QIODevice that has no cute function yet, '__init__',
-    holds a function that raises 'NotImplementedError', and its docstring
-    says why.
+  - A class of a program built on QIODevice writes 'readData', worktoy's
+    abstract method, and 'writeData', and Qt calls what it wrote, and so
+    every other function of '__virtual_functions__' it writes anew, as
+    'readLineData'. Memory Qt lends 'readData' and 'readLineData' to fill
+    is a memoryview for the call alone; the bytes Qt hands 'writeData'
+    are 'bytes'. Each has the shape of the cute function of its name:
+    'readData(data, maxlen)', 'writeData(data)'. See
+    'CuteMixin._turnMemory'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -171,31 +179,25 @@ class QIODevice(QObject, QIODeviceBase):
       'QIODeviceBase': 'ritual_cast_QIODevice_QIODeviceBase',
   }
 
+  #  What C++ makes a QIODevice of, unasked, where a QIODevice is taken: the
+  #  one argument of each constructor Qt does not declare 'explicit'. A call
+  #  given one of these where a QIODevice is taken makes one of it; see
+  #  'CuteSpace'.
+  __implicit_from__ = ('QIODevicePrivate',)
+
   #  A C++ QIODevice Python makes is of a Cute++ class, in which Python can
   #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QIODevice'
 
-  #  The functions Qt calls itself that QIODevice is the first to declare and
-  #  that cannot be handed to Python yet, each as Qt declares it. A class of
-  #  a program that writes one of them anew is refused, since Qt would never
-  #  call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'readData': (
-          'qint64 QIODevice::readData(char *, qint64)',
-      ),
-      'readLineData': (
-          'qint64 QIODevice::readLineData(char *, qint64)',
-      ),
-      'writeData': (
-          'qint64 QIODevice::writeData(const char *, qint64)',
-      ),
-  }
-
   #  The functions Qt calls itself that QIODevice is the first to declare. A
   #  class of a program built on it can write one anew, and Qt then calls
   #  that. For each name: the key C++ knows the function by, what it gives,
-  #  and what it takes.
+  #  and what it takes. 'readData', 'readLineData' and 'writeData' written
+  #  by hand on 2026-12-07: memory with its length after it, 'buffer' to
+  #  fill and 'bytes' to read, the third place naming the place of the
+  #  length, which for 'bytes' is 'length', no argument, as the cute
+  #  'writeData(data)' takes none; see 'CuteMixin._turnMemory'.
   __virtual_functions__ = {
       'isSequential': (
           ('_ZNK9QIODevice12isSequentialEv',
@@ -270,11 +272,35 @@ class QIODevice(QObject, QIODeviceBase):
                ('int', 'number', ''),
            )),
       ),
+      'readData': (
+          ('_ZN9QIODevice8readDataEPcx',
+           ('long long', 'number', ''),
+           (
+               ('address', 'buffer', '1'),
+               ('long long', 'number', ''),
+           )),
+      ),
+      'readLineData': (
+          ('_ZN9QIODevice12readLineDataEPcx',
+           ('long long', 'number', ''),
+           (
+               ('address', 'buffer', '1'),
+               ('long long', 'number', ''),
+           )),
+      ),
       'skipData': (
           ('_ZN9QIODevice8skipDataEx',
            ('long long', 'number', ''),
            (
                ('long long', 'number', ''),
+           )),
+      ),
+      'writeData': (
+          ('_ZN9QIODevice9writeDataEPKcx',
+           ('long long', 'number', ''),
+           (
+               ('address', 'bytes', '1'),
+               ('long long', 'length', ''),
            )),
       ),
   }
@@ -616,29 +642,46 @@ class QIODevice(QObject, QIODeviceBase):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    - Qt's 'QIODevice::QIODevice()': the class is abstract, so C++ cannot
-      make one, and the Cute++ class does not fill in every function it
-      leaves open.
-    - Qt's 'QIODevice::QIODevice(QObject *parent)': the class is abstract, so
-      C++ cannot make one, and the Cute++ class does not fill in every
-      function it leaves open.
-    - Qt's 'QIODevice::QIODevice(QIODevicePrivate &dd, QObject *parent)': the
-      class is abstract, so C++ cannot make one, and the Cute++ class does
-      not fill in every function it leaves open.
+    Notes what was given, for Qt's 'QIODevice::QIODevice()', which is called
+    at once. Written by hand on 2026-12-07.
+
+    Qt's own words: https://doc.qt.io/qt-6/qiodevice.html#QIODevice
+
+    QIODevice has an abstract method, 'readData', so worktoy refuses
+    'QIODevice()' itself with 'MissingImplementation': only an object of a
+    class built on it that writes 'readData' is made, and the C++ object
+    of a Cute++ class calls what it wrote, and its 'writeData'.
     """
-    raise NotImplementedError(
-        "'QIODevice.__init__' has no cute function yet. Qt's "
-        "'QIODevice::QIODevice()': the class is abstract, so C++ cannot "
-        "make one, and the Cute++ class does not fill in every function it "
-        "leaves open. Qt's 'QIODevice::QIODevice(QObject *parent)': the "
-        "class is abstract, so C++ cannot make one, and the Cute++ class "
-        "does not fill in every function it leaves open. Qt's "
-        "'QIODevice::QIODevice(QIODevicePrivate &dd, QObject *parent)': the "
-        "class is abstract, so C++ cannot make one, and the Cute++ class "
-        "does not fill in every function it leaves open.")
+    #  QIODevice::QIODevice()
+    self._noteCreation(QIODevice, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QIODeviceC1Ev'))
+
+  @overload(QObject)
+  @overload(NoneType)
+  def __init__(self, parent: Optional[QObject]) -> None:
+    """
+    Notes what was given, for Qt's 'QIODevice::QIODevice(QObject *parent)',
+    which is called at once. Written by hand on 2026-12-07.
+
+    Qt's own words: https://doc.qt.io/qt-6/qiodevice.html#QIODevice-1
+
+    Made only of a class built on QIODevice that writes 'readData', as
+    'QIODevice()' is.
+
+    Parameters
+    ----------
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
+    """
+    #  QIODevice::QIODevice(QObject *parent)
+    self._noteCreation(QIODevice, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN9QIODeviceC1EP7QObject',
+        self._addressOf(parent, 'QObject')))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1209,22 +1252,34 @@ class QIODevice(QObject, QIODeviceBase):
     Qt's 'qint64 QIODevice::readData(char *data, qint64 maxlen)', an abstract
     method: a class built on QIODevice writes it, and Qt calls what it wrote.
     worktoy's '@abstract' makes no object of a class that leaves it
-    unwritten.
+    unwritten. Written by hand on 2026-12-07.
 
     Qt's own words: https://doc.qt.io/qt-6/qiodevice.html#readData
+
+    Qt calls it to have at most 'maxlen' bytes read from the device into
+    'data', and takes the number read, or -1 for an error.
 
     Parameters
     ----------
 
     data : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+      The memory Qt lends to be filled: a writable memoryview of 'maxlen'
+      bytes, as 'data[:3] = b"abc"' fills it. What it holds is written into
+      Qt's memory as the method returns, and the view is released: kept
+      after the call it raises 'ValueError', and a view made of it and kept,
+      as 'data[2:]', has the call refused with 'BufferError'. None where Qt
+      hands no memory.
 
     maxlen : int
-      Passed on as it is.
+      How many bytes 'data' holds.
+
+    Returns
+    -------
+
+    int
+      The number of bytes read, 0 at the end of the data, or -1 for an
+      error. A number C++ cannot hold in a 'qint64' is refused with
+      'OverflowError', anything else than an 'int' with 'TypeError'.
     """
 
   @overload(object, int)
@@ -1277,8 +1332,18 @@ class QIODevice(QObject, QIODeviceBase):
   def writeData(self, data: bytes) -> int:
     """
     Calls Qt's 'qint64 QIODevice::writeData(const char *data, qint64 len)'.
+    Written by hand on 2026-12-07.
 
     Qt's own words: https://doc.qt.io/qt-6/qiodevice.html#writeData
+
+    In Qt it is an abstract method: a class built on QIODevice writes it,
+    and Qt calls what it wrote, in the shape of this function,
+    'writeData(self, data)', handed the bytes to be written as 'bytes', a
+    copy holding all Qt hands, and giving the number written, or -1 for
+    an error. It is no worktoy '@abstract': that would refuse the
+    'writeData(data: Optional[str], a1: int)' ClassGenerator wrote for
+    QLocalSocket. So a class that leaves it unwritten is made, and its
+    C++ object answers Qt that no byte was written.
 
     Parameters
     ----------
@@ -1286,8 +1351,20 @@ class QIODevice(QObject, QIODeviceBase):
     data : bytes
       Passed on as Qt takes them: where the bytes begin, and how many there
       are.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on QIODevice, as
+      'super().writeData(data)': Qt has no 'writeData' of its own to run.
     """
     #  qint64 QIODevice::writeData(const char *data, qint64 len)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QIODevice has no 'writeData' of its own: it is
+      an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
     return self.uglySide.call(
         'ritual_ZN9QIODevice9writeDataEPKcx', data, len(data),
     )

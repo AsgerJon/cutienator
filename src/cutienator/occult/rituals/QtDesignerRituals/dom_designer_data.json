@@ -24,6 +24,7 @@
     "ritual_get_15DomDesignerData10m_property": ["address", "address"],
     "ritual_set_15DomDesignerData10m_property": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_DomDesignerData": ["address"]
   }
 }

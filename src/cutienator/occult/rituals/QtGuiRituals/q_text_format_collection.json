@@ -83,6 +83,7 @@
     ],
     "ritual_set_21QTextFormatCollection13defaultFormat": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QTextFormatCollection": ["address"]
   }
 }

@@ -118,6 +118,11 @@
     "ritual_list_add_QV4__Value": ["nothing", "address", "address"],
     "ritual_list_size_QV4__Value": ["long long", "address"],
     "ritual_list_at_QV4__Value": ["address", "address", "long long"],
-    "ritual_list_drop_QV4__Value": ["nothing", "address"]
+    "ritual_list_drop_QV4__Value": ["nothing", "address"],
+    "ritual_meta_type_QV4_Value": ["address"],
+    "ritual_list_meta_type_QV4__Value_ptr": ["address"],
+    "ritual_list_meta_sequence_QV4__Value_ptr": ["address"],
+    "ritual_list_meta_type_QV4__Value": ["address"],
+    "ritual_list_meta_sequence_QV4__Value": ["address"]
   }
 }

@@ -274,6 +274,7 @@
     "ritual_ZgtRKoRK8qfloat16": ["bool", "address", "address"],
     "ritual_ZleRKoRK8qfloat16": ["bool", "address", "address"],
     "ritual_ZgeRKoRK8qfloat16": ["bool", "address", "address"],
-    "ritual_cute_qfloat16_to_float": ["float", "address"]
+    "ritual_cute_qfloat16_to_float": ["float", "address"],
+    "ritual_meta_type_qfloat16": ["address"]
   }
 }

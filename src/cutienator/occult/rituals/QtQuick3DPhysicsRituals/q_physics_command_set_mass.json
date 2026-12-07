@@ -12,6 +12,10 @@
     "ritual_get_22QPhysicsCommandSetMass4mass": ["float", "address"],
     "ritual_set_22QPhysicsCommandSetMass4mass": [
       "nothing", "address", "float"
-    ]
+    ],
+    "ritual_take_QPhysicsCommandSetMass": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QPhysicsCommandSetMass": ["address"]
   }
 }

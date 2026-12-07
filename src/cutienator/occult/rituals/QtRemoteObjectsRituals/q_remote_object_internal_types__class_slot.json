@@ -42,6 +42,13 @@
     ],
     "ritual_list_drop_QRemoteObjectInternalTypes__ClassSlot": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QRemoteObjectInternalTypes_ClassSlot": ["address"],
+    "ritual_list_meta_type_QRemoteObjectInternalTypes__ClassSlot": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QRemoteObjectInternalTypes__ClassSlot": [
+      "address"
     ]
   }
 }

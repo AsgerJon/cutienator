@@ -60,6 +60,7 @@
     "ritual_get_9QtPrivate15QTypeNormalizer4last": ["char", "address"],
     "ritual_set_9QtPrivate15QTypeNormalizer4last": [
       "nothing", "address", "char"
-    ]
+    ],
+    "ritual_meta_type_QtPrivate_QTypeNormalizer": ["address"]
   }
 }

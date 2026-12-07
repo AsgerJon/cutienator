@@ -37,6 +37,7 @@
     ],
     "ritual_own_ZNK9Qt3DInput5Input24GenericDeviceBackendNode15isButtonPressedEi": [
       "bool", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_Qt3DInput_Input_GenericDeviceBackendNode": ["address"]
   }
 }

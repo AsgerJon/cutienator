@@ -78,6 +78,7 @@
     "ritual_get_17QSqlResultPrivate9sqldriver": ["address", "address"],
     "ritual_set_17QSqlResultPrivate9sqldriver": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSqlResultPrivate": ["address"]
   }
 }

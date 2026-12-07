@@ -43,18 +43,21 @@ typedef void * (*CuteLegendLayoutCall4)(const void *, int, int *);
 typedef void (*CuteLegendLayoutCall5)(const void *, int, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteLegendLayoutCall6)(const void *, int *);
+typedef void (*CuteLegendLayoutCall6)(const void *, qreal *, qreal *, qreal *, qreal *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef void (*CuteLegendLayoutCall7)(const void *, QEvent *, int *);
+typedef void (*CuteLegendLayoutCall7)(const void *, int *);
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-typedef bool (*CuteLegendLayoutCall8)(const void *, int *);
+typedef void (*CuteLegendLayoutCall8)(const void *, QEvent *, int *);
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+typedef bool (*CuteLegendLayoutCall9)(const void *, int *);
 #endif  // QT_CONFIG(graphicsview)
 class CuteLegendLayout : public LegendLayout {
 public:
   using LegendLayout::LegendLayout;
-  void *taken[9] = {};
+  void *taken[10] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(graphicsview)
@@ -94,20 +97,26 @@ public:
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN19QGraphicsLayoutItem14updateGeometryEv")) {
+    if (!std::strcmp(key, "_ZNK19QGraphicsLayoutItem18getContentsMarginsEPdS0_S0_S0_")) {
       taken[6] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZN15QGraphicsLayout11widgetEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN19QGraphicsLayoutItem14updateGeometryEv")) {
       taken[7] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
 #if QT_CONFIG(graphicsview)
-    if (!std::strcmp(key, "_ZNK19QGraphicsLayoutItem7isEmptyEv")) {
+    if (!std::strcmp(key, "_ZN15QGraphicsLayout11widgetEventEP6QEvent")) {
       taken[8] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+    if (!std::strcmp(key, "_ZNK19QGraphicsLayoutItem7isEmptyEv")) {
+      taken[9] = call;
       return true;
     }
 #endif  // QT_CONFIG(graphicsview)
@@ -118,10 +127,10 @@ public:
   //  void LegendLayout::setGeometry(const QRectF &rect)
   void setGeometry(const QRectF &rect) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteLegendLayoutCall0 call = reinterpret_cast<CuteLegendLayoutCall0>(taken[0]);
-      call(this, &rect, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteLegendLayoutCall0 cuteCall = reinterpret_cast<CuteLegendLayoutCall0>(taken[0]);
+      cuteCall(this, &rect, &cuteHandled);
+      if (cuteHandled) return;
     }
     LegendLayout::setGeometry(rect);
   }
@@ -131,10 +140,10 @@ public:
   //  void LegendLayout::invalidate()
   void invalidate() override {
     if (taken[1]) {
-      int handled = 0;
-      CuteLegendLayoutCall1 call = reinterpret_cast<CuteLegendLayoutCall1>(taken[1]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteLegendLayoutCall1 cuteCall = reinterpret_cast<CuteLegendLayoutCall1>(taken[1]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     LegendLayout::invalidate();
   }
@@ -147,10 +156,10 @@ public:
       Qt::SizeHint which,
       const QSizeF &constraint) const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteLegendLayoutCall2 call = reinterpret_cast<CuteLegendLayoutCall2>(taken[2]);
-      const QSizeF * given = call(this, static_cast<int>(which), &constraint, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteLegendLayoutCall2 cuteCall = reinterpret_cast<CuteLegendLayoutCall2>(taken[2]);
+      const QSizeF * cuteGiven = cuteCall(this, static_cast<int>(which), &constraint, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return LegendLayout::sizeHint(which, constraint);
   }
@@ -160,10 +169,10 @@ public:
   //  int LegendLayout::count() const
   int count() const override {
     if (taken[3]) {
-      int handled = 0;
-      CuteLegendLayoutCall3 call = reinterpret_cast<CuteLegendLayoutCall3>(taken[3]);
-      int given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteLegendLayoutCall3 cuteCall = reinterpret_cast<CuteLegendLayoutCall3>(taken[3]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return LegendLayout::count();
   }
@@ -173,10 +182,10 @@ public:
   //  QGraphicsLayoutItem *LegendLayout::itemAt(int a0) const
   QGraphicsLayoutItem *itemAt(int a0) const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteLegendLayoutCall4 call = reinterpret_cast<CuteLegendLayoutCall4>(taken[4]);
-      void * given = call(this, a0, &handled);
-      if (handled) return static_cast<QGraphicsLayoutItem *>(given);
+      int cuteHandled = 0;
+      CuteLegendLayoutCall4 cuteCall = reinterpret_cast<CuteLegendLayoutCall4>(taken[4]);
+      void * cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return static_cast<QGraphicsLayoutItem *>(cuteGiven);
     }
     return LegendLayout::itemAt(a0);
   }
@@ -186,23 +195,41 @@ public:
   //  void LegendLayout::removeAt(int a0)
   void removeAt(int a0) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteLegendLayoutCall5 call = reinterpret_cast<CuteLegendLayoutCall5>(taken[5]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteLegendLayoutCall5 cuteCall = reinterpret_cast<CuteLegendLayoutCall5>(taken[5]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     LegendLayout::removeAt(a0);
   }
 #endif  // QT_CONFIG(graphicsview)
 
 #if QT_CONFIG(graphicsview)
+  //  void QGraphicsLayout::getContentsMargins(qreal *left, qreal *top,
+  //      qreal *right, qreal *bottom) const
+  void getContentsMargins(
+      qreal *left,
+      qreal *top,
+      qreal *right,
+      qreal *bottom) const override {
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteLegendLayoutCall6 cuteCall = reinterpret_cast<CuteLegendLayoutCall6>(taken[6]);
+      cuteCall(this, left, top, right, bottom, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QGraphicsLayout::getContentsMargins(left, top, right, bottom);
+  }
+#endif  // QT_CONFIG(graphicsview)
+
+#if QT_CONFIG(graphicsview)
   //  void QGraphicsLayout::updateGeometry()
   void updateGeometry() override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteLegendLayoutCall6 call = reinterpret_cast<CuteLegendLayoutCall6>(taken[6]);
-      call(this, &handled);
-      if (handled) return;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteLegendLayoutCall7 cuteCall = reinterpret_cast<CuteLegendLayoutCall7>(taken[7]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsLayout::updateGeometry();
   }
@@ -211,11 +238,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  void QGraphicsLayout::widgetEvent(QEvent *e)
   void widgetEvent(QEvent *e) override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteLegendLayoutCall7 call = reinterpret_cast<CuteLegendLayoutCall7>(taken[7]);
-      call(this, e, &handled);
-      if (handled) return;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteLegendLayoutCall8 cuteCall = reinterpret_cast<CuteLegendLayoutCall8>(taken[8]);
+      cuteCall(this, e, &cuteHandled);
+      if (cuteHandled) return;
     }
     QGraphicsLayout::widgetEvent(e);
   }
@@ -224,11 +251,11 @@ public:
 #if QT_CONFIG(graphicsview)
   //  bool QGraphicsLayoutItem::isEmpty() const
   bool isEmpty() const override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteLegendLayoutCall8 call = reinterpret_cast<CuteLegendLayoutCall8>(taken[8]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteLegendLayoutCall9 cuteCall = reinterpret_cast<CuteLegendLayoutCall9>(taken[9]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QGraphicsLayoutItem::isEmpty();
   }
@@ -507,4 +534,16 @@ qreal ritual_get_12LegendLayout8m_height(LegendLayout *self) {
 extern "C" Q_DECL_EXPORT
 void ritual_set_12LegendLayout8m_height(LegendLayout *self, qreal value) {
   self->m_height = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of LegendLayout, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_LegendLayout() {
+  return new QMetaType(QMetaType::fromType<LegendLayout>());
 }

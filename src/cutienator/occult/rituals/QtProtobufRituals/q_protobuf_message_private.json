@@ -41,6 +41,7 @@
     "ritual_get_23QProtobufMessagePrivate8ordering": ["address", "address"],
     "ritual_set_23QProtobufMessagePrivate8ordering": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QProtobufMessagePrivate": ["address"]
   }
 }

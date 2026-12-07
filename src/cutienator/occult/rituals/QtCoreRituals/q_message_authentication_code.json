@@ -66,6 +66,7 @@
     "ritual_cute_mac_hash_into_parts": [
       "address", "address", "long long", "address", "long long", "address",
       "int"
-    ]
+    ],
+    "ritual_meta_type_QMessageAuthenticationCode": ["address"]
   }
 }

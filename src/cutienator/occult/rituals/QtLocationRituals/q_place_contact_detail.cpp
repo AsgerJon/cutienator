@@ -154,3 +154,36 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QPlaceContactDetail(QList<QPlaceContactDetail> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QPlaceContactDetail, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QPlaceContactDetail() {
+  return new QMetaType(QMetaType::fromType<QPlaceContactDetail>());
+}
+
+//  the meta-object moc wrote for QPlaceContactDetail, which Qt marks
+//      Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QPlaceContactDetail() {
+  return &QPlaceContactDetail::staticMetaObject;
+}
+
+//  the QMetaType of QList<QPlaceContactDetail>, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QPlaceContactDetail() {
+  return new QMetaType(QMetaType::fromType<QList<QPlaceContactDetail>>());
+}
+
+//  the QMetaSequence of QList<QPlaceContactDetail>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QPlaceContactDetail() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QPlaceContactDetail>>());
+}

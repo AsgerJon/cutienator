@@ -24,6 +24,7 @@
     "ritual_get_25QRhiShaderResourceBinding4Data4type": ["int", "address"],
     "ritual_set_25QRhiShaderResourceBinding4Data4type": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QRhiShaderResourceBinding_Data": ["address"]
   }
 }

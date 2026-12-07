@@ -5,6 +5,7 @@
     "6.12.0. Changes made here are lost."
   ],
   "sigils": {
-    "ritual_ZN25QRestAccessManagerPrivate10CallerInfoC1Ev": ["address"]
+    "ritual_ZN25QRestAccessManagerPrivate10CallerInfoC1Ev": ["address"],
+    "ritual_meta_type_QRestAccessManagerPrivate_CallerInfo": ["address"]
   }
 }

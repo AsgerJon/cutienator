@@ -36,6 +36,11 @@
     ],
     "ritual_list_drop_QQuick3DParticleSystem__TrailEmits": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QQuick3DParticleSystem_TrailEmits": ["address"],
+    "ritual_list_meta_type_QQuick3DParticleSystem__TrailEmits": ["address"],
+    "ritual_list_meta_sequence_QQuick3DParticleSystem__TrailEmits": [
+      "address"
     ]
   }
 }

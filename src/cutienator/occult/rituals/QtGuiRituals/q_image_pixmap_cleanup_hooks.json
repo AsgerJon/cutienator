@@ -50,6 +50,7 @@
     ],
     "ritual_ZN24QImagePixmapCleanupHooksD1Ev": ["nothing", "address"],
     "ritual_ZN24QImagePixmapCleanupHooksC1Ev": ["address"],
-    "ritual_ZN24QImagePixmapCleanupHooksC1ERKS_": ["address", "address"]
+    "ritual_ZN24QImagePixmapCleanupHooksC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QImagePixmapCleanupHooks": ["address"]
   }
 }

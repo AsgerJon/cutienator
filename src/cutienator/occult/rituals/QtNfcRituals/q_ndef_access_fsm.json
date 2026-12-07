@@ -16,6 +16,7 @@
     ],
     "ritual_take_QNdefAccessFsm": ["bool", "address", "chars", "address"],
     "ritual_ZN14QNdefAccessFsm10getCommandERNS_6ActionE": ["address", "address", "address"],
-    "ritual_ZN14QNdefAccessFsm10getMessageERNS_6ActionE": ["address", "address", "address"]
+    "ritual_ZN14QNdefAccessFsm10getMessageERNS_6ActionE": ["address", "address", "address"],
+    "ritual_meta_type_QNdefAccessFsm": ["address"]
   }
 }

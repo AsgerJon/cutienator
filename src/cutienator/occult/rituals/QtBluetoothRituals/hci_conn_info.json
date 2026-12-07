@@ -25,6 +25,7 @@
     "ritual_get_13hci_conn_info9link_mode": ["unsigned int", "address"],
     "ritual_set_13hci_conn_info9link_mode": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_hci_conn_info": ["address"]
   }
 }

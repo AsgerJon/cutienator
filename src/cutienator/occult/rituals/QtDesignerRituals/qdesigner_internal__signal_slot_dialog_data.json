@@ -26,6 +26,7 @@
     ],
     "ritual_set_18qdesigner_internal20SignalSlotDialogData13m_fakeMethods": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_qdesigner_internal_SignalSlotDialogData": ["address"]
   }
 }

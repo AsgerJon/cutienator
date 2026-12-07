@@ -332,3 +332,13 @@ bool ritual_ZN19QQmlPropertyBinding8evaluateILN9QMetaType4TypeE10EEEbS1_Pv(
     void *dataPtr) {
   return self->evaluate<QMetaType::QString>(*metaType, dataPtr);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  the QMetaType of QQmlPropertyBinding, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlPropertyBinding() {
+  return new QMetaType(QMetaType::fromType<QQmlPropertyBinding>());
+}

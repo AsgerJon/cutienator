@@ -36,6 +36,7 @@
     "ritual_get_16QBinaryJsonValue1d": ["address", "address"],
     "ritual_set_16QBinaryJsonValue1d": ["nothing", "address", "address"],
     "ritual_get_16QBinaryJsonValue1t": ["int", "address"],
-    "ritual_set_16QBinaryJsonValue1t": ["nothing", "address", "int"]
+    "ritual_set_16QBinaryJsonValue1t": ["nothing", "address", "int"],
+    "ritual_meta_type_QBinaryJsonValue": ["address"]
   }
 }

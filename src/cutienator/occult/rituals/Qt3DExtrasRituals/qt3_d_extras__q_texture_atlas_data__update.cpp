@@ -99,3 +99,30 @@ void ritual_ZN10Qt3DExtras17QTextureAtlasData6UpdateD1Ev(
     Qt3DExtras::QTextureAtlasData::Update *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of Qt3DExtras::QTextureAtlasData::Update, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_Qt3DExtras_QTextureAtlasData_Update() {
+  return new QMetaType(QMetaType::fromType<Qt3DExtras::QTextureAtlasData::Update>());
+}
+
+//  the QMetaType of QList<Qt3DExtras::QTextureAtlasData::Update>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_Qt3DExtras__QTextureAtlasData__Update() {
+  return new QMetaType(QMetaType::fromType<QList<Qt3DExtras::QTextureAtlasData::Update>>());
+}
+
+//  the QMetaSequence of QList<Qt3DExtras::QTextureAtlasData::Update>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_Qt3DExtras__QTextureAtlasData__Update() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<Qt3DExtras::QTextureAtlasData::Update>>());
+}

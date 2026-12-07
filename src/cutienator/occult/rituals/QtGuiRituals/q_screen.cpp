@@ -729,3 +729,22 @@ QNativeInterface::Private::QWebOSScreen *ritual_cute_screen_native_web_os(
   return self->nativeInterface<QNativeInterface::Private::QWebOSScreen>();
 }
 #endif  // defined(Q_OS_WEBOS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QList<QScreen *>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QScreen_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QScreen *>>());
+}
+
+//  the QMetaSequence of QList<QScreen *>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QScreen_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QScreen *>>());
+}

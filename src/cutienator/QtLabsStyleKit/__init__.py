@@ -125,6 +125,38 @@ else:
       'QQStyleKitPropertyResolver': '_q_q_style_kit_property_resolver',
       'QStyleKitStylePrivate': '_q_style_kit_style_private',
   }
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_q_q_style_kit_property_resolver',
+       'QQStyleKitPropertyResolver.PropertyPathIds'):
+          'QQStyleKitPropertyResolver.PropertyPathIds',
+      ('_q_style_kit_style_private',
+       'QStyleKitStylePrivate.ControlMetrics'):
+          'QStyleKitStylePrivate.ControlMetrics',
+      ('_q_style_kit_style_private',
+       'QStyleKitStylePrivate.MetricsCacheKey'):
+          'QStyleKitStylePrivate.MetricsCacheKey',
+      ('_q_style_kit_style_private',
+       'QStyleKitStylePrivate.QQStyleKitLayoutResolved'):
+          'QStyleKitStylePrivate.QQStyleKitLayoutResolved',
+      ('_q_style_kit_style_private',
+       'QStyleKitStylePrivate.QQStyleKitResolved'):
+          'QStyleKitStylePrivate.QQStyleKitResolved',
+      ('_q_style_kit_style_private',
+       'QStyleKitStylePrivate.SubElementKey'):
+          'QStyleKitStylePrivate.SubElementKey',
+      ('_q_style_kit_style_private',
+       'QStyleKitStylePrivate.SubElementKey.Action'):
+          'QStyleKitStylePrivate.SubElementKey.Action',
+      ('_q_style_kit_style_private',
+       'QStyleKitStylePrivate.SubElementKey.ItemViewCell'):
+          'QStyleKitStylePrivate.SubElementKey.ItemViewCell',
+      ('_q_style_kit_style_private',
+       'QStyleKitStylePrivate.SubElementKey.Tab'):
+          'QStyleKitStylePrivate.SubElementKey.Tab',
+  }
 
 
   def __getattr__(name: str) -> Any:

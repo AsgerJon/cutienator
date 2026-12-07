@@ -82,6 +82,10 @@
     ],
     "ritual_set_24QHttpSocketEnginePrivate19pendingResponseData": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_take_QHttpSocketEnginePrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QHttpSocketEnginePrivate": ["address"]
   }
 }

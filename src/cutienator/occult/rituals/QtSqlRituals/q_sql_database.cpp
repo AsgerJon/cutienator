@@ -390,3 +390,21 @@ void ritual_set_12QSqlDatabase1d(
     QSqlDatabasePrivate *value) {
   self->d = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QSqlDatabase, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSqlDatabase() {
+  return new QMetaType(QMetaType::fromType<QSqlDatabase>());
+}
+
+//  the meta-object moc wrote for QSqlDatabase, which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QSqlDatabase() {
+  return &QSqlDatabase::staticMetaObject;
+}

@@ -28,6 +28,7 @@
     "ritual_get_24IssueLocationWithContext11m_afterText": ["text", "address"],
     "ritual_set_24IssueLocationWithContext11m_afterText": [
       "nothing", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_IssueLocationWithContext": ["address"]
   }
 }

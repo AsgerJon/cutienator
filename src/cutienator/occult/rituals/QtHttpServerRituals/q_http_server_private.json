@@ -7,6 +7,8 @@
   "sigils": {
     "ritual_ZN18QHttpServerPrivate6q_funcEv": ["address", "address"],
     "ritual_ZNK18QHttpServerPrivate6q_funcEv": ["address", "address"],
-    "ritual_ZN18QHttpServerPrivateC1EP11QHttpServer": ["address", "address"]
+    "ritual_ZN18QHttpServerPrivateC1EP11QHttpServer": ["address", "address"],
+    "ritual_take_QHttpServerPrivate": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QHttpServerPrivate": ["address"]
   }
 }

@@ -121,3 +121,14 @@ void ritual_set_3QV414GCStateMachine14collectTimings(
     bool value) {
   self->collectTimings = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  the meta-object moc wrote for QV4::GCStateMachine, which Qt marks
+//      Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QV4_GCStateMachine() {
+  return &QV4::GCStateMachine::staticMetaObject;
+}

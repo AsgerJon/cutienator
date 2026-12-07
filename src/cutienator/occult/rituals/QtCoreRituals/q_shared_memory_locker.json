@@ -20,6 +20,7 @@
     "ritual_get_19QSharedMemoryLocker4q_sm": ["address", "address"],
     "ritual_set_19QSharedMemoryLocker4q_sm": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSharedMemoryLocker": ["address"]
   }
 }

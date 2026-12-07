@@ -21,6 +21,7 @@
     "ritual_get_11QIconvCodec10IconvState2cd": ["address", "address"],
     "ritual_set_11QIconvCodec10IconvState2cd": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QIconvCodec_IconvState": ["address"]
   }
 }

@@ -58,6 +58,8 @@
     "ritual_own_ZNK22QPlatformOpenGLContext9isSharingEv": [
       "bool", "address"
     ],
-    "ritual_own_ZNK22QPlatformOpenGLContext7isValidEv": ["bool", "address"]
+    "ritual_own_ZNK22QPlatformOpenGLContext7isValidEv": ["bool", "address"],
+    "ritual_ZN22QPlatformOpenGLContextC1Ev": ["address"],
+    "ritual_meta_type_QPlatformOpenGLContext": ["address"]
   }
 }

@@ -69,6 +69,7 @@
     ],
     "ritual_set_21QQuickTextEditPrivate9ExtraData14implicitResize": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QQuickTextEditPrivate_ExtraData": ["address"]
   }
 }

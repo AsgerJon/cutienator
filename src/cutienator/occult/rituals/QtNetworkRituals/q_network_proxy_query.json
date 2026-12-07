@@ -48,6 +48,8 @@
     "ritual_ZNK18QNetworkProxyQuery3urlEv": ["address", "address"],
     "ritual_ZN18QNetworkProxyQuery6setUrlERK4QUrl": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QNetworkProxyQuery": ["address"],
+    "ritual_method_list_QNetworkProxyQuery": ["address"]
   }
 }

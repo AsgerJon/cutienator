@@ -69,6 +69,7 @@
     ],
     "ritual_set_29QRandomAccessAsyncFileBackend11m_fileState": [
       "nothing", "address", "unsigned char"
-    ]
+    ],
+    "ritual_meta_type_QRandomAccessAsyncFileBackend": ["address"]
   }
 }

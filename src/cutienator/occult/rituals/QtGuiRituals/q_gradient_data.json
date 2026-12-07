@@ -21,6 +21,7 @@
     "ritual_get_13QGradientData10alphaColor": ["unsigned int", "address"],
     "ritual_set_13QGradientData10alphaColor": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QGradientData": ["address"]
   }
 }

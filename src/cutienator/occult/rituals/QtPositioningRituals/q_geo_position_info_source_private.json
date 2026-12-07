@@ -30,6 +30,10 @@
     ],
     "ritual_set_29QGeoPositionInfoSourcePrivate10sourceName": [
       "nothing", "address", "text"
-    ]
+    ],
+    "ritual_take_QGeoPositionInfoSourcePrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QGeoPositionInfoSourcePrivate": ["address"]
   }
 }

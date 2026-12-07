@@ -79,6 +79,7 @@
     "ritual_get_7QBezier2x4": ["double", "address"],
     "ritual_set_7QBezier2x4": ["nothing", "address", "double"],
     "ritual_get_7QBezier2y4": ["double", "address"],
-    "ritual_set_7QBezier2y4": ["nothing", "address", "double"]
+    "ritual_set_7QBezier2y4": ["nothing", "address", "double"],
+    "ritual_meta_type_QBezier": ["address"]
   }
 }

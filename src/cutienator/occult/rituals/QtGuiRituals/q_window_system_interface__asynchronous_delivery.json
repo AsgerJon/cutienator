@@ -13,6 +13,9 @@
     ],
     "ritual_ZN22QWindowSystemInterface20AsynchronousDeliveryC1ERKS0_": [
       "address", "address"
+    ],
+    "ritual_meta_type_QWindowSystemInterface_AsynchronousDelivery": [
+      "address"
     ]
   }
 }

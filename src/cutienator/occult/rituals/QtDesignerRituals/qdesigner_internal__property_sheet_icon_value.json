@@ -68,6 +68,7 @@
     ],
     "ritual_ZN18qdesigner_internalneERKNS_22PropertySheetIconValueES2_": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_qdesigner_internal_PropertySheetIconValue": ["address"]
   }
 }

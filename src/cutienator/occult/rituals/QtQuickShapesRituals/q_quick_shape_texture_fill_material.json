@@ -50,6 +50,7 @@
     ],
     "ritual_set_30QQuickShapeTextureFillMaterial14m_dummyTexture": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickShapeTextureFillMaterial": ["address"]
   }
 }

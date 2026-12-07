@@ -7,6 +7,7 @@
   "sigils": {
     "ritual_ZN37QQmlBindableToBindablePropertyBinding15capturePropertyEPK11QMetaObjectRK13QMetaProperty": [
       "nothing", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlBindableToBindablePropertyBinding": ["address"]
   }
 }

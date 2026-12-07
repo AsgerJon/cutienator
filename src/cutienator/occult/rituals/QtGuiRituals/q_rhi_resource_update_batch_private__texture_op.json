@@ -59,6 +59,7 @@
     ],
     "ritual_set_30QRhiResourceUpdateBatchPrivate9TextureOp6result": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QRhiResourceUpdateBatchPrivate_TextureOp": ["address"]
   }
 }

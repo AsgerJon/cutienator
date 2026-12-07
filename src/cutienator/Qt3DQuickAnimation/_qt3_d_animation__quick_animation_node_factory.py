@@ -554,11 +554,14 @@ class QuickAnimationNodeFactory(Qt3DCore.QAbstractNodeFactory):
     #  Qt3DCore::QNode
     #      *Qt3DAnimation::QuickAnimationNodeFactory::createNode(const char
     #      *type)
-    address = self.uglySide.call(
+    ritual = (
         'ritual_ZN13Qt3DAnimation25QuickAnimationNodeFactory10createNodeEPK'
-        'c',
-        self._bytesOf(type),
-    )
+        'c')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN13Qt3DAnimation25QuickAnimationNodeFactory10createN'
+          'odeEPKc')
+    address = self.uglySide.call(ritual, self._bytesOf(type))
     return Qt3DCore.QNode._cuteAt(address)
 
   @overload(str, str, int, int)

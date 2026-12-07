@@ -29,6 +29,9 @@
       "address", "address", "long long"
     ],
     "ritual_list_drop_QHighDpiScaling__ScreenFactor": ["nothing", "address"],
-    "ritual_ZN15QHighDpiScaling12ScreenFactorD1Ev": ["nothing", "address"]
+    "ritual_ZN15QHighDpiScaling12ScreenFactorD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QHighDpiScaling_ScreenFactor": ["address"],
+    "ritual_list_meta_type_QHighDpiScaling__ScreenFactor": ["address"],
+    "ritual_list_meta_sequence_QHighDpiScaling__ScreenFactor": ["address"]
   }
 }

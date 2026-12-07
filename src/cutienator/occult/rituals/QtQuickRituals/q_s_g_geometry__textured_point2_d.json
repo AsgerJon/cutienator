@@ -25,6 +25,7 @@
     "ritual_get_11QSGGeometry15TexturedPoint2D2ty": ["float", "address"],
     "ritual_set_11QSGGeometry15TexturedPoint2D2ty": [
       "nothing", "address", "float"
-    ]
+    ],
+    "ritual_meta_type_QSGGeometry_TexturedPoint2D": ["address"]
   }
 }

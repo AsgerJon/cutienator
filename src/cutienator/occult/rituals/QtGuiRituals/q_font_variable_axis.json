@@ -44,6 +44,10 @@
     "ritual_list_add_QFontVariableAxis": ["nothing", "address", "address"],
     "ritual_list_size_QFontVariableAxis": ["long long", "address"],
     "ritual_list_at_QFontVariableAxis": ["address", "address", "long long"],
-    "ritual_list_drop_QFontVariableAxis": ["nothing", "address"]
+    "ritual_list_drop_QFontVariableAxis": ["nothing", "address"],
+    "ritual_meta_type_QFontVariableAxis": ["address"],
+    "ritual_method_list_QFontVariableAxis": ["address"],
+    "ritual_list_meta_type_QFontVariableAxis": ["address"],
+    "ritual_list_meta_sequence_QFontVariableAxis": ["address"]
   }
 }

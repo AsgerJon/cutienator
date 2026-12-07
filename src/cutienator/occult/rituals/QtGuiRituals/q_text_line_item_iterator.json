@@ -68,6 +68,7 @@
     "ritual_get_21QTextLineItemIterator9selection": ["address", "address"],
     "ritual_set_21QTextLineItemIterator9selection": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QTextLineItemIterator": ["address"]
   }
 }

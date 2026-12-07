@@ -25,6 +25,9 @@
     ],
     "ritual_set_19QVideoTextureHelper18TextureDescription9SizeScale1y": [
       "nothing", "address", "int"
+    ],
+    "ritual_meta_type_QVideoTextureHelper_TextureDescription_SizeScale": [
+      "address"
     ]
   }
 }

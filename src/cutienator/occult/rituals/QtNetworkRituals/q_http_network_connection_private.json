@@ -172,6 +172,7 @@
     ],
     "ritual_set_29QHttpNetworkConnectionPrivate25tcpKeepAliveConfiguration": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QHttpNetworkConnectionPrivate": ["address"]
   }
 }

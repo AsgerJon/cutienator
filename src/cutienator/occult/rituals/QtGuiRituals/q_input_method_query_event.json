@@ -31,6 +31,7 @@
     "ritual_get_22QInputMethodQueryEvent8m_values": ["address", "address"],
     "ritual_set_22QInputMethodQueryEvent8m_values": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QInputMethodQueryEvent": ["address"]
   }
 }

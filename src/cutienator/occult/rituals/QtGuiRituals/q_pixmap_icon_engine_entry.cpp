@@ -189,3 +189,33 @@ void ritual_list_drop_QPixmapIconEngineEntry(
 }
 
 #endif  // !defined(QT_NO_ICON)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if !defined(QT_NO_ICON)
+
+//  the QMetaType of QPixmapIconEngineEntry, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QPixmapIconEngineEntry() {
+  return new QMetaType(QMetaType::fromType<QPixmapIconEngineEntry>());
+}
+
+//  the QMetaType of QList<QPixmapIconEngineEntry>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QPixmapIconEngineEntry() {
+  return new QMetaType(QMetaType::fromType<QList<QPixmapIconEngineEntry>>());
+}
+
+//  the QMetaSequence of QList<QPixmapIconEngineEntry>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QPixmapIconEngineEntry() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QPixmapIconEngineEntry>>());
+}
+
+#endif  // !defined(QT_NO_ICON)

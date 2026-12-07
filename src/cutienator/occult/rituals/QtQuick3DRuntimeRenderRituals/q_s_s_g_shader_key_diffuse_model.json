@@ -19,6 +19,7 @@
       "nothing", "address", "address", "address"
     ],
     "ritual_ZN25QSSGShaderKeyDiffuseModelD1Ev": ["nothing", "address"],
-    "ritual_ZN25QSSGShaderKeyDiffuseModelC1ERKS_": ["address", "address"]
+    "ritual_ZN25QSSGShaderKeyDiffuseModelC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QSSGShaderKeyDiffuseModel": ["address"]
   }
 }

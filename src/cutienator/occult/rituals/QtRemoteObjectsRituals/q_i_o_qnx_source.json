@@ -64,6 +64,9 @@
     ],
     "ritual_own_ZN12QIOQnxSource4openE6QFlagsIN13QIODeviceBase12OpenModeFlagEE": [
       "bool", "address", "int"
+    ],
+    "ritual_own_ZN12QIOQnxSource9writeDataEPKcx": [
+      "long long", "address", "chars", "long long"
     ]
   }
 }

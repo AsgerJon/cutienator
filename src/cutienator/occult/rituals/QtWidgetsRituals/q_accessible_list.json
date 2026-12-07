@@ -21,6 +21,7 @@
     ],
     "ritual_own_ZNK15QAccessibleList13selectedCellsEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QAccessibleList": ["address"]
   }
 }

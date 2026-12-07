@@ -64,6 +64,7 @@
     "ritual_get_9DomString9m_attr_id": ["text", "address"],
     "ritual_set_9DomString9m_attr_id": ["nothing", "address", "text"],
     "ritual_get_9DomString13m_has_attr_id": ["bool", "address"],
-    "ritual_set_9DomString13m_has_attr_id": ["nothing", "address", "bool"]
+    "ritual_set_9DomString13m_has_attr_id": ["nothing", "address", "bool"],
+    "ritual_meta_type_DomString": ["address"]
   }
 }

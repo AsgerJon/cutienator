@@ -28,6 +28,7 @@
     "ritual_ZNK15QScxmlTableData12instructionsEv": ["address", "address"],
     "ritual_ZNK15QScxmlTableData9dataNamesEPi": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QScxmlTableData": ["address"]
   }
 }

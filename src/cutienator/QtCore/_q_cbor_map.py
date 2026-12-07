@@ -3716,6 +3716,7 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
         "Python goes through the keys with a for loop over x and reads each "
         "value with x.value(key).")
 
+
 #  Qt's 'QList<QCborMap>': the list of QCborMap, which 'QList[QCborMap]'
 #  gives. It is made here, so that there is one as soon as there can be a
 #  QCborMap.

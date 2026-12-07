@@ -14,6 +14,7 @@
     "ritual_ZNK11QOpcUaRange3lowEv": ["double", "address"],
     "ritual_ZN11QOpcUaRange6setLowEd": ["nothing", "address", "double"],
     "ritual_ZNK11QOpcUaRange4highEv": ["double", "address"],
-    "ritual_ZN11QOpcUaRange7setHighEd": ["nothing", "address", "double"]
+    "ritual_ZN11QOpcUaRange7setHighEd": ["nothing", "address", "double"],
+    "ritual_meta_type_QOpcUaRange": ["address"]
   }
 }

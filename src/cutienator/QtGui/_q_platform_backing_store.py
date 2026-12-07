@@ -89,6 +89,12 @@ class QPlatformBackingStore(CuteMixin, metaclass=MetaCute):
   - Each name of Qt's QPlatformBackingStore that has no cute function yet,
     'surfaceAboutToBeDestroyed', holds a function that raises
     'NotImplementedError', and its docstring says why.
+  - A class of a program built on QPlatformBackingStore writes a function of
+    '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   #  The enums Qt writes inside QPlatformBackingStore, each a class in here
@@ -135,18 +141,6 @@ class QPlatformBackingStore(CuteMixin, metaclass=MetaCute):
   __take_ritual__ = 'ritual_take_QPlatformBackingStore'
 
   #  The functions Qt calls itself that QPlatformBackingStore is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'toTexture': (
-          'QRhiTexture '
-          '*QPlatformBackingStore::toTexture(QRhiResourceUpdateBatch *, '
-          'const QRegion &, TextureFlags *) const',
-      ),
-  }
-
-  #  The functions Qt calls itself that QPlatformBackingStore is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
@@ -183,6 +177,16 @@ class QPlatformBackingStore(CuteMixin, metaclass=MetaCute):
           ('_ZNK21QPlatformBackingStore7toImageEv',
            ('address', 'value', 'QtGui:QImage'),
            ()),
+      ),
+      'toTexture': (
+          ('_ZNK21QPlatformBackingStore9toTextureEP23QRhiResourceUpdateBatc'
+           'hRK7QRegionP6QFlagsINS_11TextureFlagEE',
+           ('address', 'address', 'QtGui:QRhiTexture'),
+           (
+               ('address', 'address', 'QtGui:QRhiResourceUpdateBatch'),
+               ('address', 'value', 'QtGui:QRegion'),
+               ('address', 'memory', ''),
+           )),
       ),
       'graphicsBuffer': (
           ('_ZNK21QPlatformBackingStore14graphicsBufferEv',

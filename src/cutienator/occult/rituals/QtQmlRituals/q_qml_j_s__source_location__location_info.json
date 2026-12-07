@@ -26,6 +26,7 @@
     ],
     "ritual_ZN6QQmlJS14SourceLocation12LocationInfoD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlJS_SourceLocation_LocationInfo": ["address"]
   }
 }

@@ -244,6 +244,7 @@
     "ritual_get_17QSslSocketPrivate14flushTriggered": ["bool", "address"],
     "ritual_set_17QSslSocketPrivate14flushTriggered": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QSslSocketPrivate": ["address"]
   }
 }

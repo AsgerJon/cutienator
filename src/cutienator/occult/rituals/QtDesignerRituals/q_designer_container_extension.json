@@ -33,6 +33,7 @@
     ],
     "ritual_take_QDesignerContainerExtension": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_meta_type_QDesignerContainerExtension": ["address"]
   }
 }

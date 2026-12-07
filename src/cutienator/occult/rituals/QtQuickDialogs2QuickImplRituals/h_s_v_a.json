@@ -13,6 +13,7 @@
     "ritual_get_4HSVA1s": ["double", "address"],
     "ritual_set_4HSVA1s": ["nothing", "address", "double"],
     "ritual_get_4HSVA1a": ["double", "address"],
-    "ritual_set_4HSVA1a": ["nothing", "address", "double"]
+    "ritual_set_4HSVA1a": ["nothing", "address", "double"],
+    "ritual_meta_type_HSVA": ["address"]
   }
 }

@@ -12,6 +12,7 @@
     "ritual_get_12QWriteLocker5q_val": ["unsigned long long", "address"],
     "ritual_set_12QWriteLocker5q_val": [
       "nothing", "address", "unsigned long long"
-    ]
+    ],
+    "ritual_meta_type_QWriteLocker": ["address"]
   }
 }

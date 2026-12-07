@@ -27,6 +27,7 @@
     ],
     "ritual_ZNK14QSSGRhiContext15commonPassFlagsEv": ["int", "address"],
     "ritual_ZN14QSSGRhiContext6d_funcEv": ["address", "address"],
-    "ritual_ZNK14QSSGRhiContext6d_funcEv": ["address", "address"]
+    "ritual_ZNK14QSSGRhiContext6d_funcEv": ["address", "address"],
+    "ritual_meta_type_QSSGRhiContext": ["address"]
   }
 }

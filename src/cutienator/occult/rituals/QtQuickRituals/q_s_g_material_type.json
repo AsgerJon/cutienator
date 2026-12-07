@@ -6,6 +6,7 @@
   "sigils": {
     "ritual_ZN15QSGMaterialTypeD1Ev": ["nothing", "address"],
     "ritual_ZN15QSGMaterialTypeC1Ev": ["address"],
-    "ritual_ZN15QSGMaterialTypeC1ERKS_": ["address", "address"]
+    "ritual_ZN15QSGMaterialTypeC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QSGMaterialType": ["address"]
   }
 }

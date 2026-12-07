@@ -16,6 +16,9 @@
     ],
     "ritual_set_23QCoreApplicationPrivate20QPostEventListLocker10threadData": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QCoreApplicationPrivate_QPostEventListLocker": [
+      "address"
     ]
   }
 }

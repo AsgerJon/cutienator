@@ -48,6 +48,10 @@
     ],
     "ritual_set_27QQmlSorterCompositorPrivate15m_primarySorter": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QQmlSorterCompositorPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QQmlSorterCompositorPrivate": ["address"]
   }
 }

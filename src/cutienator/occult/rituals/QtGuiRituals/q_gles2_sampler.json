@@ -18,6 +18,7 @@
     ],
     "ritual_ZN13QGles2SamplerC1EP18QRhiImplementationN11QRhiSampler6FilterES3_S3_NS2_11AddressModeES4_S4_": [
       "address", "address", "int", "int", "int", "int", "int", "int"
-    ]
+    ],
+    "ritual_meta_type_QGles2Sampler": ["address"]
   }
 }

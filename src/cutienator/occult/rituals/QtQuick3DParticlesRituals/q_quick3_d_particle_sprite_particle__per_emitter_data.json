@@ -37,6 +37,9 @@
     ],
     "ritual_set_30QQuick3DParticleSpriteParticle14PerEmitterData7emitter": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QQuick3DParticleSpriteParticle_PerEmitterData": [
+      "address"
     ]
   }
 }

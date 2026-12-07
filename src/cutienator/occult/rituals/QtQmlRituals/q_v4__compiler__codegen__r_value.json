@@ -37,6 +37,7 @@
     "ritual_get_3QV48Compiler7Codegen6RValue7codegen": ["address", "address"],
     "ritual_set_3QV48Compiler7Codegen6RValue7codegen": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_Compiler_Codegen_RValue": ["address"]
   }
 }

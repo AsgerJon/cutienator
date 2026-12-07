@@ -22,6 +22,7 @@
     "ritual_get_17QBinaryJsonObject1d": ["address", "address"],
     "ritual_set_17QBinaryJsonObject1d": ["nothing", "address", "address"],
     "ritual_get_17QBinaryJsonObject1o": ["address", "address"],
-    "ritual_set_17QBinaryJsonObject1o": ["nothing", "address", "address"]
+    "ritual_set_17QBinaryJsonObject1o": ["nothing", "address", "address"],
+    "ritual_meta_type_QBinaryJsonObject": ["address"]
   }
 }

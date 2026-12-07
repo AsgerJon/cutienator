@@ -64,6 +64,7 @@
     ],
     "ritual_set_27QSSGRenderCameraFieldOfView14fovOrientation": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QSSGRenderCameraFieldOfView": ["address"]
   }
 }

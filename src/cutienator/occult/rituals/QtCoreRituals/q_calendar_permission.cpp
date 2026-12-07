@@ -75,3 +75,28 @@ void ritual_ZN19QCalendarPermission4swapERS_(
 
 #endif  // QT_CONFIG(permissions)
 #endif  // QT_CONFIG(permissions)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(permissions)
+#if QT_CONFIG(permissions)
+
+//  the QMetaType of QCalendarPermission, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QCalendarPermission() {
+  return new QMetaType(QMetaType::fromType<QCalendarPermission>());
+}
+
+//  the meta-object moc wrote for QCalendarPermission, which Qt marks
+//      Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QCalendarPermission() {
+  return &QCalendarPermission::staticMetaObject;
+}
+
+#endif  // QT_CONFIG(permissions)
+#endif  // QT_CONFIG(permissions)

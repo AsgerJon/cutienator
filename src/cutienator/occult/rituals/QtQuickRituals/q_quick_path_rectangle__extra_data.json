@@ -24,6 +24,7 @@
     "ritual_set_19QQuickPathRectangle9ExtraData16cornerProperties": [
       "nothing", "address", "unsigned int"
     ],
-    "ritual_ZN19QQuickPathRectangle9ExtraDataD1Ev": ["nothing", "address"]
+    "ritual_ZN19QQuickPathRectangle9ExtraDataD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QQuickPathRectangle_ExtraData": ["address"]
   }
 }

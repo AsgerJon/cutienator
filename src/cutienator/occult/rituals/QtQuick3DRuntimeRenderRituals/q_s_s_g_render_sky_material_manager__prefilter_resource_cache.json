@@ -142,6 +142,9 @@
     ],
     "ritual_ZN28QSSGRenderSkyMaterialManager22PrefilterResourceCacheD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QSSGRenderSkyMaterialManager_PrefilterResourceCache": [
+      "address"
     ]
   }
 }

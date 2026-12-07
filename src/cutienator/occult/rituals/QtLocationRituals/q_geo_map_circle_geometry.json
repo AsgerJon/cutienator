@@ -8,6 +8,7 @@
     "ritual_ZN21QGeoMapCircleGeometryC1Ev": ["address"],
     "ritual_take_QGeoMapCircleGeometry": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_meta_type_QGeoMapCircleGeometry": ["address"]
   }
 }

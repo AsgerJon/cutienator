@@ -202,3 +202,28 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QFont__Tag(QList<QFont::Tag> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QFont::Tag, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QFont_Tag() {
+  return new QMetaType(QMetaType::fromType<QFont::Tag>());
+}
+
+//  the QMetaType of QList<QFont::Tag>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QFont__Tag() {
+  return new QMetaType(QMetaType::fromType<QList<QFont::Tag>>());
+}
+
+//  the QMetaSequence of QList<QFont::Tag>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QFont__Tag() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QFont::Tag>>());
+}

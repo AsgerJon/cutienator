@@ -9,6 +9,7 @@
     "ritual_ZN12QSpirvShader16TessellationInfoC1Ev": ["address"],
     "ritual_ZN12QSpirvShader16TessellationInfoC1ERKS0_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSpirvShader_TessellationInfo": ["address"]
   }
 }

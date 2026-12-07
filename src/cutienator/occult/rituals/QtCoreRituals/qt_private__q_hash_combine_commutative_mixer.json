@@ -10,6 +10,7 @@
     "ritual_ZN9QtPrivate28QHashCombineCommutativeMixerC1Ev": ["address"],
     "ritual_ZN9QtPrivate28QHashCombineCommutativeMixerC1ERKS0_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QtPrivate_QHashCombineCommutativeMixer": ["address"]
   }
 }

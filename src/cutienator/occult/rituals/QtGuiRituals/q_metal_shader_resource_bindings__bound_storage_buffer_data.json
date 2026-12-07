@@ -25,6 +25,9 @@
     ],
     "ritual_set_28QMetalShaderResourceBindings22BoundStorageBufferData10generation": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_meta_type_QMetalShaderResourceBindings_BoundStorageBufferData": [
+      "address"
     ]
   }
 }

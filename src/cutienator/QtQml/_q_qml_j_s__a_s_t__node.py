@@ -70,6 +70,9 @@ class Node(QQmlJS.Managed):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQmlJS::AST::Node.
+  - Qt's QQmlJS::AST::Node has static functions beside functions of the
+    object at 'accept'. Through an object, as in C++, a call only a static
+    function takes is handed to it, through the class.
   """
 
   #  The enums Qt writes inside QQmlJS::AST::Node, each a class in here as in
@@ -662,6 +665,19 @@ class Node(QQmlJS.Managed):
         'QtQml', 'ritual_ZN6QQmlJS3AST4Node6acceptEPS1_PNS0_11BaseVisitorE',
         CuteMixin._addressOf(node), CuteMixin._addressOf(visitor),
     )
+
+  @overload(THIS, WAIT['QQmlJS.AST.BaseVisitor'])
+  @overload(THIS, NoneType)
+  @overload(NoneType, WAIT['QQmlJS.AST.BaseVisitor'])
+  @overload(NoneType, NoneType)
+  def accept(self, *args: object, **kwargs: object) -> None:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QQmlJS.AST.Node.accept(...)', which
+    calls Qt's 'static void QQmlJS::AST::Node::accept(Node *node, BaseVisitor
+    *visitor)'.
+    """
+    return QQmlJS.AST.Node.accept(*args, **kwargs)
 
   @overload(WAIT['QQmlJS.AST.BaseVisitor'])
   @overload(NoneType)

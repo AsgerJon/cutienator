@@ -34,6 +34,9 @@
     ],
     "ritual_list_drop_Qt3DInput__Input__AxisIdSetting": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DInput_Input_AxisIdSetting": ["address"],
+    "ritual_list_meta_type_Qt3DInput__Input__AxisIdSetting": ["address"],
+    "ritual_list_meta_sequence_Qt3DInput__Input__AxisIdSetting": ["address"]
   }
 }

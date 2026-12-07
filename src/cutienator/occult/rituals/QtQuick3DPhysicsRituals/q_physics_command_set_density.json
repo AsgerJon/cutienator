@@ -12,6 +12,10 @@
     "ritual_get_25QPhysicsCommandSetDensity7density": ["float", "address"],
     "ritual_set_25QPhysicsCommandSetDensity7density": [
       "nothing", "address", "float"
-    ]
+    ],
+    "ritual_take_QPhysicsCommandSetDensity": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QPhysicsCommandSetDensity": ["address"]
   }
 }

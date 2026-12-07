@@ -20,6 +20,7 @@
 #include <QtCore/qbytearray.h>
 #include <QtCore/qeventloop.h>
 #include <QtCore/qpointer.h>
+#include <cstring>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -90,6 +91,41 @@ QGrpcOperationPrivate::serializeInitialMessage(const QProtobufMessage &message)
     return serializer->serialize(&message);
 }
 //  -----------------------------------------------------------------------
+
+//  A QGrpcOperationPrivate that Python can take functions over in. Every QGrpcOperationPrivate
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQGrpcOperationPrivateCall0)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+class CuteQGrpcOperationPrivate : public QGrpcOperationPrivate {
+public:
+  using QGrpcOperationPrivate::QGrpcOperationPrivate;
+  void *taken[1] = {};
+
+  bool take(const char *key, void *call) {
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[0] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+    return false;
+  }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQGrpcOperationPrivateCall0 cuteCall = reinterpret_cast<CuteQGrpcOperationPrivateCall0>(taken[0]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+};
 
 //  QGrpcOperation *QGrpcOperationPrivate::q_func()
 extern "C" Q_DECL_EXPORT
@@ -176,7 +212,7 @@ inline QGrpcOperationPrivate::~QGrpcOperationPrivate()
 //  QGrpcOperationPrivate::QGrpcOperationPrivate()
 extern "C" Q_DECL_EXPORT
 QGrpcOperationPrivate *ritual_ZN21QGrpcOperationPrivateC1Ev() {
-  return new QGrpcOperationPrivate();
+  return new CuteQGrpcOperationPrivate();
 }
 
 //  reads the data member QByteArray QGrpcOperationPrivate::data
@@ -224,4 +260,26 @@ void ritual_set_21QGrpcOperationPrivate5state(
     QGrpcOperationPrivate *self,
     QGrpcOperationPrivate::State value) {
   self->state = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  a Python function taken by a CuteQGrpcOperationPrivate, for the function
+//      named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QGrpcOperationPrivate(
+    QGrpcOperationPrivate *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQGrpcOperationPrivate *>(self)->take(key, call);
+}
+
+//  the QMetaType of QGrpcOperationPrivate, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QGrpcOperationPrivate() {
+  return new QMetaType(QMetaType::fromType<QGrpcOperationPrivate>());
 }

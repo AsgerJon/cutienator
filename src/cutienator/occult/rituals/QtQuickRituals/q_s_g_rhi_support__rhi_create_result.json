@@ -17,6 +17,7 @@
     "ritual_get_13QSGRhiSupport15RhiCreateResult3own": ["bool", "address"],
     "ritual_set_13QSGRhiSupport15RhiCreateResult3own": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QSGRhiSupport_RhiCreateResult": ["address"]
   }
 }

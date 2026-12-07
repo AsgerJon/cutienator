@@ -49,8 +49,9 @@ class ClassTester:
   What it checks
   --------------
 
-  1. The file on disk is what the generator would write now, and so is
-     the file of each enum Qt writes inside the class.
+  1. The file on disk is what the generator would write now, with the
+     hand work it keeps ('ClassGenerator.getWrittenText'), and so is the
+     file of each enum Qt writes inside the class.
   2. The file is Python as Python 3.7 reads it, and no line of it is
      longer than 77 letters.
   3. Every ritual the file calls is one the ritual file of the class
@@ -64,7 +65,18 @@ class ClassTester:
      static functions beside functions of the object, every signature
      of a static one is given to a function of the object too, as its
      bound twin gives it, so that a call C++ takes through an object is
-     taken; save at a name a hand keeps.
+     taken; save at a name a hand keeps, and save a signature another
+     of a function of the object takes every call of: as many classes,
+     and at each place 'object', the same class, or a class of Qt the
+     class of the static one is built on.
+  8. A file with hand work in the class file of the folder of
+     'ClassGenerator.setKeptFolder' lost none of it: each member the
+     heading there keeps, and the class docstring with them, stands in
+     the file as it stands there; every name brought in at the top
+     there is brought in from the same place; each block below the
+     class there that says "by hand" stands below it; nothing stands at
+     a name the heading says a hand took out. A file a hand wrote whole
+     is that file.
 
   What to expect
   --------------
@@ -198,7 +210,7 @@ class ClassTester:
       raise FileNotFoundError(' '.join((infoSpec % classFile).split()))
     with open(classFile) as file:
       onDisk = file.read()
-    if onDisk != generator.getClassText():
+    if onDisk != generator.getWrittenText():
       infoSpec = """The file '%s' is not what the generator would write
       now. It was changed by hand, or written from other records."""
       faults.append(' '.join((infoSpec % classFile).split()))
@@ -411,8 +423,9 @@ class ClassTester:
     Looks, in the body of each class of the file, for a name with static
     functions beside functions of the object where a signature of a
     static one is given to no function of the object, as the bound twin
-    of the name would give it. A signature goes by what its
-    '@overload(...)' holds, as the file writes it.
+    of the name would give it, and no signature of a function of the
+    object takes every call of; see '_takesEvery'. A signature goes by
+    what its '@overload(...)' holds, as the file writes it.
     """
     generator = self.getClassGenerator()
     kept = set(generator.getKeptNames())
@@ -428,7 +441,7 @@ class ClassTester:
             one.id for one in node.decorator_list
             if isinstance(one, ast.Name)]
         signatures = [
-            (*(ast.dump(arg) for arg in one.args),)
+            (*(self._readEntry(arg) for arg in one.args),)
             for one in node.decorator_list
             if isinstance(one, ast.Call) and isinstance(one.func, ast.Name)
             and one.func.id == 'overload']
@@ -443,7 +456,9 @@ class ClassTester:
         bound = held.get('bound', [])
         if not bound:
           continue
-        lacking = [one for one in held.get('static', ()) if one not in bound]
+        lacking = [
+            one for one in held.get('static', ()) if one not in bound
+            and not any(self._takesEvery(other, one) for other in bound)]
         if lacking:
           infoSpec = """'%s.%s' has %d %s of a static function that no
           function of the object is given: a call through an object,
@@ -451,6 +466,207 @@ class ClassTester:
           word = 'signature' if len(lacking) == 1 else 'signatures'
           info = infoSpec % (holder.name, name, len(lacking), word)
           faults.append(' '.join(info.split()))
+
+  @staticmethod
+  def _readEntry(entry: ast.expr) -> str:
+    """Gives one entry of an '@overload(...)' as the file writes it, as
+    'QFont' or 'QMetaObject.Connection'; what is no name or dotted name
+    is given as Python's 'ast' shows it."""
+    dotted = []  # type: List[str]
+    while isinstance(entry, ast.Attribute):
+      dotted.insert(0, entry.attr)
+      entry = entry.value
+    if isinstance(entry, ast.Name):
+      return '.'.join((entry.id, *dotted))
+    return ast.dump(entry)
+
+  def _takesEvery(self, bound: Tuple, static: Tuple) -> bool:
+    """
+    Says whether a signature of a function of the object takes every
+    call a signature of a static function takes, both as the file writes
+    them; see '_readEntry'. They take as many classes, and at each place
+    the first takes 'object', the same class, or a class of Qt the class
+    of the second is built on, as the dependency tree has it, a dotted
+    name read as C++ writes it. 'THIS' is taken by 'THIS' and 'object'
+    alone here.
+    """
+    if len(bound) != len(static):
+      return False
+    generator = self.getClassGenerator()
+    tree, partName = generator.getDependencyTree(), generator.getPartName()
+    for one, other in zip(bound, static):
+      if one == other or one in ('object', 'builtins.object'):
+        continue
+      if 'THIS' in (one, other):
+        return False
+      try:
+        base = tree.getClassKey(one.replace('.', '::'), partName)
+        ancestors = tree.getAncestors(other.replace('.', '::'), partName)
+      except LookupError:
+        return False
+      if base not in ancestors:
+        return False
+    return True
+
+  @staticmethod
+  def _findTexts(
+      lines: List[str],
+      body: List[ast.stmt],
+      stop: int,
+  ) -> List[Tuple[ast.stmt, int, int]]:
+    """
+    Gives each statement of a run of statements with where it stands in
+    the lines of a file, as (statement, first, end), counted from 0, end
+    not included: from its decorators to the line before the next, less
+    the empty lines and the comments at its indent that end it. The last
+    ends at 'stop' at the latest.
+    """
+    starts = [min([node.lineno, *(
+        one.lineno for one in getattr(node, 'decorator_list', ()))]) - 1
+              for node in body]
+    found = []  # type: List[Tuple[ast.stmt, int, int]]
+    for index, node in enumerate(body):
+      end = starts[index + 1] if index + 1 < len(starts) else stop
+      comment = '%s#' % (' ' * node.col_offset)
+      while end > starts[index] + 1 and (
+          not lines[end - 1].strip() or lines[end - 1].startswith(comment)):
+        end -= 1
+      found.append((node, starts[index], end))
+    return found
+
+  @staticmethod
+  def _findBound(tree: ast.Module) -> Tuple[set, set]:
+    """Gives what the top of a class file brings in, as (block, module,
+    name), the block 'top' or 'checking' (under 'if TYPE_CHECKING:');
+    and the names bound there while the file runs."""
+    brought, running = set(), set()
+    for node in tree.body:
+      if isinstance(node, ast.ClassDef):
+        break
+      block, inside = 'top', [node]
+      if isinstance(node, ast.If):
+        block, inside = 'checking', node.body
+        for one in node.orelse:
+          if isinstance(one, ast.Assign):
+            running.update(getattr(t, 'id', '') for t in one.targets)
+      for one in inside:
+        if isinstance(one, ast.Import):
+          module = ''
+        elif isinstance(one, ast.ImportFrom):
+          module = '%s%s' % ('.' * one.level, one.module or '')
+        else:
+          if isinstance(one, ast.Assign) and block == 'top':
+            running.update(getattr(t, 'id', '') for t in one.targets)
+          continue
+        for alias in one.names:
+          name = alias.asname or alias.name
+          brought.add((block, module or alias.name, name))
+          if block == 'top':
+            running.add(name.split('.')[0])
+    return brought, running
+
+  def _checkKept(self, text: str, faults: List[str]) -> None:
+    """
+    Compares the file with the class file of the folder of
+    'ClassGenerator.setKeptFolder' whose hand work it keeps, as
+    'ClassGenerator.getKeptFile' names it; see check 8.
+    """
+    generator = self.getClassGenerator()
+    keptFile = generator.getKeptFile()
+    if keptFile is None:
+      return
+    with open(keptFile) as file:
+      kept = file.read()
+    if kept == text:
+      return
+    classFile = generator.getClassFile()
+    writer, names = generator.readHeading(kept)
+    if writer == 'hand':
+      infoSpec = """'%s' is written whole by hand, and '%s' is not that
+      file."""
+      faults.append(' '.join((infoSpec % (keptFile, classFile)).split()))
+      return
+    lines = kept.split('\n')
+    tree = ast.parse(kept, keptFile)
+    pythonName = generator.getPythonName()
+    tops = self._findTexts(lines, tree.body, len(lines))
+    found = [one for one in tops if isinstance(one[0], ast.ClassDef)
+             and one[0].name == pythonName]
+    if not found:
+      infoSpec = """'%s' has no class '%s' at its top."""
+      faults.append(' '.join((infoSpec % (keptFile, pythonName)).split()))
+      return
+    holder = found[0]
+    wanted = [*names]
+    if ast.get_docstring(holder[0]) is not None and '__doc__' not in wanted:
+      wanted.append('__doc__')
+    lost = []  # type: List[str]
+    for name in wanted:
+      place, path = holder, name.split('.')
+      for inner in path[:-1]:
+        members = self._findTexts(lines, place[0].body, place[2])
+        inside = [one for one in members if isinstance(
+            one[0], ast.ClassDef) and one[0].name == inner]
+        if not inside:
+          break
+        place = inside[0]
+      else:
+        members = self._findTexts(lines, place[0].body, place[2])
+        texts = []  # type: List[str]
+        for index, (node, first, end) in enumerate(members):
+          targets = [getattr(one, 'id', None)
+                     for one in getattr(node, 'targets', ())]
+          if getattr(node, 'name', None) == path[-1] or (
+              path[-1] in targets) or (
+              path[-1] == '__doc__' and not index and isinstance(
+                  node, ast.Expr)):
+            texts.append('\n'.join(lines[first:end]))
+        if texts and all(one in text for one in texts):
+          continue
+      lost.append(name)
+    ownTree = ast.parse(text, classFile)
+    for name in generator.readTakenOut(kept):
+      place = [one for one in ownTree.body if isinstance(
+          one, ast.ClassDef) and one.name == pythonName]
+      for inner in name.split('.')[:-1]:
+        place = [one for one in (place[0].body if place else ())
+                 if isinstance(one, ast.ClassDef) and one.name == inner]
+      last = name.split('.')[-1]
+      for node in place[0].body if place else ():
+        targets = [getattr(one, 'id', None)
+                   for one in getattr(node, 'targets', ())]
+        if getattr(node, 'name', None) == last or last in targets:
+          lost.append("the taking out of '%s'" % name)
+          break
+    keptBound, keptRunning = self._findBound(tree)
+    ownBound, ownRunning = self._findBound(ownTree)
+    for block, module, name in sorted(keptBound):
+      if (block, module, name) not in ownBound and (
+          'top', module, name) not in ownBound:
+        lost.append('the import of %s from %s' % (name, module))
+    for name in sorted(keptRunning - ownRunning):
+      lost.append('the name %s' % name)
+    #  Below the class, each block the hand's: what stands between two
+    #  empty lines and the next two, a line of it saying "by hand".
+    blocks = []  # type: List[List[int]]
+    last = holder[2]
+    for node, first, end in tops[tops.index(holder) + 1:]:
+      gap = sum(1 for line in lines[last:first] if not line.strip())
+      if blocks and gap < 2:
+        blocks[-1][1] = end
+      else:
+        blocks.append([first, end])
+      last = end
+    for first, end in blocks:
+      block = '\n'.join(lines[first:end])
+      said = ' '.join(line.strip().lstrip('#') for line in lines[first:end])
+      if 'by hand' in ' '.join(said.lower().split()) and block not in text:
+        lost.append('the block of line %d below the class' % (first + 1))
+    for one in lost:
+      infoSpec = """'%s' does not keep %s as '%s' has it, by hand."""
+      shown = one if ' ' in one else "'%s'" % one
+      faults.append(
+          ' '.join((infoSpec % (classFile, shown, keptFile)).split()))
 
   def _checkMaking(self, faults: List[str]) -> None:
     """Has a Python of its own bring in the file and find the class."""
@@ -538,6 +754,7 @@ for dotted, qtName in %r:
         self._checkCalls(tree, faults)
         self._checkSignatures(faults)
         self._checkTwins(tree, faults)
+        self._checkKept(text, faults)
         self._checkMaking(faults)
     self.__found_faults__ = (*faults,)
     return self.__found_faults__

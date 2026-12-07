@@ -36,6 +36,9 @@
       "address", "address", "long long"
     ],
     "ritual_list_drop_QMetaObject__Connection": ["nothing", "address"],
-    "ritual_cute_connection_is_connected": ["bool", "address"]
+    "ritual_cute_connection_is_connected": ["bool", "address"],
+    "ritual_meta_type_QMetaObject_Connection": ["address"],
+    "ritual_list_meta_type_QMetaObject__Connection": ["address"],
+    "ritual_list_meta_sequence_QMetaObject__Connection": ["address"]
   }
 }

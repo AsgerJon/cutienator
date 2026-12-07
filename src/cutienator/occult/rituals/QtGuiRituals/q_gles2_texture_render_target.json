@@ -53,6 +53,7 @@
     ],
     "ritual_own_ZN25QGles2TextureRenderTarget33newCompatibleRenderPassDescriptorEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QGles2TextureRenderTarget": ["address"]
   }
 }

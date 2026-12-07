@@ -63,6 +63,7 @@
     ],
     "ritual_set_30QSSGShaderDirectionalLightData13csmBlendRatio": [
       "nothing", "address", "float"
-    ]
+    ],
+    "ritual_meta_type_QSSGShaderDirectionalLightData": ["address"]
   }
 }

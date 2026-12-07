@@ -234,3 +234,30 @@ void ritual_list_drop_QShaderDescription__InOutVariable(
     QList<QShaderDescription::InOutVariable> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QShaderDescription::InOutVariable, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QShaderDescription_InOutVariable() {
+  return new QMetaType(QMetaType::fromType<QShaderDescription::InOutVariable>());
+}
+
+//  the QMetaType of QList<QShaderDescription::InOutVariable>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QShaderDescription__InOutVariable() {
+  return new QMetaType(QMetaType::fromType<QList<QShaderDescription::InOutVariable>>());
+}
+
+//  the QMetaSequence of QList<QShaderDescription::InOutVariable>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QShaderDescription__InOutVariable() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QShaderDescription::InOutVariable>>());
+}

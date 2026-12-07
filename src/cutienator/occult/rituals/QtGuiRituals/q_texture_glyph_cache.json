@@ -83,6 +83,7 @@
     "ritual_get_18QTextureGlyphCache18m_currentRowHeight": ["int", "address"],
     "ritual_set_18QTextureGlyphCache18m_currentRowHeight": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QTextureGlyphCache": ["address"]
   }
 }

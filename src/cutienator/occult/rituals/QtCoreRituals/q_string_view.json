@@ -325,6 +325,9 @@
     ],
     "ritual_cute_string_view_std_u16string_view_size": [
       "long long", "address"
-    ]
+    ],
+    "ritual_meta_type_QStringView": ["address"],
+    "ritual_list_meta_type_QStringView": ["address"],
+    "ritual_list_meta_sequence_QStringView": ["address"]
   }
 }

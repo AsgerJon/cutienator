@@ -59,3 +59,16 @@ void ritual_ZN25QSGDistanceFieldGlyphNode9GlyphInfoD1Ev(
     QSGDistanceFieldGlyphNode::GlyphInfo *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QSGDistanceFieldGlyphNode::GlyphInfo, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSGDistanceFieldGlyphNode_GlyphInfo() {
+  return new QMetaType(QMetaType::fromType<QSGDistanceFieldGlyphNode::GlyphInfo>());
+}

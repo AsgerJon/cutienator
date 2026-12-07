@@ -45,6 +45,10 @@
     "ritual_list_add_QWebEngineScript": ["nothing", "address", "address"],
     "ritual_list_size_QWebEngineScript": ["long long", "address"],
     "ritual_list_at_QWebEngineScript": ["address", "address", "long long"],
-    "ritual_list_drop_QWebEngineScript": ["nothing", "address"]
+    "ritual_list_drop_QWebEngineScript": ["nothing", "address"],
+    "ritual_meta_type_QWebEngineScript": ["address"],
+    "ritual_method_list_QWebEngineScript": ["address"],
+    "ritual_list_meta_type_QWebEngineScript": ["address"],
+    "ritual_list_meta_sequence_QWebEngineScript": ["address"]
   }
 }

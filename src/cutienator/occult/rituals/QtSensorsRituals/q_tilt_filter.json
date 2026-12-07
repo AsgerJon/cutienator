@@ -12,6 +12,7 @@
     ],
     "ritual_own_ZN11QTiltFilter6filterEP14QSensorReading": [
       "bool", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QTiltFilter": ["address"]
   }
 }

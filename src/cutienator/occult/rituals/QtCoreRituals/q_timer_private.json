@@ -28,6 +28,8 @@
     "ritual_set_13QTimerPrivate2id": ["nothing", "address", "int"],
     "ritual_get_13QTimerPrivate1q": ["address", "address"],
     "ritual_set_13QTimerPrivate1q": ["nothing", "address", "address"],
-    "ritual_get_13QTimerPrivate8isQTimer": ["bool", "address"]
+    "ritual_get_13QTimerPrivate8isQTimer": ["bool", "address"],
+    "ritual_take_QTimerPrivate": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QTimerPrivate": ["address"]
   }
 }

@@ -749,3 +749,19 @@ bool ritual_ZN22QVkTextureRenderTarget6createEv(
 
 #endif  // QT_CONFIG(vulkan)
 #endif  // QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(vulkan)
+
+//  the QMetaType of QVkTextureRenderTarget, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QVkTextureRenderTarget() {
+  return new QMetaType(QMetaType::fromType<QVkTextureRenderTarget>());
+}
+
+#endif  // QT_CONFIG(vulkan)

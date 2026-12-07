@@ -18,6 +18,7 @@
     "ritual_get_16QEventLoopLocker1p": ["unsigned long long", "address"],
     "ritual_set_16QEventLoopLocker1p": [
       "nothing", "address", "unsigned long long"
-    ]
+    ],
+    "ritual_meta_type_QEventLoopLocker": ["address"]
   }
 }

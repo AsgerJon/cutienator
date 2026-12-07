@@ -80,6 +80,10 @@
     ],
     "ritual_set_35QQuickFontDialogImplAttachedPrivate8sizeEdit": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QQuickFontDialogImplAttachedPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QQuickFontDialogImplAttachedPrivate": ["address"]
   }
 }

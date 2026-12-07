@@ -26,11 +26,10 @@ from ..occult import Rituals
 from . import QmlSensorReading
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QBindable, QMetaObject
   from ..QtSensors import QGyroscope, QSensorReading
-  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -154,7 +153,8 @@ class QmlGyroscopeReading(QmlSensorReading):
     #  QString QmlGyroscopeReading::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtSensorsQuick', 'ritual_ZN19QmlGyroscopeReading2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def _qt_property_m_x_offset() -> int:
@@ -167,7 +167,8 @@ class QmlGyroscopeReading(QmlSensorReading):
     #  size_t QmlGyroscopeReading::_qt_property_m_x_offset()
     return Rituals.callFrom(
         'QtSensorsQuick',
-        'ritual_ZN19QmlGyroscopeReading23_qt_property_m_x_offsetEv')
+        'ritual_ZN19QmlGyroscopeReading23_qt_property_m_x_offsetEv',
+    )
 
   @staticmethod
   def _qt_property_m_y_offset() -> int:
@@ -180,7 +181,8 @@ class QmlGyroscopeReading(QmlSensorReading):
     #  size_t QmlGyroscopeReading::_qt_property_m_y_offset()
     return Rituals.callFrom(
         'QtSensorsQuick',
-        'ritual_ZN19QmlGyroscopeReading23_qt_property_m_y_offsetEv')
+        'ritual_ZN19QmlGyroscopeReading23_qt_property_m_y_offsetEv',
+    )
 
   @staticmethod
   def _qt_property_m_z_offset() -> int:
@@ -193,7 +195,8 @@ class QmlGyroscopeReading(QmlSensorReading):
     #  size_t QmlGyroscopeReading::_qt_property_m_z_offset()
     return Rituals.callFrom(
         'QtSensorsQuick',
-        'ritual_ZN19QmlGyroscopeReading23_qt_property_m_z_offsetEv')
+        'ritual_ZN19QmlGyroscopeReading23_qt_property_m_z_offsetEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -359,7 +362,8 @@ class QmlGyroscopeReading(QmlSensorReading):
     #  QmlGyroscopeReading::QmlGyroscopeReading(QGyroscope *sensor)
     self._noteCreation(QmlGyroscopeReading, lambda: Rituals.callFrom(
         'QtSensorsQuick', 'ritual_ZN19QmlGyroscopeReadingC1EP10QGyroscope',
-        self._addressOf(sensor)))
+        self._addressOf(sensor),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

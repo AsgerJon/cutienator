@@ -22,6 +22,7 @@
     ],
     "ritual_set_25QSSGMeshProcessingOptions11lightmapKey": [
       "nothing", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_QSSGMeshProcessingOptions": ["address"]
   }
 }

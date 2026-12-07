@@ -87,6 +87,10 @@
     "ritual_get_20QCustom3DItemPrivate11m_dirtyBits": ["address", "address"],
     "ritual_set_20QCustom3DItemPrivate11m_dirtyBits": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QCustom3DItemPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QCustom3DItemPrivate": ["address"]
   }
 }

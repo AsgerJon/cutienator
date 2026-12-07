@@ -51,6 +51,7 @@
     "ritual_get_19QScrollPrepareEvent12m_contentPos": ["address", "address"],
     "ritual_set_19QScrollPrepareEvent12m_contentPos": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QScrollPrepareEvent": ["address"]
   }
 }

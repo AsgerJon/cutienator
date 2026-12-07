@@ -32,6 +32,7 @@
     "ritual_get_6QQmlJS3AST14TypeExpression6m_type": ["address", "address"],
     "ritual_set_6QQmlJS3AST14TypeExpression6m_type": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlJS_AST_TypeExpression": ["address"]
   }
 }

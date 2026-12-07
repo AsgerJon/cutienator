@@ -398,3 +398,16 @@ void ritual_set_10Qt3DRender6Render12StateVariant6u_Data9lineWidth(
     const Qt3DRender::Render::LineWidth *value) {
   self->lineWidth = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of Qt3DRender::Render::StateVariant::u_Data, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_Qt3DRender_Render_StateVariant_u_Data() {
+  return new QMetaType(QMetaType::fromType<Qt3DRender::Render::StateVariant::u_Data>());
+}

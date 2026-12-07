@@ -309,6 +309,7 @@
     "ritual_get_9QRhiGles24Caps14imageLoadStore": ["unsigned int", "address"],
     "ritual_set_9QRhiGles24Caps14imageLoadStore": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QRhiGles2_Caps": ["address"]
   }
 }

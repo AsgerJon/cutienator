@@ -15,6 +15,7 @@
     "ritual_get_9CoapFrame4host": ["text", "address"],
     "ritual_set_9CoapFrame4host": ["nothing", "address", "text"],
     "ritual_get_9CoapFrame4port": ["unsigned short", "address"],
-    "ritual_set_9CoapFrame4port": ["nothing", "address", "unsigned short"]
+    "ritual_set_9CoapFrame4port": ["nothing", "address", "unsigned short"],
+    "ritual_meta_type_CoapFrame": ["address"]
   }
 }

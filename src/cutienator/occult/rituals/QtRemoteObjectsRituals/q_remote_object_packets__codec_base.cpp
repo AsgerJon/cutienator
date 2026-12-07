@@ -731,3 +731,16 @@ QRemoteObjectPackets::CodecBase *ritual_ZN20QRemoteObjectPackets9CodecBaseC1EOS0
     QRemoteObjectPackets::CodecBase *a0) {
   return new CuteQRemoteObjectPackets_CodecBase(std::move(*a0));
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QRemoteObjectPackets::CodecBase, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QRemoteObjectPackets_CodecBase() {
+  return new QMetaType(QMetaType::fromType<QRemoteObjectPackets::CodecBase>());
+}

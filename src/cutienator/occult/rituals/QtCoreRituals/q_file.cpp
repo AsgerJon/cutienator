@@ -28,39 +28,40 @@ typedef qint64 (*CuteQFileCall8)(const void *, int *);
 typedef bool (*CuteQFileCall9)(const void *, qint64, int *);
 typedef bool (*CuteQFileCall10)(const void *, int *);
 typedef qint64 (*CuteQFileCall11)(const void *, char *, qint64, int *);
-typedef qint64 (*CuteQFileCall12)(const void *, char *, qint64, int *);
-typedef bool (*CuteQFileCall13)(const void *, int *);
-typedef qint64 (*CuteQFileCall14)(const void *, int *);
+typedef qint64 (*CuteQFileCall12)(const void *, const char *, qint64, int *);
+typedef qint64 (*CuteQFileCall13)(const void *, char *, qint64, int *);
+typedef bool (*CuteQFileCall14)(const void *, int *);
 typedef qint64 (*CuteQFileCall15)(const void *, int *);
-typedef bool (*CuteQFileCall16)(const void *, int *);
-typedef bool (*CuteQFileCall17)(const void *, int, int *);
+typedef qint64 (*CuteQFileCall16)(const void *, int *);
+typedef bool (*CuteQFileCall17)(const void *, int *);
 typedef bool (*CuteQFileCall18)(const void *, int, int *);
-typedef qint64 (*CuteQFileCall19)(const void *, qint64, int *);
+typedef bool (*CuteQFileCall19)(const void *, int, int *);
+typedef qint64 (*CuteQFileCall20)(const void *, qint64, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQFileCall20)(const void *, QEvent *, int *);
+typedef bool (*CuteQFileCall21)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQFileCall21)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQFileCall22)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQFileCall22)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQFileCall23)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQFileCall23)(const void *, QChildEvent *, int *);
+typedef void (*CuteQFileCall24)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQFileCall24)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQFileCall25)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQFileCall25)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQFileCall26)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQFileCall27)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQFile : public QFile {
 public:
   using QFile::QFile;
-  void *taken[27] = {};
+  void *taken[28] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK11QFileDevice8fileNameEv")) {
@@ -111,77 +112,81 @@ public:
       taken[11] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice12readLineDataEPcx")) {
+    if (!std::strcmp(key, "_ZN9QIODevice9writeDataEPKcx")) {
       taken[12] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice5resetEv")) {
+    if (!std::strcmp(key, "_ZN9QIODevice12readLineDataEPcx")) {
       taken[13] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK9QIODevice14bytesAvailableEv")) {
+    if (!std::strcmp(key, "_ZN9QIODevice5resetEv")) {
       taken[14] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK9QIODevice12bytesToWriteEv")) {
+    if (!std::strcmp(key, "_ZNK9QIODevice14bytesAvailableEv")) {
       taken[15] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK9QIODevice11canReadLineEv")) {
+    if (!std::strcmp(key, "_ZNK9QIODevice12bytesToWriteEv")) {
       taken[16] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice16waitForReadyReadEi")) {
+    if (!std::strcmp(key, "_ZNK9QIODevice11canReadLineEv")) {
       taken[17] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice19waitForBytesWrittenEi")) {
+    if (!std::strcmp(key, "_ZN9QIODevice16waitForReadyReadEi")) {
       taken[18] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN9QIODevice8skipDataEx")) {
+    if (!std::strcmp(key, "_ZN9QIODevice19waitForBytesWrittenEi")) {
       taken[19] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN9QIODevice8skipDataEx")) {
+      taken[20] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[20] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[21] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[22] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[23] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[24] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[25] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[26] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[27] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -191,13 +196,13 @@ public:
   //  QString QFile::fileName() const
   QString fileName() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQFileCall0 call = reinterpret_cast<CuteQFileCall0>(taken[0]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+      int cuteHandled = 0;
+      CuteQFileCall0 cuteCall = reinterpret_cast<CuteQFileCall0>(taken[0]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QFile::fileName();
@@ -206,10 +211,10 @@ public:
   //  bool QFile::open(OpenMode flags)
   bool open(QIODeviceBase::OpenMode flags) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQFileCall1 call = reinterpret_cast<CuteQFileCall1>(taken[1]);
-      bool given = call(this, static_cast<int>(flags.toInt()), &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQFileCall1 cuteCall = reinterpret_cast<CuteQFileCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, static_cast<int>(flags.toInt()), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFile::open(flags);
   }
@@ -217,10 +222,10 @@ public:
   //  qint64 QFile::size() const
   qint64 size() const override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQFileCall2 call = reinterpret_cast<CuteQFileCall2>(taken[2]);
-      qint64 given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQFileCall2 cuteCall = reinterpret_cast<CuteQFileCall2>(taken[2]);
+      qint64 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFile::size();
   }
@@ -228,10 +233,10 @@ public:
   //  bool QFile::resize(qint64 sz)
   bool resize(qint64 sz) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQFileCall3 call = reinterpret_cast<CuteQFileCall3>(taken[3]);
-      bool given = call(this, sz, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQFileCall3 cuteCall = reinterpret_cast<CuteQFileCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, sz, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFile::resize(sz);
   }
@@ -239,10 +244,10 @@ public:
   //  Permissions QFile::permissions() const
   QFileDevice::Permissions permissions() const override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQFileCall4 call = reinterpret_cast<CuteQFileCall4>(taken[4]);
-      int given = call(this, &handled);
-      if (handled) return QFlags<QFileDevice::Permission>::fromInt(given);
+      int cuteHandled = 0;
+      CuteQFileCall4 cuteCall = reinterpret_cast<CuteQFileCall4>(taken[4]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return QFlags<QFileDevice::Permission>::fromInt(cuteGiven);
     }
     return QFile::permissions();
   }
@@ -250,10 +255,10 @@ public:
   //  bool QFile::setPermissions(Permissions permissionSpec)
   bool setPermissions(QFileDevice::Permissions permissionSpec) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQFileCall5 call = reinterpret_cast<CuteQFileCall5>(taken[5]);
-      bool given = call(this, static_cast<int>(permissionSpec.toInt()), &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQFileCall5 cuteCall = reinterpret_cast<CuteQFileCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, static_cast<int>(permissionSpec.toInt()), &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFile::setPermissions(permissionSpec);
   }
@@ -261,10 +266,10 @@ public:
   //  void QFileDevice::close()
   void close() override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQFileCall6 call = reinterpret_cast<CuteQFileCall6>(taken[6]);
-      call(this, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQFileCall6 cuteCall = reinterpret_cast<CuteQFileCall6>(taken[6]);
+      cuteCall(this, &cuteHandled);
+      if (cuteHandled) return;
     }
     QFileDevice::close();
   }
@@ -272,10 +277,10 @@ public:
   //  bool QFileDevice::isSequential() const
   bool isSequential() const override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQFileCall7 call = reinterpret_cast<CuteQFileCall7>(taken[7]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQFileCall7 cuteCall = reinterpret_cast<CuteQFileCall7>(taken[7]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFileDevice::isSequential();
   }
@@ -283,10 +288,10 @@ public:
   //  qint64 QFileDevice::pos() const
   qint64 pos() const override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQFileCall8 call = reinterpret_cast<CuteQFileCall8>(taken[8]);
-      qint64 given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQFileCall8 cuteCall = reinterpret_cast<CuteQFileCall8>(taken[8]);
+      qint64 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFileDevice::pos();
   }
@@ -294,10 +299,10 @@ public:
   //  bool QFileDevice::seek(qint64 offset)
   bool seek(qint64 offset) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQFileCall9 call = reinterpret_cast<CuteQFileCall9>(taken[9]);
-      bool given = call(this, offset, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQFileCall9 cuteCall = reinterpret_cast<CuteQFileCall9>(taken[9]);
+      bool cuteGiven = cuteCall(this, offset, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFileDevice::seek(offset);
   }
@@ -305,10 +310,10 @@ public:
   //  bool QFileDevice::atEnd() const
   bool atEnd() const override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQFileCall10 call = reinterpret_cast<CuteQFileCall10>(taken[10]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQFileCall10 cuteCall = reinterpret_cast<CuteQFileCall10>(taken[10]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFileDevice::atEnd();
   }
@@ -316,98 +321,109 @@ public:
   //  qint64 QFileDevice::readData(char *data, qint64 maxlen)
   qint64 readData(char *data, qint64 maxlen) override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQFileCall11 call = reinterpret_cast<CuteQFileCall11>(taken[11]);
-      qint64 given = call(this, data, maxlen, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQFileCall11 cuteCall = reinterpret_cast<CuteQFileCall11>(taken[11]);
+      qint64 cuteGiven = cuteCall(this, data, maxlen, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFileDevice::readData(data, maxlen);
   }
 
+  //  qint64 QFileDevice::writeData(const char *data, qint64 len)
+  qint64 writeData(const char *data, qint64 len) override {
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQFileCall12 cuteCall = reinterpret_cast<CuteQFileCall12>(taken[12]);
+      qint64 cuteGiven = cuteCall(this, data, len, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QFileDevice::writeData(data, len);
+  }
+
   //  qint64 QFileDevice::readLineData(char *data, qint64 maxlen)
   qint64 readLineData(char *data, qint64 maxlen) override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQFileCall12 call = reinterpret_cast<CuteQFileCall12>(taken[12]);
-      qint64 given = call(this, data, maxlen, &handled);
-      if (handled) return given;
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQFileCall13 cuteCall = reinterpret_cast<CuteQFileCall13>(taken[13]);
+      qint64 cuteGiven = cuteCall(this, data, maxlen, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QFileDevice::readLineData(data, maxlen);
   }
 
   //  bool QIODevice::reset()
   bool reset() override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteQFileCall13 call = reinterpret_cast<CuteQFileCall13>(taken[13]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQFileCall14 cuteCall = reinterpret_cast<CuteQFileCall14>(taken[14]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::reset();
   }
 
   //  qint64 QIODevice::bytesAvailable() const
   qint64 bytesAvailable() const override {
-    if (taken[14]) {
-      int handled = 0;
-      CuteQFileCall14 call = reinterpret_cast<CuteQFileCall14>(taken[14]);
-      qint64 given = call(this, &handled);
-      if (handled) return given;
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteQFileCall15 cuteCall = reinterpret_cast<CuteQFileCall15>(taken[15]);
+      qint64 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::bytesAvailable();
   }
 
   //  qint64 QIODevice::bytesToWrite() const
   qint64 bytesToWrite() const override {
-    if (taken[15]) {
-      int handled = 0;
-      CuteQFileCall15 call = reinterpret_cast<CuteQFileCall15>(taken[15]);
-      qint64 given = call(this, &handled);
-      if (handled) return given;
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQFileCall16 cuteCall = reinterpret_cast<CuteQFileCall16>(taken[16]);
+      qint64 cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::bytesToWrite();
   }
 
   //  bool QIODevice::canReadLine() const
   bool canReadLine() const override {
-    if (taken[16]) {
-      int handled = 0;
-      CuteQFileCall16 call = reinterpret_cast<CuteQFileCall16>(taken[16]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteQFileCall17 cuteCall = reinterpret_cast<CuteQFileCall17>(taken[17]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::canReadLine();
   }
 
   //  bool QIODevice::waitForReadyRead(int msecs)
   bool waitForReadyRead(int msecs) override {
-    if (taken[17]) {
-      int handled = 0;
-      CuteQFileCall17 call = reinterpret_cast<CuteQFileCall17>(taken[17]);
-      bool given = call(this, msecs, &handled);
-      if (handled) return given;
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteQFileCall18 cuteCall = reinterpret_cast<CuteQFileCall18>(taken[18]);
+      bool cuteGiven = cuteCall(this, msecs, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::waitForReadyRead(msecs);
   }
 
   //  bool QIODevice::waitForBytesWritten(int msecs)
   bool waitForBytesWritten(int msecs) override {
-    if (taken[18]) {
-      int handled = 0;
-      CuteQFileCall18 call = reinterpret_cast<CuteQFileCall18>(taken[18]);
-      bool given = call(this, msecs, &handled);
-      if (handled) return given;
+    if (taken[19]) {
+      int cuteHandled = 0;
+      CuteQFileCall19 cuteCall = reinterpret_cast<CuteQFileCall19>(taken[19]);
+      bool cuteGiven = cuteCall(this, msecs, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::waitForBytesWritten(msecs);
   }
 
   //  qint64 QIODevice::skipData(qint64 maxSize)
   qint64 skipData(qint64 maxSize) override {
-    if (taken[19]) {
-      int handled = 0;
-      CuteQFileCall19 call = reinterpret_cast<CuteQFileCall19>(taken[19]);
-      qint64 given = call(this, maxSize, &handled);
-      if (handled) return given;
+    if (taken[20]) {
+      int cuteHandled = 0;
+      CuteQFileCall20 cuteCall = reinterpret_cast<CuteQFileCall20>(taken[20]);
+      qint64 cuteGiven = cuteCall(this, maxSize, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QIODevice::skipData(maxSize);
   }
@@ -415,11 +431,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[20]) {
-      int handled = 0;
-      CuteQFileCall20 call = reinterpret_cast<CuteQFileCall20>(taken[20]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[21]) {
+      int cuteHandled = 0;
+      CuteQFileCall21 cuteCall = reinterpret_cast<CuteQFileCall21>(taken[21]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -428,11 +444,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[21]) {
-      int handled = 0;
-      CuteQFileCall21 call = reinterpret_cast<CuteQFileCall21>(taken[21]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[22]) {
+      int cuteHandled = 0;
+      CuteQFileCall22 cuteCall = reinterpret_cast<CuteQFileCall22>(taken[22]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -441,11 +457,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[22]) {
-      int handled = 0;
-      CuteQFileCall22 call = reinterpret_cast<CuteQFileCall22>(taken[22]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[23]) {
+      int cuteHandled = 0;
+      CuteQFileCall23 cuteCall = reinterpret_cast<CuteQFileCall23>(taken[23]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -454,11 +470,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[23]) {
-      int handled = 0;
-      CuteQFileCall23 call = reinterpret_cast<CuteQFileCall23>(taken[23]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[24]) {
+      int cuteHandled = 0;
+      CuteQFileCall24 cuteCall = reinterpret_cast<CuteQFileCall24>(taken[24]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -467,11 +483,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[24]) {
-      int handled = 0;
-      CuteQFileCall24 call = reinterpret_cast<CuteQFileCall24>(taken[24]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[25]) {
+      int cuteHandled = 0;
+      CuteQFileCall25 cuteCall = reinterpret_cast<CuteQFileCall25>(taken[25]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -480,11 +496,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[25]) {
-      int handled = 0;
-      CuteQFileCall25 call = reinterpret_cast<CuteQFileCall25>(taken[25]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[26]) {
+      int cuteHandled = 0;
+      CuteQFileCall26 cuteCall = reinterpret_cast<CuteQFileCall26>(taken[26]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -493,11 +509,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[26]) {
-      int handled = 0;
-      CuteQFileCall26 call = reinterpret_cast<CuteQFileCall26>(taken[26]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[27]) {
+      int cuteHandled = 0;
+      CuteQFileCall27 cuteCall = reinterpret_cast<CuteQFileCall27>(taken[27]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }

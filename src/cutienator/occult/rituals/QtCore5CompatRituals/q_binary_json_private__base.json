@@ -27,6 +27,7 @@
     ],
     "ritual_ZN18QBinaryJsonPrivate4BaseD1Ev": ["nothing", "address"],
     "ritual_ZN18QBinaryJsonPrivate4BaseC1Ev": ["address"],
-    "ritual_ZN18QBinaryJsonPrivate4BaseC1ERKS0_": ["address", "address"]
+    "ritual_ZN18QBinaryJsonPrivate4BaseC1ERKS0_": ["address", "address"],
+    "ritual_meta_type_QBinaryJsonPrivate_Base": ["address"]
   }
 }

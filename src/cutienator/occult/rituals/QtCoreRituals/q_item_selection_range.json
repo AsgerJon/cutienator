@@ -47,6 +47,7 @@
     "ritual_get_19QItemSelectionRange2tl": ["address", "address"],
     "ritual_set_19QItemSelectionRange2tl": ["nothing", "address", "address"],
     "ritual_get_19QItemSelectionRange2br": ["address", "address"],
-    "ritual_set_19QItemSelectionRange2br": ["nothing", "address", "address"]
+    "ritual_set_19QItemSelectionRange2br": ["nothing", "address", "address"],
+    "ritual_meta_type_QItemSelectionRange": ["address"]
   }
 }

@@ -27,35 +27,41 @@ typedef void * (*CuteQPlatformNativeInterfaceCall4)(const void *, const QByteArr
 #if !defined(QT_NO_CURSOR)
 typedef void * (*CuteQPlatformNativeInterfaceCall5)(const void *, const QByteArray *, const QCursor *, int *);
 #endif  // !defined(QT_NO_CURSOR)
-typedef const QMap<QString, QVariant> * (*CuteQPlatformNativeInterfaceCall6)(const void *, QPlatformWindow *, int *);
-typedef const QVariant * (*CuteQPlatformNativeInterfaceCall7)(const void *, QPlatformWindow *, const QString *, int *);
-typedef const QVariant * (*CuteQPlatformNativeInterfaceCall8)(const void *, QPlatformWindow *, const QString *, const QVariant *, int *);
-typedef void (*CuteQPlatformNativeInterfaceCall9)(const void *, QPlatformWindow *, const QString *, const QVariant *, int *);
+typedef void * (*CuteQPlatformNativeInterfaceCall6)(const void *, const QByteArray *, int *);
+typedef void * (*CuteQPlatformNativeInterfaceCall7)(const void *, const QByteArray *, int *);
+typedef void * (*CuteQPlatformNativeInterfaceCall8)(const void *, const QByteArray *, int *);
+typedef void * (*CuteQPlatformNativeInterfaceCall9)(const void *, const QByteArray *, int *);
+typedef void * (*CuteQPlatformNativeInterfaceCall10)(const void *, const QByteArray *, int *);
+typedef void * (*CuteQPlatformNativeInterfaceCall11)(const void *, const QByteArray *, int *);
+typedef const QMap<QString, QVariant> * (*CuteQPlatformNativeInterfaceCall12)(const void *, QPlatformWindow *, int *);
+typedef const QVariant * (*CuteQPlatformNativeInterfaceCall13)(const void *, QPlatformWindow *, const QString *, int *);
+typedef const QVariant * (*CuteQPlatformNativeInterfaceCall14)(const void *, QPlatformWindow *, const QString *, const QVariant *, int *);
+typedef void (*CuteQPlatformNativeInterfaceCall15)(const void *, QPlatformWindow *, const QString *, const QVariant *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQPlatformNativeInterfaceCall10)(const void *, QEvent *, int *);
+typedef bool (*CuteQPlatformNativeInterfaceCall16)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQPlatformNativeInterfaceCall11)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQPlatformNativeInterfaceCall17)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPlatformNativeInterfaceCall12)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQPlatformNativeInterfaceCall18)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPlatformNativeInterfaceCall13)(const void *, QChildEvent *, int *);
+typedef void (*CuteQPlatformNativeInterfaceCall19)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPlatformNativeInterfaceCall14)(const void *, QEvent *, int *);
+typedef void (*CuteQPlatformNativeInterfaceCall20)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPlatformNativeInterfaceCall15)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQPlatformNativeInterfaceCall21)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPlatformNativeInterfaceCall16)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQPlatformNativeInterfaceCall22)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 class CuteQPlatformNativeInterface : public QPlatformNativeInterface {
 public:
   using QPlatformNativeInterface::QPlatformNativeInterface;
-  void *taken[17] = {};
+  void *taken[23] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN24QPlatformNativeInterface28nativeResourceForIntegrationERK10QByteArray")) {
@@ -84,61 +90,85 @@ public:
       return true;
     }
 #endif  // !defined(QT_NO_CURSOR)
-    if (!std::strcmp(key, "_ZNK24QPlatformNativeInterface16windowPropertiesEP15QPlatformWindow")) {
+    if (!std::strcmp(key, "_ZN24QPlatformNativeInterface36nativeResourceFunctionForIntegrationERK10QByteArray")) {
       taken[6] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK24QPlatformNativeInterface14windowPropertyEP15QPlatformWindowRK7QString")) {
+    if (!std::strcmp(key, "_ZN24QPlatformNativeInterface32nativeResourceFunctionForContextERK10QByteArray")) {
       taken[7] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK24QPlatformNativeInterface14windowPropertyEP15QPlatformWindowRK7QStringRK8QVariant")) {
+    if (!std::strcmp(key, "_ZN24QPlatformNativeInterface31nativeResourceFunctionForScreenERK10QByteArray")) {
       taken[8] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN24QPlatformNativeInterface17setWindowPropertyEP15QPlatformWindowRK7QStringRK8QVariant")) {
+    if (!std::strcmp(key, "_ZN24QPlatformNativeInterface31nativeResourceFunctionForWindowERK10QByteArray")) {
       taken[9] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN24QPlatformNativeInterface37nativeResourceFunctionForBackingStoreERK10QByteArray")) {
+      taken[10] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK24QPlatformNativeInterface16platformFunctionERK10QByteArray")) {
+      taken[11] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK24QPlatformNativeInterface16windowPropertiesEP15QPlatformWindow")) {
+      taken[12] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK24QPlatformNativeInterface14windowPropertyEP15QPlatformWindowRK7QString")) {
+      taken[13] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK24QPlatformNativeInterface14windowPropertyEP15QPlatformWindowRK7QStringRK8QVariant")) {
+      taken[14] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN24QPlatformNativeInterface17setWindowPropertyEP15QPlatformWindowRK7QStringRK8QVariant")) {
+      taken[15] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[10] = call;
+      taken[16] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[11] = call;
+      taken[17] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
-      taken[12] = call;
+      taken[18] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
-      taken[13] = call;
+      taken[19] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
-      taken[14] = call;
+      taken[20] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
-      taken[15] = call;
+      taken[21] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
-      taken[16] = call;
+      taken[22] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -229,13 +259,96 @@ public:
   }
 #endif  // !defined(QT_NO_CURSOR)
 
+  //  NativeResourceForIntegrationFunction
+  //      QPlatformNativeInterface::nativeResourceFunctionForIntegration(co
+  //      nst QByteArray &resource)
+  QPlatformNativeInterface::NativeResourceForIntegrationFunction nativeResourceFunctionForIntegration(
+      const QByteArray &resource) override {
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQPlatformNativeInterfaceCall6 cuteCall = reinterpret_cast<CuteQPlatformNativeInterfaceCall6>(taken[6]);
+      void * cuteGiven = cuteCall(this, &resource, &cuteHandled);
+      if (cuteHandled) return reinterpret_cast<QPlatformNativeInterface::NativeResourceForIntegrationFunction>(cuteGiven);
+    }
+    return QPlatformNativeInterface::nativeResourceFunctionForIntegration(resource);
+  }
+
+  //  NativeResourceForContextFunction
+  //      QPlatformNativeInterface::nativeResourceFunctionForContext(const
+  //      QByteArray &resource)
+  QPlatformNativeInterface::NativeResourceForContextFunction nativeResourceFunctionForContext(
+      const QByteArray &resource) override {
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQPlatformNativeInterfaceCall7 cuteCall = reinterpret_cast<CuteQPlatformNativeInterfaceCall7>(taken[7]);
+      void * cuteGiven = cuteCall(this, &resource, &cuteHandled);
+      if (cuteHandled) return reinterpret_cast<QPlatformNativeInterface::NativeResourceForContextFunction>(cuteGiven);
+    }
+    return QPlatformNativeInterface::nativeResourceFunctionForContext(resource);
+  }
+
+  //  NativeResourceForScreenFunction
+  //      QPlatformNativeInterface::nativeResourceFunctionForScreen(const
+  //      QByteArray &resource)
+  QPlatformNativeInterface::NativeResourceForScreenFunction nativeResourceFunctionForScreen(
+      const QByteArray &resource) override {
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQPlatformNativeInterfaceCall8 cuteCall = reinterpret_cast<CuteQPlatformNativeInterfaceCall8>(taken[8]);
+      void * cuteGiven = cuteCall(this, &resource, &cuteHandled);
+      if (cuteHandled) return reinterpret_cast<QPlatformNativeInterface::NativeResourceForScreenFunction>(cuteGiven);
+    }
+    return QPlatformNativeInterface::nativeResourceFunctionForScreen(resource);
+  }
+
+  //  NativeResourceForWindowFunction
+  //      QPlatformNativeInterface::nativeResourceFunctionForWindow(const
+  //      QByteArray &resource)
+  QPlatformNativeInterface::NativeResourceForWindowFunction nativeResourceFunctionForWindow(
+      const QByteArray &resource) override {
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQPlatformNativeInterfaceCall9 cuteCall = reinterpret_cast<CuteQPlatformNativeInterfaceCall9>(taken[9]);
+      void * cuteGiven = cuteCall(this, &resource, &cuteHandled);
+      if (cuteHandled) return reinterpret_cast<QPlatformNativeInterface::NativeResourceForWindowFunction>(cuteGiven);
+    }
+    return QPlatformNativeInterface::nativeResourceFunctionForWindow(resource);
+  }
+
+  //  NativeResourceForBackingStoreFunction
+  //      QPlatformNativeInterface::nativeResourceFunctionForBackingStore(c
+  //      onst QByteArray &resource)
+  QPlatformNativeInterface::NativeResourceForBackingStoreFunction nativeResourceFunctionForBackingStore(
+      const QByteArray &resource) override {
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQPlatformNativeInterfaceCall10 cuteCall = reinterpret_cast<CuteQPlatformNativeInterfaceCall10>(taken[10]);
+      void * cuteGiven = cuteCall(this, &resource, &cuteHandled);
+      if (cuteHandled) return reinterpret_cast<QPlatformNativeInterface::NativeResourceForBackingStoreFunction>(cuteGiven);
+    }
+    return QPlatformNativeInterface::nativeResourceFunctionForBackingStore(resource);
+  }
+
+  //  QFunctionPointer QPlatformNativeInterface::platformFunction(const
+  //      QByteArray &function) const
+  QFunctionPointer platformFunction(
+      const QByteArray &function) const override {
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQPlatformNativeInterfaceCall11 cuteCall = reinterpret_cast<CuteQPlatformNativeInterfaceCall11>(taken[11]);
+      void * cuteGiven = cuteCall(this, &function, &cuteHandled);
+      if (cuteHandled) return reinterpret_cast<QFunctionPointer>(cuteGiven);
+    }
+    return QPlatformNativeInterface::platformFunction(function);
+  }
+
   //  QVariantMap
   //      QPlatformNativeInterface::windowProperties(QPlatformWindow
   //      *window) const
   QVariantMap windowProperties(QPlatformWindow *window) const override {
-    if (taken[6]) {
+    if (taken[12]) {
       int cuteHandled = 0;
-      CuteQPlatformNativeInterfaceCall6 cuteCall = reinterpret_cast<CuteQPlatformNativeInterfaceCall6>(taken[6]);
+      CuteQPlatformNativeInterfaceCall12 cuteCall = reinterpret_cast<CuteQPlatformNativeInterfaceCall12>(taken[12]);
       const QMap<QString, QVariant> * cuteGiven = cuteCall(this, window, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -247,9 +360,9 @@ public:
   QVariant windowProperty(
       QPlatformWindow *window,
       const QString &name) const override {
-    if (taken[7]) {
+    if (taken[13]) {
       int cuteHandled = 0;
-      CuteQPlatformNativeInterfaceCall7 cuteCall = reinterpret_cast<CuteQPlatformNativeInterfaceCall7>(taken[7]);
+      CuteQPlatformNativeInterfaceCall13 cuteCall = reinterpret_cast<CuteQPlatformNativeInterfaceCall13>(taken[13]);
       const QVariant * cuteGiven = cuteCall(this, window, &name, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -262,9 +375,9 @@ public:
       QPlatformWindow *window,
       const QString &name,
       const QVariant &defaultValue) const override {
-    if (taken[8]) {
+    if (taken[14]) {
       int cuteHandled = 0;
-      CuteQPlatformNativeInterfaceCall8 cuteCall = reinterpret_cast<CuteQPlatformNativeInterfaceCall8>(taken[8]);
+      CuteQPlatformNativeInterfaceCall14 cuteCall = reinterpret_cast<CuteQPlatformNativeInterfaceCall14>(taken[14]);
       const QVariant * cuteGiven = cuteCall(this, window, &name, &defaultValue, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -277,9 +390,9 @@ public:
       QPlatformWindow *window,
       const QString &name,
       const QVariant &value) override {
-    if (taken[9]) {
+    if (taken[15]) {
       int cuteHandled = 0;
-      CuteQPlatformNativeInterfaceCall9 cuteCall = reinterpret_cast<CuteQPlatformNativeInterfaceCall9>(taken[9]);
+      CuteQPlatformNativeInterfaceCall15 cuteCall = reinterpret_cast<CuteQPlatformNativeInterfaceCall15>(taken[15]);
       cuteCall(this, window, &name, &value, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -289,9 +402,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[10]) {
+    if (taken[16]) {
       int cuteHandled = 0;
-      CuteQPlatformNativeInterfaceCall10 cuteCall = reinterpret_cast<CuteQPlatformNativeInterfaceCall10>(taken[10]);
+      CuteQPlatformNativeInterfaceCall16 cuteCall = reinterpret_cast<CuteQPlatformNativeInterfaceCall16>(taken[16]);
       bool cuteGiven = cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -302,9 +415,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[11]) {
+    if (taken[17]) {
       int cuteHandled = 0;
-      CuteQPlatformNativeInterfaceCall11 cuteCall = reinterpret_cast<CuteQPlatformNativeInterfaceCall11>(taken[11]);
+      CuteQPlatformNativeInterfaceCall17 cuteCall = reinterpret_cast<CuteQPlatformNativeInterfaceCall17>(taken[17]);
       bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -315,9 +428,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[12]) {
+    if (taken[18]) {
       int cuteHandled = 0;
-      CuteQPlatformNativeInterfaceCall12 cuteCall = reinterpret_cast<CuteQPlatformNativeInterfaceCall12>(taken[12]);
+      CuteQPlatformNativeInterfaceCall18 cuteCall = reinterpret_cast<CuteQPlatformNativeInterfaceCall18>(taken[18]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -328,9 +441,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[13]) {
+    if (taken[19]) {
       int cuteHandled = 0;
-      CuteQPlatformNativeInterfaceCall13 cuteCall = reinterpret_cast<CuteQPlatformNativeInterfaceCall13>(taken[13]);
+      CuteQPlatformNativeInterfaceCall19 cuteCall = reinterpret_cast<CuteQPlatformNativeInterfaceCall19>(taken[19]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -341,9 +454,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[14]) {
+    if (taken[20]) {
       int cuteHandled = 0;
-      CuteQPlatformNativeInterfaceCall14 cuteCall = reinterpret_cast<CuteQPlatformNativeInterfaceCall14>(taken[14]);
+      CuteQPlatformNativeInterfaceCall20 cuteCall = reinterpret_cast<CuteQPlatformNativeInterfaceCall20>(taken[20]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -354,9 +467,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[15]) {
+    if (taken[21]) {
       int cuteHandled = 0;
-      CuteQPlatformNativeInterfaceCall15 cuteCall = reinterpret_cast<CuteQPlatformNativeInterfaceCall15>(taken[15]);
+      CuteQPlatformNativeInterfaceCall21 cuteCall = reinterpret_cast<CuteQPlatformNativeInterfaceCall21>(taken[21]);
       cuteCall(this, &signal, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -367,9 +480,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[16]) {
+    if (taken[22]) {
       int cuteHandled = 0;
-      CuteQPlatformNativeInterfaceCall16 cuteCall = reinterpret_cast<CuteQPlatformNativeInterfaceCall16>(taken[16]);
+      CuteQPlatformNativeInterfaceCall22 cuteCall = reinterpret_cast<CuteQPlatformNativeInterfaceCall22>(taken[22]);
       cuteCall(this, &signal, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -793,4 +906,79 @@ QMap<QString, QVariant> *ritual_own_ZNK24QPlatformNativeInterface16windowPropert
   return new QMap<QString, QVariant>(
       self->QPlatformNativeInterface::windowProperties(
           window));
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  NativeResourceForIntegrationFunction
+//      QPlatformNativeInterface::nativeResourceFunctionForIntegration(const
+//      QByteArray &resource)
+extern "C" Q_DECL_EXPORT
+void *ritual_own_ZN24QPlatformNativeInterface36nativeResourceFunctionForIntegrationERK10QByteArray(
+    QPlatformNativeInterface *self,
+    const QByteArray *resource) {
+  return reinterpret_cast<void *>(
+      self->QPlatformNativeInterface::nativeResourceFunctionForIntegration(
+          *resource));
+}
+
+//  NativeResourceForContextFunction
+//      QPlatformNativeInterface::nativeResourceFunctionForContext(const
+//      QByteArray &resource)
+extern "C" Q_DECL_EXPORT
+void *ritual_own_ZN24QPlatformNativeInterface32nativeResourceFunctionForContextERK10QByteArray(
+    QPlatformNativeInterface *self,
+    const QByteArray *resource) {
+  return reinterpret_cast<void *>(
+      self->QPlatformNativeInterface::nativeResourceFunctionForContext(
+          *resource));
+}
+
+//  NativeResourceForScreenFunction
+//      QPlatformNativeInterface::nativeResourceFunctionForScreen(const
+//      QByteArray &resource)
+extern "C" Q_DECL_EXPORT
+void *ritual_own_ZN24QPlatformNativeInterface31nativeResourceFunctionForScreenERK10QByteArray(
+    QPlatformNativeInterface *self,
+    const QByteArray *resource) {
+  return reinterpret_cast<void *>(
+      self->QPlatformNativeInterface::nativeResourceFunctionForScreen(
+          *resource));
+}
+
+//  NativeResourceForWindowFunction
+//      QPlatformNativeInterface::nativeResourceFunctionForWindow(const
+//      QByteArray &resource)
+extern "C" Q_DECL_EXPORT
+void *ritual_own_ZN24QPlatformNativeInterface31nativeResourceFunctionForWindowERK10QByteArray(
+    QPlatformNativeInterface *self,
+    const QByteArray *resource) {
+  return reinterpret_cast<void *>(
+      self->QPlatformNativeInterface::nativeResourceFunctionForWindow(
+          *resource));
+}
+
+//  NativeResourceForBackingStoreFunction
+//      QPlatformNativeInterface::nativeResourceFunctionForBackingStore(const
+//      QByteArray &resource)
+extern "C" Q_DECL_EXPORT
+void *ritual_own_ZN24QPlatformNativeInterface37nativeResourceFunctionForBackingStoreERK10QByteArray(
+    QPlatformNativeInterface *self,
+    const QByteArray *resource) {
+  return reinterpret_cast<void *>(
+      self->QPlatformNativeInterface::nativeResourceFunctionForBackingStore(
+          *resource));
+}
+
+//  QFunctionPointer QPlatformNativeInterface::platformFunction(const
+//      QByteArray &function) const
+extern "C" Q_DECL_EXPORT
+void *ritual_own_ZNK24QPlatformNativeInterface16platformFunctionERK10QByteArray(
+    const QPlatformNativeInterface *self,
+    const QByteArray *function) {
+  return reinterpret_cast<void *>(
+      self->QPlatformNativeInterface::platformFunction(
+          *function));
 }

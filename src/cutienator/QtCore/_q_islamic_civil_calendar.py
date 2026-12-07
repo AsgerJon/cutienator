@@ -175,9 +175,11 @@ class QIslamicCivilCalendar(QHijriCalendar):
     #  bool QIslamicCivilCalendar::dateToJulianDay(int year, int month, int
     #      day, qint64 *jd) const
     jd = ctypes.c_longlong()
+    ritual = 'ritual_ZNK21QIslamicCivilCalendar15dateToJulianDayEiiiPx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK21QIslamicCivilCalendar15dateToJulianDayEiiiPx'
     given = self.uglySide.call(
-        'ritual_ZNK21QIslamicCivilCalendar15dateToJulianDayEiiiPx',
-        year, month, day, ctypes.addressof(jd),
+        ritual, year, month, day, ctypes.addressof(jd),
     )
     return given, jd.value
 

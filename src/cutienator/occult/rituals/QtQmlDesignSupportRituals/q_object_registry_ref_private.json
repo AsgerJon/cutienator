@@ -37,6 +37,7 @@
     "ritual_get_25QObjectRegistryRefPrivate8m_object": ["address", "address"],
     "ritual_set_25QObjectRegistryRefPrivate8m_object": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QObjectRegistryRefPrivate": ["address"]
   }
 }

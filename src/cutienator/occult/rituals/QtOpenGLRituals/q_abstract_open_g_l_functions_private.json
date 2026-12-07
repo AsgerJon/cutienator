@@ -33,6 +33,7 @@
     ],
     "ritual_cute_functions_private_functions_backend": [
       "address", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QAbstractOpenGLFunctionsPrivate": ["address"]
   }
 }

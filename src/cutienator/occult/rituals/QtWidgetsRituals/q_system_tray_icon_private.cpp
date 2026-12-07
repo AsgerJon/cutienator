@@ -35,6 +35,7 @@
 #include <QtGui/qbitmap.h>
 #include <QtGui/private/qhighdpiscaling_p.h>
 #include <QtGui/qpa/qplatformscreen.h>
+#include <cstring>
 #endif
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
@@ -235,6 +236,41 @@ inline void QSystemTrayIconPrivate::addPlatformMenu(QMenu *menu) const
 #endif  // !defined(QT_NO_SYSTEMTRAYICON)
 //  -----------------------------------------------------------------------
 
+//  A QSystemTrayIconPrivate that Python can take functions over in. Every QSystemTrayIconPrivate
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQSystemTrayIconPrivateCall0)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+class CuteQSystemTrayIconPrivate : public QSystemTrayIconPrivate {
+public:
+  using QSystemTrayIconPrivate::QSystemTrayIconPrivate;
+  void *taken[1] = {};
+
+  bool take(const char *key, void *call) {
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[0] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+    return false;
+  }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQSystemTrayIconPrivateCall0 cuteCall = reinterpret_cast<CuteQSystemTrayIconPrivateCall0>(taken[0]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+};
+
 //  QSystemTrayIcon *QSystemTrayIconPrivate::q_func()
 extern "C" Q_DECL_EXPORT
 QSystemTrayIcon *ritual_ZN22QSystemTrayIconPrivate6q_funcEv(
@@ -404,6 +440,24 @@ void ritual_set_22QSystemTrayIconPrivate4menu(
     QSystemTrayIconPrivate *self,
     QMenu *value) {
   self->menu = QPointer<QMenu>(value);
+}
+
+#endif  // !defined(QT_NO_SYSTEMTRAYICON)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if !defined(QT_NO_SYSTEMTRAYICON)
+
+//  a Python function taken by a CuteQSystemTrayIconPrivate, for the function
+//      named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QSystemTrayIconPrivate(
+    QSystemTrayIconPrivate *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQSystemTrayIconPrivate *>(self)->take(key, call);
 }
 
 #endif  // !defined(QT_NO_SYSTEMTRAYICON)

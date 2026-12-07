@@ -15,6 +15,7 @@
     "ritual_get_3QV44Moth5Instr18instr_LoadProperty4name": ["int", "address"],
     "ritual_set_3QV44Moth5Instr18instr_LoadProperty4name": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QV4_Moth_Instr_instr_LoadProperty": ["address"]
   }
 }

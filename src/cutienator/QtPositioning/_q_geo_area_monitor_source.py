@@ -18,7 +18,7 @@ from ..occult import Rituals
 from ..QtCore import QList, QObject, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QMetaObject, QVariant
   from . import QGeoAreaMonitorInfo, QGeoPositionInfo, QGeoPositionInfoSource
@@ -56,8 +56,7 @@ class QGeoAreaMonitorSource(QObject):
   'supportedAreaMonitorFeatures', 'startMonitoring', 'stopMonitoring',
   'requestUpdate', 'activeMonitors', 'setBackendProperty', 'backendProperty',
   'areaEntered', 'areaExited', 'monitorExpired', 'errorOccurred', 'd_func'.
-  None can be made from Python: one comes out of a function of another class
-  that gives one back.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -75,9 +74,7 @@ class QGeoAreaMonitorSource(QObject):
   What has no ritual
   ------------------
 
-  5 of the 31 functions Qt declares: 2 not a gap; 2 forbidden; 1 the class is
-  abstract, so C++ cannot make one, and the Cute++ class does not fill in
-  every function it leaves open.
+  4 of the 31 functions Qt declares: 2 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -93,9 +90,12 @@ class QGeoAreaMonitorSource(QObject):
   - Qt tells when it has removed the C++ QGeoAreaMonitorSource. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QGeoAreaMonitorSource that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - A class of a program built on QGeoAreaMonitorSource writes a function of
+    '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   #  The enums Qt writes inside QGeoAreaMonitorSource, each a class in here
@@ -288,17 +288,6 @@ class QGeoAreaMonitorSource(QObject):
   __take_ritual__ = 'ritual_take_QGeoAreaMonitorSource'
 
   #  The functions Qt calls itself that QGeoAreaMonitorSource is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'requestUpdate': (
-          'bool QGeoAreaMonitorSource::requestUpdate(const '
-          'QGeoAreaMonitorInfo &, const char *)',
-      ),
-  }
-
-  #  The functions Qt calls itself that QGeoAreaMonitorSource is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
@@ -342,6 +331,15 @@ class QGeoAreaMonitorSource(QObject):
            ('bool', 'number', ''),
            (
                ('address', 'value', 'QtPositioning:QGeoAreaMonitorInfo'),
+           )),
+      ),
+      'requestUpdate': (
+          ('_ZN21QGeoAreaMonitorSource13requestUpdateERK19QGeoAreaMonitorIn'
+           'foPKc',
+           ('bool', 'number', ''),
+           (
+               ('address', 'value', 'QtPositioning:QGeoAreaMonitorInfo'),
+               ('address', 'chars', ''),
            )),
       ),
       'activeMonitors': (
@@ -644,18 +642,29 @@ class QGeoAreaMonitorSource(QObject):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload(QObject)
+  @overload(NoneType)
+  def __init__(self, parent: Optional[QObject]) -> None:
     """
-    Qt's 'QGeoAreaMonitorSource::QGeoAreaMonitorSource(QObject *parent)': the
-    class is abstract, so C++ cannot make one, and the Cute++ class does not
-    fill in every function it leaves open.
+    Notes what was given, for Qt's
+    'QGeoAreaMonitorSource::QGeoAreaMonitorSource(QObject *parent)', which is
+    called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qgeoareamonitorsource.html#QGeoAreaMonitorSource
+
+    Parameters
+    ----------
+
+    parent : Optional[QObject]
+      Passed on as the address of its C++ object. None is passed on as no
+      object.
     """
-    raise NotImplementedError(
-        "'QGeoAreaMonitorSource.__init__' has no cute function yet. Qt's "
-        "'QGeoAreaMonitorSource::QGeoAreaMonitorSource(QObject *parent)': "
-        "the class is abstract, so C++ cannot make one, and the Cute++ "
-        "class does not fill in every function it leaves open.")
+    #  QGeoAreaMonitorSource::QGeoAreaMonitorSource(QObject *parent)
+    self._noteCreation(QGeoAreaMonitorSource, lambda: Rituals.callFrom(
+        'QtPositioning', 'ritual_ZN21QGeoAreaMonitorSourceC1EP7QObject',
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -717,16 +726,19 @@ class QGeoAreaMonitorSource(QObject):
       Python's own.
     """
 
-  @overload(QGeoAreaMonitorInfo, str)
-  @overload(QGeoAreaMonitorInfo, NoneType)
+  @overload(object, str)
+  @overload(object, NoneType)
+  @abstract
   def requestUpdate(
       self,
       monitor: QGeoAreaMonitorInfo,
       signal: Optional[str],
   ) -> bool:
     """
-    Calls Qt's 'bool QGeoAreaMonitorSource::requestUpdate(const
-    QGeoAreaMonitorInfo &monitor, const char *signal)'.
+    Qt's 'bool QGeoAreaMonitorSource::requestUpdate(const QGeoAreaMonitorInfo
+    &monitor, const char *signal)', an abstract method: a class built on
+    QGeoAreaMonitorSource writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgeoareamonitorsource.html#requestUpdate
@@ -739,15 +751,9 @@ class QGeoAreaMonitorSource(QObject):
       Python's own.
 
     signal : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
+      The text Qt hands as C has it, up to its zero byte, read as UTF-8. None
+      where Qt hands no text.
     """
-    #  bool QGeoAreaMonitorSource::requestUpdate(const QGeoAreaMonitorInfo
-    #      &monitor, const char *signal)
-    return self.uglySide.call(
-        'ritual_ZN21QGeoAreaMonitorSource13requestUpdateERK19QGeoAreaMonito'
-        'rInfoPKc',
-        self._valueOf(monitor), self._bytesOf(signal),
-    )
 
   @overload(QGeoAreaMonitorInfo, QGeoPositionInfo)
   def areaEntered(

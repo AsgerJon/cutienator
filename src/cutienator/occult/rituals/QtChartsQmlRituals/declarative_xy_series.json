@@ -35,6 +35,7 @@
     "ritual_ZN19DeclarativeXySeries2atEi": ["address", "address", "int"],
     "ritual_take_DeclarativeXySeries": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_meta_type_DeclarativeXySeries": ["address"]
   }
 }

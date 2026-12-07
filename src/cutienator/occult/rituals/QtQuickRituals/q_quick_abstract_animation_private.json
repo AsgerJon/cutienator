@@ -96,6 +96,7 @@
     ],
     "ritual_set_30QQuickAbstractAnimationPrivate17animationInstance": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickAbstractAnimationPrivate": ["address"]
   }
 }

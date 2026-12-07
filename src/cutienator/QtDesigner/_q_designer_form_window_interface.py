@@ -15,11 +15,11 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteMixin, CuteFlags, CuteNum, WAIT
 from ..occult import Rituals
-from ..QtCore import QObject, QStringList
+from ..QtCore import Qt, QObject, QStringList
 from ..QtWidgets import QWidget
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
   from ..QtCore import QDir, QIODevice, QMetaObject, QPoint, QString
   from ..QtGui import QUndoStack
@@ -72,8 +72,7 @@ class QDesignerFormWindowInterface(QWidget):
   'fileNameChanged', 'featureChanged', 'selectionChanged', 'geometryChanged',
   'resourceFilesChanged', 'widgetManaged', 'widgetUnmanaged',
   'aboutToUnmanageWidget', 'activated', 'changed', 'widgetRemoved',
-  'objectRemoved'. None can be made from Python: one comes out of a function
-  of another class that gives one back.
+  'objectRemoved'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,9 +87,7 @@ class QDesignerFormWindowInterface(QWidget):
   What has no ritual
   ------------------
 
-  3 of the 83 functions Qt declares: 2 not a gap; 1 the class is abstract, so
-  C++ cannot make one, and the Cute++ class does not fill in every function
-  it leaves open.
+  2 of the 83 functions Qt declares: 2 not a gap.
 
   What to expect
   --------------
@@ -106,9 +103,13 @@ class QDesignerFormWindowInterface(QWidget):
   - Qt tells when it has removed the C++ QDesignerFormWindowInterface. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Each name of Qt's QDesignerFormWindowInterface that has no cute function
-    yet, '__init__', holds a function that raises 'NotImplementedError', and
-    its docstring says why.
+  - A class of a program built on QDesignerFormWindowInterface writes a
+    function of '__virtual_functions__' in the shape of the cute function of
+    its name. Where Qt hands text as C has it, it is handed a 'str'; where Qt
+    hands memory, an address as a whole number, bytes as 'bytes', or memory
+    to fill as a memoryview for the call alone; a number Qt takes back
+    through its address it gives back after its result. See
+    'CuteMixin._turnHanded'.
   """
 
   #  The enums Qt writes inside QDesignerFormWindowInterface, each a class in
@@ -287,9 +288,6 @@ class QDesignerFormWindowInterface(QWidget):
   #  refused, since Qt would never call what it wrote; see
   #  'CuteMixin._refuseLeftOut'.
   __virtual_left_out__ = {
-      'layoutDefault': (
-          'void QDesignerFormWindowInterface::layoutDefault(int *, int *)',
-      ),
       'simplifySelection': (
           'void '
           'QDesignerFormWindowInterface::simplifySelection(QList<QWidget '
@@ -373,6 +371,14 @@ class QDesignerFormWindowInterface(QWidget):
            ('nothing', 'nothing', ''),
            (
                ('address', 'text', ''),
+           )),
+      ),
+      'layoutDefault': (
+          ('_ZN28QDesignerFormWindowInterface13layoutDefaultEPiS0_',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'number given back', 'int'),
+               ('address', 'number given back', 'int'),
            )),
       ),
       'setLayoutDefault': (
@@ -1550,21 +1556,44 @@ class QDesignerFormWindowInterface(QWidget):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  @overload(QWidget)
+  @overload(NoneType)
+  @overload(QWidget, Qt.WindowFlags)
+  @overload(NoneType, Qt.WindowFlags)
+  def __init__(
+      self,
+      parent: Optional[QWidget] = None,
+      flags: Qt.WindowFlags = Qt.WindowFlags(),
+  ) -> None:
     """
-    Qt's 'QDesignerFormWindowInterface::QDesignerFormWindowInterface(QWidget
-    *parent, Qt::WindowFlags flags)': the class is abstract, so C++ cannot
-    make one, and the Cute++ class does not fill in every function it leaves
-    open.
+    Notes what was given, for Qt's
+    'QDesignerFormWindowInterface::QDesignerFormWindowInterface(QWidget
+    *parent, Qt::WindowFlags flags)', which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qdesignerformwindowinterface.html
+
+    Parameters
+    ----------
+
+    parent : Optional[QWidget]
+      Passed on as the address of its C++ object. None is passed on as no
+      object. May be left out, as in Qt: it is then None.
+
+    flags : Qt.WindowFlags
+      Passed on as its number. May be left out, as in Qt: it is then
+      Qt.WindowFlags().
     """
-    raise NotImplementedError(
-        "'QDesignerFormWindowInterface.__init__' has no cute function yet. "
-        "Qt's "
-        "'QDesignerFormWindowInterface::QDesignerFormWindowInterface(QWidget"
-        " *parent, Qt::WindowFlags flags)': the class is abstract, so C++ "
-        "cannot make one, and the Cute++ class does not fill in every "
-        "function it leaves open.")
+    #  QDesignerFormWindowInterface::QDesignerFormWindowInterface(QWidget
+    #      *parent, Qt::WindowFlags flags)
+    self._noteCreation(
+        QDesignerFormWindowInterface, lambda: Rituals.callFrom(
+            'QtDesigner',
+            'ritual_ZN28QDesignerFormWindowInterfaceC1EP7QWidget6QFlagsIN2Q'
+            't10WindowTypeEE',
+            self._addressOf(parent), flags.value,
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1586,10 +1615,14 @@ class QDesignerFormWindowInterface(QWidget):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @abstract
   def layoutDefault(self) -> Tuple[int, int]:
     """
-    Calls Qt's 'void QDesignerFormWindowInterface::layoutDefault(int *margin,
-    int *spacing)'.
+    Qt's 'void QDesignerFormWindowInterface::layoutDefault(int *margin, int
+    *spacing)', an abstract method: a class built on
+    QDesignerFormWindowInterface writes it, and Qt calls what it wrote.
+    worktoy's '@abstract' makes no object of a class that leaves it
+    unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qdesignerformwindowinterface.html#layoutDefault
@@ -1598,17 +1631,9 @@ class QDesignerFormWindowInterface(QWidget):
     -------
 
     Tuple[int, int]
-      What Qt left in 'margin' and 'spacing', in that order.
+      The numbers Qt takes back for 'margin' and 'spacing', written nowhere
+      where Qt hands no place for one.
     """
-    #  void QDesignerFormWindowInterface::layoutDefault(int *margin, int
-    #      *spacing)
-    margin = ctypes.c_int()
-    spacing = ctypes.c_int()
-    self.uglySide.call(
-        'ritual_ZN28QDesignerFormWindowInterface13layoutDefaultEPiS0_',
-        ctypes.addressof(margin), ctypes.addressof(spacing),
-    )
-    return margin.value, spacing.value
 
   @overload(QString, QString)
   @overload(QString, NoneType)

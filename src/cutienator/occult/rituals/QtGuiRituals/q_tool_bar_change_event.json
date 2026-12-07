@@ -19,6 +19,7 @@
     "ritual_get_19QToolBarChangeEvent8m_toggle": ["bool", "address"],
     "ritual_set_19QToolBarChangeEvent8m_toggle": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QToolBarChangeEvent": ["address"]
   }
 }

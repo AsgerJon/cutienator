@@ -61,6 +61,7 @@
     ],
     "ritual_cute_layout_insert_widget": [
       "nothing", "address", "address", "int", "int"
-    ]
+    ],
+    "ritual_meta_type_QDesignerLayoutDecorationExtension": ["address"]
   }
 }

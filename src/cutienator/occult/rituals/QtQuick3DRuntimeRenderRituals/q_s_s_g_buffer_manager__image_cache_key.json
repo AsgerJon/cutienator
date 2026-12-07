@@ -29,6 +29,7 @@
     "ritual_get_17QSSGBufferManager13ImageCacheKey3key": ["text", "address"],
     "ritual_set_17QSSGBufferManager13ImageCacheKey3key": [
       "nothing", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_QSSGBufferManager_ImageCacheKey": ["address"]
   }
 }

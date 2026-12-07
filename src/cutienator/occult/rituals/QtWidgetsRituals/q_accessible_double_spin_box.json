@@ -16,6 +16,8 @@
     ],
     "ritual_own_ZNK24QAccessibleDoubleSpinBox4textEN11QAccessible4TextE": [
       "text", "address", "int"
-    ]
+    ],
+    "ritual_ZN24QAccessibleDoubleSpinBoxC1EP7QWidget": ["address", "address"],
+    "ritual_meta_type_QAccessibleDoubleSpinBox": ["address"]
   }
 }

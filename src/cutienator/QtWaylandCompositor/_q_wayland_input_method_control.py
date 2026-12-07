@@ -19,9 +19,9 @@ from ..QtCore import Qt, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
+  from ..QtGui import QInputMethodEvent
 
   from ..QtCore import QMetaObject, QVariant
-  from ..QtGui import QInputMethodEvent
   from . import QWaylandInputMethodControlPrivate, QWaylandSurface
 
 

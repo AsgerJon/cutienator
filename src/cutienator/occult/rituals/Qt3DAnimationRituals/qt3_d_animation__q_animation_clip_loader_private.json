@@ -29,6 +29,7 @@
     ],
     "ritual_set_13Qt3DAnimation27QAnimationClipLoaderPrivate8m_status": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_Qt3DAnimation_QAnimationClipLoaderPrivate": ["address"]
   }
 }

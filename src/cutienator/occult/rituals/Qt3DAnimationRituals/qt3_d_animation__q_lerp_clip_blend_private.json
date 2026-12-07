@@ -32,6 +32,7 @@
     ],
     "ritual_set_13Qt3DAnimation21QLerpClipBlendPrivate13m_blendFactor": [
       "nothing", "address", "float"
-    ]
+    ],
+    "ritual_meta_type_Qt3DAnimation_QLerpClipBlendPrivate": ["address"]
   }
 }

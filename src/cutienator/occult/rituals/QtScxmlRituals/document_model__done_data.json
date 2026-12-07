@@ -28,6 +28,7 @@
     "ritual_get_13DocumentModel8DoneData6params": ["address", "address"],
     "ritual_set_13DocumentModel8DoneData6params": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_DocumentModel_DoneData": ["address"]
   }
 }

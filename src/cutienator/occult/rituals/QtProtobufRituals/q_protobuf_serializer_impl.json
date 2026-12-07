@@ -28,6 +28,7 @@
     ],
     "ritual_ZN23QProtobufSerializerImplC1EP26QProtobufSerializerPrivate": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QProtobufSerializerImpl": ["address"]
   }
 }

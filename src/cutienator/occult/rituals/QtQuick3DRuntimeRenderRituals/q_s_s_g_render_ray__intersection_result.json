@@ -70,6 +70,11 @@
     ],
     "ritual_list_drop_QSSGRenderRay__IntersectionResult": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QSSGRenderRay_IntersectionResult": ["address"],
+    "ritual_list_meta_type_QSSGRenderRay__IntersectionResult": ["address"],
+    "ritual_list_meta_sequence_QSSGRenderRay__IntersectionResult": [
+      "address"
     ]
   }
 }

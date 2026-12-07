@@ -84,6 +84,9 @@
     ],
     "ritual_set_22QtMetaContainerPrivate22QMetaSequenceInterface22eraseRangeAtIteratorFn": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QtMetaContainerPrivate_QMetaSequenceInterface": [
+      "address"
     ]
   }
 }

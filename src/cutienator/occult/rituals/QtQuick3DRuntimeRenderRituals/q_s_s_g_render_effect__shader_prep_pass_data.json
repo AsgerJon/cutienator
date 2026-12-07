@@ -23,6 +23,7 @@
     ],
     "ritual_set_16QSSGRenderEffect18ShaderPrepPassData18bindShaderCmdIndex": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QSSGRenderEffect_ShaderPrepPassData": ["address"]
   }
 }

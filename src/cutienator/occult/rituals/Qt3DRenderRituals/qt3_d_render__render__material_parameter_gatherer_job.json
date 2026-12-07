@@ -41,6 +41,9 @@
     ],
     "ritual_ZN10Qt3DRender6Render28MaterialParameterGathererJob10setHandlesERKSt6vectorIN8Qt3DCore7QHandleINS0_8MaterialEEESaIS6_EE": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_Qt3DRender_Render_MaterialParameterGathererJob": [
+      "address"
     ]
   }
 }

@@ -15,6 +15,7 @@
     "ritual_get_11hci_dev_req7dev_opt": ["unsigned int", "address"],
     "ritual_set_11hci_dev_req7dev_opt": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_hci_dev_req": ["address"]
   }
 }

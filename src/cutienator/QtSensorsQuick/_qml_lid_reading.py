@@ -26,11 +26,10 @@ from ..occult import Rituals
 from . import QmlSensorReading
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QBindable, QMetaObject
   from ..QtSensors import QLidSensor, QSensorReading
-  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -154,7 +153,8 @@ class QmlLidReading(QmlSensorReading):
     #  QString QmlLidReading::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtSensorsQuick', 'ritual_ZN13QmlLidReading2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def _qt_property_m_backClosed_offset() -> int:
@@ -167,7 +167,8 @@ class QmlLidReading(QmlSensorReading):
     #  size_t QmlLidReading::_qt_property_m_backClosed_offset()
     return Rituals.callFrom(
         'QtSensorsQuick',
-        'ritual_ZN13QmlLidReading32_qt_property_m_backClosed_offsetEv')
+        'ritual_ZN13QmlLidReading32_qt_property_m_backClosed_offsetEv',
+    )
 
   @staticmethod
   def _qt_property_m_frontClosed_offset() -> int:
@@ -180,7 +181,8 @@ class QmlLidReading(QmlSensorReading):
     #  size_t QmlLidReading::_qt_property_m_frontClosed_offset()
     return Rituals.callFrom(
         'QtSensorsQuick',
-        'ritual_ZN13QmlLidReading33_qt_property_m_frontClosed_offsetEv')
+        'ritual_ZN13QmlLidReading33_qt_property_m_frontClosed_offsetEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -332,7 +334,8 @@ class QmlLidReading(QmlSensorReading):
     #  QmlLidReading::QmlLidReading(QLidSensor *sensor)
     self._noteCreation(QmlLidReading, lambda: Rituals.callFrom(
         'QtSensorsQuick', 'ritual_ZN13QmlLidReadingC1EP10QLidSensor',
-        self._addressOf(sensor)))
+        self._addressOf(sensor),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

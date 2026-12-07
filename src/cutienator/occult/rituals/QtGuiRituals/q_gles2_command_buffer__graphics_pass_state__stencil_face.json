@@ -37,6 +37,9 @@
     ],
     "ritual_set_19QGles2CommandBuffer17GraphicsPassState11StencilFace7zpassOp": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_meta_type_QGles2CommandBuffer_GraphicsPassState_StencilFace": [
+      "address"
     ]
   }
 }

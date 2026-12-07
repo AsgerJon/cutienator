@@ -115,6 +115,7 @@
       "nothing", "address", "address"
     ],
     "ritual_get_20QAccessibleTableCell6m_role": ["int", "address"],
-    "ritual_set_20QAccessibleTableCell6m_role": ["nothing", "address", "int"]
+    "ritual_set_20QAccessibleTableCell6m_role": ["nothing", "address", "int"],
+    "ritual_meta_type_QAccessibleTableCell": ["address"]
   }
 }

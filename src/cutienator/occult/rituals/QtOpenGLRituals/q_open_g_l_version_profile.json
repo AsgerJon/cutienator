@@ -38,6 +38,7 @@
     ],
     "ritual_cute_version_profile_version": [
       "nothing", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpenGLVersionProfile": ["address"]
   }
 }

@@ -29,3 +29,15 @@ QJsonPrivate::Variant *ritual_ZN12QJsonPrivate7VariantC1ERKS0_(
     const QJsonPrivate::Variant *other) {
   return new QJsonPrivate::Variant(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QJsonPrivate::Variant, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QJsonPrivate_Variant() {
+  return new QMetaType(QMetaType::fromType<QJsonPrivate::Variant>());
+}

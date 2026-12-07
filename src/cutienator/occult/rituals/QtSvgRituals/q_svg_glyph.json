@@ -21,6 +21,9 @@
     "ritual_list_add_QSvgGlyph": ["nothing", "address", "address"],
     "ritual_list_size_QSvgGlyph": ["long long", "address"],
     "ritual_list_at_QSvgGlyph": ["address", "address", "long long"],
-    "ritual_list_drop_QSvgGlyph": ["nothing", "address"]
+    "ritual_list_drop_QSvgGlyph": ["nothing", "address"],
+    "ritual_meta_type_QSvgGlyph": ["address"],
+    "ritual_list_meta_type_QSvgGlyph": ["address"],
+    "ritual_list_meta_sequence_QSvgGlyph": ["address"]
   }
 }

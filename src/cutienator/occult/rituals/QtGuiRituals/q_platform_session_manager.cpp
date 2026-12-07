@@ -782,3 +782,19 @@ void ritual_own_ZN23QPlatformSessionManager18setManagerPropertyERK7QStringRK5QLi
 }
 
 #endif  // !defined(QT_NO_SESSIONMANAGER)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if !defined(QT_NO_SESSIONMANAGER)
+
+//  the QMetaType of QPlatformSessionManager, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QPlatformSessionManager() {
+  return new QMetaType(QMetaType::fromType<QPlatformSessionManager>());
+}
+
+#endif  // !defined(QT_NO_SESSIONMANAGER)

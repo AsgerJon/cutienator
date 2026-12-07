@@ -139,7 +139,8 @@ class QHelpSearchEngine(QObject):
     #  QString QHelpSearchEngine::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtHelp', 'ritual_ZN17QHelpSearchEngine2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -351,7 +352,8 @@ class QHelpSearchEngine(QObject):
     self._noteCreation(QHelpSearchEngine, lambda: Rituals.callFrom(
         'QtHelp',
         'ritual_ZN17QHelpSearchEngineC1EP15QHelpEngineCoreP7QObject',
-        self._addressOf(helpEngine), self._addressOf(parent, 'QObject')))
+        self._addressOf(helpEngine), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

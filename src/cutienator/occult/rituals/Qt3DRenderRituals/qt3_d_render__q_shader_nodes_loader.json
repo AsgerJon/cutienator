@@ -42,6 +42,7 @@
     ],
     "ritual_set_10Qt3DRender18QShaderNodesLoader8m_device": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_QShaderNodesLoader": ["address"]
   }
 }

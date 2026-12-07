@@ -60,6 +60,7 @@
     "ritual_get_20QSSGRenderableObject11isInstanced": ["bool", "address"],
     "ritual_set_20QSSGRenderableObject11isInstanced": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QSSGRenderableObject": ["address"]
   }
 }

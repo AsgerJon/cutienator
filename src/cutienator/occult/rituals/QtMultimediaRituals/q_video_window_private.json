@@ -71,6 +71,7 @@
     "ritual_ZN19QVideoWindowPrivate7initRhiEv": ["nothing", "address"],
     "ritual_ZN19QVideoWindowPrivate21setupGraphicsPipelineEP20QRhiGraphicsPipelineP26QRhiShaderResourceBindingsRK17QVideoFrameFormat": [
       "nothing", "address", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QVideoWindowPrivate": ["address"]
   }
 }

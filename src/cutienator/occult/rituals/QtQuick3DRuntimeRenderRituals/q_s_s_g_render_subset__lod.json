@@ -28,6 +28,9 @@
     "ritual_list_at_QSSGRenderSubset__Lod": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QSSGRenderSubset__Lod": ["nothing", "address"]
+    "ritual_list_drop_QSSGRenderSubset__Lod": ["nothing", "address"],
+    "ritual_meta_type_QSSGRenderSubset_Lod": ["address"],
+    "ritual_list_meta_type_QSSGRenderSubset__Lod": ["address"],
+    "ritual_list_meta_sequence_QSSGRenderSubset__Lod": ["address"]
   }
 }

@@ -104,6 +104,7 @@
     "ritual_get_21QTriangulatingStroker11m_cap_style": ["int", "address"],
     "ritual_set_21QTriangulatingStroker11m_cap_style": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QTriangulatingStroker": ["address"]
   }
 }

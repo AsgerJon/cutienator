@@ -12,7 +12,6 @@ QCalendarBackend binding of the Qt C++
 #  out all the same, and a class we are handed is a class we have.
 from __future__ import annotations
 
-import ctypes
 from typing import TYPE_CHECKING
 
 from worktoy.dispatch import abstract, overload
@@ -24,7 +23,7 @@ from ..occult import Rituals
 from . import QCalendar, QLocale, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
   from . import QCalendarLocale, QDate, QDateTime, QTime
 else:
@@ -54,10 +53,9 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
   'standaloneWeekDayName', 'dateTimeToString', 'isGregorian',
   'registerCustomBackend', 'availableCalendars', 'localeMonthIndexData',
   'localeMonthData', 'setIndex', 'fromName', 'fromId', 'fromEnum',
-  'gregorian'. None can be made from Python: one comes out of a function of
-  another class that gives one back. The data members of Qt's
-  QCalendarBackend that Python can read are attributes, 1 in all: 'm_id'; see
-  the section 'NAMESPACE'.
+  'gregorian'. It can be made from Python, in 1 way; see '__init__'. The data
+  members of Qt's QCalendarBackend that Python can read are attributes, 1 in
+  all: 'm_id'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,9 +66,7 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  5 of the 42 functions Qt declares: 4 forbidden; 1 the class is abstract, so
-  C++ cannot make one, and the Cute++ class does not fill in every function
-  it leaves open.
+  4 of the 42 functions Qt declares: 4 forbidden.
 
   What to expect
   --------------
@@ -83,9 +79,12 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QCalendarBackend.
-  - Each name of Qt's QCalendarBackend that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - A class of a program built on QCalendarBackend writes a function of
+    '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -241,16 +240,9 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
   #  A class of a program that writes one of them anew is refused, since Qt
   #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
   __virtual_left_out__ = {
-      'dateToJulianDay': (
-          'bool QCalendarBackend::dateToJulianDay(int, int, int, qint64 *) '
-          'const',
-      ),
       'dateTimeToString': (
           'QString QCalendarBackend::dateTimeToString(QStringView, const '
           'QDateTime &, QDate, QTime, const QLocale &) const',
-      ),
-      'localeMonthData': (
-          'const char16_t *QCalendarBackend::localeMonthData() const',
       ),
   }
 
@@ -342,6 +334,16 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
            ('int', 'number', ''),
            ()),
       ),
+      'dateToJulianDay': (
+          ('_ZNK16QCalendarBackend15dateToJulianDayEiiiPx',
+           ('bool', 'number', ''),
+           (
+               ('int', 'number', ''),
+               ('int', 'number', ''),
+               ('int', 'number', ''),
+               ('address', 'number given back', 'long long'),
+           )),
+      ),
       'julianDayToDate': (
           ('_ZNK16QCalendarBackend15julianDayToDateEx',
            ('address', 'value', 'QtCore:QCalendar.YearMonthDay'),
@@ -409,6 +411,11 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
       'localeMonthIndexData': (
           ('_ZNK16QCalendarBackend20localeMonthIndexDataEv',
            ('address', 'address', 'QtCore:QCalendarLocale'),
+           ()),
+      ),
+      'localeMonthData': (
+          ('_ZNK16QCalendarBackend15localeMonthDataEv',
+           ('address', 'memory', ''),
            ()),
       ),
   }
@@ -715,6 +722,7 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
     return self.uglySide.call(ritual)
 
   @overload(int, int, int)
+  @abstract
   def dateToJulianDay(
       self,
       year: int,
@@ -722,8 +730,10 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
       day: int,
   ) -> Tuple[bool, int]:
     """
-    Calls Qt's 'bool QCalendarBackend::dateToJulianDay(int year, int month,
-    int day, qint64 *jd) const'.
+    Qt's 'bool QCalendarBackend::dateToJulianDay(int year, int month, int
+    day, qint64 *jd) const', an abstract method: a class built on
+    QCalendarBackend writes it, and Qt calls what it wrote. worktoy's
+    '@abstract' makes no object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qcalendarbackend.html#dateToJulianDay
@@ -744,16 +754,9 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
     -------
 
     Tuple[bool, int]
-      What Qt gave back. Then what Qt left in 'jd'.
+      The result Qt takes, then the number Qt takes back for 'jd', written
+      nowhere where Qt hands no place for it.
     """
-    #  bool QCalendarBackend::dateToJulianDay(int year, int month, int day,
-    #      qint64 *jd) const
-    jd = ctypes.c_longlong()
-    given = self.uglySide.call(
-        'ritual_ZNK16QCalendarBackend15dateToJulianDayEiiiPx',
-        year, month, day, ctypes.addressof(jd),
-    )
-    return given, jd.value
 
   @overload(int)
   @abstract
@@ -1120,8 +1123,7 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
     -------
 
     Optional[int]
-      The address Qt gave back, a 'const char16_t *', as a number; None when
-      Qt gave back no address.
+      The address to give Qt, a whole number, or None for no address.
     """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1169,18 +1171,19 @@ class QCalendarBackend(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QCalendarBackend::QCalendarBackend()': the class is abstract, so
-    C++ cannot make one, and the Cute++ class does not fill in every function
-    it leaves open.
+    Notes what was given, for Qt's 'QCalendarBackend::QCalendarBackend()',
+    which is called at the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qcalendarbackend.html#QCalendarBackend
     """
-    raise NotImplementedError(
-        "'QCalendarBackend.__init__' has no cute function yet. Qt's "
-        "'QCalendarBackend::QCalendarBackend()': the class is abstract, so "
-        "C++ cannot make one, and the Cute++ class does not fill in every "
-        "function it leaves open.")
+    #  QCalendarBackend::QCalendarBackend()
+    self._noteCreation(QCalendarBackend, lambda: Rituals.callFrom(
+        'QtCore', 'ritual_ZN16QCalendarBackendC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

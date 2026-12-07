@@ -23,6 +23,7 @@
     "ritual_own_ZN10Qt3DRender6Render15RenderStateImpl16updatePropertiesEPKNS_12QRenderStateE": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN10Qt3DRender6Render15RenderStateImplC1Ev": ["address"]
+    "ritual_ZN10Qt3DRender6Render15RenderStateImplC1Ev": ["address"],
+    "ritual_meta_type_Qt3DRender_Render_RenderStateImpl": ["address"]
   }
 }

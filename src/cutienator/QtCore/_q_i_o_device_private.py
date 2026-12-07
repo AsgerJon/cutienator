@@ -84,6 +84,12 @@ class QIODevicePrivate(QObjectPrivate):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QIODevicePrivate.
+  - A class of a program built on QIODevicePrivate writes a function of
+    '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   #  The enums Qt writes inside QIODevicePrivate, each a class in here as in
@@ -910,6 +916,12 @@ class QIODevicePrivate(QObjectPrivate):
            )),
       ),
       'peek': (
+          ('_ZN16QIODevicePrivate4peekEPcx',
+           ('long long', 'number', ''),
+           (
+               ('address', 'buffer', '1'),
+               ('long long', 'number', ''),
+           )),
           ('_ZN16QIODevicePrivate4peekEx',
            ('address', 'value', 'QtCore:QByteArray'),
            (

@@ -340,3 +340,43 @@ void ritual_list_drop_QRhiTextureRenderTarget_ptr(
     QList<QRhiTextureRenderTarget *> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QRhiTextureRenderTarget, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QRhiTextureRenderTarget() {
+  return new QMetaType(QMetaType::fromType<QRhiTextureRenderTarget>());
+}
+
+//  the QMetaType of QList<QRhiTextureRenderTarget *>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QRhiTextureRenderTarget_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QRhiTextureRenderTarget *>>());
+}
+
+//  the QMetaSequence of QList<QRhiTextureRenderTarget *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QRhiTextureRenderTarget_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QRhiTextureRenderTarget *>>());
+}
+
+//  the QMetaType of QSet<QRhiTextureRenderTarget *>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_qset_meta_type_QRhiTextureRenderTarget_ptr() {
+  return new QMetaType(QMetaType::fromType<QSet<QRhiTextureRenderTarget *>>());
+}
+
+//  the QMetaSequence of QSet<QRhiTextureRenderTarget *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_qset_meta_sequence_QRhiTextureRenderTarget_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QSet<QRhiTextureRenderTarget *>>());
+}

@@ -30,6 +30,7 @@
     "ritual_get_18QBinaryJsonPrivate12Latin1String1d": ["address", "address"],
     "ritual_set_18QBinaryJsonPrivate12Latin1String1d": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QBinaryJsonPrivate_Latin1String": ["address"]
   }
 }

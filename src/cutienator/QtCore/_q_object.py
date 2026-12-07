@@ -22,11 +22,10 @@ from ..occult import Rituals
 from . import Qt, QHash, QList, QMap, QMetaObject, QSet, QtPrivate
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from . import QBindingStorage, QByteArray, QChildEvent, QEvent, QMetaMethod
-  from . import QObjectPrivate, QThread, QTimerEvent, QVariant
-  from . import QBindable
+  from . import QBindable, QObjectPrivate, QThread, QTimerEvent, QVariant
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -157,8 +156,9 @@ class QObject(CuteMixin, metaclass=MetaCute):
     """
     #  QString QObject::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
-        'QtCore', 'ritual_ZN7QObject2trEPKcS1_i', CuteMixin._bytesOf(s),
-        CuteMixin._bytesOf(c), n)
+        'QtCore', 'ritual_ZN7QObject2trEPKcS1_i',
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(THIS, str, THIS, str)
@@ -243,7 +243,8 @@ class QObject(CuteMixin, metaclass=MetaCute):
         'ritual_ZN7QObject7connectEPKS_PKcS1_S3_N2Qt14ConnectionTypeE',
         CuteMixin._addressOf(sender, 'QObject'), CuteMixin._bytesOf(signal),
         CuteMixin._addressOf(receiver, 'QObject'),
-        CuteMixin._bytesOf(member), type.value)
+        CuteMixin._bytesOf(member), type.value,
+    )
     return QMetaObject.Connection._cuteOwning(address)
 
   @staticmethod
@@ -305,10 +306,11 @@ class QObject(CuteMixin, metaclass=MetaCute):
     address = Rituals.callFrom(
         'QtCore',
         'ritual_ZN7QObject7connectEPKS_RK11QMetaMethodS1_S4_N2Qt14Connectio'
-        'nTypeE', CuteMixin._addressOf(sender, 'QObject'),
-        CuteMixin._valueOf(signal),
+        'nTypeE',
+        CuteMixin._addressOf(sender, 'QObject'), CuteMixin._valueOf(signal),
         CuteMixin._addressOf(receiver, 'QObject'),
-        CuteMixin._valueOf(method), type.value)
+        CuteMixin._valueOf(method), type.value,
+    )
     return QMetaObject.Connection._cuteOwning(address)
 
   @overload(THIS, str, str)
@@ -375,6 +377,64 @@ class QObject(CuteMixin, metaclass=MetaCute):
     )
     return QMetaObject.Connection._cuteOwning(address)
 
+  @overload(THIS, str, THIS, str)
+  @overload(THIS, str, THIS, NoneType)
+  @overload(THIS, str, NoneType, str)
+  @overload(THIS, str, NoneType, NoneType)
+  @overload(THIS, NoneType, THIS, str)
+  @overload(THIS, NoneType, THIS, NoneType)
+  @overload(THIS, NoneType, NoneType, str)
+  @overload(THIS, NoneType, NoneType, NoneType)
+  @overload(NoneType, str, THIS, str)
+  @overload(NoneType, str, THIS, NoneType)
+  @overload(NoneType, str, NoneType, str)
+  @overload(NoneType, str, NoneType, NoneType)
+  @overload(NoneType, NoneType, THIS, str)
+  @overload(NoneType, NoneType, THIS, NoneType)
+  @overload(NoneType, NoneType, NoneType, str)
+  @overload(NoneType, NoneType, NoneType, NoneType)
+  @overload(THIS, str, THIS, str, Qt.ConnectionType)
+  @overload(THIS, str, THIS, NoneType, Qt.ConnectionType)
+  @overload(THIS, str, NoneType, str, Qt.ConnectionType)
+  @overload(THIS, str, NoneType, NoneType, Qt.ConnectionType)
+  @overload(THIS, NoneType, THIS, str, Qt.ConnectionType)
+  @overload(THIS, NoneType, THIS, NoneType, Qt.ConnectionType)
+  @overload(THIS, NoneType, NoneType, str, Qt.ConnectionType)
+  @overload(THIS, NoneType, NoneType, NoneType, Qt.ConnectionType)
+  @overload(NoneType, str, THIS, str, Qt.ConnectionType)
+  @overload(NoneType, str, THIS, NoneType, Qt.ConnectionType)
+  @overload(NoneType, str, NoneType, str, Qt.ConnectionType)
+  @overload(NoneType, str, NoneType, NoneType, Qt.ConnectionType)
+  @overload(NoneType, NoneType, THIS, str, Qt.ConnectionType)
+  @overload(NoneType, NoneType, THIS, NoneType, Qt.ConnectionType)
+  @overload(NoneType, NoneType, NoneType, str, Qt.ConnectionType)
+  @overload(NoneType, NoneType, NoneType, NoneType, Qt.ConnectionType)
+  @overload(THIS, QMetaMethod, THIS, QMetaMethod)
+  @overload(THIS, QMetaMethod, NoneType, QMetaMethod)
+  @overload(NoneType, QMetaMethod, THIS, QMetaMethod)
+  @overload(NoneType, QMetaMethod, NoneType, QMetaMethod)
+  @overload(THIS, QMetaMethod, THIS, QMetaMethod, Qt.ConnectionType)
+  @overload(THIS, QMetaMethod, NoneType, QMetaMethod, Qt.ConnectionType)
+  @overload(NoneType, QMetaMethod, THIS, QMetaMethod, Qt.ConnectionType)
+  @overload(NoneType, QMetaMethod, NoneType, QMetaMethod, Qt.ConnectionType)
+  def connect(
+      self,
+      *args: object,
+      **kwargs: object,
+  ) -> QMetaObject.Connection:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QObject.connect(...)', which calls
+    one of:
+    - Qt's 'static QMetaObject::Connection QObject::connect(const QObject
+      *sender, const char *signal, const QObject *receiver, const char
+      *member, Qt::ConnectionType a4)'
+    - Qt's 'static QMetaObject::Connection QObject::connect(const QObject
+      *sender, const QMetaMethod &signal, const QObject *receiver, const
+      QMetaMethod &method, Qt::ConnectionType type)'
+    """
+    return QObject.connect(*args, **kwargs)
+
   @staticmethod
   @overload(THIS, str, THIS, str)
   @overload(THIS, str, THIS, NoneType)
@@ -427,7 +487,8 @@ class QObject(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN7QObject10disconnectEPKS_PKcS1_S3_',
         CuteMixin._addressOf(sender, 'QObject'), CuteMixin._bytesOf(signal),
         CuteMixin._addressOf(receiver, 'QObject'),
-        CuteMixin._bytesOf(member))
+        CuteMixin._bytesOf(member),
+    )
 
   @staticmethod
   @overload(THIS, QMetaMethod, THIS, QMetaMethod)
@@ -472,7 +533,8 @@ class QObject(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN7QObject10disconnectEPKS_RK11QMetaMethodS1_S4_',
         CuteMixin._addressOf(sender, 'QObject'), CuteMixin._valueOf(signal),
         CuteMixin._addressOf(receiver, 'QObject'),
-        CuteMixin._valueOf(member))
+        CuteMixin._valueOf(member),
+    )
 
   @overload()
   @overload(str)
@@ -576,7 +638,44 @@ class QObject(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore',
         'ritual_ZN7QObject10disconnectERKN11QMetaObject10ConnectionE',
-        CuteMixin._valueOf(connection))
+        CuteMixin._valueOf(connection),
+    )
+
+  @overload(THIS, str, THIS, str)
+  @overload(THIS, str, THIS, NoneType)
+  @overload(THIS, str, NoneType, str)
+  @overload(THIS, str, NoneType, NoneType)
+  @overload(THIS, NoneType, THIS, str)
+  @overload(THIS, NoneType, THIS, NoneType)
+  @overload(THIS, NoneType, NoneType, str)
+  @overload(THIS, NoneType, NoneType, NoneType)
+  @overload(NoneType, str, THIS, str)
+  @overload(NoneType, str, THIS, NoneType)
+  @overload(NoneType, str, NoneType, str)
+  @overload(NoneType, str, NoneType, NoneType)
+  @overload(NoneType, NoneType, THIS, str)
+  @overload(NoneType, NoneType, THIS, NoneType)
+  @overload(NoneType, NoneType, NoneType, str)
+  @overload(NoneType, NoneType, NoneType, NoneType)
+  @overload(THIS, QMetaMethod, THIS, QMetaMethod)
+  @overload(THIS, QMetaMethod, NoneType, QMetaMethod)
+  @overload(NoneType, QMetaMethod, THIS, QMetaMethod)
+  @overload(NoneType, QMetaMethod, NoneType, QMetaMethod)
+  @overload(QMetaObject.Connection)
+  def disconnect(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QObject.disconnect(...)', which
+    calls one of:
+    - Qt's 'static bool QObject::disconnect(const QObject *sender, const char
+      *signal, const QObject *receiver, const char *member)'
+    - Qt's 'static bool QObject::disconnect(const QObject *sender, const
+      QMetaMethod &signal, const QObject *receiver, const QMetaMethod
+      &member)'
+    - Qt's 'static bool QObject::disconnect(const QMetaObject::Connection
+      &a0)'
+    """
+    return QObject.disconnect(*args, **kwargs)
 
   @staticmethod
   @overload(
@@ -725,7 +824,8 @@ class QObject(CuteMixin, metaclass=MetaCute):
         CuteMixin._addressOf(sender, 'QObject'), signal[0],
         CuteMixin._addressOf(receiver, 'QObject'), slotPtr[0],
         CuteMixin._addressOf(slot, 'QtPrivate::QSlotObjectBase'), type.value,
-        types[0], CuteMixin._addressOf(senderMetaObject, 'QMetaObject'))
+        types[0], CuteMixin._addressOf(senderMetaObject, 'QMetaObject'),
+    )
     return QMetaObject.Connection._cuteOwning(address)
 
   @staticmethod
@@ -790,7 +890,8 @@ class QObject(CuteMixin, metaclass=MetaCute):
         'ritual_ZN7QObject14disconnectImplEPKS_PPvS1_S3_PK11QMetaObject',
         CuteMixin._addressOf(sender, 'QObject'), signal[0],
         CuteMixin._addressOf(receiver, 'QObject'), slot[0],
-        CuteMixin._addressOf(senderMetaObject, 'QMetaObject'))
+        CuteMixin._addressOf(senderMetaObject, 'QMetaObject'),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1215,14 +1316,6 @@ class QObject(CuteMixin, metaclass=MetaCute):
         self._bytesOf(name), self._valueOf(value),
     )
 
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
   @staticmethod
   def _checkFind(kind: Any, name: Any, options: Any) -> None:
     """
@@ -1264,6 +1357,14 @@ class QObject(CuteMixin, metaclass=MetaCute):
     return name.match(child.objectName()).hasMatch()
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
@@ -1287,7 +1388,8 @@ class QObject(CuteMixin, metaclass=MetaCute):
     #  QObject::QObject(QObject *parent)
     self._noteCreation(QObject, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN7QObjectC1EPS_',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   @overload(QObjectPrivate)
   @overload(QObjectPrivate, THIS)
@@ -1317,8 +1419,9 @@ class QObject(CuteMixin, metaclass=MetaCute):
     #  QObject::QObject(QObjectPrivate &dd, QObject *parent)
     self._noteCreation(QObject, lambda: Rituals.callFrom(
         'QtCore', 'ritual_ZN7QObjectC1ER14QObjectPrivatePS_',
-        self._addressOf(dd, 'QObjectPrivate'),
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(dd, 'QObjectPrivate'), self._addressOf(parent,
+        'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1959,9 +2062,24 @@ QSet.createSpecialization(
 )
 
 
-#  Qt's 'QHash<QString, QObject *>': the QHash from text to QObject, which
-#  'QHash[str, QObject]' gives. It is completed here, in the file of the
-#  class of its values.
+#  Qt's 'QHash<QObject *, bool>', which 'QHash[QObject, 'bool']' gives. It is
+#  completed here, in the file of the class whose rituals it has.
+QHash.createSpecialization(
+    QObject, 'bool', 'number',
+    keyCrossing='address',
+    make='ritual_map_make_QHash_QObject_ptr_bool',
+    put='ritual_map_put_QHash_QObject_ptr_bool',
+    size='ritual_map_size_QHash_QObject_ptr_bool',
+    key='ritual_map_key_QHash_QObject_ptr_bool',
+    value='ritual_map_value_QHash_QObject_ptr_bool',
+    has='ritual_map_has_QHash_QObject_ptr_bool',
+    get='ritual_map_get_QHash_QObject_ptr_bool',
+    drop='ritual_map_drop_QHash_QObject_ptr_bool',
+)
+
+
+#  Qt's 'QHash<QString, QObject *>', which 'QHash[str, QObject]' gives. It is
+#  completed here, in the file of the class whose rituals it has.
 QHash.createSpecialization(
     str, QObject, 'address',
     make='ritual_map_make_QHash_QString_QObject_ptr',
@@ -1975,9 +2093,8 @@ QHash.createSpecialization(
 )
 
 
-#  Qt's 'QHash<int, QObject *>': the QHash from a number to QObject, which
-#  'QHash[int, QObject]' gives. It is completed here, in the file of the
-#  class of its values.
+#  Qt's 'QHash<int, QObject *>', which 'QHash[int, QObject]' gives. It is
+#  completed here, in the file of the class whose rituals it has.
 QHash.createSpecialization(
     int, QObject, 'address',
     make='ritual_map_make_QHash_int_QObject_ptr',
@@ -1991,9 +2108,8 @@ QHash.createSpecialization(
 )
 
 
-#  Qt's 'QMap<int, QObject *>': the QMap from a number to QObject, which
-#  'QMap[int, QObject]' gives. It is completed here, in the file of the class
-#  of its values.
+#  Qt's 'QMap<int, QObject *>', which 'QMap[int, QObject]' gives. It is
+#  completed here, in the file of the class whose rituals it has.
 QMap.createSpecialization(
     int, QObject, 'address',
     make='ritual_map_make_QMap_int_QObject_ptr',

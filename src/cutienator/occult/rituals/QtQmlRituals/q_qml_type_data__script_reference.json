@@ -32,6 +32,9 @@
     "ritual_list_at_QQmlTypeData__ScriptReference": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QQmlTypeData__ScriptReference": ["nothing", "address"]
+    "ritual_list_drop_QQmlTypeData__ScriptReference": ["nothing", "address"],
+    "ritual_meta_type_QQmlTypeData_ScriptReference": ["address"],
+    "ritual_list_meta_type_QQmlTypeData__ScriptReference": ["address"],
+    "ritual_list_meta_sequence_QQmlTypeData__ScriptReference": ["address"]
   }
 }

@@ -140,6 +140,7 @@
     ],
     "ritual_set_27QQmlJSTypeDescriptionReader20m_currentMethodIndex": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QQmlJSTypeDescriptionReader": ["address"]
   }
 }

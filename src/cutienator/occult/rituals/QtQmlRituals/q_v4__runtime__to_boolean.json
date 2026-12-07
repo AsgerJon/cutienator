@@ -10,6 +10,7 @@
     ],
     "ritual_ZN3QV47Runtime9ToBooleanD1Ev": ["nothing", "address"],
     "ritual_ZN3QV47Runtime9ToBooleanC1Ev": ["address"],
-    "ritual_ZN3QV47Runtime9ToBooleanC1ERKS1_": ["address", "address"]
+    "ritual_ZN3QV47Runtime9ToBooleanC1ERKS1_": ["address", "address"],
+    "ritual_meta_type_QV4_Runtime_ToBoolean": ["address"]
   }
 }

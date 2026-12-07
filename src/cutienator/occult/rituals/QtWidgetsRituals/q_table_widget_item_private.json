@@ -19,6 +19,7 @@
     "ritual_get_23QTableWidgetItemPrivate10headerItem": ["bool", "address"],
     "ritual_set_23QTableWidgetItemPrivate10headerItem": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QTableWidgetItemPrivate": ["address"]
   }
 }

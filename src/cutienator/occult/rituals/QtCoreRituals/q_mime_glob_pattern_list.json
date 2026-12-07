@@ -16,6 +16,7 @@
     ],
     "ritual_ZN20QMimeGlobPatternListD1Ev": ["nothing", "address"],
     "ritual_ZN20QMimeGlobPatternListC1Ev": ["address"],
-    "ritual_ZN20QMimeGlobPatternListC1ERKS_": ["address", "address"]
+    "ritual_ZN20QMimeGlobPatternListC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QMimeGlobPatternList": ["address"]
   }
 }

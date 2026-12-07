@@ -83,6 +83,7 @@
     ],
     "ritual_own_ZN13QSvgFontStyle6revertEP8QPainterR15QSvgExtraStates": [
       "nothing", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSvgFontStyle": ["address"]
   }
 }

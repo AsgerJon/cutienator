@@ -50,6 +50,7 @@
     ],
     "ritual_ZN22QHostInfoLookupManager23rescheduleWithMutexHeldEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QHostInfoLookupManager": ["address"]
   }
 }

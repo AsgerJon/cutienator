@@ -63,6 +63,7 @@
     ],
     "ritual_set_20QQuickRhiItemPrivate20effectiveTextureSize": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickRhiItemPrivate": ["address"]
   }
 }

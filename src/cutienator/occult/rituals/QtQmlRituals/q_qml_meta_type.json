@@ -261,6 +261,7 @@
       "nothing", "address", "address"
     ],
     "ritual_ZN12QQmlMetaTypeC1Ev": ["address"],
-    "ritual_ZN12QQmlMetaTypeC1ERKS_": ["address", "address"]
+    "ritual_ZN12QQmlMetaTypeC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QQmlMetaType": ["address"]
   }
 }

@@ -16,6 +16,10 @@
     "ritual_get_22QTextBlockGroupPrivate6blocks": ["address", "address"],
     "ritual_set_22QTextBlockGroupPrivate6blocks": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QTextBlockGroupPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QTextBlockGroupPrivate": ["address"]
   }
 }

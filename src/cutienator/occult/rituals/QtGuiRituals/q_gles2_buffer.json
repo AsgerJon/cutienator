@@ -50,6 +50,7 @@
     ],
     "ritual_ZN12QGles2Buffer38fullDynamicBufferUpdateForCurrentFrameEPKvj": [
       "nothing", "address", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QGles2Buffer": ["address"]
   }
 }

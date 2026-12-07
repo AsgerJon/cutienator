@@ -10,6 +10,7 @@
     ],
     "ritual_ZN21QQmlDelegateModelItem19ObjectSpanReferenceD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlDelegateModelItem_ObjectSpanReference": ["address"]
   }
 }

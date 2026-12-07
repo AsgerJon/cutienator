@@ -29,6 +29,35 @@ else:
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('Qt3DRender',)
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_qt3_d_render__scene3_d_item',
+       'Scene3DItem'):
+          'Qt3DRender.Scene3DItem',
+      ('_qt3_d_render__scene3_d_renderer',
+       'Scene3DRenderer'):
+          'Qt3DRender.Scene3DRenderer',
+      ('_qt3_d_render__scene3_d_renderer',
+       'Scene3DRenderer.GLRenderer'):
+          'Qt3DRender.Scene3DRenderer.GLRenderer',
+      ('_qt3_d_render__scene3_d_renderer',
+       'Scene3DRenderer.QuickRenderer'):
+          'Qt3DRender.Scene3DRenderer.QuickRenderer',
+      ('_qt3_d_render__scene3_d_renderer',
+       'Scene3DRenderer.RHIRenderer'):
+          'Qt3DRender.Scene3DRenderer.RHIRenderer',
+      ('_qt3_d_render__scene3_d_s_g_material',
+       'Scene3DSGMaterial'):
+          'Qt3DRender.Scene3DSGMaterial',
+      ('_qt3_d_render__scene3_d_s_g_material_shader',
+       'Scene3DSGMaterialShader'):
+          'Qt3DRender.Scene3DSGMaterialShader',
+      ('_qt3_d_render__scene3_d_s_g_node',
+       'Scene3DSGNode'):
+          'Qt3DRender.Scene3DSGNode',
+  }
 
 
   def __getattr__(name: str) -> Any:

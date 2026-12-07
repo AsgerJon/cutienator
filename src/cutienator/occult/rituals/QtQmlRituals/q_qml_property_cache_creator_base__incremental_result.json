@@ -31,6 +31,9 @@
     ],
     "ritual_set_28QQmlPropertyCacheCreatorBase17IncrementalResult13processedRoot": [
       "nothing", "address", "int"
+    ],
+    "ritual_meta_type_QQmlPropertyCacheCreatorBase_IncrementalResult": [
+      "address"
     ]
   }
 }

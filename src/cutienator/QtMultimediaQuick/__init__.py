@@ -66,6 +66,83 @@ else:
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QMultimediaPrivate', 'QtMultimediaPrivate',)
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_q_multimedia_private__q_qml_context_source_resolver',
+       'QQmlContextSourceResolver'):
+          'QMultimediaPrivate.QQmlContextSourceResolver',
+      ('_q_quick_g_streamer_video_source',
+       'QQuickGStreamerVideoSource.PendingProperties'):
+          'QQuickGStreamerVideoSource.PendingProperties',
+      ('_q_quick_video_output',
+       'QQuickVideoOutput.DestructorGuard'):
+          'QQuickVideoOutput.DestructorGuard',
+      ('_qt_multimedia_private__q_audio_device_derived',
+       'QAudioDeviceDerived'):
+          'QtMultimediaPrivate.QAudioDeviceDerived',
+      ('_qt_multimedia_private__q_audio_device_foreign',
+       'QAudioDeviceForeign'):
+          'QtMultimediaPrivate.QAudioDeviceForeign',
+      ('_qt_multimedia_private__q_audio_input_foreign',
+       'QAudioInputForeign'):
+          'QtMultimediaPrivate.QAudioInputForeign',
+      ('_qt_multimedia_private__q_audio_output_foreign',
+       'QAudioOutputForeign'):
+          'QtMultimediaPrivate.QAudioOutputForeign',
+      ('_qt_multimedia_private__q_camera_device_derived',
+       'QCameraDeviceDerived'):
+          'QtMultimediaPrivate.QCameraDeviceDerived',
+      ('_qt_multimedia_private__q_camera_device_foreign',
+       'QCameraDeviceForeign'):
+          'QtMultimediaPrivate.QCameraDeviceForeign',
+      ('_qt_multimedia_private__q_camera_foreign',
+       'QCameraForeign'):
+          'QtMultimediaPrivate.QCameraForeign',
+      ('_qt_multimedia_private__q_camera_format_foreign',
+       'QCameraFormatForeign'):
+          'QtMultimediaPrivate.QCameraFormatForeign',
+      ('_qt_multimedia_private__q_capturable_window_foreign',
+       'QCapturableWindowForeign'):
+          'QtMultimediaPrivate.QCapturableWindowForeign',
+      ('_qt_multimedia_private__q_g_streamer_video_source_foreign',
+       'QGStreamerVideoSourceForeign'):
+          'QtMultimediaPrivate.QGStreamerVideoSourceForeign',
+      ('_qt_multimedia_private__q_image_capture_foreign',
+       'QImageCaptureForeign'):
+          'QtMultimediaPrivate.QImageCaptureForeign',
+      ('_qt_multimedia_private__q_media_capture_session_foreign',
+       'QMediaCaptureSessionForeign'):
+          'QtMultimediaPrivate.QMediaCaptureSessionForeign',
+      ('_qt_multimedia_private__q_media_devices_foreign',
+       'QMediaDevicesForeign'):
+          'QtMultimediaPrivate.QMediaDevicesForeign',
+      ('_qt_multimedia_private__q_media_format_derived',
+       'QMediaFormatDerived'):
+          'QtMultimediaPrivate.QMediaFormatDerived',
+      ('_qt_multimedia_private__q_media_format_foreign',
+       'QMediaFormatForeign'):
+          'QtMultimediaPrivate.QMediaFormatForeign',
+      ('_qt_multimedia_private__q_media_meta_data_derived',
+       'QMediaMetaDataDerived'):
+          'QtMultimediaPrivate.QMediaMetaDataDerived',
+      ('_qt_multimedia_private__q_media_meta_data_foreign',
+       'QMediaMetaDataForeign'):
+          'QtMultimediaPrivate.QMediaMetaDataForeign',
+      ('_qt_multimedia_private__q_media_recorder_foreign',
+       'QMediaRecorderForeign'):
+          'QtMultimediaPrivate.QMediaRecorderForeign',
+      ('_qt_multimedia_private__q_playback_options_derived',
+       'QPlaybackOptionsDerived'):
+          'QtMultimediaPrivate.QPlaybackOptionsDerived',
+      ('_qt_multimedia_private__q_screen_capture_foreign',
+       'QScreenCaptureForeign'):
+          'QtMultimediaPrivate.QScreenCaptureForeign',
+      ('_qt_multimedia_private__q_window_capture_foreign',
+       'QWindowCaptureForeign'):
+          'QtMultimediaPrivate.QWindowCaptureForeign',
+  }
 
 
   def __getattr__(name: str) -> Any:

@@ -164,6 +164,245 @@ else:
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QQmlJS', 'QQmlSA',)
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_q_qml_j_s__aot_stats', 'AotStats'): 'QQmlJS.AotStats',
+      ('_q_qml_j_s__aot_stats_entry',
+       'AotStatsEntry'):
+          'QQmlJS.AotStatsEntry',
+      ('_q_qml_j_s__aot_stats_reporter',
+       'AotStatsReporter'):
+          'QQmlJS.AotStatsReporter',
+      ('_q_qml_j_s__aot_stats_reporter',
+       'AotStatsReporter.Counters'):
+          'QQmlJS.AotStatsReporter.Counters',
+      ('_q_qml_j_s__contextual_type',
+       'ContextualType'):
+          'QQmlJS.ContextualType',
+      ('_q_qml_j_s__contextual_types',
+       'ContextualTypes'):
+          'QQmlJS.ContextualTypes',
+      ('_q_qml_j_s__export', 'Export'): 'QQmlJS.Export',
+      ('_q_qml_j_s__file_selected_type',
+       'FileSelectedType'):
+          'QQmlJS.FileSelectedType',
+      ('_q_qml_j_s__file_selector_info',
+       'FileSelectorInfo'):
+          'QQmlJS.FileSelectorInfo',
+      ('_q_qml_j_s__import', 'Import'): 'QQmlJS.Import',
+      ('_q_qml_j_s__logger_category',
+       'LoggerCategory'):
+          'QQmlJS.LoggerCategory',
+      ('_q_qml_j_s__logger_category_private',
+       'LoggerCategoryPrivate'):
+          'QQmlJS.LoggerCategoryPrivate',
+      ('_q_qml_j_s__q_qml_j_s_aot_compiler_stats',
+       'QQmlJSAotCompilerStats'):
+          'QQmlJS.QQmlJSAotCompilerStats',
+      ('_q_qml_j_s_basic_blocks',
+       'QQmlJSBasicBlocks.BasicBlocksValidationResult'):
+          'QQmlJSBasicBlocks.BasicBlocksValidationResult',
+      ('_q_qml_j_s_code_generator',
+       'QQmlJSCodeGenerator.AccumulatorConverter'):
+          'QQmlJSCodeGenerator.AccumulatorConverter',
+      ('_q_qml_j_s_code_generator',
+       'QQmlJSCodeGenerator.CodegenState'):
+          'QQmlJSCodeGenerator.CodegenState',
+      ('_q_qml_j_s_code_generator',
+       'QQmlJSCodeGenerator.GeneratePragmaWarningBlock'):
+          'QQmlJSCodeGenerator.GeneratePragmaWarningBlock',
+      ('_q_qml_j_s_code_generator',
+       'QQmlJSCodeGenerator.RegisterVariablesValue'):
+          'QQmlJSCodeGenerator.RegisterVariablesValue',
+      ('_q_qml_j_s_compile_pass',
+       'QQmlJSCompilePass.BasicBlock'):
+          'QQmlJSCompilePass.BasicBlock',
+      ('_q_qml_j_s_compile_pass',
+       'QQmlJSCompilePass.BlocksAndAnnotations'):
+          'QQmlJSCompilePass.BlocksAndAnnotations',
+      ('_q_qml_j_s_compile_pass',
+       'QQmlJSCompilePass.Function'):
+          'QQmlJSCompilePass.Function',
+      ('_q_qml_j_s_compile_pass',
+       'QQmlJSCompilePass.InstructionAnnotation'):
+          'QQmlJSCompilePass.InstructionAnnotation',
+      ('_q_qml_j_s_compile_pass',
+       'QQmlJSCompilePass.ObjectOrArrayDefinition'):
+          'QQmlJSCompilePass.ObjectOrArrayDefinition',
+      ('_q_qml_j_s_compile_pass',
+       'QQmlJSCompilePass.State'):
+          'QQmlJSCompilePass.State',
+      ('_q_qml_j_s_compile_pass',
+       'QQmlJSCompilePass.VirtualRegister'):
+          'QQmlJSCompilePass.VirtualRegister',
+      ('_q_qml_j_s_import_visitor',
+       'QQmlJSImportVisitor.PendingMethodTypeAnnotations'):
+          'QQmlJSImportVisitor.PendingMethodTypeAnnotations',
+      ('_q_qml_j_s_import_visitor',
+       'QQmlJSImportVisitor.PendingPropertyObjectBinding'):
+          'QQmlJSImportVisitor.PendingPropertyObjectBinding',
+      ('_q_qml_j_s_import_visitor',
+       'QQmlJSImportVisitor.PendingPropertyType'):
+          'QQmlJSImportVisitor.PendingPropertyType',
+      ('_q_qml_j_s_import_visitor',
+       'QQmlJSImportVisitor.RequiredProperty'):
+          'QQmlJSImportVisitor.RequiredProperty',
+      ('_q_qml_j_s_import_visitor',
+       'QQmlJSImportVisitor.UnfinishedBinding'):
+          'QQmlJSImportVisitor.UnfinishedBinding',
+      ('_q_qml_j_s_importer',
+       'QQmlJSImporter.AvailableTypes'):
+          'QQmlJSImporter.AvailableTypes',
+      ('_q_qml_j_s_importer',
+       'QQmlJSImporter.Import'):
+          'QQmlJSImporter.Import',
+      ('_q_qml_j_s_importer',
+       'QQmlJSImporter.ImportVisitorPrerequisites'):
+          'QQmlJSImporter.ImportVisitorPrerequisites',
+      ('_q_qml_j_s_importer',
+       'QQmlJSImporter.ImportedTypes'):
+          'QQmlJSImporter.ImportedTypes',
+      ('_q_qml_j_s_meta_property_binding',
+       'QQmlJSMetaPropertyBinding.Content'):
+          'QQmlJSMetaPropertyBinding.Content',
+      ('_q_qml_j_s_meta_property_binding',
+       'QQmlJSMetaPropertyBinding.Content.AttachedProperty'):
+          'QQmlJSMetaPropertyBinding.Content.AttachedProperty',
+      ('_q_qml_j_s_meta_property_binding',
+       'QQmlJSMetaPropertyBinding.Content.BoolLiteral'):
+          'QQmlJSMetaPropertyBinding.Content.BoolLiteral',
+      ('_q_qml_j_s_meta_property_binding',
+       'QQmlJSMetaPropertyBinding.Content.GroupProperty'):
+          'QQmlJSMetaPropertyBinding.Content.GroupProperty',
+      ('_q_qml_j_s_meta_property_binding',
+       'QQmlJSMetaPropertyBinding.Content.Interceptor'):
+          'QQmlJSMetaPropertyBinding.Content.Interceptor',
+      ('_q_qml_j_s_meta_property_binding',
+       'QQmlJSMetaPropertyBinding.Content.Null'):
+          'QQmlJSMetaPropertyBinding.Content.Null',
+      ('_q_qml_j_s_meta_property_binding',
+       'QQmlJSMetaPropertyBinding.Content.NumberLiteral'):
+          'QQmlJSMetaPropertyBinding.Content.NumberLiteral',
+      ('_q_qml_j_s_meta_property_binding',
+       'QQmlJSMetaPropertyBinding.Content.Object'):
+          'QQmlJSMetaPropertyBinding.Content.Object',
+      ('_q_qml_j_s_meta_property_binding',
+       'QQmlJSMetaPropertyBinding.Content.RegexpLiteral'):
+          'QQmlJSMetaPropertyBinding.Content.RegexpLiteral',
+      ('_q_qml_j_s_meta_property_binding',
+       'QQmlJSMetaPropertyBinding.Content.Script'):
+          'QQmlJSMetaPropertyBinding.Content.Script',
+      ('_q_qml_j_s_meta_property_binding',
+       'QQmlJSMetaPropertyBinding.Content.StringLiteral'):
+          'QQmlJSMetaPropertyBinding.Content.StringLiteral',
+      ('_q_qml_j_s_meta_property_binding',
+       'QQmlJSMetaPropertyBinding.Content.TranslationById'):
+          'QQmlJSMetaPropertyBinding.Content.TranslationById',
+      ('_q_qml_j_s_meta_property_binding',
+       'QQmlJSMetaPropertyBinding.Content.TranslationString'):
+          'QQmlJSMetaPropertyBinding.Content.TranslationString',
+      ('_q_qml_j_s_meta_property_binding',
+       'QQmlJSMetaPropertyBinding.Content.ValueSource'):
+          'QQmlJSMetaPropertyBinding.Content.ValueSource',
+      ('_q_qml_j_s_optimizations',
+       'QQmlJSOptimizations.RegisterAccess'):
+          'QQmlJSOptimizations.RegisterAccess',
+      ('_q_qml_j_s_register_content_pool',
+       'QQmlJSRegisterContentPool.Deleter'):
+          'QQmlJSRegisterContentPool.Deleter',
+      ('_q_qml_j_s_resource_file_mapper',
+       'QQmlJSResourceFileMapper.Entry'):
+          'QQmlJSResourceFileMapper.Entry',
+      ('_q_qml_j_s_resource_file_mapper',
+       'QQmlJSResourceFileMapper.Filter'):
+          'QQmlJSResourceFileMapper.Filter',
+      ('_q_qml_j_s_scope',
+       'QQmlJSScope.AnnotatedScope'):
+          'QQmlJSScope.AnnotatedScope',
+      ('_q_qml_j_s_scope',
+       'QQmlJSScope.JavaScriptIdentifier'):
+          'QQmlJSScope.JavaScriptIdentifier',
+      ('_q_qml_j_s_scope',
+       'QQmlJSScope.QmlIRCompatibilityBindingData'):
+          'QQmlJSScope.QmlIRCompatibilityBindingData',
+      ('_q_qml_j_s_scopes_by_id',
+       'QQmlJSScopesById.IdWithScope'):
+          'QQmlJSScopesById.IdWithScope',
+      ('_q_qml_j_s_shadow_check',
+       'QQmlJSShadowCheck.ResettableStore'):
+          'QQmlJSShadowCheck.ResettableStore',
+      ('_q_qml_j_s_type_propagator',
+       'QQmlJSTypePropagator.ExpectedRegisterState'):
+          'QQmlJSTypePropagator.ExpectedRegisterState',
+      ('_q_qml_j_s_type_propagator',
+       'QQmlJSTypePropagator.PassState'):
+          'QQmlJSTypePropagator.PassState',
+      ('_q_qml_j_s_utils',
+       'QQmlJSUtils.AliasResolutionVisitor'):
+          'QQmlJSUtils.AliasResolutionVisitor',
+      ('_q_qml_j_s_utils',
+       'QQmlJSUtils.ResolvedAlias'):
+          'QQmlJSUtils.ResolvedAlias',
+      ('_q_qml_s_a__binding', 'Binding'): 'QQmlSA.Binding',
+      ('_q_qml_s_a__binding', 'Binding.Bindings'): 'QQmlSA.Binding.Bindings',
+      ('_q_qml_s_a__binding_private',
+       'BindingPrivate'):
+          'QQmlSA.BindingPrivate',
+      ('_q_qml_s_a__bindings_private',
+       'BindingsPrivate'):
+          'QQmlSA.BindingsPrivate',
+      ('_q_qml_s_a__document_edit', 'DocumentEdit'): 'QQmlSA.DocumentEdit',
+      ('_q_qml_s_a__document_edit_private',
+       'DocumentEditPrivate'):
+          'QQmlSA.DocumentEditPrivate',
+      ('_q_qml_s_a__element', 'Element'): 'QQmlSA.Element',
+      ('_q_qml_s_a__element_pass', 'ElementPass'): 'QQmlSA.ElementPass',
+      ('_q_qml_s_a__fix_suggestion',
+       'FixSuggestion'):
+          'QQmlSA.FixSuggestion',
+      ('_q_qml_s_a__fix_suggestion_private',
+       'FixSuggestionPrivate'):
+          'QQmlSA.FixSuggestionPrivate',
+      ('_q_qml_s_a__generic_pass', 'GenericPass'): 'QQmlSA.GenericPass',
+      ('_q_qml_s_a__generic_property_pass',
+       'GenericPropertyPass'):
+          'QQmlSA.GenericPropertyPass',
+      ('_q_qml_s_a__lint_plugin', 'LintPlugin'): 'QQmlSA.LintPlugin',
+      ('_q_qml_s_a__logger_warning_id',
+       'LoggerWarningId'):
+          'QQmlSA.LoggerWarningId',
+      ('_q_qml_s_a__method', 'Method'): 'QQmlSA.Method',
+      ('_q_qml_s_a__method', 'Method.Methods'): 'QQmlSA.Method.Methods',
+      ('_q_qml_s_a__method_private',
+       'MethodPrivate'):
+          'QQmlSA.MethodPrivate',
+      ('_q_qml_s_a__methods_private',
+       'MethodsPrivate'):
+          'QQmlSA.MethodsPrivate',
+      ('_q_qml_s_a__pass_manager', 'PassManager'): 'QQmlSA.PassManager',
+      ('_q_qml_s_a__pass_manager_private',
+       'PassManagerPrivate'):
+          'QQmlSA.PassManagerPrivate',
+      ('_q_qml_s_a__property', 'Property'): 'QQmlSA.Property',
+      ('_q_qml_s_a__property_pass', 'PropertyPass'): 'QQmlSA.PropertyPass',
+      ('_q_qml_s_a__property_pass_builder',
+       'PropertyPassBuilder'):
+          'QQmlSA.PropertyPassBuilder',
+      ('_q_qml_s_a__property_pass_invocation',
+       'PropertyPassInvocation'):
+          'QQmlSA.PropertyPassInvocation',
+      ('_q_qml_s_a__property_private',
+       'PropertyPrivate'):
+          'QQmlSA.PropertyPrivate',
+      ('_q_qml_s_a__source_location',
+       'SourceLocation'):
+          'QQmlSA.SourceLocation',
+      ('_q_qml_s_a__source_location_private',
+       'SourceLocationPrivate'):
+          'QQmlSA.SourceLocationPrivate',
+  }
 
 
   def __getattr__(name: str) -> Any:

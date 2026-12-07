@@ -9,6 +9,42 @@
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qstring.h>
 #include <QtCore/qrect.h>
+#include <cstring>
+
+//  A QInputDevicePrivate that Python can take functions over in. Every QInputDevicePrivate
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQInputDevicePrivateCall0)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+class CuteQInputDevicePrivate : public QInputDevicePrivate {
+public:
+  using QInputDevicePrivate::QInputDevicePrivate;
+  void *taken[1] = {};
+
+  bool take(const char *key, void *call) {
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[0] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+    return false;
+  }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQInputDevicePrivateCall0 cuteCall = reinterpret_cast<CuteQInputDevicePrivateCall0>(taken[0]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+};
 
 //  QInputDevice *QInputDevicePrivate::q_func()
 extern "C" Q_DECL_EXPORT
@@ -34,7 +70,7 @@ QInputDevicePrivate *ritual_ZN19QInputDevicePrivateC1ERK7QStringxN12QInputDevice
     QInputDevice::DeviceType type,
     int caps,
     const QString *seatName) {
-  return new QInputDevicePrivate(
+  return new CuteQInputDevicePrivate(
       *name,
       winSysId,
       type,
@@ -245,4 +281,26 @@ void ritual_set_19QInputDevicePrivate18pointingDeviceType(
     QInputDevicePrivate *self,
     bool value) {
   self->pointingDeviceType = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  a Python function taken by a CuteQInputDevicePrivate, for the function
+//      named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QInputDevicePrivate(
+    QInputDevicePrivate *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQInputDevicePrivate *>(self)->take(key, call);
+}
+
+//  the QMetaType of QInputDevicePrivate, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QInputDevicePrivate() {
+  return new QMetaType(QMetaType::fromType<QInputDevicePrivate>());
 }

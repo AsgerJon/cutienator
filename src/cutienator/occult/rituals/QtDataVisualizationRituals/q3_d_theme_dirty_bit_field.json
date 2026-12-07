@@ -133,6 +133,7 @@
     "ritual_get_21Q3DThemeDirtyBitField12themeIdDirty": ["bool", "address"],
     "ritual_set_21Q3DThemeDirtyBitField12themeIdDirty": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_Q3DThemeDirtyBitField": ["address"]
   }
 }

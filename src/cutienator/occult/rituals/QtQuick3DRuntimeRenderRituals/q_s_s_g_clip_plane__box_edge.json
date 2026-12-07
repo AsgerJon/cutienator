@@ -19,6 +19,7 @@
     ],
     "ritual_set_13QSSGClipPlane7BoxEdge9upperEdge": [
       "nothing", "address", "unsigned char"
-    ]
+    ],
+    "ritual_meta_type_QSSGClipPlane_BoxEdge": ["address"]
   }
 }

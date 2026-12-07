@@ -20,6 +20,7 @@
     "ritual_get_24QQuickContext2DImageTile7m_image": ["address", "address"],
     "ritual_set_24QQuickContext2DImageTile7m_image": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickContext2DImageTile": ["address"]
   }
 }

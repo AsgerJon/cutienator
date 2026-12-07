@@ -19,6 +19,7 @@
     "ritual_get_15QRecursiveMutex5count": ["unsigned int", "address"],
     "ritual_set_15QRecursiveMutex5count": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QRecursiveMutex": ["address"]
   }
 }

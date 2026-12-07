@@ -35,6 +35,7 @@
     "ritual_get_23QImageTextureGlyphCache7m_image": ["address", "address"],
     "ritual_set_23QImageTextureGlyphCache7m_image": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QImageTextureGlyphCache": ["address"]
   }
 }

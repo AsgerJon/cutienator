@@ -32,6 +32,9 @@
     ],
     "ritual_list_drop_QFileDialogPrivate__HistoryItem": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QFileDialogPrivate_HistoryItem": ["address"],
+    "ritual_list_meta_type_QFileDialogPrivate__HistoryItem": ["address"],
+    "ritual_list_meta_sequence_QFileDialogPrivate__HistoryItem": ["address"]
   }
 }

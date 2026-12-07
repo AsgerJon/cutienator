@@ -14,6 +14,7 @@
     "ritual_get_5QmlIR4Enum8location": ["address", "address"],
     "ritual_set_5QmlIR4Enum8location": ["nothing", "address", "address"],
     "ritual_get_5QmlIR4Enum4next": ["address", "address"],
-    "ritual_set_5QmlIR4Enum4next": ["nothing", "address", "address"]
+    "ritual_set_5QmlIR4Enum4next": ["nothing", "address", "address"],
+    "ritual_meta_type_QmlIR_Enum": ["address"]
   }
 }

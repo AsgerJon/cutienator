@@ -38,6 +38,7 @@
     ],
     "ritual_ZN23QQmlPropertyBindingBase10TargetDataD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlPropertyBindingBase_TargetData": ["address"]
   }
 }

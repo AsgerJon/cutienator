@@ -67,3 +67,15 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN9QTimeZone9ShortDataD1Ev(QTimeZone::ShortData *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QTimeZone::ShortData, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QTimeZone_ShortData() {
+  return new QMetaType(QMetaType::fromType<QTimeZone::ShortData>());
+}

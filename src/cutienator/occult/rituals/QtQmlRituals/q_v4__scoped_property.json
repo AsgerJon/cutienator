@@ -18,6 +18,7 @@
     "ritual_get_3QV414ScopedProperty8property": ["address", "address"],
     "ritual_set_3QV414ScopedProperty8property": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_ScopedProperty": ["address"]
   }
 }

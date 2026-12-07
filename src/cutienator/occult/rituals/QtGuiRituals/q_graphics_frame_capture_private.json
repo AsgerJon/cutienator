@@ -91,6 +91,7 @@
     ],
     "ritual_own_ZNK28QGraphicsFrameCapturePrivate18capturedFilesNamesEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QGraphicsFrameCapturePrivate": ["address"]
   }
 }

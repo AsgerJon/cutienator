@@ -201,6 +201,13 @@
     ],
     "ritual_own_ZNK16QFontEngineMulti12variableAxesEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_own_ZNK16QFontEngineMulti12stringToCMapEPK5QChariP12QGlyphLayoutPi6QFlagsIN11QFontEngine10ShaperFlagEE": [
+      "int", "address", "address", "int", "address", "address", "int"
+    ],
+    "ritual_own_ZN16QFontEngineMulti16getGlyphBearingsEjPdS0_": [
+      "nothing", "address", "unsigned int", "address", "address"
+    ],
+    "ritual_meta_type_QFontEngineMulti": ["address"]
   }
 }

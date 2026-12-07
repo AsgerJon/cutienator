@@ -147,6 +147,7 @@
     "ritual_get_19QQmlPropertyPrivate6object": ["address", "address"],
     "ritual_set_19QQmlPropertyPrivate6object": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlPropertyPrivate": ["address"]
   }
 }

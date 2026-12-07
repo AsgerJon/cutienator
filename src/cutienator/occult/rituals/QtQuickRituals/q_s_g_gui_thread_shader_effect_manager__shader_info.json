@@ -35,6 +35,9 @@
     ],
     "ritual_set_31QSGGuiThreadShaderEffectManager10ShaderInfo9variables": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QSGGuiThreadShaderEffectManager_ShaderInfo": [
+      "address"
     ]
   }
 }

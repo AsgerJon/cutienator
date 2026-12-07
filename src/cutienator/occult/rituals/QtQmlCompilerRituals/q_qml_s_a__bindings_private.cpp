@@ -244,3 +244,15 @@ void ritual_set_6QQmlSA15BindingsPrivate5q_ptr(
     QQmlSA::Binding::Bindings *value) {
   self->q_ptr = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QQmlSA::BindingsPrivate, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlSA_BindingsPrivate() {
+  return new QMetaType(QMetaType::fromType<QQmlSA::BindingsPrivate>());
+}

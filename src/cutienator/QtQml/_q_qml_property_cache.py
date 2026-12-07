@@ -160,6 +160,9 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
     'createStandalone', 'findNamedProperty', 'findProperty', 'maybeLog',
     'rebased', 'setNamedProperty', holds a function that raises
     'NotImplementedError', and its docstring says why.
+  - Qt's QQmlPropertyCache has static functions beside functions of the
+    object at 'originalClone'. Through an object, as in C++, a call only a
+    static function takes is handed to it, through the class.
   """
 
   #  The classes Qt writes inside QQmlPropertyCache, each a class in here as
@@ -1047,6 +1050,17 @@ class QQmlPropertyCache(CuteMixin, metaclass=MetaCute):
         'QtQml', 'ritual_ZN17QQmlPropertyCache13originalCloneEPK7QObjecti',
         CuteMixin._addressOf(object, 'QObject'), index,
     )
+
+  @overload(QObject, int)
+  @overload(NoneType, int)
+  def originalClone(self, *args: object, **kwargs: object) -> int:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'QQmlPropertyCache.originalClone(...)', which calls Qt's 'static int
+    QQmlPropertyCache::originalClone(const QObject *a0, int index)'.
+    """
+    return QQmlPropertyCache.originalClone(*args, **kwargs)
 
   @overload(int)
   def signalParameterNames(self, index: int) -> QList[QByteArray]:

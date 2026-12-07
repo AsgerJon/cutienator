@@ -22,6 +22,7 @@
     "ritual_get_16QDateTimePrivate10m_timeZone": ["address", "address"],
     "ritual_set_16QDateTimePrivate10m_timeZone": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QDateTimePrivate": ["address"]
   }
 }

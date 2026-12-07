@@ -7,6 +7,7 @@
   "sigils": {
     "ritual_ZN22ChartThemeBlueCeruleanC1Ev": ["address"],
     "ritual_ZN22ChartThemeBlueCeruleanD1Ev": ["nothing", "address"],
-    "ritual_ZN22ChartThemeBlueCeruleanC1ERKS_": ["address", "address"]
+    "ritual_ZN22ChartThemeBlueCeruleanC1ERKS_": ["address", "address"],
+    "ritual_meta_type_ChartThemeBlueCerulean": ["address"]
   }
 }

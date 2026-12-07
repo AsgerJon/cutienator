@@ -262,3 +262,35 @@ void ritual_list_drop_QToolBarAreaLayoutItem(
 
 #endif  // QT_CONFIG(toolbar)
 #endif  // QT_CONFIG(toolbar)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(toolbar)
+#if QT_CONFIG(toolbar)
+
+//  the QMetaType of QToolBarAreaLayoutItem, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QToolBarAreaLayoutItem() {
+  return new QMetaType(QMetaType::fromType<QToolBarAreaLayoutItem>());
+}
+
+//  the QMetaType of QList<QToolBarAreaLayoutItem>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QToolBarAreaLayoutItem() {
+  return new QMetaType(QMetaType::fromType<QList<QToolBarAreaLayoutItem>>());
+}
+
+//  the QMetaSequence of QList<QToolBarAreaLayoutItem>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QToolBarAreaLayoutItem() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QToolBarAreaLayoutItem>>());
+}
+
+#endif  // QT_CONFIG(toolbar)
+#endif  // QT_CONFIG(toolbar)

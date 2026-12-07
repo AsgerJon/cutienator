@@ -31,6 +31,9 @@
     ],
     "ritual_list_drop_QSSGDebugDrawSystem__VertexData": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGDebugDrawSystem_VertexData": ["address"],
+    "ritual_list_meta_type_QSSGDebugDrawSystem__VertexData": ["address"],
+    "ritual_list_meta_sequence_QSSGDebugDrawSystem__VertexData": ["address"]
   }
 }

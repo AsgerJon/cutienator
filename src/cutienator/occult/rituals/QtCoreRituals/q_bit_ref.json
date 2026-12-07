@@ -13,6 +13,7 @@
     "ritual_ZN7QBitRefC1ERKS_": ["address", "address"],
     "ritual_get_7QBitRef1a": ["address", "address"],
     "ritual_get_7QBitRef1i": ["long long", "address"],
-    "ritual_set_7QBitRef1i": ["nothing", "address", "long long"]
+    "ritual_set_7QBitRef1i": ["nothing", "address", "long long"],
+    "ritual_meta_type_QBitRef": ["address"]
   }
 }

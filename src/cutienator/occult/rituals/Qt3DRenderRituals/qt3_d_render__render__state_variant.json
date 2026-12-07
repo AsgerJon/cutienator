@@ -40,6 +40,7 @@
     "ritual_get_10Qt3DRender6Render12StateVariant4type": ["int", "address"],
     "ritual_set_10Qt3DRender6Render12StateVariant4type": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_Render_StateVariant": ["address"]
   }
 }

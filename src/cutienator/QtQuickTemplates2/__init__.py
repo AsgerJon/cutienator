@@ -513,6 +513,32 @@ else:
       'QQuickTextAreaAttached': '_q_quick_text_area_attached',
       'QQuickTextAreaPrivate': '_q_quick_text_area_private',
   }
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_q_quick_control_private',
+       'QQuickControlPrivate.ExtraData'):
+          'QQuickControlPrivate.ExtraData',
+      ('_q_quick_header_view_base_private',
+       'QQuickHeaderViewBasePrivate.SectionSize'):
+          'QQuickHeaderViewBasePrivate.SectionSize',
+      ('_q_quick_label_private',
+       'QQuickLabelPrivate.ExtraData'):
+          'QQuickLabelPrivate.ExtraData',
+      ('_q_quick_scroll_bar_private',
+       'QQuickScrollBarPrivate.VisualArea'):
+          'QQuickScrollBarPrivate.VisualArea',
+      ('_q_quick_text_area_private',
+       'QQuickTextAreaPrivate.ExtraData'):
+          'QQuickTextAreaPrivate.ExtraData',
+      ('_q_quick_text_field_private',
+       'QQuickTextFieldPrivate.ExtraData'):
+          'QQuickTextFieldPrivate.ExtraData',
+      ('_q_quick_untyped_deferred_pointer',
+       'QQuickUntypedDeferredPointer.DeferredState'):
+          'QQuickUntypedDeferredPointer.DeferredState',
+  }
 
 
   def __getattr__(name: str) -> Any:

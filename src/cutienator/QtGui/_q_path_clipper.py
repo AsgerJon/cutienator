@@ -71,6 +71,9 @@ class QPathClipper(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QPathClipper.
+  - Qt's QPathClipper has static functions beside functions of the object at
+    'intersect'. Through an object, as in C++, a call only a static function
+    takes is handed to it, through the class.
   """
 
   #  The enums Qt writes inside QPathClipper, each a class in here as in C++,
@@ -406,6 +409,16 @@ class QPathClipper(CuteMixin, metaclass=MetaCute):
     )
     from . import QPainterPath
     return QPainterPath._cuteOwning(address)
+
+  @overload(QPainterPath, QRectF)
+  def intersect(self, *args: object, **kwargs: object) -> QPainterPath:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QPathClipper.intersect(...)', which
+    calls Qt's 'static QPainterPath QPathClipper::intersect(const
+    QPainterPath &path, const QRectF &rect)'.
+    """
+    return QPathClipper.intersect(*args, **kwargs)
 
   def contains(self) -> bool:
     """

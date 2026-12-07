@@ -38,6 +38,7 @@
     ],
     "ritual_set_11QSGGeometry9Attribute8reserved": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QSGGeometry_Attribute": ["address"]
   }
 }

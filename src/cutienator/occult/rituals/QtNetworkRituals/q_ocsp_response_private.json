@@ -25,6 +25,7 @@
     "ritual_get_20QOcspResponsePrivate11subjectCert": ["address", "address"],
     "ritual_set_20QOcspResponsePrivate11subjectCert": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QOcspResponsePrivate": ["address"]
   }
 }

@@ -20,6 +20,7 @@
       "nothing", "address", "address"
     ],
     "ritual_ZNK9QtPrivate16SlotObjSharedPtrcvbEv": ["bool", "address"],
-    "ritual_cute_slot_obj_shared_ptr_get": ["address", "address"]
+    "ritual_cute_slot_obj_shared_ptr_get": ["address", "address"],
+    "ritual_meta_type_QtPrivate_SlotObjSharedPtr": ["address"]
   }
 }

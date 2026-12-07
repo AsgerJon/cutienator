@@ -256,6 +256,7 @@
     ],
     "ritual_own_ZN14QPaintEngineEx6strokeERK11QVectorPathRK4QPen": [
       "nothing", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QPaintEngineEx": ["address"]
   }
 }

@@ -17,6 +17,7 @@
     ],
     "ritual_ZN21QSSGPerFrameAllocator13FastAllocator4SlabD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGPerFrameAllocator_FastAllocator_Slab": ["address"]
   }
 }

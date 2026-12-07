@@ -517,10 +517,10 @@ class QQuickStylePlugin(QQmlExtensionPlugin):
       Passed on as the bytes of the text. None is passed on as no text.
     """
     #  void QQuickStylePlugin::registerTypes(const char *uri)
-    self.uglySide.call(
-        'ritual_ZN17QQuickStylePlugin13registerTypesEPKc',
-        self._bytesOf(uri),
-    )
+    ritual = 'ritual_ZN17QQuickStylePlugin13registerTypesEPKc'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN17QQuickStylePlugin13registerTypesEPKc'
+    self.uglySide.call(ritual, self._bytesOf(uri))
 
   def unregisterTypes(self) -> None:
     """

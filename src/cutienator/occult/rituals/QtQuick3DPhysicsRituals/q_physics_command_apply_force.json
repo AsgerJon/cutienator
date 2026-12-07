@@ -16,6 +16,10 @@
     "ritual_get_25QPhysicsCommandApplyForce8position": ["address", "address"],
     "ritual_set_25QPhysicsCommandApplyForce8position": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QPhysicsCommandApplyForce": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QPhysicsCommandApplyForce": ["address"]
   }
 }

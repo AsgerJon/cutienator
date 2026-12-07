@@ -70,6 +70,9 @@
     ],
     "ritual_set_17QtMetaTypePrivate25QPairVariantInterfaceImpl10_getSecond": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QtMetaTypePrivate_QPairVariantInterfaceImpl": [
+      "address"
     ]
   }
 }

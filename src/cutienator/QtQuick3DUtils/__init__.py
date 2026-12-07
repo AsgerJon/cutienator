@@ -143,6 +143,78 @@ else:
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QSSGMesh', 'QSSGRenderShaderValue',)
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_q_qsb_collection', 'QQsbCollection.Entry'): 'QQsbCollection.Entry',
+      ('_q_qsb_collection',
+       'QQsbCollection.EntryDesc'):
+          'QQsbCollection.EntryDesc',
+      ('_q_quick3_d_profiler_scene_graph_data',
+       'QQuick3DProfilerSceneGraphData.TimingData'):
+          'QQuick3DProfilerSceneGraphData.TimingData',
+      ('_q_quick3_d_profiler_scene_graph_data',
+       'QQuick3DProfilerSceneGraphData.Timings'):
+          'QQuick3DProfilerSceneGraphData.Timings',
+      ('_q_s_s_g_mesh__asset_mesh_subset',
+       'AssetMeshSubset'):
+          'QSSGMesh.AssetMeshSubset',
+      ('_q_s_s_g_mesh__asset_vertex_entry',
+       'AssetVertexEntry'):
+          'QSSGMesh.AssetVertexEntry',
+      ('_q_s_s_g_mesh__mesh', 'Mesh'): 'QSSGMesh.Mesh',
+      ('_q_s_s_g_mesh__mesh',
+       'Mesh.IndexBuffer'):
+          'QSSGMesh.Mesh.IndexBuffer',
+      ('_q_s_s_g_mesh__mesh', 'Mesh.Lod'): 'QSSGMesh.Mesh.Lod',
+      ('_q_s_s_g_mesh__mesh', 'Mesh.Subset'): 'QSSGMesh.Mesh.Subset',
+      ('_q_s_s_g_mesh__mesh',
+       'Mesh.SubsetBounds'):
+          'QSSGMesh.Mesh.SubsetBounds',
+      ('_q_s_s_g_mesh__mesh',
+       'Mesh.TargetBuffer'):
+          'QSSGMesh.Mesh.TargetBuffer',
+      ('_q_s_s_g_mesh__mesh',
+       'Mesh.VertexBuffer'):
+          'QSSGMesh.Mesh.VertexBuffer',
+      ('_q_s_s_g_mesh__mesh',
+       'Mesh.VertexBufferEntry'):
+          'QSSGMesh.Mesh.VertexBufferEntry',
+      ('_q_s_s_g_mesh__mesh_internal',
+       'MeshInternal'):
+          'QSSGMesh.MeshInternal',
+      ('_q_s_s_g_mesh__mesh_internal',
+       'MeshInternal.MeshDataHeader'):
+          'QSSGMesh.MeshInternal.MeshDataHeader',
+      ('_q_s_s_g_mesh__mesh_internal',
+       'MeshInternal.MeshOffsetTracker'):
+          'QSSGMesh.MeshInternal.MeshOffsetTracker',
+      ('_q_s_s_g_mesh__mesh_internal',
+       'MeshInternal.MultiMeshInfo'):
+          'QSSGMesh.MeshInternal.MultiMeshInfo',
+      ('_q_s_s_g_mesh__mesh_internal',
+       'MeshInternal.Subset'):
+          'QSSGMesh.MeshInternal.Subset',
+      ('_q_s_s_g_mesh__mesh_vertex_stream',
+       'MeshVertexStream'):
+          'QSSGMesh.MeshVertexStream',
+      ('_q_s_s_g_mesh__runtime_mesh_data',
+       'RuntimeMeshData'):
+          'QSSGMesh.RuntimeMeshData',
+      ('_q_s_s_g_mesh__runtime_mesh_data',
+       'RuntimeMeshData.Attribute'):
+          'QSSGMesh.RuntimeMeshData.Attribute',
+      ('_q_s_s_g_mesh__runtime_mesh_data',
+       'RuntimeMeshData.TargetAttribute'):
+          'QSSGMesh.RuntimeMeshData.TargetAttribute',
+      ('_q_s_s_g_mesh_b_v_h_builder',
+       'QSSGMeshBVHBuilder.Split'):
+          'QSSGMeshBVHBuilder.Split',
+      ('_q_s_s_g_mesh_b_v_h_node',
+       'QSSGMeshBVHNode.Handle'):
+          'QSSGMeshBVHNode.Handle',
+  }
 
 
   def __getattr__(name: str) -> Any:

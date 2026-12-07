@@ -30,6 +30,7 @@
     "ritual_take_QMutableSinglePointEvent": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_ZN24QMutableSinglePointEventC1ERKS_": ["address", "address"]
+    "ritual_ZN24QMutableSinglePointEventC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QMutableSinglePointEvent": ["address"]
   }
 }

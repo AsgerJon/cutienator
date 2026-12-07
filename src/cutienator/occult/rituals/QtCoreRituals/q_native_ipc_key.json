@@ -57,6 +57,8 @@
     "ritual_get_13QNativeIpcKey12typeAndFlags": ["address", "address"],
     "ritual_set_13QNativeIpcKey12typeAndFlags": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QNativeIpcKey": ["address"],
+    "ritual_method_list_QNativeIpcKey": ["address"]
   }
 }

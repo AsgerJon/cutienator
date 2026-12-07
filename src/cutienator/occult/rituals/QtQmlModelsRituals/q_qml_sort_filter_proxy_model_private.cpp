@@ -11,6 +11,13 @@
 //  only the ritual file of QQmlSorterCompositor carries; that file now
 //  carries the constructor alone. Kept as it is when the generator runs
 //  again.
+//  Edited by hand on 2026-12-07:
+//  'ritual_meta_type_QQmlSortFilterProxyModelPrivate' taken out, which the
+//  finishing class run of 2026-12-07 added (MetaTypeExpert): the linker
+//  refuses the QMetaType Qt's template 'QMetaType::fromType' makes of
+//  QQmlSortFilterProxyModelPrivate, as it needs its vtable, which no library
+//  of Qt offers, and refuses it at no ritual alone, so Summon left the whole
+//  file out. A retake adds it again; take it out again by hand.
 #include <QtCore/qglobal.h>
 #include <QtQmlModels/qtqmlmodelsglobal.h>
 #include <QtQmlModels/private/qtqmlmodelsglobal_p.h>
@@ -2444,5 +2451,15 @@ void ritual_own_ZN31QQmlSortFilterProxyModelPrivate25changePersistentIndexListER
       *from,
       *to);
 }
+
+#endif  // QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)
 
 #endif  // QT_CONFIG(qml_sfpm_model) && QT_CONFIG(proxymodel)

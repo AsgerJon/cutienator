@@ -170,6 +170,7 @@
     "ritual_get_12QQmlJSLogger21m_compileSkipSeverity": ["int", "address"],
     "ritual_set_12QQmlJSLogger21m_compileSkipSeverity": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QQmlJSLogger": ["address"]
   }
 }

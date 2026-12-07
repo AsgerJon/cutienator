@@ -34,6 +34,7 @@
     "ritual_get_11QTouchEvent10m_reserved": ["unsigned int", "address"],
     "ritual_set_11QTouchEvent10m_reserved": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QTouchEvent": ["address"]
   }
 }

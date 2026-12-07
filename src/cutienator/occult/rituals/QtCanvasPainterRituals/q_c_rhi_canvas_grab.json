@@ -13,6 +13,7 @@
     "ritual_get_15QCRhiCanvasGrab10hasContext": ["bool", "address"],
     "ritual_set_15QCRhiCanvasGrab10hasContext": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QCRhiCanvasGrab": ["address"]
   }
 }

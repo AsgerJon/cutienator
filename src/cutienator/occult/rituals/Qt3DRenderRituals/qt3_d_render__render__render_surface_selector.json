@@ -65,6 +65,7 @@
     ],
     "ritual_set_10Qt3DRender6Render21RenderSurfaceSelector18m_devicePixelRatio": [
       "nothing", "address", "float"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_Render_RenderSurfaceSelector": ["address"]
   }
 }

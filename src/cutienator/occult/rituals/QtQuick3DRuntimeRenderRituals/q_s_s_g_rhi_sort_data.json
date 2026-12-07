@@ -18,6 +18,9 @@
     "ritual_list_add_QSSGRhiSortData": ["nothing", "address", "address"],
     "ritual_list_size_QSSGRhiSortData": ["long long", "address"],
     "ritual_list_at_QSSGRhiSortData": ["address", "address", "long long"],
-    "ritual_list_drop_QSSGRhiSortData": ["nothing", "address"]
+    "ritual_list_drop_QSSGRhiSortData": ["nothing", "address"],
+    "ritual_meta_type_QSSGRhiSortData": ["address"],
+    "ritual_list_meta_type_QSSGRhiSortData": ["address"],
+    "ritual_list_meta_sequence_QSSGRhiSortData": ["address"]
   }
 }

@@ -56,6 +56,15 @@
     ],
     "ritual_map_drop_QHash_QOpenGLMultiGroupSharedResource_ptr_QOpenGLSharedResource_ptr": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QOpenGLSharedResource": ["address"],
+    "ritual_list_meta_type_QOpenGLSharedResource_ptr": ["address"],
+    "ritual_list_meta_sequence_QOpenGLSharedResource_ptr": ["address"],
+    "ritual_map_meta_type_QHash_QOpenGLMultiGroupSharedResource_ptr_QOpenGLSharedResource_ptr": [
+      "address"
+    ],
+    "ritual_map_meta_association_QHash_QOpenGLMultiGroupSharedResource_ptr_QOpenGLSharedResource_ptr": [
+      "address"
     ]
   }
 }

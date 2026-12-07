@@ -356,6 +356,7 @@
     ],
     "ritual_ZN15QQmlContextData23addPropertyNameAndIndexERK7QStringi": [
       "nothing", "address", "text", "int"
-    ]
+    ],
+    "ritual_meta_type_QQmlContextData": ["address"]
   }
 }

@@ -153,6 +153,18 @@ else:
       'QQuickTurbulenceAffector': '_q_quick_turbulence_affector',
       'QQuickWanderAffector': '_q_quick_wander_affector',
   }
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_color4ub', 'Color4ub'): 'QtQuickParticles:Color4ub',
+      ('_q_quick_image_particle',
+       'QQuickImageParticle.ImageData'):
+          'QQuickImageParticle.ImageData',
+      ('_q_quick_particle_group_data',
+       'QQuickParticleGroupData.FreeList'):
+          'QQuickParticleGroupData.FreeList',
+  }
 
 
   def __getattr__(name: str) -> Any:

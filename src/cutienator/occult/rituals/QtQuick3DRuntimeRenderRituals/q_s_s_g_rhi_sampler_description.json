@@ -31,6 +31,7 @@
     "ritual_get_25QSSGRhiSamplerDescription7zTiling": ["int", "address"],
     "ritual_set_25QSSGRhiSamplerDescription7zTiling": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QSSGRhiSamplerDescription": ["address"]
   }
 }

@@ -24,7 +24,7 @@ from ..occult import Rituals
 from . import QtMsgType, QtOrderingPrivate, QIODeviceBase, Qt
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Optional, Tuple
+  from typing import Any, Never, Optional, Tuple
 
   from . import QByteArray, QByteArrayView, QChar, QIODevice, QLatin1String
   from . import QString, QTextStreamManipulator, qfloat16
@@ -2032,6 +2032,7 @@ class QDebug(QIODeviceBase):
       'QByteArray': ('ritual_ZN6QDebug8toStringI10QByteArrayEE7QStringRKT_',
                      'ritual_ZN6QDebug7toBytesI10QByteArrayEES1_RKT_'),
   }
+
   __stream_by_type__ = (
       'ritual_cute_debug_to_string', 'ritual_cute_debug_to_bytes')
 

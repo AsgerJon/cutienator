@@ -39,6 +39,10 @@
       "nothing", "address", "bool"
     ],
     "ritual_get_16QShortcutPrivate6sc_ids": ["address", "address"],
-    "ritual_set_16QShortcutPrivate6sc_ids": ["nothing", "address", "address"]
+    "ritual_set_16QShortcutPrivate6sc_ids": ["nothing", "address", "address"],
+    "ritual_own_ZNK16QShortcutPrivate14contextMatcherEv": [
+      "address", "address"
+    ],
+    "ritual_meta_type_QShortcutPrivate": ["address"]
   }
 }

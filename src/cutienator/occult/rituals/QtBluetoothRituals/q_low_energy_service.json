@@ -98,6 +98,8 @@
     ],
     "ritual_drop_QLowEnergyService__qsp_QLowEnergyServicePrivate": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_list_meta_type_QLowEnergyService_ptr": ["address"],
+    "ritual_list_meta_sequence_QLowEnergyService_ptr": ["address"]
   }
 }

@@ -118,6 +118,9 @@
     ],
     "ritual_set_18qdesigner_internal23QDesignerSharedSettings10m_settings": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_qdesigner_internal_QDesignerSharedSettings": [
+      "address"
     ]
   }
 }

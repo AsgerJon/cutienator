@@ -45,6 +45,9 @@
     ],
     "ritual_drop_QOpcUaContentFilterElementResult__QList_QOpcUa_UaStatusCode": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpcUaContentFilterElementResult": ["address"],
+    "ritual_list_meta_type_QOpcUaContentFilterElementResult": ["address"],
+    "ritual_list_meta_sequence_QOpcUaContentFilterElementResult": ["address"]
   }
 }

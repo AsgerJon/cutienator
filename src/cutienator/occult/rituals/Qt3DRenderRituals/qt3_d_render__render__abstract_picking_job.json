@@ -68,6 +68,7 @@
     ],
     "ritual_ZNK10Qt3DRender6Render18AbstractPickingJob23rayForViewportAndCameraERKNS0_12PickingUtils25ViewportCameraAreaDetailsEP7QObjectRK6QPoint": [
       "address", "address", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_Render_AbstractPickingJob": ["address"]
   }
 }

@@ -17,6 +17,7 @@
     "ritual_get_19QContactsPermission1U4data": ["address", "address"],
     "ritual_set_19QContactsPermission1U4data": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QContactsPermission_U": ["address"]
   }
 }

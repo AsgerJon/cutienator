@@ -41,6 +41,9 @@
     "ritual_qset_at_QSpanCollection__Span_ptr": [
       "address", "address", "long long"
     ],
-    "ritual_qset_drop_QSpanCollection__Span_ptr": ["nothing", "address"]
+    "ritual_qset_drop_QSpanCollection__Span_ptr": ["nothing", "address"],
+    "ritual_meta_type_QSpanCollection_Span": ["address"],
+    "ritual_qset_meta_type_QSpanCollection__Span_ptr": ["address"],
+    "ritual_qset_meta_sequence_QSpanCollection__Span_ptr": ["address"]
   }
 }

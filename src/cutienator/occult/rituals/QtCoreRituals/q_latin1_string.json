@@ -350,6 +350,9 @@
     "ritual_get_13QLatin1String6m_size": ["long long", "address"],
     "ritual_set_13QLatin1String6m_size": ["nothing", "address", "long long"],
     "ritual_get_13QLatin1String6m_data": ["chars", "address"],
-    "ritual_set_13QLatin1String6m_data": ["nothing", "address", "chars"]
+    "ritual_set_13QLatin1String6m_data": ["nothing", "address", "chars"],
+    "ritual_meta_type_QLatin1String": ["address"],
+    "ritual_list_meta_type_QLatin1String": ["address"],
+    "ritual_list_meta_sequence_QLatin1String": ["address"]
   }
 }

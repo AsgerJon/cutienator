@@ -46,6 +46,7 @@
     "ritual_ZN27QDesignerDialogGuiInterfaceC1Ev": ["address"],
     "ritual_own_ZN27QDesignerDialogGuiInterface21getOpenImageFileNamesEP7QWidgetRK7QStringS4_S4_PS2_6QFlagsIN11QFileDialog6OptionEE": [
       "address", "address", "address", "text", "text", "text", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QDesignerDialogGuiInterface": ["address"]
   }
 }

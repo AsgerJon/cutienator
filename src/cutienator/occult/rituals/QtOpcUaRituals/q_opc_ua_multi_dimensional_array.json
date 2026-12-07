@@ -50,6 +50,7 @@
     ],
     "ritual_drop_QOpcUaMultiDimensionalArray__QList_quint32": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpcUaMultiDimensionalArray": ["address"]
   }
 }

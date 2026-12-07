@@ -30,6 +30,7 @@
     "ritual_set_13QQmlListModel11ElementSync12changedRoles": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN13QQmlListModel11ElementSyncD1Ev": ["nothing", "address"]
+    "ritual_ZN13QQmlListModel11ElementSyncD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QQmlListModel_ElementSync": ["address"]
   }
 }

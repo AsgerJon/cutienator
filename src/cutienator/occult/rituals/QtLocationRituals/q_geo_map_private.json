@@ -126,6 +126,7 @@
       "nothing", "address", "double"
     ],
     "ritual_get_14QGeoMapPrivate8m_engine": ["address", "address"],
-    "ritual_set_14QGeoMapPrivate8m_engine": ["nothing", "address", "address"]
+    "ritual_set_14QGeoMapPrivate8m_engine": ["nothing", "address", "address"],
+    "ritual_meta_type_QGeoMapPrivate": ["address"]
   }
 }

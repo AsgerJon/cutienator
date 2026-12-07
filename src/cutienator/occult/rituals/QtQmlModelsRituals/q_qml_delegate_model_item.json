@@ -254,6 +254,12 @@
     ],
     "ritual_own_ZN21QQmlDelegateModelItem12resolveIndexERK16QQmlAdaptorModeli": [
       "bool", "address", "address", "int"
+    ],
+    "ritual_list_meta_type_QQmlDelegateModelItem_ptr": ["address"],
+    "ritual_list_meta_sequence_QQmlDelegateModelItem_ptr": ["address"],
+    "ritual_map_meta_type_QHash_int_QQmlDelegateModelItem_ptr": ["address"],
+    "ritual_map_meta_association_QHash_int_QQmlDelegateModelItem_ptr": [
+      "address"
     ]
   }
 }

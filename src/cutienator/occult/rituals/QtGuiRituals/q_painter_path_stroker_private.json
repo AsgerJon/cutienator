@@ -17,6 +17,7 @@
     ],
     "ritual_set_26QPainterPathStrokerPrivate10dashOffset": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_meta_type_QPainterPathStrokerPrivate": ["address"]
   }
 }

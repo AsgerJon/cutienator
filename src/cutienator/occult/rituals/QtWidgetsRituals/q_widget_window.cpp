@@ -629,7 +629,19 @@ inline void QWidgetWindow::handleDragMoveEvent(QDragMoveEvent *event)
     }
 }
 #endif  // QT_CONFIG(draganddrop)
+
+//  from src/widgets/kernel/qwidgetwindow.cpp, line 1161, as _ZN13QWidgetWindow11nativeEventERK10QByteArrayPvPx
+inline bool QWidgetWindow::nativeEvent(const QByteArray &eventType, void *message, qintptr *result)
+{
+    return m_widget->nativeEvent(eventType, message, result);
+}
 //  -----------------------------------------------------------------------
+
+//  Only a class built on QWidgetWindow may call these functions of it.
+//  This one is, and makes them free for the rituals to call.
+struct OwnQWidgetWindow : QWidgetWindow {
+  using QWidgetWindow::nativeEvent;
+};
 
 //  A QWidgetWindow that Python can take functions over in. Every QWidgetWindow
 //  Python makes is one. Each function below asks the Python
@@ -642,53 +654,54 @@ typedef void * (*CuteQWidgetWindowCall1)(const void *, int *);
 typedef bool (*CuteQWidgetWindowCall2)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 typedef void (*CuteQWidgetWindowCall3)(const void *, QCloseEvent *, int *);
-typedef int (*CuteQWidgetWindowCall4)(const void *, int *);
-typedef const QSurfaceFormat * (*CuteQWidgetWindowCall5)(const void *, int *);
-typedef const QSize * (*CuteQWidgetWindowCall6)(const void *, int *);
-typedef void (*CuteQWidgetWindowCall7)(const void *, QExposeEvent *, int *);
-typedef void (*CuteQWidgetWindowCall8)(const void *, QResizeEvent *, int *);
-typedef void (*CuteQWidgetWindowCall9)(const void *, QPaintEvent *, int *);
-typedef void (*CuteQWidgetWindowCall10)(const void *, QMoveEvent *, int *);
-typedef void (*CuteQWidgetWindowCall11)(const void *, QFocusEvent *, int *);
+typedef bool (*CuteQWidgetWindowCall4)(const void *, const QByteArray *, void *, qintptr *, int *);
+typedef int (*CuteQWidgetWindowCall5)(const void *, int *);
+typedef const QSurfaceFormat * (*CuteQWidgetWindowCall6)(const void *, int *);
+typedef const QSize * (*CuteQWidgetWindowCall7)(const void *, int *);
+typedef void (*CuteQWidgetWindowCall8)(const void *, QExposeEvent *, int *);
+typedef void (*CuteQWidgetWindowCall9)(const void *, QResizeEvent *, int *);
+typedef void (*CuteQWidgetWindowCall10)(const void *, QPaintEvent *, int *);
+typedef void (*CuteQWidgetWindowCall11)(const void *, QMoveEvent *, int *);
 typedef void (*CuteQWidgetWindowCall12)(const void *, QFocusEvent *, int *);
-typedef void (*CuteQWidgetWindowCall13)(const void *, QShowEvent *, int *);
-typedef void (*CuteQWidgetWindowCall14)(const void *, QHideEvent *, int *);
-typedef void (*CuteQWidgetWindowCall15)(const void *, QKeyEvent *, int *);
+typedef void (*CuteQWidgetWindowCall13)(const void *, QFocusEvent *, int *);
+typedef void (*CuteQWidgetWindowCall14)(const void *, QShowEvent *, int *);
+typedef void (*CuteQWidgetWindowCall15)(const void *, QHideEvent *, int *);
 typedef void (*CuteQWidgetWindowCall16)(const void *, QKeyEvent *, int *);
-typedef void (*CuteQWidgetWindowCall17)(const void *, QMouseEvent *, int *);
+typedef void (*CuteQWidgetWindowCall17)(const void *, QKeyEvent *, int *);
 typedef void (*CuteQWidgetWindowCall18)(const void *, QMouseEvent *, int *);
 typedef void (*CuteQWidgetWindowCall19)(const void *, QMouseEvent *, int *);
 typedef void (*CuteQWidgetWindowCall20)(const void *, QMouseEvent *, int *);
+typedef void (*CuteQWidgetWindowCall21)(const void *, QMouseEvent *, int *);
 #if QT_CONFIG(wheelevent)
-typedef void (*CuteQWidgetWindowCall21)(const void *, QWheelEvent *, int *);
+typedef void (*CuteQWidgetWindowCall22)(const void *, QWheelEvent *, int *);
 #endif  // QT_CONFIG(wheelevent)
-typedef void (*CuteQWidgetWindowCall22)(const void *, QTouchEvent *, int *);
+typedef void (*CuteQWidgetWindowCall23)(const void *, QTouchEvent *, int *);
 #if QT_CONFIG(tabletevent)
-typedef void (*CuteQWidgetWindowCall23)(const void *, QTabletEvent *, int *);
+typedef void (*CuteQWidgetWindowCall24)(const void *, QTabletEvent *, int *);
 #endif  // QT_CONFIG(tabletevent)
-typedef void * (*CuteQWidgetWindowCall24)(const void *, int *);
+typedef void * (*CuteQWidgetWindowCall25)(const void *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQWidgetWindowCall25)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQWidgetWindowCall26)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQWidgetWindowCall26)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQWidgetWindowCall27)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQWidgetWindowCall27)(const void *, QChildEvent *, int *);
+typedef void (*CuteQWidgetWindowCall28)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQWidgetWindowCall28)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQWidgetWindowCall29)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQWidgetWindowCall29)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQWidgetWindowCall30)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQWidgetWindowCall31)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQWidgetWindow : public QWidgetWindow {
 public:
   using QWidgetWindow::QWidgetWindow;
-  void *taken[31] = {};
+  void *taken[32] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(accessibility)
@@ -711,127 +724,131 @@ public:
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK8QSurface11surfaceTypeEv")) {
+    if (!std::strcmp(key, "_ZN7QWindow11nativeEventERK10QByteArrayPvPx")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK8QSurface6formatEv")) {
+    if (!std::strcmp(key, "_ZNK8QSurface11surfaceTypeEv")) {
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK8QSurface4sizeEv")) {
+    if (!std::strcmp(key, "_ZNK8QSurface6formatEv")) {
       taken[6] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWindow11exposeEventEP12QExposeEvent")) {
+    if (!std::strcmp(key, "_ZNK8QSurface4sizeEv")) {
       taken[7] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWindow11resizeEventEP12QResizeEvent")) {
+    if (!std::strcmp(key, "_ZN7QWindow11exposeEventEP12QExposeEvent")) {
       taken[8] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWindow10paintEventEP11QPaintEvent")) {
+    if (!std::strcmp(key, "_ZN7QWindow11resizeEventEP12QResizeEvent")) {
       taken[9] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWindow9moveEventEP10QMoveEvent")) {
+    if (!std::strcmp(key, "_ZN7QWindow10paintEventEP11QPaintEvent")) {
       taken[10] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWindow12focusInEventEP11QFocusEvent")) {
+    if (!std::strcmp(key, "_ZN7QWindow9moveEventEP10QMoveEvent")) {
       taken[11] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWindow13focusOutEventEP11QFocusEvent")) {
+    if (!std::strcmp(key, "_ZN7QWindow12focusInEventEP11QFocusEvent")) {
       taken[12] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWindow9showEventEP10QShowEvent")) {
+    if (!std::strcmp(key, "_ZN7QWindow13focusOutEventEP11QFocusEvent")) {
       taken[13] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWindow9hideEventEP10QHideEvent")) {
+    if (!std::strcmp(key, "_ZN7QWindow9showEventEP10QShowEvent")) {
       taken[14] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWindow13keyPressEventEP9QKeyEvent")) {
+    if (!std::strcmp(key, "_ZN7QWindow9hideEventEP10QHideEvent")) {
       taken[15] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWindow15keyReleaseEventEP9QKeyEvent")) {
+    if (!std::strcmp(key, "_ZN7QWindow13keyPressEventEP9QKeyEvent")) {
       taken[16] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWindow15mousePressEventEP11QMouseEvent")) {
+    if (!std::strcmp(key, "_ZN7QWindow15keyReleaseEventEP9QKeyEvent")) {
       taken[17] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWindow17mouseReleaseEventEP11QMouseEvent")) {
+    if (!std::strcmp(key, "_ZN7QWindow15mousePressEventEP11QMouseEvent")) {
       taken[18] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWindow21mouseDoubleClickEventEP11QMouseEvent")) {
+    if (!std::strcmp(key, "_ZN7QWindow17mouseReleaseEventEP11QMouseEvent")) {
       taken[19] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWindow14mouseMoveEventEP11QMouseEvent")) {
+    if (!std::strcmp(key, "_ZN7QWindow21mouseDoubleClickEventEP11QMouseEvent")) {
       taken[20] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN7QWindow14mouseMoveEventEP11QMouseEvent")) {
+      taken[21] = call;
       return true;
     }
 #if QT_CONFIG(wheelevent)
     if (!std::strcmp(key, "_ZN7QWindow10wheelEventEP11QWheelEvent")) {
-      taken[21] = call;
+      taken[22] = call;
       return true;
     }
 #endif  // QT_CONFIG(wheelevent)
     if (!std::strcmp(key, "_ZN7QWindow10touchEventEP11QTouchEvent")) {
-      taken[22] = call;
+      taken[23] = call;
       return true;
     }
 #if QT_CONFIG(tabletevent)
     if (!std::strcmp(key, "_ZN7QWindow11tabletEventEP12QTabletEvent")) {
-      taken[23] = call;
+      taken[24] = call;
       return true;
     }
 #endif  // QT_CONFIG(tabletevent)
     if (!std::strcmp(key, "_ZNK8QSurface13surfaceHandleEv")) {
-      taken[24] = call;
+      taken[25] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[25] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[26] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[27] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[28] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[29] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[30] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[31] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -842,10 +859,10 @@ public:
   //  QAccessibleInterface *QWidgetWindow::accessibleRoot() const
   QAccessibleInterface *accessibleRoot() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQWidgetWindowCall0 call = reinterpret_cast<CuteQWidgetWindowCall0>(taken[0]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QAccessibleInterface *>(given);
+      int cuteHandled = 0;
+      CuteQWidgetWindowCall0 cuteCall = reinterpret_cast<CuteQWidgetWindowCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QAccessibleInterface *>(cuteGiven);
     }
     return QWidgetWindow::accessibleRoot();
   }
@@ -854,10 +871,10 @@ public:
   //  QObject *QWidgetWindow::focusObject() const
   QObject *focusObject() const override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQWidgetWindowCall1 call = reinterpret_cast<CuteQWidgetWindowCall1>(taken[1]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QObject *>(given);
+      int cuteHandled = 0;
+      CuteQWidgetWindowCall1 cuteCall = reinterpret_cast<CuteQWidgetWindowCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QObject *>(cuteGiven);
     }
     return QWidgetWindow::focusObject();
   }
@@ -866,10 +883,10 @@ public:
   //  bool QWidgetWindow::event(QEvent *a0)
   bool event(QEvent *a0) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQWidgetWindowCall2 call = reinterpret_cast<CuteQWidgetWindowCall2>(taken[2]);
-      bool given = call(this, a0, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQWidgetWindowCall2 cuteCall = reinterpret_cast<CuteQWidgetWindowCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QWidgetWindow::event(a0);
   }
@@ -878,197 +895,212 @@ public:
   //  void QWidgetWindow::closeEvent(QCloseEvent *a0)
   void closeEvent(QCloseEvent *a0) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQWidgetWindowCall3 call = reinterpret_cast<CuteQWidgetWindowCall3>(taken[3]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQWidgetWindowCall3 cuteCall = reinterpret_cast<CuteQWidgetWindowCall3>(taken[3]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWidgetWindow::closeEvent(a0);
   }
 
+  //  bool QWidgetWindow::nativeEvent(const QByteArray &eventType, void
+  //      *message, qintptr *result)
+  bool nativeEvent(
+      const QByteArray &eventType,
+      void *message,
+      qintptr *result) override {
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQWidgetWindowCall4 cuteCall = reinterpret_cast<CuteQWidgetWindowCall4>(taken[4]);
+      bool cuteGiven = cuteCall(this, &eventType, message, result, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QWidgetWindow::nativeEvent(eventType, message, result);
+  }
+
   //  SurfaceType QWindow::surfaceType() const
   QSurface::SurfaceType surfaceType() const override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQWidgetWindowCall4 call = reinterpret_cast<CuteQWidgetWindowCall4>(taken[4]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QSurface::SurfaceType>(given);
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQWidgetWindowCall5 cuteCall = reinterpret_cast<CuteQWidgetWindowCall5>(taken[5]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QSurface::SurfaceType>(cuteGiven);
     }
     return QWindow::surfaceType();
   }
 
   //  QSurfaceFormat QWindow::format() const
   QSurfaceFormat format() const override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQWidgetWindowCall5 call = reinterpret_cast<CuteQWidgetWindowCall5>(taken[5]);
-      const QSurfaceFormat * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQWidgetWindowCall6 cuteCall = reinterpret_cast<CuteQWidgetWindowCall6>(taken[6]);
+      const QSurfaceFormat * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QWindow::format();
   }
 
   //  QSize QWindow::size() const
   QSize size() const override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQWidgetWindowCall6 call = reinterpret_cast<CuteQWidgetWindowCall6>(taken[6]);
-      const QSize * given = call(this, &handled);
-      if (handled && given) return *given;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQWidgetWindowCall7 cuteCall = reinterpret_cast<CuteQWidgetWindowCall7>(taken[7]);
+      const QSize * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QWindow::size();
   }
 
   //  void QWindow::exposeEvent(QExposeEvent *a0)
   void exposeEvent(QExposeEvent *a0) override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQWidgetWindowCall7 call = reinterpret_cast<CuteQWidgetWindowCall7>(taken[7]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQWidgetWindowCall8 cuteCall = reinterpret_cast<CuteQWidgetWindowCall8>(taken[8]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWindow::exposeEvent(a0);
   }
 
   //  void QWindow::resizeEvent(QResizeEvent *a0)
   void resizeEvent(QResizeEvent *a0) override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQWidgetWindowCall8 call = reinterpret_cast<CuteQWidgetWindowCall8>(taken[8]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQWidgetWindowCall9 cuteCall = reinterpret_cast<CuteQWidgetWindowCall9>(taken[9]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWindow::resizeEvent(a0);
   }
 
   //  void QWindow::paintEvent(QPaintEvent *a0)
   void paintEvent(QPaintEvent *a0) override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQWidgetWindowCall9 call = reinterpret_cast<CuteQWidgetWindowCall9>(taken[9]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQWidgetWindowCall10 cuteCall = reinterpret_cast<CuteQWidgetWindowCall10>(taken[10]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWindow::paintEvent(a0);
   }
 
   //  void QWindow::moveEvent(QMoveEvent *a0)
   void moveEvent(QMoveEvent *a0) override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQWidgetWindowCall10 call = reinterpret_cast<CuteQWidgetWindowCall10>(taken[10]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQWidgetWindowCall11 cuteCall = reinterpret_cast<CuteQWidgetWindowCall11>(taken[11]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWindow::moveEvent(a0);
   }
 
   //  void QWindow::focusInEvent(QFocusEvent *a0)
   void focusInEvent(QFocusEvent *a0) override {
-    if (taken[11]) {
-      int handled = 0;
-      CuteQWidgetWindowCall11 call = reinterpret_cast<CuteQWidgetWindowCall11>(taken[11]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[12]) {
+      int cuteHandled = 0;
+      CuteQWidgetWindowCall12 cuteCall = reinterpret_cast<CuteQWidgetWindowCall12>(taken[12]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWindow::focusInEvent(a0);
   }
 
   //  void QWindow::focusOutEvent(QFocusEvent *a0)
   void focusOutEvent(QFocusEvent *a0) override {
-    if (taken[12]) {
-      int handled = 0;
-      CuteQWidgetWindowCall12 call = reinterpret_cast<CuteQWidgetWindowCall12>(taken[12]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[13]) {
+      int cuteHandled = 0;
+      CuteQWidgetWindowCall13 cuteCall = reinterpret_cast<CuteQWidgetWindowCall13>(taken[13]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWindow::focusOutEvent(a0);
   }
 
   //  void QWindow::showEvent(QShowEvent *a0)
   void showEvent(QShowEvent *a0) override {
-    if (taken[13]) {
-      int handled = 0;
-      CuteQWidgetWindowCall13 call = reinterpret_cast<CuteQWidgetWindowCall13>(taken[13]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[14]) {
+      int cuteHandled = 0;
+      CuteQWidgetWindowCall14 cuteCall = reinterpret_cast<CuteQWidgetWindowCall14>(taken[14]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWindow::showEvent(a0);
   }
 
   //  void QWindow::hideEvent(QHideEvent *a0)
   void hideEvent(QHideEvent *a0) override {
-    if (taken[14]) {
-      int handled = 0;
-      CuteQWidgetWindowCall14 call = reinterpret_cast<CuteQWidgetWindowCall14>(taken[14]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[15]) {
+      int cuteHandled = 0;
+      CuteQWidgetWindowCall15 cuteCall = reinterpret_cast<CuteQWidgetWindowCall15>(taken[15]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWindow::hideEvent(a0);
   }
 
   //  void QWindow::keyPressEvent(QKeyEvent *a0)
   void keyPressEvent(QKeyEvent *a0) override {
-    if (taken[15]) {
-      int handled = 0;
-      CuteQWidgetWindowCall15 call = reinterpret_cast<CuteQWidgetWindowCall15>(taken[15]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQWidgetWindowCall16 cuteCall = reinterpret_cast<CuteQWidgetWindowCall16>(taken[16]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWindow::keyPressEvent(a0);
   }
 
   //  void QWindow::keyReleaseEvent(QKeyEvent *a0)
   void keyReleaseEvent(QKeyEvent *a0) override {
-    if (taken[16]) {
-      int handled = 0;
-      CuteQWidgetWindowCall16 call = reinterpret_cast<CuteQWidgetWindowCall16>(taken[16]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[17]) {
+      int cuteHandled = 0;
+      CuteQWidgetWindowCall17 cuteCall = reinterpret_cast<CuteQWidgetWindowCall17>(taken[17]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWindow::keyReleaseEvent(a0);
   }
 
   //  void QWindow::mousePressEvent(QMouseEvent *a0)
   void mousePressEvent(QMouseEvent *a0) override {
-    if (taken[17]) {
-      int handled = 0;
-      CuteQWidgetWindowCall17 call = reinterpret_cast<CuteQWidgetWindowCall17>(taken[17]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[18]) {
+      int cuteHandled = 0;
+      CuteQWidgetWindowCall18 cuteCall = reinterpret_cast<CuteQWidgetWindowCall18>(taken[18]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWindow::mousePressEvent(a0);
   }
 
   //  void QWindow::mouseReleaseEvent(QMouseEvent *a0)
   void mouseReleaseEvent(QMouseEvent *a0) override {
-    if (taken[18]) {
-      int handled = 0;
-      CuteQWidgetWindowCall18 call = reinterpret_cast<CuteQWidgetWindowCall18>(taken[18]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[19]) {
+      int cuteHandled = 0;
+      CuteQWidgetWindowCall19 cuteCall = reinterpret_cast<CuteQWidgetWindowCall19>(taken[19]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWindow::mouseReleaseEvent(a0);
   }
 
   //  void QWindow::mouseDoubleClickEvent(QMouseEvent *a0)
   void mouseDoubleClickEvent(QMouseEvent *a0) override {
-    if (taken[19]) {
-      int handled = 0;
-      CuteQWidgetWindowCall19 call = reinterpret_cast<CuteQWidgetWindowCall19>(taken[19]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[20]) {
+      int cuteHandled = 0;
+      CuteQWidgetWindowCall20 cuteCall = reinterpret_cast<CuteQWidgetWindowCall20>(taken[20]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWindow::mouseDoubleClickEvent(a0);
   }
 
   //  void QWindow::mouseMoveEvent(QMouseEvent *a0)
   void mouseMoveEvent(QMouseEvent *a0) override {
-    if (taken[20]) {
-      int handled = 0;
-      CuteQWidgetWindowCall20 call = reinterpret_cast<CuteQWidgetWindowCall20>(taken[20]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[21]) {
+      int cuteHandled = 0;
+      CuteQWidgetWindowCall21 cuteCall = reinterpret_cast<CuteQWidgetWindowCall21>(taken[21]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWindow::mouseMoveEvent(a0);
   }
@@ -1076,11 +1108,11 @@ public:
 #if QT_CONFIG(wheelevent)
   //  void QWindow::wheelEvent(QWheelEvent *a0)
   void wheelEvent(QWheelEvent *a0) override {
-    if (taken[21]) {
-      int handled = 0;
-      CuteQWidgetWindowCall21 call = reinterpret_cast<CuteQWidgetWindowCall21>(taken[21]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[22]) {
+      int cuteHandled = 0;
+      CuteQWidgetWindowCall22 cuteCall = reinterpret_cast<CuteQWidgetWindowCall22>(taken[22]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWindow::wheelEvent(a0);
   }
@@ -1088,11 +1120,11 @@ public:
 
   //  void QWindow::touchEvent(QTouchEvent *a0)
   void touchEvent(QTouchEvent *a0) override {
-    if (taken[22]) {
-      int handled = 0;
-      CuteQWidgetWindowCall22 call = reinterpret_cast<CuteQWidgetWindowCall22>(taken[22]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[23]) {
+      int cuteHandled = 0;
+      CuteQWidgetWindowCall23 cuteCall = reinterpret_cast<CuteQWidgetWindowCall23>(taken[23]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWindow::touchEvent(a0);
   }
@@ -1100,11 +1132,11 @@ public:
 #if QT_CONFIG(tabletevent)
   //  void QWindow::tabletEvent(QTabletEvent *a0)
   void tabletEvent(QTabletEvent *a0) override {
-    if (taken[23]) {
-      int handled = 0;
-      CuteQWidgetWindowCall23 call = reinterpret_cast<CuteQWidgetWindowCall23>(taken[23]);
-      call(this, a0, &handled);
-      if (handled) return;
+    if (taken[24]) {
+      int cuteHandled = 0;
+      CuteQWidgetWindowCall24 cuteCall = reinterpret_cast<CuteQWidgetWindowCall24>(taken[24]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWindow::tabletEvent(a0);
   }
@@ -1112,11 +1144,11 @@ public:
 
   //  QPlatformSurface *QWindow::surfaceHandle() const
   QPlatformSurface *surfaceHandle() const override {
-    if (taken[24]) {
-      int handled = 0;
-      CuteQWidgetWindowCall24 call = reinterpret_cast<CuteQWidgetWindowCall24>(taken[24]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPlatformSurface *>(given);
+    if (taken[25]) {
+      int cuteHandled = 0;
+      CuteQWidgetWindowCall25 cuteCall = reinterpret_cast<CuteQWidgetWindowCall25>(taken[25]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlatformSurface *>(cuteGiven);
     }
     return QWindow::surfaceHandle();
   }
@@ -1124,11 +1156,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[25]) {
-      int handled = 0;
-      CuteQWidgetWindowCall25 call = reinterpret_cast<CuteQWidgetWindowCall25>(taken[25]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[26]) {
+      int cuteHandled = 0;
+      CuteQWidgetWindowCall26 cuteCall = reinterpret_cast<CuteQWidgetWindowCall26>(taken[26]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -1137,11 +1169,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[26]) {
-      int handled = 0;
-      CuteQWidgetWindowCall26 call = reinterpret_cast<CuteQWidgetWindowCall26>(taken[26]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[27]) {
+      int cuteHandled = 0;
+      CuteQWidgetWindowCall27 cuteCall = reinterpret_cast<CuteQWidgetWindowCall27>(taken[27]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -1150,11 +1182,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[27]) {
-      int handled = 0;
-      CuteQWidgetWindowCall27 call = reinterpret_cast<CuteQWidgetWindowCall27>(taken[27]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[28]) {
+      int cuteHandled = 0;
+      CuteQWidgetWindowCall28 cuteCall = reinterpret_cast<CuteQWidgetWindowCall28>(taken[28]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -1163,11 +1195,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[28]) {
-      int handled = 0;
-      CuteQWidgetWindowCall28 call = reinterpret_cast<CuteQWidgetWindowCall28>(taken[28]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[29]) {
+      int cuteHandled = 0;
+      CuteQWidgetWindowCall29 cuteCall = reinterpret_cast<CuteQWidgetWindowCall29>(taken[29]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -1176,11 +1208,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[29]) {
-      int handled = 0;
-      CuteQWidgetWindowCall29 call = reinterpret_cast<CuteQWidgetWindowCall29>(taken[29]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[30]) {
+      int cuteHandled = 0;
+      CuteQWidgetWindowCall30 cuteCall = reinterpret_cast<CuteQWidgetWindowCall30>(taken[30]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -1189,11 +1221,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[30]) {
-      int handled = 0;
-      CuteQWidgetWindowCall30 call = reinterpret_cast<CuteQWidgetWindowCall30>(taken[30]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[31]) {
+      int cuteHandled = 0;
+      CuteQWidgetWindowCall31 cuteCall = reinterpret_cast<CuteQWidgetWindowCall31>(taken[31]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -1594,3 +1626,21 @@ void ritual_set_13QWidgetWindow12m_dragTarget(
   self->m_dragTarget = QPointer<QWidget>(value);
 }
 #endif  // QT_CONFIG(draganddrop)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  bool QWidgetWindow::nativeEvent(const QByteArray &eventType, void
+//      *message, qintptr *result)
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZN13QWidgetWindow11nativeEventERK10QByteArrayPvPx(
+    QWidgetWindow *self,
+    const QByteArray *eventType,
+    void *message,
+    qintptr *result) {
+  return static_cast<OwnQWidgetWindow *>(self)->OwnQWidgetWindow::nativeEvent(
+      *eventType,
+      message,
+      result);
+}

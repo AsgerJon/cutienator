@@ -36,6 +36,7 @@
     "ritual_get_24QSSGRenderCustomMaterial8Property3pid": ["int", "address"],
     "ritual_set_24QSSGRenderCustomMaterial8Property3pid": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QSSGRenderCustomMaterial_Property": ["address"]
   }
 }

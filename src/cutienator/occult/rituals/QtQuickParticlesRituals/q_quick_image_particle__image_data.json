@@ -11,6 +11,7 @@
     ],
     "ritual_set_19QQuickImageParticle9ImageData6source": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickImageParticle_ImageData": ["address"]
   }
 }

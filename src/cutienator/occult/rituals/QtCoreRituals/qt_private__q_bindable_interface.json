@@ -48,6 +48,7 @@
     ],
     "ritual_set_9QtPrivate18QBindableInterface8metaType": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QtPrivate_QBindableInterface": ["address"]
   }
 }

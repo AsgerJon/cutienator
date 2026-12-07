@@ -23,6 +23,7 @@
     ],
     "ritual_ZN16QNearFieldTarget9RequestIdaSERKS0_": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QNearFieldTarget_RequestId": ["address"]
   }
 }

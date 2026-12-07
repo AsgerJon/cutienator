@@ -886,3 +886,40 @@ void ritual_map_drop_QHash_QMetaType_QString(
     QHash<QMetaType, QString> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  the QMetaType of QMetaType, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QMetaType() {
+  return new QMetaType(QMetaType::fromType<QMetaType>());
+}
+
+//  the QMetaType of QList<QMetaType>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QMetaType() {
+  return new QMetaType(QMetaType::fromType<QList<QMetaType>>());
+}
+
+//  the QMetaSequence of QList<QMetaType>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QMetaType() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QMetaType>>());
+}
+
+//  the QMetaType of QHash<QMetaType, QString>, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_QMetaType_QString() {
+  return new QMetaType(QMetaType::fromType<QHash<QMetaType, QString>>());
+}
+
+//  the QMetaAssociation of QHash<QMetaType, QString>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_QMetaType_QString() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<QMetaType, QString>>());
+}

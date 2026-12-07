@@ -5,7 +5,8 @@ QGStreamerInterface binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtMultimedia/6.12.0/QtMultimedia/spi/qgstreamerinterface.h, Qt 6.12.0.
-#  Changes made here are lost.
+#  Changes made here are lost, save 'gstPipeline', written by hand on
+#  2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -76,6 +77,12 @@ class QGStreamerInterface(CuteMixin, metaclass=MetaCute):
   - Each name of Qt's QGStreamerInterface that has no cute function yet,
     'createFrameFromGstBuffer', holds a function that raises
     'NotImplementedError', and its docstring says why.
+  - A class of a program built on QGStreamerInterface writes a function of
+    '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -120,14 +127,6 @@ class QGStreamerInterface(CuteMixin, metaclass=MetaCute):
   #  A class of a program that writes one of them anew is refused, since Qt
   #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
   __virtual_left_out__ = {
-      'gstPipeline': (
-          'GstPipeline *QGStreamerInterface::gstPipeline(QMediaPlayer *)',
-          'GstPipeline '
-          '*QGStreamerInterface::gstPipeline(QMediaCaptureSession *)',
-      ),
-      'gstBuffer': (
-          'GstBuffer *QGStreamerInterface::gstBuffer(const QVideoFrame &)',
-      ),
       'createFrameFromGstBuffer': (
           'QVideoFrame '
           'QGStreamerInterface::createFrameFromGstBuffer(GstBuffer *, '
@@ -151,6 +150,13 @@ class QGStreamerInterface(CuteMixin, metaclass=MetaCute):
                ('address', 'value', 'QtCore:QByteArray'),
                ('address', 'address', 'QtCore:QObject'),
            )),
+          ('_ZN19QGStreamerInterface25makeCustomGStreamerCameraEP11_GstElem'
+           'entP7QObject',
+           ('address', 'address', 'QtMultimedia:QCamera'),
+           (
+               ('address', 'memory', ''),
+               ('address', 'address', 'QtCore:QObject'),
+           )),
       ),
       'makeCustomGStreamerAudioInput': (
           ('_ZN19QGStreamerInterface29makeCustomGStreamerAudioInputERK10QBy'
@@ -166,6 +172,25 @@ class QGStreamerInterface(CuteMixin, metaclass=MetaCute):
            ('address', 'value', 'QtMultimedia:QAudioDevice'),
            (
                ('address', 'value', 'QtCore:QByteArray'),
+           )),
+      ),
+      'gstPipeline': (
+          ('_ZN19QGStreamerInterface11gstPipelineEP12QMediaPlayer',
+           ('address', 'memory', ''),
+           (
+               ('address', 'address', 'QtMultimedia:QMediaPlayer'),
+           )),
+          ('_ZN19QGStreamerInterface11gstPipelineEP20QMediaCaptureSession',
+           ('address', 'memory', ''),
+           (
+               ('address', 'address', 'QtMultimedia:QMediaCaptureSession'),
+           )),
+      ),
+      'gstBuffer': (
+          ('_ZN19QGStreamerInterface9gstBufferERK11QVideoFrame',
+           ('address', 'memory', ''),
+           (
+               ('address', 'value', 'QtMultimedia:QVideoFrame'),
            )),
       ),
   }
@@ -270,10 +295,8 @@ class QGStreamerInterface(CuteMixin, metaclass=MetaCute):
       no object.
     """
 
-  @overload(int, QObject)
-  @overload(int, NoneType)
-  @overload(NoneType, QObject)
-  @overload(NoneType, NoneType)
+  @overload(int, object)
+  @overload(NoneType, object)
   @abstract
   def makeCustomGStreamerCamera(
       self,
@@ -293,8 +316,8 @@ class QGStreamerInterface(CuteMixin, metaclass=MetaCute):
     ----------
 
     element : Optional[int]
-      The address of a 'GstElement', which no cute class stands for, as a
-      number: an int, passed on as it is. None is passed on as no address.
+      The address Qt hands, a whole number, as a 'c_void_p' of ctypes holds
+      it. None where Qt hands no address.
 
     parent : Optional[QObject]
       Passed on as the address of its C++ object. None is passed on as no
@@ -368,15 +391,18 @@ class QGStreamerInterface(CuteMixin, metaclass=MetaCute):
       A new cute QAudioDevice around the copy Qt gave back. Python owns it.
     """
 
-  @overload(QMediaPlayer)
-  @overload(NoneType)
+  @overload(object)
   @abstract
-  def gstPipeline(self, a0: Optional[QMediaPlayer]) -> Optional[int]:
+  def gstPipeline(self, a0: object) -> Optional[int]:
     """
-    Qt's 'GstPipeline *QGStreamerInterface::gstPipeline(QMediaPlayer *a0)',
-    an abstract method: a class built on QGStreamerInterface writes it, and
-    Qt calls what it wrote. worktoy's '@abstract' makes no object of a class
-    that leaves it unwritten.
+    Qt's 'GstPipeline *QGStreamerInterface::gstPipeline(QMediaPlayer *a0)'
+    and 'GstPipeline *QGStreamerInterface::gstPipeline(QMediaCaptureSession
+    *a0)', two abstract methods declared here as one, by hand: a class
+    built on QGStreamerInterface writes it, and Qt calls what it wrote, with
+    either. Each takes a class that waits, which a signature of an abstract
+    method writes 'object', so the two signatures of ClassGenerator are one,
+    which worktoy refuses twice. worktoy's '@abstract' makes no object of a
+    class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qgstreamerinterface.html#gstPipeline
@@ -384,46 +410,18 @@ class QGStreamerInterface(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    a0 : Optional[QMediaPlayer]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
+    a0 : object
+      The QMediaPlayer or the QMediaCaptureSession Qt hands, a cute object
+      of its C++ object, or None where Qt hands no object.
 
     Returns
     -------
 
     Optional[int]
-      The address Qt gave back, a 'GstPipeline *', as a number; None when Qt
-      gave back no address.
+      The address to give Qt, a whole number, or None for no address.
     """
 
-  @overload(QMediaCaptureSession)
-  @abstract
-  def gstPipeline(self, a0: Optional[QMediaCaptureSession]) -> Optional[int]:
-    """
-    Qt's 'GstPipeline *QGStreamerInterface::gstPipeline(QMediaCaptureSession
-    *a0)', an abstract method: a class built on QGStreamerInterface writes
-    it, and Qt calls what it wrote. worktoy's '@abstract' makes no object of
-    a class that leaves it unwritten.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qgstreamerinterface.html#gstPipeline
-
-    Parameters
-    ----------
-
-    a0 : Optional[QMediaCaptureSession]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'GstPipeline *', as a number; None when Qt
-      gave back no address.
-    """
-
-  @overload(QVideoFrame)
+  @overload(object)
   @abstract
   def gstBuffer(self, frame: QVideoFrame) -> Optional[int]:
     """
@@ -445,8 +443,7 @@ class QGStreamerInterface(CuteMixin, metaclass=MetaCute):
     -------
 
     Optional[int]
-      The address Qt gave back, a 'GstBuffer *', as a number; None when Qt
-      gave back no address.
+      The address to give Qt, a whole number, or None for no address.
     """
 
   @staticmethod

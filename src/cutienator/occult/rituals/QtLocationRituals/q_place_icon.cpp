@@ -160,3 +160,34 @@ extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QPlaceIcon(QList<QPlaceIcon> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QPlaceIcon, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QPlaceIcon() {
+  return new QMetaType(QMetaType::fromType<QPlaceIcon>());
+}
+
+//  the meta-object moc wrote for QPlaceIcon, which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QPlaceIcon() {
+  return &QPlaceIcon::staticMetaObject;
+}
+
+//  the QMetaType of QList<QPlaceIcon>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QPlaceIcon() {
+  return new QMetaType(QMetaType::fromType<QList<QPlaceIcon>>());
+}
+
+//  the QMetaSequence of QList<QPlaceIcon>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QPlaceIcon() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QPlaceIcon>>());
+}

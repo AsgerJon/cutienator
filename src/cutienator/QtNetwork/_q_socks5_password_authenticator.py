@@ -318,10 +318,15 @@ class QSocks5PasswordAuthenticator(QSocks5Authenticator):
     #  bool QSocks5PasswordAuthenticator::beginAuthenticate(QTcpSocket
     #      *socket, bool *completed)
     completed = ctypes.c_bool()
-    given = self.uglySide.call(
+    ritual = (
         'ritual_ZN28QSocks5PasswordAuthenticator17beginAuthenticateEP10QTcp'
-        'SocketPb',
-        self._addressOf(socket), ctypes.addressof(completed),
+        'SocketPb')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN28QSocks5PasswordAuthenticator17beginAuthenticateEP'
+          '10QTcpSocketPb')
+    given = self.uglySide.call(
+        ritual, self._addressOf(socket), ctypes.addressof(completed),
     )
     return given, completed.value
 
@@ -355,10 +360,15 @@ class QSocks5PasswordAuthenticator(QSocks5Authenticator):
     #  bool QSocks5PasswordAuthenticator::continueAuthenticate(QTcpSocket
     #      *socket, bool *completed)
     completed = ctypes.c_bool()
-    given = self.uglySide.call(
+    ritual = (
         'ritual_ZN28QSocks5PasswordAuthenticator20continueAuthenticateEP10Q'
-        'TcpSocketPb',
-        self._addressOf(socket), ctypes.addressof(completed),
+        'TcpSocketPb')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN28QSocks5PasswordAuthenticator20continueAuthenticat'
+          'eEP10QTcpSocketPb')
+    given = self.uglySide.call(
+        ritual, self._addressOf(socket), ctypes.addressof(completed),
     )
     return given, completed.value
 

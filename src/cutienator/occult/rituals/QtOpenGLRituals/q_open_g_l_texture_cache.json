@@ -38,6 +38,7 @@
     ],
     "ritual_own_ZN19QOpenGLTextureCache12freeResourceEP14QOpenGLContext": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpenGLTextureCache": ["address"]
   }
 }

@@ -74,6 +74,10 @@
     "ritual_get_18QQuick3DPickResult9m_hitType": ["int", "address"],
     "ritual_set_18QQuick3DPickResult9m_hitType": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QQuick3DPickResult": ["address"],
+    "ritual_method_list_QQuick3DPickResult": ["address"],
+    "ritual_list_meta_type_QQuick3DPickResult": ["address"],
+    "ritual_list_meta_sequence_QQuick3DPickResult": ["address"]
   }
 }

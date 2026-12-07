@@ -124,6 +124,7 @@
     ],
     "ritual_ZN27QQuickBasePositionerPrivate14unwatchChangesEP10QQuickItem": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickBasePositionerPrivate": ["address"]
   }
 }

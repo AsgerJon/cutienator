@@ -115,6 +115,11 @@
     "ritual_qset_at_QPersistentModelIndex": [
       "address", "address", "long long"
     ],
-    "ritual_qset_drop_QPersistentModelIndex": ["nothing", "address"]
+    "ritual_qset_drop_QPersistentModelIndex": ["nothing", "address"],
+    "ritual_meta_type_QPersistentModelIndex": ["address"],
+    "ritual_list_meta_type_QPersistentModelIndex": ["address"],
+    "ritual_list_meta_sequence_QPersistentModelIndex": ["address"],
+    "ritual_qset_meta_type_QPersistentModelIndex": ["address"],
+    "ritual_qset_meta_sequence_QPersistentModelIndex": ["address"]
   }
 }

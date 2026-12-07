@@ -22,6 +22,7 @@
     "ritual_get_27QQmlFileSelectorInterceptor1d": ["address", "address"],
     "ritual_set_27QQmlFileSelectorInterceptor1d": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlFileSelectorInterceptor": ["address"]
   }
 }

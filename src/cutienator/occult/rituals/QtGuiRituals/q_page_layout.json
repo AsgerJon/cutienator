@@ -79,6 +79,7 @@
     ],
     "ritual_ZNK11QPageLayout6equalsERKS_": ["bool", "address", "address"],
     "ritual_ZeqRK11QPageLayoutS1_": ["bool", "address", "address"],
-    "ritual_ZneRK11QPageLayoutS1_": ["bool", "address", "address"]
+    "ritual_ZneRK11QPageLayoutS1_": ["bool", "address", "address"],
+    "ritual_meta_type_QPageLayout": ["address"]
   }
 }

@@ -11,6 +11,7 @@
 #include <QtQuick3DPhysics/private/qphysicscommands_p.h>
 #include <QtQuick3DPhysics/private/qdynamicrigidbody_p.h>
 #include <QtGui/qquaternion.h>
+#include <cstring>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -29,6 +30,38 @@ inline QPhysicsCommand::~QPhysicsCommand()
 inline QPhysicsCommandSetAngularVelocity::~QPhysicsCommandSetAngularVelocity()
     = default;
 //  -----------------------------------------------------------------------
+
+//  A QPhysicsCommandSetAngularVelocity that Python can take functions over in. Every QPhysicsCommandSetAngularVelocity
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+typedef void (*CuteQPhysicsCommandSetAngularVelocityCall0)(const void *, const QDynamicRigidBody *, physx::PxRigidBody *, int *);
+class CuteQPhysicsCommandSetAngularVelocity : public QPhysicsCommandSetAngularVelocity {
+public:
+  using QPhysicsCommandSetAngularVelocity::QPhysicsCommandSetAngularVelocity;
+  void *taken[1] = {};
+
+  bool take(const char *key, void *call) {
+    if (!std::strcmp(key, "_ZN15QPhysicsCommand7executeERK17QDynamicRigidBodyRN5physx11PxRigidBodyE")) {
+      taken[0] = call;
+      return true;
+    }
+    return false;
+  }
+
+  //  void QPhysicsCommandSetAngularVelocity::execute(const
+  //      QDynamicRigidBody &rigidBody, physx::PxRigidBody &body)
+  void execute(
+      const QDynamicRigidBody &rigidBody,
+      physx::PxRigidBody &body) override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQPhysicsCommandSetAngularVelocityCall0 cuteCall = reinterpret_cast<CuteQPhysicsCommandSetAngularVelocityCall0>(taken[0]);
+      cuteCall(this, &rigidBody, &body, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QPhysicsCommandSetAngularVelocity::execute(rigidBody, body);
+  }
+};
 
 //  QPhysicsCommandSetAngularVelocity::~QPhysicsCommandSetAngularVelocity()
 extern "C" Q_DECL_EXPORT
@@ -68,4 +101,27 @@ void ritual_set_33QPhysicsCommandSetAngularVelocity15angularVelocity(
     QPhysicsCommandSetAngularVelocity *self,
     const QVector3D *value) {
   self->angularVelocity = *value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  a Python function taken by a CuteQPhysicsCommandSetAngularVelocity, for
+//      the function named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QPhysicsCommandSetAngularVelocity(
+    QPhysicsCommandSetAngularVelocity *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQPhysicsCommandSetAngularVelocity *>(self)->take(key, call);
+}
+
+//  the QMetaType of QPhysicsCommandSetAngularVelocity, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QPhysicsCommandSetAngularVelocity() {
+  return new QMetaType(QMetaType::fromType<QPhysicsCommandSetAngularVelocity>());
 }

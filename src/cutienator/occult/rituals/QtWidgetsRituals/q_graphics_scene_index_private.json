@@ -28,6 +28,10 @@
     "ritual_get_26QGraphicsSceneIndexPrivate5scene": ["address", "address"],
     "ritual_set_26QGraphicsSceneIndexPrivate5scene": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QGraphicsSceneIndexPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QGraphicsSceneIndexPrivate": ["address"]
   }
 }

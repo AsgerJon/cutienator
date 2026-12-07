@@ -12,6 +12,7 @@
     ],
     "ritual_ZN18QXmlEntityResolver13resolveEntityERK7QStringS2_RP15QXmlInputSource": [
       "bool", "address", "text", "text", "address"
-    ]
+    ],
+    "ritual_meta_type_QXmlEntityResolver": ["address"]
   }
 }

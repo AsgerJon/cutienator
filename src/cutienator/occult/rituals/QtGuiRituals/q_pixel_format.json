@@ -58,6 +58,8 @@
     "ritual_get_12QPixelFormat4data": ["unsigned long long", "address"],
     "ritual_set_12QPixelFormat4data": [
       "nothing", "address", "unsigned long long"
-    ]
+    ],
+    "ritual_meta_type_QPixelFormat": ["address"],
+    "ritual_method_list_QPixelFormat": ["address"]
   }
 }

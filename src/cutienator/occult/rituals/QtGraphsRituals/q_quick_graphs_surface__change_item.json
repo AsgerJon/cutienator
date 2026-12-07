@@ -37,6 +37,9 @@
     ],
     "ritual_list_drop_QQuickGraphsSurface__ChangeItem": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickGraphsSurface_ChangeItem": ["address"],
+    "ritual_list_meta_type_QQuickGraphsSurface__ChangeItem": ["address"],
+    "ritual_list_meta_sequence_QQuickGraphsSurface__ChangeItem": ["address"]
   }
 }

@@ -73,6 +73,9 @@
     ],
     "ritual_ZN21QSvgAbstractAnimation9setEasingESt10unique_ptrI19QSvgEasingInterfaceSt14default_deleteIS1_EE": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSvgAbstractAnimation": ["address"],
+    "ritual_list_meta_type_QSvgAbstractAnimation_ptr": ["address"],
+    "ritual_list_meta_sequence_QSvgAbstractAnimation_ptr": ["address"]
   }
 }

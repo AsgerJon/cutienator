@@ -11,6 +11,7 @@
     "ritual_get_25QCRhiUncachedPathDrawArgs10pathsCount": ["int", "address"],
     "ritual_set_25QCRhiUncachedPathDrawArgs10pathsCount": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QCRhiUncachedPathDrawArgs": ["address"]
   }
 }

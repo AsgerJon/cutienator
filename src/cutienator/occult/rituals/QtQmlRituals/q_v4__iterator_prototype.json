@@ -13,6 +13,7 @@
     ],
     "ritual_ZN3QV417IteratorPrototype22createIterResultObjectEPNS_15ExecutionEngineERKNS_5ValueEb": [
       "unsigned long long", "address", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QV4_IteratorPrototype": ["address"]
   }
 }

@@ -105,6 +105,14 @@ else:
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QSql',)
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_q_sql_table_model_private',
+       'QSqlTableModelPrivate.ModifiedRow'):
+          'QSqlTableModelPrivate.ModifiedRow',
+  }
 
 
   def __getattr__(name: str) -> Any:

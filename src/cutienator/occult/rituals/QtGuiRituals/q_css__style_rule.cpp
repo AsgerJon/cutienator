@@ -120,3 +120,34 @@ void ritual_list_drop_QCss__StyleRule(QList<QCss::StyleRule> *self) {
 
 #endif  // !defined(QT_NO_CSSPARSER)
 #endif  // QT_CONFIG(cssparser)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(cssparser)
+#if !defined(QT_NO_CSSPARSER)
+
+//  the QMetaType of QCss::StyleRule, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QCss_StyleRule() {
+  return new QMetaType(QMetaType::fromType<QCss::StyleRule>());
+}
+
+//  the QMetaType of QList<QCss::StyleRule>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QCss__StyleRule() {
+  return new QMetaType(QMetaType::fromType<QList<QCss::StyleRule>>());
+}
+
+//  the QMetaSequence of QList<QCss::StyleRule>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QCss__StyleRule() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QCss::StyleRule>>());
+}
+
+#endif  // !defined(QT_NO_CSSPARSER)
+#endif  // QT_CONFIG(cssparser)

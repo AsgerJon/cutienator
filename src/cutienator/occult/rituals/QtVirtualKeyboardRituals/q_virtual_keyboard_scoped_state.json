@@ -16,6 +16,7 @@
     "ritual_get_27QVirtualKeyboardScopedState5state": ["int", "address"],
     "ritual_set_27QVirtualKeyboardScopedState5state": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QVirtualKeyboardScopedState": ["address"]
   }
 }

@@ -47,6 +47,7 @@
     ],
     "ritual_ZN21QQuickStackTransition12replaceEnterEN15QQuickStackView9OperationEP18QQuickStackElementPS0_": [
       "address", "int", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickStackTransition": ["address"]
   }
 }

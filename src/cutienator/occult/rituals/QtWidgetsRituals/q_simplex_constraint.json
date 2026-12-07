@@ -31,6 +31,9 @@
     "ritual_get_18QSimplexConstraint9variables": ["address", "address"],
     "ritual_set_18QSimplexConstraint9variables": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSimplexConstraint": ["address"],
+    "ritual_list_meta_type_QSimplexConstraint_ptr": ["address"],
+    "ritual_list_meta_sequence_QSimplexConstraint_ptr": ["address"]
   }
 }

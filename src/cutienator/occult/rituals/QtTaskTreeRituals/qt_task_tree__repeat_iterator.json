@@ -6,6 +6,7 @@
   "sigils": {
     "ritual_ZN10QtTaskTree14RepeatIteratorC1Ex": ["address", "long long"],
     "ritual_ZN10QtTaskTree14RepeatIteratorD1Ev": ["nothing", "address"],
-    "ritual_ZN10QtTaskTree14RepeatIteratorC1ERKS0_": ["address", "address"]
+    "ritual_ZN10QtTaskTree14RepeatIteratorC1ERKS0_": ["address", "address"],
+    "ritual_meta_type_QtTaskTree_RepeatIterator": ["address"]
   }
 }

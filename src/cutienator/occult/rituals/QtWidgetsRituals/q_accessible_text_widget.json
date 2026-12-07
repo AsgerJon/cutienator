@@ -127,6 +127,19 @@
     ],
     "ritual_own_ZNK21QAccessibleTextWidget17scrollBarPositionEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_own_ZNK21QAccessibleTextWidget9selectionEiPiS0_": [
+      "nothing", "address", "int", "address", "address"
+    ],
+    "ritual_own_ZNK21QAccessibleTextWidget16textBeforeOffsetEiN11QAccessible16TextBoundaryTypeEPiS2_": [
+      "text", "address", "int", "int", "address", "address"
+    ],
+    "ritual_own_ZNK21QAccessibleTextWidget15textAfterOffsetEiN11QAccessible16TextBoundaryTypeEPiS2_": [
+      "text", "address", "int", "int", "address", "address"
+    ],
+    "ritual_own_ZNK21QAccessibleTextWidget12textAtOffsetEiN11QAccessible16TextBoundaryTypeEPiS2_": [
+      "text", "address", "int", "int", "address", "address"
+    ],
+    "ritual_meta_type_QAccessibleTextWidget": ["address"]
   }
 }

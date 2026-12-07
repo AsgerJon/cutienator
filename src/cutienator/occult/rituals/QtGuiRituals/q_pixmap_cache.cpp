@@ -97,3 +97,15 @@ extern "C" Q_DECL_EXPORT
 QPixmapCache *ritual_ZN12QPixmapCacheC1ERKS_(const QPixmapCache *other) {
   return new QPixmapCache(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QPixmapCache, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QPixmapCache() {
+  return new QMetaType(QMetaType::fromType<QPixmapCache>());
+}

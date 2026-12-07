@@ -29,6 +29,7 @@
     "ritual_set_12AxisRenderer9DragState5delta": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN12AxisRenderer9DragStateD1Ev": ["nothing", "address"]
+    "ritual_ZN12AxisRenderer9DragStateD1Ev": ["nothing", "address"],
+    "ritual_meta_type_AxisRenderer_DragState": ["address"]
   }
 }

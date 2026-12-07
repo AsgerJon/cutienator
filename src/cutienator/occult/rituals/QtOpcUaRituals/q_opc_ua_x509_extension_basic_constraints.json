@@ -27,6 +27,7 @@
     ],
     "ritual_ZNK35QOpcUaX509ExtensionBasicConstraints10pathLengthEv": [
       "int", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpcUaX509ExtensionBasicConstraints": ["address"]
   }
 }

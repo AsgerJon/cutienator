@@ -23,6 +23,7 @@
     ],
     "ritual_set_16QQmlMetaTypeData18CompositeMetaTypes8listType": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlMetaTypeData_CompositeMetaTypes": ["address"]
   }
 }

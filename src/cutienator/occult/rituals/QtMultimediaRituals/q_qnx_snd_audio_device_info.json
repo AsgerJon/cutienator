@@ -8,6 +8,7 @@
     "ritual_ZN22QQnxSndAudioDeviceInfoC1ERK10QByteArrayRK7QStringN12QAudioDevice4ModeE": [
       "address", "address", "text", "int"
     ],
-    "ritual_ZN22QQnxSndAudioDeviceInfoD1Ev": ["nothing", "address"]
+    "ritual_ZN22QQnxSndAudioDeviceInfoD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QQnxSndAudioDeviceInfo": ["address"]
   }
 }

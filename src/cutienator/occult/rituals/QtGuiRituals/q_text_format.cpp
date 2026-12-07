@@ -463,3 +463,34 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_11QTextFormat11format_type(QTextFormat *self, qint32 value) {
   self->format_type = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QTextFormat, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QTextFormat() {
+  return new QMetaType(QMetaType::fromType<QTextFormat>());
+}
+
+//  the meta-object moc wrote for QTextFormat, which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QTextFormat() {
+  return &QTextFormat::staticMetaObject;
+}
+
+//  the QMetaType of QList<QTextFormat>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QTextFormat() {
+  return new QMetaType(QMetaType::fromType<QList<QTextFormat>>());
+}
+
+//  the QMetaSequence of QList<QTextFormat>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QTextFormat() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QTextFormat>>());
+}

@@ -23,6 +23,7 @@
     "ritual_ZN16QOpcUaErrorState14setIgnoreErrorEb": [
       "nothing", "address", "bool"
     ],
-    "ritual_ZNK16QOpcUaErrorState11ignoreErrorEv": ["bool", "address"]
+    "ritual_ZNK16QOpcUaErrorState11ignoreErrorEv": ["bool", "address"],
+    "ritual_meta_type_QOpcUaErrorState": ["address"]
   }
 }

@@ -11,6 +11,9 @@
     ],
     "ritual_ZN12QRhiCallback12onRhiCleanupER4QRhi": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN12QRhiCallbackC1Ev": ["address"],
+    "ritual_take_QRhiCallback": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QRhiCallback": ["address"]
   }
 }

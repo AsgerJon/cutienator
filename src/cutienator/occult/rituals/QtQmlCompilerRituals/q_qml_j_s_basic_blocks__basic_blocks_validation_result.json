@@ -25,6 +25,9 @@
     ],
     "ritual_set_17QQmlJSBasicBlocks27BasicBlocksValidationResult12errorMessage": [
       "nothing", "address", "text"
+    ],
+    "ritual_meta_type_QQmlJSBasicBlocks_BasicBlocksValidationResult": [
+      "address"
     ]
   }
 }

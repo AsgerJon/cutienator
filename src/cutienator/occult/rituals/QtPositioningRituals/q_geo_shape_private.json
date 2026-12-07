@@ -23,6 +23,7 @@
     "ritual_ZNK16QGeoShapePrivate4hashEm": ["size_t", "address", "size_t"],
     "ritual_take_QGeoShapePrivate": ["bool", "address", "chars", "address"],
     "ritual_get_16QGeoShapePrivate4type": ["int", "address"],
-    "ritual_set_16QGeoShapePrivate4type": ["nothing", "address", "int"]
+    "ritual_set_16QGeoShapePrivate4type": ["nothing", "address", "int"],
+    "ritual_meta_type_QGeoShapePrivate": ["address"]
   }
 }

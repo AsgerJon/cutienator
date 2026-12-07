@@ -3538,6 +3538,26 @@ class QString(CuteMixin, metaclass=MetaCute):
         CuteMixin._valueOf(s1), s2, cs.value,
     )
 
+  @overload(str, str)
+  @overload(str, str, Qt.CaseSensitivity)
+  @overload(str, QLatin1String)
+  @overload(str, QLatin1String, Qt.CaseSensitivity)
+  @overload(QLatin1String, str)
+  @overload(QLatin1String, str, Qt.CaseSensitivity)
+  def compare(self, *args: object, **kwargs: object) -> int:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QString.compare(...)', which calls
+    one of:
+    - Qt's 'static int QString::compare(const QString &s1, const QString &s2,
+      Qt::CaseSensitivity cs)'
+    - Qt's 'static int QString::compare(const QString &s1, QLatin1StringView
+      s2, Qt::CaseSensitivity cs)'
+    - Qt's 'static int QString::compare(QLatin1StringView s1, const QString
+      &s2, Qt::CaseSensitivity cs)'
+    """
+    return QString.compare(*args, **kwargs)
+
   @overload(str)
   def localeAwareCompare(self, s: str) -> int:
     """
@@ -3578,6 +3598,16 @@ class QString(CuteMixin, metaclass=MetaCute):
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN7QString18localeAwareCompareERKS_S1_', s1, s2,
     )
+
+  @overload(str, str)
+  def localeAwareCompare(self, *args: object, **kwargs: object) -> int:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QString.localeAwareCompare(...)',
+    which calls Qt's 'static int QString::localeAwareCompare(const QString
+    &s1, const QString &s2)'.
+    """
+    return QString.localeAwareCompare(*args, **kwargs)
 
   @overload()
   @overload(int)
@@ -4101,14 +4131,6 @@ class QString(CuteMixin, metaclass=MetaCute):
     )
     return Rituals.takeText(address)
 
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
   @staticmethod
   def _cutPrintf(format: bytes) -> Tuple[Tuple[Any, ...], ...]:
     """
@@ -4417,6 +4439,14 @@ class QString(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK7QStringcvSt17basic_string_viewIDsSt11char_traitsIDsEEE'
         'v')
     return data.decode(QString._stdTextEncoding(2), 'surrogatepass')
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   def __iter__(self) -> Iterator[QChar]:
     """

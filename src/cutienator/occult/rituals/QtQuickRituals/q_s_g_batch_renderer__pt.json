@@ -17,6 +17,7 @@
     "ritual_get_16QSGBatchRenderer2Pt1x": ["float", "address"],
     "ritual_set_16QSGBatchRenderer2Pt1x": ["nothing", "address", "float"],
     "ritual_get_16QSGBatchRenderer2Pt1y": ["float", "address"],
-    "ritual_set_16QSGBatchRenderer2Pt1y": ["nothing", "address", "float"]
+    "ritual_set_16QSGBatchRenderer2Pt1y": ["nothing", "address", "float"],
+    "ritual_meta_type_QSGBatchRenderer_Pt": ["address"]
   }
 }

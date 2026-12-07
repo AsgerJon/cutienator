@@ -45,6 +45,9 @@
     "ritual_list_add_QColorVector": ["nothing", "address", "address"],
     "ritual_list_size_QColorVector": ["long long", "address"],
     "ritual_list_at_QColorVector": ["address", "address", "long long"],
-    "ritual_list_drop_QColorVector": ["nothing", "address"]
+    "ritual_list_drop_QColorVector": ["nothing", "address"],
+    "ritual_meta_type_QColorVector": ["address"],
+    "ritual_list_meta_type_QColorVector": ["address"],
+    "ritual_list_meta_sequence_QColorVector": ["address"]
   }
 }

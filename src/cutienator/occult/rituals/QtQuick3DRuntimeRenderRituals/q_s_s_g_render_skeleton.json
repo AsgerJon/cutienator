@@ -32,6 +32,7 @@
     "ritual_get_18QSSGRenderSkeleton9boneCount": ["unsigned int", "address"],
     "ritual_set_18QSSGRenderSkeleton9boneCount": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QSSGRenderSkeleton": ["address"]
   }
 }

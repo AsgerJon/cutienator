@@ -463,6 +463,7 @@
     ],
     "ritual_ZN16QOpenGLFunctionsC1ERKS_": ["address", "address"],
     "ritual_get_16QOpenGLFunctions5d_ptr": ["address", "address"],
-    "ritual_set_16QOpenGLFunctions5d_ptr": ["nothing", "address", "address"]
+    "ritual_set_16QOpenGLFunctions5d_ptr": ["nothing", "address", "address"],
+    "ritual_meta_type_QOpenGLFunctions": ["address"]
   }
 }

@@ -27,6 +27,7 @@
     "ritual_get_19QListViewLayoutInfo4flow": ["int", "address"],
     "ritual_set_19QListViewLayoutInfo4flow": ["nothing", "address", "int"],
     "ritual_get_19QListViewLayoutInfo3max": ["int", "address"],
-    "ritual_set_19QListViewLayoutInfo3max": ["nothing", "address", "int"]
+    "ritual_set_19QListViewLayoutInfo3max": ["nothing", "address", "int"],
+    "ritual_meta_type_QListViewLayoutInfo": ["address"]
   }
 }

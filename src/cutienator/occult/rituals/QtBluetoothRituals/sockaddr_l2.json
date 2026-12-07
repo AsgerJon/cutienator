@@ -23,6 +23,7 @@
     "ritual_get_11sockaddr_l214l2_bdaddr_type": ["unsigned char", "address"],
     "ritual_set_11sockaddr_l214l2_bdaddr_type": [
       "nothing", "address", "unsigned char"
-    ]
+    ],
+    "ritual_meta_type_sockaddr_l2": ["address"]
   }
 }

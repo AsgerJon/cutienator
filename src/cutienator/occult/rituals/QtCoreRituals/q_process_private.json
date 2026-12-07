@@ -91,6 +91,7 @@
     "ritual_set_15QProcessPrivate19emittedBytesWritten": [
       "nothing", "address", "bool"
     ],
-    "ritual_ZN15QProcessPrivateC1Ev": ["address"]
+    "ritual_ZN15QProcessPrivateC1Ev": ["address"],
+    "ritual_meta_type_QProcessPrivate": ["address"]
   }
 }

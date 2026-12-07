@@ -36,6 +36,7 @@
     "ritual_drop_QDesignerPromotionInterface__QSet_QString": [
       "nothing", "address"
     ],
-    "ritual_ZN27QDesignerPromotionInterfaceC1Ev": ["address"]
+    "ritual_ZN27QDesignerPromotionInterfaceC1Ev": ["address"],
+    "ritual_meta_type_QDesignerPromotionInterface": ["address"]
   }
 }

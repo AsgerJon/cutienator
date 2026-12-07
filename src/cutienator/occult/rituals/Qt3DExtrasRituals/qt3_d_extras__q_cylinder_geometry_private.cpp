@@ -601,3 +601,16 @@ QByteArray *ritual_ZNK10Qt3DExtras24QCylinderGeometryPrivate17generateIndexDataE
     const Qt3DExtras::QCylinderGeometryPrivate *self) {
   return new QByteArray(self->generateIndexData());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of Qt3DExtras::QCylinderGeometryPrivate, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_Qt3DExtras_QCylinderGeometryPrivate() {
+  return new QMetaType(QMetaType::fromType<Qt3DExtras::QCylinderGeometryPrivate>());
+}

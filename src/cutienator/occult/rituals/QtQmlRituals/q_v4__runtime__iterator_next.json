@@ -10,6 +10,7 @@
     ],
     "ritual_ZN3QV47Runtime12IteratorNextD1Ev": ["nothing", "address"],
     "ritual_ZN3QV47Runtime12IteratorNextC1Ev": ["address"],
-    "ritual_ZN3QV47Runtime12IteratorNextC1ERKS1_": ["address", "address"]
+    "ritual_ZN3QV47Runtime12IteratorNextC1ERKS1_": ["address", "address"],
+    "ritual_meta_type_QV4_Runtime_IteratorNext": ["address"]
   }
 }

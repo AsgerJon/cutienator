@@ -12,6 +12,7 @@
     "ritual_ZN32QQmlPendingGroupPropertyBindingsC1Ev": ["address"],
     "ritual_ZN32QQmlPendingGroupPropertyBindingsC1ERKS_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlPendingGroupPropertyBindings": ["address"]
   }
 }

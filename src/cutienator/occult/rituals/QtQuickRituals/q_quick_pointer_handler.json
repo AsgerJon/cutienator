@@ -203,6 +203,8 @@
     "ritual_list_drop_QQuickPointerHandler_ptr": ["nothing", "address"],
     "ritual_own_ZN20QQuickPointerHandler13onGrabChangedEPS_N15QPointingDevice14GrabTransitionEP13QPointerEventR11QEventPoint": [
       "nothing", "address", "address", "int", "address", "address"
-    ]
+    ],
+    "ritual_list_meta_type_QQuickPointerHandler_ptr": ["address"],
+    "ritual_list_meta_sequence_QQuickPointerHandler_ptr": ["address"]
   }
 }

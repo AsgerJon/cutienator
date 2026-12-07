@@ -52,6 +52,7 @@
     ],
     "ritual_set_22QQuickContext2DTexture17CanvasChangeEvent12antialiasing": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QQuickContext2DTexture_CanvasChangeEvent": ["address"]
   }
 }

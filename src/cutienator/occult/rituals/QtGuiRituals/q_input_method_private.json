@@ -32,6 +32,10 @@
     "ritual_get_19QInputMethodPrivate11testContext": ["address", "address"],
     "ritual_set_19QInputMethodPrivate11testContext": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QInputMethodPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QInputMethodPrivate": ["address"]
   }
 }

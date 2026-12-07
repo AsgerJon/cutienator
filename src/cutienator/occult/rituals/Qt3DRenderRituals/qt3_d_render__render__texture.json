@@ -99,6 +99,7 @@
     ],
     "ritual_drop_Qt3DRender_Render_Texture__qsp_Qt3DRender_QTextureGenerator": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_Render_Texture": ["address"]
   }
 }

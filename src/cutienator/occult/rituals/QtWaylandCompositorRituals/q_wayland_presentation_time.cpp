@@ -174,3 +174,27 @@ void ritual_own_ZN24QWaylandPresentationTime10initializeEv(
 }
 
 #endif  // QT_CONFIG(wayland_compositor_quick)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(wayland_compositor_quick)
+
+//  the QMetaType of QWaylandPresentationTime, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QWaylandPresentationTime() {
+  return new QMetaType(QMetaType::fromType<QWaylandPresentationTime>());
+}
+
+//  the meta-object moc wrote for QWaylandPresentationTime, which Qt marks
+//      Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QWaylandPresentationTime() {
+  return &QWaylandPresentationTime::staticMetaObject;
+}
+
+#endif  // QT_CONFIG(wayland_compositor_quick)

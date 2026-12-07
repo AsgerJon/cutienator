@@ -20,6 +20,7 @@
 #include <QtCore/QDebug>
 #include <QtCore/qmath.h>
 #include <QtCore/qnumeric.h>
+#include <cstring>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -64,6 +65,41 @@ inline void QGraphicsTransformPrivate::updateItem(QGraphicsItem *item)
 }
 //  -----------------------------------------------------------------------
 
+//  A QGraphicsTransformPrivate that Python can take functions over in. Every QGraphicsTransformPrivate
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQGraphicsTransformPrivateCall0)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+class CuteQGraphicsTransformPrivate : public QGraphicsTransformPrivate {
+public:
+  using QGraphicsTransformPrivate::QGraphicsTransformPrivate;
+  void *taken[1] = {};
+
+  bool take(const char *key, void *call) {
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[0] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+    return false;
+  }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQGraphicsTransformPrivateCall0 cuteCall = reinterpret_cast<CuteQGraphicsTransformPrivateCall0>(taken[0]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+};
+
 //  QGraphicsTransform *QGraphicsTransformPrivate::q_func()
 extern "C" Q_DECL_EXPORT
 QGraphicsTransform *ritual_ZN25QGraphicsTransformPrivate6q_funcEv(
@@ -81,7 +117,7 @@ const QGraphicsTransform *ritual_ZNK25QGraphicsTransformPrivate6q_funcEv(
 //  QGraphicsTransformPrivate::QGraphicsTransformPrivate()
 extern "C" Q_DECL_EXPORT
 QGraphicsTransformPrivate *ritual_ZN25QGraphicsTransformPrivateC1Ev() {
-  return new QGraphicsTransformPrivate();
+  return new CuteQGraphicsTransformPrivate();
 }
 
 //  QGraphicsTransformPrivate::~QGraphicsTransformPrivate()
@@ -129,6 +165,35 @@ void ritual_set_25QGraphicsTransformPrivate4item(
     QGraphicsTransformPrivate *self,
     QGraphicsItem *value) {
   self->item = value;
+}
+
+#endif  // QT_CONFIG(graphicsview)
+#endif  // QT_CONFIG(graphicsview)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(graphicsview)
+#if QT_CONFIG(graphicsview)
+
+//  a Python function taken by a CuteQGraphicsTransformPrivate, for the
+//      function named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QGraphicsTransformPrivate(
+    QGraphicsTransformPrivate *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQGraphicsTransformPrivate *>(self)->take(key, call);
+}
+
+//  the QMetaType of QGraphicsTransformPrivate, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QGraphicsTransformPrivate() {
+  return new QMetaType(QMetaType::fromType<QGraphicsTransformPrivate>());
 }
 
 #endif  // QT_CONFIG(graphicsview)

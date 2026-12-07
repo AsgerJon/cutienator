@@ -29,6 +29,7 @@
     ],
     "ritual_set_3QV44Heap14TypedArrayData9arrayType": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QV4_Heap_TypedArrayData": ["address"]
   }
 }

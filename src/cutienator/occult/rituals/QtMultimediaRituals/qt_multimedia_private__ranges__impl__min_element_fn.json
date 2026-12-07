@@ -13,6 +13,9 @@
     ],
     "ritual_ZN19QtMultimediaPrivate6ranges4impl14min_element_fnC1ERKS2_": [
       "address", "address"
+    ],
+    "ritual_meta_type_QtMultimediaPrivate_ranges_impl_min_element_fn": [
+      "address"
     ]
   }
 }

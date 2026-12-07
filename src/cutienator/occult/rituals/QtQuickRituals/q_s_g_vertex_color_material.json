@@ -22,6 +22,7 @@
     "ritual_own_ZNK22QSGVertexColorMaterial4typeEv": ["address", "address"],
     "ritual_own_ZNK22QSGVertexColorMaterial12createShaderEN20QSGRendererInterface10RenderModeE": [
       "address", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QSGVertexColorMaterial": ["address"]
   }
 }

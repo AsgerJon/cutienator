@@ -30,6 +30,7 @@
     "ritual_get_19QGeoTileSpecPrivate8version_": ["int", "address"],
     "ritual_set_19QGeoTileSpecPrivate8version_": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QGeoTileSpecPrivate": ["address"]
   }
 }

@@ -5,6 +5,13 @@
 //  generator runs again.
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtDBus/qdbuspendingcall.h, Qt 6.12.0.
+//  Edited by hand on 2026-12-07: 'ritual_meta_type_QDBusPendingCall' taken
+//  out, which the finishing class run of 2026-12-07 added (MetaTypeExpert):
+//  the linker refuses the QMetaType Qt's template 'QMetaType::fromType'
+//  makes of QDBusPendingCall, as it needs
+//  'QDBusPendingCall::QDBusPendingCall()', which no library of Qt offers,
+//  and refuses it at no ritual alone, so Summon left the whole file out. A
+//  retake adds it again; take it out again by hand.
 #include <QtDBus/qtdbusglobal.h>
 #if !defined(QT_NO_DBUS)
 #include <QtDBus/qdbuspendingcall.h>
@@ -128,5 +135,15 @@ QDBusPendingCall *ritual_ZN16QDBusPendingCallC1EP23QDBusPendingCallPrivate(
     QDBusPendingCallPrivate *dd) {
   return new QDBusPendingCall(dd);
 }
+
+#endif  // !defined(QT_NO_DBUS)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if !defined(QT_NO_DBUS)
 
 #endif  // !defined(QT_NO_DBUS)

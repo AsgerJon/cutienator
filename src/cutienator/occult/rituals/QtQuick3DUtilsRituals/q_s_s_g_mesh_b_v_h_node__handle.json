@@ -21,6 +21,7 @@
     "ritual_get_15QSSGMeshBVHNode6Handle5m_idx": ["size_t", "address"],
     "ritual_set_15QSSGMeshBVHNode6Handle5m_idx": [
       "nothing", "address", "size_t"
-    ]
+    ],
+    "ritual_meta_type_QSSGMeshBVHNode_Handle": ["address"]
   }
 }

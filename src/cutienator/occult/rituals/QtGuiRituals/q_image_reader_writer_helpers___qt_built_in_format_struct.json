@@ -13,6 +13,9 @@
     ],
     "ritual_ZN25QImageReaderWriterHelpers23_qt_BuiltInFormatStructC1ERKS0_": [
       "address", "address"
+    ],
+    "ritual_meta_type_QImageReaderWriterHelpers__qt_BuiltInFormatStruct": [
+      "address"
     ]
   }
 }

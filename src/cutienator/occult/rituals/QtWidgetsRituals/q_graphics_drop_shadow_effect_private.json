@@ -18,6 +18,10 @@
     ],
     "ritual_set_32QGraphicsDropShadowEffectPrivate6filter": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QGraphicsDropShadowEffectPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QGraphicsDropShadowEffectPrivate": ["address"]
   }
 }

@@ -34,6 +34,7 @@
     ],
     "ritual_set_11QQmlPrivate19AOTLookupValidation6Lookup8enumName": [
       "nothing", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_QQmlPrivate_AOTLookupValidation_Lookup": ["address"]
   }
 }

@@ -85,6 +85,7 @@
       "nothing", "address", "int"
     ],
     "ritual_get_4QCss14ValueExtractor3pal": ["address", "address"],
-    "ritual_set_4QCss14ValueExtractor3pal": ["nothing", "address", "address"]
+    "ritual_set_4QCss14ValueExtractor3pal": ["nothing", "address", "address"],
+    "ritual_meta_type_QCss_ValueExtractor": ["address"]
   }
 }

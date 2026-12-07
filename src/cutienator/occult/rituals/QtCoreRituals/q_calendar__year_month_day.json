@@ -18,6 +18,7 @@
       "nothing", "address", "int"
     ],
     "ritual_get_9QCalendar12YearMonthDay3day": ["int", "address"],
-    "ritual_set_9QCalendar12YearMonthDay3day": ["nothing", "address", "int"]
+    "ritual_set_9QCalendar12YearMonthDay3day": ["nothing", "address", "int"],
+    "ritual_meta_type_QCalendar_YearMonthDay": ["address"]
   }
 }

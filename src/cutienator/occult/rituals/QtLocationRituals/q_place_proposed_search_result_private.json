@@ -41,6 +41,7 @@
     ],
     "ritual_own_ZNK33QPlaceProposedSearchResultPrivate5cloneEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QPlaceProposedSearchResultPrivate": ["address"]
   }
 }

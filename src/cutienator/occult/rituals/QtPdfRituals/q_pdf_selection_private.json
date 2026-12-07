@@ -28,6 +28,7 @@
     "ritual_get_20QPdfSelectionPrivate8endIndex": ["int", "address"],
     "ritual_set_20QPdfSelectionPrivate8endIndex": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QPdfSelectionPrivate": ["address"]
   }
 }

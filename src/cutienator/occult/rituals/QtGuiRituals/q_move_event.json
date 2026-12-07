@@ -18,6 +18,7 @@
     "ritual_get_10QMoveEvent5m_pos": ["address", "address"],
     "ritual_set_10QMoveEvent5m_pos": ["nothing", "address", "address"],
     "ritual_get_10QMoveEvent8m_oldPos": ["address", "address"],
-    "ritual_set_10QMoveEvent8m_oldPos": ["nothing", "address", "address"]
+    "ritual_set_10QMoveEvent8m_oldPos": ["nothing", "address", "address"],
+    "ritual_meta_type_QMoveEvent": ["address"]
   }
 }

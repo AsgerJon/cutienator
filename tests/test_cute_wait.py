@@ -1,15 +1,18 @@
 """
-TestCuteWait tests 'WAIT', which stands in a class body for a class that
-is made later.
+TestCuteWait tests 'WAIT' of 'cutienator.cute', worktoy's 'WAIT' read
+through 'MetaCute', and the waiting fields 'MetaCute' settles: the names
+bound to a placeholder at the top of the file of a cute class and in the
+body of one.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
+import sys
+import types
 from unittest import mock
 
-from worktoy.mcls import BaseObject
-from worktoy.waitaminute import MissingVariable, TypeException
+from worktoy.waitaminute import TypeException
 from worktoy.work_test import BaseTest
 
 from cutienator.cute import MetaCute, WAIT
@@ -17,110 +20,166 @@ from cutienator.cute import MetaCute, WAIT
 
 class TestCuteWait(BaseTest):
   """
-  Tests 'WAIT' on its own: how one is made, what it says of itself,
-  what it tells the metaclass of the class holding it, and a read while
-  it waits. What happens to the signatures naming it is tested in
-  'TestCuteMetaCute'.
+  Tests 'WAIT' and the waiting fields: a placeholder bound at the top
+  of a file or in a class body gives way to the late class once it is
+  made, so what reads the name later reads the class.
 
   What to know before adding a test
   ---------------------------------
 
-  - Each test has a fresh record of the classes 'MetaCute' made and of
-    the fields waiting, in 'setUp'.
+  - Each test has a fresh record of the waiting fields of 'MetaCute',
+    and a metaclass of its own based on it, 'self.Meta', through which
+    its late classes are made and waited for, as in 'TestCuteMetaCute'.
+  - A file of a cute class is a module put in 'sys.modules' for the
+    test, whose text is run in it, as Python runs a file.
   """
 
   def setUp(self) -> None:
-    """A fresh record of the classes made and of the fields waiting."""
+    """A fresh record of the waiting fields, and a metaclass of the
+    test's own."""
     super().setUp()
-    for name in ('__made_classes__', '__waiting_fields__'):
-      patcher = mock.patch.object(MetaCute, name, dict())
-      patcher.start()
-      self.addCleanup(patcher.stop)
+    patcher = mock.patch.object(MetaCute, '__waiting_fields__', dict())
+    patcher.start()
+    self.addCleanup(patcher.stop)
+
+    class Meta(MetaCute):
+      """The metaclass of the late classes of one test."""
+
+    self.Meta = Meta
+
+  def _runFile(self, text: str, **names: object) -> types.ModuleType:
+    """Runs the text of a file of cute classes as the module
+    'tests_late_file', with 'WAIT' of the test, its metaclass,
+    'MetaCute', and the names given bound."""
+    module = types.ModuleType('tests_late_file')
+    module.WAIT, module.Meta = self.Meta.WAIT, self.Meta
+    module.MetaCute = MetaCute
+    module.__dict__.update(names)
+    patcher = mock.patch.dict(sys.modules, {'tests_late_file': module})
+    patcher.start()
+    self.addCleanup(patcher.stop)
+    exec(compile(text, 'tests_late_file', 'exec'), module.__dict__)
+    return module
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  MAKING ONE   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  WAIT   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def test_brackets_make_a_wait(self) -> None:
-    """'WAIT[...]' gives a new 'WAIT' knowing the name it was given."""
-    wait = WAIT['QLater']
-    self.assertIsInstance(wait, WAIT)
-    self.assertEqual(wait.getWaitingName(), 'QLater')
-    self.assertIsNot(wait, WAIT['QLater'])
+  def test_brackets_give_a_placeholder(self) -> None:
+    """'WAIT[...]' gives the placeholder of the name, the same each time,
+    until the class is made, and the class from then on."""
+    placeholder = self.Meta.WAIT['QLater']
+    self.assertIs(self.Meta.WAIT['QLater'], placeholder)
+    self.assertEqual(MetaCute.findPlaceholderName(placeholder), 'QLater')
+
+    class QLater(metaclass=self.Meta):
+      pass
+
+    self.assertIs(self.Meta.WAIT['QLater'], QLater)
 
   def test_brackets_take_a_dotted_name_and_a_part(self) -> None:
-    """A class of a namespace goes by its dotted name, and one two parts
-    have by its part as well."""
-    for right in ('Ns.Later', 'QtCharts:QBarSeries', 'QtCharts:Ns.Later'):
+    """A class of a namespace is waited for by its dotted name, and one
+    two parts have by its part as well."""
+    for right in ('Ns.QLater', 'QtCharts:QLater', 'QtCharts:Ns.QLater'):
       with self.subTest(right=right):
-        self.assertEqual(WAIT[right].getWaitingName(), right)
+        waited = self.Meta.WAIT[right]
+        self.assertEqual(MetaCute.findPlaceholderName(waited), right)
 
   def test_brackets_refuse_what_is_no_text(self) -> None:
     """Anything but text between the brackets is refused."""
-    for wrong in (7, None, BaseObject, ('QLater',)):
+    for wrong in (7, None, MetaCute, ('QLater',)):
       with self.subTest(wrong=repr(wrong)):
         with self.assertRaises(TypeException):
           _ = WAIT[wrong]
 
-  def test_brackets_refuse_what_no_class_is_called(self) -> None:
-    """Text no class could be named is refused, quoting it."""
-    for wrong in ('', '2x', 'two words', 'dotted..name', 'Late!',
-                  ':Late', 'Part:', 'a:b:C', 'Qt Charts:Late'):
-      with self.subTest(wrong=wrong):
-        with self.assertRaises(ValueError) as caught:
-          _ = WAIT[wrong]
-        self.assertIn("received '%s'" % wrong, str(caught.exception))
-
-  def test_made_without_brackets_it_has_no_name(self) -> None:
-    """A 'WAIT' made otherwise has no name to give."""
-    with self.assertRaises(MissingVariable):
-      WAIT().getWaitingName()
-
-  def test_text_shows_it_as_written(self) -> None:
-    """Its text is what was written to make it."""
-    self.assertEqual(str(WAIT['QLater']), "WAIT['QLater']")
-    self.assertEqual(repr(WAIT['Ns.Later']), "WAIT['Ns.Later']")
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  IN A CLASS BODY  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  WAITING FIELDS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def test_it_tells_the_metaclass_it_waits(self) -> None:
-    """In the body of a cute class it is noted as waiting, until the late
-    class is made, which then takes its place."""
-    wait = WAIT['QLater']
+  def test_a_field_at_the_top_of_a_file(self) -> None:
+    """A name at the top of the file of a cute class bound to a
+    placeholder is the late class once it is made, for a function of
+    the file that reads it."""
+    module = self._runFile('''
+QLater = WAIT['QLater']
 
-    class QWaiter(metaclass=MetaCute):
-      Later = wait
+class QWaiter(metaclass=MetaCute):
+  def isLater(self, value) -> bool:
+    return isinstance(value, QLater)
+''')
+    placeholder = module.QLater
+    self.assertEqual(MetaCute.findPlaceholderName(placeholder), 'QLater')
+    self.assertIs(module.QWaiter().isLater(object()), False)
 
-    self.assertEqual(MetaCute.getStillWaiting(), ('QLater',))
-    self.assertIs(QWaiter.Later, wait)
-
-    class QLater(metaclass=MetaCute):
+    class QLater(metaclass=self.Meta):
       pass
 
-    self.assertEqual(MetaCute.getStillWaiting(), ())
-    self.assertIs(QWaiter.Later, QLater)
+    self.assertIs(module.QLater, QLater)
+    self.assertIs(module.QWaiter().isLater(QLater()), True)
 
-  def test_a_read_through_an_object_while_it_waits(self) -> None:
-    """Read through an object, a field still waiting raises."""
+  def test_a_field_in_a_class_body(self) -> None:
+    """A name of a class body bound to a placeholder is the late class
+    once it is made, read through the class or an object of it."""
+    module = self._runFile('''
+class QWaiter(metaclass=MetaCute):
+  class QInner(metaclass=MetaCute):
+    QLater = WAIT['QLater']
+''')
+    QInner = module.QWaiter.QInner
+    self.assertIsNotNone(MetaCute.findPlaceholderName(QInner.QLater))
 
-    class QWaiter(metaclass=MetaCute):
-      Later = WAIT['QLater']
+    class QLater(metaclass=self.Meta):
+      pass
 
-    with self.assertRaises(MissingVariable):
-      QWaiter().Later
+    self.assertIs(QInner.QLater, QLater)
+    self.assertIs(QInner().QLater, QLater)
 
-  def test_it_belongs_in_a_cute_class(self) -> None:
-    """In the body of a class no 'MetaCute' made it is refused, naming
-    the class, the name and the metaclass."""
-    with self.assertRaises((TypeError, RuntimeError)) as caught:
+  def test_a_field_whose_class_came_before_its_class(self) -> None:
+    """A placeholder bound before its late class was made, in a file
+    whose cute class is made after, is replaced as that class is made,
+    at every name it is bound to."""
+    made = []
 
-      class Plain(BaseObject):
-        Later = WAIT['QLater']
+    def makeLate() -> None:
+      class QLater(metaclass=self.Meta):
+        pass
 
-    said = str(caught.exception)
-    if not isinstance(caught.exception, TypeError):
-      said = str(caught.exception.__cause__)
-    self.assertIn("WAIT['QLater'] is bound at 'Plain.Later'", said)
-    self.assertIn("'BaseMeta'", said)
+      made.append(QLater)
+
+    module = self._runFile('''
+QLater = WAIT['QLater']
+placeholder = QLater
+makeLate()
+
+class QWaiter(metaclass=MetaCute):
+  pass
+''', makeLate=makeLate)
+    self.assertIs(module.QLater, made[0])
+    self.assertIs(module.placeholder, made[0])
+
+  def test_a_field_bound_to_something_else_since(self) -> None:
+    """A name bound to something else after the placeholder is left as
+    it is."""
+    module = self._runFile('''
+QLater = WAIT['QLater']
+
+class QWaiter(metaclass=MetaCute):
+  pass
+''')
+    module.QLater = 'mine'
+
+    class QLater(metaclass=self.Meta):
+      pass
+
+    self.assertEqual(module.QLater, 'mine')
+
+  def test_a_placeholder_kept_elsewhere(self) -> None:
+    """A placeholder kept where no cute class is made stays the
+    placeholder, and 'findLateClass' gives its class."""
+    kept = [self.Meta.WAIT['QLater']]
+
+    class QLater(metaclass=self.Meta):
+      pass
+
+    self.assertIsNot(kept[0], QLater)
+    self.assertIs(MetaCute.findLateClass(kept[0]), QLater)

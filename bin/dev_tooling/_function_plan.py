@@ -109,6 +109,10 @@ class FunctionPlan:
       'int', 'char', 'bool', 'short', 'long', 'float', 'double', 'void',
       'unsigned', 'signed', 'const', 'volatile', 'auto', 'wchar_t',
       'char16_t', 'char32_t'))
+  #  What memory of bytes holds, as the compiler writes it, or memory of
+  #  no type: memory a length after it measures in bytes; see
+  #  'findHandedWords'.
+  __byte_types__ = ('void', 'char', 'signed char', 'unsigned char')
 
   #  Private Variables
   __ritual_plan__ = None  # type: Optional[Record]
@@ -362,6 +366,111 @@ class FunctionPlan:
       return True
     return name.endswith(('Size', 'Length'))
 
+  @classmethod
+  def _isLengthOf(cls, argument: Record) -> bool:
+    """Says whether an argument right after memory is how many bytes
+    the memory holds, by its name: as '_isSizeOf' says it, or the most
+    there may be, 'max' and one of those names, as the 'maxlen' of
+    'QIODevice::readData(char *data, qint64 maxlen)'."""
+    if cls._isSizeOf(argument):
+      return True
+    if argument['passing']['kind'] != 'number':
+      return False
+    name = argument['name']
+    return name[:3] == 'max' and name[3:].lower() in (
+        'len', 'size', 'length')
+
+  @classmethod
+  def findHandedWords(
+      cls,
+      function: Record,
+  ) -> Tuple[str, List[Tuple[str, str, int]]]:
+    """
+    Says how the function a class of a program writes in the place of
+    Qt's is handed what Qt hands it, where that is memory or a number
+    Qt takes back, so that it has the shape of this cute function of
+    the same name: the same arguments in the same order, giving what
+    this one gives. The words are those of '__virtual_functions__'; see
+    'CuteMixin._turnHanded'.
+
+    - 'memory': raw memory, as 'void *message', a thing of the system,
+      as 'wl_surface *', or the address of a function: Python is handed
+      its address, a whole number, as this function takes one. Where
+      Qt's function gives one, as 'void *getResource()', Python gives an
+      address back. Not the address of text, an enum, a list or a map,
+      which this function takes as a number where it is to take what
+      lies there; see '_isHandedOtherwise'.
+    - 'chars': text as C has it alone, 'const char *': a 'str', as this
+      function takes one.
+    - 'bytes': memory Qt hands to be read with its length right after
+      it, as 'const char *data, qint64 len', or 'const void *data,
+      quint32 size': 'bytes' of that length. Where this function took
+      the two as one argument, 'writeData(data)', the length is
+      'length', no argument; else it stays an argument of its own.
+    - 'buffer': memory Qt lends to be filled with its length right after
+      it, as 'char *data, qint64 maxlen': a memoryview of that length,
+      the length an argument of its own, as this function takes it.
+    - 'number given back': a number Qt takes back through its address,
+      as 'qintptr *result', which this function takes no argument for
+      and gives back after its result.
+
+    Memory goes with the length after it where it is memory of bytes or
+    of no type, and the length is named as one; see '_isLengthOf'.
+
+    Parameters
+    ----------
+
+    function : Record
+      The function, as 'findFunction' gives it.
+
+    Returns
+    -------
+
+    Tuple[str, List[Tuple[str, str, int]]]
+      The word of what Qt's function gives, and, for each argument of
+      Qt's function in order: its word; its third place in the table,
+      which for 'bytes' and 'buffer' is the place of the length among
+      the arguments, as '1', else ''; and the place of the parameter of
+      this function it is handed in, among all of them. The word is ''
+      where the type alone says how it is handed, as for an object, a
+      number or text; see 'ClassGenerator.findHandedWhere'.
+    """
+    parameters = function['parameters']
+    words = []  # type: List[Tuple[str, str, int]]
+    for place, parameter in enumerate(parameters):
+      kind = parameter['kind']
+      following = parameters[place + 1:place + 2]
+      length = bool(following) and following[0].get('argument') is not None
+      length = length and cls._isLengthOf(following[0]['argument'])
+      lengthPlace = '%d' % (len(words) + 1)
+      if kind == 'bytes':
+        #  Qt's two arguments, taken as one.
+        words.append(('bytes', lengthPlace, place))
+        words.append(('length', '', place))
+      elif kind == 'texts':
+        #  How many texts, and the texts: two arguments of Qt.
+        words.extend((('', '', place), ('', '', place)))
+      elif kind == 'chars':
+        word = ('bytes', lengthPlace) if length else ('chars', '')
+        words.append((*word, place))
+      elif kind == 'memory' and parameter.get('otherwise'):
+        words.append(('', '', place))
+      elif kind == 'memory':
+        ofBytes = parameter['held'] in cls.__byte_types__
+        if length and ofBytes:
+          word = 'bytes' if parameter['readOnly'] else 'buffer'
+          words.append((word, lengthPlace, place))
+        else:
+          words.append(('memory', '', place))
+      elif kind == 'handle' and not parameter.get('otherwise'):
+        words.append(('memory', '', place))
+      elif kind == 'changed' and parameter.get('hidden'):
+        words.append(('number given back', '', place))
+      else:
+        words.append(('', '', place))
+    gives = function['gives'] or dict()
+    return ('memory' if gives.get('kind') == 'handle' else ''), words
+
   def _findSourceNames(self) -> Optional[List[Optional[str]]]:
     """
     Gives the names Qt's own source gives the arguments of the function
@@ -601,7 +710,8 @@ class FunctionPlan:
       if found is None and kind == 'address':
         #  An address of something no cute class stands for, as a
         #  'struct wl_resource *' of Wayland: an address as a number.
-        return self._planHandle(record, pointed)
+        return dict(self._planHandle(record, pointed),
+                    otherwise=self._isHandedOtherwise(pointed))
       if found is None:
         return "names '%s', which has no cute class yet" % pointed
       #  A class other classes are built on beside another is named, so
@@ -648,14 +758,14 @@ class FunctionPlan:
     generator = viewer.getRitualGenerator()
     number = generator._followAliases(pointed.strip())
     if number == 'void':
-      return self._planMemory(record, '', readOnly, helper)
+      return self._planMemory(record, '', readOnly, helper, number)
     if number not in NumberExpert.getNumberTypes():
       return None
     word = NumberExpert.findNumberWord(pointed.strip(), number)
     if word == 'char':
-      return self._planMemory(record, 'c_char', readOnly, helper)
+      return self._planMemory(record, 'c_char', readOnly, helper, number)
     return self._planMemory(
-        record, CTYPES_NUMBERS.get(word, ''), readOnly, helper)
+        record, CTYPES_NUMBERS.get(word, ''), readOnly, helper, number)
 
   def _planMemory(
       self,
@@ -663,6 +773,7 @@ class FunctionPlan:
       maker: str,
       readOnly: bool,
       helper: str,
+      held: str,
   ) -> Record:
     """
     Says how an address of memory Qt reads or writes looks in Python,
@@ -684,6 +795,12 @@ class FunctionPlan:
       where no list is taken, as for 'void' and for numbers of another
       size on each system. 'c_char' takes text too, and 'c_char_p' a
       list of texts.
+
+    held : str
+      What lies there, as the compiler writes it: 'void', a number, as
+      'unsigned char', or 'address' for addresses. The record keeps it,
+      and whether Qt only reads there, 'readOnly', for
+      'findHandedWords'.
     """
     name = record['name']
     if maker:
@@ -717,7 +834,8 @@ class FunctionPlan:
         passed='%s[0]' % name, key='object',
         memory='%s._memoryOf(%s, %s, %s)' % (
             helper, name, made, 'False' if readOnly else 'True'),
-        words=' '.join(' '.join(words).split()),
+        words=' '.join(' '.join(words).split()), held=held,
+        readOnly=readOnly,
     )
 
   def _planOptional(
@@ -836,6 +954,27 @@ class FunctionPlan:
         holder=found['holder'], maker=maker, making=making,
     )
 
+  def _isHandedOtherwise(self, pointed: str) -> bool:
+    """
+    Says whether the address of a type is that of one Python hands over
+    as something else than memory: text, an enum, a list, a set or a
+    map, as the 'QString *errorString' or the 'QGeoServiceProvider::Error
+    *error' Qt writes into, or the 'QStringList *errors' it fills. This
+    function takes such an address as a number; the function a class of
+    a program writes in the place of Qt's is not handed one, so it is
+    left out until this one takes the address as what lies there; see
+    'findHandedWords'.
+    """
+    generator = self.getViewer().getRitualGenerator()
+    plain = generator._followAliases(pointed.strip())
+    if plain in (ValueExpert.getTextName(), *ValueExpert.getViewNames()):
+      return True
+    if plain in generator._getTypeTables()['enums']:
+      return True
+    if generator._findListSpecialization(plain) is not None:
+      return True
+    return generator._findMapSpecialization(plain) is not None
+
   @staticmethod
   def _planHandle(record: Record, pointed: str) -> Record:
     """
@@ -891,7 +1030,13 @@ class FunctionPlan:
     generator = self.getViewer().getRitualGenerator()
     letters = generator._followAliases(pointed) == 'char'
     maker = 'c_char_p' if letters and readOnly else 'c_void_p'
-    return self._planMemory(record, maker, readOnly, helper)
+    planned = self._planMemory(record, maker, readOnly, helper, 'address')
+    #  What lies at the address may be no address at all, as the list of
+    #  'QList<QWidget *> *', whose '*' inside made it look like one.
+    held = bare[:-1].strip()
+    if held.endswith('const'):
+      held = held[:-5].strip()
+    return dict(planned, otherwise=self._isHandedOtherwise(held))
 
   def _planChanged(self, argument: Record, record: Record) -> Any:
     """

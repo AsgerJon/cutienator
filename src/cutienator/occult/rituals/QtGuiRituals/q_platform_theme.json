@@ -132,6 +132,8 @@
     "ritual_own_ZNK14QPlatformTheme16motionPreferenceEv": ["int", "address"],
     "ritual_own_ZNK14QPlatformTheme11keyBindingsEN12QKeySequence11StandardKeyE": [
       "address", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QPlatformTheme": ["address"],
+    "ritual_method_list_QPlatformTheme": ["address"]
   }
 }

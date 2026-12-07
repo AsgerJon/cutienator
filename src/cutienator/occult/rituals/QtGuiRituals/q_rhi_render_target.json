@@ -21,6 +21,7 @@
     "ritual_get_16QRhiRenderTarget16m_renderPassDesc": ["address", "address"],
     "ritual_set_16QRhiRenderTarget16m_renderPassDesc": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QRhiRenderTarget": ["address"]
   }
 }

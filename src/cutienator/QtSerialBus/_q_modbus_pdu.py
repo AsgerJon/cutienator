@@ -21,7 +21,7 @@ from ..cute import CuteMixin, CuteNum, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Tuple
+  from typing import Any, Never, Tuple
 
   from ..QtCore import QByteArray
 else:

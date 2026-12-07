@@ -7,6 +7,9 @@
   "sigils": {
     "ritual_ZN13Qt3DAnimation9Animation20ChannelMapperManagerC1Ev": [
       "address"
+    ],
+    "ritual_meta_type_Qt3DAnimation_Animation_ChannelMapperManager": [
+      "address"
     ]
   }
 }

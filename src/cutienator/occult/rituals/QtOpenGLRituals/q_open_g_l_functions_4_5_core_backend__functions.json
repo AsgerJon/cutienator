@@ -647,6 +647,9 @@
     ],
     "ritual_set_32QOpenGLFunctions_4_5_CoreBackend9Functions11ClipControl": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QOpenGLFunctions_4_5_CoreBackend_Functions": [
+      "address"
     ]
   }
 }

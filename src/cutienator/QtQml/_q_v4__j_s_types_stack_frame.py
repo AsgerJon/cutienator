@@ -74,6 +74,9 @@ class JSTypesStackFrame(QV4.CppStackFrame):
     is as in C++.
   - A function giving a QV4::JSTypesStackFrame back gives a copy the ritual
     made for Python, in a new cute QV4::JSTypesStackFrame.
+  - Qt's QV4::JSTypesStackFrame has static functions beside functions of the
+    object at 'requiredJSStackFrameSize'. Through an object, as in C++, a
+    call only a static function takes is handed to it, through the class.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -143,6 +146,22 @@ class JSTypesStackFrame(QV4.CppStackFrame):
     return self.uglySide.call(
         'ritual_ZNK3QV417JSTypesStackFrame24requiredJSStackFrameSizeEv',
     )
+
+  @overload(int)
+  @overload(WAIT['QV4.Function'])
+  @overload(NoneType)
+  def requiredJSStackFrameSize(self, *args: object, **kwargs: object) -> int:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'QV4.JSTypesStackFrame.requiredJSStackFrameSize(...)', which calls one
+    of:
+    - Qt's 'static uint QV4::JSTypesStackFrame::requiredJSStackFrameSize(uint
+      nRegisters)'
+    - Qt's 'static uint
+      QV4::JSTypesStackFrame::requiredJSStackFrameSize(Function *v4Function)'
+    """
+    return QV4.JSTypesStackFrame.requiredJSStackFrameSize(*args, **kwargs)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

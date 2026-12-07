@@ -20,6 +20,7 @@
     "ritual_get_14QDBusSignature11m_signature": ["text", "address"],
     "ritual_set_14QDBusSignature11m_signature": [
       "nothing", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_QDBusSignature": ["address"]
   }
 }

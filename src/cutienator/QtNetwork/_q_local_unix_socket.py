@@ -242,6 +242,7 @@ class QLocalUnixSocket(QTcpSocket):
       are.
     """
     #  qint64 QLocalUnixSocket::writeData(const char *data, qint64 maxSize)
-    return self.uglySide.call(
-        'ritual_ZN16QLocalUnixSocket9writeDataEPKcx', data, len(data),
-    )
+    ritual = 'ritual_ZN16QLocalUnixSocket9writeDataEPKcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN16QLocalUnixSocket9writeDataEPKcx'
+    return self.uglySide.call(ritual, data, len(data))

@@ -7,6 +7,7 @@
   "sigils": {
     "ritual_ZN19QRhiMetalInitParamsD1Ev": ["nothing", "address"],
     "ritual_ZN19QRhiMetalInitParamsC1Ev": ["address"],
-    "ritual_ZN19QRhiMetalInitParamsC1ERKS_": ["address", "address"]
+    "ritual_ZN19QRhiMetalInitParamsC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QRhiMetalInitParams": ["address"]
   }
 }

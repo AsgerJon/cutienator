@@ -28,6 +28,7 @@
     ],
     "ritual_ZN15QCAreaAllocator22mergeNodeWithNeighborsEP19QCAreaAllocatorNode": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QCAreaAllocator": ["address"]
   }
 }

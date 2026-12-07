@@ -138,6 +138,7 @@
     ],
     "ritual_cute_result_store_clear_all": [
       "bool", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QtPrivate_ResultStoreBase": ["address"]
   }
 }

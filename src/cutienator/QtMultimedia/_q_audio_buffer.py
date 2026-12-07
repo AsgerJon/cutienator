@@ -274,7 +274,8 @@ class QAudioBuffer(CuteMixin, metaclass=MetaCute):
     """
     #  QAudioBuffer::QAudioBuffer()
     self._noteCreation(QAudioBuffer, lambda: Rituals.callFrom(
-        'QtMultimedia', 'ritual_ZN12QAudioBufferC1Ev'))
+        'QtMultimedia', 'ritual_ZN12QAudioBufferC1Ev',
+    ))
 
   @overload(THIS)
   def __init__(self, other: QAudioBuffer) -> None:
@@ -294,7 +295,8 @@ class QAudioBuffer(CuteMixin, metaclass=MetaCute):
     #  QAudioBuffer::QAudioBuffer(const QAudioBuffer &other)
     self._noteCreation(QAudioBuffer, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN12QAudioBufferC1ERKS_',
-        self._valueOf(other)))
+        self._valueOf(other),
+    ))
 
   @overload(QByteArray, QAudioFormat)
   @overload(QByteArray, QAudioFormat, int)
@@ -330,7 +332,8 @@ class QAudioBuffer(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QAudioBuffer, lambda: Rituals.callFrom(
         'QtMultimedia',
         'ritual_ZN12QAudioBufferC1ERK10QByteArrayRK12QAudioFormatx',
-        self._valueOf(data), self._valueOf(format), startTime))
+        self._valueOf(data), self._valueOf(format), startTime,
+    ))
 
   @overload(int, QAudioFormat)
   @overload(int, QAudioFormat, int)
@@ -364,7 +367,8 @@ class QAudioBuffer(CuteMixin, metaclass=MetaCute):
     #      qint64 startTime)
     self._noteCreation(QAudioBuffer, lambda: Rituals.callFrom(
         'QtMultimedia', 'ritual_ZN12QAudioBufferC1EiRK12QAudioFormatx',
-        numFrames, self._valueOf(format), startTime))
+        numFrames, self._valueOf(format), startTime,
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -127,3 +127,20 @@ void ritual_set_30QWebEngineExtensionInfoPrivate13ExtensionData14actionPopupUrl(
 }
 
 #endif  // QT_CONFIG(webengine_extensions)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(webengine_extensions)
+
+//  the QMetaType of QWebEngineExtensionInfoPrivate::ExtensionData, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QWebEngineExtensionInfoPrivate_ExtensionData() {
+  return new QMetaType(QMetaType::fromType<QWebEngineExtensionInfoPrivate::ExtensionData>());
+}
+
+#endif  // QT_CONFIG(webengine_extensions)

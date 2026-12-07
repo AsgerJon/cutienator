@@ -18,6 +18,10 @@
     "ritual_get_25QQuickPopupAnchorsPrivate8centerIn": ["address", "address"],
     "ritual_set_25QQuickPopupAnchorsPrivate8centerIn": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QQuickPopupAnchorsPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QQuickPopupAnchorsPrivate": ["address"]
   }
 }

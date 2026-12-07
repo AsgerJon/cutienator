@@ -122,6 +122,8 @@
     ],
     "ritual_drop_QFileDialogOptions__qsp_QFileDialogOptions": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QFileDialogOptions": ["address"],
+    "ritual_method_list_QFileDialogOptions": ["address"]
   }
 }

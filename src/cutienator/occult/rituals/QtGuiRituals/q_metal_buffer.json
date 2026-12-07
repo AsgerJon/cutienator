@@ -24,6 +24,7 @@
     "ritual_get_12QMetalBuffer19lastActiveFrameSlot": ["int", "address"],
     "ritual_set_12QMetalBuffer19lastActiveFrameSlot": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QMetalBuffer": ["address"]
   }
 }

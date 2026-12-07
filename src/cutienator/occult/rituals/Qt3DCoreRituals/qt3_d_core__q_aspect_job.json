@@ -51,6 +51,7 @@
     "ritual_cute_aspect_job_dependency_count": ["long long", "address"],
     "ritual_cute_aspect_job_dependency_at": [
       "address", "address", "long long"
-    ]
+    ],
+    "ritual_meta_type_Qt3DCore_QAspectJob": ["address"]
   }
 }

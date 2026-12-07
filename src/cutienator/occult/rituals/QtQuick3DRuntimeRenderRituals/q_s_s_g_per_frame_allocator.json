@@ -23,6 +23,7 @@
     ],
     "ritual_set_21QSSGPerFrameAllocator16m_largeAllocator": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGPerFrameAllocator": ["address"]
   }
 }

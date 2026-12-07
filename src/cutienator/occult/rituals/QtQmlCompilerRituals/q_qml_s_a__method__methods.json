@@ -15,6 +15,7 @@
     "ritual_ZNK6QQmlSA6Method7Methods8constEndEv": ["address", "address"],
     "ritual_drop_QQmlSA_Method_Methods__QMultiHash_QString_QQmlSA_Method_const_iterator": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlSA_Method_Methods": ["address"]
   }
 }

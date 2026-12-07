@@ -38,6 +38,7 @@
     ],
     "ritual_ZN26QSGDistanceFieldGlyphCache9GlyphDataD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QSGDistanceFieldGlyphCache_GlyphData": ["address"]
   }
 }

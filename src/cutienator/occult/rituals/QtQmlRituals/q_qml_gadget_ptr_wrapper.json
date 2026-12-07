@@ -64,6 +64,10 @@
     "ritual_get_20QQmlGadgetPtrWrapper11m_gadgetPtr": ["address", "address"],
     "ritual_set_20QQmlGadgetPtrWrapper11m_gadgetPtr": [
       "nothing", "address", "address"
+    ],
+    "ritual_map_meta_type_QHash_int_QQmlGadgetPtrWrapper_ptr": ["address"],
+    "ritual_map_meta_association_QHash_int_QQmlGadgetPtrWrapper_ptr": [
+      "address"
     ]
   }
 }

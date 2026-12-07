@@ -22,6 +22,7 @@
     "ritual_get_17QQmlNotifyingBlob11m_callbacks": ["address", "address"],
     "ritual_set_17QQmlNotifyingBlob11m_callbacks": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlNotifyingBlob": ["address"]
   }
 }

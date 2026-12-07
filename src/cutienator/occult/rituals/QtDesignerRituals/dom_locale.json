@@ -36,6 +36,7 @@
     "ritual_get_9DomLocale18m_has_attr_country": ["bool", "address"],
     "ritual_set_9DomLocale18m_has_attr_country": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_DomLocale": ["address"]
   }
 }

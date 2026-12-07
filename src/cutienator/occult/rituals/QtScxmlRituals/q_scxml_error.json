@@ -21,6 +21,10 @@
     "ritual_list_add_QScxmlError": ["nothing", "address", "address"],
     "ritual_list_size_QScxmlError": ["long long", "address"],
     "ritual_list_at_QScxmlError": ["address", "address", "long long"],
-    "ritual_list_drop_QScxmlError": ["nothing", "address"]
+    "ritual_list_drop_QScxmlError": ["nothing", "address"],
+    "ritual_meta_type_QScxmlError": ["address"],
+    "ritual_method_list_QScxmlError": ["address"],
+    "ritual_list_meta_type_QScxmlError": ["address"],
+    "ritual_list_meta_sequence_QScxmlError": ["address"]
   }
 }

@@ -144,6 +144,9 @@
     "ritual_get_6QRectF1w": ["double", "address"],
     "ritual_set_6QRectF1w": ["nothing", "address", "double"],
     "ritual_get_6QRectF1h": ["double", "address"],
-    "ritual_set_6QRectF1h": ["nothing", "address", "double"]
+    "ritual_set_6QRectF1h": ["nothing", "address", "double"],
+    "ritual_meta_type_QRectF": ["address"],
+    "ritual_list_meta_type_QRectF": ["address"],
+    "ritual_list_meta_sequence_QRectF": ["address"]
   }
 }

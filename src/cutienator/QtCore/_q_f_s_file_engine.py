@@ -20,12 +20,14 @@ from worktoy.keenum import Kee
 
 from ..cute import CuteNum, WAIT
 from ..occult import Rituals
-from . import QAbstractFileEngine, QFileDevice, QIODeviceBase, QList
+from . import QAbstractFileEngine, QDirListing, QFileDevice, QIODeviceBase
+from . import QList, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from . import QByteArray, QDateTime, QFSFileEnginePrivate, QFileInfo
+  from . import QAbstractFileEngineIterator, QByteArray, QDateTime
+  from . import QFSFileEnginePrivate, QFileInfo
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -50,15 +52,15 @@ class QFSFileEngine(QAbstractFileEngine):
   -----------
 
   Every function of Qt's QFSFileEngine that has a ritual and that Python can
-  call so far, 40 names in all: 'd_func', 'open', 'close', 'flush',
+  call so far, 41 names in all: 'd_func', 'open', 'close', 'flush',
   'syncToDisk', 'size', 'pos', 'seek', 'isSequential', 'remove', 'copy',
   'rename', 'renameOverwrite', 'link', 'mkdir', 'rmdir', 'setSize',
   'caseSensitive', 'isRelativePath', 'fileFlags', 'setPermissions', 'id',
   'fileName', 'ownerId', 'owner', 'setFileTime', 'fileTime', 'setFileName',
-  'handle', 'read', 'readLine', 'write', 'cloneTo', 'isUnnamedFile',
-  'extension', 'supportsExtension', 'setCurrentPath', 'currentPath',
-  'drives', 'rename_helper'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  'handle', 'beginEntryList', 'read', 'readLine', 'write', 'cloneTo',
+  'isUnnamedFile', 'extension', 'supportsExtension', 'setCurrentPath',
+  'currentPath', 'drives', 'rename_helper'. It can be made from Python, in 3
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,10 +71,6 @@ class QFSFileEngine(QAbstractFileEngine):
     removes a C++ QFSFileEngine.
   - Qt's 'void QFSFileEngine::setFileEntry(QFileSystemEntry &&entry)': takes
     a type Python has no way to hand over yet.
-  - Qt's 'IteratorUniquePtr QFSFileEngine::beginEntryList(const QString
-    &path, QDirListing::IteratorFlags filters, const QStringList
-    &filterNames)': names the enum 'QDirListing::IteratorFlag', whose class
-    cannot be named here.
 
   What to expect
   --------------
@@ -1001,6 +999,53 @@ class QFSFileEngine(QAbstractFileEngine):
       ritual = 'ritual_own_ZN13QFSFileEngine4linkERK7QString'
     return self.uglySide.call(ritual, newName)
 
+  @overload(str, QDirListing.IteratorFlags, QStringList)
+  def beginEntryList(
+      self,
+      path: str,
+      filters: QDirListing.IteratorFlags,
+      filterNames: QStringList,
+  ) -> Optional[QAbstractFileEngineIterator]:
+    """
+    Calls Qt's 'IteratorUniquePtr QFSFileEngine::beginEntryList(const QString
+    &path, QDirListing::IteratorFlags filters, const QStringList
+    &filterNames)'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qfsfileengine.html#beginEntryList
+
+    Parameters
+    ----------
+
+    path : str
+      Passed on as it is: a QString is made of it for the call.
+
+    filters : QDirListing.IteratorFlags
+      Passed on as its number.
+
+    filterNames : QStringList
+      Passed on as a list of Qt: Qt reads the C++ list, which stays Python's
+      own. A list or tuple of Python is made into one first, and refused when
+      an element does not fit.
+
+    Returns
+    -------
+
+    Optional[QAbstractFileEngineIterator]
+      The object Qt gave out of its
+      std::unique_ptr<QAbstractFileEngineIterator>, which Python owns from
+      here on; None when there was none.
+    """
+    #  IteratorUniquePtr QFSFileEngine::beginEntryList(const QString &path,
+    #      QDirListing::IteratorFlags filters, const QStringList
+    #      &filterNames)
+    address = self.uglySide.call(
+        'ritual_ZN13QFSFileEngine14beginEntryListERK7QString6QFlagsIN11QDir'
+        'Listing12IteratorFlagEERK5QListIS0_E',
+        path, filters.value, self._valueOf(filterNames),
+    )
+    from . import QAbstractFileEngineIterator
+    return QAbstractFileEngineIterator._cuteTaken(address)
+
   @overload(object, int)
   def read(self, data: object, maxlen: int) -> int:
     """
@@ -1070,9 +1115,10 @@ class QFSFileEngine(QAbstractFileEngine):
       are.
     """
     #  qint64 QFSFileEngine::write(const char *data, qint64 len)
-    return self.uglySide.call(
-        'ritual_ZN13QFSFileEngine5writeEPKcx', data, len(data),
-    )
+    ritual = 'ritual_ZN13QFSFileEngine5writeEPKcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN13QFSFileEngine5writeEPKcx'
+    return self.uglySide.call(ritual, data, len(data))
 
   @overload(QAbstractFileEngine)
   @overload(NoneType)

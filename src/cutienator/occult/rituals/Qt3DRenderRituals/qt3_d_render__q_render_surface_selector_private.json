@@ -56,6 +56,7 @@
     ],
     "ritual_set_10Qt3DRender29QRenderSurfaceSelectorPrivate12m_screenConn": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_QRenderSurfaceSelectorPrivate": ["address"]
   }
 }

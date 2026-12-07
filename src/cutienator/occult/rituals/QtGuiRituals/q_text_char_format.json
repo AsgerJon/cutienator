@@ -234,6 +234,11 @@
     ],
     "ritual_cute_map_drop_QMap_QFont__Tag_float": ["nothing", "address"],
     "ritual_cute_map_meta_type_QMap_QFont__Tag_float": ["address"],
-    "ritual_cute_map_meta_association_QMap_QFont__Tag_float": ["address"]
+    "ritual_cute_map_meta_association_QMap_QFont__Tag_float": ["address"],
+    "ritual_meta_type_QTextCharFormat": ["address"],
+    "ritual_list_meta_type_QTextCharFormat": ["address"],
+    "ritual_list_meta_sequence_QTextCharFormat": ["address"],
+    "ritual_map_meta_type_QMap_QDate_QTextCharFormat": ["address"],
+    "ritual_map_meta_association_QMap_QDate_QTextCharFormat": ["address"]
   }
 }

@@ -29,6 +29,10 @@
     "ritual_take_QSGRenderNode_RenderState": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_ZN13QSGRenderNode11RenderStateC1Ev": ["address"]
+    "ritual_ZN13QSGRenderNode11RenderStateC1Ev": ["address"],
+    "ritual_own_ZNK13QSGRenderNode11RenderState3getEPKc": [
+      "address", "address", "chars"
+    ],
+    "ritual_meta_type_QSGRenderNode_RenderState": ["address"]
   }
 }

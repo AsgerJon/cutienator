@@ -13,6 +13,7 @@
     "ritual_own_ZNK17QTreeModelPrivate24executePendingOperationsEv": [
       "nothing", "address"
     ],
-    "ritual_ZN17QTreeModelPrivateC1Ev": ["address"]
+    "ritual_ZN17QTreeModelPrivateC1Ev": ["address"],
+    "ritual_meta_type_QTreeModelPrivate": ["address"]
   }
 }

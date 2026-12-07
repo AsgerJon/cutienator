@@ -8,6 +8,7 @@
     "ritual_ZN21QPlatformVideoDevices10PrivateTagC1Ev": ["address"],
     "ritual_ZN21QPlatformVideoDevices10PrivateTagD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QPlatformVideoDevices_PrivateTag": ["address"]
   }
 }

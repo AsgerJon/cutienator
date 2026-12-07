@@ -10,6 +10,9 @@
     ],
     "ritual_ZN16QNativeInterface19QWaylandApplication8TypeInfoD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QNativeInterface_QWaylandApplication_TypeInfo": [
+      "address"
     ]
   }
 }

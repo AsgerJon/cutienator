@@ -59,6 +59,7 @@
       "nothing", "address", "bool"
     ],
     "ritual_get_17QScrollBarPrivate7flashed": ["bool", "address"],
-    "ritual_set_17QScrollBarPrivate7flashed": ["nothing", "address", "bool"]
+    "ritual_set_17QScrollBarPrivate7flashed": ["nothing", "address", "bool"],
+    "ritual_meta_type_QScrollBarPrivate": ["address"]
   }
 }

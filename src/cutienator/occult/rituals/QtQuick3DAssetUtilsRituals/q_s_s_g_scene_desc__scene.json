@@ -31,6 +31,7 @@
     "ritual_get_13QSSGSceneDesc5Scene6nodeId": ["unsigned short", "address"],
     "ritual_set_13QSSGSceneDesc5Scene6nodeId": [
       "nothing", "address", "unsigned short"
-    ]
+    ],
+    "ritual_meta_type_QSSGSceneDesc_Scene": ["address"]
   }
 }

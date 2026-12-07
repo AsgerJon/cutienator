@@ -7,6 +7,11 @@
     "ritual_ZN24QGrpcFinishedInterceptorD1Ev": ["nothing", "address"],
     "ritual_ZN24QGrpcFinishedInterceptor10onFinishedER24QGrpcInterceptionContextR11QGrpcStatus": [
       "nothing", "address", "address", "address"
-    ]
+    ],
+    "ritual_ZN24QGrpcFinishedInterceptorC1Ev": ["address"],
+    "ritual_take_QGrpcFinishedInterceptor": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QGrpcFinishedInterceptor": ["address"]
   }
 }

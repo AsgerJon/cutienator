@@ -20,6 +20,7 @@
     "ritual_get_13QVoicePrivate3age": ["int", "address"],
     "ritual_set_13QVoicePrivate3age": ["nothing", "address", "int"],
     "ritual_get_13QVoicePrivate4data": ["address", "address"],
-    "ritual_set_13QVoicePrivate4data": ["nothing", "address", "address"]
+    "ritual_set_13QVoicePrivate4data": ["nothing", "address", "address"],
+    "ritual_meta_type_QVoicePrivate": ["address"]
   }
 }

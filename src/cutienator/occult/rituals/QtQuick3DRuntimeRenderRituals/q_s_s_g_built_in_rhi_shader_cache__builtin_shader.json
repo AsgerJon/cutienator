@@ -29,6 +29,7 @@
     ],
     "ritual_drop_QSSGBuiltInRhiShaderCache_BuiltinShader__ssp_QSSGRhiShaderPipeline": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGBuiltInRhiShaderCache_BuiltinShader": ["address"]
   }
 }

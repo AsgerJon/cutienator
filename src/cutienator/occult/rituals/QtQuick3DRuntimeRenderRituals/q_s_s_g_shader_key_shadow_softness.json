@@ -19,6 +19,7 @@
       "nothing", "address", "address", "address"
     ],
     "ritual_ZN27QSSGShaderKeyShadowSoftnessD1Ev": ["nothing", "address"],
-    "ritual_ZN27QSSGShaderKeyShadowSoftnessC1ERKS_": ["address", "address"]
+    "ritual_ZN27QSSGShaderKeyShadowSoftnessC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QSSGShaderKeyShadowSoftness": ["address"]
   }
 }

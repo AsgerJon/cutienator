@@ -45,29 +45,30 @@ typedef void (*CuteQ3DScatterCall23)(const void *, QKeyEvent *, int *);
 #if QT_CONFIG(tabletevent)
 typedef void (*CuteQ3DScatterCall24)(const void *, QTabletEvent *, int *);
 #endif  // QT_CONFIG(tabletevent)
-typedef void * (*CuteQ3DScatterCall25)(const void *, int *);
+typedef bool (*CuteQ3DScatterCall25)(const void *, const QByteArray *, void *, qintptr *, int *);
+typedef void * (*CuteQ3DScatterCall26)(const void *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQ3DScatterCall26)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQ3DScatterCall27)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQ3DScatterCall27)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQ3DScatterCall28)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQ3DScatterCall28)(const void *, QChildEvent *, int *);
+typedef void (*CuteQ3DScatterCall29)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQ3DScatterCall29)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQ3DScatterCall30)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQ3DScatterCall30)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQ3DScatterCall31)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQ3DScatterCall32)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQ3DScatter : public Q3DScatter {
 public:
   using Q3DScatter::Q3DScatter;
-  void *taken[32] = {};
+  void *taken[33] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK16QAbstract3DGraph16shadowsSupportedEv")) {
@@ -176,43 +177,47 @@ public:
       return true;
     }
 #endif  // QT_CONFIG(tabletevent)
-    if (!std::strcmp(key, "_ZNK8QSurface13surfaceHandleEv")) {
+    if (!std::strcmp(key, "_ZN7QWindow11nativeEventERK10QByteArrayPvPx")) {
       taken[25] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK8QSurface13surfaceHandleEv")) {
+      taken[26] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[26] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[27] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[28] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[29] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[30] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[31] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[32] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -222,10 +227,10 @@ public:
   //  bool QAbstract3DGraph::shadowsSupported() const
   bool shadowsSupported() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQ3DScatterCall0 call = reinterpret_cast<CuteQ3DScatterCall0>(taken[0]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQ3DScatterCall0 cuteCall = reinterpret_cast<CuteQ3DScatterCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstract3DGraph::shadowsSupported();
   }
@@ -234,10 +239,10 @@ public:
   //  bool QAbstract3DGraph::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQ3DScatterCall1 call = reinterpret_cast<CuteQ3DScatterCall1>(taken[1]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQ3DScatterCall1 cuteCall = reinterpret_cast<CuteQ3DScatterCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QAbstract3DGraph::event(event);
   }
@@ -246,10 +251,10 @@ public:
   //  void QAbstract3DGraph::resizeEvent(QResizeEvent *event)
   void resizeEvent(QResizeEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQ3DScatterCall2 call = reinterpret_cast<CuteQ3DScatterCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQ3DScatterCall2 cuteCall = reinterpret_cast<CuteQ3DScatterCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstract3DGraph::resizeEvent(event);
   }
@@ -257,10 +262,10 @@ public:
   //  void QAbstract3DGraph::exposeEvent(QExposeEvent *event)
   void exposeEvent(QExposeEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQ3DScatterCall3 call = reinterpret_cast<CuteQ3DScatterCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQ3DScatterCall3 cuteCall = reinterpret_cast<CuteQ3DScatterCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstract3DGraph::exposeEvent(event);
   }
@@ -268,10 +273,10 @@ public:
   //  void QAbstract3DGraph::mouseDoubleClickEvent(QMouseEvent *event)
   void mouseDoubleClickEvent(QMouseEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQ3DScatterCall4 call = reinterpret_cast<CuteQ3DScatterCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQ3DScatterCall4 cuteCall = reinterpret_cast<CuteQ3DScatterCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstract3DGraph::mouseDoubleClickEvent(event);
   }
@@ -279,10 +284,10 @@ public:
   //  void QAbstract3DGraph::touchEvent(QTouchEvent *event)
   void touchEvent(QTouchEvent *event) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQ3DScatterCall5 call = reinterpret_cast<CuteQ3DScatterCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQ3DScatterCall5 cuteCall = reinterpret_cast<CuteQ3DScatterCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstract3DGraph::touchEvent(event);
   }
@@ -290,10 +295,10 @@ public:
   //  void QAbstract3DGraph::mousePressEvent(QMouseEvent *event)
   void mousePressEvent(QMouseEvent *event) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQ3DScatterCall6 call = reinterpret_cast<CuteQ3DScatterCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQ3DScatterCall6 cuteCall = reinterpret_cast<CuteQ3DScatterCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstract3DGraph::mousePressEvent(event);
   }
@@ -301,10 +306,10 @@ public:
   //  void QAbstract3DGraph::mouseReleaseEvent(QMouseEvent *event)
   void mouseReleaseEvent(QMouseEvent *event) override {
     if (taken[7]) {
-      int handled = 0;
-      CuteQ3DScatterCall7 call = reinterpret_cast<CuteQ3DScatterCall7>(taken[7]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQ3DScatterCall7 cuteCall = reinterpret_cast<CuteQ3DScatterCall7>(taken[7]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstract3DGraph::mouseReleaseEvent(event);
   }
@@ -312,10 +317,10 @@ public:
   //  void QAbstract3DGraph::mouseMoveEvent(QMouseEvent *event)
   void mouseMoveEvent(QMouseEvent *event) override {
     if (taken[8]) {
-      int handled = 0;
-      CuteQ3DScatterCall8 call = reinterpret_cast<CuteQ3DScatterCall8>(taken[8]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQ3DScatterCall8 cuteCall = reinterpret_cast<CuteQ3DScatterCall8>(taken[8]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstract3DGraph::mouseMoveEvent(event);
   }
@@ -324,10 +329,10 @@ public:
   //  void QAbstract3DGraph::wheelEvent(QWheelEvent *event)
   void wheelEvent(QWheelEvent *event) override {
     if (taken[9]) {
-      int handled = 0;
-      CuteQ3DScatterCall9 call = reinterpret_cast<CuteQ3DScatterCall9>(taken[9]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQ3DScatterCall9 cuteCall = reinterpret_cast<CuteQ3DScatterCall9>(taken[9]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QAbstract3DGraph::wheelEvent(event);
   }
@@ -336,10 +341,10 @@ public:
   //  SurfaceType QWindow::surfaceType() const
   QSurface::SurfaceType surfaceType() const override {
     if (taken[10]) {
-      int handled = 0;
-      CuteQ3DScatterCall10 call = reinterpret_cast<CuteQ3DScatterCall10>(taken[10]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<QSurface::SurfaceType>(given);
+      int cuteHandled = 0;
+      CuteQ3DScatterCall10 cuteCall = reinterpret_cast<CuteQ3DScatterCall10>(taken[10]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QSurface::SurfaceType>(cuteGiven);
     }
     return QWindow::surfaceType();
   }
@@ -347,10 +352,10 @@ public:
   //  QSurfaceFormat QWindow::format() const
   QSurfaceFormat format() const override {
     if (taken[11]) {
-      int handled = 0;
-      CuteQ3DScatterCall11 call = reinterpret_cast<CuteQ3DScatterCall11>(taken[11]);
-      const QSurfaceFormat * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQ3DScatterCall11 cuteCall = reinterpret_cast<CuteQ3DScatterCall11>(taken[11]);
+      const QSurfaceFormat * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QWindow::format();
   }
@@ -358,10 +363,10 @@ public:
   //  QSize QWindow::size() const
   QSize size() const override {
     if (taken[12]) {
-      int handled = 0;
-      CuteQ3DScatterCall12 call = reinterpret_cast<CuteQ3DScatterCall12>(taken[12]);
-      const QSize * given = call(this, &handled);
-      if (handled && given) return *given;
+      int cuteHandled = 0;
+      CuteQ3DScatterCall12 cuteCall = reinterpret_cast<CuteQ3DScatterCall12>(taken[12]);
+      const QSize * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return QWindow::size();
   }
@@ -369,10 +374,10 @@ public:
   //  QAccessibleInterface *QWindow::accessibleRoot() const
   QAccessibleInterface *accessibleRoot() const override {
     if (taken[13]) {
-      int handled = 0;
-      CuteQ3DScatterCall13 call = reinterpret_cast<CuteQ3DScatterCall13>(taken[13]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QAccessibleInterface *>(given);
+      int cuteHandled = 0;
+      CuteQ3DScatterCall13 cuteCall = reinterpret_cast<CuteQ3DScatterCall13>(taken[13]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QAccessibleInterface *>(cuteGiven);
     }
     return QWindow::accessibleRoot();
   }
@@ -380,10 +385,10 @@ public:
   //  QObject *QWindow::focusObject() const
   QObject *focusObject() const override {
     if (taken[14]) {
-      int handled = 0;
-      CuteQ3DScatterCall14 call = reinterpret_cast<CuteQ3DScatterCall14>(taken[14]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QObject *>(given);
+      int cuteHandled = 0;
+      CuteQ3DScatterCall14 cuteCall = reinterpret_cast<CuteQ3DScatterCall14>(taken[14]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QObject *>(cuteGiven);
     }
     return QWindow::focusObject();
   }
@@ -391,10 +396,10 @@ public:
   //  void QWindow::paintEvent(QPaintEvent *a0)
   void paintEvent(QPaintEvent *a0) override {
     if (taken[15]) {
-      int handled = 0;
-      CuteQ3DScatterCall15 call = reinterpret_cast<CuteQ3DScatterCall15>(taken[15]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQ3DScatterCall15 cuteCall = reinterpret_cast<CuteQ3DScatterCall15>(taken[15]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWindow::paintEvent(a0);
   }
@@ -402,10 +407,10 @@ public:
   //  void QWindow::moveEvent(QMoveEvent *a0)
   void moveEvent(QMoveEvent *a0) override {
     if (taken[16]) {
-      int handled = 0;
-      CuteQ3DScatterCall16 call = reinterpret_cast<CuteQ3DScatterCall16>(taken[16]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQ3DScatterCall16 cuteCall = reinterpret_cast<CuteQ3DScatterCall16>(taken[16]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWindow::moveEvent(a0);
   }
@@ -413,10 +418,10 @@ public:
   //  void QWindow::focusInEvent(QFocusEvent *a0)
   void focusInEvent(QFocusEvent *a0) override {
     if (taken[17]) {
-      int handled = 0;
-      CuteQ3DScatterCall17 call = reinterpret_cast<CuteQ3DScatterCall17>(taken[17]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQ3DScatterCall17 cuteCall = reinterpret_cast<CuteQ3DScatterCall17>(taken[17]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWindow::focusInEvent(a0);
   }
@@ -424,10 +429,10 @@ public:
   //  void QWindow::focusOutEvent(QFocusEvent *a0)
   void focusOutEvent(QFocusEvent *a0) override {
     if (taken[18]) {
-      int handled = 0;
-      CuteQ3DScatterCall18 call = reinterpret_cast<CuteQ3DScatterCall18>(taken[18]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQ3DScatterCall18 cuteCall = reinterpret_cast<CuteQ3DScatterCall18>(taken[18]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWindow::focusOutEvent(a0);
   }
@@ -435,10 +440,10 @@ public:
   //  void QWindow::showEvent(QShowEvent *a0)
   void showEvent(QShowEvent *a0) override {
     if (taken[19]) {
-      int handled = 0;
-      CuteQ3DScatterCall19 call = reinterpret_cast<CuteQ3DScatterCall19>(taken[19]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQ3DScatterCall19 cuteCall = reinterpret_cast<CuteQ3DScatterCall19>(taken[19]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWindow::showEvent(a0);
   }
@@ -446,10 +451,10 @@ public:
   //  void QWindow::hideEvent(QHideEvent *a0)
   void hideEvent(QHideEvent *a0) override {
     if (taken[20]) {
-      int handled = 0;
-      CuteQ3DScatterCall20 call = reinterpret_cast<CuteQ3DScatterCall20>(taken[20]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQ3DScatterCall20 cuteCall = reinterpret_cast<CuteQ3DScatterCall20>(taken[20]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWindow::hideEvent(a0);
   }
@@ -457,10 +462,10 @@ public:
   //  void QWindow::closeEvent(QCloseEvent *a0)
   void closeEvent(QCloseEvent *a0) override {
     if (taken[21]) {
-      int handled = 0;
-      CuteQ3DScatterCall21 call = reinterpret_cast<CuteQ3DScatterCall21>(taken[21]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQ3DScatterCall21 cuteCall = reinterpret_cast<CuteQ3DScatterCall21>(taken[21]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWindow::closeEvent(a0);
   }
@@ -468,10 +473,10 @@ public:
   //  void QWindow::keyPressEvent(QKeyEvent *a0)
   void keyPressEvent(QKeyEvent *a0) override {
     if (taken[22]) {
-      int handled = 0;
-      CuteQ3DScatterCall22 call = reinterpret_cast<CuteQ3DScatterCall22>(taken[22]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQ3DScatterCall22 cuteCall = reinterpret_cast<CuteQ3DScatterCall22>(taken[22]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWindow::keyPressEvent(a0);
   }
@@ -479,10 +484,10 @@ public:
   //  void QWindow::keyReleaseEvent(QKeyEvent *a0)
   void keyReleaseEvent(QKeyEvent *a0) override {
     if (taken[23]) {
-      int handled = 0;
-      CuteQ3DScatterCall23 call = reinterpret_cast<CuteQ3DScatterCall23>(taken[23]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQ3DScatterCall23 cuteCall = reinterpret_cast<CuteQ3DScatterCall23>(taken[23]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWindow::keyReleaseEvent(a0);
   }
@@ -491,22 +496,37 @@ public:
   //  void QWindow::tabletEvent(QTabletEvent *a0)
   void tabletEvent(QTabletEvent *a0) override {
     if (taken[24]) {
-      int handled = 0;
-      CuteQ3DScatterCall24 call = reinterpret_cast<CuteQ3DScatterCall24>(taken[24]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQ3DScatterCall24 cuteCall = reinterpret_cast<CuteQ3DScatterCall24>(taken[24]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QWindow::tabletEvent(a0);
   }
 #endif  // QT_CONFIG(tabletevent)
 
+  //  bool QWindow::nativeEvent(const QByteArray &eventType, void *message,
+  //      qintptr *result)
+  bool nativeEvent(
+      const QByteArray &eventType,
+      void *message,
+      qintptr *result) override {
+    if (taken[25]) {
+      int cuteHandled = 0;
+      CuteQ3DScatterCall25 cuteCall = reinterpret_cast<CuteQ3DScatterCall25>(taken[25]);
+      bool cuteGiven = cuteCall(this, &eventType, message, result, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QWindow::nativeEvent(eventType, message, result);
+  }
+
   //  QPlatformSurface *QWindow::surfaceHandle() const
   QPlatformSurface *surfaceHandle() const override {
-    if (taken[25]) {
-      int handled = 0;
-      CuteQ3DScatterCall25 call = reinterpret_cast<CuteQ3DScatterCall25>(taken[25]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPlatformSurface *>(given);
+    if (taken[26]) {
+      int cuteHandled = 0;
+      CuteQ3DScatterCall26 cuteCall = reinterpret_cast<CuteQ3DScatterCall26>(taken[26]);
+      void * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<QPlatformSurface *>(cuteGiven);
     }
     return QWindow::surfaceHandle();
   }
@@ -514,11 +534,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[26]) {
-      int handled = 0;
-      CuteQ3DScatterCall26 call = reinterpret_cast<CuteQ3DScatterCall26>(taken[26]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[27]) {
+      int cuteHandled = 0;
+      CuteQ3DScatterCall27 cuteCall = reinterpret_cast<CuteQ3DScatterCall27>(taken[27]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -527,11 +547,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[27]) {
-      int handled = 0;
-      CuteQ3DScatterCall27 call = reinterpret_cast<CuteQ3DScatterCall27>(taken[27]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[28]) {
+      int cuteHandled = 0;
+      CuteQ3DScatterCall28 cuteCall = reinterpret_cast<CuteQ3DScatterCall28>(taken[28]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -540,11 +560,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[28]) {
-      int handled = 0;
-      CuteQ3DScatterCall28 call = reinterpret_cast<CuteQ3DScatterCall28>(taken[28]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[29]) {
+      int cuteHandled = 0;
+      CuteQ3DScatterCall29 cuteCall = reinterpret_cast<CuteQ3DScatterCall29>(taken[29]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -553,11 +573,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[29]) {
-      int handled = 0;
-      CuteQ3DScatterCall29 call = reinterpret_cast<CuteQ3DScatterCall29>(taken[29]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[30]) {
+      int cuteHandled = 0;
+      CuteQ3DScatterCall30 cuteCall = reinterpret_cast<CuteQ3DScatterCall30>(taken[30]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -566,11 +586,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[30]) {
-      int handled = 0;
-      CuteQ3DScatterCall30 call = reinterpret_cast<CuteQ3DScatterCall30>(taken[30]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[31]) {
+      int cuteHandled = 0;
+      CuteQ3DScatterCall31 cuteCall = reinterpret_cast<CuteQ3DScatterCall31>(taken[31]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -579,11 +599,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[31]) {
-      int handled = 0;
-      CuteQ3DScatterCall31 call = reinterpret_cast<CuteQ3DScatterCall31>(taken[31]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[32]) {
+      int cuteHandled = 0;
+      CuteQ3DScatterCall32 cuteCall = reinterpret_cast<CuteQ3DScatterCall32>(taken[32]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }

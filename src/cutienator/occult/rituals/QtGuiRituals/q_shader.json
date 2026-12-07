@@ -115,6 +115,11 @@
     ],
     "ritual_cute_shader_set_resource_binding_map": [
       "nothing", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QShader": ["address"],
+    "ritual_list_meta_type_QShader__Variant": ["address"],
+    "ritual_list_meta_sequence_QShader__Variant": ["address"],
+    "ritual_map_meta_type_QHash_QShader__Stage_QString": ["address"],
+    "ritual_map_meta_association_QHash_QShader__Stage_QString": ["address"]
   }
 }

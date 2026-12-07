@@ -82,6 +82,11 @@ class QFile(QFileDevice):
   - Qt tells when it has removed the C++ QFile. Every call on the cute
     object, and every use of it as an argument, then raises 'RuntimeError',
     and nothing reaches C++.
+  - Qt's QFile has static functions beside functions of the object at
+    'exists', 'symLinkTarget', 'remove', 'moveToTrash', 'rename', 'link',
+    'copy', 'resize', 'permissions', 'setPermissions'. Through an object, as
+    in C++, a call only a static function takes is handed to it, through the
+    class.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -335,6 +340,15 @@ class QFile(QFileDevice):
         'QtCore', 'ritual_ZN5QFile6existsERK7QString', fileName,
     )
 
+  @overload(str)
+  def exists(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QFile.exists(...)', which calls Qt's
+    'static bool QFile::exists(const QString &fileName)'.
+    """
+    return QFile.exists(*args, **kwargs)
+
   @overload()
   def symLinkTarget(self) -> str:
     """
@@ -375,6 +389,16 @@ class QFile(QFileDevice):
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN5QFile13symLinkTargetERK7QString', fileName,
     )
+
+  @overload(str)
+  def symLinkTarget(self, *args: object, **kwargs: object) -> str:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QFile.symLinkTarget(...)', which
+    calls Qt's 'static QString QFile::symLinkTarget(const QString
+    &fileName)'.
+    """
+    return QFile.symLinkTarget(*args, **kwargs)
 
   def filesystemSymLinkTarget(self) -> str:
     """
@@ -450,6 +474,19 @@ class QFile(QFileDevice):
         'QtCore', 'ritual_ZN5QFile11permissionsERK7QString', filename,
     ))
 
+  @overload(str)
+  def permissions(
+      self,
+      *args: object,
+      **kwargs: object,
+  ) -> QFileDevice.Permissions:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QFile.permissions(...)', which calls
+    Qt's 'static Permissions QFile::permissions(const QString &filename)'.
+    """
+    return QFile.permissions(*args, **kwargs)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -522,6 +559,16 @@ class QFile(QFileDevice):
         'PermissionEE',
         filename, permissionSpec.value,
     )
+
+  @overload(str, QFileDevice.Permissions)
+  def setPermissions(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QFile.setPermissions(...)', which
+    calls Qt's 'static bool QFile::setPermissions(const QString &filename,
+    Permissions permissionSpec)'.
+    """
+    return QFile.setPermissions(*args, **kwargs)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -712,6 +759,15 @@ class QFile(QFileDevice):
         'QtCore', 'ritual_ZN5QFile6removeERK7QString', fileName,
     )
 
+  @overload(str)
+  def remove(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QFile.remove(...)', which calls Qt's
+    'static bool QFile::remove(const QString &fileName)'.
+    """
+    return QFile.remove(*args, **kwargs)
+
   @overload()
   def moveToTrash(self) -> bool:
     """
@@ -753,6 +809,18 @@ class QFile(QFileDevice):
     )
 
   @overload(str)
+  @overload(str, QString)
+  @overload(str, NoneType)
+  def moveToTrash(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QFile.moveToTrash(...)', which calls
+    Qt's 'static bool QFile::moveToTrash(const QString &fileName, QString
+    *pathInTrash)'.
+    """
+    return QFile.moveToTrash(*args, **kwargs)
+
+  @overload(str)
   def rename(self, newName: str) -> bool:
     """
     Calls Qt's 'bool QFile::rename(const QString &newName)'.
@@ -790,6 +858,16 @@ class QFile(QFileDevice):
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN5QFile6renameERK7QStringS2_', oldName, newName,
     )
+
+  @overload(str, str)
+  def rename(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QFile.rename(...)', which calls Qt's
+    'static bool QFile::rename(const QString &oldName, const QString
+    &newName)'.
+    """
+    return QFile.rename(*args, **kwargs)
 
   @overload(str)
   def link(self, newName: str) -> bool:
@@ -829,6 +907,16 @@ class QFile(QFileDevice):
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN5QFile4linkERK7QStringS2_', fileName, newName,
     )
+
+  @overload(str, str)
+  def link(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QFile.link(...)', which calls Qt's
+    'static bool QFile::link(const QString &fileName, const QString
+    &newName)'.
+    """
+    return QFile.link(*args, **kwargs)
 
   @overload(str, QFileDevice.Permissions)
   @overload(str, NoneType)
@@ -898,6 +986,17 @@ class QFile(QFileDevice):
         'ce10PermissionEEE',
         fileName, newName, perm[0],
     )
+
+  @overload(str, str, QFileDevice.Permissions)
+  @overload(str, str, NoneType)
+  def copy(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QFile.copy(...)', which calls Qt's
+    'static bool QFile::copy(const QString &fileName, const QString &newName,
+    std::optional<QFileDevice::Permissions> perm)'.
+    """
+    return QFile.copy(*args, **kwargs)
 
   @overload(QIODeviceBase.OpenMode)
   def open(self, flags: QIODeviceBase.OpenMode) -> bool:
@@ -1060,3 +1159,12 @@ class QFile(QFileDevice):
     return Rituals.callFrom(
         'QtCore', 'ritual_ZN5QFile6resizeERK7QStringx', filename, sz,
     )
+
+  @overload(str, int)
+  def resize(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QFile.resize(...)', which calls Qt's
+    'static bool QFile::resize(const QString &filename, qint64 sz)'.
+    """
+    return QFile.resize(*args, **kwargs)

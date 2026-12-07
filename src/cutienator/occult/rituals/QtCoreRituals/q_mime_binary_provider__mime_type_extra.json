@@ -20,6 +20,7 @@
     ],
     "ritual_ZN19QMimeBinaryProvider13MimeTypeExtraD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QMimeBinaryProvider_MimeTypeExtra": ["address"]
   }
 }

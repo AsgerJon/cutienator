@@ -38,6 +38,7 @@
     "ritual_get_18QQuickImagePrivate8provider": ["address", "address"],
     "ritual_set_18QQuickImagePrivate8provider": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickImagePrivate": ["address"]
   }
 }

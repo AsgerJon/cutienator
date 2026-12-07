@@ -20,6 +20,7 @@
     "ritual_get_17QStyleOptionFrame10frameShape": ["int", "address"],
     "ritual_set_17QStyleOptionFrame10frameShape": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QStyleOptionFrame": ["address"]
   }
 }

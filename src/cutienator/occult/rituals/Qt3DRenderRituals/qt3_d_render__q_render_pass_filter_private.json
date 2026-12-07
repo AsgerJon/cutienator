@@ -32,6 +32,7 @@
     ],
     "ritual_set_10Qt3DRender24QRenderPassFilterPrivate12m_parameters": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_QRenderPassFilterPrivate": ["address"]
   }
 }

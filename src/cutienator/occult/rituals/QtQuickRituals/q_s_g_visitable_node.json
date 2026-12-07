@@ -10,6 +10,7 @@
     "ritual_ZN16QSGVisitableNode6acceptEP16QSGNodeVisitorEx": [
       "nothing", "address", "address"
     ],
-    "ritual_take_QSGVisitableNode": ["bool", "address", "chars", "address"]
+    "ritual_take_QSGVisitableNode": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QSGVisitableNode": ["address"]
   }
 }

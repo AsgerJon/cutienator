@@ -39,6 +39,13 @@
     ],
     "ritual_list_drop_QOpenGLProgramBinaryCache__ShaderDesc": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QOpenGLProgramBinaryCache_ShaderDesc": ["address"],
+    "ritual_list_meta_type_QOpenGLProgramBinaryCache__ShaderDesc": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QOpenGLProgramBinaryCache__ShaderDesc": [
+      "address"
     ]
   }
 }

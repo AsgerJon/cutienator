@@ -17,6 +17,9 @@
     "ritual_get_13QQmlEnumValue10namedValue": ["text", "address"],
     "ritual_set_13QQmlEnumValue10namedValue": ["nothing", "address", "text"],
     "ritual_get_13QQmlEnumValue5value": ["int", "address"],
-    "ritual_set_13QQmlEnumValue5value": ["nothing", "address", "int"]
+    "ritual_set_13QQmlEnumValue5value": ["nothing", "address", "int"],
+    "ritual_meta_type_QQmlEnumValue": ["address"],
+    "ritual_list_meta_type_QQmlEnumValue": ["address"],
+    "ritual_list_meta_sequence_QQmlEnumValue": ["address"]
   }
 }

@@ -5,6 +5,9 @@
   ],
   "sigils": {
     "ritual_ZN17QFactoryInterfaceD1Ev": ["nothing", "address"],
-    "ritual_ZNK17QFactoryInterface4keysEv": ["address", "address"]
+    "ritual_ZNK17QFactoryInterface4keysEv": ["address", "address"],
+    "ritual_ZN17QFactoryInterfaceC1Ev": ["address"],
+    "ritual_take_QFactoryInterface": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QFactoryInterface": ["address"]
   }
 }

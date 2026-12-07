@@ -19,12 +19,11 @@ from ..QtCore import Qt, QEvent, QObject
 from . import QEventTransition
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QBindable, QMetaObject
   from ..QtGui import QPainterPath
   from . import QState
-  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -136,7 +135,8 @@ class QMouseEventTransition(QEventTransition):
     #  QString QMouseEventTransition::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtStateMachine', 'ritual_ZN21QMouseEventTransition2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -353,7 +353,8 @@ class QMouseEventTransition(QEventTransition):
     #  QMouseEventTransition::QMouseEventTransition(QState *sourceState)
     self._noteCreation(QMouseEventTransition, lambda: Rituals.callFrom(
         'QtStateMachine', 'ritual_ZN21QMouseEventTransitionC1EP6QState',
-        self._addressOf(sourceState)))
+        self._addressOf(sourceState),
+    ))
 
   @overload(QObject, QEvent.Type, Qt.MouseButton)
   @overload(NoneType, QEvent.Type, Qt.MouseButton)
@@ -399,8 +400,10 @@ class QMouseEventTransition(QEventTransition):
     self._noteCreation(QMouseEventTransition, lambda: Rituals.callFrom(
         'QtStateMachine',
         'ritual_ZN21QMouseEventTransitionC1EP7QObjectN6QEvent4TypeEN2Qt11Mo'
-        'useButtonEP6QState', self._addressOf(object, 'QObject'), type.value,
-        button.value, self._addressOf(sourceState)))
+        'useButtonEP6QState',
+        self._addressOf(object, 'QObject'), type.value, button.value,
+        self._addressOf(sourceState),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

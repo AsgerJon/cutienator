@@ -77,6 +77,7 @@
     ],
     "ritual_set_10Qt3DRender6Render17TextureProperties6status": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_Render_TextureProperties": ["address"]
   }
 }

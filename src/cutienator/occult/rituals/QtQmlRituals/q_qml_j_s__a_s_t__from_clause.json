@@ -44,6 +44,7 @@
     ],
     "ritual_set_6QQmlJS3AST10FromClause15moduleSpecifier": [
       "nothing", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_QQmlJS_AST_FromClause": ["address"]
   }
 }

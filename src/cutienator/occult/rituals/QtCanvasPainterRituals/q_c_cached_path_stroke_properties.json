@@ -37,6 +37,7 @@
     ],
     "ritual_set_28QCCachedPathStrokeProperties11renderHints": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QCCachedPathStrokeProperties": ["address"]
   }
 }

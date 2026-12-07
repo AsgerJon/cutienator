@@ -58,6 +58,7 @@
     "ritual_get_17DomResourcePixmap16m_has_attr_alias": ["bool", "address"],
     "ritual_set_17DomResourcePixmap16m_has_attr_alias": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_DomResourcePixmap": ["address"]
   }
 }

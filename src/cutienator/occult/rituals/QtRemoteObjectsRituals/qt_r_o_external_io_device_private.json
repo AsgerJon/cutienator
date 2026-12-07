@@ -16,6 +16,10 @@
     ],
     "ritual_set_27QtROExternalIoDevicePrivate8m_device": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QtROExternalIoDevicePrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QtROExternalIoDevicePrivate": ["address"]
   }
 }

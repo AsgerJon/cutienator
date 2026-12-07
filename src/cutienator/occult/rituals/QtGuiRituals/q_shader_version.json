@@ -25,6 +25,9 @@
     "ritual_get_14QShaderVersion9m_version": ["int", "address"],
     "ritual_set_14QShaderVersion9m_version": ["nothing", "address", "int"],
     "ritual_get_14QShaderVersion7m_flags": ["int", "address"],
-    "ritual_set_14QShaderVersion7m_flags": ["nothing", "address", "int"]
+    "ritual_set_14QShaderVersion7m_flags": ["nothing", "address", "int"],
+    "ritual_meta_type_QShaderVersion": ["address"],
+    "ritual_list_meta_type_QShaderVersion": ["address"],
+    "ritual_list_meta_sequence_QShaderVersion": ["address"]
   }
 }

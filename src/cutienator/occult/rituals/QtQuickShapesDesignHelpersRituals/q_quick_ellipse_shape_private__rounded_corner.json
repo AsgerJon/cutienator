@@ -54,6 +54,7 @@
     ],
     "ritual_set_25QQuickEllipseShapePrivate13RoundedCorner4diff": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_meta_type_QQuickEllipseShapePrivate_RoundedCorner": ["address"]
   }
 }

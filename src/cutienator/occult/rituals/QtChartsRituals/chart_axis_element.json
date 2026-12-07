@@ -251,6 +251,8 @@
     ],
     "ritual_ZN16ChartAxisElementC1EP13QAbstractAxisP13QGraphicsItemb": [
       "address", "address", "address", "bool"
-    ]
+    ],
+    "ritual_list_meta_type_ChartAxisElement_ptr": ["address"],
+    "ritual_list_meta_sequence_ChartAxisElement_ptr": ["address"]
   }
 }

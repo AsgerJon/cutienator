@@ -29,6 +29,7 @@
     ],
     "ritual_set_19QGles2CommandBuffer16TextureUnitState7texture": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QGles2CommandBuffer_TextureUnitState": ["address"]
   }
 }

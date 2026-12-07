@@ -21,31 +21,32 @@ typedef bool (*CuteQCtfLibCall0)(const void *, const QCtfTracePointEvent *, int 
 typedef void (*CuteQCtfLibCall1)(const void *, const QCtfTracePointEvent *, const QByteArray *, int *);
 typedef bool (*CuteQCtfLibCall2)(const void *, int *);
 typedef void * (*CuteQCtfLibCall3)(const void *, const QCtfTracePointEvent *, int *);
+typedef void (*CuteQCtfLibCall4)(const void *, bool *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQCtfLibCall4)(const void *, QEvent *, int *);
+typedef bool (*CuteQCtfLibCall5)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQCtfLibCall5)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQCtfLibCall6)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQCtfLibCall6)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQCtfLibCall7)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQCtfLibCall7)(const void *, QChildEvent *, int *);
+typedef void (*CuteQCtfLibCall8)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQCtfLibCall8)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQCtfLibCall9)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQCtfLibCall9)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQCtfLibCall10)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQCtfLibCall11)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQCtfLib : public QCtfLib {
 public:
   using QCtfLib::QCtfLib;
-  void *taken[11] = {};
+  void *taken[12] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN7QCtfLib17tracepointEnabledERK19QCtfTracePointEvent")) {
@@ -64,45 +65,49 @@ public:
       taken[3] = call;
       return true;
     }
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QCtfLib8shutdownEPb")) {
       taken[4] = call;
       return true;
     }
-#endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
       taken[5] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[6] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[7] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[8] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[9] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[10] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[11] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -112,12 +117,12 @@ public:
   //  bool QCtfLib::tracepointEnabled(const QCtfTracePointEvent &point)
   bool tracepointEnabled(const QCtfTracePointEvent &point) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQCtfLibCall0 call = reinterpret_cast<CuteQCtfLibCall0>(taken[0]);
-      bool given = call(this, &point, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQCtfLibCall0 cuteCall = reinterpret_cast<CuteQCtfLibCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, &point, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  void QCtfLib::doTracepoint(const QCtfTracePointEvent &point, const
@@ -126,22 +131,22 @@ public:
       const QCtfTracePointEvent &point,
       const QByteArray &arr) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQCtfLibCall1 call = reinterpret_cast<CuteQCtfLibCall1>(taken[1]);
-      call(this, &point, &arr, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQCtfLibCall1 cuteCall = reinterpret_cast<CuteQCtfLibCall1>(taken[1]);
+      cuteCall(this, &point, &arr, &cuteHandled);
+      if (cuteHandled) return;
     }
   }
 
   //  bool QCtfLib::sessionEnabled()
   bool sessionEnabled() override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQCtfLibCall2 call = reinterpret_cast<CuteQCtfLibCall2>(taken[2]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQCtfLibCall2 cuteCall = reinterpret_cast<CuteQCtfLibCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
-    return {};
+    return bool();
   }
 
   //  QCtfTracePointPrivate *QCtfLib::initializeTracepoint(const
@@ -149,22 +154,32 @@ public:
   QCtfTracePointPrivate *initializeTracepoint(
       const QCtfTracePointEvent &point) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQCtfLibCall3 call = reinterpret_cast<CuteQCtfLibCall3>(taken[3]);
-      void * given = call(this, &point, &handled);
-      if (handled) return static_cast<QCtfTracePointPrivate *>(given);
+      int cuteHandled = 0;
+      CuteQCtfLibCall3 cuteCall = reinterpret_cast<CuteQCtfLibCall3>(taken[3]);
+      void * cuteGiven = cuteCall(this, &point, &cuteHandled);
+      if (cuteHandled) return static_cast<QCtfTracePointPrivate *>(cuteGiven);
     }
-    return {};
+    return nullptr;
+  }
+
+  //  void QCtfLib::shutdown(bool *shutdown)
+  void shutdown(bool *shutdown) override {
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQCtfLibCall4 cuteCall = reinterpret_cast<CuteQCtfLibCall4>(taken[4]);
+      cuteCall(this, shutdown, &cuteHandled);
+      if (cuteHandled) return;
+    }
   }
 
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQCtfLibCall4 call = reinterpret_cast<CuteQCtfLibCall4>(taken[4]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQCtfLibCall5 cuteCall = reinterpret_cast<CuteQCtfLibCall5>(taken[5]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -173,11 +188,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQCtfLibCall5 call = reinterpret_cast<CuteQCtfLibCall5>(taken[5]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQCtfLibCall6 cuteCall = reinterpret_cast<CuteQCtfLibCall6>(taken[6]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -186,11 +201,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQCtfLibCall6 call = reinterpret_cast<CuteQCtfLibCall6>(taken[6]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQCtfLibCall7 cuteCall = reinterpret_cast<CuteQCtfLibCall7>(taken[7]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -199,11 +214,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQCtfLibCall7 call = reinterpret_cast<CuteQCtfLibCall7>(taken[7]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQCtfLibCall8 cuteCall = reinterpret_cast<CuteQCtfLibCall8>(taken[8]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -212,11 +227,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[8]) {
-      int handled = 0;
-      CuteQCtfLibCall8 call = reinterpret_cast<CuteQCtfLibCall8>(taken[8]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[9]) {
+      int cuteHandled = 0;
+      CuteQCtfLibCall9 cuteCall = reinterpret_cast<CuteQCtfLibCall9>(taken[9]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -225,11 +240,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[9]) {
-      int handled = 0;
-      CuteQCtfLibCall9 call = reinterpret_cast<CuteQCtfLibCall9>(taken[9]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[10]) {
+      int cuteHandled = 0;
+      CuteQCtfLibCall10 cuteCall = reinterpret_cast<CuteQCtfLibCall10>(taken[10]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -238,11 +253,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[10]) {
-      int handled = 0;
-      CuteQCtfLibCall10 call = reinterpret_cast<CuteQCtfLibCall10>(taken[10]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[11]) {
+      int cuteHandled = 0;
+      CuteQCtfLibCall11 cuteCall = reinterpret_cast<CuteQCtfLibCall11>(taken[11]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -382,6 +397,20 @@ bool ritual_take_QCtfLib(QCtfLib *self, const char *key, void *call) {
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QCtfLib() {
   return &QCtfLib::staticMetaObject;
+}
+
+#endif  // QT_CONFIG(ctf)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#if QT_CONFIG(ctf)
+
+//  QCtfLib::QCtfLib(QObject *parent)
+extern "C" Q_DECL_EXPORT
+QCtfLib *ritual_ZN7QCtfLibC1EP7QObject(QObject *parent) {
+  return new CuteQCtfLib(parent);
 }
 
 #endif  // QT_CONFIG(ctf)

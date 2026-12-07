@@ -508,6 +508,10 @@
     ],
     "ritual_set_21QGraphicsScenePrivate14gestureTargets": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QGraphicsScenePrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QGraphicsScenePrivate": ["address"]
   }
 }

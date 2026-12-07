@@ -156,6 +156,7 @@
     ],
     "ritual_own_ZNK19QGraphicsGridLayout8sizeHintEN2Qt8SizeHintERK6QSizeF": [
       "address", "address", "int", "address"
-    ]
+    ],
+    "ritual_meta_type_QGraphicsGridLayout": ["address"]
   }
 }

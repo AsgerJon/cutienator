@@ -29,6 +29,7 @@
     "ritual_get_13QTextFragment1n": ["int", "address"],
     "ritual_set_13QTextFragment1n": ["nothing", "address", "int"],
     "ritual_get_13QTextFragment2ne": ["int", "address"],
-    "ritual_set_13QTextFragment2ne": ["nothing", "address", "int"]
+    "ritual_set_13QTextFragment2ne": ["nothing", "address", "int"],
+    "ritual_meta_type_QTextFragment": ["address"]
   }
 }

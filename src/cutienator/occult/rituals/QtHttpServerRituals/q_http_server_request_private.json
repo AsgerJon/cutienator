@@ -72,6 +72,7 @@
     "ritual_get_25QHttpServerRequestPrivate4body": ["address", "address"],
     "ritual_set_25QHttpServerRequestPrivate4body": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QHttpServerRequestPrivate": ["address"]
   }
 }

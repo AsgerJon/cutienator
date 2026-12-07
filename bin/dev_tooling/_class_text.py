@@ -12,12 +12,12 @@ from typing import TYPE_CHECKING
 
 from worktoy.waitaminute import MissingVariable
 
-from . import HeaderReader
+from . import FunctionPlan, HeaderReader
 from .class_tables import (
     LIST_ROLES, MAP_ROLES, NUMBER_SIDES, SECTION_NAMES, WATCHED_NAME)
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Dict, List, Set, Tuple
+  from typing import Any, Dict, List, Optional, Set, Tuple
 
   Record = Dict[str, Any]
 
@@ -113,8 +113,33 @@ class ClassText:
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  #  Class Variables
+  #  The words of '__virtual_functions__' for memory and for a number
+  #  Qt takes back, as 'FunctionPlan.findHandedWords' gives them, each
+  #  with what a type expert of RitualGenerator may say the thing Qt
+  #  hands is, which it has to be; see '_findTakenShapes'.
+  __memory_words__ = {
+      'memory': ('address', 'memory'), 'chars': ('chars',),
+      'bytes': ('chars', 'address'), 'buffer': ('address',),
+      'length': ('number',), 'number given back': ('number given back',),
+  }
+  #  What the function a class of a program writes is handed for such a
+  #  word, as its abstract declaration annotates it.
+  __handed_annotations__ = {
+      'memory': 'Optional[int]', 'chars': 'Optional[str]',
+      'bytes': 'bytes', 'buffer': 'Optional[memoryview]',
+  }
+
   #  Private Variables
   __class_generator__ = None  # type: Any
+  #  What '_findTakenShapes' found, by the key of the function, and what
+  #  '_findWrittenApart' found, by the name of the function.
+  __taken_shapes__ = None  # type: Optional[Dict[str, Any]]
+  __written_apart__ = None  # type: Optional[Dict[str, List[str]]]
+  #  For each cute class built on the class that '_findWrittenApart' has
+  #  looked at, the keys of the signatures at each name of its functions;
+  #  None for one whose cute class cannot be written.
+  __built_on__ = None  # type: Optional[Dict[Tuple[str, str], Any]]
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -224,7 +249,7 @@ class ClassText:
       names = [*first, *(n for n in names if n not in first)]
       ours.extend(self._writeAsking(partName, names, ''))
     lines.extend(ours)
-    typing = sorted(needed['typing'])
+    typing = sorted({*needed['typing'], *self._findHandedTyping()})
     #  What this class waits for. A class written inside it binds its
     #  own 'WAIT' lines, in its body.
     #  A class the file brings in, as one a class written inside this
@@ -456,6 +481,18 @@ class ClassText:
       docstring says why."""
       shown = ', '.join("'%s'" % name for name in unsupported)
       expected.append(infoSpec % (className, shown))
+    taken = {
+        how for variants in self._findTakingTable().values()
+        for _, gives, takes in variants for _, how, _ in (gives, *takes)}
+    if taken & set(self.__memory_words__):
+      infoSpec = """A class of a program built on %s writes a function
+      of '__virtual_functions__' in the shape of the cute function of
+      its name. Where Qt hands text as C has it, it is handed a 'str';
+      where Qt hands memory, an address as a whole number, bytes as
+      'bytes', or memory to fill as a memoryview for the call alone; a
+      number Qt takes back through its address it gives back after its
+      result. See 'CuteMixin._turnHanded'."""
+      expected.append(infoSpec % className)
     twins = [twin['pythonName'] for twin in self._findTwins()]
     if twins:
       infoSpec = """Qt's %s has static functions beside functions of the
@@ -835,12 +872,15 @@ class ClassText:
       lines.extend(self._writeOverloads(self._getSignatures(function)))
     shown = [] if static else ['self']
     stacked = self._leavesOut(function)
-    for parameter in function['parameters']:
+    handed = self._findHandedAnnotations(function)
+    for place, parameter in enumerate(function['parameters']):
       if parameter.get('hidden'):
         continue
       annotation = parameter['annotation']
       default = parameter['default'] if stacked else None
-      if parameter['nullable'] or (default and 'made' in default):
+      if place in handed:
+        annotation = handed[place]
+      elif parameter['nullable'] or (default and 'made' in default):
         annotation = 'Optional[%s]' % annotation
       text = '%s: %s' % (parameter['name'], annotation)
       if default is not None:
@@ -904,14 +944,33 @@ class ClassText:
         #  as the page alone, without the place on it.
         link = link.partition('#')[0]
       lines.extend(("    Qt's own words:", '    %s' % link))
+    apart = []  # type: List[str]
+    if self._findOwnPure(function) is not None and not self._isAbstract(
+        function):
+      apart = self._findWrittenApart(function)
+      lines.append('')
+      lines.extend(self._wrapWords(self._writeOpenWords(apart), '    '))
     stacked = self._leavesOut(function)
     parameters = [p for p in function['parameters'] if not p.get('hidden')]
+    handedWords = self._findHandedWords(function)
+    handedAnnotations = self._findHandedAnnotations(function)
     if parameters:
       lines.extend(('', '    Parameters', '    ----------'))
       abstract = self._isAbstract(function)
-      for parameter in parameters:
+      for place, parameter in enumerate(function['parameters']):
+        if parameter.get('hidden'):
+          continue
         annotation = parameter['annotation']
         words = parameter['words']
+        if place in handedWords:
+          #  What Qt hands the function a class built on this one
+          #  writes: memory, or the length of it; see
+          #  'FunctionPlan.findHandedWords'.
+          lines.append('')
+          lines.append('    %s : %s' % (parameter['name'], (
+              handedAnnotations.get(place, annotation))))
+          lines.extend(self._wrapWords(handedWords[place], '      '))
+          continue
         if abstract and parameter['kind'] in ('changed', 'held'):
           #  Written by a class built on this one, which Qt calls: Qt
           #  hands what it holds, and takes back what it is to hold.
@@ -959,13 +1018,38 @@ class ClassText:
         words = 'What %s are to hold, in that order.' % named
         if gives is not None and gives['kind'] != 'nothing':
           words = 'The result Qt takes, then what %s are to hold.' % named
+        if all(p.get('hidden') for p in changed):
+          #  Numbers Qt takes back through their address, which the
+          #  method is handed no argument for.
+          infoSpec = """%s %s Qt takes back for %s, written nowhere
+          where Qt hands no place for %s."""
+          words = infoSpec % (
+              'The' if gives is None or gives['kind'] == 'nothing' else (
+                  'The result Qt takes, then the'),
+              'number' if len(changed) == 1 else 'numbers', named,
+              'it' if len(changed) == 1 else 'one')
       lines.extend(('', '    Returns', '    -------', ''))
       lines.append('    %s' % self._findGivenAnnotation(function))
       lines.extend(self._wrapWords(words, '      '))
     elif gives is not None and gives['words']:
+      words = gives['words']
+      if self._isAbstract(function) and gives['kind'] == 'handle':
+        #  What the method a class built on this one writes gives Qt.
+        words = """The address to give Qt, a whole number, or None for
+        no address."""
       lines.extend(('', '    Returns', '    -------', ''))
       lines.append('    %s' % gives['annotation'])
-      lines.extend(self._wrapWords(gives['words'], '      '))
+      lines.extend(self._wrapWords(words, '      '))
+    if apart:
+      names = [p['name'] for p in function['parameters']
+               if not p.get('hidden')]
+      infoSpec = """Called on an object of a class of a program built on
+      %s, as 'super().%s(%s)': Qt has no '%s' of its own to run."""
+      words = infoSpec % (viewer.getLocalName(), function['pythonName'],
+                          ', '.join(names), function['pythonName'])
+      lines.extend(('', '    Raises', '    ------', ''))
+      lines.append('    NotImplementedError')
+      lines.extend(self._wrapWords(words, '      '))
     lines.append('    """')
     if len(lines) == 3 and len(lines[1]) <= 70:
       return ['    """%s"""' % lines[1].strip()]
@@ -977,6 +1061,22 @@ class ClassText:
     plan, className = function['plan'], viewer.getLocalName()
     kind, gives = function['kind'], function['gives']
     lines = self._wrapCpp(plan['function'], '    #  ', '    #      ')
+    if self._findOwnPure(function) is not None:
+      #  Qt has no function of its own here: for an object of a Cute++
+      #  class the call would come back to Python; see '_isAbstract'.
+      lines.append('    if self.uglySide.isOurs():')
+      infoSpec = """Qt's %s has no '%s' of its own: it is an abstract
+      method, which '%%s' writes itself."""
+      info = ' '.join((infoSpec % (
+          viewer.getClassName(), function['pythonName'])).split())
+      wrapped = textwrap.wrap(
+          info, _width() - 3, initial_indent='      infoSpec = """',
+          subsequent_indent='      ', break_long_words=False,
+          break_on_hyphens=False)
+      lines.extend(wrapped)
+      lines[-1] = '%s"""' % lines[-1]
+      lines.append('      info = infoSpec % type(self).__name__')
+      lines.append("      raise NotImplementedError(' '.join(info.split()))")
     stacked = self._leavesOut(function)
     passed = []
     for parameter in function['parameters']:
@@ -1253,6 +1353,113 @@ class ClassText:
         '%s %r),' % (indent, where),
     ]
 
+  def _findCuteFunction(self, overridable: Record) -> Any:
+    """
+    Gives the cute function of the class that calls a function Qt calls
+    itself, as 'ClassGenerator.getFunctions' has it: the one of the same
+    ritual, or of the ritual running just the class's own. None where
+    the class has none: the function of Qt is left out, or another of
+    its name takes in Python what it would take.
+    """
+    rituals = ('ritual%s' % overridable['key'],
+               'ritual_own%s' % overridable['key'])
+    for function in self.getViewer().getFunctions():
+      if function['kind'] != 'method':
+        continue
+      if function['plan']['ritualName'] in rituals:
+        return function
+    return None
+
+  def _findTakenShapes(self, overridable: Record) -> Any:
+    """
+    Says how a function Qt calls itself is handed to the function a
+    class of a program writes in its place, and taken back from it, as
+    the table '__virtual_functions__' writes it: what it gives and each
+    thing it takes, as (its word in a sigil, what it is, where it is
+    found).
+
+    Where Qt hands memory or a number it takes back, the cute function
+    of the same ritual says how, so that the function a program writes
+    has its very shape; see 'FunctionPlan.findHandedWords'. Anything
+    else is said by its type alone, as a type expert of RitualGenerator
+    hands it over; see 'ClassGenerator.findHandedWhere'.
+
+    Returns
+    -------
+
+    Any
+      None where something of it cannot be handed to Python: a type
+      Python has no class for, or memory or a number Qt takes back of a
+      function the class has no cute function for. Else what it gives,
+      and a tuple of what it takes.
+
+    Raises
+    ------
+
+    ValueError
+      The cute function and the type experts disagree on how many things
+      Qt hands, or on what one of them is.
+    """
+    key = overridable['key']
+    if self.__taken_shapes__ is None:
+      self.__taken_shapes__ = dict()
+    if key in self.__taken_shapes__:
+      return self.__taken_shapes__[key]
+    viewer = self.getViewer()
+    shapes = [overridable['gives'], *overridable['takes']]
+    words = [('', '', -1)] * len(shapes)
+    function = self._findCuteFunction(overridable)
+    if function is not None:
+      gives, takes = FunctionPlan.findHandedWords(function)
+      if len(takes) != len(shapes) - 1:
+        infoSpec = """The cute function '%s' takes %d things of Qt's
+        '%s', and the Cute++ class hands %d."""
+        info = infoSpec % (function['pythonName'], len(takes),
+                           overridable['function'], len(shapes) - 1)
+        raise ValueError(' '.join(info.split()))
+      words = [(gives, '', -1), *takes]
+    turned = []  # type: List[Tuple[str, str, str]]
+    for (word, how, what), (handed, third, _) in zip(shapes, words):
+      if handed:
+        if how not in self.__memory_words__[handed]:
+          infoSpec = """The cute function of Qt's '%s' hands '%s' where
+          the Cute++ class hands '%s' of '%s'."""
+          info = infoSpec % (overridable['function'], handed, how, what)
+          raise ValueError(' '.join(info.split()))
+        if handed == 'number given back':
+          #  The type of C of the number, as the type expert has it.
+          third = what
+        turned.append((word, handed, third))
+        continue
+      where = None
+      if how not in self.__memory_words__:
+        where = viewer.findHandedWhere(how, what)
+      if where is None:
+        self.__taken_shapes__[key] = None
+        return None
+      turned.append((word, how, where))
+    found = (turned[0], (*turned[1:],))
+    self.__taken_shapes__[key] = found
+    return found
+
+  def _findTakingTable(self) -> Any:
+    """Gives the functions Qt calls itself that the class is the first
+    to declare and that can be handed to Python, by name, each as the
+    table '__virtual_functions__' writes it: its key, what it gives, and
+    what it takes; see '_findTakenShapes'."""
+    viewer = self.getViewer()
+    className = viewer.getClassName()
+    table = collections.OrderedDict()  # type: Dict[str, List[Any]]
+    for function in viewer.getRitualGenerator().getOverridable():
+      if function['rootOwner'] != className:
+        continue
+      shapes = self._findTakenShapes(function)
+      if shapes is None:
+        continue
+      table.setdefault(function['name'], []).append(
+          (function['key'], shapes[0], shapes[1]))
+    return table
+
   def _writeTakingOver(self) -> List[str]:
     """
     Gives the lines of the class body that say which ritual hands a
@@ -1272,18 +1479,7 @@ class ClassText:
       lines.append('')
       lines.extend(self._wrapWords(infoSpec % className, '  #  '))
       lines.append("  __take_ritual__ = '%s'" % plan['ritualName'])
-    table = collections.OrderedDict()  # type: Dict[str, List[Any]]
-    for function in generator.getOverridable():
-      if function['rootOwner'] != className:
-        continue
-      shapes = [function['gives'], *function['takes']]
-      wheres = [
-          viewer.findHandedWhere(how, what) for _, how, what in shapes]
-      if any(where is None for where in wheres):
-        continue
-      turned = [(s[0], s[1], w) for s, w in zip(shapes, wheres)]
-      table.setdefault(function['name'], []).append(
-          (function['key'], turned[0], (*turned[1:],)))
+    table = self._findTakingTable()
     lines.extend(self._writeLeftOutVirtuals(table))
     if not table:
       return lines
@@ -1448,18 +1644,15 @@ class ClassText:
       lines.append('    )')
     return lines
 
-  def _isAbstract(self, function: Record) -> bool:
+  def _findOwnPure(self, function: Record) -> Any:
     """
-    Says whether a function is an abstract method of the class: one Qt
-    leaves for every class built on this one to write, and which Python
-    can write, Qt calling what Python wrote; see
-    'CuteClassExpert.getOverridable'. It is declared with worktoy's
-    '@abstract', so no object is made of the cute class, nor of a class
-    of a program built on it that leaves it unwritten, as Qt makes none
-    of its class: 'QValidator.validate'.
+    Gives the function Qt leaves open that a function of the class
+    calls, as 'CuteClassExpert.getOverridable' has it: one the class is
+    the first to declare '= 0', which Python can take over. None for
+    any other function.
     """
     if function['kind'] != 'method':
-      return False
+      return None
     generator = self.getViewer().getRitualGenerator()
     className = self.getViewer().getClassName()
     ritualName = function['plan']['ritualName']
@@ -1467,8 +1660,162 @@ class ClassText:
       if not overridable['pure'] or overridable['owner'] != className:
         continue
       if ritualName == 'ritual%s' % overridable['key']:
-        return True
-    return False
+        return overridable
+    return None
+
+  def _isAbstract(self, function: Record) -> bool:
+    """
+    Says whether a function is an abstract method of the class: one Qt
+    leaves for every class built on this one to write, and which Python
+    can write, Qt calling what Python wrote; see '_findOwnPure'. It is
+    declared with worktoy's '@abstract', so no object is made of the
+    cute class, nor of a class of a program built on it that leaves it
+    unwritten, as Qt makes none of its class: 'QValidator.validate'.
+
+    One whose shape has a word of memory or of a number Qt takes back,
+    see '_hasMemoryWords', is one only where no cute class built on the
+    class writes it anew taking other signatures than it declares, see
+    '_findWrittenApart': worktoy would leave such a class abstract, and
+    make none of it. It is then an ordinary cute function, which raises
+    'NotImplementedError' on an object of a Cute++ class, where Qt has
+    no function of its own to run: 'QIODevice.writeData', which
+    'QLocalSocket' writes taking text and a number.
+    """
+    overridable = self._findOwnPure(function)
+    if overridable is None:
+      return False
+    if not self._hasMemoryWords(overridable):
+      return True
+    return False if self._findWrittenApart(function) else True
+
+  def _hasMemoryWords(self, overridable: Record) -> bool:
+    """Says whether the shape of a function Qt calls itself, as
+    '_findTakenShapes' gives it, has a word of memory or of a number Qt
+    takes back."""
+    shapes = self._findTakenShapes(overridable)
+    if shapes is None:
+      return False
+    return any(how in self.__memory_words__
+               for _, how, _ in (shapes[0], *shapes[1]))
+
+  def _findDeclaredSignatures(self, function: Record) -> List[Any]:
+    """
+    Gives the signatures an abstract method with a word of memory or of
+    a number Qt takes back is declared with, each with its key, as
+    'ClassGenerator.getFunctions' keys one: those taking every argument
+    the method a class of a program writes is handed, see
+    '_getSignatures'. A waiting class is written 'object' in them: a
+    signature naming one would hide the declaration from worktoy's
+    'ABCMeta' as the class is made, and no object would be refused; see
+    'WAIT'. A signature taking None where another takes 'object' is not
+    written again.
+
+    Raises
+    ------
+
+    ValueError
+      The method has no signature taking every argument.
+    """
+    parameters = [p for p in function['parameters'] if not p.get('hidden')]
+    pairs = []  # type: List[Tuple[Tuple[str, ...], Tuple[str, ...]]]
+    for shown, key in zip(function['signatures'], function['signatureKeys']):
+      if len(shown) != len(parameters):
+        continue
+      shown, key = [*shown], [*key]
+      for place, parameter in enumerate(parameters):
+        if parameter['late'] and shown[place] != 'NoneType':
+          shown[place], key[place] = 'object', 'object'
+      pair = ((*shown,), (*key,))
+      if pair not in pairs:
+        pairs.append(pair)
+    declared = []  # type: List[Tuple[Tuple[str, ...], Tuple[str, ...]]]
+    for shown, key in pairs:
+      wider = [
+          (*shown[:place], 'object', *shown[place + 1:])
+          for place, entry in enumerate(shown) if entry == 'NoneType']
+      if not any(other in wider for other, _ in pairs):
+        declared.append((shown, key))
+    if not declared:
+      infoSpec = """The abstract method '%s' has no signature taking all
+      of its %d arguments: %s."""
+      info = infoSpec % (
+          function['pythonName'], len(parameters), function['signatures'])
+      raise ValueError(' '.join(info.split()))
+    return declared
+
+  def _findWrittenApart(self, function: Record) -> List[str]:
+    """
+    Gives the cute classes built on the class that write a function Qt
+    leaves open anew taking other signatures than its abstract
+    declaration with a word of memory or of a number Qt takes back, see
+    '_findDeclaredSignatures', or none at all: each class Qt has that
+    declares a function of the name itself, and whose cute class does
+    not take each of those signatures at the name. worktoy would leave
+    such a class abstract, though Qt makes objects of it. A class whose
+    cute class cannot be written is stood in for, and is built on
+    nothing: it is no such class.
+    """
+    name = function['pythonName']
+    if self.__written_apart__ is None:
+      self.__written_apart__ = dict()
+    if name in self.__written_apart__:
+      return self.__written_apart__[name]
+    viewer = self.getViewer()
+    tree = viewer.getDependencyTree()
+    declared = {key for _, key in self._findDeclaredSignatures(function)}
+    cuteNames = frozenset(viewer.getCuteNames())
+    cppName = function['plan']['name']
+    apart = []  # type: List[str]
+    for partName, className in tree.getDescendants(
+        viewer.getClassName(), viewer.getPartName()):
+      if (partName, className) not in cuteNames:
+        continue
+      record = tree.getClassRecord(className, partName)
+      if not any(
+          isinstance(member, dict) and member.get('name') == cppName
+          and member.get('kind') == 'CXXMethodDecl'
+          for member in record.get('inner', ())):
+        continue
+      signatures = self._findSignaturesOf(partName, className)
+      if signatures is None:
+        continue
+      if not declared <= signatures.get(name, set()):
+        apart.append(className)
+    self.__written_apart__[name] = apart
+    return apart
+
+  def _findSignaturesOf(self, partName: str, className: str) -> Any:
+    """
+    Gives, for a cute class built on the class, the keys of the
+    signatures its functions called on an object take, by the name of
+    the function, as its 'ClassGenerator' decides them; None where its
+    cute class cannot be written: the class run stands in for such a
+    class, and the stand-in is built on nothing. Each class is looked at
+    once.
+    """
+    if self.__built_on__ is None:
+      self.__built_on__ = dict()
+    key = (partName, className)
+    if key in self.__built_on__:
+      return self.__built_on__[key]
+    viewer = self.getViewer()
+    other = type(viewer)()
+    other.setDependencyTree(viewer.getDependencyTree())
+    other.setPartName(partName)
+    other.setClassName(className)
+    other.setCuteNames(*viewer.getCuteNames())
+    signatures = dict()  # type: Dict[str, Set[Tuple[str, ...]]]
+    try:
+      functions = other.getFunctions()
+    except Exception:  # NOQA, what the class run stands in for
+      self.__built_on__[key] = None
+      return None
+    for function in functions:
+      if function['kind'] == 'method':
+        signatures.setdefault(function['pythonName'], set()).update(
+            function['signatureKeys'])
+    self.__built_on__[key] = signatures
+    return signatures
 
   def _getSignatures(self, function: Record) -> List[List[str]]:
     """
@@ -1476,7 +1823,9 @@ class ClassText:
     abstract method has only those taking every argument: Qt calls it
     with all of them, and worktoy holds each signature to a function
     taking exactly as many, a default playing no part, so
-    'QGraphicsItem.paint' declares no form leaving out 'widget'.
+    'QGraphicsItem.paint' declares no form leaving out 'widget'. One
+    with a word of memory or of a number Qt takes back is declared as
+    '_findDeclaredSignatures' says.
 
     Raises
     ------
@@ -1487,6 +1836,8 @@ class ClassText:
     signatures = function['signatures']
     if not self._isAbstract(function):
       return signatures
+    if self._hasMemoryWords(self._findOwnPure(function)):
+      return [shown for shown, _ in self._findDeclaredSignatures(function)]
     count = len([p for p in function['parameters'] if not p.get('hidden')])
     whole = [s for s in signatures if len(s) == count]
     if not whole:
@@ -1495,6 +1846,96 @@ class ClassText:
       info = infoSpec % (function['pythonName'], count, signatures)
       raise ValueError(' '.join(info.split()))
     return whole
+
+  def _findHandedAnnotations(self, function: Record) -> Dict[int, str]:
+    """Gives, for an abstract method with a word of memory, the
+    annotation of each parameter handed memory, by its place among the
+    parameters: what the method a class of a program writes is handed
+    there, as 'Optional[int]' for an address; see
+    '__handed_annotations__'. Empty for any other function."""
+    if not self._isAbstract(function):
+      return dict()
+    if not self._hasMemoryWords(self._findOwnPure(function)):
+      return dict()
+    _, takes = FunctionPlan.findHandedWords(function)
+    return {
+        place: self.__handed_annotations__[word]
+        for word, _, place in takes if word in self.__handed_annotations__}
+
+  def _findHandedWords(self, function: Record) -> Dict[int, str]:
+    """
+    Gives, for an abstract method with a word of memory, what its
+    docstring says of each parameter handed memory, or the length of
+    memory, by its place among the parameters: what the method a class
+    of a program writes is handed there; see 'CuteMixin._turnMemory'.
+    Empty for any other function.
+    """
+    if not self._findHandedAnnotations(function):
+      return dict()
+    parameters = function['parameters']
+    _, takes = FunctionPlan.findHandedWords(function)
+    found = dict()  # type: Dict[int, str]
+    for word, third, place in takes:
+      name = parameters[place]['name']
+      length = '' if not third else parameters[takes[int(third)][2]]['name']
+      if third and takes[int(third)][0] != 'length':
+        #  The length, an argument of its own.
+        found[takes[int(third)][2]] = "How many bytes '%s' holds." % name
+      if word == 'memory':
+        found[place] = """The address Qt hands, a whole number, as a
+        'c_void_p' of ctypes holds it. None where Qt hands no address."""
+      elif word == 'chars':
+        found[place] = """The text Qt hands as C has it, up to its zero
+        byte, read as UTF-8. None where Qt hands no text."""
+      elif word == 'bytes' and takes[int(third)][0] == 'length':
+        found[place] = """The bytes Qt hands, a copy of all of them."""
+      elif word == 'bytes':
+        found[place] = """The bytes Qt hands, a copy of as many as '%s'
+        says.""" % length
+      elif word == 'buffer':
+        infoSpec = """The memory Qt lends to be filled: a writable
+        memoryview of as many bytes as '%s' says, as '%s[:3] = b"abc"'
+        fills it. What it holds is written into Qt's memory as the method
+        returns, and the view is released: kept after the call it raises
+        'ValueError', and a view made of it and kept, as '%s[2:]', has the
+        call refused with 'BufferError'. None where Qt hands no memory."""
+        found[place] = infoSpec % (length, name, name)
+    return {place: ' '.join(words.split()) for place, words in found.items()}
+
+  def _findHandedTyping(self) -> Set[str]:
+    """Gives the names of 'typing' the annotations of '_writeDef' name
+    beyond those 'ClassGenerator' noted: 'Optional' where an abstract
+    method of the class, or of a class written inside it, is handed an
+    address, text or memory to fill, which may be none."""
+    viewer = self.getViewer()
+    for function in viewer.getFunctions():
+      handed = self._findHandedAnnotations(function).values()
+      if any(one.startswith('Optional[') for one in handed):
+        return {'Optional'}
+    for generator in viewer.getInnerGenerators():
+      if generator._createClassText()._findHandedTyping():
+        return {'Optional'}
+    return set()
+
+  def _writeOpenWords(self, apart: List[str]) -> str:
+    """Gives what the docstring of a function Qt leaves open that is no
+    abstract method says of it; see '_isAbstract'."""
+    viewer = self.getViewer()
+    names = ["'%s'" % name for name in apart]
+    named = names[0] if len(names) == 1 else '%s and %s' % (
+        ', '.join(names[:-1]), names[-1])
+    infoSpec = """In Qt it is an abstract method: a class built on %s
+    writes it, and Qt calls what it wrote, in the shape of this
+    function. It is no worktoy '@abstract': %s, built on %s, %s it
+    anew taking other signatures, or none, which that would leave
+    abstract. So a class
+    of a program leaving it unwritten is made, and its C++ object
+    answers Qt with what the type of the answer is made of from
+    nothing."""
+    className = viewer.getLocalName()
+    return ' '.join((infoSpec % (
+        className, named, className,
+        'writes' if len(names) == 1 else 'write')).split())
 
   def _leavesOut(self, function: Record) -> bool:
     """Says whether an argument of a function may be left out, as Qt
@@ -1549,10 +1990,14 @@ class ClassText:
     signature of the static functions and handing the call on to them
     through the cute class, as the class calls them.
 
-    A signature a function of the object at the name is given already
-    gets no twin: that one takes the call through an object, as two
-    declarations of C++ that Python cannot tell apart. Nor does a name a
-    hand keeps; see 'ClassGenerator.getKeptNames'.
+    A signature a function of the object at the name takes every call
+    of gets no twin: that one takes the call through an object, as two
+    declarations of C++ that Python cannot tell apart; see
+    '_takesEvery'. worktoy asks the class of an argument exactly before
+    it asks 'isinstance', so a twin given '(int)' beside a function of
+    the object given '(object)' would take the call 'meta.create(5)'
+    meant for the address the function of the object takes. Nor does a
+    name a hand keeps get a twin; see 'ClassGenerator.getKeptNames'.
 
     Returns
     -------
@@ -1586,10 +2031,13 @@ class ClassText:
             key for signature, key in zip(
                 function['signatures'], function['signatureKeys'])
             if signature in written)
+      boundKeys = [*taken]
       handed, signatures = [], []  # type: List[Record], List[List[str]]
       for function in statics:
         pairs = zip(function['signatures'], function['signatureKeys'])
-        fresh = [(s, k) for s, k in pairs if k not in taken]
+        fresh = [
+            (s, k) for s, k in pairs if k not in taken and not any(
+                self._takesEvery(one, k) for one in boundKeys)]
         if not fresh:
           continue
         taken.update(key for _, key in fresh)
@@ -1600,6 +2048,38 @@ class ClassText:
             pythonName=pythonName, statics=handed, signatures=signatures,
             last=group[-1]))
     return twins
+
+  def _takesEvery(
+      self,
+      bound: Tuple[str, ...],
+      static: Tuple[str, ...],
+  ) -> bool:
+    """
+    Says whether a signature of a function of the object takes every
+    call a signature of a static function of its name takes, both by the
+    classes they take, as 'ClassGenerator.getFunctions' keys them: they
+    take as many arguments, and at each place the first takes 'object',
+    the same class, or a class of Qt the class of the second is built
+    on, as the dependency tree has it. None is a class as any other
+    there: 'object' takes it, and so does 'NoneType'.
+    """
+    if len(bound) != len(static):
+      return False
+    viewer = self.getViewer()
+    tree, partName = viewer.getDependencyTree(), viewer.getPartName()
+    for one, other in zip(bound, static):
+      if one == other or one == 'object':
+        continue
+      if not (one.startswith('class ') and other.startswith('class ')):
+        return False
+      try:
+        base = tree.getClassKey(one[len('class '):], partName)
+        ancestors = tree.getAncestors(other[len('class '):], partName)
+      except LookupError:
+        return False
+      if base not in ancestors:
+        return False
+    return True
 
   def _writeTwin(self, twin: Record) -> List[str]:
     """
@@ -2033,8 +2513,9 @@ class ClassText:
     class yet: a class 'UnsupportedMeta' makes, at the name and in the
     file the cute class would have, whose docstring names the class of
     Qt and says why. Making one, or reading an attribute it lacks,
-    raises NotImplementedError saying that; and a 'WAIT' for the class
-    holds it.
+    raises NotImplementedError saying that. It is no cute class, so a
+    'WAIT' for the class waits on, and 'MetaCute.getWaiting' names it;
+    see the docstring of 'cutienator.cute.UnsupportedMeta'.
 
     Raises
     ------

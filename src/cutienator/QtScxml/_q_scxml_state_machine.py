@@ -24,13 +24,12 @@ from ..QtCore import QtPrivate
 from . import QScxmlCompiler
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Callable, Optional
+  from typing import Any, Callable, Never, Optional
 
-  from ..QtCore import QIODevice, QVariant
+  from ..QtCore import QBindable, QIODevice, QVariant
   from . import QScxmlDataModel, QScxmlError, QScxmlEvent
   from . import QScxmlInvokableService, QScxmlStateMachinePrivate
   from . import QScxmlTableData
-  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -176,7 +175,8 @@ class QScxmlStateMachine(QObject):
     #  QString QScxmlStateMachine::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtScxml', 'ritual_ZN18QScxmlStateMachine2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(str)
@@ -204,7 +204,8 @@ class QScxmlStateMachine(QObject):
     #      &fileName)
     address = Rituals.callFrom(
         'QtScxml', 'ritual_ZN18QScxmlStateMachine8fromFileERK7QString',
-        fileName)
+        fileName,
+    )
     return QScxmlStateMachine._cuteAt(address)
 
   @staticmethod
@@ -245,7 +246,8 @@ class QScxmlStateMachine(QObject):
     address = Rituals.callFrom(
         'QtScxml',
         'ritual_ZN18QScxmlStateMachine8fromDataEP9QIODeviceRK7QString',
-        CuteMixin._addressOf(data), fileName)
+        CuteMixin._addressOf(data), fileName,
+    )
     return QScxmlStateMachine._cuteAt(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -736,8 +738,9 @@ class QScxmlStateMachine(QObject):
     self._noteCreation(QScxmlStateMachine, lambda: Rituals.callFrom(
         'QtScxml',
         'ritual_ZN18QScxmlStateMachineC1EPK11QMetaObjectP7QObject',
-        self._addressOf(metaObject, 'QMetaObject'),
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(metaObject, 'QMetaObject'), self._addressOf(parent,
+        'QObject'),
+    ))
 
   @overload(QScxmlStateMachinePrivate)
   @overload(QScxmlStateMachinePrivate, QObject)
@@ -771,7 +774,9 @@ class QScxmlStateMachine(QObject):
     self._noteCreation(QScxmlStateMachine, lambda: Rituals.callFrom(
         'QtScxml',
         'ritual_ZN18QScxmlStateMachineC1ER25QScxmlStateMachinePrivateP7QObj'
-        'ect', self._addressOf(dd), self._addressOf(parent, 'QObject')))
+        'ect',
+        self._addressOf(dd), self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

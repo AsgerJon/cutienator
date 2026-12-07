@@ -40,6 +40,8 @@
     "ritual_list_add_QQuickTransform_ptr": ["nothing", "address", "address"],
     "ritual_list_size_QQuickTransform_ptr": ["long long", "address"],
     "ritual_list_at_QQuickTransform_ptr": ["address", "address", "long long"],
-    "ritual_list_drop_QQuickTransform_ptr": ["nothing", "address"]
+    "ritual_list_drop_QQuickTransform_ptr": ["nothing", "address"],
+    "ritual_list_meta_type_QQuickTransform_ptr": ["address"],
+    "ritual_list_meta_sequence_QQuickTransform_ptr": ["address"]
   }
 }

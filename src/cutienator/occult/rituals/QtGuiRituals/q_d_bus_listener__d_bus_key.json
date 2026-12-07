@@ -17,6 +17,7 @@
     ],
     "ritual_get_13QDBusListener7DBusKey3key": ["text", "address"],
     "ritual_set_13QDBusListener7DBusKey3key": ["nothing", "address", "text"],
-    "ritual_ZN13QDBusListener7DBusKeyD1Ev": ["nothing", "address"]
+    "ritual_ZN13QDBusListener7DBusKeyD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QDBusListener_DBusKey": ["address"]
   }
 }

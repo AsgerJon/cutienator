@@ -11,6 +11,7 @@
     ],
     "ritual_ZN21QPlatformThemeFactoryD1Ev": ["nothing", "address"],
     "ritual_ZN21QPlatformThemeFactoryC1Ev": ["address"],
-    "ritual_ZN21QPlatformThemeFactoryC1ERKS_": ["address", "address"]
+    "ritual_ZN21QPlatformThemeFactoryC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QPlatformThemeFactory": ["address"]
   }
 }

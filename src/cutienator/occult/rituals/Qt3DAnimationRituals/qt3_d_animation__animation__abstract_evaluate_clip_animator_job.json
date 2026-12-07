@@ -7,6 +7,9 @@
   "sigils": {
     "ritual_ZN13Qt3DAnimation9Animation31AbstractEvaluateClipAnimatorJob16setPostFrameDataERKNS0_15AnimationRecordERK5QListINS0_25AnimationCallbackAndValueEE": [
       "nothing", "address", "address", "address"
+    ],
+    "ritual_meta_type_Qt3DAnimation_Animation_AbstractEvaluateClipAnimatorJob": [
+      "address"
     ]
   }
 }

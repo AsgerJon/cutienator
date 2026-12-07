@@ -176,3 +176,20 @@ void ritual_set_26QHttp2ConfigurationPrivate25huffmanCompressionEnabled(
 }
 
 #endif  // QT_CONFIG(http)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(http)
+
+//  the QMetaType of QHttp2ConfigurationPrivate, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QHttp2ConfigurationPrivate() {
+  return new QMetaType(QMetaType::fromType<QHttp2ConfigurationPrivate>());
+}
+
+#endif  // QT_CONFIG(http)

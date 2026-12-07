@@ -5,10 +5,17 @@ QWindowSystemInterface binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtGui/6.12.0/QtGui/qpa/qwindowsysteminterface.h, Qt 6.12.0. Changes made
-#  here are lost, save the 25 functions of the 19 names
-#  'handleApplicationStateChanged' to 'handleWindowStateChanged' (the
-#  templates whose delivery has a default), written by hand on 2026-12-06
-#  and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  here are lost, save 'handleApplicationStateChanged',
+#  'handleApplicationTermination', 'handleCloseEvent',
+#  'handleContextMenuEvent', 'handleEnterEvent', 'handleExposeEvent',
+#  'handleFocusWindowChanged', 'handleGeometryChange', 'handleKeyEvent',
+#  'handleLeaveEvent', 'handleMouseEvent', 'handlePaintEvent',
+#  'handleSafeAreaMarginsChanged', 'handleThemeChange',
+#  'handleTouchCancelEvent', 'handleTouchEvent',
+#  'handleWindowDevicePixelRatioChanged', 'handleWindowScreenChanged',
+#  'handleWindowStateChanged' (the 25 functions of the templates whose
+#  delivery has a default), written by hand on 2026-12-06 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -28,10 +35,9 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional, Tuple
 
   from ..QtCore import QByteArray, QMimeData, QPoint, QPointF, QRect, QUrl
-  from . import QRegion
   from . import QInputDevice, QPlatformDragQtResponse
   from . import QPlatformDropQtResponse, QPlatformScreen, QPointingDevice
-  from . import QScreen, QWindow
+  from . import QRegion, QScreen, QWindow
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;

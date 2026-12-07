@@ -26,6 +26,7 @@
       "nothing", "address", "address"
     ],
     "ritual_get_16QQmlListAccessor1d": ["address", "address"],
-    "ritual_set_16QQmlListAccessor1d": ["nothing", "address", "address"]
+    "ritual_set_16QQmlListAccessor1d": ["nothing", "address", "address"],
+    "ritual_meta_type_QQmlListAccessor": ["address"]
   }
 }

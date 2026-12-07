@@ -59,6 +59,15 @@
     ],
     "ritual_map_drop_QMultiHash_QtPrivate__QModelIndexWrapper_QPersistentModelIndexData_ptr": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QPersistentModelIndexData": ["address"],
+    "ritual_list_meta_type_QPersistentModelIndexData_ptr": ["address"],
+    "ritual_list_meta_sequence_QPersistentModelIndexData_ptr": ["address"],
+    "ritual_map_meta_type_QMultiHash_QtPrivate__QModelIndexWrapper_QPersistentModelIndexData_ptr": [
+      "address"
+    ],
+    "ritual_map_meta_association_QMultiHash_QtPrivate__QModelIndexWrapper_QPersistentModelIndexData_ptr": [
+      "address"
     ]
   }
 }

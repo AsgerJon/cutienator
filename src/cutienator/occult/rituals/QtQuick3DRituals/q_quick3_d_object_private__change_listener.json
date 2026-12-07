@@ -41,6 +41,13 @@
     ],
     "ritual_list_drop_QQuick3DObjectPrivate__ChangeListener": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QQuick3DObjectPrivate_ChangeListener": ["address"],
+    "ritual_list_meta_type_QQuick3DObjectPrivate__ChangeListener": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QQuick3DObjectPrivate__ChangeListener": [
+      "address"
     ]
   }
 }

@@ -84,6 +84,8 @@
     "ritual_get_18QWaylandXdgSurface10m_children": ["address", "address"],
     "ritual_set_18QWaylandXdgSurface10m_children": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QWaylandXdgSurface": ["address"],
+    "ritual_method_list_QWaylandXdgSurface": ["address"]
   }
 }

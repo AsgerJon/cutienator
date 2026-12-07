@@ -27,6 +27,7 @@
     ],
     "ritual_own_ZNK18QDomCommentPrivate4saveER11QTextStreamii": [
       "nothing", "address", "address", "int", "int"
-    ]
+    ],
+    "ritual_meta_type_QDomCommentPrivate": ["address"]
   }
 }

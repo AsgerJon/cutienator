@@ -14,6 +14,7 @@
     "ritual_get_26QSSGDepthStencilAttachment8m_format": ["int", "address"],
     "ritual_set_26QSSGDepthStencilAttachment8m_format": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QSSGDepthStencilAttachment": ["address"]
   }
 }

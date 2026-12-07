@@ -272,3 +272,34 @@ void ritual_set_11QModelIndex1i(QModelIndex *self, quintptr value) {
 
 #endif  // QT_CONFIG(itemmodel)
 #endif  // QT_CONFIG(itemmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+
+//  the QMetaType of QModelIndex, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QModelIndex() {
+  return new QMetaType(QMetaType::fromType<QModelIndex>());
+}
+
+//  the QMetaType of QList<QModelIndex>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QModelIndex() {
+  return new QMetaType(QMetaType::fromType<QList<QModelIndex>>());
+}
+
+//  the QMetaSequence of QList<QModelIndex>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QModelIndex() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QModelIndex>>());
+}
+
+#endif  // QT_CONFIG(itemmodel)
+#endif  // QT_CONFIG(itemmodel)

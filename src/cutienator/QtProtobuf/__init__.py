@@ -74,6 +74,41 @@ else:
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QtProtobuf', 'QtProtobufPrivate',)
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_q_protobuf_serializer_private',
+       'QProtobufSerializerPrivate.ProtobufSerializationHandler'):
+          'QProtobufSerializerPrivate.ProtobufSerializationHandler',
+      ('_qt_protobuf__proto_type_registrar',
+       'ProtoTypeRegistrar'):
+          'QtProtobuf.ProtoTypeRegistrar',
+      ('_qt_protobuf_private__q_protobuf_field_info',
+       'QProtobufFieldInfo'):
+          'QtProtobufPrivate.QProtobufFieldInfo',
+      ('_qt_protobuf_private__q_protobuf_lazy_message_pointer_base',
+       'QProtobufLazyMessagePointerBase'):
+          'QtProtobufPrivate.QProtobufLazyMessagePointerBase',
+      ('_qt_protobuf_private__q_protobuf_oneof',
+       'QProtobufOneof'):
+          'QtProtobufPrivate.QProtobufOneof',
+      ('_qt_protobuf_private__q_protobuf_property_ordering',
+       'QProtobufPropertyOrdering'):
+          'QtProtobufPrivate.QProtobufPropertyOrdering',
+      ('_qt_protobuf_private__q_protobuf_property_ordering',
+       'QProtobufPropertyOrdering.Data'):
+          'QtProtobufPrivate.QProtobufPropertyOrdering.Data',
+      ('_qt_protobuf_private__q_protobuf_property_ordering',
+       'QProtobufPropertyOrdering.NonConstTag'):
+          'QtProtobufPrivate.QProtobufPropertyOrdering.NonConstTag',
+      ('_qt_protobuf_private__q_protobuf_property_ordering_builder',
+       'QProtobufPropertyOrderingBuilder'):
+          'QtProtobufPrivate.QProtobufPropertyOrderingBuilder',
+      ('_qt_protobuf_private__serialization_handler',
+       'SerializationHandler'):
+          'QtProtobufPrivate.SerializationHandler',
+  }
 
 
   def __getattr__(name: str) -> Any:

@@ -25,6 +25,7 @@
     ],
     "ritual_set_34QWebSocketCorsAuthenticatorPrivate11m_isAllowed": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QWebSocketCorsAuthenticatorPrivate": ["address"]
   }
 }

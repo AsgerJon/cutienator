@@ -12,6 +12,7 @@
     "ritual_ZNK23QScxmlExecutableContent2If4sizeEv": ["int", "address"],
     "ritual_ZN23QScxmlExecutableContent2IfD1Ev": ["nothing", "address"],
     "ritual_ZN23QScxmlExecutableContent2IfC1Ev": ["address"],
-    "ritual_ZN23QScxmlExecutableContent2IfC1ERKS0_": ["address", "address"]
+    "ritual_ZN23QScxmlExecutableContent2IfC1ERKS0_": ["address", "address"],
+    "ritual_meta_type_QScxmlExecutableContent_If": ["address"]
   }
 }

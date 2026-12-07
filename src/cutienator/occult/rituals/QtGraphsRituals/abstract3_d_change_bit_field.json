@@ -466,6 +466,7 @@
     ],
     "ritual_set_24Abstract3DChangeBitField40themePlotAreaBackgroundVisibilityChanged": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_Abstract3DChangeBitField": ["address"]
   }
 }

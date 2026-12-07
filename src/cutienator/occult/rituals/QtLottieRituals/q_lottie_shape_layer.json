@@ -28,6 +28,7 @@
     "ritual_get_17QLottieShapeLayer13m_appliedTrim": ["address", "address"],
     "ritual_set_17QLottieShapeLayer13m_appliedTrim": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QLottieShapeLayer": ["address"]
   }
 }

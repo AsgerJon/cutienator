@@ -57,6 +57,9 @@
     "ritual_get_17DomConnectionHint3m_x": ["int", "address"],
     "ritual_set_17DomConnectionHint3m_x": ["nothing", "address", "int"],
     "ritual_get_17DomConnectionHint3m_y": ["int", "address"],
-    "ritual_set_17DomConnectionHint3m_y": ["nothing", "address", "int"]
+    "ritual_set_17DomConnectionHint3m_y": ["nothing", "address", "int"],
+    "ritual_meta_type_DomConnectionHint": ["address"],
+    "ritual_list_meta_type_DomConnectionHint_ptr": ["address"],
+    "ritual_list_meta_sequence_DomConnectionHint_ptr": ["address"]
   }
 }

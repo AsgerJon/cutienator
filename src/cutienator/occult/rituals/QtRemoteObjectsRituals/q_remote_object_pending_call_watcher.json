@@ -55,6 +55,10 @@
     ],
     "ritual_list_drop_QRemoteObjectPendingCallWatcher_ptr": [
       "nothing", "address"
+    ],
+    "ritual_list_meta_type_QRemoteObjectPendingCallWatcher_ptr": ["address"],
+    "ritual_list_meta_sequence_QRemoteObjectPendingCallWatcher_ptr": [
+      "address"
     ]
   }
 }

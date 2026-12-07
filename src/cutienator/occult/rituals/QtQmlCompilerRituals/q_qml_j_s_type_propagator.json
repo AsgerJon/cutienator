@@ -1008,6 +1008,7 @@
     "ritual_get_20QQmlJSTypePropagator7m_state": ["address", "address"],
     "ritual_set_20QQmlJSTypePropagator7m_state": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlJSTypePropagator": ["address"]
   }
 }

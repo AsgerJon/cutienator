@@ -134,6 +134,27 @@ else:
       'QLottieAnimation': '_q_lottie_animation',
       'QBatchRenderer': '_q_batch_renderer',
   }
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_q_batch_renderer', 'QBatchRenderer.Entry'): 'QBatchRenderer.Entry',
+      ('_q_lottie_free_form_shape',
+       'QLottieFreeFormShape.VertexBuildInfo'):
+          'QLottieFreeFormShape.VertexBuildInfo',
+      ('_q_lottie_free_form_shape',
+       'QLottieFreeFormShape.VertexInfo'):
+          'QLottieFreeFormShape.VertexInfo',
+      ('_q_lottie_shape',
+       'QLottieShape.AppliedTrimPtr'):
+          'QLottieShape.AppliedTrimPtr',
+      ('_q_lottie_text_layer',
+       'QLottieTextLayer.CharInfo'):
+          'QLottieTextLayer.CharInfo',
+      ('_q_lottie_text_layer',
+       'QLottieTextLayer.TextDocument'):
+          'QLottieTextLayer.TextDocument',
+  }
 
 
   def __getattr__(name: str) -> Any:

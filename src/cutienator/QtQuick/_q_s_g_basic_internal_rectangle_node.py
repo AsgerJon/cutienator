@@ -96,6 +96,13 @@ class QSGBasicInternalRectangleNode(QSGInternalRectangleNode):
   - Each name of Qt's QSGBasicInternalRectangleNode that has no cute function
     yet, 'updateGradientTexture', holds a function that raises
     'NotImplementedError', and its docstring says why.
+  - A class of a program built on QSGBasicInternalRectangleNode writes a
+    function of '__virtual_functions__' in the shape of the cute function of
+    its name. Where Qt hands text as C has it, it is handed a 'str'; where Qt
+    hands memory, an address as a whole number, bytes as 'bytes', or memory
+    to fill as a memoryview for the call alone; a number Qt takes back
+    through its address it gives back after its result. See
+    'CuteMixin._turnHanded'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -116,19 +123,6 @@ class QSGBasicInternalRectangleNode(QSGInternalRectangleNode):
   __take_ritual__ = 'ritual_take_QSGBasicInternalRectangleNode'
 
   #  The functions Qt calls itself that QSGBasicInternalRectangleNode is the
-  #  first to declare and that cannot be handed to Python yet, each as Qt
-  #  declares it. A class of a program that writes one of them anew is
-  #  refused, since Qt would never call what it wrote; see
-  #  'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'updateMaterialBlending': (
-          'void '
-          'QSGBasicInternalRectangleNode::updateMaterialBlending(QSGNode::D'
-          'irtyState *)',
-      ),
-  }
-
-  #  The functions Qt calls itself that QSGBasicInternalRectangleNode is the
   #  first to declare. A class of a program built on it can write one anew,
   #  and Qt then calls that. For each name: the key C++ knows the function
   #  by, what it gives, and what it takes.
@@ -143,6 +137,14 @@ class QSGBasicInternalRectangleNode(QSGInternalRectangleNode):
            'v',
            ('nothing', 'nothing', ''),
            ()),
+      ),
+      'updateMaterialBlending': (
+          ('_ZN29QSGBasicInternalRectangleNode22updateMaterialBlendingEP6QF'
+           'lagsIN7QSGNode13DirtyStateBitEE',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'memory', ''),
+           )),
       ),
   }
 
@@ -1134,9 +1136,8 @@ class QSGBasicInternalRectangleNode(QSGInternalRectangleNode):
     ----------
 
     state : Optional[int]
-      The address of a 'QSGNode::DirtyState', which no cute class stands for,
-      as a number: an int, passed on as it is. None is passed on as no
-      address.
+      The address Qt hands, a whole number, as a 'c_void_p' of ctypes holds
+      it. None where Qt hands no address.
     """
 
   def updateGeometry(self) -> None:

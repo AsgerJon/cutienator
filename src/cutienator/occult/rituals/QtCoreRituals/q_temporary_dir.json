@@ -22,6 +22,7 @@
       "text", "address", "text"
     ],
     "ritual_get_13QTemporaryDir5d_ptr": ["address", "address"],
-    "ritual_set_13QTemporaryDir5d_ptr": ["nothing", "address", "address"]
+    "ritual_set_13QTemporaryDir5d_ptr": ["nothing", "address", "address"],
+    "ritual_meta_type_QTemporaryDir": ["address"]
   }
 }

@@ -80,6 +80,7 @@
       "address", "unsigned long long"
     ],
     "ritual_ZN15QJSValuePrivateC1Ev": ["address"],
-    "ritual_ZN15QJSValuePrivateC1ERKS_": ["address", "address"]
+    "ritual_ZN15QJSValuePrivateC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QJSValuePrivate": ["address"]
   }
 }

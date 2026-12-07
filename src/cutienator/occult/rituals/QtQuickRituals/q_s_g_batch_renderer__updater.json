@@ -54,6 +54,7 @@
     ],
     "ritual_ZN16QSGBatchRenderer7Updater9visitNodeEPNS_4NodeE": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSGBatchRenderer_Updater": ["address"]
   }
 }

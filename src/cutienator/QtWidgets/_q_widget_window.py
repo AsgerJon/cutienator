@@ -708,8 +708,11 @@ class QWidgetWindow(QWindow):
     #      *message, qintptr *result)
     message = self._memoryOf(message, None, True)
     result = ctypes.c_longlong()
+    ritual = 'ritual_ZN13QWidgetWindow11nativeEventERK10QByteArrayPvPx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN13QWidgetWindow11nativeEventERK10QByteArrayPvPx'
     given = self.uglySide.call(
-        'ritual_ZN13QWidgetWindow11nativeEventERK10QByteArrayPvPx',
+        ritual,
         self._valueOf(eventType), message[0], ctypes.addressof(result),
     )
     return given, result.value

@@ -22,6 +22,7 @@
     "ritual_get_14QSettingsGroup3num": ["long long", "address"],
     "ritual_set_14QSettingsGroup3num": ["nothing", "address", "long long"],
     "ritual_get_14QSettingsGroup6maxNum": ["long long", "address"],
-    "ritual_set_14QSettingsGroup6maxNum": ["nothing", "address", "long long"]
+    "ritual_set_14QSettingsGroup6maxNum": ["nothing", "address", "long long"],
+    "ritual_meta_type_QSettingsGroup": ["address"]
   }
 }

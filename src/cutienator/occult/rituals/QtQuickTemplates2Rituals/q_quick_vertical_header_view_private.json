@@ -21,6 +21,7 @@
     ],
     "ritual_set_31QQuickVerticalHeaderViewPrivate13m_movableRows": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QQuickVerticalHeaderViewPrivate": ["address"]
   }
 }

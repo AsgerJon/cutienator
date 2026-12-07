@@ -20,35 +20,36 @@ typedef int (*CuteQGeoAreaMonitorSourceCall2)(const void *, int *);
 typedef int (*CuteQGeoAreaMonitorSourceCall3)(const void *, int *);
 typedef bool (*CuteQGeoAreaMonitorSourceCall4)(const void *, const QGeoAreaMonitorInfo *, int *);
 typedef bool (*CuteQGeoAreaMonitorSourceCall5)(const void *, const QGeoAreaMonitorInfo *, int *);
-typedef const QList<QGeoAreaMonitorInfo> * (*CuteQGeoAreaMonitorSourceCall6)(const void *, int *);
-typedef const QList<QGeoAreaMonitorInfo> * (*CuteQGeoAreaMonitorSourceCall7)(const void *, const QGeoShape *, int *);
-typedef bool (*CuteQGeoAreaMonitorSourceCall8)(const void *, const QString *, const QVariant *, int *);
-typedef const QVariant * (*CuteQGeoAreaMonitorSourceCall9)(const void *, const QString *, int *);
+typedef bool (*CuteQGeoAreaMonitorSourceCall6)(const void *, const QGeoAreaMonitorInfo *, const char *, int *);
+typedef const QList<QGeoAreaMonitorInfo> * (*CuteQGeoAreaMonitorSourceCall7)(const void *, int *);
+typedef const QList<QGeoAreaMonitorInfo> * (*CuteQGeoAreaMonitorSourceCall8)(const void *, const QGeoShape *, int *);
+typedef bool (*CuteQGeoAreaMonitorSourceCall9)(const void *, const QString *, const QVariant *, int *);
+typedef const QVariant * (*CuteQGeoAreaMonitorSourceCall10)(const void *, const QString *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQGeoAreaMonitorSourceCall10)(const void *, QEvent *, int *);
+typedef bool (*CuteQGeoAreaMonitorSourceCall11)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQGeoAreaMonitorSourceCall11)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQGeoAreaMonitorSourceCall12)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQGeoAreaMonitorSourceCall12)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQGeoAreaMonitorSourceCall13)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQGeoAreaMonitorSourceCall13)(const void *, QChildEvent *, int *);
+typedef void (*CuteQGeoAreaMonitorSourceCall14)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQGeoAreaMonitorSourceCall14)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQGeoAreaMonitorSourceCall15)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQGeoAreaMonitorSourceCall15)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQGeoAreaMonitorSourceCall16)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQGeoAreaMonitorSourceCall17)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQGeoAreaMonitorSource : public QGeoAreaMonitorSource {
 public:
   using QGeoAreaMonitorSource::QGeoAreaMonitorSource;
-  void *taken[17] = {};
+  void *taken[18] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN21QGeoAreaMonitorSource21setPositionInfoSourceEP22QGeoPositionInfoSource")) {
@@ -75,61 +76,65 @@ public:
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK21QGeoAreaMonitorSource14activeMonitorsEv")) {
+    if (!std::strcmp(key, "_ZN21QGeoAreaMonitorSource13requestUpdateERK19QGeoAreaMonitorInfoPKc")) {
       taken[6] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK21QGeoAreaMonitorSource14activeMonitorsERK9QGeoShape")) {
+    if (!std::strcmp(key, "_ZNK21QGeoAreaMonitorSource14activeMonitorsEv")) {
       taken[7] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN21QGeoAreaMonitorSource18setBackendPropertyERK7QStringRK8QVariant")) {
+    if (!std::strcmp(key, "_ZNK21QGeoAreaMonitorSource14activeMonitorsERK9QGeoShape")) {
       taken[8] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK21QGeoAreaMonitorSource15backendPropertyERK7QString")) {
+    if (!std::strcmp(key, "_ZN21QGeoAreaMonitorSource18setBackendPropertyERK7QStringRK8QVariant")) {
       taken[9] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZNK21QGeoAreaMonitorSource15backendPropertyERK7QString")) {
+      taken[10] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[10] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[11] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[12] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[13] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[14] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[15] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[16] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[17] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -208,12 +213,26 @@ public:
     return bool();
   }
 
-  //  QList<QGeoAreaMonitorInfo> QGeoAreaMonitorSource::activeMonitors()
-  //      const
-  QList<QGeoAreaMonitorInfo> activeMonitors() const override {
+  //  bool QGeoAreaMonitorSource::requestUpdate(const QGeoAreaMonitorInfo
+  //      &monitor, const char *signal)
+  bool requestUpdate(
+      const QGeoAreaMonitorInfo &monitor,
+      const char *signal) override {
     if (taken[6]) {
       int cuteHandled = 0;
       CuteQGeoAreaMonitorSourceCall6 cuteCall = reinterpret_cast<CuteQGeoAreaMonitorSourceCall6>(taken[6]);
+      bool cuteGiven = cuteCall(this, &monitor, signal, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return bool();
+  }
+
+  //  QList<QGeoAreaMonitorInfo> QGeoAreaMonitorSource::activeMonitors()
+  //      const
+  QList<QGeoAreaMonitorInfo> activeMonitors() const override {
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQGeoAreaMonitorSourceCall7 cuteCall = reinterpret_cast<CuteQGeoAreaMonitorSourceCall7>(taken[7]);
       const QList<QGeoAreaMonitorInfo> * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -225,9 +244,9 @@ public:
   //      &lookupArea) const
   QList<QGeoAreaMonitorInfo> activeMonitors(
       const QGeoShape &lookupArea) const override {
-    if (taken[7]) {
+    if (taken[8]) {
       int cuteHandled = 0;
-      CuteQGeoAreaMonitorSourceCall7 cuteCall = reinterpret_cast<CuteQGeoAreaMonitorSourceCall7>(taken[7]);
+      CuteQGeoAreaMonitorSourceCall8 cuteCall = reinterpret_cast<CuteQGeoAreaMonitorSourceCall8>(taken[8]);
       const QList<QGeoAreaMonitorInfo> * cuteGiven = cuteCall(this, &lookupArea, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -239,9 +258,9 @@ public:
   bool setBackendProperty(
       const QString &name,
       const QVariant &value) override {
-    if (taken[8]) {
+    if (taken[9]) {
       int cuteHandled = 0;
-      CuteQGeoAreaMonitorSourceCall8 cuteCall = reinterpret_cast<CuteQGeoAreaMonitorSourceCall8>(taken[8]);
+      CuteQGeoAreaMonitorSourceCall9 cuteCall = reinterpret_cast<CuteQGeoAreaMonitorSourceCall9>(taken[9]);
       bool cuteGiven = cuteCall(this, &name, &value, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -251,9 +270,9 @@ public:
   //  QVariant QGeoAreaMonitorSource::backendProperty(const QString &name)
   //      const
   QVariant backendProperty(const QString &name) const override {
-    if (taken[9]) {
+    if (taken[10]) {
       int cuteHandled = 0;
-      CuteQGeoAreaMonitorSourceCall9 cuteCall = reinterpret_cast<CuteQGeoAreaMonitorSourceCall9>(taken[9]);
+      CuteQGeoAreaMonitorSourceCall10 cuteCall = reinterpret_cast<CuteQGeoAreaMonitorSourceCall10>(taken[10]);
       const QVariant * cuteGiven = cuteCall(this, &name, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -263,9 +282,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[10]) {
+    if (taken[11]) {
       int cuteHandled = 0;
-      CuteQGeoAreaMonitorSourceCall10 cuteCall = reinterpret_cast<CuteQGeoAreaMonitorSourceCall10>(taken[10]);
+      CuteQGeoAreaMonitorSourceCall11 cuteCall = reinterpret_cast<CuteQGeoAreaMonitorSourceCall11>(taken[11]);
       bool cuteGiven = cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -276,9 +295,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[11]) {
+    if (taken[12]) {
       int cuteHandled = 0;
-      CuteQGeoAreaMonitorSourceCall11 cuteCall = reinterpret_cast<CuteQGeoAreaMonitorSourceCall11>(taken[11]);
+      CuteQGeoAreaMonitorSourceCall12 cuteCall = reinterpret_cast<CuteQGeoAreaMonitorSourceCall12>(taken[12]);
       bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -289,9 +308,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[12]) {
+    if (taken[13]) {
       int cuteHandled = 0;
-      CuteQGeoAreaMonitorSourceCall12 cuteCall = reinterpret_cast<CuteQGeoAreaMonitorSourceCall12>(taken[12]);
+      CuteQGeoAreaMonitorSourceCall13 cuteCall = reinterpret_cast<CuteQGeoAreaMonitorSourceCall13>(taken[13]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -302,9 +321,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[13]) {
+    if (taken[14]) {
       int cuteHandled = 0;
-      CuteQGeoAreaMonitorSourceCall13 cuteCall = reinterpret_cast<CuteQGeoAreaMonitorSourceCall13>(taken[13]);
+      CuteQGeoAreaMonitorSourceCall14 cuteCall = reinterpret_cast<CuteQGeoAreaMonitorSourceCall14>(taken[14]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -315,9 +334,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[14]) {
+    if (taken[15]) {
       int cuteHandled = 0;
-      CuteQGeoAreaMonitorSourceCall14 cuteCall = reinterpret_cast<CuteQGeoAreaMonitorSourceCall14>(taken[14]);
+      CuteQGeoAreaMonitorSourceCall15 cuteCall = reinterpret_cast<CuteQGeoAreaMonitorSourceCall15>(taken[15]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -328,9 +347,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[15]) {
+    if (taken[16]) {
       int cuteHandled = 0;
-      CuteQGeoAreaMonitorSourceCall15 cuteCall = reinterpret_cast<CuteQGeoAreaMonitorSourceCall15>(taken[15]);
+      CuteQGeoAreaMonitorSourceCall16 cuteCall = reinterpret_cast<CuteQGeoAreaMonitorSourceCall16>(taken[16]);
       cuteCall(this, &signal, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -341,9 +360,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[16]) {
+    if (taken[17]) {
       int cuteHandled = 0;
-      CuteQGeoAreaMonitorSourceCall16 cuteCall = reinterpret_cast<CuteQGeoAreaMonitorSourceCall16>(taken[16]);
+      CuteQGeoAreaMonitorSourceCall17 cuteCall = reinterpret_cast<CuteQGeoAreaMonitorSourceCall17>(taken[17]);
       cuteCall(this, &signal, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -667,4 +686,15 @@ QVariant *ritual_own_ZNK21QGeoAreaMonitorSource15backendPropertyERK7QString(
     const QGeoAreaMonitorSource *self,
     const QString *name) {
   return new QVariant(self->QGeoAreaMonitorSource::backendProperty(*name));
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  QGeoAreaMonitorSource::QGeoAreaMonitorSource(QObject *parent)
+extern "C" Q_DECL_EXPORT
+QGeoAreaMonitorSource *ritual_ZN21QGeoAreaMonitorSourceC1EP7QObject(
+    QObject *parent) {
+  return new CuteQGeoAreaMonitorSource(parent);
 }

@@ -35,6 +35,7 @@
     "ritual_set_19QPlaceResultPrivate9sponsored": [
       "nothing", "address", "bool"
     ],
-    "ritual_own_ZNK19QPlaceResultPrivate5cloneEv": ["address", "address"]
+    "ritual_own_ZNK19QPlaceResultPrivate5cloneEv": ["address", "address"],
+    "ritual_meta_type_QPlaceResultPrivate": ["address"]
   }
 }

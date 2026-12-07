@@ -36,6 +36,7 @@
     ],
     "ritual_set_28QQuickAnchorAnimationPrivate7targets": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickAnchorAnimationPrivate": ["address"]
   }
 }

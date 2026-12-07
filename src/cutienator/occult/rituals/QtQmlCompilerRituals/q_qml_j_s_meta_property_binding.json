@@ -190,6 +190,15 @@
     ],
     "ritual_map_drop_QMultiHash_QString_QQmlJSMetaPropertyBinding": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QQmlJSMetaPropertyBinding": ["address"],
+    "ritual_list_meta_type_QQmlJSMetaPropertyBinding": ["address"],
+    "ritual_list_meta_sequence_QQmlJSMetaPropertyBinding": ["address"],
+    "ritual_map_meta_type_QMultiHash_QString_QQmlJSMetaPropertyBinding": [
+      "address"
+    ],
+    "ritual_map_meta_association_QMultiHash_QString_QQmlJSMetaPropertyBinding": [
+      "address"
     ]
   }
 }

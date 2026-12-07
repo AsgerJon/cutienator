@@ -287,3 +287,51 @@ void ritual_map_drop_QMultiHash_QtPrivate__QModelIndexWrapper_QPersistentModelIn
 
 #endif  // QT_CONFIG(itemmodel)
 #endif  // QT_CONFIG(itemmodel)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(itemmodel)
+#if QT_CONFIG(itemmodel)
+
+//  the QMetaType of QPersistentModelIndexData, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QPersistentModelIndexData() {
+  return new QMetaType(QMetaType::fromType<QPersistentModelIndexData>());
+}
+
+//  the QMetaType of QList<QPersistentModelIndexData *>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QPersistentModelIndexData_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QPersistentModelIndexData *>>());
+}
+
+//  the QMetaSequence of QList<QPersistentModelIndexData *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QPersistentModelIndexData_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QPersistentModelIndexData *>>());
+}
+
+//  the QMetaType of QMultiHash<QtPrivate::QModelIndexWrapper,
+//      QPersistentModelIndexData *>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QMultiHash_QtPrivate__QModelIndexWrapper_QPersistentModelIndexData_ptr() {
+  return new QMetaType(QMetaType::fromType<QMultiHash<QtPrivate::QModelIndexWrapper, QPersistentModelIndexData *>>());
+}
+
+//  the QMetaAssociation of QMultiHash<QtPrivate::QModelIndexWrapper,
+//      QPersistentModelIndexData *>, as QMetaAssociation::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QMultiHash_QtPrivate__QModelIndexWrapper_QPersistentModelIndexData_ptr() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QMultiHash<QtPrivate::QModelIndexWrapper, QPersistentModelIndexData *>>());
+}
+
+#endif  // QT_CONFIG(itemmodel)
+#endif  // QT_CONFIG(itemmodel)

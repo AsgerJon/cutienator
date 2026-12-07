@@ -36,6 +36,11 @@
     ],
     "ritual_list_drop_QHeaderViewPrivate__LayoutChangeItem": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QHeaderViewPrivate_LayoutChangeItem": ["address"],
+    "ritual_list_meta_type_QHeaderViewPrivate__LayoutChangeItem": ["address"],
+    "ritual_list_meta_sequence_QHeaderViewPrivate__LayoutChangeItem": [
+      "address"
     ]
   }
 }

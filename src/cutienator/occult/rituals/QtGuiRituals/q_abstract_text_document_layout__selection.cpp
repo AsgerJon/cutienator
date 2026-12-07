@@ -103,3 +103,30 @@ void ritual_list_drop_QAbstractTextDocumentLayout__Selection(
     QList<QAbstractTextDocumentLayout::Selection> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QAbstractTextDocumentLayout::Selection, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QAbstractTextDocumentLayout_Selection() {
+  return new QMetaType(QMetaType::fromType<QAbstractTextDocumentLayout::Selection>());
+}
+
+//  the QMetaType of QList<QAbstractTextDocumentLayout::Selection>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QAbstractTextDocumentLayout__Selection() {
+  return new QMetaType(QMetaType::fromType<QList<QAbstractTextDocumentLayout::Selection>>());
+}
+
+//  the QMetaSequence of QList<QAbstractTextDocumentLayout::Selection>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QAbstractTextDocumentLayout__Selection() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QAbstractTextDocumentLayout::Selection>>());
+}

@@ -10,6 +10,9 @@
     ],
     "ritual_ZN16QNativeInterface7Private10QXcbWindow8TypeInfoD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QNativeInterface_Private_QXcbWindow_TypeInfo": [
+      "address"
     ]
   }
 }

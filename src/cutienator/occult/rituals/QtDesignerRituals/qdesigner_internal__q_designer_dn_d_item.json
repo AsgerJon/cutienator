@@ -91,6 +91,7 @@
     ],
     "ritual_set_18qdesigner_internal16QDesignerDnDItem10m_hot_spot": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_qdesigner_internal_QDesignerDnDItem": ["address"]
   }
 }

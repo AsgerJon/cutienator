@@ -211,3 +211,21 @@ QMimeGlobPatternList *ritual_ZN20QMimeGlobPatternListC1ERKS_(
 
 #endif  // QT_CONFIG(mimetype)
 #endif  // QT_CONFIG(mimetype)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(mimetype)
+#if QT_CONFIG(mimetype)
+
+//  the QMetaType of QMimeGlobPatternList, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QMimeGlobPatternList() {
+  return new QMetaType(QMetaType::fromType<QMimeGlobPatternList>());
+}
+
+#endif  // QT_CONFIG(mimetype)
+#endif  // QT_CONFIG(mimetype)

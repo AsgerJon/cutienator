@@ -28,6 +28,7 @@
     "ritual_get_14QDBusXmlParser10m_reporter": ["address", "address"],
     "ritual_set_14QDBusXmlParser10m_reporter": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QDBusXmlParser": ["address"]
   }
 }

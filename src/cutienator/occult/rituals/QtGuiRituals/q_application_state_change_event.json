@@ -29,6 +29,7 @@
     ],
     "ritual_set_28QApplicationStateChangeEvent18m_applicationState": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QApplicationStateChangeEvent": ["address"]
   }
 }

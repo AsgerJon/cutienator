@@ -26,6 +26,7 @@
     "ritual_ZN33QQuickShapeGenericMaterialFactoryC1Ev": ["address"],
     "ritual_ZN33QQuickShapeGenericMaterialFactoryC1ERKS_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickShapeGenericMaterialFactory": ["address"]
   }
 }

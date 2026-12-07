@@ -27,6 +27,7 @@
     "ritual_get_6QCPath8isConvex": ["bool", "address"],
     "ritual_set_6QCPath8isConvex": ["nothing", "address", "bool"],
     "ritual_get_6QCPath8isClosed": ["bool", "address"],
-    "ritual_set_6QCPath8isClosed": ["nothing", "address", "bool"]
+    "ritual_set_6QCPath8isClosed": ["nothing", "address", "bool"],
+    "ritual_meta_type_QCPath": ["address"]
   }
 }

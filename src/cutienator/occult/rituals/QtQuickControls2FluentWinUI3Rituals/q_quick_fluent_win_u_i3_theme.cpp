@@ -44,3 +44,15 @@ QQuickFluentWinUI3Theme *ritual_ZN23QQuickFluentWinUI3ThemeC1ERKS_(
     const QQuickFluentWinUI3Theme *other) {
   return new QQuickFluentWinUI3Theme(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QQuickFluentWinUI3Theme, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQuickFluentWinUI3Theme() {
+  return new QMetaType(QMetaType::fromType<QQuickFluentWinUI3Theme>());
+}

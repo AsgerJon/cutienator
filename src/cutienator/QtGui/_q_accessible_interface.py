@@ -111,14 +111,6 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
           'QList<std::pair<QAccessibleInterface *, QAccessible::Relation>> '
           'QAccessibleInterface::relations(QAccessible::Relation) const',
       ),
-      'virtual_hook': (
-          'void QAccessibleInterface::virtual_hook(int, void *)',
-      ),
-      'interface_cast': (
-          'void '
-          '*QAccessibleInterface::interface_cast(QAccessible::InterfaceType'
-          ')',
-      ),
   }
 
   #  The functions Qt calls itself that QAccessibleInterface is the first to
@@ -218,6 +210,22 @@ class QAccessibleInterface(CuteMixin, metaclass=MetaCute):
           ('_ZNK20QAccessibleInterface15backgroundColorEv',
            ('address', 'value', 'QtGui:QColor'),
            ()),
+      ),
+      'virtual_hook': (
+          ('_ZN20QAccessibleInterface12virtual_hookEiPv',
+           ('nothing', 'nothing', ''),
+           (
+               ('int', 'number', ''),
+               ('address', 'memory', ''),
+           )),
+      ),
+      'interface_cast': (
+          ('_ZN20QAccessibleInterface14interface_castEN11QAccessible13Inter'
+           'faceTypeE',
+           ('address', 'memory', ''),
+           (
+               ('int', 'enum', 'QtGui:QAccessible.InterfaceType'),
+           )),
       ),
   }
 

@@ -327,3 +327,15 @@ bool ritual_own_ZNK8QSvgMask14shouldDrawNodeEP8QPainterR15QSvgExtraStates(
     QSvgExtraStates *a1) {
   return self->QSvgMask::shouldDrawNode(a0, *a1);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QSvgMask, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSvgMask() {
+  return new QMetaType(QMetaType::fromType<QSvgMask>());
+}

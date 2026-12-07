@@ -25,6 +25,7 @@
     ],
     "ritual_own_ZNK18qdesigner_internal18LowerWidgetCommand13reorderWidgetERK5QListIP7QWidgetES3_": [
       "address", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_qdesigner_internal_LowerWidgetCommand": ["address"]
   }
 }

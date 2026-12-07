@@ -30,6 +30,7 @@
     "ritual_ZNK16QPdfOutputIntent13outputProfileEv": ["address", "address"],
     "ritual_ZN16QPdfOutputIntent16setOutputProfileERK11QColorSpace": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QPdfOutputIntent": ["address"]
   }
 }

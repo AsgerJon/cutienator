@@ -39,6 +39,7 @@
     "ritual_get_27QGles2SwapChainRenderTarget1d": ["address", "address"],
     "ritual_set_27QGles2SwapChainRenderTarget1d": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QGles2SwapChainRenderTarget": ["address"]
   }
 }

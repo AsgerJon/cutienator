@@ -12,6 +12,7 @@
     "ritual_get_25QDomImplementationPrivate3ref": ["address", "address"],
     "ritual_set_25QDomImplementationPrivate3ref": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QDomImplementationPrivate": ["address"]
   }
 }

@@ -100,3 +100,15 @@ void ritual_set_16Q3DObjectPrivate9m_isDirty(
     bool value) {
   self->m_isDirty = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of Q3DObjectPrivate, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_Q3DObjectPrivate() {
+  return new QMetaType(QMetaType::fromType<Q3DObjectPrivate>());
+}

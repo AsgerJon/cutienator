@@ -35,6 +35,9 @@
     ],
     "ritual_set_30QSSGShaderResourceMergeContext11BlockMember13conditionName": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QSSGShaderResourceMergeContext_BlockMember": [
+      "address"
     ]
   }
 }

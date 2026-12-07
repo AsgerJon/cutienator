@@ -13,6 +13,7 @@
       "address", "address"
     ],
     "ritual_ZNK3QV411CallContext4argcEv": ["int", "address"],
-    "ritual_ZNK3QV411CallContext4argsEv": ["address", "address"]
+    "ritual_ZNK3QV411CallContext4argsEv": ["address", "address"],
+    "ritual_meta_type_QV4_CallContext": ["address"]
   }
 }

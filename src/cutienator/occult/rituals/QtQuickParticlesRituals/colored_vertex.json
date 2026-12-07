@@ -33,6 +33,7 @@
     "ritual_get_13ColoredVertex2tx": ["unsigned char", "address"],
     "ritual_set_13ColoredVertex2tx": ["nothing", "address", "unsigned char"],
     "ritual_get_13ColoredVertex2ty": ["unsigned char", "address"],
-    "ritual_set_13ColoredVertex2ty": ["nothing", "address", "unsigned char"]
+    "ritual_set_13ColoredVertex2ty": ["nothing", "address", "unsigned char"],
+    "ritual_meta_type_ColoredVertex": ["address"]
   }
 }

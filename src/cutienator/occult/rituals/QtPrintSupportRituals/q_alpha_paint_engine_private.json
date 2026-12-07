@@ -149,6 +149,7 @@
     "ritual_get_24QAlphaPaintEnginePrivate5m_pen": ["address", "address"],
     "ritual_set_24QAlphaPaintEnginePrivate5m_pen": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QAlphaPaintEnginePrivate": ["address"]
   }
 }

@@ -49,6 +49,7 @@
     ],
     "ritual_ZN31QPollingFileSystemWatcherEngine8FileInfoD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QPollingFileSystemWatcherEngine_FileInfo": ["address"]
   }
 }

@@ -20,6 +20,8 @@
     ],
     "ritual_own_ZN22QDynamicMetaObjectData15objectDestroyedEP7QObject": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_ZN22QDynamicMetaObjectDataC1Ev": ["address"],
+    "ritual_meta_type_QDynamicMetaObjectData": ["address"]
   }
 }

@@ -152,6 +152,7 @@
       "nothing", "address", "bool"
     ],
     "ritual_get_4QCss6Parser10sourcePath": ["text", "address"],
-    "ritual_set_4QCss6Parser10sourcePath": ["nothing", "address", "text"]
+    "ritual_set_4QCss6Parser10sourcePath": ["nothing", "address", "text"],
+    "ritual_meta_type_QCss_Parser": ["address"]
   }
 }

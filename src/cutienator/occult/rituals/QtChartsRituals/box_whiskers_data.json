@@ -45,6 +45,7 @@
     "ritual_get_15BoxWhiskersData13m_seriesCount": ["int", "address"],
     "ritual_set_15BoxWhiskersData13m_seriesCount": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_BoxWhiskersData": ["address"]
   }
 }

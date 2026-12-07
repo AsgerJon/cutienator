@@ -37,6 +37,7 @@
     "ritual_get_20QSharedMemorySystemV8unix_key": ["int", "address"],
     "ritual_set_20QSharedMemorySystemV8unix_key": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QSharedMemorySystemV": ["address"]
   }
 }

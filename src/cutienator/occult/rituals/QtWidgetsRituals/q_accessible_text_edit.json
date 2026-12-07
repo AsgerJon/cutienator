@@ -58,6 +58,7 @@
     "ritual_own_ZNK19QAccessibleTextEdit12textDocumentEv": [
       "address", "address"
     ],
-    "ritual_own_ZNK19QAccessibleTextEdit8viewportEv": ["address", "address"]
+    "ritual_own_ZNK19QAccessibleTextEdit8viewportEv": ["address", "address"],
+    "ritual_meta_type_QAccessibleTextEdit": ["address"]
   }
 }

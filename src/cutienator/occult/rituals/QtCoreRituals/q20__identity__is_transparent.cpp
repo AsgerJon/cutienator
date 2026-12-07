@@ -34,3 +34,20 @@ q20::identity::is_transparent *ritual_ZN3q208identity14is_transparentC1ERKS1_(
 }
 
 #endif  // !(defined(__cpp_lib_ranges))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if !(defined(__cpp_lib_ranges))
+
+//  the QMetaType of q20::identity::is_transparent, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_q20_identity_is_transparent() {
+  return new QMetaType(QMetaType::fromType<q20::identity::is_transparent>());
+}
+
+#endif  // !(defined(__cpp_lib_ranges))

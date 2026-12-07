@@ -13,6 +13,7 @@
     "ritual_get_17QDnsRecordPrivate10timeToLive": ["unsigned int", "address"],
     "ritual_set_17QDnsRecordPrivate10timeToLive": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QDnsRecordPrivate": ["address"]
   }
 }

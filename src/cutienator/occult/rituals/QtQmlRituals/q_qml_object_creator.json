@@ -212,6 +212,7 @@
     "ritual_get_17QQmlObjectCreator11_qmlContext": ["address", "address"],
     "ritual_set_17QQmlObjectCreator11_qmlContext": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlObjectCreator": ["address"]
   }
 }

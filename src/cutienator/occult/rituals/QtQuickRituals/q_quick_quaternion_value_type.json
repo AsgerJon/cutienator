@@ -76,6 +76,8 @@
       "bool", "address", "address"
     ],
     "ritual_ZN25QQuickQuaternionValueTypeD1Ev": ["nothing", "address"],
-    "ritual_ZN25QQuickQuaternionValueTypeC1ERKS_": ["address", "address"]
+    "ritual_ZN25QQuickQuaternionValueTypeC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QQuickQuaternionValueType": ["address"],
+    "ritual_method_list_QQuickQuaternionValueType": ["address"]
   }
 }

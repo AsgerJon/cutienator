@@ -39,6 +39,9 @@
     "ritual_get_18DomPropertyToolTip15m_has_attr_name": ["bool", "address"],
     "ritual_set_18DomPropertyToolTip15m_has_attr_name": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_DomPropertyToolTip": ["address"],
+    "ritual_list_meta_type_DomPropertyToolTip_ptr": ["address"],
+    "ritual_list_meta_sequence_DomPropertyToolTip_ptr": ["address"]
   }
 }

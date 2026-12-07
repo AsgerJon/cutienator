@@ -4,10 +4,11 @@ QDirListing binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qdirlisting.h, Qt 6.12.0. Changes made here are lost, save
-#  'begin', 'cbegin' and 'constBegin', written by hand on 2026-12-05 and
-#  kept by hand, and the '__delete_ritual__' of 'const_iterator', also
-#  by hand; see bin/dev_tooling/by_hand.txt.
+#  QtCore/qdirlisting.h, Qt 6.12.0. Changes made here are lost, save 'begin',
+#  'cbegin', 'constBegin', written by hand on 2026-12-05 and kept by hand,
+#  and 'const_iterator.__delete_ritual__', the ritual removing a
+#  const_iterator, with 'const_iterator.__doc__', its docstring, which tells
+#  of it, also by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -21,7 +22,7 @@ from ..occult import Rituals
 from . import QFileDevice, QStringList
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
   from . import QDateTime, QFileInfo, QTimeZone
 
@@ -1261,40 +1262,6 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_ZNK11QDirListing11nameFiltersEv')
     return QStringList._cuteOwning(address)
 
-  def begin(self) -> const_iterator:
-    """
-    Calls Qt's 'const_iterator QDirListing::begin() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdirlisting.html#begin
-
-    Returns
-    -------
-
-    const_iterator
-      A new cute QDirListing::const_iterator around the copy Qt gave back.
-      Python owns it.
-    """
-    #  const_iterator QDirListing::begin() const
-    address = self.uglySide.call('ritual_ZNK11QDirListing5beginEv')
-    return QDirListing.const_iterator._cuteOwning(address)
-
-  def cbegin(self) -> const_iterator:
-    """
-    Calls Qt's 'const_iterator QDirListing::cbegin() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdirlisting.html#cbegin
-
-    Returns
-    -------
-
-    const_iterator
-      A new cute QDirListing::const_iterator around the copy Qt gave back.
-      Python owns it.
-    """
-    #  const_iterator QDirListing::cbegin() const
-    address = self.uglySide.call('ritual_ZNK11QDirListing6cbeginEv')
-    return QDirListing.const_iterator._cuteOwning(address)
-
   def end(self) -> sentinel:
     """
     Calls Qt's 'sentinel QDirListing::end() const'.
@@ -1328,23 +1295,6 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     #  sentinel QDirListing::cend() const
     address = self.uglySide.call('ritual_ZNK11QDirListing4cendEv')
     return QDirListing.sentinel._cuteOwning(address)
-
-  def constBegin(self) -> const_iterator:
-    """
-    Calls Qt's 'const_iterator QDirListing::constBegin() const'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdirlisting.html#constBegin
-
-    Returns
-    -------
-
-    const_iterator
-      A new cute QDirListing::const_iterator around the copy Qt gave back.
-      Python owns it.
-    """
-    #  const_iterator QDirListing::constBegin() const
-    address = self.uglySide.call('ritual_ZNK11QDirListing10constBeginEv')
-    return QDirListing.const_iterator._cuteOwning(address)
 
   def constEnd(self) -> sentinel:
     """
@@ -1486,3 +1436,54 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN11QDirListing4swapERS_', self._addressOf(other),
     )
+
+  def begin(self) -> const_iterator:
+    """
+    Calls Qt's 'const_iterator QDirListing::begin() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdirlisting.html#begin
+
+    Returns
+    -------
+
+    const_iterator
+      A new cute QDirListing::const_iterator around the copy Qt gave back.
+      Python owns it.
+    """
+    #  const_iterator QDirListing::begin() const
+    address = self.uglySide.call('ritual_ZNK11QDirListing5beginEv')
+    return QDirListing.const_iterator._cuteOwning(address)
+
+  def cbegin(self) -> const_iterator:
+    """
+    Calls Qt's 'const_iterator QDirListing::cbegin() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdirlisting.html#cbegin
+
+    Returns
+    -------
+
+    const_iterator
+      A new cute QDirListing::const_iterator around the copy Qt gave back.
+      Python owns it.
+    """
+    #  const_iterator QDirListing::cbegin() const
+    address = self.uglySide.call('ritual_ZNK11QDirListing6cbeginEv')
+    return QDirListing.const_iterator._cuteOwning(address)
+
+  def constBegin(self) -> const_iterator:
+    """
+    Calls Qt's 'const_iterator QDirListing::constBegin() const'.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdirlisting.html#constBegin
+
+    Returns
+    -------
+
+    const_iterator
+      A new cute QDirListing::const_iterator around the copy Qt gave back.
+      Python owns it.
+    """
+    #  const_iterator QDirListing::constBegin() const
+    address = self.uglySide.call('ritual_ZNK11QDirListing10constBeginEv')
+    return QDirListing.const_iterator._cuteOwning(address)

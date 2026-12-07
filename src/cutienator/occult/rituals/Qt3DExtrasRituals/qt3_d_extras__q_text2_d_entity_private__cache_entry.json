@@ -25,6 +25,9 @@
     ],
     "ritual_set_10Qt3DExtras20QText2DEntityPrivate10CacheEntry5count": [
       "nothing", "address", "int"
+    ],
+    "ritual_meta_type_Qt3DExtras_QText2DEntityPrivate_CacheEntry": [
+      "address"
     ]
   }
 }

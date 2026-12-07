@@ -25,6 +25,7 @@
     "ritual_get_18QGraphicsItemCache10DeviceData3key": ["address", "address"],
     "ritual_set_18QGraphicsItemCache10DeviceData3key": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QGraphicsItemCache_DeviceData": ["address"]
   }
 }

@@ -11,6 +11,7 @@
     "ritual_ZN17QSSGLightmapBaker7Context9CallbacksC1Ev": ["address"],
     "ritual_ZN17QSSGLightmapBaker7Context9CallbacksC1ERKS1_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGLightmapBaker_Context_Callbacks": ["address"]
   }
 }

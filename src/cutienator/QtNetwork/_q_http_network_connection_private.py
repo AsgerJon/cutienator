@@ -124,6 +124,9 @@ class QHttpNetworkConnectionPrivate(QObjectPrivate):
     'requeueRequest', 'shouldEmitChannelError', 'startHostInfoLookup',
     'startNetworkLayerStateLookup', 'updateChannel', holds a function that
     raises 'NotImplementedError', and its docstring says why.
+  - Qt's QHttpNetworkConnectionPrivate has static functions beside functions
+    of the object at 'parseRedirectResponse'. Through an object, as in C++, a
+    call only a static function takes is handed to it, through the class.
   """
 
   #  The enums Qt writes inside QHttpNetworkConnectionPrivate, each a class
@@ -495,6 +498,24 @@ class QHttpNetworkConnectionPrivate(QObjectPrivate):
     )
     from ..QtCore import QUrl
     return QUrl._cuteOwning(address)
+
+  @overload(QHttpNetworkReply)
+  @overload(NoneType)
+  def parseRedirectResponse(
+      self,
+      *args: object,
+      **kwargs: object,
+  ) -> ParseRedirectResult:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'QHttpNetworkConnectionPrivate.parseRedirectResponse(...)', which calls
+    Qt's 'static ParseRedirectResult
+    QHttpNetworkConnectionPrivate::parseRedirectResponse(QHttpNetworkReply
+    *reply)'.
+    """
+    return QHttpNetworkConnectionPrivate.parseRedirectResponse(
+        *args, **kwargs)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

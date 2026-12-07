@@ -1526,3 +1526,86 @@ extern "C" Q_DECL_EXPORT
 void ritual_map_drop_QMap_int_QImage(QMap<int, QImage> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QImage, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QImage() {
+  return new QMetaType(QMetaType::fromType<QImage>());
+}
+
+//  the meta-object moc wrote for QImage, which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QImage() {
+  return &QImage::staticMetaObject;
+}
+
+//  the QMetaType of QList<QImage>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QImage() {
+  return new QMetaType(QMetaType::fromType<QList<QImage>>());
+}
+
+//  the QMetaSequence of QList<QImage>, as QMetaSequence::fromContainer gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QImage() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QImage>>());
+}
+
+//  the QMetaType of QList<QImage *>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QImage_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QImage *>>());
+}
+
+//  the QMetaSequence of QList<QImage *>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QImage_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QImage *>>());
+}
+
+//  the QMetaType of QHash<int, QImage>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_int_QImage() {
+  return new QMetaType(QMetaType::fromType<QHash<int, QImage>>());
+}
+
+//  the QMetaAssociation of QHash<int, QImage>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_int_QImage() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<int, QImage>>());
+}
+
+//  the QMetaType of QMap<QString, QImage>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QMap_QString_QImage() {
+  return new QMetaType(QMetaType::fromType<QMap<QString, QImage>>());
+}
+
+//  the QMetaAssociation of QMap<QString, QImage>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QMap_QString_QImage() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QMap<QString, QImage>>());
+}
+
+//  the QMetaType of QMap<int, QImage>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QMap_int_QImage() {
+  return new QMetaType(QMetaType::fromType<QMap<int, QImage>>());
+}
+
+//  the QMetaAssociation of QMap<int, QImage>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QMap_int_QImage() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QMap<int, QImage>>());
+}

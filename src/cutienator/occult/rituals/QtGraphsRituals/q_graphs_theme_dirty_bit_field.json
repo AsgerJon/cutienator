@@ -143,6 +143,7 @@
     ],
     "ritual_set_25QGraphsThemeDirtyBitField25backgroundVisibilityDirty": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QGraphsThemeDirtyBitField": ["address"]
   }
 }

@@ -25,6 +25,9 @@
     ],
     "ritual_set_29QWindowSystemInterfacePrivate16FocusWindowEvent7focused": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QWindowSystemInterfacePrivate_FocusWindowEvent": [
+      "address"
     ]
   }
 }

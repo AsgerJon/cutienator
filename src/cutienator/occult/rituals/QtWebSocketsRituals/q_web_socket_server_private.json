@@ -155,6 +155,7 @@
     ],
     "ritual_set_23QWebSocketServerPrivate18m_handshakeTimeout": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QWebSocketServerPrivate": ["address"]
   }
 }

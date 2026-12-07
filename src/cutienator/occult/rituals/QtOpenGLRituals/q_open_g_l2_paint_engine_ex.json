@@ -169,6 +169,7 @@
     ],
     "ritual_listed_ZN21QOpenGL2PaintEngineEx19drawPixmapFragmentsEPKN8QPainter14PixmapFragmentEiRK7QPixmap6QFlagsINS0_18PixmapFragmentHintEE": [
       "nothing", "address", "address", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QOpenGL2PaintEngineEx": ["address"]
   }
 }

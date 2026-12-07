@@ -98,6 +98,7 @@
     ],
     "ritual_drop_QSpatialAudioSoundPrivate__ssp_QSample": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QSpatialAudioSoundPrivate": ["address"]
   }
 }

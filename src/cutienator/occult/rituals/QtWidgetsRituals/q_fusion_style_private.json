@@ -30,6 +30,7 @@
       "address", "address", "address"
     ],
     "ritual_ZNK19QFusionStylePrivate11colorSchemeEv": ["int", "address"],
-    "ritual_ZNK19QFusionStylePrivate14isHighContrastEv": ["bool", "address"]
+    "ritual_ZNK19QFusionStylePrivate14isHighContrastEv": ["bool", "address"],
+    "ritual_meta_type_QFusionStylePrivate": ["address"]
   }
 }

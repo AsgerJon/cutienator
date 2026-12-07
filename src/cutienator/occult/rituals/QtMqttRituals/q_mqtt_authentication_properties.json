@@ -36,6 +36,7 @@
     ],
     "ritual_ZN29QMqttAuthenticationProperties17setUserPropertiesERK19QMqttUserProperties": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QMqttAuthenticationProperties": ["address"]
   }
 }

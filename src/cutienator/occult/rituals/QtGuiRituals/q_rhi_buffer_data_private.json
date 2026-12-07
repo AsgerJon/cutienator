@@ -15,6 +15,7 @@
     "ritual_get_21QRhiBufferDataPrivate9largeData": ["address", "address"],
     "ritual_set_21QRhiBufferDataPrivate9largeData": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QRhiBufferDataPrivate": ["address"]
   }
 }

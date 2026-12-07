@@ -5,6 +5,7 @@
     "Qt 6.12.0, from Qt's source: no rituals, see the ritual file."
   ],
   "sigils": {
-    "ritual_ZN18QQuickFramePrivateC1Ev": ["address"]
+    "ritual_ZN18QQuickFramePrivateC1Ev": ["address"],
+    "ritual_meta_type_QQuickFramePrivate": ["address"]
   }
 }

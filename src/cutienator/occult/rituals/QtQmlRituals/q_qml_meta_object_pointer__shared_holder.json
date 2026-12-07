@@ -16,6 +16,7 @@
     ],
     "ritual_set_21QQmlMetaObjectPointer12SharedHolder10metaObject": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlMetaObjectPointer_SharedHolder": ["address"]
   }
 }

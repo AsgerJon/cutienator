@@ -9,6 +9,7 @@
     "ritual_ZN5QmlIR9EnumValueC1Ev": ["address"],
     "ritual_ZN5QmlIR9EnumValueC1ERKS0_": ["address", "address"],
     "ritual_get_5QmlIR9EnumValue4next": ["address", "address"],
-    "ritual_set_5QmlIR9EnumValue4next": ["nothing", "address", "address"]
+    "ritual_set_5QmlIR9EnumValue4next": ["nothing", "address", "address"],
+    "ritual_meta_type_QmlIR_EnumValue": ["address"]
   }
 }

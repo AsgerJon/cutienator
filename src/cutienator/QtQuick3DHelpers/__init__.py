@@ -96,6 +96,38 @@ else:
       'QQuick3DSimpleQuadRenderer': '_q_quick3_d_simple_quad_renderer',
       'QQuick3DRenderOutputProvider': '_q_quick3_d_render_output_provider',
   }
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_capsule_geometry',
+       'CapsuleGeometry.GeometryData'):
+          'CapsuleGeometry.GeometryData',
+      ('_cone_geometry',
+       'ConeGeometry.GeometryData'):
+          'ConeGeometry.GeometryData',
+      ('_cuboid_geometry',
+       'CuboidGeometry.GeometryData'):
+          'CuboidGeometry.GeometryData',
+      ('_cylinder_geometry',
+       'CylinderGeometry.GeometryData'):
+          'CylinderGeometry.GeometryData',
+      ('_extruded_text_geometry',
+       'ExtrudedTextGeometry.GeometryData'):
+          'ExtrudedTextGeometry.GeometryData',
+      ('_plane_geometry',
+       'PlaneGeometry.GeometryData'):
+          'PlaneGeometry.GeometryData',
+      ('_procedural_sky_texture_data',
+       'ProceduralSkyTextureData.LinearColor'):
+          'ProceduralSkyTextureData.LinearColor',
+      ('_sphere_geometry',
+       'SphereGeometry.GeometryData'):
+          'SphereGeometry.GeometryData',
+      ('_torus_geometry',
+       'TorusGeometry.GeometryData'):
+          'TorusGeometry.GeometryData',
+  }
 
 
   def __getattr__(name: str) -> Any:

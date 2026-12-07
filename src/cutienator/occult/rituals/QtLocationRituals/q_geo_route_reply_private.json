@@ -28,6 +28,7 @@
     "ritual_get_21QGeoRouteReplyPrivate6routes": ["address", "address"],
     "ritual_set_21QGeoRouteReplyPrivate6routes": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QGeoRouteReplyPrivate": ["address"]
   }
 }

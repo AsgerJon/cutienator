@@ -104,3 +104,16 @@ QQuick3DExtensionHelpers *ritual_ZN24QQuick3DExtensionHelpersC1ERKS_(
     const QQuick3DExtensionHelpers *other) {
   return new QQuick3DExtensionHelpers(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QQuick3DExtensionHelpers, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQuick3DExtensionHelpers() {
+  return new QMetaType(QMetaType::fromType<QQuick3DExtensionHelpers>());
+}

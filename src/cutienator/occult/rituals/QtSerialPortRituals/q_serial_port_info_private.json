@@ -51,6 +51,7 @@
     ],
     "ritual_set_22QSerialPortInfoPrivate20hasProductIdentifier": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QSerialPortInfoPrivate": ["address"]
   }
 }

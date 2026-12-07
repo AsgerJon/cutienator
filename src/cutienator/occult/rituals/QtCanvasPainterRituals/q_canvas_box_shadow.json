@@ -78,6 +78,7 @@
     "ritual_Zls6QDebugRK16QCanvasBoxShadow": [
       "address", "address", "address"
     ],
-    "ritual_ZN16QCanvasBoxShadow6detachEv": ["nothing", "address"]
+    "ritual_ZN16QCanvasBoxShadow6detachEv": ["nothing", "address"],
+    "ritual_meta_type_QCanvasBoxShadow": ["address"]
   }
 }

@@ -49,6 +49,7 @@
     "ritual_ZNK24QGraphicsSceneHoverEvent6d_funcEv": ["address", "address"],
     "ritual_take_QGraphicsSceneHoverEvent": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_meta_type_QGraphicsSceneHoverEvent": ["address"]
   }
 }

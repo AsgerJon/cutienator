@@ -25,8 +25,7 @@ from ..QtStateMachine import QState
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QMetaObject
-  from ..QtCore import QBindable
+  from ..QtCore import QBindable, QMetaObject
 
 #  The class of None, for a signature that takes None in the place of an
 #  object or of text.
@@ -130,7 +129,8 @@ class State(QState, QQmlParserStatus):
     #  QString State::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtStateMachineQml', 'ritual_ZN5State2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def _qt_property_m_childrenComputedProperty_offset() -> int:
@@ -144,7 +144,8 @@ class State(QState, QQmlParserStatus):
     #  size_t State::_qt_property_m_childrenComputedProperty_offset()
     return Rituals.callFrom(
         'QtStateMachineQml',
-        'ritual_ZN5State46_qt_property_m_childrenComputedProperty_offsetEv')
+        'ritual_ZN5State46_qt_property_m_childrenComputedProperty_offsetEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -231,7 +232,8 @@ class State(QState, QQmlParserStatus):
     #  State::State(QState *parent)
     self._noteCreation(State, lambda: Rituals.callFrom(
         'QtStateMachineQml', 'ritual_ZN5StateC1EP6QState',
-        self._addressOf(parent)))
+        self._addressOf(parent),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

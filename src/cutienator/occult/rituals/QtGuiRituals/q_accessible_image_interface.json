@@ -17,6 +17,7 @@
     ],
     "ritual_take_QAccessibleImageInterface": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_meta_type_QAccessibleImageInterface": ["address"]
   }
 }

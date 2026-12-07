@@ -37,6 +37,54 @@ else:
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QSSGSceneDesc',)
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_q_s_s_g_scene_desc__animation',
+       'Animation'):
+          'QSSGSceneDesc.Animation',
+      ('_q_s_s_g_scene_desc__animation',
+       'Animation.Channel'):
+          'QSSGSceneDesc.Animation.Channel',
+      ('_q_s_s_g_scene_desc__animation',
+       'Animation.KeyPosition'):
+          'QSSGSceneDesc.Animation.KeyPosition',
+      ('_q_s_s_g_scene_desc__camera', 'Camera'): 'QSSGSceneDesc.Camera',
+      ('_q_s_s_g_scene_desc__flag', 'Flag'): 'QSSGSceneDesc.Flag',
+      ('_q_s_s_g_scene_desc__joint', 'Joint'): 'QSSGSceneDesc.Joint',
+      ('_q_s_s_g_scene_desc__light', 'Light'): 'QSSGSceneDesc.Light',
+      ('_q_s_s_g_scene_desc__list_view',
+       'ListView'):
+          'QSSGSceneDesc.ListView',
+      ('_q_s_s_g_scene_desc__material',
+       'Material'):
+          'QSSGSceneDesc.Material',
+      ('_q_s_s_g_scene_desc__mesh', 'Mesh'): 'QSSGSceneDesc.Mesh',
+      ('_q_s_s_g_scene_desc__model', 'Model'): 'QSSGSceneDesc.Model',
+      ('_q_s_s_g_scene_desc__morph_target',
+       'MorphTarget'):
+          'QSSGSceneDesc.MorphTarget',
+      ('_q_s_s_g_scene_desc__node', 'Node'): 'QSSGSceneDesc.Node',
+      ('_q_s_s_g_scene_desc__node_list',
+       'NodeList'):
+          'QSSGSceneDesc.NodeList',
+      ('_q_s_s_g_scene_desc__property',
+       'Property'):
+          'QSSGSceneDesc.Property',
+      ('_q_s_s_g_scene_desc__property_call',
+       'PropertyCall'):
+          'QSSGSceneDesc.PropertyCall',
+      ('_q_s_s_g_scene_desc__scene', 'Scene'): 'QSSGSceneDesc.Scene',
+      ('_q_s_s_g_scene_desc__skeleton',
+       'Skeleton'):
+          'QSSGSceneDesc.Skeleton',
+      ('_q_s_s_g_scene_desc__skin', 'Skin'): 'QSSGSceneDesc.Skin',
+      ('_q_s_s_g_scene_desc__texture', 'Texture'): 'QSSGSceneDesc.Texture',
+      ('_q_s_s_g_scene_desc__texture_data',
+       'TextureData'):
+          'QSSGSceneDesc.TextureData',
+  }
 
 
   def __getattr__(name: str) -> Any:

@@ -567,21 +567,30 @@ class TestCuteSignal(BaseTest):
         lacked.metaObject().indexOfSignal('lost(qlonglong)'),
         Signal._indexesOf(lacked)[('lost', 0)])
 
-  def test_built_again_keeps_signal(self) -> None:
-    """A function built anew at the name of a signal goes into it."""
-    signal = self.QObject.__dict__['destroyed']
-    old = signal.getEmitFunction()
+  def test_a_signal_waiting_for_a_late_class(self) -> None:
+    """A signal whose signature waits for a class made later stays in
+    place, and its function takes that class once it is made."""
 
-    class Hook:
-      def buildAgain(self, name: str) -> Any:
-        return old
+    class Meta(MetaCute):
+      """The metaclass of the late class of this test alone."""
 
-    class Space(dict):
-      cuteLoadHook = Hook()
+    class Waiting(self.QObject):
+      __qt_signals__ = ('lateChanged',)
 
-    MetaCute._buildAgain([(self.QObject, Space())], ('destroyed',))
-    self.assertIs(self.QObject.__dict__['destroyed'], signal)
-    self.assertIs(signal.getEmitFunction(), old)
+      @overload(Meta.WAIT['QLaterSignalled'], int)
+      def lateChanged(self, late: Any, n: int) -> str:
+        return 'took %d' % n
+
+    signal = Waiting.__dict__['lateChanged']
+    emitting = signal.getEmitFunction()
+
+    class QLaterSignalled(metaclass=Meta):
+      pass
+
+    self.assertIs(Waiting.__dict__['lateChanged'], signal)
+    self.assertIs(signal.getEmitFunction(), emitting)
+    self.assertEqual(emitting.__get__(Waiting(), Waiting)(
+        QLaterSignalled(), 3), 'took 3')
 
   def test_pointer_to_value_class(self) -> None:
     """A signal handing an object by its address, as the item of a model,

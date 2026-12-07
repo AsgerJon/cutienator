@@ -475,3 +475,29 @@ void ritual_list_drop_QAbstractAnimationTimer_ptr(
 
 #endif  // QT_CONFIG(animation)
 #endif  // QT_CONFIG(animation)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(animation)
+#if QT_CONFIG(animation)
+
+//  the QMetaType of QList<QAbstractAnimationTimer *>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QAbstractAnimationTimer_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QAbstractAnimationTimer *>>());
+}
+
+//  the QMetaSequence of QList<QAbstractAnimationTimer *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QAbstractAnimationTimer_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QAbstractAnimationTimer *>>());
+}
+
+#endif  // QT_CONFIG(animation)
+#endif  // QT_CONFIG(animation)

@@ -133,3 +133,22 @@ int ritual_get_35QQmlDelegateModelAttachedMetaObject19indexPropertyOffset(
 
 #endif  // QT_CONFIG(qml_delegate_model)
 #endif  // QT_CONFIG(qml_delegate_model)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(qml_delegate_model)
+#if QT_CONFIG(qml_delegate_model)
+
+//  the QMetaType of QQmlDelegateModelAttachedMetaObject, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlDelegateModelAttachedMetaObject() {
+  return new QMetaType(QMetaType::fromType<QQmlDelegateModelAttachedMetaObject>());
+}
+
+#endif  // QT_CONFIG(qml_delegate_model)
+#endif  // QT_CONFIG(qml_delegate_model)

@@ -123,6 +123,7 @@
     ],
     "ritual_set_10Qt3DRender5Quick19Scene2DSharedObject13m_initialized": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_Quick_Scene2DSharedObject": ["address"]
   }
 }

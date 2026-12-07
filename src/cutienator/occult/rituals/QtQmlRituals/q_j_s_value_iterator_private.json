@@ -30,6 +30,7 @@
     "ritual_get_23QJSValueIteratorPrivate7nextKey": ["address", "address"],
     "ritual_set_23QJSValueIteratorPrivate7nextKey": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QJSValueIteratorPrivate": ["address"]
   }
 }

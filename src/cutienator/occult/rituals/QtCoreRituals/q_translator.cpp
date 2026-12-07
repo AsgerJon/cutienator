@@ -12,80 +12,89 @@
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 #if !defined(QT_NO_TRANSLATION)
-typedef bool (*CuteQTranslatorCall0)(const void *, int *);
+typedef QString * (*CuteQTranslatorCall0)(const void *, const char *, const char *, const char *, int, int *);
+#endif  // !defined(QT_NO_TRANSLATION)
+#if !defined(QT_NO_TRANSLATION)
+typedef bool (*CuteQTranslatorCall1)(const void *, int *);
 #endif  // !defined(QT_NO_TRANSLATION)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQTranslatorCall1)(const void *, QEvent *, int *);
+typedef bool (*CuteQTranslatorCall2)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQTranslatorCall2)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQTranslatorCall3)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQTranslatorCall3)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQTranslatorCall4)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQTranslatorCall4)(const void *, QChildEvent *, int *);
+typedef void (*CuteQTranslatorCall5)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQTranslatorCall5)(const void *, QEvent *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQTranslatorCall6)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQTranslatorCall6)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQTranslatorCall7)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQTranslatorCall8)(const void *, const QMetaMethod *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
 class CuteQTranslator : public QTranslator {
 public:
   using QTranslator::QTranslator;
-  void *taken[8] = {};
+  void *taken[9] = {};
 
   bool take(const char *key, void *call) {
 #if !defined(QT_NO_TRANSLATION)
-    if (!std::strcmp(key, "_ZNK11QTranslator7isEmptyEv")) {
+    if (!std::strcmp(key, "_ZNK11QTranslator9translateEPKcS1_S1_i")) {
       taken[0] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_TRANSLATION)
+#if !defined(QT_NO_TRANSLATION)
+    if (!std::strcmp(key, "_ZNK11QTranslator7isEmptyEv")) {
+      taken[1] = call;
       return true;
     }
 #endif  // !defined(QT_NO_TRANSLATION)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[1] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[2] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
       taken[3] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
       taken[4] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
+    if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
       taken[5] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
       taken[6] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+    if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
       taken[7] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+    if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
+      taken[8] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -93,13 +102,35 @@ public:
   }
 
 #if !defined(QT_NO_TRANSLATION)
+  //  QString QTranslator::translate(const char *context, const char
+  //      *sourceText, const char *disambiguation, int n) const
+  QString translate(
+      const char *context,
+      const char *sourceText,
+      const char *disambiguation,
+      int n) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQTranslatorCall0 cuteCall = reinterpret_cast<CuteQTranslatorCall0>(taken[0]);
+      QString * cuteGiven = cuteCall(this, context, sourceText, disambiguation, n, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
+      }
+    }
+    return QTranslator::translate(context, sourceText, disambiguation, n);
+  }
+#endif  // !defined(QT_NO_TRANSLATION)
+
+#if !defined(QT_NO_TRANSLATION)
   //  bool QTranslator::isEmpty() const
   bool isEmpty() const override {
-    if (taken[0]) {
-      int handled = 0;
-      CuteQTranslatorCall0 call = reinterpret_cast<CuteQTranslatorCall0>(taken[0]);
-      bool given = call(this, &handled);
-      if (handled) return given;
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQTranslatorCall1 cuteCall = reinterpret_cast<CuteQTranslatorCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QTranslator::isEmpty();
   }
@@ -108,11 +139,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[1]) {
-      int handled = 0;
-      CuteQTranslatorCall1 call = reinterpret_cast<CuteQTranslatorCall1>(taken[1]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQTranslatorCall2 cuteCall = reinterpret_cast<CuteQTranslatorCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -121,11 +152,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[2]) {
-      int handled = 0;
-      CuteQTranslatorCall2 call = reinterpret_cast<CuteQTranslatorCall2>(taken[2]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQTranslatorCall3 cuteCall = reinterpret_cast<CuteQTranslatorCall3>(taken[3]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -134,11 +165,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[3]) {
-      int handled = 0;
-      CuteQTranslatorCall3 call = reinterpret_cast<CuteQTranslatorCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQTranslatorCall4 cuteCall = reinterpret_cast<CuteQTranslatorCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -147,11 +178,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQTranslatorCall4 call = reinterpret_cast<CuteQTranslatorCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQTranslatorCall5 cuteCall = reinterpret_cast<CuteQTranslatorCall5>(taken[5]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -160,11 +191,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQTranslatorCall5 call = reinterpret_cast<CuteQTranslatorCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQTranslatorCall6 cuteCall = reinterpret_cast<CuteQTranslatorCall6>(taken[6]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -173,11 +204,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQTranslatorCall6 call = reinterpret_cast<CuteQTranslatorCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[7]) {
+      int cuteHandled = 0;
+      CuteQTranslatorCall7 cuteCall = reinterpret_cast<CuteQTranslatorCall7>(taken[7]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -186,11 +217,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQTranslatorCall7 call = reinterpret_cast<CuteQTranslatorCall7>(taken[7]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[8]) {
+      int cuteHandled = 0;
+      CuteQTranslatorCall8 cuteCall = reinterpret_cast<CuteQTranslatorCall8>(taken[8]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -441,6 +472,46 @@ QTranslator *ritual_list_at_QTranslator_ptr(
 extern "C" Q_DECL_EXPORT
 void ritual_list_drop_QTranslator_ptr(QList<QTranslator *> *self) {
   delete self;
+}
+
+#endif  // !defined(QT_NO_TRANSLATION)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if !defined(QT_NO_TRANSLATION)
+
+//  QString QTranslator::translate(const char *context, const char
+//      *sourceText, const char *disambiguation, int n) const
+extern "C" Q_DECL_EXPORT
+QString *ritual_own_ZNK11QTranslator9translateEPKcS1_S1_i(
+    const QTranslator *self,
+    const char *context,
+    const char *sourceText,
+    const char *disambiguation,
+    int n) {
+  return new QString(
+      self->QTranslator::translate(
+          context,
+          sourceText,
+          disambiguation,
+          n));
+}
+
+//  the QMetaType of QList<QTranslator *>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QTranslator_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QTranslator *>>());
+}
+
+//  the QMetaSequence of QList<QTranslator *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QTranslator_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QTranslator *>>());
 }
 
 #endif  // !defined(QT_NO_TRANSLATION)

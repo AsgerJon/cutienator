@@ -304,6 +304,7 @@
     ],
     "ritual_set_22QAbstractSocketPrivate36prePauseExceptionSocketNotifierState": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QAbstractSocketPrivate": ["address"]
   }
 }

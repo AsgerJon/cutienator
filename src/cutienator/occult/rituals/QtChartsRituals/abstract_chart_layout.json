@@ -111,6 +111,7 @@
     ],
     "ritual_ZN19AbstractChartLayoutC1EP14ChartPresenter": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_AbstractChartLayout": ["address"]
   }
 }

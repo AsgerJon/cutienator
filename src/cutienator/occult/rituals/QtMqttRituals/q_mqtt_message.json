@@ -20,6 +20,8 @@
     "ritual_ZN12QMqttMessageC1ERK14QMqttTopicNameRK10QByteArraythbb": [
       "address", "address", "address", "unsigned short", "unsigned char",
       "bool", "bool"
-    ]
+    ],
+    "ritual_meta_type_QMqttMessage": ["address"],
+    "ritual_method_list_QMqttMessage": ["address"]
   }
 }

@@ -39,6 +39,7 @@
     ],
     "ritual_set_18QSctpSocketPrivate19maximumChannelCount": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QSctpSocketPrivate": ["address"]
   }
 }

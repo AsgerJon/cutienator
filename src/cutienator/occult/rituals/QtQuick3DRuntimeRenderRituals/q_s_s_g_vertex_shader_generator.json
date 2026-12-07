@@ -7,6 +7,7 @@
   "sigils": {
     "ritual_ZN25QSSGVertexShaderGeneratorC1Ev": ["address"],
     "ritual_ZN25QSSGVertexShaderGeneratorD1Ev": ["nothing", "address"],
-    "ritual_ZN25QSSGVertexShaderGeneratorC1ERKS_": ["address", "address"]
+    "ritual_ZN25QSSGVertexShaderGeneratorC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QSSGVertexShaderGenerator": ["address"]
   }
 }

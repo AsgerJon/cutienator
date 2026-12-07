@@ -56,6 +56,8 @@
     ],
     "ritual_cute_protobuf_message_pointer_get": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QProtobufMessage": ["address"],
+    "ritual_method_list_QProtobufMessage": ["address"]
   }
 }

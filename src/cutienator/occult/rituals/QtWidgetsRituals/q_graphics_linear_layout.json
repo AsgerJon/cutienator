@@ -90,6 +90,7 @@
     ],
     "ritual_own_ZNK21QGraphicsLinearLayout8sizeHintEN2Qt8SizeHintERK6QSizeF": [
       "address", "address", "int", "address"
-    ]
+    ],
+    "ritual_meta_type_QGraphicsLinearLayout": ["address"]
   }
 }

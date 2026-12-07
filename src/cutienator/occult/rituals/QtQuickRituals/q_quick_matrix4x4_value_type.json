@@ -146,6 +146,8 @@
       "bool", "address", "address"
     ],
     "ritual_ZN24QQuickMatrix4x4ValueTypeD1Ev": ["nothing", "address"],
-    "ritual_ZN24QQuickMatrix4x4ValueTypeC1ERKS_": ["address", "address"]
+    "ritual_ZN24QQuickMatrix4x4ValueTypeC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QQuickMatrix4x4ValueType": ["address"],
+    "ritual_method_list_QQuickMatrix4x4ValueType": ["address"]
   }
 }

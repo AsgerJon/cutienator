@@ -144,6 +144,8 @@
     "ritual_Zls6QDebugRK5QFont": ["address", "address", "address"],
     "ritual_drop_QFont__QList_QFont_Tag": ["nothing", "address"],
     "ritual_get_5QFont12resolve_mask": ["unsigned int", "address"],
-    "ritual_set_5QFont12resolve_mask": ["nothing", "address", "unsigned int"]
+    "ritual_set_5QFont12resolve_mask": ["nothing", "address", "unsigned int"],
+    "ritual_meta_type_QFont": ["address"],
+    "ritual_method_list_QFont": ["address"]
   }
 }

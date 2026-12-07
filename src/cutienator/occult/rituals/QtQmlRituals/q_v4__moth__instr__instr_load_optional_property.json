@@ -23,6 +23,7 @@
     ],
     "ritual_set_3QV44Moth5Instr26instr_LoadOptionalProperty6offset": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QV4_Moth_Instr_instr_LoadOptionalProperty": ["address"]
   }
 }

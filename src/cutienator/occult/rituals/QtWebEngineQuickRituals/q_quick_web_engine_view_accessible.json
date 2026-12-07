@@ -50,6 +50,7 @@
     ],
     "ritual_own_ZNK29QQuickWebEngineViewAccessible5stateEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickWebEngineViewAccessible": ["address"]
   }
 }

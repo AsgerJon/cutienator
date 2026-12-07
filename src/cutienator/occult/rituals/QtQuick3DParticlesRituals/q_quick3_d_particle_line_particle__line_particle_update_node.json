@@ -16,6 +16,9 @@
     ],
     "ritual_own_ZN28QQuick3DParticleLineParticle22LineParticleUpdateNode17updateSpatialNodeEP21QSSGRenderGraphObject": [
       "address", "address", "address"
+    ],
+    "ritual_meta_type_QQuick3DParticleLineParticle_LineParticleUpdateNode": [
+      "address"
     ]
   }
 }

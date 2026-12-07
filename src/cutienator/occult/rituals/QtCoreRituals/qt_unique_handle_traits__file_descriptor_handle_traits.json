@@ -19,6 +19,9 @@
     ],
     "ritual_ZN20QtUniqueHandleTraits26FileDescriptorHandleTraitsC1ERKS0_": [
       "address", "address"
+    ],
+    "ritual_meta_type_QtUniqueHandleTraits_FileDescriptorHandleTraits": [
+      "address"
     ]
   }
 }

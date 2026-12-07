@@ -43,6 +43,7 @@
     ],
     "ritual_set_20Bars3DChangeBitField22barSeriesMarginChanged": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_Bars3DChangeBitField": ["address"]
   }
 }

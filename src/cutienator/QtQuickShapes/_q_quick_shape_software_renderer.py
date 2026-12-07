@@ -1306,10 +1306,10 @@ class QQuickShapeSoftwareRenderer(QQuickAbstractPathRenderer):
     #  void QQuickShapeSoftwareRenderer::beginSync(int totalCount, bool
     #      *countChanged)
     countChanged = ctypes.c_bool()
-    self.uglySide.call(
-        'ritual_ZN27QQuickShapeSoftwareRenderer9beginSyncEiPb',
-        totalCount, ctypes.addressof(countChanged),
-    )
+    ritual = 'ritual_ZN27QQuickShapeSoftwareRenderer9beginSyncEiPb'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN27QQuickShapeSoftwareRenderer9beginSyncEiPb'
+    self.uglySide.call(ritual, totalCount, ctypes.addressof(countChanged))
     return countChanged.value
 
   @overload(bool)

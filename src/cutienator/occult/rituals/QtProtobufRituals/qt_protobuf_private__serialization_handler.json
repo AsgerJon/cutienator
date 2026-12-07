@@ -23,6 +23,7 @@
     ],
     "ritual_set_17QtProtobufPrivate20SerializationHandler12deserializer": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QtProtobufPrivate_SerializationHandler": ["address"]
   }
 }

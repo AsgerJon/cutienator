@@ -41,6 +41,7 @@
     "ritual_get_22QLottieSpatialProperty10m_subPaths": ["address", "address"],
     "ritual_set_22QLottieSpatialProperty10m_subPaths": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QLottieSpatialProperty": ["address"]
   }
 }

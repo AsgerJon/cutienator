@@ -42,6 +42,7 @@
     "ritual_get_18QTextStreamPrivate6Params11numberFlags": ["int", "address"],
     "ritual_set_18QTextStreamPrivate6Params11numberFlags": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QTextStreamPrivate_Params": ["address"]
   }
 }

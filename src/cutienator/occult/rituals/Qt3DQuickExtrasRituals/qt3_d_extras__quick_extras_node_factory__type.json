@@ -29,6 +29,7 @@
     ],
     "ritual_ZN10Qt3DExtras22QuickExtrasNodeFactory4TypeD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DExtras_QuickExtrasNodeFactory_Type": ["address"]
   }
 }

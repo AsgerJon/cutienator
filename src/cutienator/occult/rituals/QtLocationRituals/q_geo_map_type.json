@@ -32,6 +32,10 @@
     "ritual_list_add_QGeoMapType": ["nothing", "address", "address"],
     "ritual_list_size_QGeoMapType": ["long long", "address"],
     "ritual_list_at_QGeoMapType": ["address", "address", "long long"],
-    "ritual_list_drop_QGeoMapType": ["nothing", "address"]
+    "ritual_list_drop_QGeoMapType": ["nothing", "address"],
+    "ritual_meta_type_QGeoMapType": ["address"],
+    "ritual_method_list_QGeoMapType": ["address"],
+    "ritual_list_meta_type_QGeoMapType": ["address"],
+    "ritual_list_meta_sequence_QGeoMapType": ["address"]
   }
 }

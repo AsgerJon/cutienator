@@ -56,6 +56,9 @@
     "ritual_get_11QModelIndex1i": ["unsigned long long", "address"],
     "ritual_set_11QModelIndex1i": [
       "nothing", "address", "unsigned long long"
-    ]
+    ],
+    "ritual_meta_type_QModelIndex": ["address"],
+    "ritual_list_meta_type_QModelIndex": ["address"],
+    "ritual_list_meta_sequence_QModelIndex": ["address"]
   }
 }

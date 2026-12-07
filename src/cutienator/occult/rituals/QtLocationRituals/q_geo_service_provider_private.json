@@ -126,6 +126,7 @@
     "ritual_get_26QGeoServiceProviderPrivate9localeSet": ["bool", "address"],
     "ritual_set_26QGeoServiceProviderPrivate9localeSet": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QGeoServiceProviderPrivate": ["address"]
   }
 }

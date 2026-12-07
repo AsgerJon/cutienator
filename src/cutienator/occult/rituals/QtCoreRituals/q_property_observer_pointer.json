@@ -41,6 +41,7 @@
     "ritual_get_24QPropertyObserverPointer3ptr": ["address", "address"],
     "ritual_set_24QPropertyObserverPointer3ptr": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QPropertyObserverPointer": ["address"]
   }
 }

@@ -23,6 +23,7 @@
     ],
     "ritual_set_25QScxmlStateMachinePrivate14HistoryContent7storage": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QScxmlStateMachinePrivate_HistoryContent": ["address"]
   }
 }

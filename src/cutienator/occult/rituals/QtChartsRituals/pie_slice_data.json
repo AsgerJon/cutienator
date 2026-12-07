@@ -54,6 +54,7 @@
     "ritual_get_12PieSliceData12m_holeRadius": ["double", "address"],
     "ritual_set_12PieSliceData12m_holeRadius": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_meta_type_PieSliceData": ["address"]
   }
 }

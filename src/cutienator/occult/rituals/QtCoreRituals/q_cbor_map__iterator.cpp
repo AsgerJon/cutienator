@@ -365,3 +365,15 @@ void ritual_set_8QCborMap8Iterator4item(
     const QCborValueRef *value) {
   self->item = *value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QCborMap::Iterator, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QCborMap_Iterator() {
+  return new QMetaType(QMetaType::fromType<QCborMap::Iterator>());
+}

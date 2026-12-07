@@ -42,6 +42,7 @@
     "ritual_get_13QFramePrivate16bottomFrameWidth": ["short", "address"],
     "ritual_set_13QFramePrivate16bottomFrameWidth": [
       "nothing", "address", "short"
-    ]
+    ],
+    "ritual_meta_type_QFramePrivate": ["address"]
   }
 }

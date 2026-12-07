@@ -21,6 +21,9 @@
     "ritual_list_add_QCss__Symbol": ["nothing", "address", "address"],
     "ritual_list_size_QCss__Symbol": ["long long", "address"],
     "ritual_list_at_QCss__Symbol": ["address", "address", "long long"],
-    "ritual_list_drop_QCss__Symbol": ["nothing", "address"]
+    "ritual_list_drop_QCss__Symbol": ["nothing", "address"],
+    "ritual_meta_type_QCss_Symbol": ["address"],
+    "ritual_list_meta_type_QCss__Symbol": ["address"],
+    "ritual_list_meta_sequence_QCss__Symbol": ["address"]
   }
 }

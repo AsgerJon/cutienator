@@ -162,6 +162,7 @@
     ],
     "ritual_ZN16QLineEditPrivate11textChangedERK7QString": [
       "nothing", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_QLineEditPrivate": ["address"]
   }
 }

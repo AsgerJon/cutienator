@@ -70,3 +70,21 @@ void ritual_set_18QLibraryScanResult6length(
 
 #endif  // QT_CONFIG(library)
 #endif  // QT_CONFIG(library)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(library)
+#if QT_CONFIG(library)
+
+//  the QMetaType of QLibraryScanResult, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QLibraryScanResult() {
+  return new QMetaType(QMetaType::fromType<QLibraryScanResult>());
+}
+
+#endif  // QT_CONFIG(library)
+#endif  // QT_CONFIG(library)

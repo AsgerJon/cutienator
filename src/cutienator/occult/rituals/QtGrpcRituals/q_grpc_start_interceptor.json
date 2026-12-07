@@ -7,6 +7,11 @@
     "ritual_ZN21QGrpcStartInterceptorD1Ev": ["nothing", "address"],
     "ritual_ZN21QGrpcStartInterceptor7onStartER24QGrpcInterceptionContextR16QProtobufMessageR16QGrpcCallOptions": [
       "unsigned char", "address", "address", "address", "address"
-    ]
+    ],
+    "ritual_ZN21QGrpcStartInterceptorC1Ev": ["address"],
+    "ritual_take_QGrpcStartInterceptor": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QGrpcStartInterceptor": ["address"]
   }
 }

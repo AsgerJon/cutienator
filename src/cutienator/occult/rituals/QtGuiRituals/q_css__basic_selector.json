@@ -32,6 +32,9 @@
     "ritual_list_add_QCss__BasicSelector": ["nothing", "address", "address"],
     "ritual_list_size_QCss__BasicSelector": ["long long", "address"],
     "ritual_list_at_QCss__BasicSelector": ["address", "address", "long long"],
-    "ritual_list_drop_QCss__BasicSelector": ["nothing", "address"]
+    "ritual_list_drop_QCss__BasicSelector": ["nothing", "address"],
+    "ritual_meta_type_QCss_BasicSelector": ["address"],
+    "ritual_list_meta_type_QCss__BasicSelector": ["address"],
+    "ritual_list_meta_sequence_QCss__BasicSelector": ["address"]
   }
 }

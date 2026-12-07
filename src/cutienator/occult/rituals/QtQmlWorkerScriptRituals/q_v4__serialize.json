@@ -10,6 +10,7 @@
     "ritual_ZN3QV49SerializeC1ERKS0_": ["address", "address"],
     "ritual_ZN3QV49Serialize11deserializeERK10QByteArrayPNS_15ExecutionEngineE": [
       "unsigned long long", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_Serialize": ["address"]
   }
 }

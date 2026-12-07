@@ -9,6 +9,7 @@
     "ritual_ZN16DataPtrContainerC1Ev": ["address"],
     "ritual_ZN16DataPtrContainerC1ERKS_": ["address", "address"],
     "ritual_get_16DataPtrContainer3ptr": ["address", "address"],
-    "ritual_set_16DataPtrContainer3ptr": ["nothing", "address", "address"]
+    "ritual_set_16DataPtrContainer3ptr": ["nothing", "address", "address"],
+    "ritual_meta_type_DataPtrContainer": ["address"]
   }
 }

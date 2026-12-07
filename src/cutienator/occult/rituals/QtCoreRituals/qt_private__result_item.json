@@ -19,6 +19,7 @@
     "ritual_get_9QtPrivate10ResultItem6result": ["address", "address"],
     "ritual_set_9QtPrivate10ResultItem6result": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QtPrivate_ResultItem": ["address"]
   }
 }

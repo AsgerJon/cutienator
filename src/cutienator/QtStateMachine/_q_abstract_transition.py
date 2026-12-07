@@ -19,11 +19,10 @@ from ..occult import Rituals
 from ..QtCore import QList, QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
-  from ..QtCore import QAbstractAnimation, QEvent, QMetaObject
+  from ..QtCore import QAbstractAnimation, QBindable, QEvent, QMetaObject
   from . import QAbstractState, QState, QStateMachine
-  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -154,7 +153,8 @@ class QAbstractTransition(QObject):
     #  QString QAbstractTransition::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtStateMachine', 'ritual_ZN19QAbstractTransition2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -462,7 +462,8 @@ class QAbstractTransition(QObject):
     #  QAbstractTransition::QAbstractTransition(QState *sourceState)
     self._noteCreation(QAbstractTransition, lambda: Rituals.callFrom(
         'QtStateMachine', 'ritual_ZN19QAbstractTransitionC1EP6QState',
-        self._addressOf(sourceState)))
+        self._addressOf(sourceState),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

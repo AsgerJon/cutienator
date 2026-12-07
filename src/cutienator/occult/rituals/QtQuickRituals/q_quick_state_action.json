@@ -65,6 +65,9 @@
     "ritual_get_17QQuickStateAction17specifiedProperty": ["text", "address"],
     "ritual_set_17QQuickStateAction17specifiedProperty": [
       "nothing", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_QQuickStateAction": ["address"],
+    "ritual_list_meta_type_QQuickStateAction": ["address"],
+    "ritual_list_meta_sequence_QQuickStateAction": ["address"]
   }
 }

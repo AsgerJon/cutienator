@@ -25,6 +25,9 @@
     ],
     "ritual_ZN10Qt3DRender10RayCasting28QCollisionQueryResultPrivate12addEntityHitEN8Qt3DCore7QNodeIdERK9QVector3DfS6_": [
       "nothing", "address", "address", "address", "float", "address"
+    ],
+    "ritual_meta_type_Qt3DRender_RayCasting_QCollisionQueryResultPrivate": [
+      "address"
     ]
   }
 }

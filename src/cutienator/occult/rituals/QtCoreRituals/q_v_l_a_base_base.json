@@ -21,6 +21,7 @@
     "ritual_get_12QVLABaseBase1s": ["long long", "address"],
     "ritual_set_12QVLABaseBase1s": ["nothing", "address", "long long"],
     "ritual_get_12QVLABaseBase3ptr": ["address", "address"],
-    "ritual_set_12QVLABaseBase3ptr": ["nothing", "address", "address"]
+    "ritual_set_12QVLABaseBase3ptr": ["nothing", "address", "address"],
+    "ritual_meta_type_QVLABaseBase": ["address"]
   }
 }

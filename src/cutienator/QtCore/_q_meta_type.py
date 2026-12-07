@@ -333,6 +333,15 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     #  qsizetype QMetaType::sizeOf() const
     return self.uglySide.call('ritual_ZNK9QMetaType6sizeOfEv')
 
+  @overload(int)
+  def sizeOf(self, *args: object, **kwargs: object) -> int:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QMetaType.sizeOf(...)', which calls
+    Qt's 'static int QMetaType::sizeOf(int type)'.
+    """
+    return QMetaType.sizeOf(*args, **kwargs)
+
   @staticmethod
   @overload(int)
   def typeFlags(type: int) -> TypeFlags:
@@ -450,6 +459,15 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     copy = self._memoryOf(copy, None, False)
     return self.uglySide.call('ritual_ZNK9QMetaType6createEPKv', copy[0])
 
+  @overload(int, object)
+  def create(self, *args: object, **kwargs: object) -> Optional[int]:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QMetaType.create(...)', which calls
+    Qt's 'static void *QMetaType::create(int type, const void *copy)'.
+    """
+    return QMetaType.create(*args, **kwargs)
+
   @staticmethod
   @overload(int, object)
   def destroy(type: int, data: object) -> None:
@@ -497,6 +515,15 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     #  void QMetaType::destroy(void *data) const
     data = self._memoryOf(data, None, True)
     self.uglySide.call('ritual_ZNK9QMetaType7destroyEPv', data[0])
+
+  @overload(int, object)
+  def destroy(self, *args: object, **kwargs: object) -> None:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QMetaType.destroy(...)', which calls
+    Qt's 'static void QMetaType::destroy(int type, void *data)'.
+    """
+    return QMetaType.destroy(*args, **kwargs)
 
   @staticmethod
   @overload(int, object, object)
@@ -581,6 +608,16 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK9QMetaType9constructEPvPKv', where[0], copy[0],
     )
 
+  @overload(int, object, object)
+  def construct(self, *args: object, **kwargs: object) -> Optional[int]:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QMetaType.construct(...)', which
+    calls Qt's 'static void *QMetaType::construct(int type, void *where,
+    const void *copy)'.
+    """
+    return QMetaType.construct(*args, **kwargs)
+
   @staticmethod
   @overload(int, object)
   def destruct(type: int, where: object) -> None:
@@ -629,6 +666,15 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     data = self._memoryOf(data, None, True)
     self.uglySide.call('ritual_ZNK9QMetaType8destructEPv', data[0])
 
+  @overload(int, object)
+  def destruct(self, *args: object, **kwargs: object) -> None:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QMetaType.destruct(...)', which
+    calls Qt's 'static void QMetaType::destruct(int type, void *where)'.
+    """
+    return QMetaType.destruct(*args, **kwargs)
+
   @staticmethod
   @overload(int)
   def isRegistered(type: int) -> bool:
@@ -667,6 +713,15 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
         'ritual_ZNK9QMetaType12isRegisteredEN2Qt15Disambiguated_tE',
         self._valueOf(type),
     )
+
+  @overload(int)
+  def isRegistered(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QMetaType.isRegistered(...)', which
+    calls Qt's 'static bool QMetaType::isRegistered(int type)'.
+    """
+    return QMetaType.isRegistered(*args, **kwargs)
 
   @staticmethod
   @overload(QByteArrayView)
@@ -1072,6 +1127,17 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     #  int QMetaType::registerHelper() const
     return self.uglySide.call('ritual_ZNK9QMetaType14registerHelperEv')
 
+  @overload(WAIT['QtPrivate.QMetaTypeInterface'])
+  @overload(NoneType)
+  def registerHelper(self, *args: object, **kwargs: object) -> int:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QMetaType.registerHelper(...)',
+    which calls Qt's 'static int QMetaType::registerHelper(const
+    QtPrivate::QMetaTypeInterface *iface)'.
+    """
+    return QMetaType.registerHelper(*args, **kwargs)
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1097,16 +1163,18 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
   __converter_shape__ = ctypes.CFUNCTYPE(
       ctypes.c_bool, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p)
 
-  #  Fallback Variables
-
-  #  Private Variables
   #  Each converter 'registerConverter' gave Qt, by the numbers of its two
   #  types: the function of C Qt holds the address of, the classes and the
   #  function of Python. Held until 'unregisterConverterFunction'.
   __converters__ = dict()  # type: Dict[Tuple[int, int], Tuple[Any, ...]]
+
   #  Each mutable view 'registerMutableView' gave Qt, held the same way,
   #  until 'unregisterMutableViewFunction' (by hand, 2026-12-06).
   __mutable_views__ = dict()  # type: Dict[Tuple[int, int], Tuple[Any, ...]]
+
+  #  Fallback Variables
+
+  #  Private Variables
 
   #  Public Variables
   #  The data members of Qt's QMetaType, each read and written by rituals of
@@ -1323,6 +1391,16 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     )
     return given, result.value
 
+  @overload(object, object, int)
+  def compare(self, *args: object, **kwargs: object) -> Tuple[bool, int]:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QMetaType.compare(...)', which calls
+    Qt's 'static bool QMetaType::compare(const void *lhs, const void *rhs,
+    int typeId, int *result)'.
+    """
+    return QMetaType.compare(*args, **kwargs)
+
   @overload(object, object)
   def equals(self, lhs: object, rhs: object) -> bool:
     """
@@ -1397,6 +1475,16 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
     )
     return given, result.value
 
+  @overload(object, object, int)
+  def equals(self, *args: object, **kwargs: object) -> Tuple[bool, int]:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QMetaType.equals(...)', which calls
+    Qt's 'static bool QMetaType::equals(const void *lhs, const void *rhs, int
+    typeId, int *result)'.
+    """
+    return QMetaType.equals(*args, **kwargs)
+
   @overload()
   def isDefaultConstructible(self) -> bool:
     """
@@ -1439,6 +1527,18 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
         CuteMixin._addressOf(iface),
     )
 
+  @overload(WAIT['QtPrivate.QMetaTypeInterface'])
+  @overload(NoneType)
+  def isDefaultConstructible(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'QMetaType.isDefaultConstructible(...)', which calls Qt's 'static bool
+    QMetaType::isDefaultConstructible(const QtPrivate::QMetaTypeInterface
+    *a0)'.
+    """
+    return QMetaType.isDefaultConstructible(*args, **kwargs)
+
   @overload()
   def isCopyConstructible(self) -> bool:
     """
@@ -1476,6 +1576,17 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
         'nterfaceE',
         CuteMixin._addressOf(iface),
     )
+
+  @overload(WAIT['QtPrivate.QMetaTypeInterface'])
+  @overload(NoneType)
+  def isCopyConstructible(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QMetaType.isCopyConstructible(...)',
+    which calls Qt's 'static bool QMetaType::isCopyConstructible(const
+    QtPrivate::QMetaTypeInterface *a0)'.
+    """
+    return QMetaType.isCopyConstructible(*args, **kwargs)
 
   @overload()
   def isMoveConstructible(self) -> bool:
@@ -1515,6 +1626,17 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
         CuteMixin._addressOf(iface),
     )
 
+  @overload(WAIT['QtPrivate.QMetaTypeInterface'])
+  @overload(NoneType)
+  def isMoveConstructible(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QMetaType.isMoveConstructible(...)',
+    which calls Qt's 'static bool QMetaType::isMoveConstructible(const
+    QtPrivate::QMetaTypeInterface *a0)'.
+    """
+    return QMetaType.isMoveConstructible(*args, **kwargs)
+
   @overload()
   def isDestructible(self) -> bool:
     """
@@ -1550,6 +1672,17 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
         'aceE',
         CuteMixin._addressOf(iface),
     )
+
+  @overload(WAIT['QtPrivate.QMetaTypeInterface'])
+  @overload(NoneType)
+  def isDestructible(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QMetaType.isDestructible(...)',
+    which calls Qt's 'static bool QMetaType::isDestructible(const
+    QtPrivate::QMetaTypeInterface *a0)'.
+    """
+    return QMetaType.isDestructible(*args, **kwargs)
 
   def isEqualityComparable(self) -> bool:
     """
@@ -1630,6 +1763,16 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
         CuteMixin._addressOf(stream), type, data[0],
     )
 
+  @overload(QDataStream, int, object)
+  def save(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QMetaType.save(...)', which calls
+    Qt's 'static bool QMetaType::save(QDataStream &stream, int type, const
+    void *data)'.
+    """
+    return QMetaType.save(*args, **kwargs)
+
   @overload(QDataStream, object)
   def load(self, stream: QDataStream, data: object) -> bool:
     """
@@ -1690,6 +1833,16 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN9QMetaType4loadER11QDataStreamiPv',
         CuteMixin._addressOf(stream), type, data[0],
     )
+
+  @overload(QDataStream, int, object)
+  def load(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QMetaType.load(...)', which calls
+    Qt's 'static bool QMetaType::load(QDataStream &stream, int type, void
+    *data)'.
+    """
+    return QMetaType.load(*args, **kwargs)
 
   def hasRegisteredDataStreamOperators(self) -> bool:
     """
@@ -1753,6 +1906,20 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN9QMetaType32hasRegisteredDebugStreamOperatorEi',
         typeId,
     )
+
+  @overload(int)
+  def hasRegisteredDebugStreamOperator(
+      self,
+      *args: object,
+      **kwargs: object,
+  ) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'QMetaType.hasRegisteredDebugStreamOperator(...)', which calls Qt's
+    'static bool QMetaType::hasRegisteredDebugStreamOperator(int typeId)'.
+    """
+    return QMetaType.hasRegisteredDebugStreamOperator(*args, **kwargs)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -2051,6 +2218,16 @@ class QMetaType(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN9QMetaType11debugStreamER6QDebugPKvi',
         CuteMixin._addressOf(dbg), rhs[0], typeId,
     )
+
+  @overload(QDebug, object, int)
+  def debugStream(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QMetaType.debugStream(...)', which
+    calls Qt's 'static bool QMetaType::debugStream(QDebug &dbg, const void
+    *rhs, int typeId)'.
+    """
+    return QMetaType.debugStream(*args, **kwargs)
 
   def iface(self) -> Optional[QtPrivate.QMetaTypeInterface]:
     """

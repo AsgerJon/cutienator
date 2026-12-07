@@ -84,6 +84,7 @@
     "ritual_get_19QQmlAbstractBinding13m_targetIndex": ["address", "address"],
     "ritual_set_19QQmlAbstractBinding13m_targetIndex": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlAbstractBinding": ["address"]
   }
 }

@@ -71,6 +71,9 @@
     "ritual_get_16QHashedStringRef6m_hash": ["unsigned int", "address"],
     "ritual_set_16QHashedStringRef6m_hash": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QHashedStringRef": ["address"],
+    "ritual_list_meta_type_QHashedStringRef": ["address"],
+    "ritual_list_meta_sequence_QHashedStringRef": ["address"]
   }
 }

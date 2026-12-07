@@ -136,3 +136,29 @@ class QWaylandOutputModePrivate *ritual_get_18QWaylandOutputMode1d(
     QWaylandOutputMode *self) {
   return self->d;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QWaylandOutputMode, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QWaylandOutputMode() {
+  return new QMetaType(QMetaType::fromType<QWaylandOutputMode>());
+}
+
+//  the QMetaType of QList<QWaylandOutputMode>, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QWaylandOutputMode() {
+  return new QMetaType(QMetaType::fromType<QList<QWaylandOutputMode>>());
+}
+
+//  the QMetaSequence of QList<QWaylandOutputMode>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QWaylandOutputMode() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QWaylandOutputMode>>());
+}

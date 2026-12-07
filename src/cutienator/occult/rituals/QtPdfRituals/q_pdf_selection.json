@@ -25,6 +25,8 @@
     ],
     "ritual_ZN13QPdfSelectionC1EP20QPdfSelectionPrivate": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QPdfSelection": ["address"],
+    "ritual_method_list_QPdfSelection": ["address"]
   }
 }

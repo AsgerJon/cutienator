@@ -53,6 +53,7 @@
     ],
     "ritual_drop_Qt3DRender_Quick_QScene2DData__qsp_Qt3DRender_Quick_Scene2DSharedObject": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_Quick_QScene2DData": ["address"]
   }
 }

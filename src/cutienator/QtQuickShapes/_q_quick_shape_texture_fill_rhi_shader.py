@@ -373,9 +373,16 @@ class QQuickShapeTextureFillRhiShader(CuteMixin, metaclass=MetaCute):
     #      &state, int binding, QSGTexture **texture, QSGMaterial
     #      *newMaterial, QSGMaterial *oldMaterial)
     texture = self._memoryOf(texture, ctypes.c_void_p, True)
-    self.uglySide.call(
+    ritual = (
         'ritual_ZN31QQuickShapeTextureFillRhiShader18updateSampledImageERN1'
-        '7QSGMaterialShader11RenderStateEiPP10QSGTextureP11QSGMaterialS7_',
+        '7QSGMaterialShader11RenderStateEiPP10QSGTextureP11QSGMaterialS7_')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN31QQuickShapeTextureFillRhiShader18updateSampledIma'
+          'geERN17QSGMaterialShader11RenderStateEiPP10QSGTextureP11QSGMater'
+          'ialS7_')
+    self.uglySide.call(
+        ritual,
         self._addressOf(state), binding, texture[0],
         self._addressOf(newMaterial), self._addressOf(oldMaterial),
     )

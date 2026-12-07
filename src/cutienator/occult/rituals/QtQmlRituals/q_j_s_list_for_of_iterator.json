@@ -17,6 +17,7 @@
     "ritual_get_20QJSListForOfIterator7m_index": ["long long", "address"],
     "ritual_set_20QJSListForOfIterator7m_index": [
       "nothing", "address", "long long"
-    ]
+    ],
+    "ritual_meta_type_QJSListForOfIterator": ["address"]
   }
 }

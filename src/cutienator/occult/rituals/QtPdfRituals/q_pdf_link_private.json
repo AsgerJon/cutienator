@@ -33,6 +33,7 @@
     "ritual_get_15QPdfLinkPrivate3url": ["address", "address"],
     "ritual_set_15QPdfLinkPrivate3url": ["nothing", "address", "address"],
     "ritual_get_15QPdfLinkPrivate5rects": ["address", "address"],
-    "ritual_set_15QPdfLinkPrivate5rects": ["nothing", "address", "address"]
+    "ritual_set_15QPdfLinkPrivate5rects": ["nothing", "address", "address"],
+    "ritual_meta_type_QPdfLinkPrivate": ["address"]
   }
 }

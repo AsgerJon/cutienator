@@ -8,6 +8,7 @@
     "ritual_ZN20QQueuedMetaCallEvent15ArgValueStorageC1Ev": ["address"],
     "ritual_ZN20QQueuedMetaCallEvent15ArgValueStorageD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QQueuedMetaCallEvent_ArgValueStorage": ["address"]
   }
 }

@@ -27,6 +27,7 @@
     ],
     "ritual_take_QAbstractProtobufSerializer": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_meta_type_QAbstractProtobufSerializer": ["address"]
   }
 }

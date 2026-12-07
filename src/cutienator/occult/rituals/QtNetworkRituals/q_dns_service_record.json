@@ -26,6 +26,9 @@
     "ritual_list_add_QDnsServiceRecord": ["nothing", "address", "address"],
     "ritual_list_size_QDnsServiceRecord": ["long long", "address"],
     "ritual_list_at_QDnsServiceRecord": ["address", "address", "long long"],
-    "ritual_list_drop_QDnsServiceRecord": ["nothing", "address"]
+    "ritual_list_drop_QDnsServiceRecord": ["nothing", "address"],
+    "ritual_meta_type_QDnsServiceRecord": ["address"],
+    "ritual_list_meta_type_QDnsServiceRecord": ["address"],
+    "ritual_list_meta_sequence_QDnsServiceRecord": ["address"]
   }
 }

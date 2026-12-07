@@ -7,6 +7,7 @@
     "ritual_ZN17QGrpcClientStream18PrivateConstructorC1Ev": ["address"],
     "ritual_ZN17QGrpcClientStream18PrivateConstructorD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QGrpcClientStream_PrivateConstructor": ["address"]
   }
 }

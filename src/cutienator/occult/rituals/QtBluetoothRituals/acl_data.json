@@ -15,6 +15,7 @@
     "ritual_get_7AclData6bcFlag": ["unsigned short", "address"],
     "ritual_set_7AclData6bcFlag": ["nothing", "address", "unsigned short"],
     "ritual_get_7AclData7dataLen": ["unsigned short", "address"],
-    "ritual_set_7AclData7dataLen": ["nothing", "address", "unsigned short"]
+    "ritual_set_7AclData7dataLen": ["nothing", "address", "unsigned short"],
+    "ritual_meta_type_AclData": ["address"]
   }
 }

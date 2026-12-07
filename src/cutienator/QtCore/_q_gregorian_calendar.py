@@ -384,9 +384,11 @@ class QGregorianCalendar(QRomanCalendar):
     #  bool QGregorianCalendar::dateToJulianDay(int year, int month, int day,
     #      qint64 *jd) const
     jd = ctypes.c_longlong()
+    ritual = 'ritual_ZNK18QGregorianCalendar15dateToJulianDayEiiiPx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK18QGregorianCalendar15dateToJulianDayEiiiPx'
     given = self.uglySide.call(
-        'ritual_ZNK18QGregorianCalendar15dateToJulianDayEiiiPx',
-        year, month, day, ctypes.addressof(jd),
+        ritual, year, month, day, ctypes.addressof(jd),
     )
     return given, jd.value
 

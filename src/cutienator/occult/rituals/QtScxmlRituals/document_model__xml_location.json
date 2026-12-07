@@ -15,6 +15,7 @@
     "ritual_get_13DocumentModel11XmlLocation6column": ["int", "address"],
     "ritual_set_13DocumentModel11XmlLocation6column": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_DocumentModel_XmlLocation": ["address"]
   }
 }

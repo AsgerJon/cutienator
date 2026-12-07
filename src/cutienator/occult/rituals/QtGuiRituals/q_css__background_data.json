@@ -19,6 +19,7 @@
     "ritual_get_4QCss14BackgroundData9alignment": ["int", "address"],
     "ritual_set_4QCss14BackgroundData9alignment": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QCss_BackgroundData": ["address"]
   }
 }

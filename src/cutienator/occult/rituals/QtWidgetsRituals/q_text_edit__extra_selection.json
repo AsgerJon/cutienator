@@ -23,6 +23,9 @@
     "ritual_list_at_QTextEdit__ExtraSelection": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QTextEdit__ExtraSelection": ["nothing", "address"]
+    "ritual_list_drop_QTextEdit__ExtraSelection": ["nothing", "address"],
+    "ritual_meta_type_QTextEdit_ExtraSelection": ["address"],
+    "ritual_list_meta_type_QTextEdit__ExtraSelection": ["address"],
+    "ritual_list_meta_sequence_QTextEdit__ExtraSelection": ["address"]
   }
 }

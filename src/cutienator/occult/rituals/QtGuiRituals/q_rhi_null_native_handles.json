@@ -7,6 +7,7 @@
   "sigils": {
     "ritual_ZN21QRhiNullNativeHandlesD1Ev": ["nothing", "address"],
     "ritual_ZN21QRhiNullNativeHandlesC1Ev": ["address"],
-    "ritual_ZN21QRhiNullNativeHandlesC1ERKS_": ["address", "address"]
+    "ritual_ZN21QRhiNullNativeHandlesC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QRhiNullNativeHandles": ["address"]
   }
 }

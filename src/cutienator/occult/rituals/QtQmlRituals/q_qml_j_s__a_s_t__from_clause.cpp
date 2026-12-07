@@ -319,3 +319,15 @@ void ritual_set_6QQmlJS3AST10FromClause15moduleSpecifier(
     const QString *value) {
   self->moduleSpecifier = QStringView(*value);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QQmlJS::AST::FromClause, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlJS_AST_FromClause() {
+  return new QMetaType(QMetaType::fromType<QQmlJS::AST::FromClause>());
+}

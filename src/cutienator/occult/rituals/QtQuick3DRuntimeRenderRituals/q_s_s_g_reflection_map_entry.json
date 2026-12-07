@@ -135,6 +135,7 @@
     ],
     "ritual_set_22QSSGReflectionMapEntry15m_timeSliceFace": [
       "nothing", "address", "unsigned char"
-    ]
+    ],
+    "ritual_meta_type_QSSGReflectionMapEntry": ["address"]
   }
 }

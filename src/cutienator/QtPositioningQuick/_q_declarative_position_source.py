@@ -31,10 +31,9 @@ from ..QtQml import QQmlParserStatus
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QMetaObject, QVariant
+  from ..QtCore import QBindable, QMetaObject, QVariant
   from ..QtPositioning import QGeoPositionInfo, QGeoPositionInfoSource
   from . import QDeclarativePluginParameter, QDeclarativePosition
-  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -209,7 +208,8 @@ class QDeclarativePositionSource(QObject, QQmlParserStatus):
     return Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN26QDeclarativePositionSource2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   @overload(int, QDeclarativePluginParameter)
@@ -246,8 +246,9 @@ class QDeclarativePositionSource(QObject, QQmlParserStatus):
     Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN26QDeclarativePositionSource16parameter_appendEP16QQmlLis'
-        'tPropertyI27QDeclarativePluginParameterEPS1_', prop,
-        CuteMixin._addressOf(mapObject))
+        'tPropertyI27QDeclarativePluginParameterEPS1_',
+        prop, CuteMixin._addressOf(mapObject),
+    )
 
   @staticmethod
   @overload(int)
@@ -273,7 +274,9 @@ class QDeclarativePositionSource(QObject, QQmlParserStatus):
     return Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN26QDeclarativePositionSource15parameter_countEP16QQmlList'
-        'PropertyI27QDeclarativePluginParameterE', prop)
+        'PropertyI27QDeclarativePluginParameterE',
+        prop,
+    )
 
   @staticmethod
   @overload(int, int)
@@ -314,7 +317,9 @@ class QDeclarativePositionSource(QObject, QQmlParserStatus):
     address = Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN26QDeclarativePositionSource12parameter_atEP16QQmlListPro'
-        'pertyI27QDeclarativePluginParameterEx', prop, index)
+        'pertyI27QDeclarativePluginParameterEx',
+        prop, index,
+    )
     from . import QDeclarativePluginParameter
     return QDeclarativePluginParameter._cuteAt(address)
 
@@ -342,7 +347,9 @@ class QDeclarativePositionSource(QObject, QQmlParserStatus):
     Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN26QDeclarativePositionSource15parameter_clearEP16QQmlList'
-        'PropertyI27QDeclarativePluginParameterE', prop)
+        'PropertyI27QDeclarativePluginParameterE',
+        prop,
+    )
 
   @staticmethod
   def _qt_property_m_sourceName_offset() -> int:
@@ -357,7 +364,8 @@ class QDeclarativePositionSource(QObject, QQmlParserStatus):
     return Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN26QDeclarativePositionSource32_qt_property_m_sourceName_o'
-        'ffsetEv')
+        'ffsetEv',
+    )
 
   @staticmethod
   def _qt_property_m_active_offset() -> int:
@@ -372,7 +380,8 @@ class QDeclarativePositionSource(QObject, QQmlParserStatus):
     return Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN26QDeclarativePositionSource28_qt_property_m_active_offse'
-        'tEv')
+        'tEv',
+    )
 
   @staticmethod
   def _qt_property_m_position_offset() -> int:
@@ -387,7 +396,8 @@ class QDeclarativePositionSource(QObject, QQmlParserStatus):
     return Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN26QDeclarativePositionSource30_qt_property_m_position_off'
-        'setEv')
+        'setEv',
+    )
 
   @staticmethod
   def _qt_property_m_sourceError_offset() -> int:
@@ -402,7 +412,8 @@ class QDeclarativePositionSource(QObject, QQmlParserStatus):
     return Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN26QDeclarativePositionSource33_qt_property_m_sourceError_'
-        'offsetEv')
+        'offsetEv',
+    )
 
   @staticmethod
   def _qt_property_m_supportedPositioningMethods_offset() -> int:
@@ -418,7 +429,8 @@ class QDeclarativePositionSource(QObject, QQmlParserStatus):
     return Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN26QDeclarativePositionSource49_qt_property_m_supportedPos'
-        'itioningMethods_offsetEv')
+        'itioningMethods_offsetEv',
+    )
 
   @staticmethod
   def _qt_property_m_isValid_offset() -> int:
@@ -433,7 +445,8 @@ class QDeclarativePositionSource(QObject, QQmlParserStatus):
     return Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN26QDeclarativePositionSource29_qt_property_m_isValid_offs'
-        'etEv')
+        'etEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1226,7 +1239,8 @@ class QDeclarativePositionSource(QObject, QQmlParserStatus):
     """
     #  QDeclarativePositionSource::QDeclarativePositionSource()
     self._noteCreation(QDeclarativePositionSource, lambda: Rituals.callFrom(
-        'QtPositioningQuick', 'ritual_ZN26QDeclarativePositionSourceC1Ev'))
+        'QtPositioningQuick', 'ritual_ZN26QDeclarativePositionSourceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

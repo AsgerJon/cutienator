@@ -24,6 +24,9 @@
     "ritual_list_at_QPlatformScreen__Mode": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QPlatformScreen__Mode": ["nothing", "address"]
+    "ritual_list_drop_QPlatformScreen__Mode": ["nothing", "address"],
+    "ritual_meta_type_QPlatformScreen_Mode": ["address"],
+    "ritual_list_meta_type_QPlatformScreen__Mode": ["address"],
+    "ritual_list_meta_sequence_QPlatformScreen__Mode": ["address"]
   }
 }

@@ -549,10 +549,10 @@ class QQuick3DFileInstancing(QQuick3DInstancing):
     #  QByteArray QQuick3DFileInstancing::getInstanceBuffer(int
     #      *instanceCount)
     instanceCount = ctypes.c_int()
-    address = self.uglySide.call(
-        'ritual_ZN22QQuick3DFileInstancing17getInstanceBufferEPi',
-        ctypes.addressof(instanceCount),
-    )
+    ritual = 'ritual_ZN22QQuick3DFileInstancing17getInstanceBufferEPi'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN22QQuick3DFileInstancing17getInstanceBufferEPi'
+    address = self.uglySide.call(ritual, ctypes.addressof(instanceCount))
     from ..QtCore import QByteArray
     given = QByteArray._cuteOwning(address)
     return given, instanceCount.value

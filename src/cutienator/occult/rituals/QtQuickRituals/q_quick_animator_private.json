@@ -44,6 +44,7 @@
     "ritual_get_21QQuickAnimatorPrivate6target": ["address", "address"],
     "ritual_set_21QQuickAnimatorPrivate6target": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickAnimatorPrivate": ["address"]
   }
 }

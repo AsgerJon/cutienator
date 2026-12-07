@@ -63,6 +63,7 @@
     ],
     "ritual_set_23QRasterPaintEngineState5Flags14cosmetic_brush": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QRasterPaintEngineState_Flags": ["address"]
   }
 }

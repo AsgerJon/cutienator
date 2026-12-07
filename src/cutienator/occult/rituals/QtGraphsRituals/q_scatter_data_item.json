@@ -50,6 +50,9 @@
     ],
     "ritual_set_16QScatterDataItem8reserved": [
       "nothing", "address", "unsigned long long"
-    ]
+    ],
+    "ritual_meta_type_QScatterDataItem": ["address"],
+    "ritual_list_meta_type_QScatterDataItem": ["address"],
+    "ritual_list_meta_sequence_QScatterDataItem": ["address"]
   }
 }

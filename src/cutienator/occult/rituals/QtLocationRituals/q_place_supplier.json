@@ -39,6 +39,10 @@
       "nothing", "address", "address"
     ],
     "ritual_ZNK14QPlaceSupplier7isEmptyEv": ["bool", "address"],
-    "ritual_ZNK14QPlaceSupplier7isEqualERKS_": ["bool", "address", "address"]
+    "ritual_ZNK14QPlaceSupplier7isEqualERKS_": ["bool", "address", "address"],
+    "ritual_meta_type_QPlaceSupplier": ["address"],
+    "ritual_method_list_QPlaceSupplier": ["address"],
+    "ritual_map_meta_type_QMap_QString_QPlaceSupplier": ["address"],
+    "ritual_map_meta_association_QMap_QString_QPlaceSupplier": ["address"]
   }
 }

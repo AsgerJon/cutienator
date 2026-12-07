@@ -31,6 +31,9 @@
     ],
     "ritual_ZN13Qt3DAnimation25QuickAnimationNodeFactory4TypeD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_Qt3DAnimation_QuickAnimationNodeFactory_Type": [
+      "address"
     ]
   }
 }

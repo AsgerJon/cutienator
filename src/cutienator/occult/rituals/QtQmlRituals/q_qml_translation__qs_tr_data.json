@@ -30,6 +30,7 @@
     "ritual_get_15QQmlTranslation8QsTrData8m_number": ["int", "address"],
     "ritual_set_15QQmlTranslation8QsTrData8m_number": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QQmlTranslation_QsTrData": ["address"]
   }
 }

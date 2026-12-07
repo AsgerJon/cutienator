@@ -35,6 +35,7 @@
     "ritual_own_ZN26QCoapQUdpConnectionPrivate4bindEv": ["bool", "address"],
     "ritual_drop_QCoapQUdpConnectionPrivate__std_optional_QNetworkDatagram": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QCoapQUdpConnectionPrivate": ["address"]
   }
 }

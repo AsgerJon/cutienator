@@ -31,6 +31,7 @@
     "ritual_get_20QPlatformCursorImage3hot": ["address", "address"],
     "ritual_set_20QPlatformCursorImage3hot": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QPlatformCursorImage": ["address"]
   }
 }

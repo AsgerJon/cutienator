@@ -449,6 +449,20 @@ class QTaskTree(QObject):
         CuteMixin._valueOf(recipe),
     ))
 
+  @overload(WAIT['QtTaskTree.Group'])
+  def runBlocking(
+      self,
+      *args: object,
+      **kwargs: object,
+  ) -> QtTaskTree.DoneWith:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'QtTaskTree.QTaskTree.runBlocking(...)', which calls Qt's 'static
+    DoneWith QtTaskTree::QTaskTree::runBlocking(const Group &recipe)'.
+    """
+    return QtTaskTree.QTaskTree.runBlocking(*args, **kwargs)
+
   def started(self) -> None:
     """
     Calls Qt's 'void QtTaskTree::QTaskTree::started()'.

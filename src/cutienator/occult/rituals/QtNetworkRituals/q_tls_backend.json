@@ -228,6 +228,10 @@
     ],
     "ritual_own_ZNK11QTlsBackend17ellipticCurvesIdsEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_own_ZNK11QTlsBackend12X509VerifierEv": ["address", "address"],
+    "ritual_own_ZNK11QTlsBackend13X509PemReaderEv": ["address", "address"],
+    "ritual_own_ZNK11QTlsBackend13X509DerReaderEv": ["address", "address"],
+    "ritual_own_ZNK11QTlsBackend16X509Pkcs12ReaderEv": ["address", "address"]
   }
 }

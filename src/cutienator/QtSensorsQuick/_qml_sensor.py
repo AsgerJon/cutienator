@@ -28,10 +28,9 @@ from ..QtQml import QQmlParserStatus
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Never, Optional
 
-  from ..QtCore import QByteArray, QMetaObject
+  from ..QtCore import QBindable, QByteArray, QMetaObject
   from ..QtSensors import QSensor
   from . import QmlSensorReading
-  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -199,7 +198,8 @@ class QmlSensor(QObject, QQmlParserStatus):
     #  QString QmlSensor::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtSensorsQuick', 'ritual_ZN9QmlSensor2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def _qt_property_m_reading_offset() -> int:
@@ -212,7 +212,8 @@ class QmlSensor(QObject, QQmlParserStatus):
     #  size_t QmlSensor::_qt_property_m_reading_offset()
     return Rituals.callFrom(
         'QtSensorsQuick',
-        'ritual_ZN9QmlSensor29_qt_property_m_reading_offsetEv')
+        'ritual_ZN9QmlSensor29_qt_property_m_reading_offsetEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -795,7 +796,8 @@ class QmlSensor(QObject, QQmlParserStatus):
     #  QmlSensor::QmlSensor(QObject *parent)
     self._noteCreation(QmlSensor, lambda: Rituals.callFrom(
         'QtSensorsQuick', 'ritual_ZN9QmlSensorC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

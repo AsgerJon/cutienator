@@ -32,6 +32,7 @@
     "ritual_get_7DomTime8m_minute": ["int", "address"],
     "ritual_set_7DomTime8m_minute": ["nothing", "address", "int"],
     "ritual_get_7DomTime8m_second": ["int", "address"],
-    "ritual_set_7DomTime8m_second": ["nothing", "address", "int"]
+    "ritual_set_7DomTime8m_second": ["nothing", "address", "int"],
+    "ritual_meta_type_DomTime": ["address"]
   }
 }

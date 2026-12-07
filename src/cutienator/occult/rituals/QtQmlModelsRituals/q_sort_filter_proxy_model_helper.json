@@ -224,6 +224,7 @@
     ],
     "ritual_own_ZN27QSortFilterProxyModelHelper25changePersistentIndexListERK5QListI11QModelIndexES4_": [
       "nothing", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSortFilterProxyModelHelper": ["address"]
   }
 }

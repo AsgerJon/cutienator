@@ -32,6 +32,7 @@
     "ritual_ZN16QQuickSelectable11setCallbackESt8functionIFvNS_12CallBackFlagEEE": [
       "nothing", "address", "address"
     ],
-    "ritual_take_QQuickSelectable": ["bool", "address", "chars", "address"]
+    "ritual_take_QQuickSelectable": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QQuickSelectable": ["address"]
   }
 }

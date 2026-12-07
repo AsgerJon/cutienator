@@ -89,6 +89,7 @@
     ],
     "ritual_set_10Qt3DExtras21QPlaneGeometryPrivate13m_indexBuffer": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DExtras_QPlaneGeometryPrivate": ["address"]
   }
 }

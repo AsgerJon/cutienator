@@ -39,6 +39,9 @@
     "ritual_list_add_BarRenderSliceItem": ["nothing", "address", "address"],
     "ritual_list_size_BarRenderSliceItem": ["long long", "address"],
     "ritual_list_at_BarRenderSliceItem": ["address", "address", "long long"],
-    "ritual_list_drop_BarRenderSliceItem": ["nothing", "address"]
+    "ritual_list_drop_BarRenderSliceItem": ["nothing", "address"],
+    "ritual_meta_type_BarRenderSliceItem": ["address"],
+    "ritual_list_meta_type_BarRenderSliceItem": ["address"],
+    "ritual_list_meta_sequence_BarRenderSliceItem": ["address"]
   }
 }

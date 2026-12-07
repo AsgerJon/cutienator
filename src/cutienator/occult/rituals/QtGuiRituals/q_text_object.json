@@ -35,6 +35,8 @@
     "ritual_ZN11QTextObject6d_funcEv": ["address", "address"],
     "ritual_ZNK11QTextObject6d_funcEv": ["address", "address"],
     "ritual_take_QTextObject": ["bool", "address", "chars", "address"],
-    "ritual_method_list_QTextObject": ["address"]
+    "ritual_method_list_QTextObject": ["address"],
+    "ritual_map_meta_type_QMap_int_QTextObject_ptr": ["address"],
+    "ritual_map_meta_association_QMap_int_QTextObject_ptr": ["address"]
   }
 }

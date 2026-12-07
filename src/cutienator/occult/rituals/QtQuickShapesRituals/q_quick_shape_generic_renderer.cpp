@@ -1338,109 +1338,131 @@ inline void QQuickShapeGenericRenderer::triangulateStroke(const QPainterPath &pa
 //  A QQuickShapeGenericRenderer that Python can take functions over in. Every QQuickShapeGenericRenderer
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
-typedef void (*CuteQQuickShapeGenericRendererCall0)(const void *, int, const QPainterPath *, int, int *);
-typedef void (*CuteQQuickShapeGenericRendererCall1)(const void *, int, const QColor *, int *);
-typedef void (*CuteQQuickShapeGenericRendererCall2)(const void *, int, qreal, int *);
-typedef void (*CuteQQuickShapeGenericRendererCall3)(const void *, int, bool, int *);
-typedef void (*CuteQQuickShapeGenericRendererCall4)(const void *, int, const QColor *, int *);
-typedef void (*CuteQQuickShapeGenericRendererCall5)(const void *, int, int, int *);
-typedef void (*CuteQQuickShapeGenericRendererCall6)(const void *, int, int, int, int *);
-typedef void (*CuteQQuickShapeGenericRendererCall7)(const void *, int, int, int *);
-typedef void (*CuteQQuickShapeGenericRendererCall8)(const void *, int, int, qreal, const QList<qreal> *, int *);
-typedef void (*CuteQQuickShapeGenericRendererCall9)(const void *, int, QQuickShapeGradient *, int *);
+typedef void (*CuteQQuickShapeGenericRendererCall0)(const void *, int, bool *, int *);
+typedef void (*CuteQQuickShapeGenericRendererCall1)(const void *, int, const QPainterPath *, int, int *);
+typedef void (*CuteQQuickShapeGenericRendererCall2)(const void *, int, const QColor *, int *);
+typedef void (*CuteQQuickShapeGenericRendererCall3)(const void *, int, qreal, int *);
+typedef void (*CuteQQuickShapeGenericRendererCall4)(const void *, int, bool, int *);
+typedef void (*CuteQQuickShapeGenericRendererCall5)(const void *, int, const QColor *, int *);
+typedef void (*CuteQQuickShapeGenericRendererCall6)(const void *, int, int, int *);
+typedef void (*CuteQQuickShapeGenericRendererCall7)(const void *, int, int, int, int *);
+typedef void (*CuteQQuickShapeGenericRendererCall8)(const void *, int, int, int *);
+typedef void (*CuteQQuickShapeGenericRendererCall9)(const void *, int, int, qreal, const QList<qreal> *, int *);
 typedef void (*CuteQQuickShapeGenericRendererCall10)(const void *, int, QQuickShapeGradient *, int *);
-typedef void (*CuteQQuickShapeGenericRendererCall11)(const void *, int, QQuickItem *, int *);
-typedef void (*CuteQQuickShapeGenericRendererCall12)(const void *, int, const QSGTransform *, int *);
-typedef void (*CuteQQuickShapeGenericRendererCall13)(const void *, int, qreal, int *);
-typedef void (*CuteQQuickShapeGenericRendererCall14)(const void *, bool, int *);
-typedef int (*CuteQQuickShapeGenericRendererCall15)(const void *, int *);
-typedef void (*CuteQQuickShapeGenericRendererCall16)(const void *, QQuickWindow *, int *);
-typedef void (*CuteQQuickShapeGenericRendererCall17)(const void *, int *);
-typedef void (*CuteQQuickShapeGenericRendererCall18)(const void *, int, const QQuickPath *, int *);
+typedef void (*CuteQQuickShapeGenericRendererCall11)(const void *, int, QQuickShapeGradient *, int *);
+typedef void (*CuteQQuickShapeGenericRendererCall12)(const void *, int, QQuickItem *, int *);
+typedef void (*CuteQQuickShapeGenericRendererCall13)(const void *, int, const QSGTransform *, int *);
+typedef void (*CuteQQuickShapeGenericRendererCall14)(const void *, int, qreal, int *);
+typedef void (*CuteQQuickShapeGenericRendererCall15)(const void *, bool, int *);
+typedef void (*CuteQQuickShapeGenericRendererCall16)(const void *, void *, void *, int *);
+typedef int (*CuteQQuickShapeGenericRendererCall17)(const void *, int *);
+typedef void (*CuteQQuickShapeGenericRendererCall18)(const void *, QQuickWindow *, int *);
+typedef void (*CuteQQuickShapeGenericRendererCall19)(const void *, int *);
+typedef void (*CuteQQuickShapeGenericRendererCall20)(const void *, int, const QQuickPath *, int *);
 class CuteQQuickShapeGenericRenderer : public QQuickShapeGenericRenderer {
 public:
   using QQuickShapeGenericRenderer::QQuickShapeGenericRenderer;
   CuteQQuickShapeGenericRenderer(const QQuickShapeGenericRenderer & other) : QQuickShapeGenericRenderer(other) {}
-  void *taken[19] = {};
+  void *taken[21] = {};
 
   bool take(const char *key, void *call) {
-    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer7setPathEiRK12QPainterPath6QFlagsIN15QQuickShapePath8PathHintEE")) {
+    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer9beginSyncEiPb")) {
       taken[0] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer14setStrokeColorEiRK6QColor")) {
+    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer7setPathEiRK12QPainterPath6QFlagsIN15QQuickShapePath8PathHintEE")) {
       taken[1] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer14setStrokeWidthEid")) {
+    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer14setStrokeColorEiRK6QColor")) {
       taken[2] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer17setCosmeticStrokeEib")) {
+    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer14setStrokeWidthEid")) {
       taken[3] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer12setFillColorEiRK6QColor")) {
+    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer17setCosmeticStrokeEib")) {
       taken[4] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer11setFillRuleEiN15QQuickShapePath8FillRuleE")) {
+    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer12setFillColorEiRK6QColor")) {
       taken[5] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer12setJoinStyleEiN15QQuickShapePath9JoinStyleEi")) {
+    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer11setFillRuleEiN15QQuickShapePath8FillRuleE")) {
       taken[6] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer11setCapStyleEiN15QQuickShapePath8CapStyleE")) {
+    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer12setJoinStyleEiN15QQuickShapePath9JoinStyleEi")) {
       taken[7] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer14setStrokeStyleEiN15QQuickShapePath11StrokeStyleEdRK5QListIdE")) {
+    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer11setCapStyleEiN15QQuickShapePath8CapStyleE")) {
       taken[8] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer15setFillGradientEiP19QQuickShapeGradient")) {
+    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer14setStrokeStyleEiN15QQuickShapePath11StrokeStyleEdRK5QListIdE")) {
       taken[9] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer17setStrokeGradientEiP19QQuickShapeGradient")) {
+    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer15setFillGradientEiP19QQuickShapeGradient")) {
       taken[10] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer22setFillTextureProviderEiP10QQuickItem")) {
+    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer17setStrokeGradientEiP19QQuickShapeGradient")) {
       taken[11] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer16setFillTransformEiRK12QSGTransform")) {
+    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer22setFillTextureProviderEiP10QQuickItem")) {
       taken[12] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer21setTriangulationScaleEid")) {
+    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer16setFillTransformEiRK12QSGTransform")) {
       taken[13] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer7endSyncEb")) {
+    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer21setTriangulationScaleEid")) {
       taken[14] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK26QQuickAbstractPathRenderer5flagsEv")) {
+    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer7endSyncEb")) {
       taken[15] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer17handleSceneChangeEP12QQuickWindow")) {
+    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer16setAsyncCallbackEPFvPvES0_")) {
       taken[16] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer10updateNodeEv")) {
+    if (!std::strcmp(key, "_ZNK26QQuickAbstractPathRenderer5flagsEv")) {
       taken[17] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer7setPathEiPK10QQuickPath")) {
+    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer17handleSceneChangeEP12QQuickWindow")) {
       taken[18] = call;
       return true;
     }
+    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer10updateNodeEv")) {
+      taken[19] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN26QQuickAbstractPathRenderer7setPathEiPK10QQuickPath")) {
+      taken[20] = call;
+      return true;
+    }
     return false;
+  }
+
+  //  void QQuickShapeGenericRenderer::beginSync(int totalCount, bool
+  //      *countChanged)
+  void beginSync(int totalCount, bool *countChanged) override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQQuickShapeGenericRendererCall0 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall0>(taken[0]);
+      cuteCall(this, totalCount, countChanged, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QQuickShapeGenericRenderer::beginSync(totalCount, countChanged);
   }
 
   //  void QQuickShapeGenericRenderer::setPath(int index, const
@@ -1449,9 +1471,9 @@ public:
       int index,
       const QPainterPath &path,
       QQuickShapePath::PathHints pathHints) override {
-    if (taken[0]) {
+    if (taken[1]) {
       int cuteHandled = 0;
-      CuteQQuickShapeGenericRendererCall0 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall0>(taken[0]);
+      CuteQQuickShapeGenericRendererCall1 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall1>(taken[1]);
       cuteCall(this, index, &path, static_cast<int>(pathHints.toInt()), &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1461,9 +1483,9 @@ public:
   //  void QQuickShapeGenericRenderer::setStrokeColor(int index, const
   //      QColor &color)
   void setStrokeColor(int index, const QColor &color) override {
-    if (taken[1]) {
+    if (taken[2]) {
       int cuteHandled = 0;
-      CuteQQuickShapeGenericRendererCall1 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall1>(taken[1]);
+      CuteQQuickShapeGenericRendererCall2 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall2>(taken[2]);
       cuteCall(this, index, &color, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1472,9 +1494,9 @@ public:
 
   //  void QQuickShapeGenericRenderer::setStrokeWidth(int index, qreal w)
   void setStrokeWidth(int index, qreal w) override {
-    if (taken[2]) {
+    if (taken[3]) {
       int cuteHandled = 0;
-      CuteQQuickShapeGenericRendererCall2 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall2>(taken[2]);
+      CuteQQuickShapeGenericRendererCall3 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall3>(taken[3]);
       cuteCall(this, index, w, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1483,9 +1505,9 @@ public:
 
   //  void QQuickShapeGenericRenderer::setCosmeticStroke(int index, bool c)
   void setCosmeticStroke(int index, bool c) override {
-    if (taken[3]) {
+    if (taken[4]) {
       int cuteHandled = 0;
-      CuteQQuickShapeGenericRendererCall3 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall3>(taken[3]);
+      CuteQQuickShapeGenericRendererCall4 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall4>(taken[4]);
       cuteCall(this, index, c, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1495,9 +1517,9 @@ public:
   //  void QQuickShapeGenericRenderer::setFillColor(int index, const QColor
   //      &color)
   void setFillColor(int index, const QColor &color) override {
-    if (taken[4]) {
+    if (taken[5]) {
       int cuteHandled = 0;
-      CuteQQuickShapeGenericRendererCall4 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall4>(taken[4]);
+      CuteQQuickShapeGenericRendererCall5 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall5>(taken[5]);
       cuteCall(this, index, &color, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1507,9 +1529,9 @@ public:
   //  void QQuickShapeGenericRenderer::setFillRule(int index,
   //      QQuickShapePath::FillRule fillRule)
   void setFillRule(int index, QQuickShapePath::FillRule fillRule) override {
-    if (taken[5]) {
+    if (taken[6]) {
       int cuteHandled = 0;
-      CuteQQuickShapeGenericRendererCall5 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall5>(taken[5]);
+      CuteQQuickShapeGenericRendererCall6 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall6>(taken[6]);
       cuteCall(this, index, static_cast<int>(fillRule), &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1522,9 +1544,9 @@ public:
       int index,
       QQuickShapePath::JoinStyle joinStyle,
       int miterLimit) override {
-    if (taken[6]) {
+    if (taken[7]) {
       int cuteHandled = 0;
-      CuteQQuickShapeGenericRendererCall6 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall6>(taken[6]);
+      CuteQQuickShapeGenericRendererCall7 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall7>(taken[7]);
       cuteCall(this, index, static_cast<int>(joinStyle), miterLimit, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1534,9 +1556,9 @@ public:
   //  void QQuickShapeGenericRenderer::setCapStyle(int index,
   //      QQuickShapePath::CapStyle capStyle)
   void setCapStyle(int index, QQuickShapePath::CapStyle capStyle) override {
-    if (taken[7]) {
+    if (taken[8]) {
       int cuteHandled = 0;
-      CuteQQuickShapeGenericRendererCall7 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall7>(taken[7]);
+      CuteQQuickShapeGenericRendererCall8 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall8>(taken[8]);
       cuteCall(this, index, static_cast<int>(capStyle), &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1551,9 +1573,9 @@ public:
       QQuickShapePath::StrokeStyle strokeStyle,
       qreal dashOffset,
       const QList<qreal> &dashPattern) override {
-    if (taken[8]) {
+    if (taken[9]) {
       int cuteHandled = 0;
-      CuteQQuickShapeGenericRendererCall8 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall8>(taken[8]);
+      CuteQQuickShapeGenericRendererCall9 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall9>(taken[9]);
       cuteCall(this, index, static_cast<int>(strokeStyle), dashOffset, &dashPattern, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1563,9 +1585,9 @@ public:
   //  void QQuickShapeGenericRenderer::setFillGradient(int index,
   //      QQuickShapeGradient *gradient)
   void setFillGradient(int index, QQuickShapeGradient *gradient) override {
-    if (taken[9]) {
+    if (taken[10]) {
       int cuteHandled = 0;
-      CuteQQuickShapeGenericRendererCall9 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall9>(taken[9]);
+      CuteQQuickShapeGenericRendererCall10 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall10>(taken[10]);
       cuteCall(this, index, gradient, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1575,9 +1597,9 @@ public:
   //  void QQuickShapeGenericRenderer::setStrokeGradient(int index,
   //      QQuickShapeGradient *gradient)
   void setStrokeGradient(int index, QQuickShapeGradient *gradient) override {
-    if (taken[10]) {
+    if (taken[11]) {
       int cuteHandled = 0;
-      CuteQQuickShapeGenericRendererCall10 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall10>(taken[10]);
+      CuteQQuickShapeGenericRendererCall11 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall11>(taken[11]);
       cuteCall(this, index, gradient, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1589,9 +1611,9 @@ public:
   void setFillTextureProvider(
       int index,
       QQuickItem *textureProviderItem) override {
-    if (taken[11]) {
+    if (taken[12]) {
       int cuteHandled = 0;
-      CuteQQuickShapeGenericRendererCall11 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall11>(taken[11]);
+      CuteQQuickShapeGenericRendererCall12 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall12>(taken[12]);
       cuteCall(this, index, textureProviderItem, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1601,9 +1623,9 @@ public:
   //  void QQuickShapeGenericRenderer::setFillTransform(int index, const
   //      QSGTransform &transform)
   void setFillTransform(int index, const QSGTransform &transform) override {
-    if (taken[12]) {
+    if (taken[13]) {
       int cuteHandled = 0;
-      CuteQQuickShapeGenericRendererCall12 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall12>(taken[12]);
+      CuteQQuickShapeGenericRendererCall13 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall13>(taken[13]);
       cuteCall(this, index, &transform, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1613,9 +1635,9 @@ public:
   //  void QQuickShapeGenericRenderer::setTriangulationScale(int index,
   //      qreal scale)
   void setTriangulationScale(int index, qreal scale) override {
-    if (taken[13]) {
+    if (taken[14]) {
       int cuteHandled = 0;
-      CuteQQuickShapeGenericRendererCall13 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall13>(taken[13]);
+      CuteQQuickShapeGenericRendererCall14 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall14>(taken[14]);
       cuteCall(this, index, scale, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1624,20 +1646,32 @@ public:
 
   //  void QQuickShapeGenericRenderer::endSync(bool async)
   void endSync(bool async) override {
-    if (taken[14]) {
+    if (taken[15]) {
       int cuteHandled = 0;
-      CuteQQuickShapeGenericRendererCall14 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall14>(taken[14]);
+      CuteQQuickShapeGenericRendererCall15 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall15>(taken[15]);
       cuteCall(this, async, &cuteHandled);
       if (cuteHandled) return;
     }
     QQuickShapeGenericRenderer::endSync(async);
   }
 
+  //  void QQuickShapeGenericRenderer::setAsyncCallback(void (*)(void *)
+  //      a0, void *a1)
+  void setAsyncCallback(void (*a0)(void *), void *a1) override {
+    if (taken[16]) {
+      int cuteHandled = 0;
+      CuteQQuickShapeGenericRendererCall16 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall16>(taken[16]);
+      cuteCall(this, reinterpret_cast<void *>(a0), a1, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QQuickShapeGenericRenderer::setAsyncCallback(a0, a1);
+  }
+
   //  Flags QQuickShapeGenericRenderer::flags() const
   QQuickAbstractPathRenderer::Flags flags() const override {
-    if (taken[15]) {
+    if (taken[17]) {
       int cuteHandled = 0;
-      CuteQQuickShapeGenericRendererCall15 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall15>(taken[15]);
+      CuteQQuickShapeGenericRendererCall17 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall17>(taken[17]);
       int cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return QFlags<QQuickAbstractPathRenderer::Flag>::fromInt(cuteGiven);
     }
@@ -1647,9 +1681,9 @@ public:
   //  void QQuickShapeGenericRenderer::handleSceneChange(QQuickWindow
   //      *window)
   void handleSceneChange(QQuickWindow *window) override {
-    if (taken[16]) {
+    if (taken[18]) {
       int cuteHandled = 0;
-      CuteQQuickShapeGenericRendererCall16 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall16>(taken[16]);
+      CuteQQuickShapeGenericRendererCall18 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall18>(taken[18]);
       cuteCall(this, window, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1658,9 +1692,9 @@ public:
 
   //  void QQuickShapeGenericRenderer::updateNode()
   void updateNode() override {
-    if (taken[17]) {
+    if (taken[19]) {
       int cuteHandled = 0;
-      CuteQQuickShapeGenericRendererCall17 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall17>(taken[17]);
+      CuteQQuickShapeGenericRendererCall19 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall19>(taken[19]);
       cuteCall(this, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1670,9 +1704,9 @@ public:
   //  void QQuickAbstractPathRenderer::setPath(int index, const QQuickPath
   //      *path)
   void setPath(int index, const QQuickPath *path) override {
-    if (taken[18]) {
+    if (taken[20]) {
       int cuteHandled = 0;
-      CuteQQuickShapeGenericRendererCall18 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall18>(taken[18]);
+      CuteQQuickShapeGenericRendererCall20 cuteCall = reinterpret_cast<CuteQQuickShapeGenericRendererCall20>(taken[20]);
       cuteCall(this, index, path, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -2316,4 +2350,30 @@ void ritual_set_26QQuickShapeGenericRenderer4m_sp(
     QQuickShapeGenericRenderer *self,
     const QList<QQuickShapeGenericRenderer::ShapePathData> *value) {
   self->m_sp = *value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QQuickShapeGenericRenderer::beginSync(int totalCount, bool
+//      *countChanged)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN26QQuickShapeGenericRenderer9beginSyncEiPb(
+    QQuickShapeGenericRenderer *self,
+    int totalCount,
+    bool *countChanged) {
+  self->QQuickShapeGenericRenderer::beginSync(totalCount, countChanged);
+}
+
+//  void QQuickShapeGenericRenderer::setAsyncCallback(void (*)(void *) a0,
+//      void *a1)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN26QQuickShapeGenericRenderer16setAsyncCallbackEPFvPvES0_(
+    QQuickShapeGenericRenderer *self,
+    void *a0,
+    void *a1) {
+  self->QQuickShapeGenericRenderer::setAsyncCallback(
+      reinterpret_cast<void (*)(void *)>(a0),
+      a1);
 }

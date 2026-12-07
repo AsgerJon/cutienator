@@ -41,6 +41,7 @@
     "ritual_get_21QGrpcInterceptorChain5d_ptr": ["address", "address"],
     "ritual_set_21QGrpcInterceptorChain5d_ptr": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QGrpcInterceptorChain": ["address"]
   }
 }

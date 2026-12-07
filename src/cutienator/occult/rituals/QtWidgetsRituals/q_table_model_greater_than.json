@@ -10,6 +10,7 @@
     ],
     "ritual_ZN22QTableModelGreaterThanD1Ev": ["nothing", "address"],
     "ritual_ZN22QTableModelGreaterThanC1Ev": ["address"],
-    "ritual_ZN22QTableModelGreaterThanC1ERKS_": ["address", "address"]
+    "ritual_ZN22QTableModelGreaterThanC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QTableModelGreaterThan": ["address"]
   }
 }

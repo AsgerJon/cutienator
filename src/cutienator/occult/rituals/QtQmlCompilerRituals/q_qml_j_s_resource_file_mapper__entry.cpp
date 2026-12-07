@@ -111,3 +111,30 @@ void ritual_list_drop_QQmlJSResourceFileMapper__Entry(
     QList<QQmlJSResourceFileMapper::Entry> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QQmlJSResourceFileMapper::Entry, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlJSResourceFileMapper_Entry() {
+  return new QMetaType(QMetaType::fromType<QQmlJSResourceFileMapper::Entry>());
+}
+
+//  the QMetaType of QList<QQmlJSResourceFileMapper::Entry>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QQmlJSResourceFileMapper__Entry() {
+  return new QMetaType(QMetaType::fromType<QList<QQmlJSResourceFileMapper::Entry>>());
+}
+
+//  the QMetaSequence of QList<QQmlJSResourceFileMapper::Entry>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QQmlJSResourceFileMapper__Entry() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QQmlJSResourceFileMapper::Entry>>());
+}

@@ -1727,3 +1727,21 @@ void ritual_ZN21QPlainTextEditPrivate6appendERK7QStringN2Qt10TextFormatE(
 
 #endif  // QT_CONFIG(textedit)
 #endif  // QT_CONFIG(textedit)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(textedit)
+#if QT_CONFIG(textedit)
+
+//  the QMetaType of QPlainTextEditPrivate, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QPlainTextEditPrivate() {
+  return new QMetaType(QMetaType::fromType<QPlainTextEditPrivate>());
+}
+
+#endif  // QT_CONFIG(textedit)
+#endif  // QT_CONFIG(textedit)

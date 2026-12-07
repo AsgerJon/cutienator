@@ -685,3 +685,35 @@ void ritual_own_ZNK16QTableWidgetItem5writeER11QDataStream(
 
 #endif  // QT_CONFIG(tablewidget)
 #endif  // QT_CONFIG(tablewidget)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(tablewidget)
+#if QT_CONFIG(tablewidget)
+
+//  the QMetaType of QTableWidgetItem, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QTableWidgetItem() {
+  return new QMetaType(QMetaType::fromType<QTableWidgetItem>());
+}
+
+//  the QMetaType of QList<QTableWidgetItem *>, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QTableWidgetItem_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QTableWidgetItem *>>());
+}
+
+//  the QMetaSequence of QList<QTableWidgetItem *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QTableWidgetItem_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QTableWidgetItem *>>());
+}
+
+#endif  // QT_CONFIG(tablewidget)
+#endif  // QT_CONFIG(tablewidget)

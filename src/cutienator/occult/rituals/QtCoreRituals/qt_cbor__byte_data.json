@@ -22,6 +22,7 @@
     "ritual_ZN6QtCbor8ByteDataC1Ev": ["address"],
     "ritual_ZN6QtCbor8ByteDataC1ERKS0_": ["address", "address"],
     "ritual_get_6QtCbor8ByteData3len": ["long long", "address"],
-    "ritual_set_6QtCbor8ByteData3len": ["nothing", "address", "long long"]
+    "ritual_set_6QtCbor8ByteData3len": ["nothing", "address", "long long"],
+    "ritual_meta_type_QtCbor_ByteData": ["address"]
   }
 }

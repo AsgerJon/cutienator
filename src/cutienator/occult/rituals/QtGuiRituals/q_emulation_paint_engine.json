@@ -136,6 +136,7 @@
     "ritual_get_21QEmulationPaintEngine11real_engine": ["address", "address"],
     "ritual_set_21QEmulationPaintEngine11real_engine": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QEmulationPaintEngine": ["address"]
   }
 }

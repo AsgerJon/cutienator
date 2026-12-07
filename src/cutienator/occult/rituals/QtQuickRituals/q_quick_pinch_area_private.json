@@ -132,6 +132,7 @@
     ],
     "ritual_set_22QQuickPinchAreaPrivate11touchPoints": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickPinchAreaPrivate": ["address"]
   }
 }

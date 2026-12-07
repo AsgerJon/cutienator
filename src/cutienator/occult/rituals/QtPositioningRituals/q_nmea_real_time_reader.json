@@ -36,6 +36,7 @@
     "ritual_get_19QNmeaRealTimeReader11m_pushDelay": ["int", "address"],
     "ritual_set_19QNmeaRealTimeReader11m_pushDelay": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QNmeaRealTimeReader": ["address"]
   }
 }

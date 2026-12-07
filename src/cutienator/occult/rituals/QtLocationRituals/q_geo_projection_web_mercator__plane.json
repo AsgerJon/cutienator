@@ -33,6 +33,7 @@
     ],
     "ritual_set_25QGeoProjectionWebMercator5Plane8m_normal": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QGeoProjectionWebMercator_Plane": ["address"]
   }
 }

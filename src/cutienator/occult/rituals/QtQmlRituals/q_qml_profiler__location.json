@@ -17,6 +17,7 @@
     "ritual_get_12QQmlProfiler8Location3url": ["address", "address"],
     "ritual_set_12QQmlProfiler8Location3url": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlProfiler_Location": ["address"]
   }
 }

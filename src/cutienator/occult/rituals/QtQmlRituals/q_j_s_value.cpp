@@ -497,3 +497,42 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_8QJSValue1d(QJSValue *self, quint64 value) {
   self->d = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QJSValue, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QJSValue() {
+  return new QMetaType(QMetaType::fromType<QJSValue>());
+}
+
+//  the QMetaType of QList<QJSValue>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QJSValue() {
+  return new QMetaType(QMetaType::fromType<QList<QJSValue>>());
+}
+
+//  the QMetaSequence of QList<QJSValue>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QJSValue() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QJSValue>>());
+}
+
+//  the QMetaType of QHash<QString, QJSValue>, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_QString_QJSValue() {
+  return new QMetaType(QMetaType::fromType<QHash<QString, QJSValue>>());
+}
+
+//  the QMetaAssociation of QHash<QString, QJSValue>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_QString_QJSValue() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<QString, QJSValue>>());
+}

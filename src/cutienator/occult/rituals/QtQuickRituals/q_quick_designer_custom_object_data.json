@@ -59,6 +59,7 @@
     ],
     "ritual_set_30QQuickDesignerCustomObjectData16m_hasBindingHash": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickDesignerCustomObjectData": ["address"]
   }
 }

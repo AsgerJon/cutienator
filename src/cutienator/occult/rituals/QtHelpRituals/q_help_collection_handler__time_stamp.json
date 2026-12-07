@@ -37,6 +37,7 @@
     ],
     "ritual_set_22QHelpCollectionHandler9TimeStamp9timeStamp": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QHelpCollectionHandler_TimeStamp": ["address"]
   }
 }

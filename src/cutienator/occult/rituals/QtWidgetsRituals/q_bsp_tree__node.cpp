@@ -100,3 +100,32 @@ void ritual_list_drop_QBspTree__Node(QList<QBspTree::Node> *self) {
 }
 
 #endif  // QT_CONFIG(itemviews)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(itemviews)
+
+//  the QMetaType of QBspTree::Node, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QBspTree_Node() {
+  return new QMetaType(QMetaType::fromType<QBspTree::Node>());
+}
+
+//  the QMetaType of QList<QBspTree::Node>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QBspTree__Node() {
+  return new QMetaType(QMetaType::fromType<QList<QBspTree::Node>>());
+}
+
+//  the QMetaSequence of QList<QBspTree::Node>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QBspTree__Node() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QBspTree::Node>>());
+}
+
+#endif  // QT_CONFIG(itemviews)

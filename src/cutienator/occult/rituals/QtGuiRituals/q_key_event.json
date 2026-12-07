@@ -56,6 +56,7 @@
     "ritual_get_9QKeyEvent12m_autoRepeat": ["unsigned short", "address"],
     "ritual_set_9QKeyEvent12m_autoRepeat": [
       "nothing", "address", "unsigned short"
-    ]
+    ],
+    "ritual_meta_type_QKeyEvent": ["address"]
   }
 }

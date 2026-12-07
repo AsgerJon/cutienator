@@ -11,6 +11,7 @@
     "ritual_get_14QDBusTrayImage3ico": ["address", "address"],
     "ritual_set_14QDBusTrayImage3ico": ["nothing", "address", "address"],
     "ritual_get_14QDBusTrayImage3dpr": ["double", "address"],
-    "ritual_set_14QDBusTrayImage3dpr": ["nothing", "address", "double"]
+    "ritual_set_14QDBusTrayImage3dpr": ["nothing", "address", "double"],
+    "ritual_meta_type_QDBusTrayImage": ["address"]
   }
 }

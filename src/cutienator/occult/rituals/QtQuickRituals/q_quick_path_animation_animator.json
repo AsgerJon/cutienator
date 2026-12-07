@@ -47,6 +47,13 @@
     ],
     "ritual_map_drop_QHash_QQuickItem_ptr_QQuickPathAnimationAnimator_ptr": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QQuickPathAnimationAnimator": ["address"],
+    "ritual_map_meta_type_QHash_QQuickItem_ptr_QQuickPathAnimationAnimator_ptr": [
+      "address"
+    ],
+    "ritual_map_meta_association_QHash_QQuickItem_ptr_QQuickPathAnimationAnimator_ptr": [
+      "address"
     ]
   }
 }

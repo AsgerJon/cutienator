@@ -481,3 +481,23 @@ QQuickMatrix4x4ValueType *ritual_ZN24QQuickMatrix4x4ValueTypeC1ERKS_(
     const QQuickMatrix4x4ValueType *other) {
   return new QQuickMatrix4x4ValueType(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QQuickMatrix4x4ValueType, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQuickMatrix4x4ValueType() {
+  return new QMetaType(QMetaType::fromType<QQuickMatrix4x4ValueType>());
+}
+
+//  the meta-object moc wrote for QQuickMatrix4x4ValueType, which Qt marks
+//      Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QQuickMatrix4x4ValueType() {
+  return &QQuickMatrix4x4ValueType::staticMetaObject;
+}

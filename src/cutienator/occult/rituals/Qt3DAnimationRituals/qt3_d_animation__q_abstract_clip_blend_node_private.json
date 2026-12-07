@@ -22,6 +22,9 @@
     ],
     "ritual_set_13Qt3DAnimation29QAbstractClipBlendNodePrivate7m_clips": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_Qt3DAnimation_QAbstractClipBlendNodePrivate": [
+      "address"
     ]
   }
 }

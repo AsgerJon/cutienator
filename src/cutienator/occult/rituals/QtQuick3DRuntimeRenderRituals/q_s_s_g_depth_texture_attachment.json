@@ -12,6 +12,7 @@
       "nothing", "address", "address"
     ],
     "ritual_ZN26QSSGDepthTextureAttachmentD1Ev": ["nothing", "address"],
-    "ritual_ZN26QSSGDepthTextureAttachmentC1ERKS_": ["address", "address"]
+    "ritual_ZN26QSSGDepthTextureAttachmentC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QSSGDepthTextureAttachment": ["address"]
   }
 }

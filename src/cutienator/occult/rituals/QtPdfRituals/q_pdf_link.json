@@ -34,6 +34,10 @@
     "ritual_list_add_QPdfLink": ["nothing", "address", "address"],
     "ritual_list_size_QPdfLink": ["long long", "address"],
     "ritual_list_at_QPdfLink": ["address", "address", "long long"],
-    "ritual_list_drop_QPdfLink": ["nothing", "address"]
+    "ritual_list_drop_QPdfLink": ["nothing", "address"],
+    "ritual_meta_type_QPdfLink": ["address"],
+    "ritual_method_list_QPdfLink": ["address"],
+    "ritual_list_meta_type_QPdfLink": ["address"],
+    "ritual_list_meta_sequence_QPdfLink": ["address"]
   }
 }

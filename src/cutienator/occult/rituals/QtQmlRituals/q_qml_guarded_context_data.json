@@ -42,6 +42,7 @@
     "ritual_get_22QQmlGuardedContextData6m_prev": ["address", "address"],
     "ritual_set_22QQmlGuardedContextData6m_prev": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlGuardedContextData": ["address"]
   }
 }

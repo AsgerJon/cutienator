@@ -15,6 +15,7 @@
     "ritual_get_14QSSGBindShader15m_shaderPathKey": ["address", "address"],
     "ritual_set_14QSSGBindShader15m_shaderPathKey": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGBindShader": ["address"]
   }
 }

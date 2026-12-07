@@ -42,6 +42,9 @@
     "ritual_get_16QScatterDataItem10m_rotation": ["address", "address"],
     "ritual_set_16QScatterDataItem10m_rotation": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QScatterDataItem": ["address"],
+    "ritual_list_meta_type_QScatterDataItem": ["address"],
+    "ritual_list_meta_sequence_QScatterDataItem": ["address"]
   }
 }

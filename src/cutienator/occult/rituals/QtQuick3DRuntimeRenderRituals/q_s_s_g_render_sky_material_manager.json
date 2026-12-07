@@ -99,6 +99,7 @@
     ],
     "ritual_set_28QSSGRenderSkyMaterialManager7m_cache": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGRenderSkyMaterialManager": ["address"]
   }
 }

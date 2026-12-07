@@ -14,6 +14,7 @@
     ],
     "ritual_ZN23QQuickFluentWinUI3ThemeD1Ev": ["nothing", "address"],
     "ritual_ZN23QQuickFluentWinUI3ThemeC1Ev": ["address"],
-    "ritual_ZN23QQuickFluentWinUI3ThemeC1ERKS_": ["address", "address"]
+    "ritual_ZN23QQuickFluentWinUI3ThemeC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QQuickFluentWinUI3Theme": ["address"]
   }
 }

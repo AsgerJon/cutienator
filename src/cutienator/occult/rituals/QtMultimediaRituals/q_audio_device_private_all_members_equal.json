@@ -14,6 +14,7 @@
     "ritual_ZN34QAudioDevicePrivateAllMembersEqualC1Ev": ["address"],
     "ritual_ZN34QAudioDevicePrivateAllMembersEqualC1ERKS_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QAudioDevicePrivateAllMembersEqual": ["address"]
   }
 }

@@ -25,6 +25,7 @@
       "bool", "text", "address"
     ],
     "ritual_ZN20QQmlDebuggingEnablerD1Ev": ["nothing", "address"],
-    "ritual_ZN20QQmlDebuggingEnablerC1ERKS_": ["address", "address"]
+    "ritual_ZN20QQmlDebuggingEnablerC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QQmlDebuggingEnabler": ["address"]
   }
 }

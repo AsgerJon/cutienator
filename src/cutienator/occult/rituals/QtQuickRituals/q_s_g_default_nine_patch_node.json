@@ -49,6 +49,7 @@
     "ritual_get_23QSGDefaultNinePatchNode9m_padding": ["address", "address"],
     "ritual_set_23QSGDefaultNinePatchNode9m_padding": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSGDefaultNinePatchNode": ["address"]
   }
 }

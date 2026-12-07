@@ -17,6 +17,7 @@
     "ritual_ZNK28QMqttMessageStatusProperties6reasonEv": ["text", "address"],
     "ritual_ZNK28QMqttMessageStatusProperties14userPropertiesEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QMqttMessageStatusProperties": ["address"]
   }
 }

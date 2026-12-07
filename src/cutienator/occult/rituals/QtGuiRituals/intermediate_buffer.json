@@ -7,6 +7,7 @@
   "sigils": {
     "ritual_ZN18IntermediateBufferD1Ev": ["nothing", "address"],
     "ritual_ZN18IntermediateBufferC1Ev": ["address"],
-    "ritual_ZN18IntermediateBufferC1ERKS_": ["address", "address"]
+    "ritual_ZN18IntermediateBufferC1ERKS_": ["address", "address"],
+    "ritual_meta_type_IntermediateBuffer": ["address"]
   }
 }

@@ -45,6 +45,8 @@
     "ritual_ZN19QWebEngineUrlScheme11lockSchemesEv": ["nothing"],
     "ritual_ZN19QWebEngineUrlSchemeC1EP26QWebEngineUrlSchemePrivate": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QWebEngineUrlScheme": ["address"],
+    "ritual_method_list_QWebEngineUrlScheme": ["address"]
   }
 }

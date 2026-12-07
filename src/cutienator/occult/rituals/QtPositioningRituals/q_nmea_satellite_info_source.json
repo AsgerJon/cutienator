@@ -92,6 +92,12 @@
     "ritual_get_24QNmeaSatelliteInfoSource1d": ["address", "address"],
     "ritual_set_24QNmeaSatelliteInfoSource1d": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN24QNmeaSatelliteInfoSource28parseSatellitesInUseFromNmeaEPKciR5QListIiE": [
+      "int", "address", "chars", "int", "address"
+    ],
+    "ritual_own_ZN24QNmeaSatelliteInfoSource26parseSatelliteInfoFromNmeaEPKciR5QListI17QGeoSatelliteInfoERNS3_15SatelliteSystemE": [
+      "int", "address", "chars", "int", "address", "address"
     ]
   }
 }

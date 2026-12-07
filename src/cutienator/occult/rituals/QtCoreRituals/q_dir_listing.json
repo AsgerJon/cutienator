@@ -28,6 +28,8 @@
       "nothing", "address"
     ],
     "ritual_get_11QDirListing1d": ["address", "address"],
-    "ritual_set_11QDirListing1d": ["nothing", "address", "address"]
+    "ritual_set_11QDirListing1d": ["nothing", "address", "address"],
+    "ritual_meta_type_QDirListing": ["address"],
+    "ritual_method_list_QDirListing": ["address"]
   }
 }

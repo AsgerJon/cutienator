@@ -19,6 +19,7 @@
     "ritual_get_12sockaddr_hci11hci_channel": ["unsigned short", "address"],
     "ritual_set_12sockaddr_hci11hci_channel": [
       "nothing", "address", "unsigned short"
-    ]
+    ],
+    "ritual_meta_type_sockaddr_hci": ["address"]
   }
 }

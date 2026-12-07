@@ -35,6 +35,7 @@
     ],
     "ritual_set_27QAbstractTextDocumentLayout12PaintContext10selections": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QAbstractTextDocumentLayout_PaintContext": ["address"]
   }
 }

@@ -16,6 +16,7 @@
     ],
     "ritual_ZN21QCanvasPainterFactory7destroyEv": ["nothing", "address"],
     "ritual_ZN21QCanvasPainterFactory7painterEv": ["address", "address"],
-    "ritual_ZN21QCanvasPainterFactory11paintDriverEv": ["address", "address"]
+    "ritual_ZN21QCanvasPainterFactory11paintDriverEv": ["address", "address"],
+    "ritual_meta_type_QCanvasPainterFactory": ["address"]
   }
 }

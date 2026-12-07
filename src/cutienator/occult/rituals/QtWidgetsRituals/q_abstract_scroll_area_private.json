@@ -137,6 +137,7 @@
     ],
     "ritual_set_26QAbstractScrollAreaPrivate9overshoot": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QAbstractScrollAreaPrivate": ["address"]
   }
 }

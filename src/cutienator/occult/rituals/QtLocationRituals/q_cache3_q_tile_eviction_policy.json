@@ -22,6 +22,7 @@
     ],
     "ritual_drop_QCache3QTileEvictionPolicy__qsp_QGeoCachedTileDisk": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QCache3QTileEvictionPolicy": ["address"]
   }
 }

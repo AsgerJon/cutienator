@@ -29,6 +29,9 @@
     "ritual_get_12DomActionRef15m_has_attr_name": ["bool", "address"],
     "ritual_set_12DomActionRef15m_has_attr_name": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_DomActionRef": ["address"],
+    "ritual_list_meta_type_DomActionRef_ptr": ["address"],
+    "ritual_list_meta_sequence_DomActionRef_ptr": ["address"]
   }
 }

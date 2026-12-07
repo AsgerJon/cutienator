@@ -108,13 +108,19 @@ inline bool QSocks5Authenticator::unSeal(QTcpSocket *sealedSocket, QByteArray *b
 typedef char (*CuteQSocks5AuthenticatorCall0)(const void *, int *);
 #endif  // QT_CONFIG(socks5)
 #if QT_CONFIG(socks5)
-typedef QString * (*CuteQSocks5AuthenticatorCall1)(const void *, int *);
+typedef bool (*CuteQSocks5AuthenticatorCall1)(const void *, QTcpSocket *, bool *, int *);
+#endif  // QT_CONFIG(socks5)
+#if QT_CONFIG(socks5)
+typedef bool (*CuteQSocks5AuthenticatorCall2)(const void *, QTcpSocket *, bool *, int *);
+#endif  // QT_CONFIG(socks5)
+#if QT_CONFIG(socks5)
+typedef QString * (*CuteQSocks5AuthenticatorCall3)(const void *, int *);
 #endif  // QT_CONFIG(socks5)
 class CuteQSocks5Authenticator : public QSocks5Authenticator {
 public:
   using QSocks5Authenticator::QSocks5Authenticator;
   CuteQSocks5Authenticator(const QSocks5Authenticator & other) : QSocks5Authenticator(other) {}
-  void *taken[2] = {};
+  void *taken[4] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(socks5)
@@ -124,8 +130,20 @@ public:
     }
 #endif  // QT_CONFIG(socks5)
 #if QT_CONFIG(socks5)
-    if (!std::strcmp(key, "_ZN20QSocks5Authenticator11errorStringEv")) {
+    if (!std::strcmp(key, "_ZN20QSocks5Authenticator17beginAuthenticateEP10QTcpSocketPb")) {
       taken[1] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(socks5)
+#if QT_CONFIG(socks5)
+    if (!std::strcmp(key, "_ZN20QSocks5Authenticator20continueAuthenticateEP10QTcpSocketPb")) {
+      taken[2] = call;
+      return true;
+    }
+#endif  // QT_CONFIG(socks5)
+#if QT_CONFIG(socks5)
+    if (!std::strcmp(key, "_ZN20QSocks5Authenticator11errorStringEv")) {
+      taken[3] = call;
       return true;
     }
 #endif  // QT_CONFIG(socks5)
@@ -136,26 +154,54 @@ public:
   //  char QSocks5Authenticator::methodId()
   char methodId() override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQSocks5AuthenticatorCall0 call = reinterpret_cast<CuteQSocks5AuthenticatorCall0>(taken[0]);
-      char given = call(this, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQSocks5AuthenticatorCall0 cuteCall = reinterpret_cast<CuteQSocks5AuthenticatorCall0>(taken[0]);
+      char cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QSocks5Authenticator::methodId();
   }
 #endif  // QT_CONFIG(socks5)
 
 #if QT_CONFIG(socks5)
+  //  bool QSocks5Authenticator::beginAuthenticate(QTcpSocket *socket, bool
+  //      *completed)
+  bool beginAuthenticate(QTcpSocket *socket, bool *completed) override {
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQSocks5AuthenticatorCall1 cuteCall = reinterpret_cast<CuteQSocks5AuthenticatorCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, socket, completed, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QSocks5Authenticator::beginAuthenticate(socket, completed);
+  }
+#endif  // QT_CONFIG(socks5)
+
+#if QT_CONFIG(socks5)
+  //  bool QSocks5Authenticator::continueAuthenticate(QTcpSocket *socket,
+  //      bool *completed)
+  bool continueAuthenticate(QTcpSocket *socket, bool *completed) override {
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQSocks5AuthenticatorCall2 cuteCall = reinterpret_cast<CuteQSocks5AuthenticatorCall2>(taken[2]);
+      bool cuteGiven = cuteCall(this, socket, completed, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QSocks5Authenticator::continueAuthenticate(socket, completed);
+  }
+#endif  // QT_CONFIG(socks5)
+
+#if QT_CONFIG(socks5)
   //  QString QSocks5Authenticator::errorString()
   QString errorString() override {
-    if (taken[1]) {
-      int handled = 0;
-      CuteQSocks5AuthenticatorCall1 call = reinterpret_cast<CuteQSocks5AuthenticatorCall1>(taken[1]);
-      QString * given = call(this, &handled);
-      if (handled && given) {
-        QString back(*given);
-        delete given;
-        return back;
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQSocks5AuthenticatorCall3 cuteCall = reinterpret_cast<CuteQSocks5AuthenticatorCall3>(taken[3]);
+      QString * cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled && cuteGiven) {
+        QString cuteBack(*cuteGiven);
+        delete cuteGiven;
+        return cuteBack;
       }
     }
     return QSocks5Authenticator::errorString();
@@ -278,6 +324,44 @@ extern "C" Q_DECL_EXPORT
 QSocks5Authenticator *ritual_ZN20QSocks5AuthenticatorC1ERKS_(
     const QSocks5Authenticator *other) {
   return new CuteQSocks5Authenticator(*other);
+}
+
+#endif  // QT_CONFIG(socks5)
+#endif  // QT_CONFIG(socks5)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(socks5)
+#if QT_CONFIG(socks5)
+
+//  bool QSocks5Authenticator::beginAuthenticate(QTcpSocket *socket, bool
+//      *completed)
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZN20QSocks5Authenticator17beginAuthenticateEP10QTcpSocketPb(
+    QSocks5Authenticator *self,
+    QTcpSocket *socket,
+    bool *completed) {
+  return self->QSocks5Authenticator::beginAuthenticate(socket, completed);
+}
+
+//  bool QSocks5Authenticator::continueAuthenticate(QTcpSocket *socket, bool
+//      *completed)
+extern "C" Q_DECL_EXPORT
+bool ritual_own_ZN20QSocks5Authenticator20continueAuthenticateEP10QTcpSocketPb(
+    QSocks5Authenticator *self,
+    QTcpSocket *socket,
+    bool *completed) {
+  return self->QSocks5Authenticator::continueAuthenticate(socket, completed);
+}
+
+//  the QMetaType of QSocks5Authenticator, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSocks5Authenticator() {
+  return new QMetaType(QMetaType::fromType<QSocks5Authenticator>());
 }
 
 #endif  // QT_CONFIG(socks5)

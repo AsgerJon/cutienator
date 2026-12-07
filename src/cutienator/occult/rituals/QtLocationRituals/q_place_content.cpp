@@ -446,3 +446,71 @@ void ritual_map_drop_QMap_QPlaceContent__Type_int(
     QMap<QPlaceContent::Type, int> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QPlaceContent, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QPlaceContent() {
+  return new QMetaType(QMetaType::fromType<QPlaceContent>());
+}
+
+//  the QMetaType of QList<QPlaceContent::DataTag>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QPlaceContent__DataTag() {
+  return new QMetaType(QMetaType::fromType<QList<QPlaceContent::DataTag>>());
+}
+
+//  the QMetaSequence of QList<QPlaceContent::DataTag>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QPlaceContent__DataTag() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QPlaceContent::DataTag>>());
+}
+
+//  the QMetaType of QMap<int, QPlaceContent>, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QMap_int_QPlaceContent() {
+  return new QMetaType(QMetaType::fromType<QMap<int, QPlaceContent>>());
+}
+
+//  the QMetaAssociation of QMap<int, QPlaceContent>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QMap_int_QPlaceContent() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QMap<int, QPlaceContent>>());
+}
+
+//  the QMetaType of QMap<QPlaceContent::DataTag, QVariant>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QMap_QPlaceContent__DataTag_QVariant() {
+  return new QMetaType(QMetaType::fromType<QMap<QPlaceContent::DataTag, QVariant>>());
+}
+
+//  the QMetaAssociation of QMap<QPlaceContent::DataTag, QVariant>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QMap_QPlaceContent__DataTag_QVariant() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QMap<QPlaceContent::DataTag, QVariant>>());
+}
+
+//  the QMetaType of QMap<QPlaceContent::Type, int>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QMap_QPlaceContent__Type_int() {
+  return new QMetaType(QMetaType::fromType<QMap<QPlaceContent::Type, int>>());
+}
+
+//  the QMetaAssociation of QMap<QPlaceContent::Type, int>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QMap_QPlaceContent__Type_int() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QMap<QPlaceContent::Type, int>>());
+}

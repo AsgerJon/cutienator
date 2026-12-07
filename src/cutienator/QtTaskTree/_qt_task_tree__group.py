@@ -123,6 +123,20 @@ class Group(QtTaskTree.ExecutableItem):
   #  this ritual.
   __delete_ritual__ = 'ritual_ZN10QtTaskTree5GroupD1Ev'
 
+  @staticmethod
+  def _ownGroupItem(address: int) -> QtTaskTree.GroupItem:
+    """
+    Gives a new cute QtTaskTree::GroupItem around the copy a ritual of
+    'onGroupSetup' or 'onGroupDone' made with 'new', which Python owns and
+    removes by the ritual of QtTaskTree::Group for it. Written by hand,
+    when QtTaskTree::GroupItem named no '__delete_ritual__'; since
+    2026-12-07 it names this ritual, written by hand there too, so this
+    gives what 'GroupItem._cuteOwning' gives.
+    """
+    item = QtTaskTree.GroupItem._cuteAnew(address)
+    item.uglySide.setDeleteRitual('ritual_cute_group_item_drop')
+    return item
+
   #  Fallback Variables
 
   #  Private Variables
@@ -146,20 +160,6 @@ class Group(QtTaskTree.ExecutableItem):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def _ownGroupItem(address: int) -> QtTaskTree.GroupItem:
-    """
-    Gives a new cute QtTaskTree::GroupItem around the copy a ritual of
-    'onGroupSetup' or 'onGroupDone' made with 'new', which Python owns and
-    removes by the ritual of QtTaskTree::Group for it. Written by hand,
-    when QtTaskTree::GroupItem named no '__delete_ritual__'; since
-    2026-12-07 it names this ritual, written by hand there too, so this
-    gives what 'GroupItem._cuteOwning' gives.
-    """
-    item = QtTaskTree.GroupItem._cuteAnew(address)
-    item.uglySide.setDeleteRitual('ritual_cute_group_item_drop')
-    return item
 
   def __copy__(self) -> Group:
     """

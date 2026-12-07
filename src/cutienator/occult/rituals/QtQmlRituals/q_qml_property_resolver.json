@@ -22,6 +22,7 @@
     "ritual_get_20QQmlPropertyResolver5cache": ["address", "address"],
     "ritual_set_20QQmlPropertyResolver5cache": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlPropertyResolver": ["address"]
   }
 }

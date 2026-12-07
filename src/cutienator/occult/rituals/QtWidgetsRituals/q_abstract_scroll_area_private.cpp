@@ -1304,3 +1304,20 @@ void ritual_set_26QAbstractScrollAreaPrivate9overshoot(
 }
 
 #endif  // QT_CONFIG(scrollarea)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(scrollarea)
+
+//  the QMetaType of QAbstractScrollAreaPrivate, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QAbstractScrollAreaPrivate() {
+  return new QMetaType(QMetaType::fromType<QAbstractScrollAreaPrivate>());
+}
+
+#endif  // QT_CONFIG(scrollarea)

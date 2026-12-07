@@ -18,6 +18,9 @@
     "ritual_list_add_ModelInfo": ["nothing", "address", "address"],
     "ritual_list_size_ModelInfo": ["long long", "address"],
     "ritual_list_at_ModelInfo": ["address", "address", "long long"],
-    "ritual_list_drop_ModelInfo": ["nothing", "address"]
+    "ritual_list_drop_ModelInfo": ["nothing", "address"],
+    "ritual_meta_type_ModelInfo": ["address"],
+    "ritual_list_meta_type_ModelInfo": ["address"],
+    "ritual_list_meta_sequence_ModelInfo": ["address"]
   }
 }

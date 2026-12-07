@@ -24,6 +24,7 @@
     ],
     "ritual_ZN9QVkBuffer43beginFullDynamicBufferUpdateForCurrentFrameEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QVkBuffer": ["address"]
   }
 }

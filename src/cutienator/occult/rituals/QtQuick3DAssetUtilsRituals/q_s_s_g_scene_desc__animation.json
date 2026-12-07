@@ -25,6 +25,7 @@
     "ritual_get_13QSSGSceneDesc9Animation4name": ["address", "address"],
     "ritual_set_13QSSGSceneDesc9Animation4name": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGSceneDesc_Animation": ["address"]
   }
 }

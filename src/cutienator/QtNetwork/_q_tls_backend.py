@@ -128,6 +128,12 @@ class QTlsBackend(QObject):
   - Each name of Qt's QTlsBackend that has no cute function yet, 'backend',
     'implementedClasses', 'supportedFeatures', 'supportedProtocols', holds a
     function that raises 'NotImplementedError', and its docstring says why.
+  - A class of a program built on QTlsBackend writes a function of
+    '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1154,31 +1160,6 @@ class QTlsBackend(QObject):
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QTlsBackend'
 
-  #  The functions Qt calls itself that QTlsBackend is the first to declare
-  #  and that cannot be handed to Python yet, each as Qt declares it. A class
-  #  of a program that writes one of them anew is refused, since Qt would
-  #  never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'createDtlsCryptograph': (
-          'QTlsPrivate::DtlsCryptograph '
-          '*QTlsBackend::createDtlsCryptograph(class QDtls *, int) const',
-      ),
-      'X509Verifier': (
-          'QTlsPrivate::X509ChainVerifyPtr QTlsBackend::X509Verifier() '
-          'const',
-      ),
-      'X509PemReader': (
-          'QTlsPrivate::X509PemReaderPtr QTlsBackend::X509PemReader() const',
-      ),
-      'X509DerReader': (
-          'QTlsPrivate::X509DerReaderPtr QTlsBackend::X509DerReader() const',
-      ),
-      'X509Pkcs12Reader': (
-          'QTlsPrivate::X509Pkcs12ReaderPtr '
-          'QTlsBackend::X509Pkcs12Reader() const',
-      ),
-  }
-
   #  The functions Qt calls itself that QTlsBackend is the first to declare.
   #  A class of a program built on it can write one anew, and Qt then calls
   #  that. For each name: the key C++ knows the function by, what it gives,
@@ -1254,10 +1235,38 @@ class QTlsBackend(QObject):
            ('address', 'address', 'QtNetwork:QTlsPrivate.TlsCryptograph'),
            ()),
       ),
+      'createDtlsCryptograph': (
+          ('_ZNK11QTlsBackend21createDtlsCryptographEP5QDtlsi',
+           ('address', 'address', 'QtNetwork:QTlsPrivate.DtlsCryptograph'),
+           (
+               ('address', 'memory', ''),
+               ('int', 'number', ''),
+           )),
+      ),
       'createDtlsCookieVerifier': (
           ('_ZNK11QTlsBackend24createDtlsCookieVerifierEv',
            ('address', 'address',
             'QtNetwork:QTlsPrivate.DtlsCookieVerifier'),
+           ()),
+      ),
+      'X509Verifier': (
+          ('_ZNK11QTlsBackend12X509VerifierEv',
+           ('address', 'memory', ''),
+           ()),
+      ),
+      'X509PemReader': (
+          ('_ZNK11QTlsBackend13X509PemReaderEv',
+           ('address', 'memory', ''),
+           ()),
+      ),
+      'X509DerReader': (
+          ('_ZNK11QTlsBackend13X509DerReaderEv',
+           ('address', 'memory', ''),
+           ()),
+      ),
+      'X509Pkcs12Reader': (
+          ('_ZNK11QTlsBackend16X509Pkcs12ReaderEv',
+           ('address', 'memory', ''),
            ()),
       ),
       'ellipticCurvesIds': (
@@ -1612,7 +1621,10 @@ class QTlsBackend(QObject):
       gave back no address.
     """
     #  QTlsPrivate::X509ChainVerifyPtr QTlsBackend::X509Verifier() const
-    return self.uglySide.call('ritual_ZNK11QTlsBackend12X509VerifierEv')
+    ritual = 'ritual_ZNK11QTlsBackend12X509VerifierEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK11QTlsBackend12X509VerifierEv'
+    return self.uglySide.call(ritual)
 
   def X509PemReader(self) -> Optional[int]:
     """
@@ -1629,7 +1641,10 @@ class QTlsBackend(QObject):
       QByteArray &, int)', as a number; None when Qt gave back no address.
     """
     #  QTlsPrivate::X509PemReaderPtr QTlsBackend::X509PemReader() const
-    return self.uglySide.call('ritual_ZNK11QTlsBackend13X509PemReaderEv')
+    ritual = 'ritual_ZNK11QTlsBackend13X509PemReaderEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK11QTlsBackend13X509PemReaderEv'
+    return self.uglySide.call(ritual)
 
   def X509DerReader(self) -> Optional[int]:
     """
@@ -1646,7 +1661,10 @@ class QTlsBackend(QObject):
       QByteArray &, int)', as a number; None when Qt gave back no address.
     """
     #  QTlsPrivate::X509DerReaderPtr QTlsBackend::X509DerReader() const
-    return self.uglySide.call('ritual_ZNK11QTlsBackend13X509DerReaderEv')
+    ritual = 'ritual_ZNK11QTlsBackend13X509DerReaderEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK11QTlsBackend13X509DerReaderEv'
+    return self.uglySide.call(ritual)
 
   def X509Pkcs12Reader(self) -> Optional[int]:
     """
@@ -1664,7 +1682,10 @@ class QTlsBackend(QObject):
       number; None when Qt gave back no address.
     """
     #  QTlsPrivate::X509Pkcs12ReaderPtr QTlsBackend::X509Pkcs12Reader() const
-    return self.uglySide.call('ritual_ZNK11QTlsBackend16X509Pkcs12ReaderEv')
+    ritual = 'ritual_ZNK11QTlsBackend16X509Pkcs12ReaderEv'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZNK11QTlsBackend16X509Pkcs12ReaderEv'
+    return self.uglySide.call(ritual)
 
   def ellipticCurvesIds(self) -> QList[int]:
     """

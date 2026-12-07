@@ -73,6 +73,7 @@
     ],
     "ritual_set_24QSGMaterialShaderPrivate15shaderFileNames": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSGMaterialShaderPrivate": ["address"]
   }
 }

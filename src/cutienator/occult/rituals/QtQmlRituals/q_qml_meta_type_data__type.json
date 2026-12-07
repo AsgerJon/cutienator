@@ -20,6 +20,9 @@
     "ritual_list_at_QQmlMetaTypeData__Type": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QQmlMetaTypeData__Type": ["nothing", "address"]
+    "ritual_list_drop_QQmlMetaTypeData__Type": ["nothing", "address"],
+    "ritual_meta_type_QQmlMetaTypeData_Type": ["address"],
+    "ritual_list_meta_type_QQmlMetaTypeData__Type": ["address"],
+    "ritual_list_meta_sequence_QQmlMetaTypeData__Type": ["address"]
   }
 }

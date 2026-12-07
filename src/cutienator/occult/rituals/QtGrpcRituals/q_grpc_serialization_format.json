@@ -52,6 +52,7 @@
     ],
     "ritual_drop_QGrpcSerializationFormat__ssp_QAbstractProtobufSerializer": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QGrpcSerializationFormat": ["address"]
   }
 }

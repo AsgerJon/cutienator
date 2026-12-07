@@ -18,6 +18,7 @@
     "ritual_ZN25QDomProcessingInstructionC1EP32QDomProcessingInstructionPrivate": [
       "address", "address"
     ],
-    "ritual_ZN25QDomProcessingInstructionD1Ev": ["nothing", "address"]
+    "ritual_ZN25QDomProcessingInstructionD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QDomProcessingInstruction": ["address"]
   }
 }

@@ -43,6 +43,9 @@
     ],
     "ritual_set_30QWebEngineExtensionInfoPrivate13ExtensionData14actionPopupUrl": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QWebEngineExtensionInfoPrivate_ExtensionData": [
+      "address"
     ]
   }
 }

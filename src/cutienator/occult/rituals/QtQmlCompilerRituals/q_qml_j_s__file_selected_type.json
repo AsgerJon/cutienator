@@ -24,6 +24,9 @@
     "ritual_list_at_QQmlJS__FileSelectedType": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QQmlJS__FileSelectedType": ["nothing", "address"]
+    "ritual_list_drop_QQmlJS__FileSelectedType": ["nothing", "address"],
+    "ritual_meta_type_QQmlJS_FileSelectedType": ["address"],
+    "ritual_list_meta_type_QQmlJS__FileSelectedType": ["address"],
+    "ritual_list_meta_sequence_QQmlJS__FileSelectedType": ["address"]
   }
 }

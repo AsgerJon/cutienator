@@ -83,6 +83,7 @@
     ],
     "ritual_drop_QSSGRendererPrivate__ssp_QSSGRhiShaderPipeline": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGRendererPrivate": ["address"]
   }
 }

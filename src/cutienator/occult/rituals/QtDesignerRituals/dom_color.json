@@ -47,6 +47,9 @@
     "ritual_get_8DomColor7m_green": ["int", "address"],
     "ritual_set_8DomColor7m_green": ["nothing", "address", "int"],
     "ritual_get_8DomColor6m_blue": ["int", "address"],
-    "ritual_set_8DomColor6m_blue": ["nothing", "address", "int"]
+    "ritual_set_8DomColor6m_blue": ["nothing", "address", "int"],
+    "ritual_meta_type_DomColor": ["address"],
+    "ritual_list_meta_type_DomColor_ptr": ["address"],
+    "ritual_list_meta_sequence_DomColor_ptr": ["address"]
   }
 }

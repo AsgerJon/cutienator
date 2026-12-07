@@ -83,6 +83,7 @@
     "ritual_get_17QValueAxisPrivate11m_visualMax": ["double", "address"],
     "ritual_set_17QValueAxisPrivate11m_visualMax": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_meta_type_QValueAxisPrivate": ["address"]
   }
 }

@@ -13,6 +13,9 @@
     ],
     "ritual_ZN3QV44Heap43DefaultClassConstructorFunctionOffsetStructC1ERKS1_": [
       "address", "address"
+    ],
+    "ritual_meta_type_QV4_Heap_DefaultClassConstructorFunctionOffsetStruct": [
+      "address"
     ]
   }
 }

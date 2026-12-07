@@ -6,6 +6,7 @@
   "sigils": {
     "ritual_ZN9QtPrivate13UnwrapHandlerD1Ev": ["nothing", "address"],
     "ritual_ZN9QtPrivate13UnwrapHandlerC1Ev": ["address"],
-    "ritual_ZN9QtPrivate13UnwrapHandlerC1ERKS0_": ["address", "address"]
+    "ritual_ZN9QtPrivate13UnwrapHandlerC1ERKS0_": ["address", "address"],
+    "ritual_meta_type_QtPrivate_UnwrapHandler": ["address"]
   }
 }

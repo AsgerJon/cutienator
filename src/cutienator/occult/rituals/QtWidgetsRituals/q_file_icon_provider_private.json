@@ -74,6 +74,7 @@
     "ritual_get_24QFileIconProviderPrivate4home": ["address", "address"],
     "ritual_set_24QFileIconProviderPrivate4home": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QFileIconProviderPrivate": ["address"]
   }
 }

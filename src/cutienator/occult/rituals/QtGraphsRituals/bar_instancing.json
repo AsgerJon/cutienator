@@ -50,6 +50,9 @@
     "ritual_get_13BarInstancing14m_transparency": ["bool", "address"],
     "ritual_set_13BarInstancing14m_transparency": [
       "nothing", "address", "bool"
+    ],
+    "ritual_own_ZN13BarInstancing17getInstanceBufferEPi": [
+      "address", "address", "address"
     ]
   }
 }

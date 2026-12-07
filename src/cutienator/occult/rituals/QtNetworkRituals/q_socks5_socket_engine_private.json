@@ -110,6 +110,10 @@
     ],
     "ritual_set_26QSocks5SocketEnginePrivate29connectionNotificationPending": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_take_QSocks5SocketEnginePrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QSocks5SocketEnginePrivate": ["address"]
   }
 }

@@ -126,6 +126,7 @@
     "ritual_get_20QQmlComponentPrivate7m_start": ["int", "address"],
     "ritual_set_20QQmlComponentPrivate7m_start": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QQmlComponentPrivate": ["address"]
   }
 }

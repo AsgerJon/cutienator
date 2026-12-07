@@ -49,6 +49,7 @@
     ],
     "ritual_drop_QLowEnergyAdvertisingParameters__QList_QLowEnergyAdvertisingParameters_AddressInfo": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QLowEnergyAdvertisingParameters": ["address"]
   }
 }

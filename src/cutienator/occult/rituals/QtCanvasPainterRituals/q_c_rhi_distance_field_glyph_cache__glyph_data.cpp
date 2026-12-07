@@ -119,3 +119,16 @@ void ritual_set_28QCRhiDistanceFieldGlyphCache9GlyphData3ref(
     quint32 value) {
   self->ref = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QCRhiDistanceFieldGlyphCache::GlyphData, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QCRhiDistanceFieldGlyphCache_GlyphData() {
+  return new QMetaType(QMetaType::fromType<QCRhiDistanceFieldGlyphCache::GlyphData>());
+}

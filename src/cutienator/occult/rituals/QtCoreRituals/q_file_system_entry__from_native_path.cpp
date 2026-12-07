@@ -31,3 +31,16 @@ QFileSystemEntry::FromNativePath *ritual_ZN16QFileSystemEntry14FromNativePathC1E
     const QFileSystemEntry::FromNativePath *other) {
   return new QFileSystemEntry::FromNativePath(*other);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QFileSystemEntry::FromNativePath, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QFileSystemEntry_FromNativePath() {
+  return new QMetaType(QMetaType::fromType<QFileSystemEntry::FromNativePath>());
+}

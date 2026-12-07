@@ -253,6 +253,11 @@
     "ritual_map_get_QMultiHash_QString_QCborMap": [
       "address", "address", "text"
     ],
-    "ritual_map_drop_QMultiHash_QString_QCborMap": ["nothing", "address"]
+    "ritual_map_drop_QMultiHash_QString_QCborMap": ["nothing", "address"],
+    "ritual_meta_type_QCborMap": ["address"],
+    "ritual_list_meta_type_QCborMap": ["address"],
+    "ritual_list_meta_sequence_QCborMap": ["address"],
+    "ritual_map_meta_type_QMultiHash_QString_QCborMap": ["address"],
+    "ritual_map_meta_association_QMultiHash_QString_QCborMap": ["address"]
   }
 }

@@ -13,6 +13,7 @@
     "ritual_get_4QCss9ColorData5color": ["address", "address"],
     "ritual_set_4QCss9ColorData5color": ["nothing", "address", "address"],
     "ritual_get_4QCss9ColorData4role": ["int", "address"],
-    "ritual_set_4QCss9ColorData4role": ["nothing", "address", "int"]
+    "ritual_set_4QCss9ColorData4role": ["nothing", "address", "int"],
+    "ritual_meta_type_QCss_ColorData": ["address"]
   }
 }

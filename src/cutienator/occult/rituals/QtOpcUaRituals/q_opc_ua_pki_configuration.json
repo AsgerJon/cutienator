@@ -53,6 +53,7 @@
     "ritual_ZNK22QOpcUaPkiConfiguration10isPkiValidEv": ["bool", "address"],
     "ritual_ZNK22QOpcUaPkiConfiguration26isKeyAndCertificateFileSetEv": [
       "bool", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpcUaPkiConfiguration": ["address"]
   }
 }

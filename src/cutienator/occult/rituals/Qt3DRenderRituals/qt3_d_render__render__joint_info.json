@@ -39,6 +39,9 @@
     "ritual_list_at_Qt3DRender__Render__JointInfo": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_Qt3DRender__Render__JointInfo": ["nothing", "address"]
+    "ritual_list_drop_Qt3DRender__Render__JointInfo": ["nothing", "address"],
+    "ritual_meta_type_Qt3DRender_Render_JointInfo": ["address"],
+    "ritual_list_meta_type_Qt3DRender__Render__JointInfo": ["address"],
+    "ritual_list_meta_sequence_Qt3DRender__Render__JointInfo": ["address"]
   }
 }

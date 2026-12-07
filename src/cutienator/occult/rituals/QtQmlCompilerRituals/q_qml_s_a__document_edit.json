@@ -33,6 +33,9 @@
     "ritual_list_at_QQmlSA__DocumentEdit": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QQmlSA__DocumentEdit": ["nothing", "address"]
+    "ritual_list_drop_QQmlSA__DocumentEdit": ["nothing", "address"],
+    "ritual_meta_type_QQmlSA_DocumentEdit": ["address"],
+    "ritual_list_meta_type_QQmlSA__DocumentEdit": ["address"],
+    "ritual_list_meta_sequence_QQmlSA__DocumentEdit": ["address"]
   }
 }

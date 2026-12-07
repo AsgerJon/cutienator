@@ -37,6 +37,7 @@
     "ritual_get_3QV414ObjectIterator5flags": ["unsigned int", "address"],
     "ritual_set_3QV414ObjectIterator5flags": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QV4_ObjectIterator": ["address"]
   }
 }

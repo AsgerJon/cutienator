@@ -12,10 +12,11 @@ from typing import TYPE_CHECKING
 from worktoy.dispatch import overload
 
 from ..cute import WAIT
+from ..occult import Rituals
 from . import QQmlTypesExtensionInterface
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from . import QQmlEngine
 else:
@@ -42,22 +43,14 @@ class QQmlExtensionInterface(QQmlTypesExtensionInterface):
   -----------
 
   Every function of Qt's QQmlExtensionInterface that has a ritual and that
-  Python can call so far, 1 name in all: 'initializeEngine'. None can be made
-  from Python: one comes out of a function of another class that gives one
-  back.
+  Python can call so far, 1 name in all: 'initializeEngine'. It can be made
+  from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QQmlExtensionInterface::~QQmlExtensionInterface()': the destructor:
     Python never removes a C++ QQmlExtensionInterface.
-
-  What has no ritual
-  ------------------
-
-  1 of the 3 functions Qt declares: 1 the class is abstract, so C++ cannot
-  make one, and the Cute++ class does not fill in every function it leaves
-  open.
 
   What to expect
   --------------
@@ -70,9 +63,12 @@ class QQmlExtensionInterface(QQmlTypesExtensionInterface):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQmlExtensionInterface.
-  - Each name of Qt's QQmlExtensionInterface that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - A class of a program built on QQmlExtensionInterface writes a function of
+    '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -87,14 +83,23 @@ class QQmlExtensionInterface(QQmlTypesExtensionInterface):
   #  The class of Qt this class stands for.
   __qt_class__ = 'QQmlExtensionInterface'
 
+  #  A C++ QQmlExtensionInterface Python makes is of a Cute++ class, in which
+  #  Python can take functions over. This ritual hands one over; see
+  #  'CuteMixin._takeOver'.
+  __take_ritual__ = 'ritual_take_QQmlExtensionInterface'
+
   #  The functions Qt calls itself that QQmlExtensionInterface is the first
-  #  to declare and that cannot be handed to Python yet, each as Qt declares
-  #  it. A class of a program that writes one of them anew is refused, since
-  #  Qt would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  to declare. A class of a program built on it can write one anew, and Qt
+  #  then calls that. For each name: the key C++ knows the function by, what
+  #  it gives, and what it takes.
+  __virtual_functions__ = {
       'initializeEngine': (
-          'void QQmlExtensionInterface::initializeEngine(QQmlEngine *, '
-          'const char *)',
+          ('_ZN22QQmlExtensionInterface16initializeEngineEP10QQmlEnginePKc',
+           ('nothing', 'nothing', ''),
+           (
+               ('address', 'address', 'QtQml:QQmlEngine'),
+               ('address', 'chars', ''),
+           )),
       ),
   }
 
@@ -126,18 +131,20 @@ class QQmlExtensionInterface(QQmlTypesExtensionInterface):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QQmlExtensionInterface::QQmlExtensionInterface()': the class is
-    abstract, so C++ cannot make one, and the Cute++ class does not fill in
-    every function it leaves open.
+    Notes what was given, for Qt's
+    'QQmlExtensionInterface::QQmlExtensionInterface()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qqmlextensioninterface.html#QQmlExtensionInterface
     """
-    raise NotImplementedError(
-        "'QQmlExtensionInterface.__init__' has no cute function yet. Qt's "
-        "'QQmlExtensionInterface::QQmlExtensionInterface()': the class is "
-        "abstract, so C++ cannot make one, and the Cute++ class does not "
-        "fill in every function it leaves open.")
+    #  QQmlExtensionInterface::QQmlExtensionInterface()
+    self._noteCreation(QQmlExtensionInterface, lambda: Rituals.callFrom(
+        'QtQml', 'ritual_ZN22QQmlExtensionInterfaceC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -175,6 +182,14 @@ class QQmlExtensionInterface(QQmlTypesExtensionInterface):
     Qt's own words:
     https://doc.qt.io/qt-6/qqmlextensioninterface.html#initializeEngine
 
+    In Qt it is an abstract method: a class built on QQmlExtensionInterface
+    writes it, and Qt calls what it wrote, in the shape of this function. It
+    is no worktoy '@abstract': 'QQmlExtensionPlugin', built on
+    QQmlExtensionInterface, writes it anew taking other signatures, or none,
+    which that would leave abstract. So a class of a program leaving it
+    unwritten is made, and its C++ object answers Qt with what the type of
+    the answer is made of from nothing.
+
     Parameters
     ----------
 
@@ -184,9 +199,22 @@ class QQmlExtensionInterface(QQmlTypesExtensionInterface):
 
     uri : Optional[str]
       Passed on as the bytes of the text. None is passed on as no text.
+
+    Raises
+    ------
+
+    NotImplementedError
+      Called on an object of a class of a program built on
+      QQmlExtensionInterface, as 'super().initializeEngine(engine, uri)': Qt
+      has no 'initializeEngine' of its own to run.
     """
     #  void QQmlExtensionInterface::initializeEngine(QQmlEngine *engine,
     #      const char *uri)
+    if self.uglySide.isOurs():
+      infoSpec = """Qt's QQmlExtensionInterface has no 'initializeEngine'
+      of its own: it is an abstract method, which '%s' writes itself."""
+      info = infoSpec % type(self).__name__
+      raise NotImplementedError(' '.join(info.split()))
     self._callAs(
         'QQmlExtensionInterface',
         'ritual_ZN22QQmlExtensionInterface16initializeEngineEP10QQmlEngineP'

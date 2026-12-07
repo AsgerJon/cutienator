@@ -17,6 +17,7 @@
     "ritual_get_11QQmlJSUtils13ResolvedAlias4kind": ["int", "address"],
     "ritual_set_11QQmlJSUtils13ResolvedAlias4kind": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QQmlJSUtils_ResolvedAlias": ["address"]
   }
 }

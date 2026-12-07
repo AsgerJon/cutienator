@@ -1733,3 +1733,21 @@ void ritual_set_16QMenuSloppyState10m_sub_menu(
 
 #endif  // QT_CONFIG(menu)
 #endif  // QT_CONFIG(menu)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(menu)
+#if QT_CONFIG(menu)
+
+//  the QMetaType of QMenuSloppyState, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QMenuSloppyState() {
+  return new QMetaType(QMetaType::fromType<QMenuSloppyState>());
+}
+
+#endif  // QT_CONFIG(menu)
+#endif  // QT_CONFIG(menu)

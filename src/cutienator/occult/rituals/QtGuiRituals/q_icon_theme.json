@@ -21,6 +21,7 @@
     "ritual_get_10QIconTheme9m_parents": ["address", "address"],
     "ritual_set_10QIconTheme9m_parents": ["nothing", "address", "address"],
     "ritual_get_10QIconTheme7m_valid": ["bool", "address"],
-    "ritual_set_10QIconTheme7m_valid": ["nothing", "address", "bool"]
+    "ritual_set_10QIconTheme7m_valid": ["nothing", "address", "bool"],
+    "ritual_meta_type_QIconTheme": ["address"]
   }
 }

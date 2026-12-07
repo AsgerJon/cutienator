@@ -16,6 +16,7 @@
     ],
     "ritual_own_ZN6QQmlJS3AST16ClassDeclaration7accept0EPNS0_11BaseVisitorE": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlJS_AST_ClassDeclaration": ["address"]
   }
 }

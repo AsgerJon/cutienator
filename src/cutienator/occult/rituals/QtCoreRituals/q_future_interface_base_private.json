@@ -129,6 +129,7 @@
     ],
     "ritual_ZN27QFutureInterfaceBasePrivate10cancelImplEN20QFutureInterfaceBase10CancelModeE6QFlagsINS_12CancelOptionEE": [
       "nothing", "address", "int", "int"
-    ]
+    ],
+    "ritual_meta_type_QFutureInterfaceBasePrivate": ["address"]
   }
 }

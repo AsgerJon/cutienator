@@ -88,6 +88,7 @@
     ],
     "ritual_drop_QTlsPrivate_X509Certificate__QMultiMap_QSsl_AlternativeNameEntryType_QString": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QTlsPrivate_X509Certificate": ["address"]
   }
 }

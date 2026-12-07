@@ -6,6 +6,7 @@
   ],
   "sigils": {
     "ritual_ZN15SymbolsResolver13SymbolsMarkerC1Ev": ["address"],
-    "ritual_ZN15SymbolsResolver13SymbolsMarkerD1Ev": ["nothing", "address"]
+    "ritual_ZN15SymbolsResolver13SymbolsMarkerD1Ev": ["nothing", "address"],
+    "ritual_meta_type_SymbolsResolver_SymbolsMarker": ["address"]
   }
 }

@@ -35,6 +35,9 @@
     "ritual_list_at_QQuickGraphsSurface__ChangeRow": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QQuickGraphsSurface__ChangeRow": ["nothing", "address"]
+    "ritual_list_drop_QQuickGraphsSurface__ChangeRow": ["nothing", "address"],
+    "ritual_meta_type_QQuickGraphsSurface_ChangeRow": ["address"],
+    "ritual_list_meta_type_QQuickGraphsSurface__ChangeRow": ["address"],
+    "ritual_list_meta_sequence_QQuickGraphsSurface__ChangeRow": ["address"]
   }
 }

@@ -15,6 +15,7 @@
     ],
     "ritual_set_3QV44Heap23ForInIteratorObjectData8iterator": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_Heap_ForInIteratorObjectData": ["address"]
   }
 }

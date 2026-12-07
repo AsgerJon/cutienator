@@ -20,6 +20,9 @@
     ],
     "ritual_set_9Qt3DInput5Input26PhysicalDeviceProxyManager16m_pendingProxies": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_Qt3DInput_Input_PhysicalDeviceProxyManager": [
+      "address"
     ]
   }
 }

@@ -46,3 +46,22 @@ QOpenGLContextVersionFunctionHelper *ritual_ZN35QOpenGLContextVersionFunctionHel
 
 #endif  // !defined(QT_NO_OPENGL)
 #endif  // QT_CONFIG(opengl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(opengl)
+#if !defined(QT_NO_OPENGL)
+
+//  the QMetaType of QOpenGLContextVersionFunctionHelper, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QOpenGLContextVersionFunctionHelper() {
+  return new QMetaType(QMetaType::fromType<QOpenGLContextVersionFunctionHelper>());
+}
+
+#endif  // !defined(QT_NO_OPENGL)
+#endif  // QT_CONFIG(opengl)

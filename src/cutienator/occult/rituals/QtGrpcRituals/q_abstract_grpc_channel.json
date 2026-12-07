@@ -56,6 +56,7 @@
     ],
     "ritual_cute_grpc_channel_bidi_stream": [
       "nothing", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QAbstractGrpcChannel": ["address"]
   }
 }

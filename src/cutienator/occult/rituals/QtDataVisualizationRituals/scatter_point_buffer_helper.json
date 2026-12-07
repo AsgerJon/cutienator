@@ -45,6 +45,7 @@
     "ritual_get_24ScatterPointBufferHelper8m_scaleY": ["float", "address"],
     "ritual_set_24ScatterPointBufferHelper8m_scaleY": [
       "nothing", "address", "float"
-    ]
+    ],
+    "ritual_meta_type_ScatterPointBufferHelper": ["address"]
   }
 }

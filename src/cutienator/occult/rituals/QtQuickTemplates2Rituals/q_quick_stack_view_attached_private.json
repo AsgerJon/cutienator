@@ -35,6 +35,7 @@
     "ritual_ZN30QQuickStackViewAttachedPrivateC1Ev": ["address"],
     "ritual_own_ZN30QQuickStackViewAttachedPrivate17itemParentChangedEP10QQuickItemS1_": [
       "nothing", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickStackViewAttachedPrivate": ["address"]
   }
 }

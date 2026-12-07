@@ -9,6 +9,7 @@
     "ritual_ZN17QQuickStackLayout9SizeHints4prefEv": ["address", "address"],
     "ritual_ZN17QQuickStackLayout9SizeHints3maxEv": ["address", "address"],
     "ritual_ZN17QQuickStackLayout9SizeHintsC1Ev": ["address"],
-    "ritual_ZN17QQuickStackLayout9SizeHintsD1Ev": ["nothing", "address"]
+    "ritual_ZN17QQuickStackLayout9SizeHintsD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QQuickStackLayout_SizeHints": ["address"]
   }
 }

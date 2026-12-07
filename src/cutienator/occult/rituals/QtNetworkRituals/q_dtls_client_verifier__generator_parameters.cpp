@@ -82,3 +82,22 @@ void ritual_set_19QDtlsClientVerifier19GeneratorParameters6secret(
 
 #endif  // QT_CONFIG(dtls)
 #endif  // QT_CONFIG(dtls) && QT_CONFIG(ssl)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(dtls) && QT_CONFIG(ssl)
+#if QT_CONFIG(dtls)
+
+//  the QMetaType of QDtlsClientVerifier::GeneratorParameters, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QDtlsClientVerifier_GeneratorParameters() {
+  return new QMetaType(QMetaType::fromType<QDtlsClientVerifier::GeneratorParameters>());
+}
+
+#endif  // QT_CONFIG(dtls)
+#endif  // QT_CONFIG(dtls) && QT_CONFIG(ssl)

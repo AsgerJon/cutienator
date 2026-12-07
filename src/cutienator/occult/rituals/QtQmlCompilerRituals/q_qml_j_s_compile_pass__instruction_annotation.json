@@ -47,6 +47,7 @@
     ],
     "ritual_set_17QQmlJSCompilePass21InstructionAnnotation12isShadowable": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QQmlJSCompilePass_InstructionAnnotation": ["address"]
   }
 }

@@ -96,6 +96,9 @@ class Layout(QObject):
   - Qt tells when it has removed the C++ qdesigner_internal::Layout. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
+  - Qt's qdesigner_internal::Layout has static functions beside functions of
+    the object at 'createLayout'. Through an object, as in C++, a call only a
+    static function takes is handed to it, through the class.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -264,6 +267,53 @@ class Layout(QObject):
     )
     from ..QtWidgets import QLayout
     return QLayout._cuteAt(address)
+
+  @overload(
+      QList[QWidget], QWidget, QDesignerFormWindowInterface, QWidget,
+      qdesigner_internal.LayoutInfo.Type,
+  )
+  @overload(
+      QList[QWidget], QWidget, QDesignerFormWindowInterface, NoneType,
+      qdesigner_internal.LayoutInfo.Type,
+  )
+  @overload(
+      QList[QWidget], QWidget, NoneType, QWidget,
+      qdesigner_internal.LayoutInfo.Type,
+  )
+  @overload(
+      QList[QWidget], QWidget, NoneType, NoneType,
+      qdesigner_internal.LayoutInfo.Type,
+  )
+  @overload(
+      QList[QWidget], NoneType, QDesignerFormWindowInterface, QWidget,
+      qdesigner_internal.LayoutInfo.Type,
+  )
+  @overload(
+      QList[QWidget], NoneType, QDesignerFormWindowInterface, NoneType,
+      qdesigner_internal.LayoutInfo.Type,
+  )
+  @overload(
+      QList[QWidget], NoneType, NoneType, QWidget,
+      qdesigner_internal.LayoutInfo.Type,
+  )
+  @overload(
+      QList[QWidget], NoneType, NoneType, NoneType,
+      qdesigner_internal.LayoutInfo.Type,
+  )
+  def createLayout(
+      self,
+      *args: object,
+      **kwargs: object,
+  ) -> Optional[Layout]:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'qdesigner_internal.Layout.createLayout(...)', which calls Qt's 'static
+    Layout *qdesigner_internal::Layout::createLayout(const QWidgetList
+    &widgets, QWidget *parentWidget, QDesignerFormWindowInterface *fw,
+    QWidget *layoutBase, LayoutInfo::Type layoutType)'.
+    """
+    return qdesigner_internal.Layout.createLayout(*args, **kwargs)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

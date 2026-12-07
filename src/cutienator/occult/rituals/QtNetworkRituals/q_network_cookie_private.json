@@ -46,6 +46,7 @@
     ],
     "ritual_ZN21QNetworkCookiePrivate24parseSetCookieHeaderLineE14QByteArrayView": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QNetworkCookiePrivate": ["address"]
   }
 }

@@ -51,10 +51,11 @@ typedef void * (*Cuteqdesigner_internal_QSimpleResourceCall33)(const void *, int
 typedef const QList<DomProperty *> * (*Cuteqdesigner_internal_QSimpleResourceCall34)(const void *, QObject *, int *);
 typedef bool (*Cuteqdesigner_internal_QSimpleResourceCall35)(const void *, QObject *, const QString *, int *);
 typedef void * (*Cuteqdesigner_internal_QSimpleResourceCall36)(const void *, QObject *, const QString *, const QVariant *, int *);
+typedef void (*Cuteqdesigner_internal_QSimpleResourceCall37)(const void *, DomLayout *, QObject *, int *, int *, int *);
 class Cuteqdesigner_internal_QSimpleResource : public qdesigner_internal::QSimpleResource {
 public:
   using qdesigner_internal::QSimpleResource::QSimpleResource;
-  void *taken[37] = {};
+  void *taken[38] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN20QAbstractFormBuilder4loadEP9QIODeviceP7QWidget")) {
@@ -203,6 +204,10 @@ public:
     }
     if (!std::strcmp(key, "_ZN20QAbstractFormBuilder14createPropertyEP7QObjectRK7QStringRK8QVariant")) {
       taken[36] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder10layoutInfoEP9DomLayoutP7QObjectPiS4_")) {
+      taken[37] = call;
       return true;
     }
     return false;
@@ -686,6 +691,22 @@ public:
     }
     return QAbstractFormBuilder::createProperty(object, propertyName, value);
   }
+
+  //  void QAbstractFormBuilder::layoutInfo(DomLayout *layout, QObject
+  //      *parent, int *margin, int *spacing)
+  void layoutInfo(
+      DomLayout *layout,
+      QObject *parent,
+      int *margin,
+      int *spacing) override {
+    if (taken[37]) {
+      int cuteHandled = 0;
+      Cuteqdesigner_internal_QSimpleResourceCall37 cuteCall = reinterpret_cast<Cuteqdesigner_internal_QSimpleResourceCall37>(taken[37]);
+      cuteCall(this, layout, parent, margin, spacing, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QAbstractFormBuilder::layoutInfo(layout, parent, margin, spacing);
+  }
 };
 
 //  qdesigner_internal::QSimpleResource::QSimpleResource(QDesignerFormEditorI
@@ -873,4 +894,17 @@ void ritual_set_18qdesigner_internal15QSimpleResource6m_core(
     qdesigner_internal::QSimpleResource *self,
     QDesignerFormEditorInterface *value) {
   self->m_core = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of qdesigner_internal::QSimpleResource, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_qdesigner_internal_QSimpleResource() {
+  return new QMetaType(QMetaType::fromType<qdesigner_internal::QSimpleResource>());
 }

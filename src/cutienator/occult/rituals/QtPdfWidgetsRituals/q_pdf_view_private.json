@@ -122,6 +122,7 @@
     "ritual_get_15QPdfViewPrivate13m_searchModel": ["address", "address"],
     "ritual_set_15QPdfViewPrivate13m_searchModel": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QPdfViewPrivate": ["address"]
   }
 }

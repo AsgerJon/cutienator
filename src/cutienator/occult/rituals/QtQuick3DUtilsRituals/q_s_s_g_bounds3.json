@@ -68,6 +68,7 @@
     "ritual_get_11QSSGBounds37minimum": ["address", "address"],
     "ritual_set_11QSSGBounds37minimum": ["nothing", "address", "address"],
     "ritual_get_11QSSGBounds37maximum": ["address", "address"],
-    "ritual_set_11QSSGBounds37maximum": ["nothing", "address", "address"]
+    "ritual_set_11QSSGBounds37maximum": ["nothing", "address", "address"],
+    "ritual_meta_type_QSSGBounds3": ["address"]
   }
 }

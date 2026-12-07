@@ -9,6 +9,7 @@
       "address", "address"
     ],
     "ritual_get_11TriggerList4next": ["address", "address"],
-    "ritual_set_11TriggerList4next": ["nothing", "address", "address"]
+    "ritual_set_11TriggerList4next": ["nothing", "address", "address"],
+    "ritual_meta_type_TriggerList": ["address"]
   }
 }

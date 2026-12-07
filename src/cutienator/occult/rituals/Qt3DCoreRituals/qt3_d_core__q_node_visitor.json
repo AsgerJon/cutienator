@@ -25,6 +25,7 @@
     "ritual_get_8Qt3DCore12QNodeVisitor6m_path": ["address", "address"],
     "ritual_set_8Qt3DCore12QNodeVisitor6m_path": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DCore_QNodeVisitor": ["address"]
   }
 }

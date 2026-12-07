@@ -17,7 +17,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional, Tuple
+  from typing import Optional, Tuple
 
   from ..QtCore import QByteArray
   from . import QOpenGLContext, QPlatformSurface, QSurfaceFormat
@@ -46,8 +46,8 @@ class QPlatformOpenGLContext(CuteMixin, metaclass=MetaCute):
   Python can call so far, 15 names in all: 'd_func', 'initialize', 'format',
   'swapBuffers', 'defaultFramebufferObject', 'makeCurrent', 'doneCurrent',
   'beginFrame', 'endFrame', 'isSharing', 'isValid', 'getProcAddress',
-  'context', 'parseOpenGLVersion', 'setContext'. None can be made from
-  Python: one comes out of a function of another class that gives one back.
+  'context', 'parseOpenGLVersion', 'setContext'. It can be made from Python,
+  in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,9 +61,7 @@ class QPlatformOpenGLContext(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 20 functions Qt declares: 2 forbidden; 1 the class is abstract, so
-  C++ cannot make one, and the Cute++ class does not fill in every function
-  it leaves open.
+  2 of the 20 functions Qt declares: 2 forbidden.
 
   What to expect
   --------------
@@ -76,9 +74,12 @@ class QPlatformOpenGLContext(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QPlatformOpenGLContext.
-  - Each name of Qt's QPlatformOpenGLContext that has no cute function yet,
-    '__init__', holds a function that raises 'NotImplementedError', and its
-    docstring says why.
+  - A class of a program built on QPlatformOpenGLContext writes a function of
+    '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -147,17 +148,6 @@ class QPlatformOpenGLContext(CuteMixin, metaclass=MetaCute):
   __take_ritual__ = 'ritual_take_QPlatformOpenGLContext'
 
   #  The functions Qt calls itself that QPlatformOpenGLContext is the first
-  #  to declare and that cannot be handed to Python yet, each as Qt declares
-  #  it. A class of a program that writes one of them anew is refused, since
-  #  Qt would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'getProcAddress': (
-          'QFunctionPointer QPlatformOpenGLContext::getProcAddress(const '
-          'char *)',
-      ),
-  }
-
-  #  The functions Qt calls itself that QPlatformOpenGLContext is the first
   #  to declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
@@ -218,6 +208,13 @@ class QPlatformOpenGLContext(CuteMixin, metaclass=MetaCute):
           ('_ZNK22QPlatformOpenGLContext7isValidEv',
            ('bool', 'number', ''),
            ()),
+      ),
+      'getProcAddress': (
+          ('_ZN22QPlatformOpenGLContext14getProcAddressEPKc',
+           ('address', 'memory', ''),
+           (
+               ('address', 'chars', ''),
+           )),
       ),
   }
 
@@ -369,18 +366,20 @@ class QPlatformOpenGLContext(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @staticmethod
-  def __init__(*__, **_) -> Never:
+  @overload()
+  def __init__(self) -> None:
     """
-    Qt's 'QPlatformOpenGLContext::QPlatformOpenGLContext()': the class is
-    abstract, so C++ cannot make one, and the Cute++ class does not fill in
-    every function it leaves open.
+    Notes what was given, for Qt's
+    'QPlatformOpenGLContext::QPlatformOpenGLContext()', which is called at
+    the first use.
+
+    Qt's own words:
+    https://doc.qt.io/qt-6/qplatformopenglcontext.html#QPlatformOpenGLContext
     """
-    raise NotImplementedError(
-        "'QPlatformOpenGLContext.__init__' has no cute function yet. Qt's "
-        "'QPlatformOpenGLContext::QPlatformOpenGLContext()': the class is "
-        "abstract, so C++ cannot make one, and the Cute++ class does not "
-        "fill in every function it leaves open.")
+    #  QPlatformOpenGLContext::QPlatformOpenGLContext()
+    self._noteCreation(QPlatformOpenGLContext, lambda: Rituals.callFrom(
+        'QtGui', 'ritual_ZN22QPlatformOpenGLContextC1Ev',
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -514,10 +513,13 @@ class QPlatformOpenGLContext(CuteMixin, metaclass=MetaCute):
 
   @overload(str)
   @overload(NoneType)
+  @abstract
   def getProcAddress(self, procName: Optional[str]) -> Optional[int]:
     """
-    Calls Qt's 'QFunctionPointer QPlatformOpenGLContext::getProcAddress(const
-    char *procName)'.
+    Qt's 'QFunctionPointer QPlatformOpenGLContext::getProcAddress(const char
+    *procName)', an abstract method: a class built on QPlatformOpenGLContext
+    writes it, and Qt calls what it wrote. worktoy's '@abstract' makes no
+    object of a class that leaves it unwritten.
 
     Qt's own words:
     https://doc.qt.io/qt-6/qplatformopenglcontext.html#getProcAddress
@@ -526,18 +528,12 @@ class QPlatformOpenGLContext(CuteMixin, metaclass=MetaCute):
     ----------
 
     procName : Optional[str]
-      Passed on as the bytes of the text. None is passed on as no text.
+      The text Qt hands as C has it, up to its zero byte, read as UTF-8. None
+      where Qt hands no text.
 
     Returns
     -------
 
     Optional[int]
-      The address Qt gave back, a 'void (*)()', as a number; None when Qt
-      gave back no address.
+      The address to give Qt, a whole number, or None for no address.
     """
-    #  QFunctionPointer QPlatformOpenGLContext::getProcAddress(const char
-    #      *procName)
-    return self.uglySide.call(
-        'ritual_ZN22QPlatformOpenGLContext14getProcAddressEPKc',
-        self._bytesOf(procName),
-    )

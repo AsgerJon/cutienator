@@ -42,6 +42,7 @@
     "ritual_get_10QDropEvent15m_defaultAction": ["int", "address"],
     "ritual_set_10QDropEvent15m_defaultAction": ["nothing", "address", "int"],
     "ritual_get_10QDropEvent6m_data": ["address", "address"],
-    "ritual_set_10QDropEvent6m_data": ["nothing", "address", "address"]
+    "ritual_set_10QDropEvent6m_data": ["nothing", "address", "address"],
+    "ritual_meta_type_QDropEvent": ["address"]
   }
 }

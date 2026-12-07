@@ -25,6 +25,9 @@
     ],
     "ritual_set_21QSSGRhiShaderPipeline20CommonUniformIndices12ImageIndices24imageOffsetsUniformIndex": [
       "nothing", "address", "int"
+    ],
+    "ritual_meta_type_QSSGRhiShaderPipeline_CommonUniformIndices_ImageIndices": [
+      "address"
     ]
   }
 }

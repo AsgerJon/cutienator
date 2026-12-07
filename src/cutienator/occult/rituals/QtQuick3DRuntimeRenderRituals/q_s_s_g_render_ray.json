@@ -51,6 +51,7 @@
     "ritual_get_13QSSGRenderRay6origin": ["address", "address"],
     "ritual_set_13QSSGRenderRay6origin": ["nothing", "address", "address"],
     "ritual_get_13QSSGRenderRay9direction": ["address", "address"],
-    "ritual_set_13QSSGRenderRay9direction": ["nothing", "address", "address"]
+    "ritual_set_13QSSGRenderRay9direction": ["nothing", "address", "address"],
+    "ritual_meta_type_QSSGRenderRay": ["address"]
   }
 }

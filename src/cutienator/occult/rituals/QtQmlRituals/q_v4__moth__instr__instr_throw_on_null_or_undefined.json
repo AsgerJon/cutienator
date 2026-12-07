@@ -11,6 +11,9 @@
     "ritual_ZN3QV44Moth5Instr28instr_ThrowOnNullOrUndefinedC1Ev": ["address"],
     "ritual_ZN3QV44Moth5Instr28instr_ThrowOnNullOrUndefinedC1ERKS2_": [
       "address", "address"
+    ],
+    "ritual_meta_type_QV4_Moth_Instr_instr_ThrowOnNullOrUndefined": [
+      "address"
     ]
   }
 }

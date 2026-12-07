@@ -78,6 +78,9 @@
     ],
     "ritual_own_ZN12QQnxNativeIo8readDataEPcx": [
       "long long", "address", "address", "long long"
+    ],
+    "ritual_own_ZN12QQnxNativeIo9writeDataEPKcx": [
+      "long long", "address", "chars", "long long"
     ]
   }
 }

@@ -30,6 +30,9 @@
     "ritual_list_at_QCss__AttributeSelector": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QCss__AttributeSelector": ["nothing", "address"]
+    "ritual_list_drop_QCss__AttributeSelector": ["nothing", "address"],
+    "ritual_meta_type_QCss_AttributeSelector": ["address"],
+    "ritual_list_meta_type_QCss__AttributeSelector": ["address"],
+    "ritual_list_meta_sequence_QCss__AttributeSelector": ["address"]
   }
 }

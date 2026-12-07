@@ -19,6 +19,7 @@
       "nothing", "address", "address", "address"
     ],
     "ritual_ZN26QSSGShaderKeySpecularModelD1Ev": ["nothing", "address"],
-    "ritual_ZN26QSSGShaderKeySpecularModelC1ERKS_": ["address", "address"]
+    "ritual_ZN26QSSGShaderKeySpecularModelC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QSSGShaderKeySpecularModel": ["address"]
   }
 }

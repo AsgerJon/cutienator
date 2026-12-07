@@ -17,6 +17,9 @@
     "ritual_get_12qoutputrange7maximum": ["double", "address"],
     "ritual_set_12qoutputrange7maximum": ["nothing", "address", "double"],
     "ritual_get_12qoutputrange8accuracy": ["double", "address"],
-    "ritual_set_12qoutputrange8accuracy": ["nothing", "address", "double"]
+    "ritual_set_12qoutputrange8accuracy": ["nothing", "address", "double"],
+    "ritual_meta_type_qoutputrange": ["address"],
+    "ritual_list_meta_type_qoutputrange": ["address"],
+    "ritual_list_meta_sequence_qoutputrange": ["address"]
   }
 }

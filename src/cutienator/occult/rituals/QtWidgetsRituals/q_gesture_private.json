@@ -29,6 +29,8 @@
     ],
     "ritual_set_15QGesturePrivate19gestureCancelPolicy": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_take_QGesturePrivate": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QGesturePrivate": ["address"]
   }
 }

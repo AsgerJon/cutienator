@@ -35,6 +35,8 @@
     ],
     "ritual_own_ZNK14QHijriCalendar15localeMonthDataEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_ZN14QHijriCalendarC1Ev": ["address"],
+    "ritual_meta_type_QHijriCalendar": ["address"]
   }
 }

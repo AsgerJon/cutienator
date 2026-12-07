@@ -3296,3 +3296,22 @@ void ritual_ZN25QWidgetTextControlPrivate21mouseDoubleClickEventEP6QEventN2Qt11M
 
 #endif  // QT_CONFIG(widgettextcontrol)
 #endif  // QT_CONFIG(widgettextcontrol)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(widgettextcontrol)
+#if QT_CONFIG(widgettextcontrol)
+
+//  the QMetaType of QWidgetTextControlPrivate, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QWidgetTextControlPrivate() {
+  return new QMetaType(QMetaType::fromType<QWidgetTextControlPrivate>());
+}
+
+#endif  // QT_CONFIG(widgettextcontrol)
+#endif  // QT_CONFIG(widgettextcontrol)

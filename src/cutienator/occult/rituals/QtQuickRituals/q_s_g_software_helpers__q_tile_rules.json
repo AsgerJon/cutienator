@@ -26,6 +26,7 @@
     ],
     "ritual_set_18QSGSoftwareHelpers10QTileRules8vertical": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QSGSoftwareHelpers_QTileRules": ["address"]
   }
 }

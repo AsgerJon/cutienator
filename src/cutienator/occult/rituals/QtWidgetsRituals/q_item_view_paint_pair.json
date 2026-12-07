@@ -18,6 +18,9 @@
     "ritual_get_18QItemViewPaintPair5index": ["address", "address"],
     "ritual_set_18QItemViewPaintPair5index": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QItemViewPaintPair": ["address"],
+    "ritual_list_meta_type_QItemViewPaintPair": ["address"],
+    "ritual_list_meta_sequence_QItemViewPaintPair": ["address"]
   }
 }

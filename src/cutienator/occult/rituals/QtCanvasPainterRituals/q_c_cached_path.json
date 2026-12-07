@@ -33,6 +33,9 @@
     "ritual_map_get_QHash_quint32_QCCachedPath": [
       "address", "address", "unsigned int"
     ],
-    "ritual_map_drop_QHash_quint32_QCCachedPath": ["nothing", "address"]
+    "ritual_map_drop_QHash_quint32_QCCachedPath": ["nothing", "address"],
+    "ritual_meta_type_QCCachedPath": ["address"],
+    "ritual_map_meta_type_QHash_quint32_QCCachedPath": ["address"],
+    "ritual_map_meta_association_QHash_quint32_QCCachedPath": ["address"]
   }
 }

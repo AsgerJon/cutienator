@@ -352,3 +352,28 @@ void ritual_own_ZN9QSvgTspan11drawCommandEP8QPainterR15QSvgExtraStates(
     QSvgExtraStates *a1) {
   self->QSvgTspan::drawCommand(a0, *a1);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QSvgTspan, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSvgTspan() {
+  return new QMetaType(QMetaType::fromType<QSvgTspan>());
+}
+
+//  the QMetaType of QList<QSvgTspan *>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QSvgTspan_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QSvgTspan *>>());
+}
+
+//  the QMetaSequence of QList<QSvgTspan *>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QSvgTspan_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QSvgTspan *>>());
+}

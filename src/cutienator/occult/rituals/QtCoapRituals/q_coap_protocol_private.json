@@ -117,6 +117,10 @@
     ],
     "ritual_drop_QCoapProtocolPrivate__qsp_QCoapInternalReply": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_take_QCoapProtocolPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QCoapProtocolPrivate": ["address"]
   }
 }

@@ -47,6 +47,7 @@
     ],
     "ritual_set_4QCss11Declaration15DeclarationData11inheritable": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QCss_Declaration_DeclarationData": ["address"]
   }
 }

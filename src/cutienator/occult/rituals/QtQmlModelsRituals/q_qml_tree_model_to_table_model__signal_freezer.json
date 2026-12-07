@@ -16,6 +16,7 @@
     ],
     "ritual_set_25QQmlTreeModelToTableModel13SignalFreezer8m_parent": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlTreeModelToTableModel_SignalFreezer": ["address"]
   }
 }

@@ -23,6 +23,7 @@
     ],
     "ritual_ZN19QQuickGraphsScatter12SplineVertexD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickGraphsScatter_SplineVertex": ["address"]
   }
 }

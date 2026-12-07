@@ -128,6 +128,11 @@
     ],
     "ritual_list_drop_QQuickTextNodeEngine__BinaryTreeNode": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QQuickTextNodeEngine_BinaryTreeNode": ["address"],
+    "ritual_list_meta_type_QQuickTextNodeEngine__BinaryTreeNode": ["address"],
+    "ritual_list_meta_sequence_QQuickTextNodeEngine__BinaryTreeNode": [
+      "address"
     ]
   }
 }

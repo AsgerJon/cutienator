@@ -65,3 +65,15 @@ void ritual_set_3QV44Moth9StackSlot5index(
     int value) {
   self->index = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QV4::Moth::StackSlot, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QV4_Moth_StackSlot() {
+  return new QMetaType(QMetaType::fromType<QV4::Moth::StackSlot>());
+}

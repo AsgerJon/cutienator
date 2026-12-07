@@ -99,3 +99,29 @@ void ritual_list_drop_QPlatformScreen__Mode(
     QList<QPlatformScreen::Mode> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QPlatformScreen::Mode, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QPlatformScreen_Mode() {
+  return new QMetaType(QMetaType::fromType<QPlatformScreen::Mode>());
+}
+
+//  the QMetaType of QList<QPlatformScreen::Mode>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QPlatformScreen__Mode() {
+  return new QMetaType(QMetaType::fromType<QList<QPlatformScreen::Mode>>());
+}
+
+//  the QMetaSequence of QList<QPlatformScreen::Mode>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QPlatformScreen__Mode() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QPlatformScreen::Mode>>());
+}

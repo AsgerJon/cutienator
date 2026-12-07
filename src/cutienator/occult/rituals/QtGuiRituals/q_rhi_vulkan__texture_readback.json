@@ -47,6 +47,7 @@
     "ritual_get_10QRhiVulkan15TextureReadback6format": ["int", "address"],
     "ritual_set_10QRhiVulkan15TextureReadback6format": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QRhiVulkan_TextureReadback": ["address"]
   }
 }

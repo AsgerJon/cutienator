@@ -32,11 +32,10 @@ from ..occult import Rituals
 from ..QtCore import QObject
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
-  from ..QtCore import QDateTime, QMetaObject
+  from ..QtCore import QBindable, QDateTime, QMetaObject
   from ..QtPositioning import QGeoCoordinate, QGeoPositionInfo
-  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -197,7 +196,8 @@ class QDeclarativePosition(QObject):
     #  QString QDeclarativePosition::tr(const char *s, const char *c, int n)
     return Rituals.callFrom(
         'QtPositioningQuick', 'ritual_ZN20QDeclarativePosition2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def _qt_property_m_computedLatitudeValid_offset() -> int:
@@ -214,7 +214,8 @@ class QDeclarativePosition(QObject):
     return Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN20QDeclarativePosition43_qt_property_m_computedLatitudeVa'
-        'lid_offsetEv')
+        'lid_offsetEv',
+    )
 
   @staticmethod
   def _qt_property_m_computedLongitudeValid_offset() -> int:
@@ -230,7 +231,8 @@ class QDeclarativePosition(QObject):
     return Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN20QDeclarativePosition44_qt_property_m_computedLongitudeV'
-        'alid_offsetEv')
+        'alid_offsetEv',
+    )
 
   @staticmethod
   def _qt_property_m_computedAltitudeValid_offset() -> int:
@@ -247,7 +249,8 @@ class QDeclarativePosition(QObject):
     return Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN20QDeclarativePosition43_qt_property_m_computedAltitudeVa'
-        'lid_offsetEv')
+        'lid_offsetEv',
+    )
 
   @staticmethod
   def _qt_property_m_computedCoordinate_offset() -> int:
@@ -263,7 +266,8 @@ class QDeclarativePosition(QObject):
     return Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN20QDeclarativePosition40_qt_property_m_computedCoordinate'
-        '_offsetEv')
+        '_offsetEv',
+    )
 
   @staticmethod
   def _qt_property_m_computedTimestamp_offset() -> int:
@@ -278,7 +282,8 @@ class QDeclarativePosition(QObject):
     return Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN20QDeclarativePosition39_qt_property_m_computedTimestamp_'
-        'offsetEv')
+        'offsetEv',
+    )
 
   @staticmethod
   def _qt_property_m_computedSpeed_offset() -> int:
@@ -293,7 +298,8 @@ class QDeclarativePosition(QObject):
     return Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN20QDeclarativePosition35_qt_property_m_computedSpeed_offs'
-        'etEv')
+        'etEv',
+    )
 
   @staticmethod
   def _qt_property_m_computedSpeedValid_offset() -> int:
@@ -309,7 +315,8 @@ class QDeclarativePosition(QObject):
     return Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN20QDeclarativePosition40_qt_property_m_computedSpeedValid'
-        '_offsetEv')
+        '_offsetEv',
+    )
 
   @staticmethod
   def _qt_property_m_computedHorizontalAccuracy_offset() -> int:
@@ -326,7 +333,8 @@ class QDeclarativePosition(QObject):
     return Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN20QDeclarativePosition48_qt_property_m_computedHorizontal'
-        'Accuracy_offsetEv')
+        'Accuracy_offsetEv',
+    )
 
   @staticmethod
   def _qt_property_m_computedVerticalAccuracy_offset() -> int:
@@ -342,7 +350,8 @@ class QDeclarativePosition(QObject):
     return Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN20QDeclarativePosition46_qt_property_m_computedVerticalAc'
-        'curacy_offsetEv')
+        'curacy_offsetEv',
+    )
 
   @staticmethod
   def _qt_property_m_computedHorizontalAccuracyValid_offset() -> int:
@@ -358,7 +367,8 @@ class QDeclarativePosition(QObject):
     return Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN20QDeclarativePosition53_qt_property_m_computedHorizontal'
-        'AccuracyValid_offsetEv')
+        'AccuracyValid_offsetEv',
+    )
 
   @staticmethod
   def _qt_property_m_computedVerticalAccuracyValid_offset() -> int:
@@ -374,7 +384,8 @@ class QDeclarativePosition(QObject):
     return Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN20QDeclarativePosition51_qt_property_m_computedVerticalAc'
-        'curacyValid_offsetEv')
+        'curacyValid_offsetEv',
+    )
 
   @staticmethod
   def _qt_property_m_computedDirectionValid_offset() -> int:
@@ -390,7 +401,8 @@ class QDeclarativePosition(QObject):
     return Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN20QDeclarativePosition44_qt_property_m_computedDirectionV'
-        'alid_offsetEv')
+        'alid_offsetEv',
+    )
 
   @staticmethod
   def _qt_property_m_computedDirection_offset() -> int:
@@ -405,7 +417,8 @@ class QDeclarativePosition(QObject):
     return Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN20QDeclarativePosition39_qt_property_m_computedDirection_'
-        'offsetEv')
+        'offsetEv',
+    )
 
   @staticmethod
   def _qt_property_m_computedVerticalSpeedValid_offset() -> int:
@@ -422,7 +435,8 @@ class QDeclarativePosition(QObject):
     return Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN20QDeclarativePosition48_qt_property_m_computedVerticalSp'
-        'eedValid_offsetEv')
+        'eedValid_offsetEv',
+    )
 
   @staticmethod
   def _qt_property_m_computedVerticalSpeed_offset() -> int:
@@ -439,7 +453,8 @@ class QDeclarativePosition(QObject):
     return Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN20QDeclarativePosition43_qt_property_m_computedVerticalSp'
-        'eed_offsetEv')
+        'eed_offsetEv',
+    )
 
   @staticmethod
   def _qt_property_m_computedMagneticVariation_offset() -> int:
@@ -455,7 +470,8 @@ class QDeclarativePosition(QObject):
     return Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN20QDeclarativePosition47_qt_property_m_computedMagneticVa'
-        'riation_offsetEv')
+        'riation_offsetEv',
+    )
 
   @staticmethod
   def _qt_property_m_computedMagneticVariationValid_offset() -> int:
@@ -471,7 +487,8 @@ class QDeclarativePosition(QObject):
     return Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN20QDeclarativePosition52_qt_property_m_computedMagneticVa'
-        'riationValid_offsetEv')
+        'riationValid_offsetEv',
+    )
 
   @staticmethod
   def _qt_property_m_computedDirectionAccuracy_offset() -> int:
@@ -487,7 +504,8 @@ class QDeclarativePosition(QObject):
     return Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN20QDeclarativePosition47_qt_property_m_computedDirectionA'
-        'ccuracy_offsetEv')
+        'ccuracy_offsetEv',
+    )
 
   @staticmethod
   def _qt_property_m_computedDirectionAccuracyValid_offset() -> int:
@@ -503,7 +521,8 @@ class QDeclarativePosition(QObject):
     return Rituals.callFrom(
         'QtPositioningQuick',
         'ritual_ZN20QDeclarativePosition52_qt_property_m_computedDirectionA'
-        'ccuracyValid_offsetEv')
+        'ccuracyValid_offsetEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -1191,7 +1210,8 @@ class QDeclarativePosition(QObject):
     #  QDeclarativePosition::QDeclarativePosition(QObject *parent)
     self._noteCreation(QDeclarativePosition, lambda: Rituals.callFrom(
         'QtPositioningQuick', 'ritual_ZN20QDeclarativePositionC1EP7QObject',
-        self._addressOf(parent, 'QObject')))
+        self._addressOf(parent, 'QObject'),
+    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

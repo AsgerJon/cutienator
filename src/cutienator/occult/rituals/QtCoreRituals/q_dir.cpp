@@ -619,3 +619,15 @@ void ritual_ZN4QDir13addSearchPathINSt10filesystem7__cxx114pathELi0EEEvRK7QStrin
 }
 #endif  // !defined(QT_BOOTSTRAPPED)
 #endif  // QT_CONFIG(cxx17_filesystem)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QDir, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QDir() {
+  return new QMetaType(QMetaType::fromType<QDir>());
+}

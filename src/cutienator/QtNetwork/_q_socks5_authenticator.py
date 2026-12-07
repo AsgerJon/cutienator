@@ -74,6 +74,12 @@ class QSocks5Authenticator(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QSocks5Authenticator back gives a copy the ritual
     made for Python, in a new cute QSocks5Authenticator.
+  - A class of a program built on QSocks5Authenticator writes a function of
+    '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -94,21 +100,6 @@ class QSocks5Authenticator(CuteMixin, metaclass=MetaCute):
   __take_ritual__ = 'ritual_take_QSocks5Authenticator'
 
   #  The functions Qt calls itself that QSocks5Authenticator is the first to
-  #  declare and that cannot be handed to Python yet, each as Qt declares it.
-  #  A class of a program that writes one of them anew is refused, since Qt
-  #  would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
-      'beginAuthenticate': (
-          'bool QSocks5Authenticator::beginAuthenticate(QTcpSocket *, bool '
-          '*)',
-      ),
-      'continueAuthenticate': (
-          'bool QSocks5Authenticator::continueAuthenticate(QTcpSocket *, '
-          'bool *)',
-      ),
-  }
-
-  #  The functions Qt calls itself that QSocks5Authenticator is the first to
   #  declare. A class of a program built on it can write one anew, and Qt
   #  then calls that. For each name: the key C++ knows the function by, what
   #  it gives, and what it takes.
@@ -117,6 +108,22 @@ class QSocks5Authenticator(CuteMixin, metaclass=MetaCute):
           ('_ZN20QSocks5Authenticator8methodIdEv',
            ('char', 'number', ''),
            ()),
+      ),
+      'beginAuthenticate': (
+          ('_ZN20QSocks5Authenticator17beginAuthenticateEP10QTcpSocketPb',
+           ('bool', 'number', ''),
+           (
+               ('address', 'address', 'QtNetwork:QTcpSocket'),
+               ('address', 'number given back', 'bool'),
+           )),
+      ),
+      'continueAuthenticate': (
+          ('_ZN20QSocks5Authenticator20continueAuthenticateEP10QTcpSocketPb',
+           ('bool', 'number', ''),
+           (
+               ('address', 'address', 'QtNetwork:QTcpSocket'),
+               ('address', 'number given back', 'bool'),
+           )),
       ),
       'errorString': (
           ('_ZN20QSocks5Authenticator11errorStringEv',
@@ -277,9 +284,14 @@ class QSocks5Authenticator(CuteMixin, metaclass=MetaCute):
     #  bool QSocks5Authenticator::beginAuthenticate(QTcpSocket *socket, bool
     #      *completed)
     completed = ctypes.c_bool()
+    ritual = (
+        'ritual_ZN20QSocks5Authenticator17beginAuthenticateEP10QTcpSocketPb')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN20QSocks5Authenticator17beginAuthenticateEP10QTcpSo'
+          'cketPb')
     given = self.uglySide.call(
-        'ritual_ZN20QSocks5Authenticator17beginAuthenticateEP10QTcpSocketPb',
-        self._addressOf(socket), ctypes.addressof(completed),
+        ritual, self._addressOf(socket), ctypes.addressof(completed),
     )
     return given, completed.value
 
@@ -312,10 +324,15 @@ class QSocks5Authenticator(CuteMixin, metaclass=MetaCute):
     #  bool QSocks5Authenticator::continueAuthenticate(QTcpSocket *socket,
     #      bool *completed)
     completed = ctypes.c_bool()
-    given = self.uglySide.call(
+    ritual = (
         'ritual_ZN20QSocks5Authenticator20continueAuthenticateEP10QTcpSocke'
-        'tPb',
-        self._addressOf(socket), ctypes.addressof(completed),
+        'tPb')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN20QSocks5Authenticator20continueAuthenticateEP10QTc'
+          'pSocketPb')
+    given = self.uglySide.call(
+        ritual, self._addressOf(socket), ctypes.addressof(completed),
     )
     return given, completed.value
 

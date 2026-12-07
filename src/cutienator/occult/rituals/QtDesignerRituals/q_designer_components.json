@@ -16,6 +16,7 @@
     ],
     "ritual_cute_components_create_resource_editor": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QDesignerComponents": ["address"]
   }
 }

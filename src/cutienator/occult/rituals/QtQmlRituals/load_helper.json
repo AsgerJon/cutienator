@@ -36,6 +36,7 @@
     ],
     "ritual_ZN10LoadHelper12dataReceivedERKN12QQmlDataBlob14SourceCodeDataE": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_LoadHelper": ["address"]
   }
 }

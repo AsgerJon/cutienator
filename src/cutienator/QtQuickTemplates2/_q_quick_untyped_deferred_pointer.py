@@ -22,7 +22,7 @@ from ..cute import CuteMixin, MetaCute
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
 
 class QQuickUntypedDeferredPointer(CuteMixin, metaclass=MetaCute):
@@ -83,9 +83,10 @@ class QQuickUntypedDeferredPointer(CuteMixin, metaclass=MetaCute):
     What exists
     -----------
 
-    No function of Qt's QQuickUntypedDeferredPointer::DeferredState yet. It
-    can be made from Python, in 1 way; see '__init__'. The data members of
-    Qt's QQuickUntypedDeferredPointer::DeferredState that Python can read are
+    No function of Qt's QQuickUntypedDeferredPointer::DeferredState yet. None
+    can be made from Python: one comes out of a function of another class
+    that gives one back. The data members of Qt's
+    QQuickUntypedDeferredPointer::DeferredState that Python can read are
     attributes, 1 in all: 'value'; see the section 'NAMESPACE'.
 
     What has a ritual and is left out, and why
@@ -102,7 +103,7 @@ class QQuickUntypedDeferredPointer(CuteMixin, metaclass=MetaCute):
     What has no ritual
     ------------------
 
-    1 of the 3 functions Qt declares: 1 the compiler refuses code it writes
+    2 of the 3 functions Qt declares: 2 the compiler refuses code it writes
     itself for the class, where the file stands, and names no line of the
     ritual.
 
@@ -119,6 +120,9 @@ class QQuickUntypedDeferredPointer(CuteMixin, metaclass=MetaCute):
     - A function giving a QQuickUntypedDeferredPointer::DeferredState back
       gives a copy the ritual made for Python, in a new cute
       QQuickUntypedDeferredPointer::DeferredState.
+    - Each name of Qt's QQuickUntypedDeferredPointer::DeferredState that has
+      no cute function yet, '__init__', holds a function that raises
+      'NotImplementedError', and its docstring says why.
     """
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -187,23 +191,33 @@ class QQuickUntypedDeferredPointer(CuteMixin, metaclass=MetaCute):
     #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-    @overload()
-    def __init__(self) -> None:
+    @staticmethod
+    def __init__(*__, **_) -> Never:
       """
-      Notes what was given, for Qt's
-      'QQuickUntypedDeferredPointer::DeferredState::DeferredState()', which
-      is called at the first use.
-
-      Qt's own words:
-      https://doc.qt.io/qt-6/qquickuntypeddeferredpointer-deferredstate.html
+      - Qt's
+        'QQuickUntypedDeferredPointer::DeferredState::DeferredState(const
+        QQuickUntypedDeferredPointer::DeferredState &other)': the compiler
+        refuses code it writes itself for the class, where the file stands,
+        and names no line of the ritual: call to deleted constructor of
+        'QQmlComponentPrivate::ConstructionState'.
+      - Qt's 'QQuickUntypedDeferredPointer::DeferredState::DeferredState()':
+        the compiler refuses code it writes itself for the class, where the
+        file stands, and names no line of the ritual: call to deleted
+        constructor of 'QQmlComponentPrivate::ConstructionState'.
       """
-      #  QQuickUntypedDeferredPointer::DeferredState::DeferredState()
-      self._noteCreation(
-          QQuickUntypedDeferredPointer.DeferredState,
-          lambda: Rituals.callFrom(
-              'QtQuickTemplates2',
-              'ritual_ZN28QQuickUntypedDeferredPointer13DeferredStateC1Ev',
-          ))
+      raise NotImplementedError(
+          "'QQuickUntypedDeferredPointer.DeferredState.__init__' has no "
+          "cute function yet. Qt's "
+          "'QQuickUntypedDeferredPointer::DeferredState::DeferredState(const"
+          " QQuickUntypedDeferredPointer::DeferredState &other)': the "
+          "compiler refuses code it writes itself for the class, where the "
+          "file stands, and names no line of the ritual: call to deleted "
+          "constructor of 'QQmlComponentPrivate::ConstructionState'. Qt's "
+          "'QQuickUntypedDeferredPointer::DeferredState::DeferredState()': "
+          "the compiler refuses code it writes itself for the class, where "
+          "the file stands, and names no line of the ritual: call to "
+          "deleted constructor of 'QQmlComponentPrivate::ConstructionState'."
+      )
 
     # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
     #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # #

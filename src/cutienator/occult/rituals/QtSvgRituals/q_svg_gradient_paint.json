@@ -46,6 +46,7 @@
     ],
     "ritual_ZN17QSvgGradientPaintC1ESt10unique_ptrI9QGradientSt14default_deleteIS1_EE": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSvgGradientPaint": ["address"]
   }
 }

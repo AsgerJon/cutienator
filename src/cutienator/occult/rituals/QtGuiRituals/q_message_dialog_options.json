@@ -98,6 +98,8 @@
     ],
     "ritual_drop_QMessageDialogOptions__qsp_QMessageDialogOptions": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QMessageDialogOptions": ["address"],
+    "ritual_method_list_QMessageDialogOptions": ["address"]
   }
 }

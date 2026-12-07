@@ -1665,9 +1665,10 @@ class QWaveDecoder(QIODevice):
       are.
     """
     #  qint64 QWaveDecoder::writeData(const char *data, qint64 len)
-    return self.uglySide.call(
-        'ritual_ZN12QWaveDecoder9writeDataEPKcx', data, len(data),
-    )
+    ritual = 'ritual_ZN12QWaveDecoder9writeDataEPKcx'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN12QWaveDecoder9writeDataEPKcx'
+    return self.uglySide.call(ritual, data, len(data))
 
   def writeHeader(self) -> bool:
     """

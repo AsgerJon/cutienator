@@ -43,6 +43,7 @@
     "ritual_ZN13QLayoutPolicy9transposeEv": ["nothing", "address"],
     "ritual_ZN13QLayoutPolicyC1Ei": ["address", "int"],
     "ritual_ZN13QLayoutPolicyD1Ev": ["nothing", "address"],
-    "ritual_ZN13QLayoutPolicyC1ERKS_": ["address", "address"]
+    "ritual_ZN13QLayoutPolicyC1ERKS_": ["address", "address"],
+    "ritual_method_list_QLayoutPolicy": ["address"]
   }
 }

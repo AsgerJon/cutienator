@@ -14,6 +14,7 @@
     "ritual_take_QTlsPrivate_DtlsCookieVerifier": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_ZN11QTlsPrivate18DtlsCookieVerifierC1Ev": ["address"]
+    "ritual_ZN11QTlsPrivate18DtlsCookieVerifierC1Ev": ["address"],
+    "ritual_meta_type_QTlsPrivate_DtlsCookieVerifier": ["address"]
   }
 }

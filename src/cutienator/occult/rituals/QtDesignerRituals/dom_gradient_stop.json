@@ -54,6 +54,9 @@
       "nothing", "address", "unsigned int"
     ],
     "ritual_get_15DomGradientStop7m_color": ["address", "address"],
-    "ritual_set_15DomGradientStop7m_color": ["nothing", "address", "address"]
+    "ritual_set_15DomGradientStop7m_color": ["nothing", "address", "address"],
+    "ritual_meta_type_DomGradientStop": ["address"],
+    "ritual_list_meta_type_DomGradientStop_ptr": ["address"],
+    "ritual_list_meta_sequence_DomGradientStop_ptr": ["address"]
   }
 }

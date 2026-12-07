@@ -169,3 +169,15 @@ void ritual_drop_QSSGRenderRoot__ssp_QSSGGlobalRenderNodeData(
     std::shared_ptr<QSSGGlobalRenderNodeData> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QSSGRenderRoot, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSSGRenderRoot() {
+  return new QMetaType(QMetaType::fromType<QSSGRenderRoot>());
+}

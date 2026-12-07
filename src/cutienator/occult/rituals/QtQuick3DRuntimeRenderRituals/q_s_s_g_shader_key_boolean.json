@@ -22,6 +22,7 @@
       "nothing", "address", "address", "address"
     ],
     "ritual_ZN20QSSGShaderKeyBooleanD1Ev": ["nothing", "address"],
-    "ritual_ZN20QSSGShaderKeyBooleanC1ERKS_": ["address", "address"]
+    "ritual_ZN20QSSGShaderKeyBooleanC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QSSGShaderKeyBoolean": ["address"]
   }
 }

@@ -42,6 +42,7 @@
     "ritual_ZNK21QOpcUaExtensionObject8encodingEv": ["int", "address"],
     "ritual_ZN21QOpcUaExtensionObject11setEncodingENS_8EncodingE": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QOpcUaExtensionObject": ["address"]
   }
 }

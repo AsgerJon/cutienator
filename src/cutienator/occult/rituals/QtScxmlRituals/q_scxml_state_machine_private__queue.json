@@ -24,6 +24,7 @@
     ],
     "ritual_set_25QScxmlStateMachinePrivate5Queue7storage": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QScxmlStateMachinePrivate_Queue": ["address"]
   }
 }

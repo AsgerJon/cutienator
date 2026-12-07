@@ -204,3 +204,46 @@ void ritual_list_drop_QList_QSurfaceDataItem(
 }
 
 #endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))
+
+//  the QMetaType of QSurfaceDataItem, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSurfaceDataItem() {
+  return new QMetaType(QMetaType::fromType<QSurfaceDataItem>());
+}
+
+//  the QMetaType of QList<QSurfaceDataItem>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QSurfaceDataItem() {
+  return new QMetaType(QMetaType::fromType<QList<QSurfaceDataItem>>());
+}
+
+//  the QMetaSequence of QList<QSurfaceDataItem>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QSurfaceDataItem() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QSurfaceDataItem>>());
+}
+
+//  the QMetaType of QList<QList<QSurfaceDataItem>>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QList_QSurfaceDataItem() {
+  return new QMetaType(QMetaType::fromType<QList<QList<QSurfaceDataItem>>>());
+}
+
+//  the QMetaSequence of QList<QList<QSurfaceDataItem>>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QList_QSurfaceDataItem() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QList<QSurfaceDataItem>>>());
+}
+
+#endif  // (QT_CONFIG(graphs_3d)) && (!(!QT_CONFIG(graphs_3d_bars3d) && !QT_CONFIG(graphs_3d_scatter3d) && !QT_CONFIG(graphs_3d_surface3d))) && (QT_CONFIG(graphs_3d_surface3d))

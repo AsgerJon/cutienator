@@ -72,6 +72,7 @@
       "address", "address", "address"
     ],
     "ritual_ZN16QTextFrameFormatD1Ev": ["nothing", "address"],
-    "ritual_ZN16QTextFrameFormatC1ERKS_": ["address", "address"]
+    "ritual_ZN16QTextFrameFormatC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QTextFrameFormat": ["address"]
   }
 }

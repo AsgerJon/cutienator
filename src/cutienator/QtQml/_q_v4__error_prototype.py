@@ -60,6 +60,9 @@ class ErrorPrototype(QV4.Object):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QV4::ErrorPrototype.
+  - Qt's QV4::ErrorPrototype has static functions beside functions of the
+    object at 'init'. Through an object, as in C++, a call only a static
+    function takes is handed to it, through the class.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -267,3 +270,32 @@ class ErrorPrototype(QV4.Object):
         CuteMixin._addressOf(engine), CuteMixin._addressOf(ctor),
         CuteMixin._addressOf(obj), t.value,
     )
+
+  @overload(
+      WAIT['QV4.ExecutionEngine'], QV4.Object, QV4.Object,
+      QV4.Heap.ErrorObject.ErrorType,
+  )
+  @overload(
+      WAIT['QV4.ExecutionEngine'], QV4.Object, NoneType,
+      QV4.Heap.ErrorObject.ErrorType,
+  )
+  @overload(
+      WAIT['QV4.ExecutionEngine'], NoneType, QV4.Object,
+      QV4.Heap.ErrorObject.ErrorType,
+  )
+  @overload(
+      WAIT['QV4.ExecutionEngine'], NoneType, NoneType,
+      QV4.Heap.ErrorObject.ErrorType,
+  )
+  @overload(NoneType, QV4.Object, QV4.Object, QV4.Heap.ErrorObject.ErrorType)
+  @overload(NoneType, QV4.Object, NoneType, QV4.Heap.ErrorObject.ErrorType)
+  @overload(NoneType, NoneType, QV4.Object, QV4.Heap.ErrorObject.ErrorType)
+  @overload(NoneType, NoneType, NoneType, QV4.Heap.ErrorObject.ErrorType)
+  def init(self, *args: object, **kwargs: object) -> None:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QV4.ErrorPrototype.init(...)', which
+    calls Qt's 'static void QV4::ErrorPrototype::init(ExecutionEngine
+    *engine, Object *ctor, Object *obj, Heap::ErrorObject::ErrorType t)'.
+    """
+    return QV4.ErrorPrototype.init(*args, **kwargs)

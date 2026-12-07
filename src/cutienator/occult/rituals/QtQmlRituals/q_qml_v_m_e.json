@@ -10,6 +10,7 @@
     "ritual_ZN7QQmlVME24componentCompleteEnabledEv": ["bool"],
     "ritual_ZN7QQmlVMED1Ev": ["nothing", "address"],
     "ritual_ZN7QQmlVMEC1Ev": ["address"],
-    "ritual_ZN7QQmlVMEC1ERKS_": ["address", "address"]
+    "ritual_ZN7QQmlVMEC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QQmlVME": ["address"]
   }
 }

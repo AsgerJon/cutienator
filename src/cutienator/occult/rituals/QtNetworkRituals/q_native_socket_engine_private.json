@@ -40,6 +40,7 @@
     ],
     "ritual_set_26QNativeSocketEnginePrivate14exceptNotifier": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QNativeSocketEnginePrivate": ["address"]
   }
 }

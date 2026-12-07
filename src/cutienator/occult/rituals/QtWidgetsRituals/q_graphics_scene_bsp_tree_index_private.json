@@ -115,6 +115,10 @@
     ],
     "ritual_set_33QGraphicsSceneBspTreeIndexPrivate12removedItems": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QGraphicsSceneBspTreeIndexPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QGraphicsSceneBspTreeIndexPrivate": ["address"]
   }
 }

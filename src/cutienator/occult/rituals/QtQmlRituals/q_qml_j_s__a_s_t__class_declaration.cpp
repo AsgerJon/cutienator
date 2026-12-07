@@ -244,3 +244,16 @@ void ritual_own_ZN6QQmlJS3AST16ClassDeclaration7accept0EPNS0_11BaseVisitorE(
     QQmlJS::AST::BaseVisitor *visitor) {
   self->QQmlJS::AST::ClassDeclaration::accept0(visitor);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QQmlJS::AST::ClassDeclaration, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlJS_AST_ClassDeclaration() {
+  return new QMetaType(QMetaType::fromType<QQmlJS::AST::ClassDeclaration>());
+}

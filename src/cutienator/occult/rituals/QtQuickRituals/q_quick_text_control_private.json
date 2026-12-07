@@ -222,6 +222,10 @@
     ],
     "ritual_ZNK24QQuickTextControlPrivate15rectForPositionEi": [
       "address", "address", "int"
-    ]
+    ],
+    "ritual_take_QQuickTextControlPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QQuickTextControlPrivate": ["address"]
   }
 }

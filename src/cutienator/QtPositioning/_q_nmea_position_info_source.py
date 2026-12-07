@@ -90,6 +90,12 @@ class QNmeaPositionInfoSource(QGeoPositionInfoSource):
   - Qt tells when it has removed the C++ QNmeaPositionInfoSource. Every call
     on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
+  - A class of a program built on QNmeaPositionInfoSource writes a function
+    of '__virtual_functions__' in the shape of the cute function of its name.
+    Where Qt hands text as C has it, it is handed a 'str'; where Qt hands
+    memory, an address as a whole number, bytes as 'bytes', or memory to fill
+    as a memoryview for the call alone; a number Qt takes back through its
+    address it gives back after its result. See 'CuteMixin._turnHanded'.
   """
 
   #  The enums Qt writes inside QNmeaPositionInfoSource, each a class in here
@@ -166,13 +172,20 @@ class QNmeaPositionInfoSource(QGeoPositionInfoSource):
   __take_ritual__ = 'ritual_take_QNmeaPositionInfoSource'
 
   #  The functions Qt calls itself that QNmeaPositionInfoSource is the first
-  #  to declare and that cannot be handed to Python yet, each as Qt declares
-  #  it. A class of a program that writes one of them anew is refused, since
-  #  Qt would never call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  to declare. A class of a program built on it can write one anew, and Qt
+  #  then calls that. For each name: the key C++ knows the function by, what
+  #  it gives, and what it takes.
+  __virtual_functions__ = {
       'parsePosInfoFromNmeaData': (
-          'bool QNmeaPositionInfoSource::parsePosInfoFromNmeaData(const '
-          'char *, int, QGeoPositionInfo *, bool *)',
+          ('_ZN23QNmeaPositionInfoSource24parsePosInfoFromNmeaDataEPKciP16Q'
+           'GeoPositionInfoPb',
+           ('bool', 'number', ''),
+           (
+               ('address', 'bytes', '1'),
+               ('int', 'length', ''),
+               ('address', 'address', 'QtPositioning:QGeoPositionInfo'),
+               ('address', 'number given back', 'bool'),
+           )),
       ),
   }
 
@@ -635,9 +648,15 @@ class QNmeaPositionInfoSource(QGeoPositionInfoSource):
     #  bool QNmeaPositionInfoSource::parsePosInfoFromNmeaData(const char
     #      *data, int size, QGeoPositionInfo *posInfo, bool *hasFix)
     hasFix = ctypes.c_bool()
-    given = self.uglySide.call(
+    ritual = (
         'ritual_ZN23QNmeaPositionInfoSource24parsePosInfoFromNmeaDataEPKciP'
-        '16QGeoPositionInfoPb',
+        '16QGeoPositionInfoPb')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN23QNmeaPositionInfoSource24parsePosInfoFromNmeaData'
+          'EPKciP16QGeoPositionInfoPb')
+    given = self.uglySide.call(
+        ritual,
         data, len(data), self._addressOf(posInfo), ctypes.addressof(hasFix),
     )
     return given, hasFix.value

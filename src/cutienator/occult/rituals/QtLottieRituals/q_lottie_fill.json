@@ -39,6 +39,7 @@
     "ritual_set_11QLottieFill10m_fillRule": ["nothing", "address", "int"],
     "ritual_own_ZNK11QLottieFill6renderER15QLottieRenderer": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QLottieFill": ["address"]
   }
 }

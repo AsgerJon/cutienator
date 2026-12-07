@@ -11,6 +11,7 @@
     "ritual_get_14QSSGRenderSkin9boneCount": ["unsigned int", "address"],
     "ritual_set_14QSSGRenderSkin9boneCount": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QSSGRenderSkin": ["address"]
   }
 }

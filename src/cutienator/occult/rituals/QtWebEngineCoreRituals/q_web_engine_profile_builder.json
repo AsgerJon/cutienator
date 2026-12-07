@@ -33,6 +33,7 @@
     ],
     "ritual_ZN24QWebEngineProfileBuilder32setAdditionalTrustedCertificatesERK5QListI15QSslCertificateE": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QWebEngineProfileBuilder": ["address"]
   }
 }

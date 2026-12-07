@@ -29,6 +29,7 @@
     ],
     "ritual_own_ZN33QCanvasLinearGradientBrushPrivate5cloneEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QCanvasLinearGradientBrushPrivate": ["address"]
   }
 }

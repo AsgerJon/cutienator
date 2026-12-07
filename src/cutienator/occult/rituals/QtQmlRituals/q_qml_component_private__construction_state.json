@@ -68,6 +68,7 @@
     ],
     "ritual_set_20QQmlComponentPrivate17ConstructionState6errors": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlComponentPrivate_ConstructionState": ["address"]
   }
 }

@@ -172,3 +172,30 @@ void ritual_ZN3QV44Moth17BytecodeGenerator1ID1Ev(
     QV4::Moth::BytecodeGenerator::I *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QV4::Moth::BytecodeGenerator::I, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QV4_Moth_BytecodeGenerator_I() {
+  return new QMetaType(QMetaType::fromType<QV4::Moth::BytecodeGenerator::I>());
+}
+
+//  the QMetaType of QList<QV4::Moth::BytecodeGenerator::I>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QV4__Moth__BytecodeGenerator__I() {
+  return new QMetaType(QMetaType::fromType<QList<QV4::Moth::BytecodeGenerator::I>>());
+}
+
+//  the QMetaSequence of QList<QV4::Moth::BytecodeGenerator::I>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QV4__Moth__BytecodeGenerator__I() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QV4::Moth::BytecodeGenerator::I>>());
+}

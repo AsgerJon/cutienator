@@ -34,6 +34,13 @@
       "nothing", "address"
     ],
     "ritual_get_11QEditorInfo6widget": ["address", "address"],
-    "ritual_set_11QEditorInfo6widget": ["nothing", "address", "address"]
+    "ritual_set_11QEditorInfo6widget": ["nothing", "address", "address"],
+    "ritual_meta_type_QEditorInfo": ["address"],
+    "ritual_map_meta_type_QHash_QPersistentModelIndex_QEditorInfo": [
+      "address"
+    ],
+    "ritual_map_meta_association_QHash_QPersistentModelIndex_QEditorInfo": [
+      "address"
+    ]
   }
 }

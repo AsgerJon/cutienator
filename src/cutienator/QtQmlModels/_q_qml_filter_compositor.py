@@ -96,6 +96,9 @@ class QQmlFilterCompositor(QQmlFilterBase):
   - Each name of Qt's QQmlFilterCompositor that has no cute function yet,
     'filtersListProperty', holds a function that raises
     'NotImplementedError', and its docstring says why.
+  - Qt's QQmlFilterCompositor has static functions beside functions of the
+    object at 'append', 'count', 'at', 'clear'. Through an object, as in C++,
+    a call only a static function takes is handed to it, through the class.
   """
 
   #  The enums Qt writes inside QQmlFilterCompositor, each a class in here as
@@ -477,6 +480,20 @@ class QQmlFilterCompositor(QQmlFilterBase):
         filterComp, CuteMixin._addressOf(filter),
     )
 
+  @overload(int, QQmlFilterBase)
+  @overload(int, NoneType)
+  @overload(NoneType, QQmlFilterBase)
+  @overload(NoneType, NoneType)
+  def append(self, *args: object, **kwargs: object) -> None:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QQmlFilterCompositor.append(...)',
+    which calls Qt's 'static void
+    QQmlFilterCompositor::append(QQmlListProperty<QQmlFilterBase>
+    *filterComp, QQmlFilterBase *filter)'.
+    """
+    return QQmlFilterCompositor.append(*args, **kwargs)
+
   @overload()
   def count(self) -> int:
     """
@@ -514,6 +531,18 @@ class QQmlFilterCompositor(QQmlFilterBase):
         'lterBaseE',
         filterComp,
     )
+
+  @overload(int)
+  @overload(NoneType)
+  def count(self, *args: object, **kwargs: object) -> int:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QQmlFilterCompositor.count(...)',
+    which calls Qt's 'static qsizetype
+    QQmlFilterCompositor::count(QQmlListProperty<QQmlFilterBase>
+    *filterComp)'.
+    """
+    return QQmlFilterCompositor.count(*args, **kwargs)
 
   @overload(int)
   def at(self, index: int) -> Optional[QQmlFilterBase]:
@@ -581,6 +610,18 @@ class QQmlFilterCompositor(QQmlFilterBase):
     )
     return QQmlFilterBase._cuteAt(address)
 
+  @overload(int, int)
+  @overload(NoneType, int)
+  def at(self, *args: object, **kwargs: object) -> Optional[QQmlFilterBase]:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QQmlFilterCompositor.at(...)', which
+    calls Qt's 'static QQmlFilterBase
+    *QQmlFilterCompositor::at(QQmlListProperty<QQmlFilterBase> *filterComp,
+    qsizetype index)'.
+    """
+    return QQmlFilterCompositor.at(*args, **kwargs)
+
   @overload()
   def clear(self) -> None:
     """
@@ -618,6 +659,18 @@ class QQmlFilterCompositor(QQmlFilterBase):
         'lterBaseE',
         filterComp,
     )
+
+  @overload(int)
+  @overload(NoneType)
+  def clear(self, *args: object, **kwargs: object) -> None:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QQmlFilterCompositor.clear(...)',
+    which calls Qt's 'static void
+    QQmlFilterCompositor::clear(QQmlListProperty<QQmlFilterBase>
+    *filterComp)'.
+    """
+    return QQmlFilterCompositor.clear(*args, **kwargs)
 
   def refreshCache(self) -> None:
     """

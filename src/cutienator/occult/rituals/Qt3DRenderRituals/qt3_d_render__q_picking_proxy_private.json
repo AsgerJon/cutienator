@@ -23,6 +23,7 @@
     ],
     "ritual_own_ZN10Qt3DRender20QPickingProxyPrivate7setViewEPN8Qt3DCore13QGeometryViewE": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_QPickingProxyPrivate": ["address"]
   }
 }

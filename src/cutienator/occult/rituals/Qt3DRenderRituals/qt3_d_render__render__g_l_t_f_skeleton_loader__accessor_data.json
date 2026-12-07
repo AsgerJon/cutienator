@@ -49,6 +49,9 @@
     ],
     "ritual_ZN10Qt3DRender6Render18GLTFSkeletonLoader12AccessorDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_Qt3DRender_Render_GLTFSkeletonLoader_AccessorData": [
+      "address"
     ]
   }
 }

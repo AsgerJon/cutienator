@@ -99,6 +99,14 @@
     "ritual_map_get_QHash_QtROIoDeviceBase_ptr_QUrl": [
       "address", "address", "address"
     ],
-    "ritual_map_drop_QHash_QtROIoDeviceBase_ptr_QUrl": ["nothing", "address"]
+    "ritual_map_drop_QHash_QtROIoDeviceBase_ptr_QUrl": ["nothing", "address"],
+    "ritual_qset_meta_type_QtROIoDeviceBase_ptr": ["address"],
+    "ritual_qset_meta_sequence_QtROIoDeviceBase_ptr": ["address"],
+    "ritual_list_meta_type_QtROIoDeviceBase_ptr": ["address"],
+    "ritual_list_meta_sequence_QtROIoDeviceBase_ptr": ["address"],
+    "ritual_map_meta_type_QHash_QtROIoDeviceBase_ptr_QUrl": ["address"],
+    "ritual_map_meta_association_QHash_QtROIoDeviceBase_ptr_QUrl": [
+      "address"
+    ]
   }
 }

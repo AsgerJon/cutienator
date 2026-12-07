@@ -14,6 +14,7 @@
     "ritual_ZN38QOpenGLFunctions_1_2_DeprecatedBackendC1ERKS_": [
       "address", "address"
     ],
-    "ritual_cute_functions_1_2_deprecated_backend_init": ["bool", "address"]
+    "ritual_cute_functions_1_2_deprecated_backend_init": ["bool", "address"],
+    "ritual_meta_type_QOpenGLFunctions_1_2_DeprecatedBackend": ["address"]
   }
 }

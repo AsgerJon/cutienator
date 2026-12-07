@@ -13,6 +13,7 @@
     "ritual_take_QSGOutlinedTextMaterial": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_own_ZNK23QSGOutlinedTextMaterial4typeEv": ["address", "address"]
+    "ritual_own_ZNK23QSGOutlinedTextMaterial4typeEv": ["address", "address"],
+    "ritual_meta_type_QSGOutlinedTextMaterial": ["address"]
   }
 }

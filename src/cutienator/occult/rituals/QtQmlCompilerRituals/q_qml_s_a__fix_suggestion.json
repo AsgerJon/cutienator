@@ -50,6 +50,7 @@
     ],
     "ritual_drop_QQmlSA_FixSuggestion__QList_QQmlSA_DocumentEdit": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlSA_FixSuggestion": ["address"]
   }
 }

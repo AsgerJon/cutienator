@@ -26,6 +26,7 @@
     ],
     "ritual_ZN20QLottieFreeFormShape15VertexBuildInfoD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QLottieFreeFormShape_VertexBuildInfo": ["address"]
   }
 }

@@ -29,6 +29,9 @@
     "ritual_list_at_QQuickGraphsBars__ChangeItem": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QQuickGraphsBars__ChangeItem": ["nothing", "address"]
+    "ritual_list_drop_QQuickGraphsBars__ChangeItem": ["nothing", "address"],
+    "ritual_meta_type_QQuickGraphsBars_ChangeItem": ["address"],
+    "ritual_list_meta_type_QQuickGraphsBars__ChangeItem": ["address"],
+    "ritual_list_meta_sequence_QQuickGraphsBars__ChangeItem": ["address"]
   }
 }

@@ -26,6 +26,9 @@
     "ritual_list_add_LabelItem_ptr": ["nothing", "address", "address"],
     "ritual_list_size_LabelItem_ptr": ["long long", "address"],
     "ritual_list_at_LabelItem_ptr": ["address", "address", "long long"],
-    "ritual_list_drop_LabelItem_ptr": ["nothing", "address"]
+    "ritual_list_drop_LabelItem_ptr": ["nothing", "address"],
+    "ritual_meta_type_LabelItem": ["address"],
+    "ritual_list_meta_type_LabelItem_ptr": ["address"],
+    "ritual_list_meta_sequence_LabelItem_ptr": ["address"]
   }
 }

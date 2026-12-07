@@ -70,6 +70,7 @@
     ],
     "ritual_ZNK3QV414FunctionObject22hasHasInstancePropertyEv": [
       "bool", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_FunctionObject": ["address"]
   }
 }

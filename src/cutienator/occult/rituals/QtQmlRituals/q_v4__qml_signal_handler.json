@@ -24,6 +24,7 @@
     ],
     "ritual_ZN3QV416QmlSignalHandler9initProtoEPNS_15ExecutionEngineE": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_QmlSignalHandler": ["address"]
   }
 }

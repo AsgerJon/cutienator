@@ -45,6 +45,7 @@
     "ritual_get_17QInputMethodEvent19m_replacementLength": ["int", "address"],
     "ritual_set_17QInputMethodEvent19m_replacementLength": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QInputMethodEvent": ["address"]
   }
 }

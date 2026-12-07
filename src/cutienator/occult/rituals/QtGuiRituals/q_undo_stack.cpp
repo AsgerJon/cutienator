@@ -547,3 +547,30 @@ void ritual_list_drop_QUndoStack_ptr(QList<QUndoStack *> *self) {
 #endif  // QT_CONFIG(undostack)
 #endif  // QT_CONFIG(undocommand)
 #endif  // QT_CONFIG(undocommand)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(undocommand)
+#if QT_CONFIG(undocommand)
+#if QT_CONFIG(undostack)
+
+//  the QMetaType of QList<QUndoStack *>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QUndoStack_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QUndoStack *>>());
+}
+
+//  the QMetaSequence of QList<QUndoStack *>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QUndoStack_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QUndoStack *>>());
+}
+
+#endif  // QT_CONFIG(undostack)
+#endif  // QT_CONFIG(undocommand)
+#endif  // QT_CONFIG(undocommand)

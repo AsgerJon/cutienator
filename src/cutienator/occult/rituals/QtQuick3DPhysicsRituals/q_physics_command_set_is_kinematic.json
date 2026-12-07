@@ -14,6 +14,10 @@
     ],
     "ritual_set_29QPhysicsCommandSetIsKinematic11isKinematic": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_take_QPhysicsCommandSetIsKinematic": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QPhysicsCommandSetIsKinematic": ["address"]
   }
 }

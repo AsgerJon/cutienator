@@ -10,6 +10,7 @@
     ],
     "ritual_ZN9QtPrivate17QHashCombineMixerD1Ev": ["nothing", "address"],
     "ritual_ZN9QtPrivate17QHashCombineMixerC1Ev": ["address"],
-    "ritual_ZN9QtPrivate17QHashCombineMixerC1ERKS0_": ["address", "address"]
+    "ritual_ZN9QtPrivate17QHashCombineMixerC1ERKS0_": ["address", "address"],
+    "ritual_meta_type_QtPrivate_QHashCombineMixer": ["address"]
   }
 }

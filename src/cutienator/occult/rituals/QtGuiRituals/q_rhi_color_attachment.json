@@ -81,6 +81,7 @@
     "ritual_get_19QRhiColorAttachment16m_multiViewCount": ["int", "address"],
     "ritual_set_19QRhiColorAttachment16m_multiViewCount": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QRhiColorAttachment": ["address"]
   }
 }

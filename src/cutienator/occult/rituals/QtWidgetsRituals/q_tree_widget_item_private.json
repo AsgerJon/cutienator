@@ -50,6 +50,7 @@
     "ritual_get_22QTreeWidgetItemPrivate6policy": ["int", "address"],
     "ritual_set_22QTreeWidgetItemPrivate6policy": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QTreeWidgetItemPrivate": ["address"]
   }
 }

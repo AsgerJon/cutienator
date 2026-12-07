@@ -33,6 +33,7 @@
     "ritual_own_ZN23QProtobufSerializerBase21serializeMessageFieldEPK16QProtobufMessageRKN17QtProtobufPrivate18QProtobufFieldInfoE": [
       "nothing", "address", "address", "address"
     ],
-    "ritual_ZN23QProtobufSerializerBaseC1Ev": ["address"]
+    "ritual_ZN23QProtobufSerializerBaseC1Ev": ["address"],
+    "ritual_meta_type_QProtobufSerializerBase": ["address"]
   }
 }

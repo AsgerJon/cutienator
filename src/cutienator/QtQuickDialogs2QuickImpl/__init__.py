@@ -165,6 +165,11 @@ else:
       'QQuickFolderDialogImplAttached': '_q_quick_folder_dialog_impl_attached',
       'QQuickFontDialogImplAttached': '_q_quick_font_dialog_impl_attached',
   }
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+  }
 
 
   def __getattr__(name: str) -> Any:

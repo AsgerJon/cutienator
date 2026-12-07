@@ -41,6 +41,7 @@
     "ritual_get_23QRhiVulkanNativeHandles4inst": ["address", "address"],
     "ritual_set_23QRhiVulkanNativeHandles4inst": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QRhiVulkanNativeHandles": ["address"]
   }
 }

@@ -84,6 +84,7 @@
     ],
     "ritual_ZN17QTextHtmlExporter23emitBackgroundAttributeERK11QTextFormat": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QTextHtmlExporter": ["address"]
   }
 }

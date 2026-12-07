@@ -51,6 +51,7 @@
 #include <QtNetwork/qnetworkreply.h>
 #include <QtCore/qrandom.h>
 #include <QtCore/private/qlocking_p.h>
+#include <cstring>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -661,6 +662,41 @@ inline void QOAuth2DeviceAuthorizationFlowPrivate::reset()
 }
 //  -----------------------------------------------------------------------
 
+//  A QOAuth2DeviceAuthorizationFlowPrivate that Python can take functions over in. Every QOAuth2DeviceAuthorizationFlowPrivate
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQOAuth2DeviceAuthorizationFlowPrivateCall0)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+class CuteQOAuth2DeviceAuthorizationFlowPrivate : public QOAuth2DeviceAuthorizationFlowPrivate {
+public:
+  using QOAuth2DeviceAuthorizationFlowPrivate::QOAuth2DeviceAuthorizationFlowPrivate;
+  void *taken[1] = {};
+
+  bool take(const char *key, void *call) {
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[0] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+    return false;
+  }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQOAuth2DeviceAuthorizationFlowPrivateCall0 cuteCall = reinterpret_cast<CuteQOAuth2DeviceAuthorizationFlowPrivateCall0>(taken[0]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+};
+
 //  QOAuth2DeviceAuthorizationFlow
 //      *QOAuth2DeviceAuthorizationFlowPrivate::q_func()
 extern "C" Q_DECL_EXPORT
@@ -682,7 +718,7 @@ const QOAuth2DeviceAuthorizationFlow *ritual_ZNK37QOAuth2DeviceAuthorizationFlow
 extern "C" Q_DECL_EXPORT
 QOAuth2DeviceAuthorizationFlowPrivate *ritual_ZN37QOAuth2DeviceAuthorizationFlowPrivateC1EP21QNetworkAccessManager(
     QNetworkAccessManager *manager) {
-  return new QOAuth2DeviceAuthorizationFlowPrivate(manager);
+  return new CuteQOAuth2DeviceAuthorizationFlowPrivate(manager);
 }
 
 //  QOAuth2DeviceAuthorizationFlowPrivate::~QOAuth2DeviceAuthorizationFlowPri
@@ -964,4 +1000,27 @@ void ritual_set_37QOAuth2DeviceAuthorizationFlowPrivate17currentTokenReply(
     QOAuth2DeviceAuthorizationFlowPrivate *self,
     QNetworkReply *value) {
   self->currentTokenReply = QPointer<QNetworkReply>(value);
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  a Python function taken by a CuteQOAuth2DeviceAuthorizationFlowPrivate,
+//      for the function named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QOAuth2DeviceAuthorizationFlowPrivate(
+    QOAuth2DeviceAuthorizationFlowPrivate *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQOAuth2DeviceAuthorizationFlowPrivate *>(self)->take(key, call);
+}
+
+//  the QMetaType of QOAuth2DeviceAuthorizationFlowPrivate, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QOAuth2DeviceAuthorizationFlowPrivate() {
+  return new QMetaType(QMetaType::fromType<QOAuth2DeviceAuthorizationFlowPrivate>());
 }

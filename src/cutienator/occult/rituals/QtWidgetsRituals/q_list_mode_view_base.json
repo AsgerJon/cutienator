@@ -136,6 +136,7 @@
     "ritual_get_17QListModeViewBase18batchSavedPosition": ["int", "address"],
     "ritual_set_17QListModeViewBase18batchSavedPosition": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QListModeViewBase": ["address"]
   }
 }

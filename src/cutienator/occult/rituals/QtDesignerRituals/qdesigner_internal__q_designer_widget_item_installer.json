@@ -10,6 +10,9 @@
     ],
     "ritual_ZN18qdesigner_internal28QDesignerWidgetItemInstallerD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_qdesigner_internal_QDesignerWidgetItemInstaller": [
+      "address"
     ]
   }
 }

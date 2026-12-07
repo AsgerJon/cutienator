@@ -75,3 +75,19 @@ q20::identity *ritual_ZN3q208identityC1ERKS0_(const q20::identity *other) {
 }
 
 #endif  // !(defined(__cpp_lib_ranges))
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if !(defined(__cpp_lib_ranges))
+
+//  the QMetaType of q20::identity, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_q20_identity() {
+  return new QMetaType(QMetaType::fromType<q20::identity>());
+}
+
+#endif  // !(defined(__cpp_lib_ranges))

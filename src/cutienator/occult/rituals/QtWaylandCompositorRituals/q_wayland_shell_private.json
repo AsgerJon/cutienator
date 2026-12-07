@@ -11,6 +11,10 @@
     "ritual_get_20QWaylandShellPrivate11focusPolicy": ["int", "address"],
     "ritual_set_20QWaylandShellPrivate11focusPolicy": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_take_QWaylandShellPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QWaylandShellPrivate": ["address"]
   }
 }

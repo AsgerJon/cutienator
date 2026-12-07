@@ -94,6 +94,9 @@ class QFileSystemModelPrivate(QAbstractItemModelPrivate):
   - Each name of Qt's QFileSystemModelPrivate that has no cute function yet,
     'fileSystemChanged', holds a function that raises 'NotImplementedError',
     and its docstring says why.
+  - Qt's QFileSystemModelPrivate has static functions beside functions of the
+    object at 'size'. Through an object, as in C++, a call only a static
+    function takes is handed to it, through the class.
   """
 
   #  The classes Qt writes inside QFileSystemModelPrivate, each a class in
@@ -1827,6 +1830,16 @@ class QFileSystemModelPrivate(QAbstractItemModelPrivate):
     return Rituals.callFrom(
         'QtGui', 'ritual_ZN23QFileSystemModelPrivate4sizeEx', bytes,
     )
+
+  @overload(int)
+  def size(self, *args: object, **kwargs: object) -> str:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QFileSystemModelPrivate.size(...)',
+    which calls Qt's 'static QString QFileSystemModelPrivate::size(qint64
+    bytes)'.
+    """
+    return QFileSystemModelPrivate.size(*args, **kwargs)
 
   @overload(QModelIndex)
   def type(self, index: QModelIndex) -> str:

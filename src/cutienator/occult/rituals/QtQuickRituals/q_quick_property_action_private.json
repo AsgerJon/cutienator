@@ -42,6 +42,7 @@
     ],
     "ritual_set_27QQuickPropertyActionPrivate7exclude": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickPropertyActionPrivate": ["address"]
   }
 }

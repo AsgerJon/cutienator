@@ -72,3 +72,30 @@ void ritual_list_drop_QSGBatchRenderer__RhiVisualizer__DrawCall(
     QList<QSGBatchRenderer::RhiVisualizer::DrawCall> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QSGBatchRenderer::RhiVisualizer::DrawCall, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSGBatchRenderer_RhiVisualizer_DrawCall() {
+  return new QMetaType(QMetaType::fromType<QSGBatchRenderer::RhiVisualizer::DrawCall>());
+}
+
+//  the QMetaType of QList<QSGBatchRenderer::RhiVisualizer::DrawCall>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QSGBatchRenderer__RhiVisualizer__DrawCall() {
+  return new QMetaType(QMetaType::fromType<QList<QSGBatchRenderer::RhiVisualizer::DrawCall>>());
+}
+
+//  the QMetaSequence of QList<QSGBatchRenderer::RhiVisualizer::DrawCall>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QSGBatchRenderer__RhiVisualizer__DrawCall() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QSGBatchRenderer::RhiVisualizer::DrawCall>>());
+}

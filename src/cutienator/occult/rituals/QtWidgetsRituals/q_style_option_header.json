@@ -38,6 +38,7 @@
     "ritual_get_18QStyleOptionHeader11orientation": ["int", "address"],
     "ritual_set_18QStyleOptionHeader11orientation": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QStyleOptionHeader": ["address"]
   }
 }

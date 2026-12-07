@@ -39,6 +39,9 @@
     "ritual_list_add_QRhiShaderStage": ["nothing", "address", "address"],
     "ritual_list_size_QRhiShaderStage": ["long long", "address"],
     "ritual_list_at_QRhiShaderStage": ["address", "address", "long long"],
-    "ritual_list_drop_QRhiShaderStage": ["nothing", "address"]
+    "ritual_list_drop_QRhiShaderStage": ["nothing", "address"],
+    "ritual_meta_type_QRhiShaderStage": ["address"],
+    "ritual_list_meta_type_QRhiShaderStage": ["address"],
+    "ritual_list_meta_sequence_QRhiShaderStage": ["address"]
   }
 }

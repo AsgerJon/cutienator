@@ -28,6 +28,7 @@
     "ritual_get_5QmlIR8Document11jsGenerator": ["address", "address"],
     "ritual_set_5QmlIR8Document11jsGenerator": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QmlIR_Document": ["address"]
   }
 }

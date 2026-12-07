@@ -4,10 +4,10 @@ QStringView binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qstringview.h, Qt 6.12.0. Changes made here are lost,
-#  save '__reversed__', 'crbegin', 'crend', 'rbegin', 'rend', written by
-#  hand on 2026-12-05, '_findTokenNeedle', 'arg', 'fromArray',
-#  'tokenize', written by hand on 2026-12-06, and '__init__', '__str__',
+#  QtCore/qstringview.h, Qt 6.12.0. Changes made here are lost, save
+#  '__reversed__', 'crbegin', 'crend', 'rbegin', 'rend', written by hand on
+#  2026-12-05, '_findTokenNeedle', 'arg', 'fromArray', 'tokenize', written by
+#  hand on 2026-12-06, and '__init__', '__str__', '__implicit_from__',
 #  written by hand on 2026-12-07 and kept by hand; see
 #  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
@@ -2418,14 +2418,6 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     #  writes the data member qsizetype QStringView::m_size
     self.uglySide.call('ritual_set_11QStringView6m_size', value)
 
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
   def __str__(self) -> str:
     """
     Gives the text the view reads as a str of Python, as
@@ -2466,6 +2458,14 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     #  C++'s 'char16_t' keeps its low byte first where the machine does.
     order = 'le' if sys.byteorder == 'little' else 'be'
     return units.decode('utf-16-%s' % order, 'surrogatepass')
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   def __iter__(self) -> Iterator[QChar]:
     """

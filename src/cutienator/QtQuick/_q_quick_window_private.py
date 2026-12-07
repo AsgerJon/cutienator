@@ -146,6 +146,9 @@ class QQuickWindowPrivate(QWindowPrivate):
     'data', 'findCursorItemAndHandler', 'updateEffectiveOpacity',
     'updateEffectiveOpacityRoot', holds a function that raises
     'NotImplementedError', and its docstring says why.
+  - Qt's QQuickWindowPrivate has static functions beside functions of the
+    object at 'cleanupNodesOnShutdown'. Through an object, as in C++, a call
+    only a static function takes is handed to it, through the class.
   """
 
   #  The enums Qt writes inside QQuickWindowPrivate, each a class in here as
@@ -2743,6 +2746,18 @@ class QQuickWindowPrivate(QWindowPrivate):
         'em',
         CuteMixin._addressOf(item),
     )
+
+  @overload(QQuickItem)
+  @overload(NoneType)
+  def cleanupNodesOnShutdown(self, *args: object, **kwargs: object) -> None:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'QQuickWindowPrivate.cleanupNodesOnShutdown(...)', which calls Qt's
+    'static void QQuickWindowPrivate::cleanupNodesOnShutdown(QQuickItem
+    *a0)'.
+    """
+    return QQuickWindowPrivate.cleanupNodesOnShutdown(*args, **kwargs)
 
   @overload(QQuickItem)
   @overload(NoneType)

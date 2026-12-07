@@ -744,10 +744,15 @@ class QQmlOpenMetaObject(QAbstractDynamicMetaObject):
     #  int QQmlOpenMetaObject::metaCall(QObject *o, QMetaObject::Call _c, int
     #      _id, void **_a)
     _a = self._memoryOf(_a, ctypes.c_void_p, True)
-    return self.uglySide.call(
+    ritual = (
         'ritual_ZN18QQmlOpenMetaObject8metaCallEP7QObjectN11QMetaObject4Cal'
-        'lEiPPv',
-        self._addressOf(o, 'QObject'), _c.value, _id, _a[0],
+        'lEiPPv')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN18QQmlOpenMetaObject8metaCallEP7QObjectN11QMetaObje'
+          'ct4CallEiPPv')
+    return self.uglySide.call(
+        ritual, self._addressOf(o, 'QObject'), _c.value, _id, _a[0],
     )
 
   @overload(str, str)
@@ -772,10 +777,10 @@ class QQmlOpenMetaObject(QAbstractDynamicMetaObject):
       Passed on as the bytes of the text. None is passed on as no text.
     """
     #  int QQmlOpenMetaObject::createProperty(const char *a0, const char *a1)
-    return self.uglySide.call(
-        'ritual_ZN18QQmlOpenMetaObject14createPropertyEPKcS1_',
-        self._bytesOf(name), self._bytesOf(a1),
-    )
+    ritual = 'ritual_ZN18QQmlOpenMetaObject14createPropertyEPKcS1_'
+    if self.uglySide.isOurs():
+      ritual = 'ritual_own_ZN18QQmlOpenMetaObject14createPropertyEPKcS1_'
+    return self.uglySide.call(ritual, self._bytesOf(name), self._bytesOf(a1))
 
   @overload(int)
   def propertyRead(self, a0: int) -> None:

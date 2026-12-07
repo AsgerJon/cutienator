@@ -43,6 +43,15 @@
     ],
     "ritual_ZN19QQmlJSImportVisitor28PendingPropertyObjectBindingD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QQmlJSImportVisitor_PendingPropertyObjectBinding": [
+      "address"
+    ],
+    "ritual_list_meta_type_QQmlJSImportVisitor__PendingPropertyObjectBinding": [
+      "address"
+    ],
+    "ritual_list_meta_sequence_QQmlJSImportVisitor__PendingPropertyObjectBinding": [
+      "address"
     ]
   }
 }

@@ -7,6 +7,7 @@
     "ritual_ZN15QGrpcBidiStream18PrivateConstructorC1Ev": ["address"],
     "ritual_ZN15QGrpcBidiStream18PrivateConstructorD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QGrpcBidiStream_PrivateConstructor": ["address"]
   }
 }

@@ -21,6 +21,7 @@
       "address", "address"
     ],
     "ritual_get_11QNullBuffer4data": ["address", "address"],
-    "ritual_set_11QNullBuffer4data": ["nothing", "address", "address"]
+    "ritual_set_11QNullBuffer4data": ["nothing", "address", "address"],
+    "ritual_meta_type_QNullBuffer": ["address"]
   }
 }

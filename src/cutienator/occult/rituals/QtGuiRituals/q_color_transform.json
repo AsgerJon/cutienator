@@ -33,6 +33,7 @@
       "address", "address", "address"
     ],
     "ritual_drop_QColorTransform__QRgbaFloat16": ["nothing", "address"],
-    "ritual_drop_QColorTransform__QRgbaFloat32": ["nothing", "address"]
+    "ritual_drop_QColorTransform__QRgbaFloat32": ["nothing", "address"],
+    "ritual_meta_type_QColorTransform": ["address"]
   }
 }

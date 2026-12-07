@@ -22,7 +22,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Optional, Tuple
+  from typing import Any, Never, Optional, Tuple
 
   from ..QtCore import QByteArray
   from . import QOpcUaExtensionObject

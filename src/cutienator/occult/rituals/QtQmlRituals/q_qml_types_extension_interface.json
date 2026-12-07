@@ -8,6 +8,11 @@
     "ritual_ZN27QQmlTypesExtensionInterfaceD1Ev": ["nothing", "address"],
     "ritual_ZN27QQmlTypesExtensionInterface13registerTypesEPKc": [
       "nothing", "address", "chars"
-    ]
+    ],
+    "ritual_ZN27QQmlTypesExtensionInterfaceC1Ev": ["address"],
+    "ritual_take_QQmlTypesExtensionInterface": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QQmlTypesExtensionInterface": ["address"]
   }
 }

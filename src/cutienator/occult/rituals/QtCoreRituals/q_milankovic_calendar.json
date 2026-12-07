@@ -26,6 +26,10 @@
     "ritual_own_ZNK19QMilankovicCalendar15julianDayToDateEx": [
       "address", "address", "long long"
     ],
-    "ritual_ZN19QMilankovicCalendarC1Ev": ["address"]
+    "ritual_ZN19QMilankovicCalendarC1Ev": ["address"],
+    "ritual_own_ZNK19QMilankovicCalendar15dateToJulianDayEiiiPx": [
+      "bool", "address", "int", "int", "int", "address"
+    ],
+    "ritual_meta_type_QMilankovicCalendar": ["address"]
   }
 }

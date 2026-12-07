@@ -55,6 +55,7 @@
     "ritual_get_19QDomNodeListPrivate9timestamp": ["long", "address"],
     "ritual_set_19QDomNodeListPrivate9timestamp": [
       "nothing", "address", "long"
-    ]
+    ],
+    "ritual_meta_type_QDomNodeListPrivate": ["address"]
   }
 }

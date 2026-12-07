@@ -27,6 +27,10 @@
     ],
     "ritual_set_22QQmlRangeFilterPrivate18m_maximumInclusive": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_take_QQmlRangeFilterPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QQmlRangeFilterPrivate": ["address"]
   }
 }

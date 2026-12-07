@@ -35,6 +35,7 @@
     "ritual_ZNK19QOpcUaBrowseRequest13nodeClassMaskEv": ["int", "address"],
     "ritual_ZN19QOpcUaBrowseRequest16setNodeClassMaskERK6QFlagsIN6QOpcUa9NodeClassEE": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpcUaBrowseRequest": ["address"]
   }
 }

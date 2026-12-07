@@ -31,6 +31,7 @@
     ],
     "ritual_set_39QQmlPropertyToUnbindablePropertyBinding9m_binding": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlPropertyToUnbindablePropertyBinding": ["address"]
   }
 }

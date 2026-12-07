@@ -95,6 +95,7 @@
       "nothing", "address", "bool"
     ],
     "ritual_ZeqRK20QOpcUaDiagnosticInfoS1_": ["bool", "address", "address"],
-    "ritual_ZneRK20QOpcUaDiagnosticInfoS1_": ["bool", "address", "address"]
+    "ritual_ZneRK20QOpcUaDiagnosticInfoS1_": ["bool", "address", "address"],
+    "ritual_meta_type_QOpcUaDiagnosticInfo": ["address"]
   }
 }

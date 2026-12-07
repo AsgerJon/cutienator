@@ -14,6 +14,7 @@
     "ritual_ZN9QtPrivate8RefCount20initializeUnsharableEv": [
       "nothing", "address"
     ],
-    "ritual_ZN9QtPrivate8RefCountC1Ev": ["address"]
+    "ritual_ZN9QtPrivate8RefCountC1Ev": ["address"],
+    "ritual_meta_type_QtPrivate_RefCount": ["address"]
   }
 }

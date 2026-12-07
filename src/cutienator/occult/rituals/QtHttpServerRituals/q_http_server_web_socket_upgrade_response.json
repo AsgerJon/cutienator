@@ -69,6 +69,7 @@
     ],
     "ritual_set_35QHttpServerWebSocketUpgradeResponse8reserved": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QHttpServerWebSocketUpgradeResponse": ["address"]
   }
 }

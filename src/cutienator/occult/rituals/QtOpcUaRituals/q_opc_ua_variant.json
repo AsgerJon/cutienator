@@ -33,6 +33,7 @@
     "ritual_ZNK13QOpcUaVariantcv8QVariantEv": ["address", "address"],
     "ritual_ZeqRK13QOpcUaVariantS1_": ["bool", "address", "address"],
     "ritual_ZneRK13QOpcUaVariantS1_": ["bool", "address", "address"],
-    "ritual_drop_QOpcUaVariant__QList_qint32": ["nothing", "address"]
+    "ritual_drop_QOpcUaVariant__QList_qint32": ["nothing", "address"],
+    "ritual_meta_type_QOpcUaVariant": ["address"]
   }
 }

@@ -11,6 +11,7 @@
     "ritual_ZN17QQuickStylePlugin15ObserverDeleterC1Ev": ["address"],
     "ritual_ZN17QQuickStylePlugin15ObserverDeleterD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickStylePlugin_ObserverDeleter": ["address"]
   }
 }

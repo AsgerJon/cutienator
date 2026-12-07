@@ -49,6 +49,9 @@
     ],
     "ritual_set_17QtProtobufPrivate25QProtobufPropertyOrdering4Data19fullPackageNameSize": [
       "nothing", "address", "unsigned int"
+    ],
+    "ritual_meta_type_QtProtobufPrivate_QProtobufPropertyOrdering_Data": [
+      "address"
     ]
   }
 }

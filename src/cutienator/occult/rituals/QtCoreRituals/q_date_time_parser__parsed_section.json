@@ -24,6 +24,7 @@
     "ritual_set_15QDateTimeParser13ParsedSection5state": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN15QDateTimeParser13ParsedSectionD1Ev": ["nothing", "address"]
+    "ritual_ZN15QDateTimeParser13ParsedSectionD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QDateTimeParser_ParsedSection": ["address"]
   }
 }

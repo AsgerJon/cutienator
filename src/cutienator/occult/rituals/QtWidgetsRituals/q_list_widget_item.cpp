@@ -809,3 +809,63 @@ void ritual_map_drop_QHash_QListWidgetItem_ptr_QString(
 
 #endif  // QT_CONFIG(listwidget)
 #endif  // QT_CONFIG(listwidget)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(listwidget)
+#if QT_CONFIG(listwidget)
+
+//  the QMetaType of QListWidgetItem, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QListWidgetItem() {
+  return new QMetaType(QMetaType::fromType<QListWidgetItem>());
+}
+
+//  the QMetaType of QList<QListWidgetItem *>, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QListWidgetItem_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QListWidgetItem *>>());
+}
+
+//  the QMetaSequence of QList<QListWidgetItem *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QListWidgetItem_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QListWidgetItem *>>());
+}
+
+//  the QMetaType of QHash<QString, QListWidgetItem *>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_QString_QListWidgetItem_ptr() {
+  return new QMetaType(QMetaType::fromType<QHash<QString, QListWidgetItem *>>());
+}
+
+//  the QMetaAssociation of QHash<QString, QListWidgetItem *>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_QString_QListWidgetItem_ptr() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<QString, QListWidgetItem *>>());
+}
+
+//  the QMetaType of QHash<QListWidgetItem *, QString>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_QListWidgetItem_ptr_QString() {
+  return new QMetaType(QMetaType::fromType<QHash<QListWidgetItem *, QString>>());
+}
+
+//  the QMetaAssociation of QHash<QListWidgetItem *, QString>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_QListWidgetItem_ptr_QString() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<QListWidgetItem *, QString>>());
+}
+
+#endif  // QT_CONFIG(listwidget)
+#endif  // QT_CONFIG(listwidget)

@@ -1886,6 +1886,7 @@
     ],
     "ritual_set_20QOpenGLFunctions_2_125m_reserved_2_0_Deprecated": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpenGLFunctions_2_1": ["address"]
   }
 }

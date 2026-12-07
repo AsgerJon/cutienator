@@ -43,6 +43,7 @@
     "ritual_get_10DomPalette10m_inactive": ["address", "address"],
     "ritual_set_10DomPalette10m_inactive": ["nothing", "address", "address"],
     "ritual_get_10DomPalette10m_disabled": ["address", "address"],
-    "ritual_set_10DomPalette10m_disabled": ["nothing", "address", "address"]
+    "ritual_set_10DomPalette10m_disabled": ["nothing", "address", "address"],
+    "ritual_meta_type_DomPalette": ["address"]
   }
 }

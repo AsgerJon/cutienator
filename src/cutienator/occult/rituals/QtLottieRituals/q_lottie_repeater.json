@@ -32,6 +32,7 @@
     "ritual_get_15QLottieRepeater11m_transform": ["address", "address"],
     "ritual_own_ZNK15QLottieRepeater6renderER15QLottieRenderer": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QLottieRepeater": ["address"]
   }
 }

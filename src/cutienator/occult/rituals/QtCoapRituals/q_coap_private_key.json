@@ -21,6 +21,7 @@
     "ritual_ZNK15QCoapPrivateKey6handleEv": ["address", "address"],
     "ritual_ZNK15QCoapPrivateKey9algorithmEv": ["int", "address"],
     "ritual_ZNK15QCoapPrivateKey14encodingFormatEv": ["int", "address"],
-    "ritual_ZNK15QCoapPrivateKey10passPhraseEv": ["address", "address"]
+    "ritual_ZNK15QCoapPrivateKey10passPhraseEv": ["address", "address"],
+    "ritual_meta_type_QCoapPrivateKey": ["address"]
   }
 }

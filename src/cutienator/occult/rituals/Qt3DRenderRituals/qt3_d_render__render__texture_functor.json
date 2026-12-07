@@ -34,6 +34,7 @@
     ],
     "ritual_set_10Qt3DRender6Render14TextureFunctor20m_textureNodeManager": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_Render_TextureFunctor": ["address"]
   }
 }

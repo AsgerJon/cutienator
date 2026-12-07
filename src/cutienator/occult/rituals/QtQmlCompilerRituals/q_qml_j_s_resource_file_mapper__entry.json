@@ -37,6 +37,9 @@
     ],
     "ritual_list_drop_QQmlJSResourceFileMapper__Entry": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlJSResourceFileMapper_Entry": ["address"],
+    "ritual_list_meta_type_QQmlJSResourceFileMapper__Entry": ["address"],
+    "ritual_list_meta_sequence_QQmlJSResourceFileMapper__Entry": ["address"]
   }
 }

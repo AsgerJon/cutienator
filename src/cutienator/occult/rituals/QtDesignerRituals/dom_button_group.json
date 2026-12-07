@@ -53,6 +53,9 @@
     "ritual_get_14DomButtonGroup11m_attribute": ["address", "address"],
     "ritual_set_14DomButtonGroup11m_attribute": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_DomButtonGroup": ["address"],
+    "ritual_list_meta_type_DomButtonGroup_ptr": ["address"],
+    "ritual_list_meta_sequence_DomButtonGroup_ptr": ["address"]
   }
 }

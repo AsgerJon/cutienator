@@ -36,6 +36,7 @@
     ],
     "ritual_set_26QPlatformPlaceholderScreen16m_virtualSibling": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QPlatformPlaceholderScreen": ["address"]
   }
 }

@@ -30,6 +30,9 @@
     "ritual_get_16QQmlProfilerData10detailType": ["int", "address"],
     "ritual_set_16QQmlProfilerData10detailType": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QQmlProfilerData": ["address"],
+    "ritual_list_meta_type_QQmlProfilerData": ["address"],
+    "ritual_list_meta_sequence_QQmlProfilerData": ["address"]
   }
 }

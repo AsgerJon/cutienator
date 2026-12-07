@@ -17,6 +17,7 @@
     "ritual_get_11QStrokerOps7Element1x": ["double", "address"],
     "ritual_set_11QStrokerOps7Element1x": ["nothing", "address", "double"],
     "ritual_get_11QStrokerOps7Element1y": ["double", "address"],
-    "ritual_set_11QStrokerOps7Element1y": ["nothing", "address", "double"]
+    "ritual_set_11QStrokerOps7Element1y": ["nothing", "address", "double"],
+    "ritual_meta_type_QStrokerOps_Element": ["address"]
   }
 }

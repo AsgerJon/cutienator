@@ -15,6 +15,7 @@
     "ritual_get_19QTiltReadingPrivate9xRotation": ["double", "address"],
     "ritual_set_19QTiltReadingPrivate9xRotation": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_meta_type_QTiltReadingPrivate": ["address"]
   }
 }

@@ -103,6 +103,10 @@
     ],
     "ritual_set_21QXYModelMapperPrivate19m_modelSignalsBlock": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_take_QXYModelMapperPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QXYModelMapperPrivate": ["address"]
   }
 }

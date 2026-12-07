@@ -29,6 +29,7 @@
     ],
     "ritual_set_34QSslDiffieHellmanParametersPrivate7derData": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSslDiffieHellmanParametersPrivate": ["address"]
   }
 }

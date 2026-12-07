@@ -57,6 +57,7 @@
     "ritual_ZN31QQuickDesignerSupportPropertiesC1Ev": ["address"],
     "ritual_ZN31QQuickDesignerSupportPropertiesC1ERKS_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickDesignerSupportProperties": ["address"]
   }
 }

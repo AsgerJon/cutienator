@@ -21,6 +21,7 @@
     "ritual_get_18QSGCurveGlyphAtlas6m_font": ["address", "address"],
     "ritual_set_18QSGCurveGlyphAtlas6m_font": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSGCurveGlyphAtlas": ["address"]
   }
 }

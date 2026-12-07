@@ -16,6 +16,8 @@
     ],
     "ritual_ZN22QQmlNetworkInformationD1Ev": ["nothing", "address"],
     "ritual_ZN22QQmlNetworkInformationC1Ev": ["address"],
-    "ritual_ZN22QQmlNetworkInformationC1ERKS_": ["address", "address"]
+    "ritual_ZN22QQmlNetworkInformationC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QQmlNetworkInformation": ["address"],
+    "ritual_method_list_QQmlNetworkInformation": ["address"]
   }
 }

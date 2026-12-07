@@ -90,6 +90,7 @@
     "ritual_get_10ChartTheme18m_minorGridLinePen": ["address", "address"],
     "ritual_set_10ChartTheme18m_minorGridLinePen": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_ChartTheme": ["address"]
   }
 }

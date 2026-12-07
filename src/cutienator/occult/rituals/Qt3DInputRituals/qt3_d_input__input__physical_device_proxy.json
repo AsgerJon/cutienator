@@ -47,6 +47,7 @@
     ],
     "ritual_set_9Qt3DInput5Input19PhysicalDeviceProxy18m_physicalDeviceId": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DInput_Input_PhysicalDeviceProxy": ["address"]
   }
 }

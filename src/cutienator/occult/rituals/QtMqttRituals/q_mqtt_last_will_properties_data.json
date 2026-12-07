@@ -49,6 +49,7 @@
     ],
     "ritual_set_27QMqttLastWillPropertiesData15formatIndicator": [
       "nothing", "address", "unsigned char"
-    ]
+    ],
+    "ritual_meta_type_QMqttLastWillPropertiesData": ["address"]
   }
 }

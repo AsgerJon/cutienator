@@ -21,6 +21,7 @@
     ],
     "ritual_set_17QSSGBufferManager11MemoryStats13imageDataSize": [
       "nothing", "address", "unsigned long long"
-    ]
+    ],
+    "ritual_meta_type_QSSGBufferManager_MemoryStats": ["address"]
   }
 }

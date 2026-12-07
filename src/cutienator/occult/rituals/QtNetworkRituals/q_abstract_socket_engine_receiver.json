@@ -27,6 +27,7 @@
     "ritual_take_QAbstractSocketEngineReceiver": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_ZN29QAbstractSocketEngineReceiverC1Ev": ["address"]
+    "ritual_ZN29QAbstractSocketEngineReceiverC1Ev": ["address"],
+    "ritual_meta_type_QAbstractSocketEngineReceiver": ["address"]
   }
 }

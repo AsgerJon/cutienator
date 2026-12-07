@@ -443,10 +443,15 @@ class QQuickBorderImageMesh(QQuickShaderEffectMesh):
     #  bool QQuickBorderImageMesh::validateAttributes(const QList<QByteArray>
     #      &attributes, int *posIndex)
     posIndex = ctypes.c_int()
-    given = self.uglySide.call(
+    ritual = (
         'ritual_ZN21QQuickBorderImageMesh18validateAttributesERK5QListI10QB'
-        'yteArrayEPi',
-        self._valueOf(attributes), ctypes.addressof(posIndex),
+        'yteArrayEPi')
+    if self.uglySide.isOurs():
+      ritual = (
+          'ritual_own_ZN21QQuickBorderImageMesh18validateAttributesERK5QLis'
+          'tI10QByteArrayEPi')
+    given = self.uglySide.call(
+        ritual, self._valueOf(attributes), ctypes.addressof(posIndex),
     )
     return given, posIndex.value
 

@@ -36,6 +36,9 @@
     "ritual_list_at_QInputMethodEvent__Attribute": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QInputMethodEvent__Attribute": ["nothing", "address"]
+    "ritual_list_drop_QInputMethodEvent__Attribute": ["nothing", "address"],
+    "ritual_meta_type_QInputMethodEvent_Attribute": ["address"],
+    "ritual_list_meta_type_QInputMethodEvent__Attribute": ["address"],
+    "ritual_list_meta_sequence_QInputMethodEvent__Attribute": ["address"]
   }
 }

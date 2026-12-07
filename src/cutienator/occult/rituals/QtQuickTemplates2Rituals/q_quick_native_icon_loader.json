@@ -33,6 +33,7 @@
     "ritual_get_22QQuickNativeIconLoader6m_icon": ["address", "address"],
     "ritual_set_22QQuickNativeIconLoader6m_icon": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickNativeIconLoader": ["address"]
   }
 }

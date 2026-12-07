@@ -23,6 +23,7 @@
     ],
     "ritual_own_ZNK5QSvgG14shouldDrawNodeEP8QPainterR15QSvgExtraStates": [
       "bool", "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSvgG": ["address"]
   }
 }

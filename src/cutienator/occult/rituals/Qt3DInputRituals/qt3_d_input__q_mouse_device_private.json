@@ -26,6 +26,7 @@
     ],
     "ritual_set_9Qt3DInput19QMouseDevicePrivate20m_updateContinuously": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_Qt3DInput_QMouseDevicePrivate": ["address"]
   }
 }

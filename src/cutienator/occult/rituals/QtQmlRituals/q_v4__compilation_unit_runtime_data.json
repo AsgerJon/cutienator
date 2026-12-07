@@ -63,6 +63,7 @@
     ],
     "ritual_set_3QV426CompilationUnitRuntimeData15templateObjects": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_CompilationUnitRuntimeData": ["address"]
   }
 }

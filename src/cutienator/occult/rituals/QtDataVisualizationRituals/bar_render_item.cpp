@@ -213,3 +213,29 @@ void ritual_list_drop_QList_BarRenderItem(
     QList<QList<BarRenderItem>> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of BarRenderItem, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_BarRenderItem() {
+  return new QMetaType(QMetaType::fromType<BarRenderItem>());
+}
+
+//  the QMetaType of QList<QList<BarRenderItem>>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QList_BarRenderItem() {
+  return new QMetaType(QMetaType::fromType<QList<QList<BarRenderItem>>>());
+}
+
+//  the QMetaSequence of QList<QList<BarRenderItem>>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QList_BarRenderItem() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QList<BarRenderItem>>>());
+}

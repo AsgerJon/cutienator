@@ -22,6 +22,7 @@
     "ritual_get_19QQuickButtonPrivate11highlighted": ["bool", "address"],
     "ritual_set_19QQuickButtonPrivate11highlighted": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QQuickButtonPrivate": ["address"]
   }
 }

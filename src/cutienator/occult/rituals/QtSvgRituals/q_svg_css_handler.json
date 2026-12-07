@@ -42,6 +42,7 @@
     "ritual_get_14QSvgCssHandler10m_selector": ["address", "address"],
     "ritual_set_14QSvgCssHandler10m_selector": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSvgCssHandler": ["address"]
   }
 }

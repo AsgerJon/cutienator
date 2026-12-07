@@ -55,6 +55,7 @@
     "ritual_get_30QOpenGLFramebufferObjectFormat1d": ["address", "address"],
     "ritual_set_30QOpenGLFramebufferObjectFormat1d": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpenGLFramebufferObjectFormat": ["address"]
   }
 }

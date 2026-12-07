@@ -47,6 +47,7 @@
     "ritual_get_11QEdidParser4sRgb": ["bool", "address"],
     "ritual_set_11QEdidParser4sRgb": ["nothing", "address", "bool"],
     "ritual_get_11QEdidParser9useTables": ["bool", "address"],
-    "ritual_set_11QEdidParser9useTables": ["nothing", "address", "bool"]
+    "ritual_set_11QEdidParser9useTables": ["nothing", "address", "bool"],
+    "ritual_meta_type_QEdidParser": ["address"]
   }
 }

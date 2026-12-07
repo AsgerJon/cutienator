@@ -44,6 +44,8 @@
     ],
     "ritual_own_ZN24QWaylandPresentationTime10initializeEv": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QWaylandPresentationTime": ["address"],
+    "ritual_method_list_QWaylandPresentationTime": ["address"]
   }
 }

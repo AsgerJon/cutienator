@@ -25,6 +25,9 @@
     ],
     "ritual_set_31QSSGShaderCustomMaterialAdapter24CustomShaderPrepWorkData7outputs": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_QSSGShaderCustomMaterialAdapter_CustomShaderPrepWorkData": [
+      "address"
     ]
   }
 }

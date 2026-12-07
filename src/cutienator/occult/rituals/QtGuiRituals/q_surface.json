@@ -16,6 +16,8 @@
     "ritual_get_8QSurface6m_type": ["int", "address"],
     "ritual_set_8QSurface6m_type": ["nothing", "address", "int"],
     "ritual_get_8QSurface10m_reserved": ["address", "address"],
-    "ritual_set_8QSurface10m_reserved": ["nothing", "address", "address"]
+    "ritual_set_8QSurface10m_reserved": ["nothing", "address", "address"],
+    "ritual_meta_type_QSurface": ["address"],
+    "ritual_method_list_QSurface": ["address"]
   }
 }

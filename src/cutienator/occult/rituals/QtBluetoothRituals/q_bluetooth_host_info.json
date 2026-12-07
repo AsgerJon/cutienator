@@ -34,6 +34,9 @@
     "ritual_get_18QBluetoothHostInfo5d_ptr": ["address", "address"],
     "ritual_set_18QBluetoothHostInfo5d_ptr": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QBluetoothHostInfo": ["address"],
+    "ritual_list_meta_type_QBluetoothHostInfo": ["address"],
+    "ritual_list_meta_sequence_QBluetoothHostInfo": ["address"]
   }
 }

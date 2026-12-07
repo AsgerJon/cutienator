@@ -52,6 +52,9 @@
     ],
     "ritual_ZN30QBackingStoreDefaultCompositor11PerQuadDataD1Ev": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QBackingStoreDefaultCompositor_PerQuadData": [
+      "address"
     ]
   }
 }

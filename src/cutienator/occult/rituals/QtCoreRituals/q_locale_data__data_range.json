@@ -39,6 +39,7 @@
     "ritual_get_11QLocaleData9DataRange4size": ["unsigned int", "address"],
     "ritual_set_11QLocaleData9DataRange4size": [
       "nothing", "address", "unsigned int"
-    ]
+    ],
+    "ritual_meta_type_QLocaleData_DataRange": ["address"]
   }
 }

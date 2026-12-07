@@ -44,6 +44,7 @@
     "ritual_ZN7QRgba64D1Ev": ["nothing", "address"],
     "ritual_ZN7QRgba64C1ERKS_": ["address", "address"],
     "ritual_get_7QRgba644rgba": ["unsigned long long", "address"],
-    "ritual_set_7QRgba644rgba": ["nothing", "address", "unsigned long long"]
+    "ritual_set_7QRgba644rgba": ["nothing", "address", "unsigned long long"],
+    "ritual_meta_type_QRgba64": ["address"]
   }
 }

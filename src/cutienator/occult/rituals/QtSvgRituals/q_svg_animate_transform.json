@@ -12,6 +12,7 @@
     "ritual_take_QSvgAnimateTransform": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_own_ZNK20QSvgAnimateTransform4typeEv": ["int", "address"]
+    "ritual_own_ZNK20QSvgAnimateTransform4typeEv": ["int", "address"],
+    "ritual_meta_type_QSvgAnimateTransform": ["address"]
   }
 }

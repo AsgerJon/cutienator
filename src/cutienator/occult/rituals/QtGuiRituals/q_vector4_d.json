@@ -65,6 +65,9 @@
     "ritual_list_at_QVector4D": ["address", "address", "long long"],
     "ritual_list_drop_QVector4D": ["nothing", "address"],
     "ritual_ZN9QVector4DixEi": ["address", "address", "int"],
-    "ritual_ZN9QVector4DC1ERKS_": ["address", "address"]
+    "ritual_ZN9QVector4DC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QVector4D": ["address"],
+    "ritual_list_meta_type_QVector4D": ["address"],
+    "ritual_list_meta_sequence_QVector4D": ["address"]
   }
 }

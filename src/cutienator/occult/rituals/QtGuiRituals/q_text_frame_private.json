@@ -47,6 +47,7 @@
     "ritual_get_17QTextFramePrivate10layoutData": ["address", "address"],
     "ritual_set_17QTextFramePrivate10layoutData": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QTextFramePrivate": ["address"]
   }
 }

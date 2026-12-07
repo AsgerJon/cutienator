@@ -5,6 +5,7 @@ Ugly encapsulates the C++ representation of something cute.
 #  Copyright (c) 2026 Asger Jon Vistisen
 from __future__ import annotations
 
+import functools
 import sys
 import weakref
 from typing import TYPE_CHECKING
@@ -30,6 +31,7 @@ class Ugly:
     ugly.call(ritualName)         # the address is passed for you
     Ugly.at(address)              # the Ugly standing for that address
     ugly.setDeleteRitual(name)    # only for a copy Python owns
+    ugly.standOn(other)           # only for one that reads another
     ugly.watch()                  # only for a QObject
     ugly.setOurs()                # only for an object of a Cute++ class
 
@@ -84,6 +86,10 @@ class Ugly:
     ritual given to 'setDeleteRitual'. It is not removed as the program
     ends: by then Qt may be gone, and the system takes the memory back
     anyway.
+  - A C++ object Python owns that reads another Python owns for as long
+    as it lives, its removal included, as an iterator reads its
+    iterable, is removed before that one, in whatever order the two
+    Uglies go; see 'standOn'.
   - Python stops owning a C++ object for good at 'disown'. The cute
     side calls that when it hands the address to Qt as an address,
     since Qt may then keep it. From there on the object is left as it
@@ -116,6 +122,29 @@ class Ugly:
   #  STATIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  @staticmethod
+  def _release(removal: Dict[str, Any]) -> None:
+    """
+    Lets go of one hold on the removal of a C++ object Python owns. The
+    one letting go last runs the delete ritual, and then lets go of the
+    hold the object had on each object it stood on, which may remove
+    those in turn. The watch 'setDeleteRitual' makes calls this when
+    the Ugly goes, and so does the removal of each object standing on
+    it; see 'standOn'.
+
+    Which goes first does not matter: whichever lets go last removes.
+    The entry 'pop' takes is the first, True, only for the last one
+    letting go, and 'pop' is one step no other thread of Python cuts
+    into, so of two letting go at once only one removes.
+    """
+    waiting = [removal]
+    while waiting:
+      removal = waiting.pop()
+      if not removal['holds'].pop():
+        continue
+      removal['remove']()
+      waiting.extend(removal['under'])
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -146,9 +175,18 @@ class Ugly:
   __delete_ritual__ = None  # type: Optional[str]
   #  The part of Qt of the cute side; see 'setPartName'.
   __part_name__ = None  # type: Optional[str]
-  #  Runs the delete ritual when this Ugly goes, for as long as Python
-  #  owns the C++ object.
+  #  Lets go of the hold this Ugly has on the removal of its C++ object
+  #  when it goes, for as long as Python owns the C++ object; see
+  #  '_release'.
   __delete_watch__ = None  # type: Optional[weakref.finalize]
+  #  The removal of the C++ object Python owns, shared by the watch above
+  #  and by the removal of each C++ object standing on this one; see
+  #  'standOn'. Under 'remove' the call running the delete ritual; under
+  #  'holds' one entry for each that holds the removal back, this Ugly
+  #  and each object standing on it not removed yet, the first entry
+  #  True and every later one False; under 'under' the removals of what
+  #  the object stands on, let go of once it is removed.
+  __removal__ = None  # type: Optional[Dict[str, Any]]
   #  Where the C++ QPointer watching the C++ object is, after 'watch'.
   __watcher_address__ = None  # type: Optional[int]
   #  Whether the C++ object is of a Cute++ class; see 'setOurs'.
@@ -399,8 +437,9 @@ class Ugly:
 
     Only for a copy nothing in C++ knows of. From here on the C++
     object is removed when this Ugly goes, which is when its cute
-    object goes. It is not removed as the program ends. Call it after
-    'setAddress', once.
+    object goes, or, when objects stand on it, once they are removed
+    as well; see 'standOn'. It is not removed as the program ends. Call
+    it after 'setAddress', once.
 
     Parameters
     ----------
@@ -434,10 +473,16 @@ class Ugly:
       object cannot be taken back."""
       raise RuntimeError(' '.join((infoSpec % hex(address)).split()))
     self.__delete_ritual__ = ritualName
-    #  The watch holds the name and the address, and not this Ugly, which
-    #  it would otherwise keep from ever going.
-    watch = weakref.finalize(
-        self, Rituals.callFrom, partName, ritualName, address)
+    #  The removal holds the name and the address, and not this Ugly,
+    #  which it would otherwise keep from ever going.
+    removal = dict(
+        remove=functools.partial(
+            Rituals.callFrom, partName, ritualName, address),
+        holds=[True],
+        under=[],
+    )  # type: Dict[str, Any]
+    self.__removal__ = removal
+    watch = weakref.finalize(self, Ugly._release, removal)
     watch.atexit = False
     self.__delete_watch__ = watch
 
@@ -620,12 +665,73 @@ class Ugly:
     cannot be taken back. A watched QObject is from here on held by Qt,
     so its cute side is kept alive; see 'keepCuteSide'. On any other
     Ugly whose C++ object Python does not own it does nothing.
+
+    What the object stands on is from here on never removed by Python
+    either: Qt may keep the object, which reads it; see 'standOn'.
     """
     if self.__delete_watch__ is not None:
       self.__delete_watch__.detach()
     self.__delete_ritual__ = None
     if self.isWatched():
       self.keepCuteSide()
+
+  def standOn(self, other: Ugly) -> None:
+    """
+    Tells this Ugly that its C++ object reads the C++ object of 'other'
+    for as long as it lives, its removal included. Qt's iterator does
+    so with the iterable it was given by ('QBaseIterator::m_iterable'):
+    its destructor asks the iterable how to remove what it holds.
+
+    From here on the C++ object of 'other' is removed only after the
+    C++ object of this Ugly, whichever of the two Uglies goes first.
+    Python's collector takes objects in a cycle in an order of its own,
+    and runs the watch of each Ugly it takes in that order, so no
+    reference of Python can order the two: the removal of 'other' waits
+    instead, held back by this one until it is removed; see '_release'.
+    A cute object holds the cute object its C++ object stands on as
+    well, for the uses before; see 'CuteMixin._standOn'.
+
+    Only for a C++ object Python owns: one Python does not own is
+    removed by Qt when it sees fit, which nothing here can put in order.
+    When Python does not own the C++ object of 'other', nothing is held
+    back: Python never removes that one.
+
+    Parameters
+    ----------
+
+    other : Ugly
+      The Ugly of the C++ object this one reads.
+
+    Raises
+    ------
+
+    TypeException
+      'other' is not an 'Ugly'.
+
+    ValueError
+      'other' is this Ugly: an object standing on itself would never be
+      removed.
+
+    RuntimeError
+      Python does not own the C++ object of this Ugly, or no longer
+      does, after 'disown'.
+    """
+    if not isinstance(other, Ugly):
+      raise TypeException('other', other, Ugly)
+    if other is self:
+      infoSpec = """The C++ object at %s cannot stand on itself: it would
+      never be removed."""
+      raise ValueError(' '.join((infoSpec % hex(self.getAddress())).split()))
+    if not self.isOwned():
+      infoSpec = """The C++ object at %s is not Python's own, so Python
+      cannot remove it before the C++ object it stands on: Qt removes it
+      when it sees fit."""
+      info = infoSpec % hex(self.getAddress())
+      raise RuntimeError(' '.join(info.split()))
+    if not other.isOwned():
+      return
+    other.__removal__['holds'].append(False)
+    self.__removal__['under'].append(other.__removal__)
 
   def keepCuteSide(self) -> None:
     """

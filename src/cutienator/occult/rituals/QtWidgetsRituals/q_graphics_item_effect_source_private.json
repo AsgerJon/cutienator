@@ -97,6 +97,7 @@
     ],
     "ritual_own_ZNK32QGraphicsItemEffectSourcePrivate6pixmapEN2Qt16CoordinateSystemEP6QPointN15QGraphicsEffect13PixmapPadModeE": [
       "address", "address", "int", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QGraphicsItemEffectSourcePrivate": ["address"]
   }
 }

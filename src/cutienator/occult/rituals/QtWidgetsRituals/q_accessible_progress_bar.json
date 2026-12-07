@@ -50,6 +50,7 @@
     ],
     "ritual_own_ZN22QAccessibleProgressBar15setCurrentValueERK8QVariant": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QAccessibleProgressBar": ["address"]
   }
 }

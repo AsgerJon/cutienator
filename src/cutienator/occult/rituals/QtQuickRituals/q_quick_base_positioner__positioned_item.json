@@ -82,6 +82,7 @@
     ],
     "ritual_set_20QQuickBasePositioner14PositionedItem13bottomPadding": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_meta_type_QQuickBasePositioner_PositionedItem": ["address"]
   }
 }

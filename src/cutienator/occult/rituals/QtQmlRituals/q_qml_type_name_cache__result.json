@@ -29,6 +29,7 @@
     "ritual_get_17QQmlTypeNameCache6Result11scriptIndex": ["int", "address"],
     "ritual_set_17QQmlTypeNameCache6Result11scriptIndex": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QQmlTypeNameCache_Result": ["address"]
   }
 }

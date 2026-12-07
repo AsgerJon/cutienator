@@ -30,6 +30,7 @@
     "ritual_get_12QStyleOption11styleObject": ["address", "address"],
     "ritual_set_12QStyleOption11styleObject": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QStyleOption": ["address"]
   }
 }

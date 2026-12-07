@@ -22,6 +22,7 @@
     ],
     "ritual_drop_QColorSpacePrivate_LUT__ssp_QColorTrcLut": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QColorSpacePrivate_LUT": ["address"]
   }
 }

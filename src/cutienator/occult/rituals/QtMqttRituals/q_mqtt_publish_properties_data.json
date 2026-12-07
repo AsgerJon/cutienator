@@ -59,6 +59,7 @@
     ],
     "ritual_set_26QMqttPublishPropertiesData14userProperties": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QMqttPublishPropertiesData": ["address"]
   }
 }

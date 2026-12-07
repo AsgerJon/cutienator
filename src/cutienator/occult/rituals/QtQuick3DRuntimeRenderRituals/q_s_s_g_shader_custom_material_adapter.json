@@ -199,6 +199,7 @@
     ],
     "ritual_get_31QSSGShaderCustomMaterialAdapter10m_material": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGShaderCustomMaterialAdapter": ["address"]
   }
 }

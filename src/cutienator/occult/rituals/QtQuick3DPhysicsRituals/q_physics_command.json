@@ -8,6 +8,9 @@
     "ritual_ZN15QPhysicsCommandD1Ev": ["nothing", "address"],
     "ritual_ZN15QPhysicsCommand7executeERK17QDynamicRigidBodyRN5physx11PxRigidBodyE": [
       "nothing", "address", "address", "address"
-    ]
+    ],
+    "ritual_ZN15QPhysicsCommandC1Ev": ["address"],
+    "ritual_take_QPhysicsCommand": ["bool", "address", "chars", "address"],
+    "ritual_meta_type_QPhysicsCommand": ["address"]
   }
 }

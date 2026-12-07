@@ -28,6 +28,35 @@ else:
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('Qt3DInput',)
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_qt3_d_input__input__quick__quick3_d_action',
+       'Quick3DAction'):
+          'Qt3DInput.Input.Quick.Quick3DAction',
+      ('_qt3_d_input__input__quick__quick3_d_axis',
+       'Quick3DAxis'):
+          'Qt3DInput.Input.Quick.Quick3DAxis',
+      ('_qt3_d_input__input__quick__quick3_d_input_chord',
+       'Quick3DInputChord'):
+          'Qt3DInput.Input.Quick.Quick3DInputChord',
+      ('_qt3_d_input__input__quick__quick3_d_input_sequence',
+       'Quick3DInputSequence'):
+          'Qt3DInput.Input.Quick.Quick3DInputSequence',
+      ('_qt3_d_input__input__quick__quick3_d_logical_device',
+       'Quick3DLogicalDevice'):
+          'Qt3DInput.Input.Quick.Quick3DLogicalDevice',
+      ('_qt3_d_input__input__quick__quick3_d_physical_device',
+       'Quick3DPhysicalDevice'):
+          'Qt3DInput.Input.Quick.Quick3DPhysicalDevice',
+      ('_qt3_d_input__quick_input_node_factory',
+       'QuickInputNodeFactory'):
+          'Qt3DInput.QuickInputNodeFactory',
+      ('_qt3_d_input__quick_input_node_factory',
+       'QuickInputNodeFactory.Type'):
+          'Qt3DInput.QuickInputNodeFactory.Type',
+  }
 
 
   def __getattr__(name: str) -> Any:

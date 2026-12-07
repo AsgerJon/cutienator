@@ -26,6 +26,7 @@
 #include <QtQml/private/qqmlsignalnames_p.h>
 #include <QtCore/private/qobject_p.h>
 #include <QtCore/qpointer.h>
+#include <cstring>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -71,6 +72,62 @@ inline void QQuickPropertyChangesParser::verifyList(
 }
 //  -----------------------------------------------------------------------
 
+//  A QQuickPropertyChangesParser that Python can take functions over in. Every QQuickPropertyChangesParser
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+typedef void (*CuteQQuickPropertyChangesParserCall0)(const void *, const QQmlRefPointer<QV4::CompiledData::CompilationUnit> *, const QList<const QV4::CompiledData::Binding *> *, int *);
+typedef void (*CuteQQuickPropertyChangesParserCall1)(const void *, QObject *, const QQmlRefPointer<QV4::ExecutableCompilationUnit> *, const QList<const QV4::CompiledData::Binding *> *, int *);
+class CuteQQuickPropertyChangesParser : public QQuickPropertyChangesParser {
+public:
+  using QQuickPropertyChangesParser::QQuickPropertyChangesParser;
+  CuteQQuickPropertyChangesParser(const QQuickPropertyChangesParser & other) : QQuickPropertyChangesParser(other) {}
+  void *taken[2] = {};
+
+  bool take(const char *key, void *call) {
+    if (!std::strcmp(key, "_ZN16QQmlCustomParser14verifyBindingsERK14QQmlRefPointerIN3QV412CompiledData15CompilationUnitEERK5QListIPKNS2_7BindingEE")) {
+      taken[0] = call;
+      return true;
+    }
+    if (!std::strcmp(key, "_ZN16QQmlCustomParser13applyBindingsEP7QObjectRK14QQmlRefPointerIN3QV425ExecutableCompilationUnitEERK5QListIPKNS3_12CompiledData7BindingEE")) {
+      taken[1] = call;
+      return true;
+    }
+    return false;
+  }
+
+  //  void QQuickPropertyChangesParser::verifyBindings(const
+  //      QQmlRefPointer<QV4::CompiledData::CompilationUnit>
+  //      &compilationUnit, const QList<const QV4::CompiledData::Binding *>
+  //      &props)
+  void verifyBindings(
+      const QQmlRefPointer<QV4::CompiledData::CompilationUnit> &compilationUnit,
+      const QList<const QV4::CompiledData::Binding *> &props) override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQQuickPropertyChangesParserCall0 cuteCall = reinterpret_cast<CuteQQuickPropertyChangesParserCall0>(taken[0]);
+      cuteCall(this, &compilationUnit, &props, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QQuickPropertyChangesParser::verifyBindings(compilationUnit, props);
+  }
+
+  //  void QQuickPropertyChangesParser::applyBindings(QObject *obj, const
+  //      QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit,
+  //      const QList<const QV4::CompiledData::Binding *> &bindings)
+  void applyBindings(
+      QObject *obj,
+      const QQmlRefPointer<QV4::ExecutableCompilationUnit> &compilationUnit,
+      const QList<const QV4::CompiledData::Binding *> &bindings) override {
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQQuickPropertyChangesParserCall1 cuteCall = reinterpret_cast<CuteQQuickPropertyChangesParserCall1>(taken[1]);
+      cuteCall(this, obj, &compilationUnit, &bindings, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QQuickPropertyChangesParser::applyBindings(obj, compilationUnit, bindings);
+  }
+};
+
 //  void QQuickPropertyChangesParser::verifyList(const
 //      QQmlRefPointer<QV4::CompiledData::CompilationUnit> &compilationUnit,
 //      const QV4::CompiledData::Binding *binding)
@@ -110,4 +167,31 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN27QQuickPropertyChangesParserD1Ev(
     QQuickPropertyChangesParser *self) {
   delete self;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  void QQuickPropertyChangesParser::verifyBindings(const
+//      QQmlRefPointer<QV4::CompiledData::CompilationUnit> &compilationUnit,
+//      const QList<const QV4::CompiledData::Binding *> &props)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN27QQuickPropertyChangesParser14verifyBindingsERK14QQmlRefPointerIN3QV412CompiledData15CompilationUnitEERK5QListIPKNS2_7BindingEE(
+    QQuickPropertyChangesParser *self,
+    const QQmlRefPointer<QV4::CompiledData::CompilationUnit> *compilationUnit,
+    const QList<const QV4::CompiledData::Binding *> *props) {
+  self->QQuickPropertyChangesParser::verifyBindings(
+      *compilationUnit,
+      *props);
+}
+
+//  a Python function taken by a CuteQQuickPropertyChangesParser, for the
+//      function named by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QQuickPropertyChangesParser(
+    QQuickPropertyChangesParser *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQQuickPropertyChangesParser *>(self)->take(key, call);
 }

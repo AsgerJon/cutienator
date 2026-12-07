@@ -55,6 +55,7 @@
     ],
     "ritual_drop_QQmlSignalNames__std_optional_QString": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlSignalNames": ["address"]
   }
 }

@@ -21,6 +21,7 @@
     ],
     "ritual_own_ZNK21QFSFileEngineIterator15currentFileInfoEv": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QFSFileEngineIterator": ["address"]
   }
 }

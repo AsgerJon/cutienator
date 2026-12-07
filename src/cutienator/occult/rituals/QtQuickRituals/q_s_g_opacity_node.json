@@ -22,6 +22,7 @@
     "ritual_get_14QSGOpacityNode18m_combined_opacity": ["double", "address"],
     "ritual_set_14QSGOpacityNode18m_combined_opacity": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_meta_type_QSGOpacityNode": ["address"]
   }
 }

@@ -16,6 +16,7 @@ import importlib
 from typing import TYPE_CHECKING
 
 __all__ = (
+    'QMatrix3x3',
     'BMP_FILEHDR',
     'BMP_INFOHDR',
     'DataPtrContainer',
@@ -337,7 +338,6 @@ __all__ = (
     'QVector3D',
     'QQuaternion',
     'QMatrix4x4',
-    'QMatrix3x3',
     'QVector2D',
     'QMovie',
     'QPAEventDispatcherGlib',
@@ -746,6 +746,7 @@ __all__ = (
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Any, List
 
+  from ._q_matrix3x3 import QMatrix3x3
   from ._b_m_p_f_i_l_e_h_d_r import BMP_FILEHDR
   from ._b_m_p_i_n_f_o_h_d_r import BMP_INFOHDR
   from ._data_ptr_container import DataPtrContainer
@@ -1067,7 +1068,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_vector3_d import QVector3D
   from ._q_quaternion import QQuaternion
   from ._q_matrix4x4 import QMatrix4x4
-  from ._q_matrix3x3 import QMatrix3x3
   from ._q_vector2_d import QVector2D
   from ._q_movie import QMovie
   from ._q_p_a_event_dispatcher_glib import QPAEventDispatcherGlib
@@ -1475,6 +1475,7 @@ else:
   #  Where each class is: the file that is brought in the first
   #  time the class is asked for.
   __class_files__ = {
+      'QMatrix3x3': '_q_matrix3x3',
       'BMP_FILEHDR': '_b_m_p_f_i_l_e_h_d_r',
       'BMP_INFOHDR': '_b_m_p_i_n_f_o_h_d_r',
       'DataPtrContainer': '_data_ptr_container',
@@ -1796,7 +1797,6 @@ else:
       'QVector3D': '_q_vector3_d',
       'QQuaternion': '_q_quaternion',
       'QMatrix4x4': '_q_matrix4x4',
-      'QMatrix3x3': '_q_matrix3x3',
       'QVector2D': '_q_vector2_d',
       'QMovie': '_q_movie',
       'QPAEventDispatcherGlib': '_q_p_a_event_dispatcher_glib',
@@ -2196,6 +2196,654 @@ else:
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QCss', 'QGuiSvg', 'QImageReaderWriterHelpers', 'QImageScale', 'QNativeInterface', 'QPdf', 'QTest',)
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_q_abstract_text_document_layout',
+       'QAbstractTextDocumentLayout.PaintContext'):
+          'QAbstractTextDocumentLayout.PaintContext',
+      ('_q_abstract_text_document_layout',
+       'QAbstractTextDocumentLayout.Selection'):
+          'QAbstractTextDocumentLayout.Selection',
+      ('_q_accessible',
+       'QAccessible.ActivationObserver'):
+          'QAccessible.ActivationObserver',
+      ('_q_accessible', 'QAccessible.State'): 'QAccessible.State',
+      ('_q_backing_store_default_compositor',
+       'QBackingStoreDefaultCompositor.PerQuadData'):
+          'QBackingStoreDefaultCompositor.PerQuadData',
+      ('_q_backing_store_rhi_support',
+       'QBackingStoreRhiSupport.SwapchainData'):
+          'QBackingStoreRhiSupport.SwapchainData',
+      ('_q_clip_data', 'QClipData.ClipLine'): 'QClipData.ClipLine',
+      ('_q_color', 'QColor.CT'): 'QColor.CT',
+      ('_q_color_space',
+       'QColorSpace.PrimaryPoints'):
+          'QColorSpace.PrimaryPoints',
+      ('_q_color_space_private',
+       'QColorSpacePrivate.LUT'):
+          'QColorSpacePrivate.LUT',
+      ('_q_color_space_private',
+       'QColorSpacePrivate.TransferElement'):
+          'QColorSpacePrivate.TransferElement',
+      ('_q_cosmetic_stroker',
+       'QCosmeticStroker.Point'):
+          'QCosmeticStroker.Point',
+      ('_q_cosmetic_stroker',
+       'QCosmeticStroker.PointF'):
+          'QCosmeticStroker.PointF',
+      ('_q_css__animation_rule', 'AnimationRule'): 'QCss.AnimationRule',
+      ('_q_css__animation_rule',
+       'AnimationRule.AnimationRuleSet'):
+          'QCss.AnimationRule.AnimationRuleSet',
+      ('_q_css__attribute_selector',
+       'AttributeSelector'):
+          'QCss.AttributeSelector',
+      ('_q_css__background_data', 'BackgroundData'): 'QCss.BackgroundData',
+      ('_q_css__basic_selector', 'BasicSelector'): 'QCss.BasicSelector',
+      ('_q_css__border_data', 'BorderData'): 'QCss.BorderData',
+      ('_q_css__brush_data', 'BrushData'): 'QCss.BrushData',
+      ('_q_css__color_data', 'ColorData'): 'QCss.ColorData',
+      ('_q_css__declaration', 'Declaration'): 'QCss.Declaration',
+      ('_q_css__declaration',
+       'Declaration.DeclarationData'):
+          'QCss.Declaration.DeclarationData',
+      ('_q_css__import_rule', 'ImportRule'): 'QCss.ImportRule',
+      ('_q_css__length_data', 'LengthData'): 'QCss.LengthData',
+      ('_q_css__media_rule', 'MediaRule'): 'QCss.MediaRule',
+      ('_q_css__page_rule', 'PageRule'): 'QCss.PageRule',
+      ('_q_css__parser', 'Parser'): 'QCss.Parser',
+      ('_q_css__pseudo', 'Pseudo'): 'QCss.Pseudo',
+      ('_q_css__scanner', 'Scanner'): 'QCss.Scanner',
+      ('_q_css__selector', 'Selector'): 'QCss.Selector',
+      ('_q_css__style_rule', 'StyleRule'): 'QCss.StyleRule',
+      ('_q_css__style_selector', 'StyleSelector'): 'QCss.StyleSelector',
+      ('_q_css__style_selector',
+       'StyleSelector.NodePtr'):
+          'QCss.StyleSelector.NodePtr',
+      ('_q_css__style_sheet', 'StyleSheet'): 'QCss.StyleSheet',
+      ('_q_css__symbol', 'Symbol'): 'QCss.Symbol',
+      ('_q_css__value', 'Value'): 'QCss.Value',
+      ('_q_css__value_extractor', 'ValueExtractor'): 'QCss.ValueExtractor',
+      ('_q_d_bus_listener',
+       'QDBusListener.ChangeSignal'):
+          'QDBusListener.ChangeSignal',
+      ('_q_d_bus_listener',
+       'QDBusListener.DBusKey'):
+          'QDBusListener.DBusKey',
+      ('_q_file_system_model_private',
+       'QFileSystemModelPrivate.Fetching'):
+          'QFileSystemModelPrivate.Fetching',
+      ('_q_file_system_model_private',
+       'QFileSystemModelPrivate.QFileSystemNode'):
+          'QFileSystemModelPrivate.QFileSystemNode',
+      ('_q_font', 'QFont.Tag'): 'QFont.Tag',
+      ('_q_font_cache', 'QFontCache.Engine'): 'QFontCache.Engine',
+      ('_q_font_cache', 'QFontCache.Key'): 'QFontCache.Key',
+      ('_q_font_database_private',
+       'QFontDatabasePrivate.ApplicationFont'):
+          'QFontDatabasePrivate.ApplicationFont',
+      ('_q_font_database_private',
+       'QFontDatabasePrivate.ApplicationFont.Properties'):
+          'QFontDatabasePrivate.ApplicationFont.Properties',
+      ('_q_font_engine', 'QFontEngine.FaceData'): 'QFontEngine.FaceData',
+      ('_q_font_engine', 'QFontEngine.FaceId'): 'QFontEngine.FaceId',
+      ('_q_font_engine', 'QFontEngine.Glyph'): 'QFontEngine.Glyph',
+      ('_q_font_engine',
+       'QFontEngine.GlyphCacheEntry'):
+          'QFontEngine.GlyphCacheEntry',
+      ('_q_font_engine', 'QFontEngine.Holder'): 'QFontEngine.Holder',
+      ('_q_font_engine', 'QFontEngine.KernPair'): 'QFontEngine.KernPair',
+      ('_q_font_engine', 'QFontEngine.Properties'): 'QFontEngine.Properties',
+      ('_q_gles2_buffer',
+       'QGles2Buffer.UsageState'):
+          'QGles2Buffer.UsageState',
+      ('_q_gles2_command_buffer',
+       'QGles2CommandBuffer.Command'):
+          'QGles2CommandBuffer.Command',
+      ('_q_gles2_command_buffer',
+       'QGles2CommandBuffer.Command.Args'):
+          'QGles2CommandBuffer.Command.Args',
+      ('_q_gles2_command_buffer',
+       'QGles2CommandBuffer.ComputePassState'):
+          'QGles2CommandBuffer.ComputePassState',
+      ('_q_gles2_command_buffer',
+       'QGles2CommandBuffer.GraphicsPassState'):
+          'QGles2CommandBuffer.GraphicsPassState',
+      ('_q_gles2_command_buffer',
+       'QGles2CommandBuffer.GraphicsPassState.Blend'):
+          'QGles2CommandBuffer.GraphicsPassState.Blend',
+      ('_q_gles2_command_buffer',
+       'QGles2CommandBuffer.GraphicsPassState.ColorMask'):
+          'QGles2CommandBuffer.GraphicsPassState.ColorMask',
+      ('_q_gles2_command_buffer',
+       'QGles2CommandBuffer.GraphicsPassState.StencilFace'):
+          'QGles2CommandBuffer.GraphicsPassState.StencilFace',
+      ('_q_gles2_command_buffer',
+       'QGles2CommandBuffer.TextureUnitState'):
+          'QGles2CommandBuffer.TextureUnitState',
+      ('_q_gles2_texture',
+       'QGles2Texture.UsageState'):
+          'QGles2Texture.UsageState',
+      ('_q_gradient', 'QGradient.QGradientData'): 'QGradient.QGradientData',
+      ('_q_gui_application_private',
+       'QGuiApplicationPrivate.QLastCursorPosition'):
+          'QGuiApplicationPrivate.QLastCursorPosition',
+      ('_q_gui_application_private',
+       'QGuiApplicationPrivate.SynthesizedMouseData'):
+          'QGuiApplicationPrivate.SynthesizedMouseData',
+      ('_q_gui_application_private',
+       'QGuiApplicationPrivate.TabletPointData'):
+          'QGuiApplicationPrivate.TabletPointData',
+      ('_q_high_dpi_scaling',
+       'QHighDpiScaling.Point'):
+          'QHighDpiScaling.Point',
+      ('_q_high_dpi_scaling',
+       'QHighDpiScaling.ScaleAndOrigin'):
+          'QHighDpiScaling.ScaleAndOrigin',
+      ('_q_high_dpi_scaling',
+       'QHighDpiScaling.ScreenFactor'):
+          'QHighDpiScaling.ScreenFactor',
+      ('_q_icon_engine',
+       'QIconEngine.ScaledPixmapArgument'):
+          'QIconEngine.ScaledPixmapArgument',
+      ('_q_image_data',
+       'QImageData.ImageSizeParameters'):
+          'QImageData.ImageSizeParameters',
+      ('_q_image_reader_writer_helpers___qt_built_in_format_struct',
+       '_qt_BuiltInFormatStruct'):
+          'QImageReaderWriterHelpers._qt_BuiltInFormatStruct',
+      ('_q_image_scale__q_image_scale_info',
+       'QImageScaleInfo'):
+          'QImageScale.QImageScaleInfo',
+      ('_q_input_method_event',
+       'QInputMethodEvent.Attribute'):
+          'QInputMethodEvent.Attribute',
+      ('_q_input_method_query_event',
+       'QInputMethodQueryEvent.QueryPair'):
+          'QInputMethodQueryEvent.QueryPair',
+      ('_q_message_dialog_options',
+       'QMessageDialogOptions.CustomButton'):
+          'QMessageDialogOptions.CustomButton',
+      ('_q_metal_shader_resource_bindings',
+       'QMetalShaderResourceBindings.BoundResourceData'):
+          'QMetalShaderResourceBindings.BoundResourceData',
+      ('_q_metal_shader_resource_bindings',
+       'QMetalShaderResourceBindings.BoundSampledTextureData'):
+          'QMetalShaderResourceBindings.BoundSampledTextureData',
+      ('_q_metal_shader_resource_bindings',
+       'QMetalShaderResourceBindings.BoundStorageBufferData'):
+          'QMetalShaderResourceBindings.BoundStorageBufferData',
+      ('_q_metal_shader_resource_bindings',
+       'QMetalShaderResourceBindings.BoundStorageImageData'):
+          'QMetalShaderResourceBindings.BoundStorageImageData',
+      ('_q_metal_shader_resource_bindings',
+       'QMetalShaderResourceBindings.BoundUniformBufferData'):
+          'QMetalShaderResourceBindings.BoundUniformBufferData',
+      ('_q_native_interface__private__q_e_g_l_integration',
+       'QEGLIntegration'):
+          'QNativeInterface.Private.QEGLIntegration',
+      ('_q_native_interface__private__q_e_g_l_integration',
+       'QEGLIntegration.TypeInfo'):
+          'QNativeInterface.Private.QEGLIntegration.TypeInfo',
+      ('_q_native_interface__private__q_evdev_key_mapper',
+       'QEvdevKeyMapper'):
+          'QNativeInterface.Private.QEvdevKeyMapper',
+      ('_q_native_interface__private__q_evdev_key_mapper',
+       'QEvdevKeyMapper.TypeInfo'):
+          'QNativeInterface.Private.QEvdevKeyMapper.TypeInfo',
+      ('_q_native_interface__private__q_g_l_x_integration',
+       'QGLXIntegration'):
+          'QNativeInterface.Private.QGLXIntegration',
+      ('_q_native_interface__private__q_g_l_x_integration',
+       'QGLXIntegration.TypeInfo'):
+          'QNativeInterface.Private.QGLXIntegration.TypeInfo',
+      ('_q_native_interface__private__q_vsp2_screen',
+       'QVsp2Screen'):
+          'QNativeInterface.Private.QVsp2Screen',
+      ('_q_native_interface__private__q_vsp2_screen',
+       'QVsp2Screen.TypeInfo'):
+          'QNativeInterface.Private.QVsp2Screen.TypeInfo',
+      ('_q_native_interface__private__q_vx_key_mapper',
+       'QVxKeyMapper'):
+          'QNativeInterface.Private.QVxKeyMapper',
+      ('_q_native_interface__private__q_vx_key_mapper',
+       'QVxKeyMapper.TypeInfo'):
+          'QNativeInterface.Private.QVxKeyMapper.TypeInfo',
+      ('_q_native_interface__private__q_wayland_window',
+       'QWaylandWindow'):
+          'QNativeInterface.Private.QWaylandWindow',
+      ('_q_native_interface__private__q_wayland_window',
+       'QWaylandWindow.TypeInfo'):
+          'QNativeInterface.Private.QWaylandWindow.TypeInfo',
+      ('_q_native_interface__private__q_xcb_screen',
+       'QXcbScreen'):
+          'QNativeInterface.Private.QXcbScreen',
+      ('_q_native_interface__private__q_xcb_screen',
+       'QXcbScreen.TypeInfo'):
+          'QNativeInterface.Private.QXcbScreen.TypeInfo',
+      ('_q_native_interface__private__q_xcb_window',
+       'QXcbWindow'):
+          'QNativeInterface.Private.QXcbWindow',
+      ('_q_native_interface__private__q_xcb_window',
+       'QXcbWindow.TypeInfo'):
+          'QNativeInterface.Private.QXcbWindow.TypeInfo',
+      ('_q_native_interface__q_e_g_l_context',
+       'QEGLContext'):
+          'QNativeInterface.QEGLContext',
+      ('_q_native_interface__q_e_g_l_context',
+       'QEGLContext.TypeInfo'):
+          'QNativeInterface.QEGLContext.TypeInfo',
+      ('_q_native_interface__q_g_l_x_context',
+       'QGLXContext'):
+          'QNativeInterface.QGLXContext',
+      ('_q_native_interface__q_g_l_x_context',
+       'QGLXContext.TypeInfo'):
+          'QNativeInterface.QGLXContext.TypeInfo',
+      ('_q_native_interface__q_wayland_application',
+       'QWaylandApplication'):
+          'QNativeInterface.QWaylandApplication',
+      ('_q_native_interface__q_wayland_application',
+       'QWaylandApplication.TypeInfo'):
+          'QNativeInterface.QWaylandApplication.TypeInfo',
+      ('_q_native_interface__q_wayland_screen',
+       'QWaylandScreen'):
+          'QNativeInterface.QWaylandScreen',
+      ('_q_native_interface__q_wayland_screen',
+       'QWaylandScreen.TypeInfo'):
+          'QNativeInterface.QWaylandScreen.TypeInfo',
+      ('_q_native_interface__q_x11_application',
+       'QX11Application'):
+          'QNativeInterface.QX11Application',
+      ('_q_native_interface__q_x11_application',
+       'QX11Application.TypeInfo'):
+          'QNativeInterface.QX11Application.TypeInfo',
+      ('_q_open_g_l_config', 'QOpenGLConfig.Gpu'): 'QOpenGLConfig.Gpu',
+      ('_q_open_g_l_extra_functions_private',
+       'QOpenGLExtraFunctionsPrivate.Functions'):
+          'QOpenGLExtraFunctionsPrivate.Functions',
+      ('_q_open_g_l_functions_private',
+       'QOpenGLFunctionsPrivate.Functions'):
+          'QOpenGLFunctionsPrivate.Functions',
+      ('_q_open_g_l_program_binary_cache',
+       'QOpenGLProgramBinaryCache.MemCacheEntry'):
+          'QOpenGLProgramBinaryCache.MemCacheEntry',
+      ('_q_open_g_l_program_binary_cache',
+       'QOpenGLProgramBinaryCache.ProgramDesc'):
+          'QOpenGLProgramBinaryCache.ProgramDesc',
+      ('_q_open_g_l_program_binary_cache',
+       'QOpenGLProgramBinaryCache.ShaderDesc'):
+          'QOpenGLProgramBinaryCache.ShaderDesc',
+      ('_q_page_ranges', 'QPageRanges.Range'): 'QPageRanges.Range',
+      ('_q_painter', 'QPainter.PixmapFragment'): 'QPainter.PixmapFragment',
+      ('_q_painter_path', 'QPainterPath.Element'): 'QPainterPath.Element',
+      ('_q_painter_private',
+       'QPainterPrivate.QPaintEngineDestructor'):
+          'QPainterPrivate.QPaintEngineDestructor',
+      ('_q_palette_private', 'QPalettePrivate.Data'): 'QPalettePrivate.Data',
+      ('_q_path_segments',
+       'QPathSegments.Intersection'):
+          'QPathSegments.Intersection',
+      ('_q_path_segments', 'QPathSegments.Segment'): 'QPathSegments.Segment',
+      ('_q_pdf__byte_stream', 'ByteStream'): 'QPdf.ByteStream',
+      ('_q_pdf__stroker', 'Stroker'): 'QPdf.Stroker',
+      ('_q_pdf_engine_private',
+       'QPdfEnginePrivate.AttachmentInfo'):
+          'QPdfEnginePrivate.AttachmentInfo',
+      ('_q_pdf_engine_private',
+       'QPdfEnginePrivate.DestInfo'):
+          'QPdfEnginePrivate.DestInfo',
+      ('_q_pdf_engine_private',
+       'QPdfEnginePrivate.ShadingFunctionResult'):
+          'QPdfEnginePrivate.ShadingFunctionResult',
+      ('_q_pixmap_cache', 'QPixmapCache.Key'): 'QPixmapCache.Key',
+      ('_q_pixmap_cache', 'QPixmapCache.KeyData'): 'QPixmapCache.KeyData',
+      ('_q_platform_screen', 'QPlatformScreen.Mode'): 'QPlatformScreen.Mode',
+      ('_q_pointing_device_private',
+       'QPointingDevicePrivate.EventPointData'):
+          'QPointingDevicePrivate.EventPointData',
+      ('_q_quaternion', 'QQuaternion.Axes'): 'QQuaternion.Axes',
+      ('_q_quaternion', 'QQuaternion.Axis'): 'QQuaternion.Axis',
+      ('_q_raster_paint_engine_state',
+       'QRasterPaintEngineState.Flags'):
+          'QRasterPaintEngineState.Flags',
+      ('_q_region', 'QRegion.QRegionData'): 'QRegion.QRegionData',
+      ('_q_rhi_buffer',
+       'QRhiBuffer.NativeBuffer'):
+          'QRhiBuffer.NativeBuffer',
+      ('_q_rhi_gles2', 'QRhiGles2.Caps'): 'QRhiGles2.Caps',
+      ('_q_rhi_gles2',
+       'QRhiGles2.DeferredReleaseEntry'):
+          'QRhiGles2.DeferredReleaseEntry',
+      ('_q_rhi_gles2',
+       'QRhiGles2.OffscreenFrame'):
+          'QRhiGles2.OffscreenFrame',
+      ('_q_rhi_gles2',
+       'QRhiGles2.PipelineCacheData'):
+          'QRhiGles2.PipelineCacheData',
+      ('_q_rhi_gles2', 'QRhiGles2.Scratch'): 'QRhiGles2.Scratch',
+      ('_q_rhi_gles2',
+       'QRhiGles2.Scratch.SeparateSampler'):
+          'QRhiGles2.Scratch.SeparateSampler',
+      ('_q_rhi_gles2',
+       'QRhiGles2.Scratch.SeparateTexture'):
+          'QRhiGles2.Scratch.SeparateTexture',
+      ('_q_rhi_gles2',
+       'QRhiGles2.Scratch.data32_t'):
+          'QRhiGles2.Scratch.data32_t',
+      ('_q_rhi_graphics_pipeline',
+       'QRhiGraphicsPipeline.StencilOpState'):
+          'QRhiGraphicsPipeline.StencilOpState',
+      ('_q_rhi_graphics_pipeline',
+       'QRhiGraphicsPipeline.TargetBlend'):
+          'QRhiGraphicsPipeline.TargetBlend',
+      ('_q_rhi_metal', 'QRhiMetal.TessDrawArgs'): 'QRhiMetal.TessDrawArgs',
+      ('_q_rhi_metal',
+       'QRhiMetal.TessDrawArgs.IndexedArgs'):
+          'QRhiMetal.TessDrawArgs.IndexedArgs',
+      ('_q_rhi_metal',
+       'QRhiMetal.TessDrawArgs.NonIndexedArgs'):
+          'QRhiMetal.TessDrawArgs.NonIndexedArgs',
+      ('_q_rhi_pass_resource_tracker',
+       'QRhiPassResourceTracker.Buffer'):
+          'QRhiPassResourceTracker.Buffer',
+      ('_q_rhi_pass_resource_tracker',
+       'QRhiPassResourceTracker.Texture'):
+          'QRhiPassResourceTracker.Texture',
+      ('_q_rhi_pass_resource_tracker',
+       'QRhiPassResourceTracker.UsageState'):
+          'QRhiPassResourceTracker.UsageState',
+      ('_q_rhi_render_buffer',
+       'QRhiRenderBuffer.NativeRenderBuffer'):
+          'QRhiRenderBuffer.NativeRenderBuffer',
+      ('_q_rhi_render_target_attachment_tracker',
+       'QRhiRenderTargetAttachmentTracker.ResId'):
+          'QRhiRenderTargetAttachmentTracker.ResId',
+      ('_q_rhi_resource_update_batch_private',
+       'QRhiResourceUpdateBatchPrivate.BufferOp'):
+          'QRhiResourceUpdateBatchPrivate.BufferOp',
+      ('_q_rhi_resource_update_batch_private',
+       'QRhiResourceUpdateBatchPrivate.TextureOp'):
+          'QRhiResourceUpdateBatchPrivate.TextureOp',
+      ('_q_rhi_shader_resource_binding',
+       'QRhiShaderResourceBinding.Data'):
+          'QRhiShaderResourceBinding.Data',
+      ('_q_rhi_shader_resource_binding',
+       'QRhiShaderResourceBinding.Data.StorageBufferData'):
+          'QRhiShaderResourceBinding.Data.StorageBufferData',
+      ('_q_rhi_shader_resource_binding',
+       'QRhiShaderResourceBinding.Data.StorageImageData'):
+          'QRhiShaderResourceBinding.Data.StorageImageData',
+      ('_q_rhi_shader_resource_binding',
+       'QRhiShaderResourceBinding.Data.TextureAndOrSamplerData'):
+          'QRhiShaderResourceBinding.Data.TextureAndOrSamplerData',
+      ('_q_rhi_shader_resource_binding',
+       'QRhiShaderResourceBinding.Data.UniformBufferData'):
+          'QRhiShaderResourceBinding.Data.UniformBufferData',
+      ('_q_rhi_shader_resource_binding',
+       'QRhiShaderResourceBinding.TextureAndSampler'):
+          'QRhiShaderResourceBinding.TextureAndSampler',
+      ('_q_rhi_shading_rate_map',
+       'QRhiShadingRateMap.NativeShadingRateMap'):
+          'QRhiShadingRateMap.NativeShadingRateMap',
+      ('_q_rhi_texture',
+       'QRhiTexture.NativeTexture'):
+          'QRhiTexture.NativeTexture',
+      ('_q_rhi_texture', 'QRhiTexture.ViewFormat'): 'QRhiTexture.ViewFormat',
+      ('_q_rhi_vulkan',
+       'QRhiVulkan.BufferReadback'):
+          'QRhiVulkan.BufferReadback',
+      ('_q_rhi_vulkan',
+       'QRhiVulkan.DeferredReleaseEntry'):
+          'QRhiVulkan.DeferredReleaseEntry',
+      ('_q_rhi_vulkan',
+       'QRhiVulkan.DescriptorPoolData'):
+          'QRhiVulkan.DescriptorPoolData',
+      ('_q_rhi_vulkan',
+       'QRhiVulkan.OffscreenFrame'):
+          'QRhiVulkan.OffscreenFrame',
+      ('_q_rhi_vulkan',
+       'QRhiVulkan.TextureReadback'):
+          'QRhiVulkan.TextureReadback',
+      ('_q_screen_private',
+       'QScreenPrivate.UpdateEmitter'):
+          'QScreenPrivate.UpdateEmitter',
+      ('_q_shader', 'QShader.NativeShaderInfo'): 'QShader.NativeShaderInfo',
+      ('_q_shader',
+       'QShader.SeparateToCombinedImageSamplerMapping'):
+          'QShader.SeparateToCombinedImageSamplerMapping',
+      ('_q_shader_description',
+       'QShaderDescription.BlockVariable'):
+          'QShaderDescription.BlockVariable',
+      ('_q_shader_description',
+       'QShaderDescription.BuiltinVariable'):
+          'QShaderDescription.BuiltinVariable',
+      ('_q_shader_description',
+       'QShaderDescription.InOutVariable'):
+          'QShaderDescription.InOutVariable',
+      ('_q_shader_description',
+       'QShaderDescription.PushConstantBlock'):
+          'QShaderDescription.PushConstantBlock',
+      ('_q_shader_description',
+       'QShaderDescription.StorageBlock'):
+          'QShaderDescription.StorageBlock',
+      ('_q_shader_description',
+       'QShaderDescription.UniformBlock'):
+          'QShaderDescription.UniformBlock',
+      ('_q_stroker_ops', 'QStrokerOps.Element'): 'QStrokerOps.Element',
+      ('_q_test__q_touch_event_sequence',
+       'QTouchEventSequence'):
+          'QTest.QTouchEventSequence',
+      ('_q_text_block', 'QTextBlock.iterator'): 'QTextBlock.iterator',
+      ('_q_text_engine',
+       'QTextEngine.FontEngineCache'):
+          'QTextEngine.FontEngineCache',
+      ('_q_text_engine',
+       'QTextEngine.ItemDecoration'):
+          'QTextEngine.ItemDecoration',
+      ('_q_text_engine', 'QTextEngine.LayoutData'): 'QTextEngine.LayoutData',
+      ('_q_text_engine',
+       'QTextEngine.SpecialData'):
+          'QTextEngine.SpecialData',
+      ('_q_text_frame', 'QTextFrame.iterator'): 'QTextFrame.iterator',
+      ('_q_text_html_importer',
+       'QTextHtmlImporter.List'):
+          'QTextHtmlImporter.List',
+      ('_q_text_html_importer',
+       'QTextHtmlImporter.RowColSpanInfo'):
+          'QTextHtmlImporter.RowColSpanInfo',
+      ('_q_text_html_importer',
+       'QTextHtmlImporter.Table'):
+          'QTextHtmlImporter.Table',
+      ('_q_text_html_importer',
+       'QTextHtmlImporter.TableCellIterator'):
+          'QTextHtmlImporter.TableCellIterator',
+      ('_q_text_html_parser',
+       'QTextHtmlParser.ExternalStyleSheet'):
+          'QTextHtmlParser.ExternalStyleSheet',
+      ('_q_text_layout',
+       'QTextLayout.FormatRange'):
+          'QTextLayout.FormatRange',
+      ('_q_text_markdown_writer',
+       'QTextMarkdownWriter.ListInfo'):
+          'QTextMarkdownWriter.ListInfo',
+      ('_q_text_option', 'QTextOption.Tab'): 'QTextOption.Tab',
+      ('_q_texture_glyph_cache',
+       'QTextureGlyphCache.Coord'):
+          'QTextureGlyphCache.Coord',
+      ('_q_texture_glyph_cache',
+       'QTextureGlyphCache.GlyphAndSubPixelPosition'):
+          'QTextureGlyphCache.GlyphAndSubPixelPosition',
+      ('_q_transform', 'QTransform.Affine'): 'QTransform.Affine',
+      ('_q_undo_stack_private',
+       'QUndoStackPrivate.ActionState'):
+          'QUndoStackPrivate.ActionState',
+      ('_q_vector_path', 'QVectorPath.CacheEntry'): 'QVectorPath.CacheEntry',
+      ('_q_vector_path_converter',
+       'QVectorPathConverter.QVectorPathData'):
+          'QVectorPathConverter.QVectorPathData',
+      ('_q_vk_buffer', 'QVkBuffer.DynamicUpdate'): 'QVkBuffer.DynamicUpdate',
+      ('_q_vk_buffer', 'QVkBuffer.UsageState'): 'QVkBuffer.UsageState',
+      ('_q_vk_command_buffer',
+       'QVkCommandBuffer.Command'):
+          'QVkCommandBuffer.Command',
+      ('_q_vk_command_buffer',
+       'QVkCommandBuffer.Command.Args'):
+          'QVkCommandBuffer.Command.Args',
+      ('_q_vk_command_buffer',
+       'QVkCommandBuffer.ComputePassState'):
+          'QVkCommandBuffer.ComputePassState',
+      ('_q_vk_command_buffer',
+       'QVkCommandBuffer.ComputePassState.AccessFlagsAndIsNew'):
+          'QVkCommandBuffer.ComputePassState.AccessFlagsAndIsNew',
+      ('_q_vk_shader_resource_bindings',
+       'QVkShaderResourceBindings.BoundResourceData'):
+          'QVkShaderResourceBindings.BoundResourceData',
+      ('_q_vk_shader_resource_bindings',
+       'QVkShaderResourceBindings.BoundSampledTextureData'):
+          'QVkShaderResourceBindings.BoundSampledTextureData',
+      ('_q_vk_shader_resource_bindings',
+       'QVkShaderResourceBindings.BoundStorageBufferData'):
+          'QVkShaderResourceBindings.BoundStorageBufferData',
+      ('_q_vk_shader_resource_bindings',
+       'QVkShaderResourceBindings.BoundStorageImageData'):
+          'QVkShaderResourceBindings.BoundStorageImageData',
+      ('_q_vk_shader_resource_bindings',
+       'QVkShaderResourceBindings.BoundUniformBufferData'):
+          'QVkShaderResourceBindings.BoundUniformBufferData',
+      ('_q_vk_swap_chain',
+       'QVkSwapChain.FrameResources'):
+          'QVkSwapChain.FrameResources',
+      ('_q_vk_swap_chain',
+       'QVkSwapChain.ImageResources'):
+          'QVkSwapChain.ImageResources',
+      ('_q_vk_texture', 'QVkTexture.UsageState'): 'QVkTexture.UsageState',
+      ('_q_vulkan_window_private',
+       'QVulkanWindowPrivate.FrameResources'):
+          'QVulkanWindowPrivate.FrameResources',
+      ('_q_vulkan_window_private',
+       'QVulkanWindowPrivate.ImageResources'):
+          'QVulkanWindowPrivate.ImageResources',
+      ('_q_window_system_interface',
+       'QWindowSystemInterface.AsynchronousDelivery'):
+          'QWindowSystemInterface.AsynchronousDelivery',
+      ('_q_window_system_interface',
+       'QWindowSystemInterface.DefaultDelivery'):
+          'QWindowSystemInterface.DefaultDelivery',
+      ('_q_window_system_interface',
+       'QWindowSystemInterface.SynchronousDelivery'):
+          'QWindowSystemInterface.SynchronousDelivery',
+      ('_q_window_system_interface',
+       'QWindowSystemInterface.TouchPoint'):
+          'QWindowSystemInterface.TouchPoint',
+      ('_q_window_system_interface_private',
+       'QWindowSystemInterfacePrivate.ApplicationStateChangedEvent'):
+          'QWindowSystemInterfacePrivate.ApplicationStateChangedEvent',
+      ('_q_window_system_interface_private',
+       'QWindowSystemInterfacePrivate.CloseEvent'):
+          'QWindowSystemInterfacePrivate.CloseEvent',
+      ('_q_window_system_interface_private',
+       'QWindowSystemInterfacePrivate.ContextMenuEvent'):
+          'QWindowSystemInterfacePrivate.ContextMenuEvent',
+      ('_q_window_system_interface_private',
+       'QWindowSystemInterfacePrivate.EnterEvent'):
+          'QWindowSystemInterfacePrivate.EnterEvent',
+      ('_q_window_system_interface_private',
+       'QWindowSystemInterfacePrivate.ExposeEvent'):
+          'QWindowSystemInterfacePrivate.ExposeEvent',
+      ('_q_window_system_interface_private',
+       'QWindowSystemInterfacePrivate.FileOpenEvent'):
+          'QWindowSystemInterfacePrivate.FileOpenEvent',
+      ('_q_window_system_interface_private',
+       'QWindowSystemInterfacePrivate.FlushEventsEvent'):
+          'QWindowSystemInterfacePrivate.FlushEventsEvent',
+      ('_q_window_system_interface_private',
+       'QWindowSystemInterfacePrivate.FocusWindowEvent'):
+          'QWindowSystemInterfacePrivate.FocusWindowEvent',
+      ('_q_window_system_interface_private',
+       'QWindowSystemInterfacePrivate.GeometryChangeEvent'):
+          'QWindowSystemInterfacePrivate.GeometryChangeEvent',
+      ('_q_window_system_interface_private',
+       'QWindowSystemInterfacePrivate.GestureEvent'):
+          'QWindowSystemInterfacePrivate.GestureEvent',
+      ('_q_window_system_interface_private',
+       'QWindowSystemInterfacePrivate.InputEvent'):
+          'QWindowSystemInterfacePrivate.InputEvent',
+      ('_q_window_system_interface_private',
+       'QWindowSystemInterfacePrivate.KeyEvent'):
+          'QWindowSystemInterfacePrivate.KeyEvent',
+      ('_q_window_system_interface_private',
+       'QWindowSystemInterfacePrivate.LeaveEvent'):
+          'QWindowSystemInterfacePrivate.LeaveEvent',
+      ('_q_window_system_interface_private',
+       'QWindowSystemInterfacePrivate.MouseEvent'):
+          'QWindowSystemInterfacePrivate.MouseEvent',
+      ('_q_window_system_interface_private',
+       'QWindowSystemInterfacePrivate.PaintEvent'):
+          'QWindowSystemInterfacePrivate.PaintEvent',
+      ('_q_window_system_interface_private',
+       'QWindowSystemInterfacePrivate.PlatformPanelEvent'):
+          'QWindowSystemInterfacePrivate.PlatformPanelEvent',
+      ('_q_window_system_interface_private',
+       'QWindowSystemInterfacePrivate.PointerEvent'):
+          'QWindowSystemInterfacePrivate.PointerEvent',
+      ('_q_window_system_interface_private',
+       'QWindowSystemInterfacePrivate.SafeAreaMarginsChangedEvent'):
+          'QWindowSystemInterfacePrivate.SafeAreaMarginsChangedEvent',
+      ('_q_window_system_interface_private',
+       'QWindowSystemInterfacePrivate.ScreenGeometryEvent'):
+          'QWindowSystemInterfacePrivate.ScreenGeometryEvent',
+      ('_q_window_system_interface_private',
+       'QWindowSystemInterfacePrivate.ScreenLogicalDotsPerInchEvent'):
+          'QWindowSystemInterfacePrivate.ScreenLogicalDotsPerInchEvent',
+      ('_q_window_system_interface_private',
+       'QWindowSystemInterfacePrivate.ScreenOrientationEvent'):
+          'QWindowSystemInterfacePrivate.ScreenOrientationEvent',
+      ('_q_window_system_interface_private',
+       'QWindowSystemInterfacePrivate.ScreenRefreshRateEvent'):
+          'QWindowSystemInterfacePrivate.ScreenRefreshRateEvent',
+      ('_q_window_system_interface_private',
+       'QWindowSystemInterfacePrivate.TabletEnterProximityEvent'):
+          'QWindowSystemInterfacePrivate.TabletEnterProximityEvent',
+      ('_q_window_system_interface_private',
+       'QWindowSystemInterfacePrivate.TabletEvent'):
+          'QWindowSystemInterfacePrivate.TabletEvent',
+      ('_q_window_system_interface_private',
+       'QWindowSystemInterfacePrivate.TabletLeaveProximityEvent'):
+          'QWindowSystemInterfacePrivate.TabletLeaveProximityEvent',
+      ('_q_window_system_interface_private',
+       'QWindowSystemInterfacePrivate.ThemeChangeEvent'):
+          'QWindowSystemInterfacePrivate.ThemeChangeEvent',
+      ('_q_window_system_interface_private',
+       'QWindowSystemInterfacePrivate.TouchEvent'):
+          'QWindowSystemInterfacePrivate.TouchEvent',
+      ('_q_window_system_interface_private',
+       'QWindowSystemInterfacePrivate.UserEvent'):
+          'QWindowSystemInterfacePrivate.UserEvent',
+      ('_q_window_system_interface_private',
+       'QWindowSystemInterfacePrivate.WheelEvent'):
+          'QWindowSystemInterfacePrivate.WheelEvent',
+      ('_q_window_system_interface_private',
+       'QWindowSystemInterfacePrivate.WindowDevicePixelRatioChangedEvent'):
+          'QWindowSystemInterfacePrivate.WindowDevicePixelRatioChangedEvent',
+      ('_q_window_system_interface_private',
+       'QWindowSystemInterfacePrivate.WindowScreenChangedEvent'):
+          'QWindowSystemInterfacePrivate.WindowScreenChangedEvent',
+      ('_q_window_system_interface_private',
+       'QWindowSystemInterfacePrivate.WindowStateChangedEvent'):
+          'QWindowSystemInterfacePrivate.WindowStateChangedEvent',
+      ('_q_window_system_interface_private',
+       'QWindowSystemInterfacePrivate.WindowSystemEvent'):
+          'QWindowSystemInterfacePrivate.WindowSystemEvent',
+      ('_q_window_system_interface_private',
+       'QWindowSystemInterfacePrivate.WindowSystemEventList'):
+          'QWindowSystemInterfacePrivate.WindowSystemEventList',
+      ('_q_winged_edge',
+       'QWingedEdge.TraversalStatus'):
+          'QWingedEdge.TraversalStatus',
+      ('_qt_font_style', 'QtFontStyle.Key'): 'QtFontStyle.Key',
+  }
 
 
   def __getattr__(name: str) -> Any:

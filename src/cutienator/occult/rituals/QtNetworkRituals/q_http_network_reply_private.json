@@ -223,6 +223,10 @@
     ],
     "ritual_set_24QHttpNetworkReplyPrivate17connectionChannel": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QHttpNetworkReplyPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QHttpNetworkReplyPrivate": ["address"]
   }
 }

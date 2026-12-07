@@ -34,6 +34,7 @@
     ],
     "ritual_own_ZNK17QAccessibleButton20keyBindingsForActionERK7QString": [
       "address", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_QAccessibleButton": ["address"]
   }
 }

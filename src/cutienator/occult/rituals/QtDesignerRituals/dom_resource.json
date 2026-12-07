@@ -33,6 +33,9 @@
     "ritual_get_11DomResource19m_has_attr_location": ["bool", "address"],
     "ritual_set_11DomResource19m_has_attr_location": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_DomResource": ["address"],
+    "ritual_list_meta_type_DomResource_ptr": ["address"],
+    "ritual_list_meta_sequence_DomResource_ptr": ["address"]
   }
 }

@@ -17,6 +17,10 @@
     ],
     "ritual_set_25QCoapInternalReplyPrivate13senderAddress": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QCoapInternalReplyPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QCoapInternalReplyPrivate": ["address"]
   }
 }

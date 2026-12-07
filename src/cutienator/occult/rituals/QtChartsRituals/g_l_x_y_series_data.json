@@ -26,6 +26,7 @@
     "ritual_get_14GLXYSeriesData7visible": ["bool", "address"],
     "ritual_set_14GLXYSeriesData7visible": ["nothing", "address", "bool"],
     "ritual_get_14GLXYSeriesData6matrix": ["address", "address"],
-    "ritual_set_14GLXYSeriesData6matrix": ["nothing", "address", "address"]
+    "ritual_set_14GLXYSeriesData6matrix": ["nothing", "address", "address"],
+    "ritual_meta_type_GLXYSeriesData": ["address"]
   }
 }

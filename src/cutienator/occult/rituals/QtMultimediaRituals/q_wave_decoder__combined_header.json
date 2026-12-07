@@ -18,6 +18,7 @@
     "ritual_get_12QWaveDecoder14CombinedHeader4data": ["address", "address"],
     "ritual_set_12QWaveDecoder14CombinedHeader4data": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QWaveDecoder_CombinedHeader": ["address"]
   }
 }

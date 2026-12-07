@@ -47,6 +47,9 @@
     "ritual_list_at_QZipReader__FileInfo": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QZipReader__FileInfo": ["nothing", "address"]
+    "ritual_list_drop_QZipReader__FileInfo": ["nothing", "address"],
+    "ritual_meta_type_QZipReader_FileInfo": ["address"],
+    "ritual_list_meta_type_QZipReader__FileInfo": ["address"],
+    "ritual_list_meta_sequence_QZipReader__FileInfo": ["address"]
   }
 }

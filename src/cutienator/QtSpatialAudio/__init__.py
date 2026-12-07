@@ -60,6 +60,17 @@ else:
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QSpatialAudioPrivate',)
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_q_audio_engine_private',
+       'QAudioEnginePrivate.SmallestRoomForListenerResult'):
+          'QAudioEnginePrivate.SmallestRoomForListenerResult',
+      ('_q_spatial_audio_private__q_spatial_audio_playback_state',
+       'QSpatialAudioPlaybackState'):
+          'QSpatialAudioPrivate.QSpatialAudioPlaybackState',
+  }
 
 
   def __getattr__(name: str) -> Any:

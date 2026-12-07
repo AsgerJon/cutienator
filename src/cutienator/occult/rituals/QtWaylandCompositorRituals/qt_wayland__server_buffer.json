@@ -41,6 +41,7 @@
     "ritual_get_9QtWayland12ServerBuffer8m_format": ["int", "address"],
     "ritual_set_9QtWayland12ServerBuffer8m_format": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QtWayland_ServerBuffer": ["address"]
   }
 }

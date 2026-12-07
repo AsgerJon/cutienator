@@ -212,6 +212,56 @@ else:
       'QCTextureFormat': '_top_enums',
       'QCanvasBrushType': '_top_enums',
   }
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_q_c_distance_field_glyph_cache',
+       'QCDistanceFieldGlyphCache.FontKey'):
+          'QCDistanceFieldGlyphCache.FontKey',
+      ('_q_c_distance_field_glyph_cache',
+       'QCDistanceFieldGlyphCache.FontKeyData'):
+          'QCDistanceFieldGlyphCache.FontKeyData',
+      ('_q_c_distance_field_glyph_cache',
+       'QCDistanceFieldGlyphCache.GlyphCacheKey'):
+          'QCDistanceFieldGlyphCache.GlyphCacheKey',
+      ('_q_c_distance_field_glyph_cache',
+       'QCDistanceFieldGlyphCache.GlyphCacheValue'):
+          'QCDistanceFieldGlyphCache.GlyphCacheValue',
+      ('_q_c_rhi_color_glyph_cache',
+       'QCRhiColorGlyphCache.GlyphData'):
+          'QCRhiColorGlyphCache.GlyphData',
+      ('_q_c_rhi_color_glyph_cache',
+       'QCRhiColorGlyphCache.GlyphKey'):
+          'QCRhiColorGlyphCache.GlyphKey',
+      ('_q_c_rhi_distance_field_glyph_cache',
+       'QCRhiDistanceFieldGlyphCache.GlyphData'):
+          'QCRhiDistanceFieldGlyphCache.GlyphData',
+      ('_q_c_rhi_distance_field_glyph_cache',
+       'QCRhiDistanceFieldGlyphCache.GlyphPosition'):
+          'QCRhiDistanceFieldGlyphCache.GlyphPosition',
+      ('_q_c_rhi_distance_field_glyph_cache',
+       'QCRhiDistanceFieldGlyphCache.Metrics'):
+          'QCRhiDistanceFieldGlyphCache.Metrics',
+      ('_q_c_rhi_distance_field_glyph_cache',
+       'QCRhiDistanceFieldGlyphCache.ReferenceFont'):
+          'QCRhiDistanceFieldGlyphCache.ReferenceFont',
+      ('_q_c_rhi_distance_field_glyph_cache',
+       'QCRhiDistanceFieldGlyphCache.TexCoord'):
+          'QCRhiDistanceFieldGlyphCache.TexCoord',
+      ('_q_c_rhi_distance_field_glyph_cache',
+       'QCRhiDistanceFieldGlyphCache.TextureInfo'):
+          'QCRhiDistanceFieldGlyphCache.TextureInfo',
+      ('_q_c_rhi_distance_field_glyph_cache',
+       'QCRhiDistanceFieldGlyphCache.TexturedPoint2D'):
+          'QCRhiDistanceFieldGlyphCache.TexturedPoint2D',
+      ('_q_canvas_custom_brush_private',
+       'QCanvasCustomBrushPrivate.CommonUniforms'):
+          'QCanvasCustomBrushPrivate.CommonUniforms',
+      ('_q_canvas_gradient_brush_private',
+       'QCanvasGradientBrushPrivate.QCanvasGradientData'):
+          'QCanvasGradientBrushPrivate.QCanvasGradientData',
+  }
 
 
   def __getattr__(name: str) -> Any:

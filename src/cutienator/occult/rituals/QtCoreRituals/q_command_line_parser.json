@@ -81,6 +81,7 @@
     "ritual_ZN18QCommandLineParser18showMessageAndExitENS_11MessageTypeERK7QStringi": [
       "nothing", "int", "text", "int"
     ],
-    "ritual_get_18QCommandLineParser1d": ["address", "address"]
+    "ritual_get_18QCommandLineParser1d": ["address", "address"],
+    "ritual_meta_type_QCommandLineParser": ["address"]
   }
 }

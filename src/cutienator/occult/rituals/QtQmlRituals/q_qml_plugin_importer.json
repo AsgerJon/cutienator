@@ -32,6 +32,7 @@
     ],
     "ritual_ZN18QQmlPluginImporter14finalizePluginEP7QObjectRK7QString": [
       "nothing", "address", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_QQmlPluginImporter": ["address"]
   }
 }

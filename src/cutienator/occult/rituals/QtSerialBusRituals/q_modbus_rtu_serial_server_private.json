@@ -50,6 +50,7 @@
     ],
     "ritual_set_29QModbusRtuSerialServerPrivate17m_interFrameTimer": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QModbusRtuSerialServerPrivate": ["address"]
   }
 }

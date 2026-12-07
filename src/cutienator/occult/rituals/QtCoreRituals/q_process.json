@@ -165,6 +165,9 @@
     "ritual_own_ZN8QProcess17setupChildProcessEv": ["address", "address"],
     "ritual_cute_process_set_child_process_modifier": [
       "nothing", "address", "address", "address", "address"
+    ],
+    "ritual_own_ZN8QProcess9writeDataEPKcx": [
+      "long long", "address", "chars", "long long"
     ]
   }
 }

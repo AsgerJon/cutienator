@@ -1006,14 +1006,6 @@ class QXYSeries(QAbstractSeries):
         index, self._valueOf(configuration),
     )
 
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
   @staticmethod
   def _cutePointsConfigurationHash(configurationClass: type) -> type:
     """
@@ -1036,6 +1028,14 @@ class QXYSeries(QAbstractSeries):
                      'drop')}
     return QHash.createSpecialization(
         int, QHash[configurationClass, QVariant], 'value', **rituals)
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QPointF)
   def __lshift__(self, point: QPointF) -> Optional[QXYSeries]:
@@ -2344,6 +2344,7 @@ class QXYSeries(QAbstractSeries):
         'ntConfigurationE8QVariantEE',
         self._valueOf(pointsConfiguration),
     )
+
 
 #  Qt's 'QHash<QXYSeries::PointConfiguration, QVariant>', which
 #  'QHash[QXYSeries.PointConfiguration, QVariant]' gives. It is completed

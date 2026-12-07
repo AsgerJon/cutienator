@@ -102,6 +102,9 @@ class QQmlListModel(QAbstractListModel):
   - Qt tells when it has removed the C++ QQmlListModel. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
+  - Qt's QQmlListModel has static functions beside functions of the object at
+    'sync'. Through an object, as in C++, a call only a static function takes
+    is handed to it, through the class.
   """
 
   #  The classes Qt writes inside QQmlListModel, each a class in here as in
@@ -1374,6 +1377,19 @@ class QQmlListModel(QAbstractListModel):
         'QtQmlModels', 'ritual_ZN13QQmlListModel4syncEPS_S0_',
         CuteMixin._addressOf(src), CuteMixin._addressOf(target),
     )
+
+  @overload(THIS, THIS)
+  @overload(THIS, NoneType)
+  @overload(NoneType, THIS)
+  @overload(NoneType, NoneType)
+  def sync(self, *args: object, **kwargs: object) -> bool:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as 'QQmlListModel.sync(...)', which
+    calls Qt's 'static bool QQmlListModel::sync(QQmlListModel *src,
+    QQmlListModel *target)'.
+    """
+    return QQmlListModel.sync(*args, **kwargs)
 
   def agent(self) -> Optional[QQmlListModelWorkerAgent]:
     """

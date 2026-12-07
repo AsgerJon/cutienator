@@ -14,6 +14,7 @@
     ],
     "ritual_set_10QtTaskTree19QTimeoutTaskAdapter9m_timerId": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QtTaskTree_QTimeoutTaskAdapter": ["address"]
   }
 }

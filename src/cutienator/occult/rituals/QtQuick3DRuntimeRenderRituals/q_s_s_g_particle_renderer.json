@@ -49,6 +49,7 @@
     ],
     "ritual_drop_QSSGParticleRenderer__ssp_QSSGRhiShaderPipeline": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QSSGParticleRenderer": ["address"]
   }
 }

@@ -100,6 +100,38 @@ else:
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('Qt3DAnimation',)
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_qt3_d_animation__animation__quick__quick3_d_channel_mapper',
+       'Quick3DChannelMapper'):
+          'Qt3DAnimation.Animation.Quick.Quick3DChannelMapper',
+      ('_qt3_d_animation__quick__q_quick3_d_animation_controller',
+       'QQuick3DAnimationController'):
+          'Qt3DAnimation.Quick.QQuick3DAnimationController',
+      ('_qt3_d_animation__quick__q_quick3_d_animation_group',
+       'QQuick3DAnimationGroup'):
+          'Qt3DAnimation.Quick.QQuick3DAnimationGroup',
+      ('_qt3_d_animation__quick__q_quick3_d_keyframe_animation',
+       'QQuick3DKeyframeAnimation'):
+          'Qt3DAnimation.Quick.QQuick3DKeyframeAnimation',
+      ('_qt3_d_animation__quick__q_quick3_d_morph_target',
+       'QQuick3DMorphTarget'):
+          'Qt3DAnimation.Quick.QQuick3DMorphTarget',
+      ('_qt3_d_animation__quick__q_quick3_d_morphing_animation',
+       'QQuick3DMorphingAnimation'):
+          'Qt3DAnimation.Quick.QQuick3DMorphingAnimation',
+      ('_qt3_d_animation__quick__q_quick3_d_vertex_blend_animation',
+       'QQuick3DVertexBlendAnimation'):
+          'Qt3DAnimation.Quick.QQuick3DVertexBlendAnimation',
+      ('_qt3_d_animation__quick_animation_node_factory',
+       'QuickAnimationNodeFactory'):
+          'Qt3DAnimation.QuickAnimationNodeFactory',
+      ('_qt3_d_animation__quick_animation_node_factory',
+       'QuickAnimationNodeFactory.Type'):
+          'Qt3DAnimation.QuickAnimationNodeFactory.Type',
+  }
 
 
   def __getattr__(name: str) -> Any:

@@ -429,6 +429,281 @@ else:
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QtGraphs3D',)
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_abstract3_d_change_bit_field',
+       'Abstract3DChangeBitField'):
+          'QtGraphs:Abstract3DChangeBitField',
+      ('_abstract_item_model_handler',
+       'AbstractItemModelHandler'):
+          'QtGraphs:AbstractItemModelHandler',
+      ('_area_renderer',
+       'AreaRenderer.AreaPaintData'):
+          'AreaRenderer.AreaPaintData',
+      ('_area_renderer',
+       'AreaRenderer.PointGroup'):
+          'AreaRenderer.PointGroup',
+      ('_area_renderer',
+       'AreaRenderer.SeriesStyle'):
+          'AreaRenderer.SeriesStyle',
+      ('_axis_renderer',
+       'AxisRenderer.AxisProperties'):
+          'AxisRenderer.AxisProperties',
+      ('_axis_renderer', 'AxisRenderer.DragState'): 'AxisRenderer.DragState',
+      ('_bar_item_model_handler',
+       'BarItemModelHandler'):
+          'QtGraphs:BarItemModelHandler',
+      ('_bars3_d_change_bit_field',
+       'Bars3DChangeBitField'):
+          'QtGraphs:Bars3DChangeBitField',
+      ('_bars_renderer',
+       'BarsRenderer.BarSelectionRect'):
+          'BarsRenderer.BarSelectionRect',
+      ('_bars_renderer',
+       'BarsRenderer.BarSeriesData'):
+          'BarsRenderer.BarSeriesData',
+      ('_custom_renderer',
+       'CustomRenderer.DataGroup'):
+          'CustomRenderer.DataGroup',
+      ('_point_renderer',
+       'PointRenderer.PointGroup'):
+          'PointRenderer.PointGroup',
+      ('_point_renderer',
+       'PointRenderer.PointPaintData'):
+          'PointRenderer.PointPaintData',
+      ('_point_renderer',
+       'PointRenderer.SeriesStyle'):
+          'PointRenderer.SeriesStyle',
+      ('_q3_d_scene', 'Q3DScene'): 'QtGraphs:Q3DScene',
+      ('_q3_d_scene_change_bit_field',
+       'Q3DSceneChangeBitField'):
+          'QtGraphs:Q3DSceneChangeBitField',
+      ('_q3_d_scene_private', 'Q3DScenePrivate'): 'QtGraphs:Q3DScenePrivate',
+      ('_q_abstract3_d_axis', 'QAbstract3DAxis'): 'QtGraphs:QAbstract3DAxis',
+      ('_q_abstract3_d_axis_private',
+       'QAbstract3DAxisPrivate'):
+          'QtGraphs:QAbstract3DAxisPrivate',
+      ('_q_abstract3_d_series',
+       'QAbstract3DSeries'):
+          'QtGraphs:QAbstract3DSeries',
+      ('_q_abstract3_d_series_change_bit_field',
+       'QAbstract3DSeriesChangeBitField'):
+          'QtGraphs:QAbstract3DSeriesChangeBitField',
+      ('_q_abstract3_d_series_private',
+       'QAbstract3DSeriesPrivate'):
+          'QtGraphs:QAbstract3DSeriesPrivate',
+      ('_q_abstract3_d_series_theme_override_bit_field',
+       'QAbstract3DSeriesThemeOverrideBitField'):
+          'QtGraphs:QAbstract3DSeriesThemeOverrideBitField',
+      ('_q_abstract_axis', 'QAbstractAxis'): 'QtGraphs:QAbstractAxis',
+      ('_q_abstract_axis_private',
+       'QAbstractAxisPrivate'):
+          'QtGraphs:QAbstractAxisPrivate',
+      ('_q_abstract_data_proxy',
+       'QAbstractDataProxy'):
+          'QtGraphs:QAbstractDataProxy',
+      ('_q_abstract_data_proxy_private',
+       'QAbstractDataProxyPrivate'):
+          'QtGraphs:QAbstractDataProxyPrivate',
+      ('_q_abstract_series', 'QAbstractSeries'): 'QtGraphs:QAbstractSeries',
+      ('_q_area_series', 'QAreaSeries'): 'QtGraphs:QAreaSeries',
+      ('_q_bar3_d_series', 'QBar3DSeries'): 'QtGraphs:QBar3DSeries',
+      ('_q_bar3_d_series_private',
+       'QBar3DSeriesPrivate'):
+          'QtGraphs:QBar3DSeriesPrivate',
+      ('_q_bar_category_axis',
+       'QBarCategoryAxis'):
+          'QtGraphs:QBarCategoryAxis',
+      ('_q_bar_category_axis_private',
+       'QBarCategoryAxisPrivate'):
+          'QtGraphs:QBarCategoryAxisPrivate',
+      ('_q_bar_data_item', 'QBarDataItem'): 'QtGraphs:QBarDataItem',
+      ('_q_bar_data_proxy', 'QBarDataProxy'): 'QtGraphs:QBarDataProxy',
+      ('_q_bar_data_proxy_private',
+       'QBarDataProxyPrivate'):
+          'QtGraphs:QBarDataProxyPrivate',
+      ('_q_bar_model_mapper', 'QBarModelMapper'): 'QtGraphs:QBarModelMapper',
+      ('_q_bar_model_mapper_private',
+       'QBarModelMapperPrivate'):
+          'QtGraphs:QBarModelMapperPrivate',
+      ('_q_bar_series', 'QBarSeries'): 'QtGraphs:QBarSeries',
+      ('_q_bar_set', 'QBarSet'): 'QtGraphs:QBarSet',
+      ('_q_bar_set_private', 'QBarSetPrivate'): 'QtGraphs:QBarSetPrivate',
+      ('_q_category3_d_axis', 'QCategory3DAxis'): 'QtGraphs:QCategory3DAxis',
+      ('_q_category3_d_axis_private',
+       'QCategory3DAxisPrivate'):
+          'QtGraphs:QCategory3DAxisPrivate',
+      ('_q_custom3_d_item', 'QCustom3DItem'): 'QtGraphs:QCustom3DItem',
+      ('_q_custom3_d_item_private',
+       'QCustom3DItemPrivate'):
+          'QtGraphs:QCustom3DItemPrivate',
+      ('_q_custom3_d_label', 'QCustom3DLabel'): 'QtGraphs:QCustom3DLabel',
+      ('_q_custom3_d_label_private',
+       'QCustom3DLabelPrivate'):
+          'QtGraphs:QCustom3DLabelPrivate',
+      ('_q_custom3_d_volume', 'QCustom3DVolume'): 'QtGraphs:QCustom3DVolume',
+      ('_q_custom3_d_volume_private',
+       'QCustom3DVolumePrivate'):
+          'QtGraphs:QCustom3DVolumePrivate',
+      ('_q_custom_item_dirty_bit_field',
+       'QCustomItemDirtyBitField'):
+          'QtGraphs:QCustomItemDirtyBitField',
+      ('_q_custom_volume_dirty_bit_field',
+       'QCustomVolumeDirtyBitField'):
+          'QtGraphs:QCustomVolumeDirtyBitField',
+      ('_q_date_time_axis', 'QDateTimeAxis'): 'QtGraphs:QDateTimeAxis',
+      ('_q_date_time_axis_private',
+       'QDateTimeAxisPrivate'):
+          'QtGraphs:QDateTimeAxisPrivate',
+      ('_q_graphs_line_private',
+       'QGraphsLinePrivate.QGraphsLineCustomField'):
+          'QGraphsLinePrivate.QGraphsLineCustomField',
+      ('_q_graphs_theme_private',
+       'QGraphsThemePrivate.QGraphsCustomBitField'):
+          'QGraphsThemePrivate.QGraphsCustomBitField',
+      ('_q_height_map_surface_data_proxy',
+       'QHeightMapSurfaceDataProxy'):
+          'QtGraphs:QHeightMapSurfaceDataProxy',
+      ('_q_height_map_surface_data_proxy_private',
+       'QHeightMapSurfaceDataProxyPrivate'):
+          'QtGraphs:QHeightMapSurfaceDataProxyPrivate',
+      ('_q_item_model_bar_data_proxy',
+       'QItemModelBarDataProxy'):
+          'QtGraphs:QItemModelBarDataProxy',
+      ('_q_item_model_bar_data_proxy_private',
+       'QItemModelBarDataProxyPrivate'):
+          'QtGraphs:QItemModelBarDataProxyPrivate',
+      ('_q_item_model_scatter_data_proxy',
+       'QItemModelScatterDataProxy'):
+          'QtGraphs:QItemModelScatterDataProxy',
+      ('_q_item_model_scatter_data_proxy_private',
+       'QItemModelScatterDataProxyPrivate'):
+          'QtGraphs:QItemModelScatterDataProxyPrivate',
+      ('_q_item_model_surface_data_proxy',
+       'QItemModelSurfaceDataProxy'):
+          'QtGraphs:QItemModelSurfaceDataProxy',
+      ('_q_item_model_surface_data_proxy_private',
+       'QItemModelSurfaceDataProxyPrivate'):
+          'QtGraphs:QItemModelSurfaceDataProxyPrivate',
+      ('_q_line_series', 'QLineSeries'): 'QtGraphs:QLineSeries',
+      ('_q_log_value3_d_axis_formatter',
+       'QLogValue3DAxisFormatter'):
+          'QtGraphs:QLogValue3DAxisFormatter',
+      ('_q_log_value_axis', 'QLogValueAxis'): 'QtGraphs:QLogValueAxis',
+      ('_q_log_value_axis_private',
+       'QLogValueAxisPrivate'):
+          'QtGraphs:QLogValueAxisPrivate',
+      ('_q_pie_model_mapper', 'QPieModelMapper'): 'QtGraphs:QPieModelMapper',
+      ('_q_pie_model_mapper_private',
+       'QPieModelMapperPrivate'):
+          'QtGraphs:QPieModelMapperPrivate',
+      ('_q_pie_series', 'QPieSeries'): 'QtGraphs:QPieSeries',
+      ('_q_pie_slice', 'QPieSlice'): 'QtGraphs:QPieSlice',
+      ('_q_pie_slice_private',
+       'QPieSlicePrivate'):
+          'QtGraphs:QPieSlicePrivate',
+      ('_q_quick_graphs_bars',
+       'QQuickGraphsBars.BarModel'):
+          'QQuickGraphsBars.BarModel',
+      ('_q_quick_graphs_bars',
+       'QQuickGraphsBars.ChangeItem'):
+          'QQuickGraphsBars.ChangeItem',
+      ('_q_quick_graphs_bars',
+       'QQuickGraphsBars.ChangeRow'):
+          'QQuickGraphsBars.ChangeRow',
+      ('_q_quick_graphs_item',
+       'QQuickGraphsItem.MultiAxis'):
+          'QQuickGraphsItem.MultiAxis',
+      ('_q_quick_graphs_item',
+       'QQuickGraphsItem.Volume'):
+          'QQuickGraphsItem.Volume',
+      ('_q_quick_graphs_scatter',
+       'QQuickGraphsScatter.ChangeItem'):
+          'QQuickGraphsScatter.ChangeItem',
+      ('_q_quick_graphs_scatter',
+       'QQuickGraphsScatter.InsertRemoveRecord'):
+          'QQuickGraphsScatter.InsertRemoveRecord',
+      ('_q_quick_graphs_scatter',
+       'QQuickGraphsScatter.ScatterModel'):
+          'QQuickGraphsScatter.ScatterModel',
+      ('_q_quick_graphs_scatter',
+       'QQuickGraphsScatter.SplineVertex'):
+          'QQuickGraphsScatter.SplineVertex',
+      ('_q_quick_graphs_surface',
+       'QQuickGraphsSurface.ChangeItem'):
+          'QQuickGraphsSurface.ChangeItem',
+      ('_q_quick_graphs_surface',
+       'QQuickGraphsSurface.ChangeRow'):
+          'QQuickGraphsSurface.ChangeRow',
+      ('_q_quick_graphs_surface',
+       'QQuickGraphsSurface.SurfaceModel'):
+          'QQuickGraphsSurface.SurfaceModel',
+      ('_q_quick_graphs_surface',
+       'QQuickGraphsSurface.SurfaceVertex'):
+          'QQuickGraphsSurface.SurfaceVertex',
+      ('_q_scatter3_d_series',
+       'QScatter3DSeries'):
+          'QtGraphs:QScatter3DSeries',
+      ('_q_scatter3_d_series_private',
+       'QScatter3DSeriesPrivate'):
+          'QtGraphs:QScatter3DSeriesPrivate',
+      ('_q_scatter_data_item',
+       'QScatterDataItem'):
+          'QtGraphs:QScatterDataItem',
+      ('_q_scatter_data_proxy',
+       'QScatterDataProxy'):
+          'QtGraphs:QScatterDataProxy',
+      ('_q_scatter_data_proxy_private',
+       'QScatterDataProxyPrivate'):
+          'QtGraphs:QScatterDataProxyPrivate',
+      ('_q_scatter_series', 'QScatterSeries'): 'QtGraphs:QScatterSeries',
+      ('_q_spline_series', 'QSplineSeries'): 'QtGraphs:QSplineSeries',
+      ('_q_surface3_d_series',
+       'QSurface3DSeries'):
+          'QtGraphs:QSurface3DSeries',
+      ('_q_surface3_d_series_private',
+       'QSurface3DSeriesPrivate'):
+          'QtGraphs:QSurface3DSeriesPrivate',
+      ('_q_surface_data_item',
+       'QSurfaceDataItem'):
+          'QtGraphs:QSurfaceDataItem',
+      ('_q_surface_data_proxy',
+       'QSurfaceDataProxy'):
+          'QtGraphs:QSurfaceDataProxy',
+      ('_q_surface_data_proxy_private',
+       'QSurfaceDataProxyPrivate'):
+          'QtGraphs:QSurfaceDataProxyPrivate',
+      ('_q_value3_d_axis', 'QValue3DAxis'): 'QtGraphs:QValue3DAxis',
+      ('_q_value3_d_axis_formatter',
+       'QValue3DAxisFormatter'):
+          'QtGraphs:QValue3DAxisFormatter',
+      ('_q_value3_d_axis_private',
+       'QValue3DAxisPrivate'):
+          'QtGraphs:QValue3DAxisPrivate',
+      ('_q_value_axis', 'QValueAxis'): 'QtGraphs:QValueAxis',
+      ('_q_value_axis_private',
+       'QValueAxisPrivate'):
+          'QtGraphs:QValueAxisPrivate',
+      ('_q_x_y_model_mapper', 'QXYModelMapper'): 'QtGraphs:QXYModelMapper',
+      ('_q_x_y_model_mapper_private',
+       'QXYModelMapperPrivate'):
+          'QtGraphs:QXYModelMapperPrivate',
+      ('_q_x_y_series', 'QXYSeries'): 'QtGraphs:QXYSeries',
+      ('_scatter3_d_change_bit_field',
+       'Scatter3DChangeBitField'):
+          'QtGraphs:Scatter3DChangeBitField',
+      ('_scatter_item_model_handler',
+       'ScatterItemModelHandler'):
+          'QtGraphs:ScatterItemModelHandler',
+      ('_surface3_d_change_bit_field',
+       'Surface3DChangeBitField'):
+          'QtGraphs:Surface3DChangeBitField',
+      ('_surface_item_model_handler',
+       'SurfaceItemModelHandler'):
+          'QtGraphs:SurfaceItemModelHandler',
+  }
 
 
   def __getattr__(name: str) -> Any:

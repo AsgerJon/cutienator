@@ -109,3 +109,36 @@ void ritual_list_drop_QTextEdit__ExtraSelection(
 
 #endif  // QT_CONFIG(textedit)
 #endif  // QT_CONFIG(textedit)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(textedit)
+#if QT_CONFIG(textedit)
+
+//  the QMetaType of QTextEdit::ExtraSelection, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QTextEdit_ExtraSelection() {
+  return new QMetaType(QMetaType::fromType<QTextEdit::ExtraSelection>());
+}
+
+//  the QMetaType of QList<QTextEdit::ExtraSelection>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QTextEdit__ExtraSelection() {
+  return new QMetaType(QMetaType::fromType<QList<QTextEdit::ExtraSelection>>());
+}
+
+//  the QMetaSequence of QList<QTextEdit::ExtraSelection>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QTextEdit__ExtraSelection() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QTextEdit::ExtraSelection>>());
+}
+
+#endif  // QT_CONFIG(textedit)
+#endif  // QT_CONFIG(textedit)

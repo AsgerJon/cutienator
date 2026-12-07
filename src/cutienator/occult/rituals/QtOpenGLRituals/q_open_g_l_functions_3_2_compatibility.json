@@ -2323,6 +2323,7 @@
     ],
     "ritual_set_34QOpenGLFunctions_3_2_Compatibility25m_reserved_3_0_Deprecated": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QOpenGLFunctions_3_2_Compatibility": ["address"]
   }
 }

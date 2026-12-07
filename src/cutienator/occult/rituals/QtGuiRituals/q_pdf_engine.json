@@ -135,6 +135,7 @@
     ],
     "ritual_listed_ZN10QPdfEngine11drawPolygonEPK7QPointFiN12QPaintEngine15PolygonDrawModeE": [
       "nothing", "address", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QPdfEngine": ["address"]
   }
 }

@@ -51,6 +51,7 @@
       "nothing", "address", "address"
     ],
     "ritual_get_12RotationData7m_dirty": ["int", "address"],
-    "ritual_set_12RotationData7m_dirty": ["nothing", "address", "int"]
+    "ritual_set_12RotationData7m_dirty": ["nothing", "address", "int"],
+    "ritual_meta_type_RotationData": ["address"]
   }
 }

@@ -26,11 +26,10 @@ from ..occult import Rituals
 from . import QmlSensorReading
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Optional
+  from typing import Never, Optional
 
-  from ..QtCore import QMetaObject
+  from ..QtCore import QBindable, QMetaObject
   from ..QtSensors import QAmbientTemperatureSensor, QSensorReading
-  from ..QtCore import QBindable
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
@@ -158,7 +157,8 @@ class QmlAmbientTemperatureReading(QmlSensorReading):
     return Rituals.callFrom(
         'QtSensorsQuick',
         'ritual_ZN28QmlAmbientTemperatureReading2trEPKcS1_i',
-        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n)
+        CuteMixin._bytesOf(s), CuteMixin._bytesOf(c), n,
+    )
 
   @staticmethod
   def _qt_property_m_temperature_offset() -> int:
@@ -174,7 +174,8 @@ class QmlAmbientTemperatureReading(QmlSensorReading):
     return Rituals.callFrom(
         'QtSensorsQuick',
         'ritual_ZN28QmlAmbientTemperatureReading33_qt_property_m_temperatur'
-        'e_offsetEv')
+        'e_offsetEv',
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NAMESPACE  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -338,8 +339,10 @@ class QmlAmbientTemperatureReading(QmlSensorReading):
     self._noteCreation(
         QmlAmbientTemperatureReading, lambda: Rituals.callFrom(
             'QtSensorsQuick',
-            'ritual_ZN28QmlAmbientTemperatureReadingC1EP25QAmbientTemperatur'
-            'eSe' 'nsor', self._addressOf(sensor)))
+            'ritual_ZN28QmlAmbientTemperatureReadingC1EP25QAmbientTemperatu'
+            'reSensor',
+            self._addressOf(sensor),
+        ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

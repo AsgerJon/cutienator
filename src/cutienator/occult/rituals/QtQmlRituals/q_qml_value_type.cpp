@@ -16,11 +16,12 @@
 typedef void * (*CuteQQmlValueTypeCall0)(const void *, QObject *, int *);
 #endif  // !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0))
 typedef void (*CuteQQmlValueTypeCall1)(const void *, QObject *, int *);
+typedef int (*CuteQQmlValueTypeCall2)(const void *, QObject *, int, int, void **, int *);
 class CuteQQmlValueType : public QQmlValueType {
 public:
   using QQmlValueType::QQmlValueType;
   CuteQQmlValueType(const QQmlValueType & other) : QQmlValueType(other) {}
-  void *taken[2] = {};
+  void *taken[3] = {};
 
   bool take(const char *key, void *call) {
 #if !(QT_VERSION >= QT_VERSION_CHECK(7, 0, 0))
@@ -33,6 +34,10 @@ public:
       taken[1] = call;
       return true;
     }
+    if (!std::strcmp(key, "_ZN22QDynamicMetaObjectData8metaCallEP7QObjectN11QMetaObject4CallEiPPv")) {
+      taken[2] = call;
+      return true;
+    }
     return false;
   }
 
@@ -40,10 +45,10 @@ public:
   //  QMetaObject *QQmlValueType::toDynamicMetaObject(QObject *a0)
   QMetaObject *toDynamicMetaObject(QObject *a0) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQQmlValueTypeCall0 call = reinterpret_cast<CuteQQmlValueTypeCall0>(taken[0]);
-      void * given = call(this, a0, &handled);
-      if (handled) return static_cast<QMetaObject *>(given);
+      int cuteHandled = 0;
+      CuteQQmlValueTypeCall0 cuteCall = reinterpret_cast<CuteQQmlValueTypeCall0>(taken[0]);
+      void * cuteGiven = cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return static_cast<QMetaObject *>(cuteGiven);
     }
     return QQmlValueType::toDynamicMetaObject(a0);
   }
@@ -52,12 +57,28 @@ public:
   //  void QQmlValueType::objectDestroyed(QObject *a0)
   void objectDestroyed(QObject *a0) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQQmlValueTypeCall1 call = reinterpret_cast<CuteQQmlValueTypeCall1>(taken[1]);
-      call(this, a0, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQQmlValueTypeCall1 cuteCall = reinterpret_cast<CuteQQmlValueTypeCall1>(taken[1]);
+      cuteCall(this, a0, &cuteHandled);
+      if (cuteHandled) return;
     }
     QQmlValueType::objectDestroyed(a0);
+  }
+
+  //  int QQmlValueType::metaCall(QObject *obj, QMetaObject::Call type, int
+  //      _id, void **argv)
+  int metaCall(
+      QObject *obj,
+      QMetaObject::Call type,
+      int _id,
+      void **argv) override {
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQQmlValueTypeCall2 cuteCall = reinterpret_cast<CuteQQmlValueTypeCall2>(taken[2]);
+      int cuteGiven = cuteCall(this, obj, static_cast<int>(type), _id, argv, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
+    }
+    return QQmlValueType::metaCall(obj, type, _id, argv);
   }
 };
 
@@ -304,4 +325,40 @@ QQmlValueType *ritual_map_get_QHash_int_QQmlValueType_ptr(
 extern "C" Q_DECL_EXPORT
 void ritual_map_drop_QHash_int_QQmlValueType_ptr(QHash<int, QQmlValueType *> *self) {
   delete self;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+//  int QQmlValueType::metaCall(QObject *obj, QMetaObject::Call type, int
+//      _id, void **argv)
+extern "C" Q_DECL_EXPORT
+int ritual_own_ZN13QQmlValueType8metaCallEP7QObjectN11QMetaObject4CallEiPPv(
+    QQmlValueType *self,
+    QObject *obj,
+    QMetaObject::Call type,
+    int _id,
+    void **argv) {
+  return self->QQmlValueType::metaCall(obj, type, _id, argv);
+}
+
+//  the QMetaType of QQmlValueType, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQmlValueType() {
+  return new QMetaType(QMetaType::fromType<QQmlValueType>());
+}
+
+//  the QMetaType of QHash<int, QQmlValueType *>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_int_QQmlValueType_ptr() {
+  return new QMetaType(QMetaType::fromType<QHash<int, QQmlValueType *>>());
+}
+
+//  the QMetaAssociation of QHash<int, QQmlValueType *>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_int_QQmlValueType_ptr() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<int, QQmlValueType *>>());
 }

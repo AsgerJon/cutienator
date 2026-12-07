@@ -26,6 +26,7 @@
     ],
     "ritual_set_29QWindowSystemInterfacePrivate10TouchEvent9touchType": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QWindowSystemInterfacePrivate_TouchEvent": ["address"]
   }
 }

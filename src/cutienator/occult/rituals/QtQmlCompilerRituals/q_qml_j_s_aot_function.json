@@ -21,6 +21,7 @@
     "ritual_get_17QQmlJSAotFunction12numArguments": ["int", "address"],
     "ritual_set_17QQmlJSAotFunction12numArguments": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QQmlJSAotFunction": ["address"]
   }
 }

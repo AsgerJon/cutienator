@@ -68,6 +68,13 @@ class QEGLIntegration(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QNativeInterface::Private::QEGLIntegration.
+  - A class of a program built on QNativeInterface::Private::QEGLIntegration
+    writes a function of '__virtual_functions__' in the shape of the cute
+    function of its name. Where Qt hands text as C has it, it is handed a
+    'str'; where Qt hands memory, an address as a whole number, bytes as
+    'bytes', or memory to fill as a memoryview for the call alone; a number
+    Qt takes back through its address it gives back after its result. See
+    'CuteMixin._turnHanded'.
   """
 
   #  The classes Qt writes inside QNativeInterface::Private::QEGLIntegration,
@@ -261,15 +268,20 @@ class QEGLIntegration(CuteMixin, metaclass=MetaCute):
   __take_ritual__ = 'ritual_take_QNativeInterface_Private_QEGLIntegration'
 
   #  The functions Qt calls itself that
-  #  QNativeInterface::Private::QEGLIntegration is the first to declare and
-  #  that cannot be handed to Python yet, each as Qt declares it. A class of
-  #  a program that writes one of them anew is refused, since Qt would never
-  #  call what it wrote; see 'CuteMixin._refuseLeftOut'.
-  __virtual_left_out__ = {
+  #  QNativeInterface::Private::QEGLIntegration is the first to declare. A
+  #  class of a program built on it can write one anew, and Qt then calls
+  #  that. For each name: the key C++ knows the function by, what it gives,
+  #  and what it takes.
+  __virtual_functions__ = {
       'createOpenGLContext': (
-          'QOpenGLContext '
-          '*QNativeInterface::Private::QEGLIntegration::createOpenGLContext'
-          '(EGLContext, EGLDisplay, QOpenGLContext *) const',
+          ('_ZNK16QNativeInterface7Private15QEGLIntegration19createOpenGLCo'
+           'ntextEPvS2_P14QOpenGLContext',
+           ('address', 'address', 'QtGui:QOpenGLContext'),
+           (
+               ('address', 'memory', ''),
+               ('address', 'memory', ''),
+               ('address', 'address', 'QtGui:QOpenGLContext'),
+           )),
       ),
   }
 
@@ -285,13 +297,12 @@ class QEGLIntegration(CuteMixin, metaclass=MetaCute):
   #  GETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload(object, object, QOpenGLContext)
-  @overload(object, object, NoneType)
+  @overload(object, object, object)
   @abstract
   def createOpenGLContext(
       self,
-      context: object,
-      display: object,
+      context: Optional[int],
+      display: Optional[int],
       shareContext: Optional[QOpenGLContext],
   ) -> Optional[QOpenGLContext]:
     """
@@ -308,19 +319,13 @@ class QEGLIntegration(CuteMixin, metaclass=MetaCute):
     Parameters
     ----------
 
-    context : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+    context : Optional[int]
+      The address Qt hands, a whole number, as a 'c_void_p' of ctypes holds
+      it. None where Qt hands no address.
 
-    display : object
-      Memory Qt writes: a writable object with the buffer protocol, as a
-      bytearray, a writable memoryview or an array.array, as large as Qt
-      needs: Python cannot know how much Qt writes there. Qt is handed where
-      it begins. An int is taken as an address and passed on as it is, and
-      None as no address.
+    display : Optional[int]
+      The address Qt hands, a whole number, as a 'c_void_p' of ctypes holds
+      it. None where Qt hands no address.
 
     shareContext : Optional[QOpenGLContext]
       Passed on as the address of its C++ object. None is passed on as no

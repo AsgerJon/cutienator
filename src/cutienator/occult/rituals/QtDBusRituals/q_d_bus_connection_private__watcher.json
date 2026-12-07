@@ -27,6 +27,7 @@
     ],
     "ritual_set_22QDBusConnectionPrivate7Watcher5write": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QDBusConnectionPrivate_Watcher": ["address"]
   }
 }

@@ -119,3 +119,22 @@ void ritual_ZN10QtTaskTree19QThreadFunctionBase11storeFutureERK7QFutureIvE(
 
 #endif  // QT_CONFIG(concurrent)
 #endif  // QT_CONFIG(concurrent)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(concurrent)
+#if QT_CONFIG(concurrent)
+
+//  the QMetaType of QtTaskTree::QThreadFunctionBase, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QtTaskTree_QThreadFunctionBase() {
+  return new QMetaType(QMetaType::fromType<QtTaskTree::QThreadFunctionBase>());
+}
+
+#endif  // QT_CONFIG(concurrent)
+#endif  // QT_CONFIG(concurrent)

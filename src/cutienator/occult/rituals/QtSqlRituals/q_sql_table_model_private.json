@@ -86,6 +86,7 @@
     "ritual_get_21QSqlTableModelPrivate10autoColumn": ["text", "address"],
     "ritual_set_21QSqlTableModelPrivate10autoColumn": [
       "nothing", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_QSqlTableModelPrivate": ["address"]
   }
 }

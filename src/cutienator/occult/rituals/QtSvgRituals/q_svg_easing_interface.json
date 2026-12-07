@@ -12,6 +12,7 @@
     ],
     "ritual_take_QSvgEasingInterface": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_meta_type_QSvgEasingInterface": ["address"]
   }
 }

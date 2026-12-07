@@ -34,6 +34,8 @@
     "ritual_get_11QWheelEvent12m_angleDelta": ["address", "address"],
     "ritual_set_11QWheelEvent12m_angleDelta": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QWheelEvent": ["address"],
+    "ritual_method_list_QWheelEvent": ["address"]
   }
 }

@@ -976,3 +976,35 @@ QList<QPlatformScreen::Mode> *ritual_own_ZNK15QPlatformScreen5modesEv(
     const QPlatformScreen *self) {
   return new QList<QPlatformScreen::Mode>(self->QPlatformScreen::modes());
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QPlatformScreen, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QPlatformScreen() {
+  return new QMetaType(QMetaType::fromType<QPlatformScreen>());
+}
+
+//  the meta-object moc wrote for QPlatformScreen, which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QPlatformScreen() {
+  return &QPlatformScreen::staticMetaObject;
+}
+
+//  the QMetaType of QList<QPlatformScreen *>, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QPlatformScreen_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QPlatformScreen *>>());
+}
+
+//  the QMetaSequence of QList<QPlatformScreen *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QPlatformScreen_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QPlatformScreen *>>());
+}

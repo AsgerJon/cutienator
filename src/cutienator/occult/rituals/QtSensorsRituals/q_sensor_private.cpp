@@ -16,6 +16,7 @@
 #include <QtCore/QDebug>
 #include <QtCore/QMetaProperty>
 #include <QtCore/QTimer>
+#include <cstring>
 #endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 
 //  Qt's own code, from here to the line of dashes: taken from
@@ -36,6 +37,41 @@ inline void QSensorPrivate::init(const QByteArray &sensorType)
 }
 //  -----------------------------------------------------------------------
 
+//  A QSensorPrivate that Python can take functions over in. Every QSensorPrivate
+//  Python makes is one. Each function below asks the Python
+//  function handed over for it, and runs Qt's own without one.
+#if !defined(QT_NO_DEBUG_STREAM)
+typedef void (*CuteQSensorPrivateCall0)(const void *, QDebug *, int *);
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+class CuteQSensorPrivate : public QSensorPrivate {
+public:
+  using QSensorPrivate::QSensorPrivate;
+  void *taken[1] = {};
+
+  bool take(const char *key, void *call) {
+#if !defined(QT_NO_DEBUG_STREAM)
+    if (!std::strcmp(key, "_ZNK14QObjectPrivate18writeToDebugStreamER6QDebug")) {
+      taken[0] = call;
+      return true;
+    }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+    return false;
+  }
+
+#if !defined(QT_NO_DEBUG_STREAM)
+  //  void QObjectPrivate::writeToDebugStream(QDebug &a0) const
+  void writeToDebugStream(QDebug &a0) const override {
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQSensorPrivateCall0 cuteCall = reinterpret_cast<CuteQSensorPrivateCall0>(taken[0]);
+      cuteCall(this, &a0, &cuteHandled);
+      if (cuteHandled) return;
+    }
+    QObjectPrivate::writeToDebugStream(a0);
+  }
+#endif  // !defined(QT_NO_DEBUG_STREAM)
+};
+
 //  QSensor *QSensorPrivate::q_func()
 extern "C" Q_DECL_EXPORT
 QSensor *ritual_ZN14QSensorPrivate6q_funcEv(QSensorPrivate *self) {
@@ -52,7 +88,7 @@ const QSensor *ritual_ZNK14QSensorPrivate6q_funcEv(
 //  QSensorPrivate::QSensorPrivate()
 extern "C" Q_DECL_EXPORT
 QSensorPrivate *ritual_ZN14QSensorPrivateC1Ev() {
-  return new QSensorPrivate();
+  return new CuteQSensorPrivate();
 }
 
 //  void QSensorPrivate::init(const QByteArray &sensorType)
@@ -374,4 +410,26 @@ void ritual_set_14QSensorPrivate19efficientBufferSize(
     QSensorPrivate *self,
     int value) {
   self->efficientBufferSize = value;
+}
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  a Python function taken by a CuteQSensorPrivate, for the function named
+//      by the key
+extern "C" Q_DECL_EXPORT
+bool ritual_take_QSensorPrivate(
+    QSensorPrivate *self,
+    const char *key,
+    void *call) {
+  return static_cast<CuteQSensorPrivate *>(self)->take(key, call);
+}
+
+//  the QMetaType of QSensorPrivate, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSensorPrivate() {
+  return new QMetaType(QMetaType::fromType<QSensorPrivate>());
 }

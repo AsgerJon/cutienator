@@ -30,6 +30,9 @@
     "ritual_take_QQmlEngineExtensionPlugin": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_method_list_QQmlEngineExtensionPlugin": ["address"]
+    "ritual_method_list_QQmlEngineExtensionPlugin": ["address"],
+    "ritual_own_ZN25QQmlEngineExtensionPlugin16initializeEngineEP10QQmlEnginePKc": [
+      "nothing", "address", "address", "chars"
+    ]
   }
 }

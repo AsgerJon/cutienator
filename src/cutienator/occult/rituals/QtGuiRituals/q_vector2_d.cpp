@@ -337,3 +337,32 @@ QVector2D *ritual_ZN9QVector2DC1ERKS_(const QVector2D *other) {
 }
 
 #endif  // !defined(QT_NO_VECTOR2D)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if !defined(QT_NO_VECTOR2D)
+
+//  the QMetaType of QVector2D, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QVector2D() {
+  return new QMetaType(QMetaType::fromType<QVector2D>());
+}
+
+//  the QMetaType of QList<QVector2D>, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QVector2D() {
+  return new QMetaType(QMetaType::fromType<QList<QVector2D>>());
+}
+
+//  the QMetaSequence of QList<QVector2D>, as QMetaSequence::fromContainer
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QVector2D() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QVector2D>>());
+}
+
+#endif  // !defined(QT_NO_VECTOR2D)

@@ -14,12 +14,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from worktoy.dispatch import overload
 from worktoy.desc import Field
 from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, MetaCute
-from ..occult import Rituals
+
+if TYPE_CHECKING:  # pragma: no cover, no mutate
+  from typing import Never
 
 
 class QThemeIconInfo(CuteMixin, metaclass=MetaCute):
@@ -34,9 +35,10 @@ class QThemeIconInfo(CuteMixin, metaclass=MetaCute):
   What exists
   -----------
 
-  No function of Qt's QThemeIconInfo yet. It can be made from Python, in 1
-  way; see '__init__'. The data members of Qt's QThemeIconInfo that Python
-  can read are attributes, 1 in all: 'iconName'; see the section 'NAMESPACE'.
+  No function of Qt's QThemeIconInfo yet. None can be made from Python: one
+  comes out of a function of another class that gives one back. The data
+  members of Qt's QThemeIconInfo that Python can read are attributes, 1 in
+  all: 'iconName'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -47,7 +49,7 @@ class QThemeIconInfo(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 3 functions Qt declares: 1 the compiler refuses code it writes
+  2 of the 3 functions Qt declares: 2 the compiler refuses code it writes
   itself for the class, where the file stands, and names no line of the
   ritual.
 
@@ -63,6 +65,9 @@ class QThemeIconInfo(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QThemeIconInfo back gives a copy the ritual made for
     Python, in a new cute QThemeIconInfo.
+  - Each name of Qt's QThemeIconInfo that has no cute function yet,
+    '__init__', holds a function that raises 'NotImplementedError', and its
+    docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -135,18 +140,28 @@ class QThemeIconInfo(CuteMixin, metaclass=MetaCute):
   #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  @overload()
-  def __init__(self) -> None:
+  @staticmethod
+  def __init__(*__, **_) -> Never:
     """
-    Notes what was given, for Qt's 'QThemeIconInfo::QThemeIconInfo()', which
-    is called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qthemeiconinfo.html#QThemeIconInfo
+    - Qt's 'QThemeIconInfo::QThemeIconInfo(const QThemeIconInfo &other)': the
+      compiler refuses code it writes itself for the class, where the file
+      stands, and names no line of the ritual: call to deleted constructor of
+      'std::unique_ptr<QIconLoaderEngineEntry>'.
+    - Qt's 'QThemeIconInfo::QThemeIconInfo()': the compiler refuses code it
+      writes itself for the class, where the file stands, and names no line
+      of the ritual: call to deleted constructor of
+      'std::unique_ptr<QIconLoaderEngineEntry>'.
     """
-    #  QThemeIconInfo::QThemeIconInfo()
-    self._noteCreation(QThemeIconInfo, lambda: Rituals.callFrom(
-        'QtGui', 'ritual_ZN14QThemeIconInfoC1Ev',
-    ))
+    raise NotImplementedError(
+        "'QThemeIconInfo.__init__' has no cute function yet. Qt's "
+        "'QThemeIconInfo::QThemeIconInfo(const QThemeIconInfo &other)': the "
+        "compiler refuses code it writes itself for the class, where the "
+        "file stands, and names no line of the ritual: call to deleted "
+        "constructor of 'std::unique_ptr<QIconLoaderEngineEntry>'. Qt's "
+        "'QThemeIconInfo::QThemeIconInfo()': the compiler refuses code it "
+        "writes itself for the class, where the file stands, and names no "
+        "line of the ritual: call to deleted constructor of "
+        "'std::unique_ptr<QIconLoaderEngineEntry>'.")
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

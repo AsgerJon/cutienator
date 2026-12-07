@@ -56,6 +56,7 @@
     ],
     "ritual_own_ZNK8Qt3DCore6QScene11lookupNodesERK5QListINS_7QNodeIdEE": [
       "address", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DCore_QScene": ["address"]
   }
 }

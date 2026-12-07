@@ -21,6 +21,7 @@
     "ritual_get_21QXdgDBusToolTipStruct8subTitle": ["text", "address"],
     "ritual_set_21QXdgDBusToolTipStruct8subTitle": [
       "nothing", "address", "text"
-    ]
+    ],
+    "ritual_meta_type_QXdgDBusToolTipStruct": ["address"]
   }
 }

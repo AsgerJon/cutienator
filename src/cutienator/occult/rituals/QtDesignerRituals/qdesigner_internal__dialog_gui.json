@@ -81,6 +81,7 @@
     ],
     "ritual_own_ZN18qdesigner_internal9DialogGui21getOpenImageFileNamesEP7QWidgetRK7QStringS5_S5_PS3_6QFlagsIN11QFileDialog6OptionEE": [
       "address", "address", "address", "text", "text", "text", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_qdesigner_internal_DialogGui": ["address"]
   }
 }

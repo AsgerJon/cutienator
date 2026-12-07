@@ -34,6 +34,7 @@
     ],
     "ritual_ZN10Qt3DRender23QuickScene2DNodeFactory4TypeD1Ev": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_QuickScene2DNodeFactory_Type": ["address"]
   }
 }

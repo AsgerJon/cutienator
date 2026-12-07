@@ -16,6 +16,7 @@
     "ritual_get_13QmltcTypeData10metaObject": ["address", "address"],
     "ritual_set_13QmltcTypeData10metaObject": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QmltcTypeData": ["address"]
   }
 }

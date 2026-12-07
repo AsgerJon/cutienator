@@ -50,6 +50,7 @@
     ],
     "ritual_own_ZN24QAccessibleQuickListView14interface_castEN11QAccessible13InterfaceTypeE": [
       "address", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QAccessibleQuickListView": ["address"]
   }
 }

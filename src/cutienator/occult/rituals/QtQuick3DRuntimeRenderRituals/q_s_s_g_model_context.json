@@ -9,6 +9,7 @@
       "address", "address", "address", "address", "address"
     ],
     "ritual_get_16QSSGModelContext5model": ["address", "address"],
-    "ritual_get_16QSSGModelContext15globalTransform": ["address", "address"]
+    "ritual_get_16QSSGModelContext15globalTransform": ["address", "address"],
+    "ritual_meta_type_QSSGModelContext": ["address"]
   }
 }

@@ -145,3 +145,36 @@ void ritual_ZN10QQuickPath14AttributePointD1Ev(
 
 #endif  // QT_CONFIG(quick_path)
 #endif  // QT_CONFIG(quick_path)
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+#if QT_CONFIG(quick_path)
+#if QT_CONFIG(quick_path)
+
+//  the QMetaType of QQuickPath::AttributePoint, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QQuickPath_AttributePoint() {
+  return new QMetaType(QMetaType::fromType<QQuickPath::AttributePoint>());
+}
+
+//  the QMetaType of QList<QQuickPath::AttributePoint>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QQuickPath__AttributePoint() {
+  return new QMetaType(QMetaType::fromType<QList<QQuickPath::AttributePoint>>());
+}
+
+//  the QMetaSequence of QList<QQuickPath::AttributePoint>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QQuickPath__AttributePoint() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QQuickPath::AttributePoint>>());
+}
+
+#endif  // QT_CONFIG(quick_path)
+#endif  // QT_CONFIG(quick_path)

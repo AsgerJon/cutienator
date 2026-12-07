@@ -25,6 +25,7 @@
     ],
     "ritual_set_19QAbstractFileEngine18MapExtensionOption5flags": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QAbstractFileEngine_MapExtensionOption": ["address"]
   }
 }

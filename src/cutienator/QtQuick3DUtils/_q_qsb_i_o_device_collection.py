@@ -76,6 +76,9 @@ class QQsbIODeviceCollection(QQsbCollection):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QQsbIODeviceCollection.
+  - Qt's QQsbIODeviceCollection has static functions beside functions of the
+    object at 'dumpInfo'. Through an object, as in C++, a call only a static
+    function takes is handed to it, through the class.
   """
 
   #  The enums Qt writes inside QQsbIODeviceCollection, each a class in here
@@ -492,3 +495,16 @@ class QQsbIODeviceCollection(QQsbCollection):
         'ritual_ZN22QQsbIODeviceCollection8dumpInfoER9QIODevice',
         CuteMixin._addressOf(device),
     )
+
+  @overload(str)
+  @overload(QIODevice)
+  def dumpInfo(self, *args: object, **kwargs: object) -> None:
+    """
+    Qt lets a static function be called through an object as well as through
+    the class. This is the same call as
+    'QQsbIODeviceCollection.dumpInfo(...)', which calls one of:
+    - Qt's 'static void QQsbIODeviceCollection::dumpInfo(const QString
+      &device)'
+    - Qt's 'static void QQsbIODeviceCollection::dumpInfo(QIODevice &device)'
+    """
+    return QQsbIODeviceCollection.dumpInfo(*args, **kwargs)

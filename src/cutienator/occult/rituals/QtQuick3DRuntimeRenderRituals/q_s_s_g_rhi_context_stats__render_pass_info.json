@@ -60,6 +60,11 @@
     ],
     "ritual_list_drop_QSSGRhiContextStats__RenderPassInfo": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QSSGRhiContextStats_RenderPassInfo": ["address"],
+    "ritual_list_meta_type_QSSGRhiContextStats__RenderPassInfo": ["address"],
+    "ritual_list_meta_sequence_QSSGRhiContextStats__RenderPassInfo": [
+      "address"
     ]
   }
 }

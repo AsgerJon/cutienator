@@ -27,6 +27,7 @@
     ],
     "ritual_own_ZN23QSvgAnimationController15setAnimatorTimeEx": [
       "nothing", "address", "long long"
-    ]
+    ],
+    "ritual_meta_type_QSvgAnimationController": ["address"]
   }
 }

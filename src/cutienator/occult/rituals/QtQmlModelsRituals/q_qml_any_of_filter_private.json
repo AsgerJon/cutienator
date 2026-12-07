@@ -7,6 +7,7 @@
   "sigils": {
     "ritual_ZN22QQmlAnyOfFilterPrivate6q_funcEv": ["address", "address"],
     "ritual_ZNK22QQmlAnyOfFilterPrivate6q_funcEv": ["address", "address"],
-    "ritual_ZN22QQmlAnyOfFilterPrivateC1Ev": ["address"]
+    "ritual_ZN22QQmlAnyOfFilterPrivateC1Ev": ["address"],
+    "ritual_meta_type_QQmlAnyOfFilterPrivate": ["address"]
   }
 }

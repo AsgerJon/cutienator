@@ -11,6 +11,7 @@
     "ritual_get_15QUiItemRolePair8realRole": ["int", "address"],
     "ritual_set_15QUiItemRolePair8realRole": ["nothing", "address", "int"],
     "ritual_get_15QUiItemRolePair10shadowRole": ["int", "address"],
-    "ritual_set_15QUiItemRolePair10shadowRole": ["nothing", "address", "int"]
+    "ritual_set_15QUiItemRolePair10shadowRole": ["nothing", "address", "int"],
+    "ritual_meta_type_QUiItemRolePair": ["address"]
   }
 }

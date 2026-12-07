@@ -16,6 +16,7 @@
     "ritual_set_10QHstsCache8HostName8fragment": [
       "nothing", "address", "text"
     ],
-    "ritual_ZN10QHstsCache8HostNameD1Ev": ["nothing", "address"]
+    "ritual_ZN10QHstsCache8HostNameD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QHstsCache_HostName": ["address"]
   }
 }

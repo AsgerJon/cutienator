@@ -19,6 +19,7 @@
     "ritual_get_15QSSGMeshBVHNode6offset": ["int", "address"],
     "ritual_set_15QSSGMeshBVHNode6offset": ["nothing", "address", "int"],
     "ritual_get_15QSSGMeshBVHNode5count": ["int", "address"],
-    "ritual_set_15QSSGMeshBVHNode5count": ["nothing", "address", "int"]
+    "ritual_set_15QSSGMeshBVHNode5count": ["nothing", "address", "int"],
+    "ritual_meta_type_QSSGMeshBVHNode": ["address"]
   }
 }

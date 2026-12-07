@@ -47,6 +47,17 @@ else:
       'QQmlTableModel': '_q_qml_table_model',
       'QQmlTreeModel': '_q_qml_tree_model',
   }
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_q_qml_abstract_column_model',
+       'QQmlAbstractColumnModel.ColumnMetadata'):
+          'QQmlAbstractColumnModel.ColumnMetadata',
+      ('_q_qml_abstract_column_model',
+       'QQmlAbstractColumnModel.ColumnRoleMetadata'):
+          'QQmlAbstractColumnModel.ColumnRoleMetadata',
+  }
 
 
   def __getattr__(name: str) -> Any:

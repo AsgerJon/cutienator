@@ -38,6 +38,7 @@
       "nothing", "address"
     ],
     "ritual_ZN15QSpanCollectionC1Ev": ["address"],
-    "ritual_ZN15QSpanCollectionC1ERKS_": ["address", "address"]
+    "ritual_ZN15QSpanCollectionC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QSpanCollection": ["address"]
   }
 }

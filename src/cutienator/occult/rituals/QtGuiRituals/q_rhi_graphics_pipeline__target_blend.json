@@ -59,6 +59,7 @@
     ],
     "ritual_set_20QRhiGraphicsPipeline11TargetBlend7opAlpha": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QRhiGraphicsPipeline_TargetBlend": ["address"]
   }
 }

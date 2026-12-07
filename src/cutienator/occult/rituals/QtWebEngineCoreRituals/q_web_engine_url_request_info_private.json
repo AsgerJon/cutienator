@@ -90,6 +90,7 @@
     ],
     "ritual_set_31QWebEngineUrlRequestInfoPrivate12extraHeaders": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QWebEngineUrlRequestInfoPrivate": ["address"]
   }
 }

@@ -71,6 +71,7 @@
     "ritual_ZN20QAssociativeIterableC1I5QHashI7QString8QVariantEEEPT_": [
       "address", "address"
     ],
-    "ritual_ZN20QAssociativeIterableD1Ev": ["nothing", "address"]
+    "ritual_ZN20QAssociativeIterableD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QAssociativeIterable": ["address"]
   }
 }

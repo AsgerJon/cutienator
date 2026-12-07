@@ -17,6 +17,11 @@
     "ritual_ZNK22QSocketNotifierSetUNIX7isEmptyEv": ["bool", "address"],
     "ritual_ZNK22QSocketNotifierSetUNIX6eventsEv": ["short", "address"],
     "ritual_ZN22QSocketNotifierSetUNIXD1Ev": ["nothing", "address"],
-    "ritual_ZN22QSocketNotifierSetUNIXC1ERKS_": ["address", "address"]
+    "ritual_ZN22QSocketNotifierSetUNIXC1ERKS_": ["address", "address"],
+    "ritual_meta_type_QSocketNotifierSetUNIX": ["address"],
+    "ritual_map_meta_type_QHash_int_QSocketNotifierSetUNIX": ["address"],
+    "ritual_map_meta_association_QHash_int_QSocketNotifierSetUNIX": [
+      "address"
+    ]
   }
 }

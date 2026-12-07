@@ -16,6 +16,7 @@
     "ritual_ZN9QtPrivate15QSlotObjectBase7DeleterC1Ev": ["address"],
     "ritual_ZN9QtPrivate15QSlotObjectBase7DeleterC1ERKS1_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QtPrivate_QSlotObjectBase_Deleter": ["address"]
   }
 }

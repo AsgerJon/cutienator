@@ -43,6 +43,9 @@
     ],
     "ritual_set_18qdesigner_internal24ChangeLayoutItemGeometry8m_widget": [
       "nothing", "address", "address"
+    ],
+    "ritual_meta_type_qdesigner_internal_ChangeLayoutItemGeometry": [
+      "address"
     ]
   }
 }

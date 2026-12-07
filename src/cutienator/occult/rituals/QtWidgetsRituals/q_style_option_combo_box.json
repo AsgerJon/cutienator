@@ -36,6 +36,7 @@
     "ritual_get_20QStyleOptionComboBox13textAlignment": ["int", "address"],
     "ritual_set_20QStyleOptionComboBox13textAlignment": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QStyleOptionComboBox": ["address"]
   }
 }

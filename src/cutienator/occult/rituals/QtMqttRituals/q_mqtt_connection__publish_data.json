@@ -20,6 +20,7 @@
     "ritual_set_15QMqttConnection11PublishData6retain": [
       "nothing", "address", "bool"
     ],
-    "ritual_ZN15QMqttConnection11PublishDataD1Ev": ["nothing", "address"]
+    "ritual_ZN15QMqttConnection11PublishDataD1Ev": ["nothing", "address"],
+    "ritual_meta_type_QMqttConnection_PublishData": ["address"]
   }
 }

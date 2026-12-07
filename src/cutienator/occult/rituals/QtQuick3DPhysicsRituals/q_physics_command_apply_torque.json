@@ -12,6 +12,10 @@
     "ritual_get_26QPhysicsCommandApplyTorque6torque": ["address", "address"],
     "ritual_set_26QPhysicsCommandApplyTorque6torque": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QPhysicsCommandApplyTorque": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QPhysicsCommandApplyTorque": ["address"]
   }
 }

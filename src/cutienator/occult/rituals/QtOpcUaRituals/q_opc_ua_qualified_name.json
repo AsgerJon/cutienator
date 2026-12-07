@@ -35,6 +35,9 @@
     "ritual_list_at_QOpcUaQualifiedName": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QOpcUaQualifiedName": ["nothing", "address"]
+    "ritual_list_drop_QOpcUaQualifiedName": ["nothing", "address"],
+    "ritual_meta_type_QOpcUaQualifiedName": ["address"],
+    "ritual_list_meta_type_QOpcUaQualifiedName": ["address"],
+    "ritual_list_meta_sequence_QOpcUaQualifiedName": ["address"]
   }
 }

@@ -38,6 +38,7 @@
     ],
     "ritual_ZNK13QMimeDatabase12allMimeTypesEv": ["address", "address"],
     "ritual_get_13QMimeDatabase1d": ["address", "address"],
-    "ritual_set_13QMimeDatabase1d": ["nothing", "address", "address"]
+    "ritual_set_13QMimeDatabase1d": ["nothing", "address", "address"],
+    "ritual_meta_type_QMimeDatabase": ["address"]
   }
 }

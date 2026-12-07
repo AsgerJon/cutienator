@@ -10,6 +10,7 @@
     "ritual_ZN25QQuickLinearLayoutPrivateC1Ev": ["address"],
     "ritual_take_QQuickLinearLayoutPrivate": [
       "bool", "address", "chars", "address"
-    ]
+    ],
+    "ritual_meta_type_QQuickLinearLayoutPrivate": ["address"]
   }
 }

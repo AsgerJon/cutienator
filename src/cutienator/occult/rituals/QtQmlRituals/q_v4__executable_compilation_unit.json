@@ -192,6 +192,7 @@
     ],
     "ritual_ZN3QV425ExecutableCompilationUnit24namedObjectsPerComponentEi": [
       "address", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QV4_ExecutableCompilationUnit": ["address"]
   }
 }

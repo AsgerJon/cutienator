@@ -23,6 +23,7 @@
     ],
     "ritual_set_22QAbstractOAuth2Private14RequestAndBody4body": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QAbstractOAuth2Private_RequestAndBody": ["address"]
   }
 }

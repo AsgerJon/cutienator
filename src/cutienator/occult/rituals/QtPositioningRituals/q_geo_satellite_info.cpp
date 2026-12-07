@@ -344,3 +344,49 @@ void ritual_map_drop_QHash_QGeoSatelliteInfo__Attribute_qreal(
     QHash<QGeoSatelliteInfo::Attribute, qreal> *self) {
   delete self;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QGeoSatelliteInfo, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QGeoSatelliteInfo() {
+  return new QMetaType(QMetaType::fromType<QGeoSatelliteInfo>());
+}
+
+//  the meta-object moc wrote for QGeoSatelliteInfo, which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QGeoSatelliteInfo() {
+  return &QGeoSatelliteInfo::staticMetaObject;
+}
+
+//  the QMetaType of QList<QGeoSatelliteInfo>, as QMetaType::fromType gives
+//      it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QGeoSatelliteInfo() {
+  return new QMetaType(QMetaType::fromType<QList<QGeoSatelliteInfo>>());
+}
+
+//  the QMetaSequence of QList<QGeoSatelliteInfo>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QGeoSatelliteInfo() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QGeoSatelliteInfo>>());
+}
+
+//  the QMetaType of QHash<QGeoSatelliteInfo::Attribute, qreal>, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_map_meta_type_QHash_QGeoSatelliteInfo__Attribute_qreal() {
+  return new QMetaType(QMetaType::fromType<QHash<QGeoSatelliteInfo::Attribute, qreal>>());
+}
+
+//  the QMetaAssociation of QHash<QGeoSatelliteInfo::Attribute, qreal>, as
+//      QMetaAssociation::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaAssociation *ritual_map_meta_association_QHash_QGeoSatelliteInfo__Attribute_qreal() {
+  return new QMetaAssociation(QMetaAssociation::fromContainer<QHash<QGeoSatelliteInfo::Attribute, qreal>>());
+}

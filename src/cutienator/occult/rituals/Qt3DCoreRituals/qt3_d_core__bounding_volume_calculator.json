@@ -53,6 +53,7 @@
     ],
     "ritual_ZN8Qt3DCore24BoundingVolumeCalculator5applyEPNS_10QAttributeES2_ibi": [
       "bool", "address", "address", "address", "int", "bool", "int"
-    ]
+    ],
+    "ritual_meta_type_Qt3DCore_BoundingVolumeCalculator": ["address"]
   }
 }

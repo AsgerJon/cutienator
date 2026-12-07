@@ -15,6 +15,7 @@
     "ritual_get_17hci_conn_list_req8conn_num": ["unsigned short", "address"],
     "ritual_set_17hci_conn_list_req8conn_num": [
       "nothing", "address", "unsigned short"
-    ]
+    ],
+    "ritual_meta_type_hci_conn_list_req": ["address"]
   }
 }

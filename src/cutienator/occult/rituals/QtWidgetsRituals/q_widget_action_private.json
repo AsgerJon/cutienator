@@ -37,6 +37,7 @@
     ],
     "ritual_set_20QWidgetActionPrivate13defaultWidget": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QWidgetActionPrivate": ["address"]
   }
 }

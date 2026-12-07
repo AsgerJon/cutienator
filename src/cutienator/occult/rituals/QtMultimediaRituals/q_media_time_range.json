@@ -57,6 +57,7 @@
     "ritual_ZneRK15QMediaTimeRangeS1_": ["bool", "address", "address"],
     "ritual_drop_QMediaTimeRange__QList_QMediaTimeRange_Interval": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_QMediaTimeRange": ["address"]
   }
 }

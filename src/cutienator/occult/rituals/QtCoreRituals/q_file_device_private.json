@@ -51,6 +51,7 @@
     "ritual_get_18QFileDevicePrivate12lastWasWrite": ["bool", "address"],
     "ritual_set_18QFileDevicePrivate12lastWasWrite": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QFileDevicePrivate": ["address"]
   }
 }

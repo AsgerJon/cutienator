@@ -43,6 +43,13 @@
     ],
     "ritual_map_drop_QHash_QSimplexVariable_ptr_qreal": [
       "nothing", "address"
+    ],
+    "ritual_meta_type_QSimplexVariable": ["address"],
+    "ritual_list_meta_type_QSimplexVariable_ptr": ["address"],
+    "ritual_list_meta_sequence_QSimplexVariable_ptr": ["address"],
+    "ritual_map_meta_type_QHash_QSimplexVariable_ptr_qreal": ["address"],
+    "ritual_map_meta_association_QHash_QSimplexVariable_ptr_qreal": [
+      "address"
     ]
   }
 }

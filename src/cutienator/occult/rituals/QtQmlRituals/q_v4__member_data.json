@@ -22,6 +22,7 @@
     "ritual_ZNK3QV410MemberData4sizeEv": ["unsigned int", "address"],
     "ritual_ZN3QV410MemberData8allocateEPNS_15ExecutionEngineEjPNS_4Heap10MemberDataE": [
       "address", "address", "unsigned int", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_MemberData": ["address"]
   }
 }

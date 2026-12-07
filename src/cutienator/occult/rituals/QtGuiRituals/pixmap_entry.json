@@ -12,6 +12,7 @@
     "ritual_ZN11PixmapEntryC1Ev": ["address"],
     "ritual_ZN11PixmapEntryC1ERKS_": ["address", "address"],
     "ritual_get_11PixmapEntry10basePixmap": ["address", "address"],
-    "ritual_set_11PixmapEntry10basePixmap": ["nothing", "address", "address"]
+    "ritual_set_11PixmapEntry10basePixmap": ["nothing", "address", "address"],
+    "ritual_meta_type_PixmapEntry": ["address"]
   }
 }

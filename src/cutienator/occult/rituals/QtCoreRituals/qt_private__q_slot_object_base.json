@@ -24,6 +24,7 @@
     "ritual_get_9QtPrivate15QSlotObjectBase5m_ref": ["address", "address"],
     "ritual_set_9QtPrivate15QSlotObjectBase5m_ref": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QtPrivate_QSlotObjectBase": ["address"]
   }
 }

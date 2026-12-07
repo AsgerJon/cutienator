@@ -503,6 +503,29 @@ else:
   }
   #  The namespaces of the part, each a package of its own.
   __space_packages__ = ('QDeclarativeGeoMapItemUtils', 'QLocation',)
+  #  The name each class of the part goes by where it is not the
+  #  name of its class statement, by its file and its qualified
+  #  name, as a 'WAIT' names it; see 'MetaCute.getLateName'.
+  __late_names__ = {
+      ('_q_declarative_geo_map_item_utils__vec2',
+       'vec2'):
+          'QDeclarativeGeoMapItemUtils.vec2',
+      ('_q_declarative_supported_categories_model',
+       'QDeclarativeSupportedCategoriesModel.PlaceCategoryNode'):
+          'QDeclarativeSupportedCategoriesModel.PlaceCategoryNode',
+      ('_q_geo_camera_tiles_private',
+       'QGeoCameraTilesPrivate.ClippedFootprint'):
+          'QGeoCameraTilesPrivate.ClippedFootprint',
+      ('_q_geo_camera_tiles_private',
+       'QGeoCameraTilesPrivate.TileMap'):
+          'QGeoCameraTilesPrivate.TileMap',
+      ('_q_geo_projection_web_mercator',
+       'QGeoProjectionWebMercator.Line2D'):
+          'QGeoProjectionWebMercator.Line2D',
+      ('_q_geo_projection_web_mercator',
+       'QGeoProjectionWebMercator.Plane'):
+          'QGeoProjectionWebMercator.Plane',
+  }
 
 
   def __getattr__(name: str) -> Any:

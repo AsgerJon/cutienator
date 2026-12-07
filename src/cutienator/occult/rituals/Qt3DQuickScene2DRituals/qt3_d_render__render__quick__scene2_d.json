@@ -173,6 +173,7 @@
     ],
     "ritual_drop_Qt3DRender_Render_Quick_Scene2D__qsp_Qt3DRender_QPickEvent": [
       "nothing", "address"
-    ]
+    ],
+    "ritual_meta_type_Qt3DRender_Render_Quick_Scene2D": ["address"]
   }
 }

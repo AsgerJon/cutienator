@@ -20,6 +20,9 @@
     "ritual_list_add_QCVertex": ["nothing", "address", "address"],
     "ritual_list_size_QCVertex": ["long long", "address"],
     "ritual_list_at_QCVertex": ["address", "address", "long long"],
-    "ritual_list_drop_QCVertex": ["nothing", "address"]
+    "ritual_list_drop_QCVertex": ["nothing", "address"],
+    "ritual_meta_type_QCVertex": ["address"],
+    "ritual_list_meta_type_QCVertex": ["address"],
+    "ritual_list_meta_sequence_QCVertex": ["address"]
   }
 }

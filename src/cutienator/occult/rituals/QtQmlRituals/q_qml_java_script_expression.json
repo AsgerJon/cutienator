@@ -163,6 +163,7 @@
     ],
     "ritual_set_24QQmlJavaScriptExpression23qpropertyChangeTriggers": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlJavaScriptExpression": ["address"]
   }
 }

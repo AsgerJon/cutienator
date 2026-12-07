@@ -61,6 +61,9 @@
     "ritual_list_at_QOpcUaSimpleAttributeOperand": [
       "address", "address", "long long"
     ],
-    "ritual_list_drop_QOpcUaSimpleAttributeOperand": ["nothing", "address"]
+    "ritual_list_drop_QOpcUaSimpleAttributeOperand": ["nothing", "address"],
+    "ritual_meta_type_QOpcUaSimpleAttributeOperand": ["address"],
+    "ritual_list_meta_type_QOpcUaSimpleAttributeOperand": ["address"],
+    "ritual_list_meta_sequence_QOpcUaSimpleAttributeOperand": ["address"]
   }
 }

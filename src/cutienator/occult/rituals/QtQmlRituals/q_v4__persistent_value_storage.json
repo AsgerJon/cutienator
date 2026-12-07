@@ -46,6 +46,7 @@
     ],
     "ritual_set_3QV422PersistentValueStorage12freePageHint": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QV4_PersistentValueStorage": ["address"]
   }
 }

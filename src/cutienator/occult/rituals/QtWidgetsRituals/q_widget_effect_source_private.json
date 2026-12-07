@@ -92,6 +92,7 @@
     ],
     "ritual_set_26QWidgetEffectSourcePrivate25updateDueToGraphicsEffect": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QWidgetEffectSourcePrivate": ["address"]
   }
 }

@@ -26,6 +26,7 @@
     "ritual_get_15QDateTimeParser9StateNode9conflicts": ["bool", "address"],
     "ritual_set_15QDateTimeParser9StateNode9conflicts": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QDateTimeParser_StateNode": ["address"]
   }
 }

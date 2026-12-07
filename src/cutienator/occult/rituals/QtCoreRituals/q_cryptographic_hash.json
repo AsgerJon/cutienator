@@ -60,6 +60,8 @@
       "int"
     ],
     "ritual_get_18QCryptographicHash1d": ["address", "address"],
-    "ritual_set_18QCryptographicHash1d": ["nothing", "address", "address"]
+    "ritual_set_18QCryptographicHash1d": ["nothing", "address", "address"],
+    "ritual_meta_type_QCryptographicHash": ["address"],
+    "ritual_method_list_QCryptographicHash": ["address"]
   }
 }

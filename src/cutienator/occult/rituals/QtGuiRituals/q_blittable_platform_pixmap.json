@@ -123,6 +123,7 @@
     ],
     "ritual_set_24QBlittablePlatformPixmap18m_devicePixelRatio": [
       "nothing", "address", "double"
-    ]
+    ],
+    "ritual_meta_type_QBlittablePlatformPixmap": ["address"]
   }
 }

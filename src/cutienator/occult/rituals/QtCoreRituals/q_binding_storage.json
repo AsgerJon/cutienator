@@ -39,6 +39,7 @@
     "ritual_get_15QBindingStorage13bindingStatus": ["address", "address"],
     "ritual_set_15QBindingStorage13bindingStatus": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QBindingStorage": ["address"]
   }
 }

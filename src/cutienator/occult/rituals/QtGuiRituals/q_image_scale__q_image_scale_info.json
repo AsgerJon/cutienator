@@ -25,6 +25,7 @@
     "ritual_get_11QImageScale15QImageScaleInfo2sw": ["int", "address"],
     "ritual_set_11QImageScale15QImageScaleInfo2sw": [
       "nothing", "address", "int"
-    ]
+    ],
+    "ritual_meta_type_QImageScale_QImageScaleInfo": ["address"]
   }
 }

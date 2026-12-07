@@ -1949,3 +1949,23 @@ void ritual_own_ZN20QQuickAbstractButton12buttonChangeENS_12ButtonChangeE(
   static_cast<OwnQQuickAbstractButton *>(self)->OwnQQuickAbstractButton::buttonChange(
       change);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QList<QQuickAbstractButton *>, as QMetaType::fromType
+//      gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_list_meta_type_QQuickAbstractButton_ptr() {
+  return new QMetaType(QMetaType::fromType<QList<QQuickAbstractButton *>>());
+}
+
+//  the QMetaSequence of QList<QQuickAbstractButton *>, as
+//      QMetaSequence::fromContainer gives it
+extern "C" Q_DECL_EXPORT
+QMetaSequence *ritual_list_meta_sequence_QQuickAbstractButton_ptr() {
+  return new QMetaSequence(QMetaSequence::fromContainer<QList<QQuickAbstractButton *>>());
+}

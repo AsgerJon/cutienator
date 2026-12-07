@@ -11,6 +11,10 @@
     ],
     "ritual_set_17QtVirtualKeyboard20AppInputPanelPrivate7visible": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_take_QtVirtualKeyboard_AppInputPanelPrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QtVirtualKeyboard_AppInputPanelPrivate": ["address"]
   }
 }

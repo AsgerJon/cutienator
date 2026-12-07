@@ -50,6 +50,7 @@
     "ritual_get_20QSGBasicGeometryNode11m_clip_list": ["address", "address"],
     "ritual_set_20QSGBasicGeometryNode11m_clip_list": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QSGBasicGeometryNode": ["address"]
   }
 }

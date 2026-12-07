@@ -490,3 +490,15 @@ extern "C" Q_DECL_EXPORT
 void ritual_set_11QSGGeometry12m_line_width(QSGGeometry *self, float value) {
   self->m_line_width = value;
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of QSGGeometry, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QSGGeometry() {
+  return new QMetaType(QMetaType::fromType<QSGGeometry>());
+}

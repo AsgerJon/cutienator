@@ -29,6 +29,7 @@
     "ritual_get_19QQmlImportNamespace13nextNamespace": ["address", "address"],
     "ritual_set_19QQmlImportNamespace13nextNamespace": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QQmlImportNamespace": ["address"]
   }
 }

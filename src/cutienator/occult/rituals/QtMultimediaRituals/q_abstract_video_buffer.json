@@ -15,6 +15,7 @@
       "bool", "address", "chars", "address"
     ],
     "ritual_own_ZN20QAbstractVideoBuffer5unmapEv": ["nothing", "address"],
-    "ritual_ZN20QAbstractVideoBufferC1Ev": ["address"]
+    "ritual_ZN20QAbstractVideoBufferC1Ev": ["address"],
+    "ritual_meta_type_QAbstractVideoBuffer": ["address"]
   }
 }

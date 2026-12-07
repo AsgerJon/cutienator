@@ -24,6 +24,9 @@
     ],
     "ritual_set_11QQmlPrivate19AOTLookupValidation17PropertySignature13relativeIndex": [
       "nothing", "address", "int"
+    ],
+    "ritual_meta_type_QQmlPrivate_AOTLookupValidation_PropertySignature": [
+      "address"
     ]
   }
 }

@@ -213,6 +213,7 @@
     ],
     "ritual_set_24QAbstract3DSeriesPrivate14m_lightingMode": [
       "nothing", "address", "bool"
-    ]
+    ],
+    "ritual_meta_type_QAbstract3DSeriesPrivate": ["address"]
   }
 }

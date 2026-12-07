@@ -11,6 +11,7 @@
     "ritual_ZN9QtPrivate20QContainerImplHelperC1Ev": ["address"],
     "ritual_ZN9QtPrivate20QContainerImplHelperC1ERKS0_": [
       "address", "address"
-    ]
+    ],
+    "ritual_meta_type_QtPrivate_QContainerImplHelper": ["address"]
   }
 }

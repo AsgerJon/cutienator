@@ -147,6 +147,8 @@
     "ritual_cute_cbor_read_string_chunk": [
       "long long", "address", "address", "long long", "address"
     ],
-    "ritual_cute_cbor_preparse": ["bool", "address"]
+    "ritual_cute_cbor_preparse": ["bool", "address"],
+    "ritual_meta_type_QCborStreamReader": ["address"],
+    "ritual_method_list_QCborStreamReader": ["address"]
   }
 }

@@ -123,6 +123,10 @@
     ],
     "ritual_set_22QCustom3DVolumePrivate17m_dirtyBitsVolume": [
       "nothing", "address", "address"
-    ]
+    ],
+    "ritual_take_QCustom3DVolumePrivate": [
+      "bool", "address", "chars", "address"
+    ],
+    "ritual_meta_type_QCustom3DVolumePrivate": ["address"]
   }
 }

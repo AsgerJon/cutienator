@@ -241,3 +241,16 @@ void ritual_own_ZN10Qt3DRender6Render13EntityPrivate16componentRemovedEPN8Qt3DCo
     Qt3DCore::QNode *frontend) {
   self->Qt3DRender::Render::EntityPrivate::componentRemoved(frontend);
 }
+
+//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
+//  running only Qt's own function of what Python takes over, and the
+//  constructors of a class whose abstract methods Python now writes.
+
+#include <QtCore/qmetatype.h>
+
+//  the QMetaType of Qt3DRender::Render::EntityPrivate, as
+//      QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_Qt3DRender_Render_EntityPrivate() {
+  return new QMetaType(QMetaType::fromType<Qt3DRender::Render::EntityPrivate>());
+}
