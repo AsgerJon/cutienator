@@ -1851,11 +1851,16 @@ void ritual_set_19QTableWidgetPrivate20supportedDragActions(
 #if QT_CONFIG(tablewidget)
 #if QT_CONFIG(tablewidget)
 
+//  Kept by hand, 2026-12-08: not on Windows and macOS, whose linker refused
+//  this QMetaType (four horsemen 47950941158): it needs what Qt's
+//  library there does not export.
+#if !defined(Q_OS_WIN) && !defined(Q_OS_DARWIN)
 //  the QMetaType of QTableWidgetPrivate, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QTableWidgetPrivate() {
   return new QMetaType(QMetaType::fromType<QTableWidgetPrivate>());
 }
+#endif  // !defined(Q_OS_WIN) && !defined(Q_OS_DARWIN)
 
 #endif  // QT_CONFIG(tablewidget)
 #endif  // QT_CONFIG(tablewidget)

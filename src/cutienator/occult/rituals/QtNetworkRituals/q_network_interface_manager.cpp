@@ -30,8 +30,12 @@
 
 //  from src/network/kernel/qnetworkinterface.cpp, line 17, as local:qnetworkinterface.cpp:postProcess
 #if !defined(QT_NO_NETWORKINTERFACE)
-inline QT_IMPL_METATYPE_EXTERN(QNetworkAddressEntry)
-QT_IMPL_METATYPE_EXTERN(QNetworkInterface)
+//  Kept by hand, 2026-12-08: Qt's lines 17 and 18 there,
+//  'QT_IMPL_METATYPE_EXTERN(QNetworkAddressEntry)' and
+//  'QT_IMPL_METATYPE_EXTERN(QNetworkInterface)', are left out: Qt's
+//  library exports both functions they define (Q_NETWORK_EXPORT), and
+//  Windows' linker refused QtNetwork's target file for the second
+//  copy once another ritual file used the export.
 
 static QList<QNetworkInterfacePrivate *> postProcess(QList<QNetworkInterfacePrivate *> list)
 {

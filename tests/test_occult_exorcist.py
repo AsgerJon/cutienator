@@ -351,6 +351,23 @@ class TestOccultExorcist(BaseTest):
                          'undefined')),
     ])
 
+  def test_lld_link_duplicate(self) -> None:
+    """lld-link: a symbol defined in an object file and in a library of
+    Qt names the object file on the line 'defined at'; the library is
+    passed by, whichever comes first (four horsemen, Windows,
+    2026-12-08)."""
+    symbol = ('int __cdecl qRegisterNormalizedMetaType_QNetworkInterface('
+              'class QByteArray const &)')
+    head = 'lld-link: error: duplicate symbol: %s' % symbol
+    obj = ('>>> defined at D:\\a\\cutienator\\cutienator\\src\\cutienator'
+           '\\occult\\demons\\QtNetworkDemons\\'
+           'q_network_interface_manager.o')
+    lib = '>>> defined at Qt6Network.lib(Qt6Network.dll)'
+    for lines in ((head, obj, lib), (head, lib, obj)):
+      with self.subTest(first=lines[1]):
+        self.assertEqual(Exorcist.readLinkerRefusal('\n'.join(lines)), [(
+            'q_network_interface_manager.o', (None, symbol, 'duplicate'))])
+
   def test_a_place_of_lld_before_any_symbol(self) -> None:
     """A '>>>' line before any symbol is passed by."""
     self.assertEqual(
@@ -376,6 +393,29 @@ class TestOccultExorcist(BaseTest):
             ('q_other.o', ('ritual_ZNK6QCutie4sizeEv',
                            'QCutie::size() const', 'undefined')),
         ])
+
+  def test_apple_ld_object_alone(self) -> None:
+    """Apple's ld naming the object file alone, with its whole path, for
+    a symbol missed: each object file named needs the symbol (four
+    horsemen, macOS, 2026-12-08)."""
+    path = ('/Users/runner/work/cutienator/cutienator/src/cutienator/'
+            'occult/demons/QtWidgetsDemons/q_table_widget_private.o')
+    made = 'QAbstractScrollAreaPrivate::QAbstractScrollAreaPrivate()'
+    gone = 'QAbstractScrollAreaPrivate::~QAbstractScrollAreaPrivate()'
+    said = '\n'.join((
+        'Undefined symbols for architecture arm64:',
+        '  "%s", referenced from:' % made,
+        '      %s' % path,
+        '  "%s", referenced from:' % gone,
+        '      %s' % path,
+        '      /Users/runner/q_other.o',
+        'ld: symbol(s) not found for architecture arm64',
+    ))
+    self.assertEqual(Exorcist.readLinkerRefusal(said), [
+        ('q_table_widget_private.o', (None, made, 'undefined')),
+        ('q_table_widget_private.o', (None, gone, 'undefined')),
+        ('q_other.o', (None, gone, 'undefined')),
+    ])
 
   def test_apple_ld_duplicate(self) -> None:
     """Apple's ld: a symbol defined twice gives the first object file;
@@ -804,8 +844,8 @@ class TestOccultExorcist(BaseTest):
     self.assertIs(found, True)
     self.assertEqual(exorcist.getDropped(), {
         _HELPER: "the linker refused it on this machine: "
-                 "'CutieHelper::help()' is defined by another ritual "
-                 "file too",
+                 "'CutieHelper::help()' is defined elsewhere too, in "
+                 "another ritual file or in Qt's library",
         _RITUAL_CLEAR: "the linker refused it on this machine: it needs "
                        "'QCutie::clear()', which no library of Qt here "
                        "offers",

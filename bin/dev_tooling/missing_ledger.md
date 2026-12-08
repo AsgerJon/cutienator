@@ -141,22 +141,25 @@ one odd case in row 27. Not measured, so in no row: two class files of
 QtDataVisualization (BarRenderItem, BarRenderSliceItem, private) raise
 TypeError at import (see the Log).
 
-## Left out on the four systems (scrolls, 2026-12-07)
+## Left out on the four systems (scrolls, 2026-12-08)
 
 What Summon left out of the target files, read from the scrolls of the
-full four horsemen run 47707590728 (db62a2bfa: the include lines
-without the version, MetaTypeExpert, the Function Templates by hand):
-every target file built (Linux 147, macOS 145, Intel Mac 145, Windows
-145), all green (the bridges' tests on each, Linux's checks with real
-programs). Rituals left out: Linux 128, macOS 111, Intel Mac 111,
-Windows 111 (the run before, 47644432407: 130, 113, 113, 113). Every
-ritual written by hand on 2026-12-06 that was in that commit built on
-all four systems but one, S9. Counted apart from the table above,
-which counts stubs.
+full four horsemen run 47950941158 (0c5a4b39d, the finishing class run
+of 2026-12-07). Linux, macOS and Intel Mac green, Windows red. Target
+files built: Linux 147, macOS 144, Intel Mac 144, Windows 144 (the run
+before, 47707590728: 147, 145, 145, 145). Not built: QtWidgets on macOS
+and Intel Mac, QtNetwork on Windows (S10, S11, S12); Windows' bridges'
+tests then failed, for want of QtNetwork. Rituals left out: Linux 128,
+macOS 110, Intel Mac 110, Windows 321 (before: 128, 111, 111, 111);
+the rituals of a target file not built are not counted in it. QtCoap,
+QtMqtt and QtOpcUa are built on none of the four (no Qt there has
+them), so their ritual files are still never compiled. 'part' in a
+column: the whole target file of a part was not built there. Counted
+apart from the table above, which counts stubs.
 
 | #  | Left out                                         | Linux | macOS | Intel | Windows | State |
 |----|--------------------------------------------------|------:|------:|------:|--------:|-------|
-| S1 | Method lists of private classes: Qt's library    |   120 |   103 |   103 |     103 | accepted |
+| S1 | Method lists of private classes: Qt's library    |   120 |   103 |   103 |      96 | accepted |
 |    | exports no 'staticMetaObject'; the first object  |       |       |       |         |       |
 |    | gives the list instead (cycle 0)                 |       |       |       |         |       |
 | S2 | QPulseAudioDevices.findAudioInputs and           |     - |     - |     - |       - | gone  |
@@ -184,11 +187,37 @@ which counts stubs.
 |    | delegateStyle and updateImplicitSize,            |       |       |       |         |       |
 |    | RenderWidgetHostViewQtDelegateQuickAccessible::  |       |       |       |         |       |
 |    | viewAccessible                                   |       |       |       |         |       |
-| S9 | ritual_method_list_QBluezConst, written by hand  |     1 |     1 |     1 |       1 | fixed by hand |
-|    | on 2026-12-06 (QtBluetooth's                     |       |       |       |         | 2026-12-07, |
-|    | cute_namespace_meta_objects): its header is on   |       |       |       |         | waits for the |
-|    | Linux alone, and no library of Qt offers the     |       |       |       |         | four horsemen |
+| S9 | ritual_method_list_QBluezConst, written by hand  |     - |     - |     - |       - | gone  |
+|    | on 2026-12-06 (QtBluetooth's                     |       |       |       |         |       |
+|    | cute_namespace_meta_objects): its header is on   |       |       |       |         |       |
+|    | Linux alone, and no library of Qt offers the     |       |       |       |         |       |
 |    | meta-object even there; taken out                |       |       |       |         |       |
+| S10| QtNetwork's whole target file (Windows):         |     - |     - |     - |   part  | fixed by hand |
+|    | q_network_interface_manager.cpp held two lines   |       |       |       |         | 2026-12-08, |
+|    | of Qt's code CopyExpert took along with          |       |       |       |         | waits for the |
+|    | postProcess, 'QT_IMPL_METATYPE_EXTERN', defining |       |       |       |         | four horsemen |
+|    | what Qt's library exports; lld-link refused the  |       |       |       |         |       |
+|    | second copy once ritual_meta_type_               |       |       |       |         |       |
+|    | QNetworkInterface used Qt's. Lines taken out     |       |       |       |         |       |
+| S11| MetaTypeExpert's ritual_meta_type_X needing what |     - |  part |  part |     218 | fenced by hand |
+|    | Qt's library there does not export: copies and   |       |       |       |         | 2026-12-08, |
+|    | moves of Qt3DRender's GenericState (22 files),   |       |       |       |         | waits for the |
+|    | of QtDesigner's MetaEnum (5),                    |       |       |       |         | four horsemen |
+|    | QAbstractScrollAreaPrivate (QTableWidgetPrivate);|       |       |       |         |       |
+|    | the linker names no ritual, so Summon left each  |       |       |       |         |       |
+|    | file out whole (218 rituals), and on macOS the   |       |       |       |         |       |
+|    | whole of QtWidgets (S12). Each such ritual is in |       |       |       |         |       |
+|    | '#if !defined(Q_OS_WIN)' now, QTableWidget-      |       |       |       |         |       |
+|    | Private's also '!defined(Q_OS_DARWIN)'; its      |       |       |       |         |       |
+|    | sigil stays                                      |       |       |       |         |       |
+| S12| Summon gave up a whole target file where the     |     - |     1 |     1 |       1 | fixed |
+|    | linker named the object file on a line Summon    |       |       |       |         | 2026-12-08, |
+|    | did not read: lld-link's '>>> defined at x.o',   |       |       |       |         | waits for the |
+|    | Apple's 'ld' naming the object file alone        |       |       |       |         | four horsemen |
+|    | (Exorcist.readLinkerRefusal reads both now)      |       |       |       |         |       |
+| S13| ritual_own_..._QRhiGles2::beginOffscreenFrame    |     1 |     - |     - |       - | open  |
+|    | (QtGui, the words of 2026-12-07): Linux's QtGui  |       |       |       |         |       |
+|    | does not export it                               |       |       |       |         |       |
 
 Also on macOS and Intel Mac, nothing left out by it: QtBluetooth's
 common header and one include of q_bluetooth_service_info.cpp
@@ -455,6 +484,24 @@ here and the gcloud step run again from where it failed.
     RitualGenerator._followAliases asks _findInheritedName.
 
 ## Log
+
+- 2026-12-08, the scrolls of the full four horsemen run 47950941158
+  (0c5a4b39d) read: Linux, macOS, Intel Mac green, Windows red. Three
+  target files not built, each for one ritual file: QtNetwork on
+  Windows (S10: copied Qt lines defining what Qt6Network.dll exports),
+  QtWidgets on macOS and Intel Mac (S11: ritual_meta_type_
+  QTableWidgetPrivate needs QAbstractScrollAreaPrivate, which macOS's
+  QtWidgets does not export). On Windows 28 ritual files left out whole
+  (218 rituals) for their ritual_meta_type_X (S11). Summon gave up the
+  two parts because it did not read the linker's line naming the object
+  file (S12). Mended, not yet on the four systems: the two lines out of
+  q_network_interface_manager.cpp; the 28 rituals fenced off where
+  refused ('#if !defined(Q_OS_WIN)', QTableWidgetPrivate's also not on
+  macOS), checked here for QtNetwork and QTableWidgetPrivate with
+  clang's MSVC target and lld-link against Qt's Windows kit (the other
+  27 are of parts the kit here lacks); Exorcist.readLinkerRefusal reads
+  lld-link's 'defined at' and Apple's object file alone (two tests).
+  29 lines in by_hand.txt. S9 gone on all four. New: S13 on Linux.
 
 - 2026-12-07, evening and night, ONE finishing class run bringing in
   the day's tooling (his order: the words by hand, the tooling, then

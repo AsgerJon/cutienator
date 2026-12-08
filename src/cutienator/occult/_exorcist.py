@@ -193,10 +193,11 @@ class Exorcist:
     #  'ld.lld' names the function after the object file, as
     #  'q_foo.o:(QFoo::bar())'; 'lld-link' names the object file alone
     #  for one without debugging records, as ours are, with every
-    #  backslash of its path doubled.
+    #  backslash of its path doubled, and for a symbol defined twice on
+    #  the line 'defined at' itself.
     lldWhere = re.compile(
-        r'^>>>\s+(?:referenced by\s+)?%s(?::\((?P<ref>.+)\))?$' % (
-            objectFile,))
+        r'^>>>\s+(?:(?:referenced by|defined at)\s+)?%s'
+        r'(?::\((?P<ref>.+)\))?$' % (objectFile,))
     appleSymbol = re.compile(
         r'^\s+"?(?P<symbol>.+?)"?, referenced from:$')
     appleWhere = re.compile(r'^\s+(?P<ref>.+?) in %s$' % objectFile)
@@ -251,10 +252,14 @@ class Exorcist:
         found.append((base(match.group('object')), (
             match.group('ref'), symbol, 'undefined')))
         continue
+      #  Apple's 'ld' names the object file alone where it knows no
+      #  function of it needing the symbol, as for the table of a
+      #  QMetaType; every object file named needs it.
       match = appleObject.match(line)
-      if match and symbol is not None and what == 'duplicate':
+      if match and symbol is not None:
         found.append((base(match.group('object')), (None, symbol, what)))
-        symbol = None
+        if what == 'duplicate':
+          symbol = None
         continue
       match = gnuWhere.search(line)
       if match:
@@ -860,7 +865,8 @@ class Exorcist:
       if what == 'duplicate':
         item = self._findReferrer(symbol)
         reason = """the linker refused it on this machine: '%s' is defined
-        by another ritual file too""" % symbol
+        elsewhere too, in another ritual file or in Qt's library""" % (
+            symbol,)
       else:
         item = self._findReferrer(referrer) if referrer else None
         if item is None and referrer is None and self.__cute_name__:

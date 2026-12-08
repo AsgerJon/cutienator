@@ -80,9 +80,14 @@ qdesigner_internal::DesignerMetaFlags *ritual_ZN18qdesigner_internal17DesignerMe
 
 #include <QtCore/qmetatype.h>
 
+//  Kept by hand, 2026-12-08: not on Windows, whose linker refused
+//  this QMetaType (four horsemen 47950941158): it needs what Qt's
+//  library there does not export.
+#if !defined(Q_OS_WIN)
 //  the QMetaType of qdesigner_internal::DesignerMetaFlags, as
 //      QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_qdesigner_internal_DesignerMetaFlags() {
   return new QMetaType(QMetaType::fromType<qdesigner_internal::DesignerMetaFlags>());
 }
+#endif  // !defined(Q_OS_WIN)
