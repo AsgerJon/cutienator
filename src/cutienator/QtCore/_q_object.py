@@ -51,17 +51,16 @@ class QObject(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QObject that has a ritual and that Python can call
-  so far, 48 names in all: 'metaObject', 'tr', 'd_func', 'event',
-  'eventFilter', 'objectName', 'setObjectName', 'isWidgetType',
-  'isWindowType', 'isQuickItemType', 'isQmlExposed', 'signalsBlocked',
-  'blockSignals', 'thread', 'moveToThread', 'startTimer', 'killTimer',
-  'children', 'setParent', 'installEventFilter', 'removeEventFilter',
-  'connect', 'disconnect', 'dumpObjectTree', 'dumpObjectInfo', 'setProperty',
+  so far, 43 names in all: 'metaObject', 'tr', 'event', 'eventFilter',
+  'objectName', 'setObjectName', 'isWidgetType', 'isWindowType',
+  'isQuickItemType', 'isQmlExposed', 'signalsBlocked', 'blockSignals',
+  'thread', 'moveToThread', 'startTimer', 'killTimer', 'children',
+  'setParent', 'installEventFilter', 'removeEventFilter', 'connect',
+  'disconnect', 'dumpObjectTree', 'dumpObjectInfo', 'setProperty',
   'property', 'dynamicPropertyNames', 'bindingStorage', 'destroyed',
   'objectNameChanged', 'parent', 'inherits', 'deleteLater', 'sender',
   'senderSignalIndex', 'receivers', 'isSignalConnected', 'timerEvent',
   'childEvent', 'customEvent', 'connectNotify', 'disconnectNotify',
-  'doSetObjectName', 'doSetProperty', 'connectImpl', 'disconnectImpl',
   'bindableObjectName'. It can be made from Python, in 2 ways; see
   '__init__'.
 
@@ -72,8 +71,6 @@ class QObject(CuteMixin, metaclass=MetaCute):
     workings.
   - Qt's 'int QObject::qt_metacall(QMetaObject::Call a0, int a1, void **a2)':
     one of Qt's own inner workings.
-  - Qt's 'const QObjectPrivate *QObject::d_func() const': takes in Python
-    what 'QObjectPrivate *QObject::d_func()' takes.
   - Qt's 'QObject::~QObject()': the destructor: Python never removes a C++
     QObject.
   - Qt's 'int QObject::startTimer(std::chrono::nanoseconds time,

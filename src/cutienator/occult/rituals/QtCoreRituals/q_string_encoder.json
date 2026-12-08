@@ -38,6 +38,7 @@
     "ritual_ZN14QStringEncoderclE11QStringView": [
       "address", "address", "address"
     ],
-    "ritual_meta_type_QStringEncoder": ["address"]
+    "ritual_meta_type_QStringEncoder": ["address"],
+    "ritual_cute_string_encoder_encode": ["address", "address", "text"]
   }
 }

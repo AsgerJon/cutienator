@@ -47,8 +47,8 @@ class QDBusInterface(QDBusAbstractInterface):
   -----------
 
   Every function of Qt's QDBusInterface that has a ritual and that Python can
-  call so far, 2 names in all: 'metaObject', 'd_func'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  call so far, 1 name in all: 'metaObject'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,8 +59,6 @@ class QDBusInterface(QDBusAbstractInterface):
     inner workings.
   - Qt's 'int QDBusInterface::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QDBusInterfacePrivate *QDBusInterface::d_func() const': takes
-    in Python what 'QDBusInterfacePrivate *QDBusInterface::d_func()' takes.
 
   What to expect
   --------------

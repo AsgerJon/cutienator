@@ -49,7 +49,7 @@ class QPieSlice(QObject):
   -----------
 
   Every function of Qt's QPieSlice that has a ritual and that Python can call
-  so far, 70 names in all: 'metaObject', 'tr', 'setLabel', 'label',
+  so far, 69 names in all: 'metaObject', 'tr', 'setLabel', 'label',
   'setLabelVisible', 'isLabelVisible', 'setLabelPosition', 'labelPosition',
   'setLabelColor', 'labelColor', 'setLabelFont', 'labelFont',
   'setLabelArmLengthFactor', 'labelArmLengthFactor', 'setColor', 'color',
@@ -67,8 +67,7 @@ class QPieSlice(QObject):
   'colorChanged', 'borderColorChanged', 'borderWidthChanged',
   'subSlicesAdded', 'subSlicesRemoved', 'subSlicesReplaced',
   'subSlicesCountChanged', 'subSlicesSumChanged', 'subSlicesRatioChanged',
-  'd_func', 'sliceChildren'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'sliceChildren'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,8 +78,6 @@ class QPieSlice(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QPieSlice::~QPieSlice()': the destructor: Python never removes a
     C++ QPieSlice.
-  - Qt's 'const QPieSlicePrivate *QPieSlice::d_func() const': takes in Python
-    what 'QPieSlicePrivate *QPieSlice::d_func()' takes.
 
   What has no ritual
   ------------------

@@ -24,6 +24,9 @@
     ],
     "ritual_cute_tree_setup_handler_drop": ["nothing", "address"],
     "ritual_cute_tree_done_handler_drop": ["nothing", "address"],
-    "ritual_meta_type_QtTaskTree_QSingleTaskTreeRunner": ["address"]
+    "ritual_meta_type_QtTaskTree_QSingleTaskTreeRunner": ["address"],
+    "ritual_cute_single_runner_start": [
+      "nothing", "address", "address", "address", "address", "int"
+    ]
   }
 }

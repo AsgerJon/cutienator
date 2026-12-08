@@ -45,10 +45,10 @@ class QSequentialAnimationGroup(QAnimationGroup):
   -----------
 
   Every function of Qt's QSequentialAnimationGroup that has a ritual and that
-  Python can call so far, 12 names in all: 'metaObject', 'tr', 'addPause',
+  Python can call so far, 11 names in all: 'metaObject', 'tr', 'addPause',
   'insertPause', 'currentAnimation', 'duration', 'currentAnimationChanged',
-  'event', 'updateCurrentTime', 'updateState', 'updateDirection', 'd_func'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  'event', 'updateCurrentTime', 'updateState', 'updateDirection'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,10 +64,6 @@ class QSequentialAnimationGroup(QAnimationGroup):
     binding of Qt's properties, 'QBindable<QAbstractAnimation *>', which has
     no cute class: the property is read and written by its own getter and
     setter.
-  - Qt's 'const QSequentialAnimationGroupPrivate
-    *QSequentialAnimationGroup::d_func() const': takes in Python what
-    'QSequentialAnimationGroupPrivate *QSequentialAnimationGroup::d_func()'
-    takes.
 
   What has no ritual
   ------------------

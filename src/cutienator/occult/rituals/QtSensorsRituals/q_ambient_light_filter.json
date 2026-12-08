@@ -11,9 +11,6 @@
     "ritual_ZN19QAmbientLightFilter6filterEP14QSensorReading": [
       "bool", "address", "address"
     ],
-    "ritual_meta_type_QAmbientLightFilter": ["address"],
-    "ritual_own_ZN19QAmbientLightFilter6filterEP14QSensorReading": [
-      "bool", "address", "address"
-    ]
+    "ritual_meta_type_QAmbientLightFilter": ["address"]
   }
 }

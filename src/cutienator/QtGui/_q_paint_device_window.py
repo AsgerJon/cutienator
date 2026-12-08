@@ -217,10 +217,9 @@ class QPaintDeviceWindow(QWindow, QPaintDevice):
       no object.
     """
     #  QPaintEngine *QPaintDeviceWindow::paintEngine() const
-    ritual = 'ritual_ZNK18QPaintDeviceWindow11paintEngineEv'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZNK18QPaintDeviceWindow11paintEngineEv'
-    address = self.uglySide.call(ritual)
+    address = self.uglySide.call(
+        'ritual_ZNK18QPaintDeviceWindow11paintEngineEv',
+    )
     from . import QPaintEngine
     return QPaintEngine._cuteAt(address)
 

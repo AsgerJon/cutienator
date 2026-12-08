@@ -74,9 +74,6 @@
     "ritual_ZN21QGrpcOperationContext19writesDoneRequestedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN21QGrpcOperationContext29serverInitialMetadataReceivedERK10QMultiHashI10QByteArrayS1_ENS_14QPrivateSignalE": [
-      "nothing", "address", "address"
-    ],
     "ritual_ZN21QGrpcOperationContext5eventEP6QEvent": [
       "bool", "address", "address"
     ],

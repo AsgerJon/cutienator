@@ -3,19 +3,26 @@
 //  declares, for 'cute.Signal' and 'cute.Slot' (the slots on
 //  2026-12-03). Kept as it is when the generator runs again.
 //
-//  'CuteSlotObject' is a slot object of Qt, as Qt makes one of a lambda
-//  given to 'QObject::connect': Qt keeps it with the connection, calls it
-//  with the arguments of each emission, and destroys it when the
-//  connection goes, which is when it is disconnected, or the sender or
-//  the context object is destroyed. Calling it calls a function of C
-//  that 'Rituals.createCall' made of a Python function, with a key
-//  telling Python which connection it is and the arguments as Qt hands
-//  them: 'args[0]' the place of a return value, 'args[i]' the address of
-//  argument i. Destroying it calls another such function with the key,
-//  so Python lets go of what it kept for the connection.
+//  'CuteSlotFunctor' is a functor handed to Qt's public template
+//  'QMetaObject::connect(sender, QMetaMethod signal, context, functor,
+//  type)', as a lambda would be (Qt's public API alone, his decision of
+//  2026-12-08: until then a slot object of Qt's own, 'QtPrivate::
+//  QSlotObjectBase', connected by Qt's private 'QMetaObject::
+//  connectImpl'). Qt keeps it with the connection, calls it with the
+//  arguments of each emission, and destroys it when the connection goes,
+//  which is when it is disconnected, or the sender or the context object
+//  is destroyed. Calling it calls a function of C that
+//  'Rituals.createCall' made of a Python function, with a key telling
+//  Python which connection it is and the arguments as Qt hands them:
+//  'args[0]' the place of a return value, never filled, 'args[i]' the
+//  address of argument i. Destroying it calls another such function
+//  with the key, so Python lets go of what it kept for the connection.
 //
-//  The connection is made by 'QMetaObject::connectImpl', which Qt
-//  declares private; the rituals are built with '-fno-access-control'.
+//  The extra method lists of the classes of Python are built by Qt's
+//  QMetaObjectBuilder, which Qt keeps in a private header: Qt has no
+//  public way to make a method list while a program runs (his word of
+//  2026-12-08: Signal/Slot may use Qt's private parts where nothing
+//  public does it).
 #include <QtCore/qglobal.h>
 #include <QtCore/qobject.h>
 #include <QtCore/qobjectdefs.h>
@@ -26,56 +33,86 @@
 #include <QtCore/qlist.h>
 #include <QtCore/qvariant.h>
 #include <QtCore/private/qmetaobjectbuilder_p.h>
+#include <array>
+#include <cstddef>
+#include <memory>
+#include <utility>
 
 //  The function Python gives for a call: the key, and Qt's arguments.
 typedef void (*CuteSlotCall)(void *key, void **args);
 //  The function Python gives for the end of a connection: the key.
 typedef void (*CuteSlotDrop)(void *key);
 
-class CuteSlotObject : public QtPrivate::QSlotObjectBase {
-public:
-  CuteSlotObject(CuteSlotCall call, CuteSlotDrop drop, void *key)
-      : QtPrivate::QSlotObjectBase(&CuteSlotObject::impl),
-        cuteCall(call), cuteDrop(drop), cuteKey(key) {}
-
+//  What a connection keeps for Python: the two functions and the key.
+//  Python is told the connection ended when this goes, which is when Qt
+//  destroys the functor holding the last reference to it: the
+//  connection ended, or Qt refused it.
+struct CuteSlotKeep {
   CuteSlotCall cuteCall;
   CuteSlotDrop cuteDrop;
   void *cuteKey;
+  ~CuteSlotKeep() { cuteDrop(cuteKey); }
+};
 
-#if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
-  static void impl(int which, QtPrivate::QSlotObjectBase *base,
-                   QObject *receiver, void **args, bool *ret) {
-#else
-  static void impl(QtPrivate::QSlotObjectBase *base, QObject *receiver,
-                   void **args, int which, bool *ret) {
-#endif
-    Q_UNUSED(receiver);
-    CuteSlotObject *self = static_cast<CuteSlotObject *>(base);
-    switch (which) {
-    case Destroy:
-      self->cuteDrop(self->cuteKey);
-      delete self;
-      break;
-    case Call:
-      self->cuteCall(self->cuteKey, args);
-      break;
-    case Compare:
-      //  Qt compares slot objects only for a disconnect naming a
-      //  function pointer, which Python never makes.
-      if (ret)
-        *ret = false;
-      break;
-    default:
-      break;
-    }
+//  An argument as Qt hands it to the functor: its address is all that is
+//  taken, never its value, so its type is none of Qt's.
+struct CuteSlotArgument {
+  char cuteUnused;
+};
+
+template <std::size_t>
+using CuteSlotPlace = CuteSlotArgument;
+
+//  The functor of a signal of as many arguments as the sequence holds:
+//  Qt hands argument i as a reference to the value at 'args[i + 1]', and
+//  the functor gives Python those addresses again, after an empty place
+//  for a return value.
+template <typename Places>
+struct CuteSlotFunctor;
+
+template <std::size_t... I>
+struct CuteSlotFunctor<std::index_sequence<I...>> {
+  std::shared_ptr<CuteSlotKeep> keep;
+
+  void operator()(const CuteSlotPlace<I> &... given) const {
+    void *args[] = {
+        nullptr,
+        const_cast<void *>(static_cast<const void *>(&given))...};
+    keep->cuteCall(keep->cuteKey, args);
   }
 };
 
+//  A signal of more arguments than this is refused; no signal of Qt
+//  comes near it.
+constexpr std::size_t cuteSlotMost = 32;
+
+typedef QMetaObject::Connection (*CuteSlotConnect)(
+    const QObject *, const QMetaMethod &, const QObject *,
+    std::shared_ptr<CuteSlotKeep>, Qt::ConnectionType);
+
+template <std::size_t N>
+static QMetaObject::Connection cuteConnectOf(
+    const QObject *sender, const QMetaMethod &signal,
+    const QObject *context, std::shared_ptr<CuteSlotKeep> keep,
+    Qt::ConnectionType type) {
+  return QMetaObject::connect(
+      sender, signal, context,
+      CuteSlotFunctor<std::make_index_sequence<N>>{std::move(keep)}, type);
+}
+
+template <std::size_t... N>
+static constexpr std::array<CuteSlotConnect, sizeof...(N)>
+cuteConnectTable(std::index_sequence<N...>) {
+  return {{&cuteConnectOf<N>...}};
+}
+
 //  Connects the signal of the sender at a method index of its
-//  meta-object to a CuteSlotObject, with the context object deciding the
-//  thread of the call and ending the connection when it is destroyed.
-//  Gives a new QMetaObject::Connection, false when Qt refused; the slot
-//  object is then destroyed already, and 'drop' was called.
+//  meta-object to a CuteSlotFunctor of as many arguments as the signal
+//  has, with the context object deciding the thread of the call and
+//  ending the connection when it is destroyed. Gives a new
+//  QMetaObject::Connection, false when Qt refused; the functor is then
+//  destroyed already, and 'drop' was called. A signal of more than
+//  'cuteSlotMost' arguments is refused the same way.
 extern "C" Q_DECL_EXPORT
 QMetaObject::Connection *ritual_cute_connect_slot(
     const QObject *sender,
@@ -85,12 +122,17 @@ QMetaObject::Connection *ritual_cute_connect_slot(
     void *drop,
     void *key,
     int type) {
+  static constexpr std::array<CuteSlotConnect, cuteSlotMost + 1> table =
+      cuteConnectTable(std::make_index_sequence<cuteSlotMost + 1>());
   const QMetaMethod signal = sender->metaObject()->method(signalIndex);
-  CuteSlotObject *slot = new CuteSlotObject(
+  std::shared_ptr<CuteSlotKeep> keep(new CuteSlotKeep{
       reinterpret_cast<CuteSlotCall>(call),
-      reinterpret_cast<CuteSlotDrop>(drop), key);
-  return new QMetaObject::Connection(QMetaObject::connectImpl(
-      sender, signal, context, nullptr, slot,
+      reinterpret_cast<CuteSlotDrop>(drop), key});
+  const int count = signal.parameterCount();
+  if (count < 0 || static_cast<std::size_t>(count) > cuteSlotMost)
+    return new QMetaObject::Connection();
+  return new QMetaObject::Connection(table[count](
+      sender, signal, context, std::move(keep),
       static_cast<Qt::ConnectionType>(type)));
 }
 

@@ -5,8 +5,8 @@ QtTaskTree::QSyncTask binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtTaskTree/qtasktree.h, Qt 6.12.0. Changes made here are lost, save
-#  '__init__', 'wrapHandler', written by hand on 2026-12-06 and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  '__init__', '_wrapHandler' (named wrapHandler until 2026-12-08), written
+#  by hand on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from collections.abc import Callable
@@ -50,8 +50,9 @@ class QSyncTask(QtTaskTree.ExecutableItem):
   What has no ritual
   ------------------
 
-  1 of the 4 functions Qt declares: 1 a template, 'wrapHandler', which is
-  written by hand in Python and needs none. One more template, the
+  1 of the 4 functions Qt declares: 1 a template, Qt's private
+  'wrapHandler', whose lines are the helper '_wrapHandler' in Python, which
+  needs none. One more template, the
   constructor taking a handler, has a ritual written by hand.
 
   What to expect
@@ -77,8 +78,9 @@ class QSyncTask(QtTaskTree.ExecutableItem):
     recipe and a running task tree among them, and lets go of it with the
     last one. What the handler raises is raised where Python next comes
     back from Qt, and Qt is told the task failed.
-  - 'wrapHandler', the inner step of that constructor, gives the handler
-    back once it is seen to be one Qt takes.
+  - '_wrapHandler', Qt's private inner step 'wrapHandler' of that
+    constructor, gives the handler back once it is seen to be one Qt
+    takes.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -202,7 +204,7 @@ class QSyncTask(QtTaskTree.ExecutableItem):
     #  Brought in here: ClassGenerator keeps a function written by hand,
     #  and not a line at the top of the file bringing in for it.
     import ctypes
-    handler = QSyncTask.wrapHandler(handler)
+    handler = QSyncTask._wrapHandler(handler)
     success = QtTaskTree.DoneResult.Success.value
     failure = QtTaskTree.DoneResult.Error.value
 
@@ -246,20 +248,20 @@ class QSyncTask(QtTaskTree.ExecutableItem):
 
   @staticmethod
   @overload(Callable)
-  def wrapHandler(handler: Callable) -> Callable:
+  def _wrapHandler(handler: Callable) -> Callable:
     """
-    Gives the handler a QSyncTask keeps, as Qt's template 'auto
+    Gives the handler a QSyncTask keeps, as Qt's private template 'auto
     QtTaskTree::QSyncTask::wrapHandler(Handler &&handler)' does, the inner
     step of 'QSyncTask(handler)': the handler itself, once it is seen to be
-    one Qt takes. Written by hand, in Python.
+    one Qt takes. Written by hand, in Python (a cute function named
+    'wrapHandler' until 2026-12-08; Qt's public API alone).
 
     C++ refuses, as it compiles, a handler that does not take nothing and
     give a DoneResult, a bool or 'void'. Python refuses one it cannot call
     with nothing here, with 'TypeError'; what the handler gives is seen
     when Qt calls it, see '__init__'.
 
-    Qt's own words:
-    https://doc.qt.io/qt-6/qttasktree-qsynctask.html#wrapHandler
+    Qt's own words: Qt documents no private function.
 
     Raises
     ------

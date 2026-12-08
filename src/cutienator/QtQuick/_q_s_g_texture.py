@@ -45,15 +45,13 @@ class QSGTexture(QObject):
   -----------
 
   Every function of Qt's QSGTexture that has a ritual and that Python can
-  call so far, 25 names in all: 'metaObject', 'tr', 'd_func',
-  'comparisonKey', 'rhiTexture', 'textureSize', 'hasAlphaChannel',
-  'hasMipmaps', 'normalizedTextureSubRect', 'isAtlasTexture',
-  'removedFromAtlas', 'commitTextureOperations', 'setMipmapFiltering',
-  'mipmapFiltering', 'setFiltering', 'filtering', 'setAnisotropyLevel',
-  'anisotropyLevel', 'setHorizontalWrapMode', 'horizontalWrapMode',
-  'setVerticalWrapMode', 'verticalWrapMode', 'convertToNormalizedSourceRect',
-  'resolveInterface', 'nativeInterface'. It can be made from Python, in 2
-  ways; see '__init__'.
+  call so far, 21 names in all: 'metaObject', 'tr', 'comparisonKey',
+  'textureSize', 'hasAlphaChannel', 'hasMipmaps', 'normalizedTextureSubRect',
+  'isAtlasTexture', 'setMipmapFiltering', 'mipmapFiltering', 'setFiltering',
+  'filtering', 'setAnisotropyLevel', 'anisotropyLevel',
+  'setHorizontalWrapMode', 'horizontalWrapMode', 'setVerticalWrapMode',
+  'verticalWrapMode', 'convertToNormalizedSourceRect', 'resolveInterface',
+  'nativeInterface'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,8 +60,6 @@ class QSGTexture(QObject):
     inner workings.
   - Qt's 'int QSGTexture::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QSGTexturePrivate *QSGTexture::d_func() const': takes in
-    Python what 'QSGTexturePrivate *QSGTexture::d_func()' takes.
   - Qt's 'QSGTexture::~QSGTexture()': the destructor: Python never removes a
     C++ QSGTexture.
 

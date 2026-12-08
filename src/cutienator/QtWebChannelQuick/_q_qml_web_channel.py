@@ -42,12 +42,9 @@ class QQmlWebChannel(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQmlWebChannel that has a ritual and that Python can
-  call so far, 16 names in all: 'metaObject', 'tr', 'registerObjects',
-  'qmlAttachedProperties', 'connectTo', 'disconnectFrom', 'd_func',
-  'registeredObjects_append', 'registeredObjects_count',
-  'registeredObjects_at', 'registeredObjects_clear', 'transports_append',
-  'transports_count', 'transports_at', 'transports_clear', 'transports'. It
-  can be made from Python, in 1 way; see '__init__'.
+  call so far, 6 names in all: 'metaObject', 'tr', 'registerObjects',
+  'connectTo', 'disconnectFrom', 'transports'. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,8 +59,6 @@ class QQmlWebChannel(CuteMixin, metaclass=MetaCute):
     removes a C++ QQmlWebChannel.
   - Qt's 'QQmlListProperty<QObject> QQmlWebChannel::registeredObjects()':
     gives a type Python has no way to take yet.
-  - Qt's 'const QQmlWebChannelPrivate *QQmlWebChannel::d_func() const': takes
-    in Python what 'QQmlWebChannelPrivate *QQmlWebChannel::d_func()' takes.
 
   What has no ritual
   ------------------

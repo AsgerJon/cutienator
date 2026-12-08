@@ -4,6 +4,9 @@
 //  <QtTools/qttools-config.h> before the #if, as it defines
 //  QT_CONFIG(fullqthelp).
 //  Kept as it is when the generator runs again.
+//  Edited by hand on 2026-12-08 (Qt's public API alone): taken out, the
+//  rituals of insertIndices, of the private constructor and destructor and of
+//  the private data member d, which Qt declares private.
 #include <QtHelp/qhelp_global.h>
 #include <QtTools/qttools-config.h>
 #if QT_CONFIG(fullqthelp)
@@ -88,25 +91,6 @@ void ritual_ZN15QHelpIndexModel12indexCreatedEv(QHelpIndexModel *self) {
   self->indexCreated();
 }
 
-//  void QHelpIndexModel::insertIndices()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN15QHelpIndexModel13insertIndicesEv(QHelpIndexModel *self) {
-  self->insertIndices();
-}
-
-//  QHelpIndexModel::QHelpIndexModel(QHelpEngineCore *helpEngine)
-extern "C" Q_DECL_EXPORT
-QHelpIndexModel *ritual_ZN15QHelpIndexModelC1EP15QHelpEngineCore(
-    QHelpEngineCore *helpEngine) {
-  return new QHelpIndexModel(helpEngine);
-}
-
-//  QHelpIndexModel::~QHelpIndexModel()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN15QHelpIndexModelD1Ev(QHelpIndexModel *self) {
-  delete self;
-}
-
 #endif  // QT_CONFIG(fullqthelp)
 
 //  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
@@ -114,20 +98,5 @@ void ritual_ZN15QHelpIndexModelD1Ev(QHelpIndexModel *self) {
 //  in the place of an address and a count.
 
 #if QT_CONFIG(fullqthelp)
-
-//  reads the data member QHelpIndexModelPrivate * QHelpIndexModel::d
-extern "C" Q_DECL_EXPORT
-QHelpIndexModelPrivate *ritual_get_15QHelpIndexModel1d(
-    QHelpIndexModel *self) {
-  return self->d;
-}
-
-//  writes the data member QHelpIndexModelPrivate * QHelpIndexModel::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_15QHelpIndexModel1d(
-    QHelpIndexModel *self,
-    QHelpIndexModelPrivate *value) {
-  self->d = value;
-}
 
 #endif  // QT_CONFIG(fullqthelp)

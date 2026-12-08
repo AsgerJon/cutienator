@@ -52,7 +52,7 @@ class QCompleter(QObject):
   -----------
 
   Every function of Qt's QCompleter that has a ritual and that Python can
-  call so far, 40 names in all: 'metaObject', 'tr', 'setWidget', 'widget',
+  call so far, 39 names in all: 'metaObject', 'tr', 'setWidget', 'widget',
   'setModel', 'model', 'setCompletionMode', 'completionMode',
   'setFilterMode', 'filterMode', 'popup', 'setPopup', 'setCaseSensitivity',
   'caseSensitivity', 'setModelSorting', 'modelSorting',
@@ -61,8 +61,8 @@ class QCompleter(QObject):
   'completionCount', 'setCurrentRow', 'currentRow', 'currentIndex',
   'currentCompletion', 'completionModel', 'completionPrefix',
   'setCompletionPrefix', 'complete', 'setWrapAround', 'pathFromIndex',
-  'splitPath', 'eventFilter', 'event', 'activated', 'highlighted', 'd_func'.
-  It can be made from Python, in 3 ways; see '__init__'.
+  'splitPath', 'eventFilter', 'event', 'activated', 'highlighted'. It can be
+  made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,8 +73,6 @@ class QCompleter(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QCompleter::~QCompleter()': the destructor: Python never removes a
     C++ QCompleter.
-  - Qt's 'const QCompleterPrivate *QCompleter::d_func() const': takes in
-    Python what 'QCompleterPrivate *QCompleter::d_func()' takes.
 
   What has no ritual
   ------------------

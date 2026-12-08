@@ -51,11 +51,11 @@ class QCanvasImagePattern(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCanvasImagePattern that has a ritual and that
-  Python can call so far, 16 names in all: 'startPosition',
+  Python can call so far, 15 names in all: 'startPosition',
   'setStartPosition', 'imageSize', 'setImageSize', 'image', 'setImage',
   'rotation', 'setRotation', 'tintColor', 'setTintColor', 'serialNumber',
-  'swap', '__eq__', '__ne__', 'detach', '__rlshift__'. It can be made from
-  Python, in 6 ways; see '__init__'.
+  'swap', '__eq__', '__ne__', '__rlshift__'. It can be made from Python, in 6
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

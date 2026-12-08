@@ -49,10 +49,10 @@ class QPdfLinkModel(QAbstractListModel):
   -----------
 
   Every function of Qt's QPdfLinkModel that has a ritual and that Python can
-  call so far, 14 names in all: 'metaObject', 'tr', 'document', 'roleNames',
+  call so far, 12 names in all: 'metaObject', 'tr', 'document', 'roleNames',
   'rowCount', 'data', 'page', 'linkAt', 'setDocument', 'setPage',
-  'documentChanged', 'pageChanged', 'onStatusChanged', 'd_func'. It can be
-  made from Python, in 1 way; see '__init__'.
+  'documentChanged', 'pageChanged'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,8 +63,6 @@ class QPdfLinkModel(QAbstractListModel):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QPdfLinkModel::~QPdfLinkModel()': the destructor: Python never
     removes a C++ QPdfLinkModel.
-  - Qt's 'const QPdfLinkModelPrivate *QPdfLinkModel::d_func() const': takes
-    in Python what 'QPdfLinkModelPrivate *QPdfLinkModel::d_func()' takes.
 
   What has no ritual
   ------------------

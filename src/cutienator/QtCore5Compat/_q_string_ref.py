@@ -52,7 +52,7 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QStringRef that has a ritual and that Python can
-  call so far, 60 names in all: 'string', 'position', 'size', 'count',
+  call so far, 59 names in all: 'string', 'position', 'size', 'count',
   'length', 'indexOf', 'lastIndexOf', 'contains', 'split', 'left', 'right',
   'mid', 'chopped', 'truncate', 'chop', 'isRightToLeft', 'startsWith',
   'endsWith', 'unicode', 'data', 'constData', 'begin', 'cbegin',
@@ -61,10 +61,8 @@ class QStringRef(CuteMixin, metaclass=MetaCute):
   'appendTo', 'at', '__getitem__', 'front', 'back', '__eq__', '__ne__',
   '__lt__', '__le__', '__gt__', '__ge__', 'compare', 'localeAwareCompare',
   'trimmed', 'toShort', 'toUShort', 'toInt', 'toUInt', 'toLong', 'toULong',
-  'toLongLong', 'toULongLong', 'toFloat', 'toDouble', 'compare_helper'. It
-  can be made from Python, in 4 ways; see '__init__'. The data members of
-  Qt's QStringRef that Python can read are attributes, 3 in all: 'm_string',
-  'm_position', 'm_size'; see the section 'NAMESPACE'.
+  'toLongLong', 'toULongLong', 'toFloat', 'toDouble'. It can be made from
+  Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

@@ -48,7 +48,7 @@ class QIODevice(QObject, QIODeviceBase):
   -----------
 
   Every function of Qt's QIODevice that has a ritual and that Python can call
-  so far, 55 names in all: 'metaObject', 'tr', 'openMode',
+  so far, 54 names in all: 'metaObject', 'tr', 'openMode',
   'setTextModeEnabled', 'isTextModeEnabled', 'isOpen', 'isReadable',
   'isWritable', 'isSequential', 'readChannelCount', 'writeChannelCount',
   'currentReadChannel', 'setCurrentReadChannel', 'currentWriteChannel',
@@ -59,8 +59,8 @@ class QIODevice(QObject, QIODeviceBase):
   'waitForReadyRead', 'waitForBytesWritten', 'ungetChar', 'putChar',
   'getChar', 'errorString', 'readyRead', 'channelReadyRead', 'bytesWritten',
   'channelBytesWritten', 'aboutToClose', 'readChannelFinished', 'readData',
-  'readLineData', 'skipData', 'writeData', 'setOpenMode', 'setErrorString',
-  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
+  'readLineData', 'skipData', 'writeData', 'setOpenMode', 'setErrorString'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,8 +77,6 @@ class QIODevice(QObject, QIODeviceBase):
     a type Python has no way to hand over yet.
   - Qt's 'QByteArrayView QIODevice::readLineInto(QSpan<std::byte> buffer)':
     takes a type Python has no way to hand over yet.
-  - Qt's 'const QIODevicePrivate *QIODevice::d_func() const': takes in Python
-    what 'QIODevicePrivate *QIODevice::d_func()' takes.
 
   What has no ritual
   ------------------

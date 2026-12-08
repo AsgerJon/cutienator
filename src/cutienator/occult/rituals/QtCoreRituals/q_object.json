@@ -100,9 +100,6 @@
     "ritual_ZN7QObject14bindingStorageEv": ["address", "address"],
     "ritual_ZNK7QObject14bindingStorageEv": ["address", "address"],
     "ritual_ZN7QObject9destroyedEPS_": ["nothing", "address", "address"],
-    "ritual_ZN7QObject17objectNameChangedERK7QStringNS_14QPrivateSignalE": [
-      "nothing", "address", "text"
-    ],
     "ritual_ZNK7QObject6parentEv": ["address", "address"],
     "ritual_ZNK7QObject8inheritsEPKc": ["bool", "address", "chars"],
     "ritual_ZN7QObject11deleteLaterEv": ["nothing", "address"],

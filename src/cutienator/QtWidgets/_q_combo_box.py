@@ -73,7 +73,7 @@ class QComboBox(QWidget):
   -----------
 
   Every function of Qt's QComboBox that has a ritual and that Python can call
-  so far, 92 names in all: 'metaObject', 'tr', 'maxVisibleItems',
+  so far, 91 names in all: 'metaObject', 'tr', 'maxVisibleItems',
   'setMaxVisibleItems', 'count', 'setMaxCount', 'maxCount',
   'duplicatesEnabled', 'setDuplicatesEnabled', 'setFrame', 'hasFrame',
   'findText', 'findData', 'insertPolicy', 'setInsertPolicy',
@@ -94,8 +94,8 @@ class QComboBox(QWidget):
   'currentTextChanged', 'focusInEvent', 'focusOutEvent', 'changeEvent',
   'resizeEvent', 'paintEvent', 'showEvent', 'hideEvent', 'mousePressEvent',
   'mouseReleaseEvent', 'keyPressEvent', 'keyReleaseEvent', 'wheelEvent',
-  'contextMenuEvent', 'inputMethodEvent', 'initStyleOption', 'd_func'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  'contextMenuEvent', 'inputMethodEvent', 'initStyleOption'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -106,8 +106,6 @@ class QComboBox(QWidget):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QComboBox::~QComboBox()': the destructor: Python never removes a
     C++ QComboBox.
-  - Qt's 'const QComboBoxPrivate *QComboBox::d_func() const': takes in Python
-    what 'QComboBoxPrivate *QComboBox::d_func()' takes.
 
   What has no ritual
   ------------------

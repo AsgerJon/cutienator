@@ -34,8 +34,7 @@ class QFlag(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QFlag that has a ritual and that Python can call so
   far, 2 names in all: '__int__', '__index__'. It can be made from Python, in
-  2 ways; see '__init__'. The data members of Qt's QFlag that Python can read
-  are attributes, 1 in all: 'i'; see the section 'NAMESPACE'.
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

@@ -47,10 +47,10 @@ class QLocalServer(QObject):
   -----------
 
   Every function of Qt's QLocalServer that has a ritual and that Python can
-  call so far, 25 names in all: 'metaObject', 'tr', 'd_func',
-  'newConnection', 'close', 'errorString', 'hasPendingConnections',
-  'isListening', 'listen', 'maxPendingConnections', 'nextPendingConnection',
-  'serverName', 'fullServerName', 'removeServer', 'serverError',
+  call so far, 24 names in all: 'metaObject', 'tr', 'newConnection', 'close',
+  'errorString', 'hasPendingConnections', 'isListening', 'listen',
+  'maxPendingConnections', 'nextPendingConnection', 'serverName',
+  'fullServerName', 'removeServer', 'serverError',
   'setMaxPendingConnections', 'waitForNewConnection', 'setListenBacklogSize',
   'listenBacklogSize', 'setSocketOptions', 'socketOptions',
   'socketDescriptor', 'incomingConnection', 'addPendingConnection',
@@ -64,8 +64,6 @@ class QLocalServer(QObject):
     inner workings.
   - Qt's 'int QLocalServer::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QLocalServerPrivate *QLocalServer::d_func() const': takes in
-    Python what 'QLocalServerPrivate *QLocalServer::d_func()' takes.
   - Qt's 'QLocalServer::~QLocalServer()': the destructor: Python never
     removes a C++ QLocalServer.
 

@@ -55,7 +55,7 @@ class QLabel(QFrame):
   -----------
 
   Every function of Qt's QLabel that has a ritual and that Python can call so
-  far, 53 names in all: 'metaObject', 'tr', 'text', 'pixmap', 'picture',
+  far, 52 names in all: 'metaObject', 'tr', 'text', 'pixmap', 'picture',
   'movie', 'textFormat', 'setTextFormat', 'alignment', 'setAlignment',
   'setWordWrap', 'wordWrap', 'indent', 'setIndent', 'margin', 'setMargin',
   'hasScaledContents', 'setScaledContents', 'sizeHint', 'minimumSizeHint',
@@ -66,8 +66,8 @@ class QLabel(QFrame):
   'linkActivated', 'linkHovered', 'event', 'keyPressEvent', 'paintEvent',
   'changeEvent', 'mousePressEvent', 'mouseMoveEvent', 'mouseReleaseEvent',
   'contextMenuEvent', 'focusInEvent', 'focusOutEvent', 'focusNextPrevChild',
-  'd_func', 'resourceProvider', 'setResourceProvider'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'resourceProvider', 'setResourceProvider'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,8 +78,6 @@ class QLabel(QFrame):
     one of Qt's own inner workings.
   - Qt's 'QLabel::~QLabel()': the destructor: Python never removes a C++
     QLabel.
-  - Qt's 'const QLabelPrivate *QLabel::d_func() const': takes in Python what
-    'QLabelPrivate *QLabel::d_func()' takes.
 
   What has no ritual
   ------------------

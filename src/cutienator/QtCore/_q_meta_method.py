@@ -54,17 +54,15 @@ class QMetaMethod(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMetaMethod that has a ritual and that Python can
-  call so far, 31 names in all: 'methodSignature', 'name', 'nameView',
+  call so far, 27 names in all: 'methodSignature', 'name', 'nameView',
   'typeName', 'returnType', 'returnMetaType', 'parameterCount',
   'parameterType', 'parameterMetaType', 'getParameterTypes',
   'parameterTypes', 'parameterTypeName', 'parameterNames', 'tag', 'access',
   'methodType', 'attributes', 'methodIndex', 'relativeMethodIndex',
   'revision', 'isConst', 'enclosingMetaObject', 'invoke', 'invokeOnGadget',
-  'isValid', 'invokeImpl', 'fromSignalImpl', 'fromRelativeMethodIndex',
-  'fromRelativeConstructorIndex', '__eq__', '__ne__'. It can be made from
-  Python, in 3 ways; see '__init__'. The data members of Qt's QMetaMethod
-  that Python can read are attributes, 2 in all: 'mobj', 'data'; see the
-  section 'NAMESPACE'.
+  'isValid', '__eq__', '__ne__'. It can be made from Python, in 3 ways; see
+  '__init__'. The data members of Qt's QMetaMethod that Python can read are
+  attributes, 2 in all: 'mobj', 'data'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

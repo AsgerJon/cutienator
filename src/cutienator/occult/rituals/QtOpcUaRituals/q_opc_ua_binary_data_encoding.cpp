@@ -138,88 +138,6 @@ bool ritual_ZN24QOpcUaBinaryDataEncoding6encodeI10QByteArrayLN6QOpcUa5TypesE4294
   return self->encode<QByteArray>(*src);
 }
 
-//  QVariant QOpcUaBinaryDataEncoding::decodeValueArrayOrScalar<int>(
-//          bool isArray, bool &success)
-extern "C" Q_DECL_EXPORT
-QVariant *ritual_ZN24QOpcUaBinaryDataEncoding24decodeValueArrayOrScalarIiLN6QOpcUa5TypesE4294967295EEE8QVariantbRb(QOpcUaBinaryDataEncoding *self, bool isArray,
-    bool *success) {
-  return new QVariant(
-      self->decodeValueArrayOrScalar<int>(isArray, *success));
-}
-
-//  QVariant QOpcUaBinaryDataEncoding::decodeValueArrayOrScalar<double>(
-//          bool isArray, bool &success)
-extern "C" Q_DECL_EXPORT
-QVariant *ritual_ZN24QOpcUaBinaryDataEncoding24decodeValueArrayOrScalarIdLN6QOpcUa5TypesE4294967295EEE8QVariantbRb(QOpcUaBinaryDataEncoding *self, bool isArray,
-    bool *success) {
-  return new QVariant(
-      self->decodeValueArrayOrScalar<double>(isArray, *success));
-}
-
-//  QVariant QOpcUaBinaryDataEncoding::decodeValueArrayOrScalar<bool>(
-//          bool isArray, bool &success)
-extern "C" Q_DECL_EXPORT
-QVariant *ritual_ZN24QOpcUaBinaryDataEncoding24decodeValueArrayOrScalarIbLN6QOpcUa5TypesE4294967295EEE8QVariantbRb(QOpcUaBinaryDataEncoding *self, bool isArray,
-    bool *success) {
-  return new QVariant(
-      self->decodeValueArrayOrScalar<bool>(isArray, *success));
-}
-
-//  QVariant QOpcUaBinaryDataEncoding::decodeValueArrayOrScalar<QString>(
-//          bool isArray, bool &success)
-extern "C" Q_DECL_EXPORT
-QVariant *ritual_ZN24QOpcUaBinaryDataEncoding24decodeValueArrayOrScalarI7QStringLN6QOpcUa5TypesE4294967295EEE8QVariantbRb(QOpcUaBinaryDataEncoding *self, bool isArray,
-    bool *success) {
-  return new QVariant(
-      self->decodeValueArrayOrScalar<QString>(isArray, *success));
-}
-
-//  bool QOpcUaBinaryDataEncoding::encodeValueArrayOrScalar<int>(
-//          const QOpcUaVariant &var)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN24QOpcUaBinaryDataEncoding24encodeValueArrayOrScalarIiLN6QOpcUa5TypesE4294967295EEEbRK13QOpcUaVariant(QOpcUaBinaryDataEncoding *self, const QOpcUaVariant *var) {
-  return self->encodeValueArrayOrScalar<int>(*var);
-}
-
-//  bool QOpcUaBinaryDataEncoding::encodeValueArrayOrScalar<double>(
-//          const QOpcUaVariant &var)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN24QOpcUaBinaryDataEncoding24encodeValueArrayOrScalarIdLN6QOpcUa5TypesE4294967295EEEbRK13QOpcUaVariant(QOpcUaBinaryDataEncoding *self, const QOpcUaVariant *var) {
-  return self->encodeValueArrayOrScalar<double>(*var);
-}
-
-//  bool QOpcUaBinaryDataEncoding::encodeValueArrayOrScalar<bool>(
-//          const QOpcUaVariant &var)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN24QOpcUaBinaryDataEncoding24encodeValueArrayOrScalarIbLN6QOpcUa5TypesE4294967295EEEbRK13QOpcUaVariant(QOpcUaBinaryDataEncoding *self, const QOpcUaVariant *var) {
-  return self->encodeValueArrayOrScalar<bool>(*var);
-}
-
-//  bool QOpcUaBinaryDataEncoding::encodeValueArrayOrScalar<QString>(
-//          const QOpcUaVariant &var)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN24QOpcUaBinaryDataEncoding24encodeValueArrayOrScalarI7QStringLN6QOpcUa5TypesE4294967295EEEbRK13QOpcUaVariant(QOpcUaBinaryDataEncoding *self, const QOpcUaVariant *var) {
-  return self->encodeValueArrayOrScalar<QString>(*var);
-}
-
-//  int QOpcUaBinaryDataEncoding::upperBound<int>()
-extern "C" Q_DECL_EXPORT
-int ritual_ZN24QOpcUaBinaryDataEncoding10upperBoundIiEET_v(QOpcUaBinaryDataEncoding *self) {
-  return self->upperBound<int>();
-}
-
-//  unsigned int QOpcUaBinaryDataEncoding::upperBound<unsigned int>()
-extern "C" Q_DECL_EXPORT
-unsigned int ritual_ZN24QOpcUaBinaryDataEncoding10upperBoundIjEET_v(QOpcUaBinaryDataEncoding *self) {
-  return self->upperBound<unsigned int>();
-}
-
-//  long long QOpcUaBinaryDataEncoding::upperBound<long long>()
-extern "C" Q_DECL_EXPORT
-long long ritual_ZN24QOpcUaBinaryDataEncoding10upperBoundIxEET_v(QOpcUaBinaryDataEncoding *self) {
-  return self->upperBound<long long>();
-}
-
 //  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
 //  what the compiler writes itself, data members, lists, and lists
 //  in the place of an address and a count.
@@ -236,19 +154,19 @@ QOpcUaBinaryDataEncoding *ritual_ZN24QOpcUaBinaryDataEncodingC1ERKS_(
 
 
 
-//  Written by hand on 2026-12-06, for the cute functions 'decode',
-//  'encode', 'decodeArray', 'encodeArray', 'decodeValueArrayOrScalar',
-//  'encodeValueArrayOrScalar' and 'upperBound' written by hand: Qt's
-//  templates for the types Qt's own table of the class names and the
-//  rituals of 2026-11-25 above do not cover. A template is code only for
-//  the types the compiler is shown, so each type is written out here.
-//  A number crosses as it is, so each number has rituals of its own. An
-//  object crosses by its address whatever its class, so the rituals of
-//  objects, of lists and of the two helpers serve every type: Python
-//  says which, by what C++ writes between the angle brackets, as
-//  "QOpcUaRange" or "QString, QOpcUa::Types::NodeId", and the ritual
-//  calls Qt's template for that type. For a type it does not know, which
-//  the cute function never asks for, a ritual gives no address, or -1
+//  Written by hand on 2026-12-06, for the cute functions 'decode', 'encode',
+//  'decodeArray' and 'encodeArray' written by hand (the rituals of Qt's
+//  private templates 'decodeValueArrayOrScalar', 'encodeValueArrayOrScalar'
+//  and 'upperBound' went on 2026-12-08, Qt's public API alone): Qt's
+//  templates for the types Qt's own table of the class names and the rituals
+//  of 2026-11-25 above do not cover. A template is code only for the types
+//  the compiler is shown, so each type is written out here. A number crosses
+//  as it is, so each number has rituals of its own. An object crosses by its
+//  address whatever its class, so the rituals of objects and of lists serve
+//  every type: Python says which, by what C++ writes between the angle
+//  brackets, as "QOpcUaRange" or "QString, QOpcUa::Types::NodeId", and the
+//  ritual calls Qt's template for that type. For a type it does not know,
+//  which the cute function never asks for, a ritual gives no address, or -1
 //  where it says whether Qt encoded.
 
 //  qint8 QOpcUaBinaryDataEncoding::decode<qint8>(bool &success)
@@ -418,62 +336,6 @@ bool ritual_cute_opc_ua_encode_node_id(
     QOpcUaBinaryDataEncoding *self,
     const QString *src) {
   return self->encode<QString, QOpcUa::Types::NodeId>(*src);
-}
-
-//  bool QOpcUaBinaryDataEncoding::upperBound<bool>()
-extern "C" Q_DECL_EXPORT
-bool ritual_cute_opc_ua_upper_bound_bool(
-    QOpcUaBinaryDataEncoding *self) {
-  return self->upperBound<bool>();
-}
-
-//  qint8 QOpcUaBinaryDataEncoding::upperBound<qint8>()
-extern "C" Q_DECL_EXPORT
-qint8 ritual_cute_opc_ua_upper_bound_qint8(
-    QOpcUaBinaryDataEncoding *self) {
-  return self->upperBound<qint8>();
-}
-
-//  quint8 QOpcUaBinaryDataEncoding::upperBound<quint8>()
-extern "C" Q_DECL_EXPORT
-quint8 ritual_cute_opc_ua_upper_bound_quint8(
-    QOpcUaBinaryDataEncoding *self) {
-  return self->upperBound<quint8>();
-}
-
-//  qint16 QOpcUaBinaryDataEncoding::upperBound<qint16>()
-extern "C" Q_DECL_EXPORT
-qint16 ritual_cute_opc_ua_upper_bound_qint16(
-    QOpcUaBinaryDataEncoding *self) {
-  return self->upperBound<qint16>();
-}
-
-//  quint16 QOpcUaBinaryDataEncoding::upperBound<quint16>()
-extern "C" Q_DECL_EXPORT
-quint16 ritual_cute_opc_ua_upper_bound_quint16(
-    QOpcUaBinaryDataEncoding *self) {
-  return self->upperBound<quint16>();
-}
-
-//  quint64 QOpcUaBinaryDataEncoding::upperBound<quint64>()
-extern "C" Q_DECL_EXPORT
-quint64 ritual_cute_opc_ua_upper_bound_quint64(
-    QOpcUaBinaryDataEncoding *self) {
-  return self->upperBound<quint64>();
-}
-
-//  float QOpcUaBinaryDataEncoding::upperBound<float>()
-extern "C" Q_DECL_EXPORT
-float ritual_cute_opc_ua_upper_bound_float(
-    QOpcUaBinaryDataEncoding *self) {
-  return self->upperBound<float>();
-}
-
-//  double QOpcUaBinaryDataEncoding::upperBound<double>()
-extern "C" Q_DECL_EXPORT
-double ritual_cute_opc_ua_upper_bound_double(
-    QOpcUaBinaryDataEncoding *self) {
-  return self->upperBound<double>();
 }
 
 //  T QOpcUaBinaryDataEncoding::decode<T>(bool &success) for a T that is
@@ -824,208 +686,6 @@ int ritual_cute_opc_ua_encode_array(
   if (!std::strcmp(type, "QOpcUaDataValue"))
     return self->encodeArray<QOpcUaDataValue>(
         *static_cast<const QList<QOpcUaDataValue> *>(src));
-  return -1;
-}
-
-//  QVariant QOpcUaBinaryDataEncoding::decodeValueArrayOrScalar<T,
-//      OVERLAY>(bool isArray, bool &success): a copy of the QVariant Qt
-//      made, which Python owns. The rituals of 2026-11-25 above serve
-//      qint32 (C++'s 'int'), double, bool and QString.
-extern "C" Q_DECL_EXPORT
-QVariant *ritual_cute_opc_ua_decode_value_array_or_scalar(
-    QOpcUaBinaryDataEncoding *self,
-    const char *type,
-    bool isArray,
-    bool *success) {
-  if (!std::strcmp(type, "qint8"))
-    return new QVariant(
-        self->decodeValueArrayOrScalar<qint8>(isArray, *success));
-  if (!std::strcmp(type, "quint8"))
-    return new QVariant(
-        self->decodeValueArrayOrScalar<quint8>(isArray, *success));
-  if (!std::strcmp(type, "qint16"))
-    return new QVariant(
-        self->decodeValueArrayOrScalar<qint16>(isArray, *success));
-  if (!std::strcmp(type, "quint16"))
-    return new QVariant(
-        self->decodeValueArrayOrScalar<quint16>(isArray, *success));
-  if (!std::strcmp(type, "quint32"))
-    return new QVariant(
-        self->decodeValueArrayOrScalar<quint32>(isArray, *success));
-  if (!std::strcmp(type, "qint64"))
-    return new QVariant(
-        self->decodeValueArrayOrScalar<qint64>(isArray, *success));
-  if (!std::strcmp(type, "quint64"))
-    return new QVariant(
-        self->decodeValueArrayOrScalar<quint64>(isArray, *success));
-  if (!std::strcmp(type, "float"))
-    return new QVariant(
-        self->decodeValueArrayOrScalar<float>(isArray, *success));
-  if (!std::strcmp(type, "QString, QOpcUa::Types::NodeId"))
-    return new QVariant(
-        self->decodeValueArrayOrScalar<QString, QOpcUa::Types::NodeId>(
-            isArray, *success));
-  if (!std::strcmp(type, "QByteArray"))
-    return new QVariant(
-        self->decodeValueArrayOrScalar<QByteArray>(isArray, *success));
-  if (!std::strcmp(type, "QOpcUa::UaStatusCode"))
-    return new QVariant(
-        self->decodeValueArrayOrScalar<QOpcUa::UaStatusCode>(
-            isArray, *success));
-  if (!std::strcmp(type, "QUuid"))
-    return new QVariant(
-        self->decodeValueArrayOrScalar<QUuid>(isArray, *success));
-  if (!std::strcmp(type, "QDateTime"))
-    return new QVariant(
-        self->decodeValueArrayOrScalar<QDateTime>(isArray, *success));
-  if (!std::strcmp(type, "QOpcUaQualifiedName"))
-    return new QVariant(
-        self->decodeValueArrayOrScalar<QOpcUaQualifiedName>(
-            isArray, *success));
-  if (!std::strcmp(type, "QOpcUaLocalizedText"))
-    return new QVariant(
-        self->decodeValueArrayOrScalar<QOpcUaLocalizedText>(
-            isArray, *success));
-  if (!std::strcmp(type, "QOpcUaEUInformation"))
-    return new QVariant(
-        self->decodeValueArrayOrScalar<QOpcUaEUInformation>(
-            isArray, *success));
-  if (!std::strcmp(type, "QOpcUaRange"))
-    return new QVariant(
-        self->decodeValueArrayOrScalar<QOpcUaRange>(isArray, *success));
-  if (!std::strcmp(type, "QOpcUaComplexNumber"))
-    return new QVariant(
-        self->decodeValueArrayOrScalar<QOpcUaComplexNumber>(
-            isArray, *success));
-  if (!std::strcmp(type, "QOpcUaDoubleComplexNumber"))
-    return new QVariant(
-        self->decodeValueArrayOrScalar<QOpcUaDoubleComplexNumber>(
-            isArray, *success));
-  if (!std::strcmp(type, "QOpcUaAxisInformation"))
-    return new QVariant(
-        self->decodeValueArrayOrScalar<QOpcUaAxisInformation>(
-            isArray, *success));
-  if (!std::strcmp(type, "QOpcUaXValue"))
-    return new QVariant(
-        self->decodeValueArrayOrScalar<QOpcUaXValue>(isArray, *success));
-  if (!std::strcmp(type, "QOpcUaExpandedNodeId"))
-    return new QVariant(
-        self->decodeValueArrayOrScalar<QOpcUaExpandedNodeId>(
-            isArray, *success));
-  if (!std::strcmp(type, "QOpcUaExtensionObject"))
-    return new QVariant(
-        self->decodeValueArrayOrScalar<QOpcUaExtensionObject>(
-            isArray, *success));
-  if (!std::strcmp(type, "QOpcUaArgument"))
-    return new QVariant(
-        self->decodeValueArrayOrScalar<QOpcUaArgument>(isArray, *success));
-  if (!std::strcmp(type, "QOpcUaApplicationRecordDataType"))
-    return new QVariant(
-        self->decodeValueArrayOrScalar<QOpcUaApplicationRecordDataType>(
-            isArray, *success));
-  if (!std::strcmp(type, "QOpcUaStructureField"))
-    return new QVariant(
-        self->decodeValueArrayOrScalar<QOpcUaStructureField>(
-            isArray, *success));
-  if (!std::strcmp(type, "QOpcUaStructureDefinition"))
-    return new QVariant(
-        self->decodeValueArrayOrScalar<QOpcUaStructureDefinition>(
-            isArray, *success));
-  if (!std::strcmp(type, "QOpcUaEnumField"))
-    return new QVariant(
-        self->decodeValueArrayOrScalar<QOpcUaEnumField>(isArray, *success));
-  if (!std::strcmp(type, "QOpcUaEnumDefinition"))
-    return new QVariant(
-        self->decodeValueArrayOrScalar<QOpcUaEnumDefinition>(
-            isArray, *success));
-  if (!std::strcmp(type, "QOpcUaDiagnosticInfo"))
-    return new QVariant(
-        self->decodeValueArrayOrScalar<QOpcUaDiagnosticInfo>(
-            isArray, *success));
-  if (!std::strcmp(type, "QOpcUaVariant"))
-    return new QVariant(
-        self->decodeValueArrayOrScalar<QOpcUaVariant>(isArray, *success));
-  if (!std::strcmp(type, "QOpcUaDataValue"))
-    return new QVariant(
-        self->decodeValueArrayOrScalar<QOpcUaDataValue>(isArray, *success));
-  return nullptr;
-}
-
-//  bool QOpcUaBinaryDataEncoding::encodeValueArrayOrScalar<T, OVERLAY>(
-//      const QOpcUaVariant &var): 1 or 0 for what Qt said. The rituals
-//      of 2026-11-25 above serve qint32 (C++'s 'int'), double, bool and
-//      QString.
-extern "C" Q_DECL_EXPORT
-int ritual_cute_opc_ua_encode_value_array_or_scalar(
-    QOpcUaBinaryDataEncoding *self,
-    const char *type,
-    const QOpcUaVariant *var) {
-  if (!std::strcmp(type, "qint8"))
-    return self->encodeValueArrayOrScalar<qint8>(*var);
-  if (!std::strcmp(type, "quint8"))
-    return self->encodeValueArrayOrScalar<quint8>(*var);
-  if (!std::strcmp(type, "qint16"))
-    return self->encodeValueArrayOrScalar<qint16>(*var);
-  if (!std::strcmp(type, "quint16"))
-    return self->encodeValueArrayOrScalar<quint16>(*var);
-  if (!std::strcmp(type, "quint32"))
-    return self->encodeValueArrayOrScalar<quint32>(*var);
-  if (!std::strcmp(type, "qint64"))
-    return self->encodeValueArrayOrScalar<qint64>(*var);
-  if (!std::strcmp(type, "quint64"))
-    return self->encodeValueArrayOrScalar<quint64>(*var);
-  if (!std::strcmp(type, "float"))
-    return self->encodeValueArrayOrScalar<float>(*var);
-  if (!std::strcmp(type, "QString, QOpcUa::Types::NodeId"))
-    return self->encodeValueArrayOrScalar<
-        QString, QOpcUa::Types::NodeId>(*var);
-  if (!std::strcmp(type, "QByteArray"))
-    return self->encodeValueArrayOrScalar<QByteArray>(*var);
-  if (!std::strcmp(type, "QOpcUa::UaStatusCode"))
-    return self->encodeValueArrayOrScalar<QOpcUa::UaStatusCode>(*var);
-  if (!std::strcmp(type, "QUuid"))
-    return self->encodeValueArrayOrScalar<QUuid>(*var);
-  if (!std::strcmp(type, "QDateTime"))
-    return self->encodeValueArrayOrScalar<QDateTime>(*var);
-  if (!std::strcmp(type, "QOpcUaQualifiedName"))
-    return self->encodeValueArrayOrScalar<QOpcUaQualifiedName>(*var);
-  if (!std::strcmp(type, "QOpcUaLocalizedText"))
-    return self->encodeValueArrayOrScalar<QOpcUaLocalizedText>(*var);
-  if (!std::strcmp(type, "QOpcUaEUInformation"))
-    return self->encodeValueArrayOrScalar<QOpcUaEUInformation>(*var);
-  if (!std::strcmp(type, "QOpcUaRange"))
-    return self->encodeValueArrayOrScalar<QOpcUaRange>(*var);
-  if (!std::strcmp(type, "QOpcUaComplexNumber"))
-    return self->encodeValueArrayOrScalar<QOpcUaComplexNumber>(*var);
-  if (!std::strcmp(type, "QOpcUaDoubleComplexNumber"))
-    return self->encodeValueArrayOrScalar<QOpcUaDoubleComplexNumber>(*var);
-  if (!std::strcmp(type, "QOpcUaAxisInformation"))
-    return self->encodeValueArrayOrScalar<QOpcUaAxisInformation>(*var);
-  if (!std::strcmp(type, "QOpcUaXValue"))
-    return self->encodeValueArrayOrScalar<QOpcUaXValue>(*var);
-  if (!std::strcmp(type, "QOpcUaExpandedNodeId"))
-    return self->encodeValueArrayOrScalar<QOpcUaExpandedNodeId>(*var);
-  if (!std::strcmp(type, "QOpcUaExtensionObject"))
-    return self->encodeValueArrayOrScalar<QOpcUaExtensionObject>(*var);
-  if (!std::strcmp(type, "QOpcUaArgument"))
-    return self->encodeValueArrayOrScalar<QOpcUaArgument>(*var);
-  if (!std::strcmp(type, "QOpcUaApplicationRecordDataType"))
-    return self->encodeValueArrayOrScalar<
-        QOpcUaApplicationRecordDataType>(*var);
-  if (!std::strcmp(type, "QOpcUaStructureField"))
-    return self->encodeValueArrayOrScalar<QOpcUaStructureField>(*var);
-  if (!std::strcmp(type, "QOpcUaStructureDefinition"))
-    return self->encodeValueArrayOrScalar<QOpcUaStructureDefinition>(*var);
-  if (!std::strcmp(type, "QOpcUaEnumField"))
-    return self->encodeValueArrayOrScalar<QOpcUaEnumField>(*var);
-  if (!std::strcmp(type, "QOpcUaEnumDefinition"))
-    return self->encodeValueArrayOrScalar<QOpcUaEnumDefinition>(*var);
-  if (!std::strcmp(type, "QOpcUaDiagnosticInfo"))
-    return self->encodeValueArrayOrScalar<QOpcUaDiagnosticInfo>(*var);
-  if (!std::strcmp(type, "QOpcUaVariant"))
-    return self->encodeValueArrayOrScalar<QOpcUaVariant>(*var);
-  if (!std::strcmp(type, "QOpcUaDataValue"))
-    return self->encodeValueArrayOrScalar<QOpcUaDataValue>(*var);
   return -1;
 }
 

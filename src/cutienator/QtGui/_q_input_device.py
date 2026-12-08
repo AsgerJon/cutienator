@@ -45,7 +45,7 @@ class QInputDevice(QObject):
   -----------
 
   Every function of Qt's QInputDevice that has a ritual and that Python can
-  call so far, 16 names in all: 'metaObject', 'tr', 'd_func', 'name', 'type',
+  call so far, 15 names in all: 'metaObject', 'tr', 'name', 'type',
   'capabilities', 'hasCapability', 'systemId', 'seatName',
   'availableVirtualGeometry', 'seatNames', 'devices', 'primaryKeyboard',
   '__eq__', 'availableVirtualGeometryChanged', 'capabilitiesChanged'. It can
@@ -58,8 +58,6 @@ class QInputDevice(QObject):
     inner workings.
   - Qt's 'int QInputDevice::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QInputDevicePrivate *QInputDevice::d_func() const': takes in
-    Python what 'QInputDevicePrivate *QInputDevice::d_func()' takes.
   - Qt's 'QInputDevice::~QInputDevice()': the destructor: Python never
     removes a C++ QInputDevice.
 

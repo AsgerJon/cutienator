@@ -1,6 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtConcurrent/qtconcurrentthreadengine.h, Qt 6.12.0. Changes made here are
 //  lost.
+//  Edited by hand on 2026-12-08 (Qt's public API alone): run, which the
+//  class overrides privately, is called through Qt's public QRunnable,
+//  and the Cute++ class no longer overrides it (its own call of the
+//  private run went with it): Qt keeps run to itself.
 #include <QtConcurrent/qtconcurrent_global.h>
 #if !defined(QT_NO_CONCURRENT) ||defined(Q_QDOC)
 #include <QtConcurrent/qtconcurrentthreadengine.h>
@@ -38,9 +42,6 @@ typedef bool (*CuteQtConcurrent_ThreadEngineBaseCall3)(const void *, int *);
 typedef bool (*CuteQtConcurrent_ThreadEngineBaseCall4)(const void *, int *);
 #endif  // !defined(QT_NO_CONCURRENT) ||defined(Q_QDOC)
 #if !defined(QT_NO_CONCURRENT) ||defined(Q_QDOC)
-typedef void (*CuteQtConcurrent_ThreadEngineBaseCall5)(const void *, int *);
-#endif  // !defined(QT_NO_CONCURRENT) ||defined(Q_QDOC)
-#if !defined(QT_NO_CONCURRENT) ||defined(Q_QDOC)
 typedef void (*CuteQtConcurrent_ThreadEngineBaseCall6)(const void *, int *);
 #endif  // !defined(QT_NO_CONCURRENT) ||defined(Q_QDOC)
 class CuteQtConcurrent_ThreadEngineBase : public QtConcurrent::ThreadEngineBase {
@@ -76,12 +77,6 @@ public:
 #if !defined(QT_NO_CONCURRENT) ||defined(Q_QDOC)
     if (!std::strcmp(key, "_ZN12QtConcurrent16ThreadEngineBase20shouldThrottleThreadEv")) {
       taken[4] = call;
-      return true;
-    }
-#endif  // !defined(QT_NO_CONCURRENT) ||defined(Q_QDOC)
-#if !defined(QT_NO_CONCURRENT) ||defined(Q_QDOC)
-    if (!std::strcmp(key, "_ZN9QRunnable3runEv")) {
-      taken[5] = call;
       return true;
     }
 #endif  // !defined(QT_NO_CONCURRENT) ||defined(Q_QDOC)
@@ -159,18 +154,6 @@ public:
   }
 #endif  // !defined(QT_NO_CONCURRENT) ||defined(Q_QDOC)
 
-#if !defined(QT_NO_CONCURRENT) ||defined(Q_QDOC)
-  //  void QtConcurrent::ThreadEngineBase::run()
-  void run() override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQtConcurrent_ThreadEngineBaseCall5 call = reinterpret_cast<CuteQtConcurrent_ThreadEngineBaseCall5>(taken[5]);
-      call(this, &handled);
-      if (handled) return;
-    }
-    QtConcurrent::ThreadEngineBase::run();
-  }
-#endif  // !defined(QT_NO_CONCURRENT) ||defined(Q_QDOC)
 
 #if !defined(QT_NO_CONCURRENT) ||defined(Q_QDOC)
   //  void QtConcurrent::ThreadEngineBase::asynchronousFinish()
@@ -309,7 +292,9 @@ bool ritual_ZN12QtConcurrent16ThreadEngineBase20shouldThrottleThreadEv(
 extern "C" Q_DECL_EXPORT
 void ritual_ZN12QtConcurrent16ThreadEngineBase3runEv(
     QtConcurrent::ThreadEngineBase *self) {
-  self->run();
+  //  Through Qt's public QRunnable, whose virtual function this one
+  //  overrides privately (by hand on 2026-12-08): the same code runs.
+  static_cast<QRunnable *>(self)->run();
 }
 
 
@@ -361,12 +346,6 @@ bool ritual_own_ZN12QtConcurrent16ThreadEngineBase20shouldThrottleThreadEv(
   return static_cast<OwnQtConcurrent_ThreadEngineBase *>(self)->OwnQtConcurrent_ThreadEngineBase::shouldThrottleThread();
 }
 
-//  void QtConcurrent::ThreadEngineBase::run()
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZN12QtConcurrent16ThreadEngineBase3runEv(
-    QtConcurrent::ThreadEngineBase *self) {
-  self->QtConcurrent::ThreadEngineBase::run();
-}
 
 #endif  // !defined(QT_NO_CONCURRENT) ||defined(Q_QDOC)
 

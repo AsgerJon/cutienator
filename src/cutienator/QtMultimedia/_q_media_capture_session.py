@@ -5,8 +5,7 @@ QMediaCaptureSession binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtMultimedia/qmediacapturesession.h, Qt 6.12.0. Changes made here are
-#  lost, save 'setObject', written by hand on 2026-12-06 and kept by hand;
-#  see bin/dev_tooling/by_hand.txt.
+#  lost.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -57,20 +56,17 @@ class QMediaCaptureSession(QObject):
   -----------
 
   Every function of Qt's QMediaCaptureSession that has a ritual and that
-  Python can call so far, 39 names in all: 'metaObject', 'tr', 'audioInput',
+  Python can call so far, 37 names in all: 'metaObject', 'tr', 'audioInput',
   'setAudioInput', 'audioBufferInput', 'setAudioBufferInput', 'camera',
   'setCamera', 'nativeVideoSource', 'setNativeVideoSource', 'imageCapture',
   'setImageCapture', 'screenCapture', 'setScreenCapture', 'windowCapture',
   'setWindowCapture', 'videoFrameInput', 'setVideoFrameInput', 'recorder',
   'setRecorder', 'setVideoOutput', 'videoOutput', 'setVideoSink',
-  'videoSink', 'setAudioOutput', 'audioOutput', 'platformSession',
-  'audioInputChanged', 'audioBufferInputChanged', 'cameraChanged',
-  'nativeVideoSourceChanged', 'screenCaptureChanged', 'windowCaptureChanged',
-  'videoFrameInputChanged', 'imageCaptureChanged', 'recorderChanged',
-  'videoOutputChanged', 'audioOutputChanged', 'd_func'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
-  QMediaCaptureSession that Python can read are attributes, 1 in all:
-  'unused'; see the section 'NAMESPACE'.
+  'videoSink', 'setAudioOutput', 'audioOutput', 'audioInputChanged',
+  'audioBufferInputChanged', 'cameraChanged', 'nativeVideoSourceChanged',
+  'screenCaptureChanged', 'windowCaptureChanged', 'videoFrameInputChanged',
+  'imageCaptureChanged', 'recorderChanged', 'videoOutputChanged',
+  'audioOutputChanged'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,11 +77,6 @@ class QMediaCaptureSession(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QMediaCaptureSession::~QMediaCaptureSession()': the destructor:
     Python never removes a C++ QMediaCaptureSession.
-  - Qt's 'const QMediaCaptureSessionPrivate *QMediaCaptureSession::d_func()
-    const': takes in Python what 'QMediaCaptureSessionPrivate
-    *QMediaCaptureSession::d_func()' takes.
-  - Qt's 'writes the data member void * QMediaCaptureSession::unused': a data
-    member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -106,9 +97,6 @@ class QMediaCaptureSession(QObject):
   - Qt tells when it has removed the C++ QMediaCaptureSession. Every call on
     the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Qt's template taking the type from the argument, 'setObject', is
-    written by hand: the class is that of the object given, as C++ takes
-    it, so 'setObject(camera)' is 'setObject<QCamera>(camera)'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -936,78 +924,3 @@ class QMediaCaptureSession(QObject):
     self.uglySide.call(
         'ritual_ZN20QMediaCaptureSession18audioOutputChangedEv',
     )
-
-  #  The classes Qt writes 'setObject' for, as Qt names them, and for each
-  #  the function of Qt that calls the template for it (by hand,
-  #  2026-12-06).
-  __object_setters__ = {
-      'QAudioBufferInput': 'setAudioBufferInput',
-      'QCamera': 'setCamera',
-      'QGStreamerVideoSource': 'setNativeVideoSource',
-      'QImageCapture': 'setImageCapture',
-      'QMediaRecorder': 'setRecorder',
-      'QScreenCapture': 'setScreenCapture',
-      'QVideoFrameInput': 'setVideoFrameInput',
-      'QWindowCapture': 'setWindowCapture',
-  }
-
-  def setObject(self, object: QObject) -> None:
-    """
-    Sets one of the objects the session captures with, as Qt's template
-    'void QMediaCaptureSession::setObject<Object>(Object *)'. C++ takes
-    'Object' from the argument, and so does Python: it is the class of the
-    object given, so 'setObject(camera)' is 'setObject<QCamera>(camera)'.
-    Written by hand. The template is private, and Qt writes it in its own
-    source alone, for the eight classes below, where no ritual can call
-    it. Each of the eight has a function of Qt that hands its argument to
-    the template, and that function is called here.
-
-    Qt's own words: Qt documents no private function.
-
-    What is taken
-    -------------
-
-    - A QAudioBufferInput, by 'setAudioBufferInput'.
-    - A QCamera, by 'setCamera'.
-    - A QGStreamerVideoSource, by 'setNativeVideoSource'. Qt has the
-      class, and the template for it, only where it is built with the API
-      of GStreamer. There 'setCamera' and 'setNativeVideoSource' first
-      refuse a camera beside a GStreamer source, which the template
-      alone does not.
-    - A QImageCapture, by 'setImageCapture'.
-    - A QMediaRecorder, by 'setRecorder'.
-    - A QScreenCapture, by 'setScreenCapture'.
-    - A QVideoFrameInput, by 'setVideoFrameInput'.
-    - A QWindowCapture, by 'setWindowCapture'.
-
-    The class of an object of a class of Python is the cute class it is
-    built on. Nothing is made into one of these classes for the call, as
-    C++ converts nothing where it takes the type from the argument.
-
-    Parameters
-    ----------
-
-    object : QObject
-      Passed on as the address of its C++ object.
-
-    Raises
-    ------
-
-    TypeError
-      The object is of none of these classes: Qt has the template for
-      them alone, and C++ does not compile it for another. None is
-      refused too, as C++ can take no class from 'nullptr'; the function
-      of the class takes it, as 'setCamera(None)'.
-    """
-    qtClass = None
-    for holder in type(object).__mro__:
-      if '__qt_class__' in vars(holder):
-        qtClass = vars(holder)['__qt_class__']
-        break
-    setters = QMediaCaptureSession.__object_setters__
-    if qtClass not in setters:
-      infoSpec = """Qt has 'QMediaCaptureSession::setObject' for an object
-      of one of these classes alone: %s. It has none for a '%s'."""
-      info = infoSpec % (', '.join(setters), type(object).__name__)
-      raise TypeError(' '.join(info.split()))
-    getattr(self, setters[qtClass])(object)

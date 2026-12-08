@@ -34,15 +34,11 @@ class QRgba64(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRgba64 that has a ritual and that Python can call
-  so far, 28 names in all: 'fromRgba64', 'fromRgba', 'fromArgb32',
+  so far, 23 names in all: 'fromRgba64', 'fromRgba', 'fromArgb32',
   'isOpaque', 'isTransparent', 'red', 'green', 'blue', 'alpha', 'setRed',
   'setGreen', 'setBlue', 'setAlpha', 'red8', 'green8', 'blue8', 'alpha8',
-  'toArgb32', 'toRgb16', 'premultiplied', 'unpremultiplied', 'alphaMask',
-  'div_257_floor', 'div_257', 'unpremultiplied_32bit',
-  'unpremultiplied_64bit', '__int__', '__index__'. It can be made from
-  Python, in 3 ways; see '__init__'. The data members of Qt's QRgba64 that
-  Python can read are attributes, 1 in all: 'rgba'; see the section
-  'NAMESPACE'.
+  'toArgb32', 'toRgb16', 'premultiplied', 'unpremultiplied', '__int__',
+  '__index__'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

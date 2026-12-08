@@ -380,27 +380,6 @@ QBindable<QHistoryState::HistoryType> *ritual_ZN13QHistoryState19bindableHistory
       self->bindableHistoryType());
 }
 
-//  void QHistoryState::defaultTransitionChanged(QPrivateSignal a0)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN13QHistoryState24defaultTransitionChangedENS_14QPrivateSignalE(
-    QHistoryState *self) {
-  self->defaultTransitionChanged(QHistoryState::QPrivateSignal());
-}
-
-//  void QHistoryState::defaultStateChanged(QPrivateSignal a0)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN13QHistoryState19defaultStateChangedENS_14QPrivateSignalE(
-    QHistoryState *self) {
-  self->defaultStateChanged(QHistoryState::QPrivateSignal());
-}
-
-//  void QHistoryState::historyTypeChanged(QPrivateSignal a0)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN13QHistoryState18historyTypeChangedENS_14QPrivateSignalE(
-    QHistoryState *self) {
-  self->historyTypeChanged(QHistoryState::QPrivateSignal());
-}
-
 //  void QHistoryState::onEntry(QEvent *event)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN13QHistoryState7onEntryEP6QEvent(

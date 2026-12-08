@@ -48,9 +48,7 @@ class QPointF(CuteMixin, metaclass=MetaCute):
   'setY', 'transposed', '__iadd__', '__isub__', '__imul__', '__itruediv__',
   'dotProduct', '__eq__', '__ne__', '__add__', '__sub__', '__mul__',
   '__rmul__', '__pos__', '__neg__', '__truediv__', 'toPoint', 'rx', 'ry'. It
-  can be made from Python, in 5 ways; see '__init__'. The data members of
-  Qt's QPointF that Python can read are attributes, 2 in all: 'xp', 'yp';
-  see the section 'NAMESPACE'.
+  can be made from Python, in 5 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

@@ -40,24 +40,6 @@
       "bool", "address", "chars", "address"
     ],
     "ritual_method_list_Qt3DCore_QAbstractAspect": ["address"],
-    "ritual_own_ZN8Qt3DCore15QAbstractAspect12onRegisteredEv": [
-      "nothing", "address"
-    ],
-    "ritual_own_ZN8Qt3DCore15QAbstractAspect14onUnregisteredEv": [
-      "nothing", "address"
-    ],
-    "ritual_own_ZN8Qt3DCore15QAbstractAspect15onEngineStartupEv": [
-      "nothing", "address"
-    ],
-    "ritual_own_ZN8Qt3DCore15QAbstractAspect16onEngineShutdownEv": [
-      "nothing", "address"
-    ],
-    "ritual_own_ZN8Qt3DCore15QAbstractAspect8jobsDoneEv": [
-      "nothing", "address"
-    ],
-    "ritual_own_ZN8Qt3DCore15QAbstractAspect9frameDoneEv": [
-      "nothing", "address"
-    ],
     "ritual_drop_Qt3DCore_QAbstractAspect__std_vector_Qt3DCore_QAspectJobPtr": [
       "nothing", "address"
     ],
@@ -93,17 +75,10 @@
     "ritual_own_ZNK8Qt3DCore15QAbstractAspect12dependenciesEv": [
       "address", "address"
     ],
-    "ritual_own_ZN8Qt3DCore15QAbstractAspect14executeCommandERK5QListI7QStringE": [
-      "address", "address", "address"
-    ],
     "ritual_cute_share_backend_node_mapper": [
       "address", "address", "address"
     ],
     "ritual_cute_drop_backend_node_mapper": ["nothing", "address"],
-    "ritual_cute_aspect_job_vector_size": ["long long", "address"],
-    "ritual_cute_aspect_job_vector_at": [
-      "address", "address", "long long"
-    ],
     "ritual_list_meta_type_Qt3DCore__QAbstractAspect_ptr": ["address"],
     "ritual_list_meta_sequence_Qt3DCore__QAbstractAspect_ptr": ["address"]
   }

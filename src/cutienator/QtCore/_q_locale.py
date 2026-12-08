@@ -48,7 +48,7 @@ class QLocale(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QLocale that has a ritual and that Python can call
-  so far, 75 names in all: 'swap', 'language', 'script', 'country', 'name',
+  so far, 74 names in all: 'swap', 'language', 'script', 'country', 'name',
   'bcp47Name', 'nativeLanguageName', 'nativeTerritoryName',
   'nativeCountryName', 'toShort', 'toUShort', 'toInt', 'toUInt', 'toLong',
   'toULong', 'toLongLong', 'toULongLong', 'toFloat', 'toDouble', 'toString',
@@ -63,9 +63,8 @@ class QLocale(CuteMixin, metaclass=MetaCute):
   'codeToScript', 'languageToString', 'territoryToString', 'countryToString',
   'scriptToString', 'setDefault', 'c', 'system', 'matchingLocales',
   'countriesForLanguage', 'setNumberOptions', 'numberOptions', 'quoteString',
-  'createSeparatedList', 'equals', '__eq__', '__ne__', 'territory',
-  'codeToTerritory', 'weekdays'. It can be made from Python, in 6 ways; see
-  '__init__'.
+  'createSeparatedList', '__eq__', '__ne__', 'territory', 'codeToTerritory',
+  'weekdays'. It can be made from Python, in 6 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

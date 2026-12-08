@@ -27,58 +27,56 @@ typedef void (*CuteQRasterWindowCall4)(const void *, QPaintEvent *, int *);
 #if !defined(QT_NO_QOBJECT)
 typedef bool (*CuteQRasterWindowCall5)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
-typedef void * (*CuteQRasterWindowCall6)(const void *, int *);
-typedef int (*CuteQRasterWindowCall7)(const void *, int *);
-typedef const QSurfaceFormat * (*CuteQRasterWindowCall8)(const void *, int *);
-typedef const QSize * (*CuteQRasterWindowCall9)(const void *, int *);
+typedef int (*CuteQRasterWindowCall6)(const void *, int *);
+typedef const QSurfaceFormat * (*CuteQRasterWindowCall7)(const void *, int *);
+typedef const QSize * (*CuteQRasterWindowCall8)(const void *, int *);
+typedef void * (*CuteQRasterWindowCall9)(const void *, int *);
 typedef void * (*CuteQRasterWindowCall10)(const void *, int *);
-typedef void * (*CuteQRasterWindowCall11)(const void *, int *);
-typedef void (*CuteQRasterWindowCall12)(const void *, QMoveEvent *, int *);
+typedef void (*CuteQRasterWindowCall11)(const void *, QMoveEvent *, int *);
+typedef void (*CuteQRasterWindowCall12)(const void *, QFocusEvent *, int *);
 typedef void (*CuteQRasterWindowCall13)(const void *, QFocusEvent *, int *);
-typedef void (*CuteQRasterWindowCall14)(const void *, QFocusEvent *, int *);
-typedef void (*CuteQRasterWindowCall15)(const void *, QShowEvent *, int *);
-typedef void (*CuteQRasterWindowCall16)(const void *, QHideEvent *, int *);
-typedef void (*CuteQRasterWindowCall17)(const void *, QCloseEvent *, int *);
+typedef void (*CuteQRasterWindowCall14)(const void *, QShowEvent *, int *);
+typedef void (*CuteQRasterWindowCall15)(const void *, QHideEvent *, int *);
+typedef void (*CuteQRasterWindowCall16)(const void *, QCloseEvent *, int *);
+typedef void (*CuteQRasterWindowCall17)(const void *, QKeyEvent *, int *);
 typedef void (*CuteQRasterWindowCall18)(const void *, QKeyEvent *, int *);
-typedef void (*CuteQRasterWindowCall19)(const void *, QKeyEvent *, int *);
+typedef void (*CuteQRasterWindowCall19)(const void *, QMouseEvent *, int *);
 typedef void (*CuteQRasterWindowCall20)(const void *, QMouseEvent *, int *);
 typedef void (*CuteQRasterWindowCall21)(const void *, QMouseEvent *, int *);
 typedef void (*CuteQRasterWindowCall22)(const void *, QMouseEvent *, int *);
-typedef void (*CuteQRasterWindowCall23)(const void *, QMouseEvent *, int *);
 #if QT_CONFIG(wheelevent)
-typedef void (*CuteQRasterWindowCall24)(const void *, QWheelEvent *, int *);
+typedef void (*CuteQRasterWindowCall23)(const void *, QWheelEvent *, int *);
 #endif  // QT_CONFIG(wheelevent)
-typedef void (*CuteQRasterWindowCall25)(const void *, QTouchEvent *, int *);
+typedef void (*CuteQRasterWindowCall24)(const void *, QTouchEvent *, int *);
 #if QT_CONFIG(tabletevent)
-typedef void (*CuteQRasterWindowCall26)(const void *, QTabletEvent *, int *);
+typedef void (*CuteQRasterWindowCall25)(const void *, QTabletEvent *, int *);
 #endif  // QT_CONFIG(tabletevent)
-typedef bool (*CuteQRasterWindowCall27)(const void *, const QByteArray *, void *, qintptr *, int *);
-typedef void * (*CuteQRasterWindowCall28)(const void *, int *);
-typedef int (*CuteQRasterWindowCall29)(const void *, int *);
-typedef void (*CuteQRasterWindowCall30)(const void *, QPainter *, int *);
-typedef void * (*CuteQRasterWindowCall31)(const void *, int *);
+typedef bool (*CuteQRasterWindowCall26)(const void *, const QByteArray *, void *, qintptr *, int *);
+typedef int (*CuteQRasterWindowCall27)(const void *, int *);
+typedef void (*CuteQRasterWindowCall28)(const void *, QPainter *, int *);
+typedef void * (*CuteQRasterWindowCall29)(const void *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQRasterWindowCall32)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQRasterWindowCall30)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQRasterWindowCall33)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQRasterWindowCall31)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQRasterWindowCall34)(const void *, QChildEvent *, int *);
+typedef void (*CuteQRasterWindowCall32)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQRasterWindowCall35)(const void *, QEvent *, int *);
+typedef void (*CuteQRasterWindowCall33)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQRasterWindowCall36)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQRasterWindowCall34)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQRasterWindowCall37)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQRasterWindowCall35)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 class CuteQRasterWindow : public QRasterWindow {
 public:
   using QRasterWindow::QRasterWindow;
-  void *taken[38] = {};
+  void *taken[36] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK12QPaintDevice6metricENS_17PaintDeviceMetricE")) {
@@ -107,147 +105,139 @@ public:
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
-    if (!std::strcmp(key, "_ZNK12QPaintDevice11paintEngineEv")) {
+    if (!std::strcmp(key, "_ZNK8QSurface11surfaceTypeEv")) {
       taken[6] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK8QSurface11surfaceTypeEv")) {
+    if (!std::strcmp(key, "_ZNK8QSurface6formatEv")) {
       taken[7] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK8QSurface6formatEv")) {
+    if (!std::strcmp(key, "_ZNK8QSurface4sizeEv")) {
       taken[8] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK8QSurface4sizeEv")) {
+    if (!std::strcmp(key, "_ZNK7QWindow14accessibleRootEv")) {
       taken[9] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK7QWindow14accessibleRootEv")) {
+    if (!std::strcmp(key, "_ZNK7QWindow11focusObjectEv")) {
       taken[10] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK7QWindow11focusObjectEv")) {
+    if (!std::strcmp(key, "_ZN7QWindow9moveEventEP10QMoveEvent")) {
       taken[11] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWindow9moveEventEP10QMoveEvent")) {
+    if (!std::strcmp(key, "_ZN7QWindow12focusInEventEP11QFocusEvent")) {
       taken[12] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWindow12focusInEventEP11QFocusEvent")) {
+    if (!std::strcmp(key, "_ZN7QWindow13focusOutEventEP11QFocusEvent")) {
       taken[13] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWindow13focusOutEventEP11QFocusEvent")) {
+    if (!std::strcmp(key, "_ZN7QWindow9showEventEP10QShowEvent")) {
       taken[14] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWindow9showEventEP10QShowEvent")) {
+    if (!std::strcmp(key, "_ZN7QWindow9hideEventEP10QHideEvent")) {
       taken[15] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWindow9hideEventEP10QHideEvent")) {
+    if (!std::strcmp(key, "_ZN7QWindow10closeEventEP11QCloseEvent")) {
       taken[16] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWindow10closeEventEP11QCloseEvent")) {
+    if (!std::strcmp(key, "_ZN7QWindow13keyPressEventEP9QKeyEvent")) {
       taken[17] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWindow13keyPressEventEP9QKeyEvent")) {
+    if (!std::strcmp(key, "_ZN7QWindow15keyReleaseEventEP9QKeyEvent")) {
       taken[18] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWindow15keyReleaseEventEP9QKeyEvent")) {
+    if (!std::strcmp(key, "_ZN7QWindow15mousePressEventEP11QMouseEvent")) {
       taken[19] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWindow15mousePressEventEP11QMouseEvent")) {
+    if (!std::strcmp(key, "_ZN7QWindow17mouseReleaseEventEP11QMouseEvent")) {
       taken[20] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWindow17mouseReleaseEventEP11QMouseEvent")) {
+    if (!std::strcmp(key, "_ZN7QWindow21mouseDoubleClickEventEP11QMouseEvent")) {
       taken[21] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN7QWindow21mouseDoubleClickEventEP11QMouseEvent")) {
-      taken[22] = call;
-      return true;
-    }
     if (!std::strcmp(key, "_ZN7QWindow14mouseMoveEventEP11QMouseEvent")) {
-      taken[23] = call;
+      taken[22] = call;
       return true;
     }
 #if QT_CONFIG(wheelevent)
     if (!std::strcmp(key, "_ZN7QWindow10wheelEventEP11QWheelEvent")) {
-      taken[24] = call;
+      taken[23] = call;
       return true;
     }
 #endif  // QT_CONFIG(wheelevent)
     if (!std::strcmp(key, "_ZN7QWindow10touchEventEP11QTouchEvent")) {
-      taken[25] = call;
+      taken[24] = call;
       return true;
     }
 #if QT_CONFIG(tabletevent)
     if (!std::strcmp(key, "_ZN7QWindow11tabletEventEP12QTabletEvent")) {
-      taken[26] = call;
+      taken[25] = call;
       return true;
     }
 #endif  // QT_CONFIG(tabletevent)
     if (!std::strcmp(key, "_ZN7QWindow11nativeEventERK10QByteArrayPvPx")) {
-      taken[27] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZNK8QSurface13surfaceHandleEv")) {
-      taken[28] = call;
+      taken[26] = call;
       return true;
     }
     if (!std::strcmp(key, "_ZNK12QPaintDevice7devTypeEv")) {
-      taken[29] = call;
+      taken[27] = call;
       return true;
     }
     if (!std::strcmp(key, "_ZNK12QPaintDevice11initPainterEP8QPainter")) {
-      taken[30] = call;
+      taken[28] = call;
       return true;
     }
     if (!std::strcmp(key, "_ZNK12QPaintDevice13sharedPainterEv")) {
-      taken[31] = call;
+      taken[29] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[32] = call;
+      taken[30] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
-      taken[33] = call;
+      taken[31] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
-      taken[34] = call;
+      taken[32] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
-      taken[35] = call;
+      taken[33] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
-      taken[36] = call;
+      taken[34] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
-      taken[37] = call;
+      taken[35] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -322,22 +312,11 @@ public:
   }
 #endif  // !defined(QT_NO_QOBJECT)
 
-  //  QPaintEngine *QPaintDeviceWindow::paintEngine() const
-  QPaintEngine *paintEngine() const override {
+  //  SurfaceType QWindow::surfaceType() const
+  QSurface::SurfaceType surfaceType() const override {
     if (taken[6]) {
       int cuteHandled = 0;
       CuteQRasterWindowCall6 cuteCall = reinterpret_cast<CuteQRasterWindowCall6>(taken[6]);
-      void * cuteGiven = cuteCall(this, &cuteHandled);
-      if (cuteHandled) return static_cast<QPaintEngine *>(cuteGiven);
-    }
-    return QPaintDeviceWindow::paintEngine();
-  }
-
-  //  SurfaceType QWindow::surfaceType() const
-  QSurface::SurfaceType surfaceType() const override {
-    if (taken[7]) {
-      int cuteHandled = 0;
-      CuteQRasterWindowCall7 cuteCall = reinterpret_cast<CuteQRasterWindowCall7>(taken[7]);
       int cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return static_cast<QSurface::SurfaceType>(cuteGiven);
     }
@@ -346,9 +325,9 @@ public:
 
   //  QSurfaceFormat QWindow::format() const
   QSurfaceFormat format() const override {
-    if (taken[8]) {
+    if (taken[7]) {
       int cuteHandled = 0;
-      CuteQRasterWindowCall8 cuteCall = reinterpret_cast<CuteQRasterWindowCall8>(taken[8]);
+      CuteQRasterWindowCall7 cuteCall = reinterpret_cast<CuteQRasterWindowCall7>(taken[7]);
       const QSurfaceFormat * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -357,9 +336,9 @@ public:
 
   //  QSize QWindow::size() const
   QSize size() const override {
-    if (taken[9]) {
+    if (taken[8]) {
       int cuteHandled = 0;
-      CuteQRasterWindowCall9 cuteCall = reinterpret_cast<CuteQRasterWindowCall9>(taken[9]);
+      CuteQRasterWindowCall8 cuteCall = reinterpret_cast<CuteQRasterWindowCall8>(taken[8]);
       const QSize * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -368,9 +347,9 @@ public:
 
   //  QAccessibleInterface *QWindow::accessibleRoot() const
   QAccessibleInterface *accessibleRoot() const override {
-    if (taken[10]) {
+    if (taken[9]) {
       int cuteHandled = 0;
-      CuteQRasterWindowCall10 cuteCall = reinterpret_cast<CuteQRasterWindowCall10>(taken[10]);
+      CuteQRasterWindowCall9 cuteCall = reinterpret_cast<CuteQRasterWindowCall9>(taken[9]);
       void * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return static_cast<QAccessibleInterface *>(cuteGiven);
     }
@@ -379,9 +358,9 @@ public:
 
   //  QObject *QWindow::focusObject() const
   QObject *focusObject() const override {
-    if (taken[11]) {
+    if (taken[10]) {
       int cuteHandled = 0;
-      CuteQRasterWindowCall11 cuteCall = reinterpret_cast<CuteQRasterWindowCall11>(taken[11]);
+      CuteQRasterWindowCall10 cuteCall = reinterpret_cast<CuteQRasterWindowCall10>(taken[10]);
       void * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return static_cast<QObject *>(cuteGiven);
     }
@@ -390,9 +369,9 @@ public:
 
   //  void QWindow::moveEvent(QMoveEvent *a0)
   void moveEvent(QMoveEvent *a0) override {
-    if (taken[12]) {
+    if (taken[11]) {
       int cuteHandled = 0;
-      CuteQRasterWindowCall12 cuteCall = reinterpret_cast<CuteQRasterWindowCall12>(taken[12]);
+      CuteQRasterWindowCall11 cuteCall = reinterpret_cast<CuteQRasterWindowCall11>(taken[11]);
       cuteCall(this, a0, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -401,9 +380,9 @@ public:
 
   //  void QWindow::focusInEvent(QFocusEvent *a0)
   void focusInEvent(QFocusEvent *a0) override {
-    if (taken[13]) {
+    if (taken[12]) {
       int cuteHandled = 0;
-      CuteQRasterWindowCall13 cuteCall = reinterpret_cast<CuteQRasterWindowCall13>(taken[13]);
+      CuteQRasterWindowCall12 cuteCall = reinterpret_cast<CuteQRasterWindowCall12>(taken[12]);
       cuteCall(this, a0, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -412,9 +391,9 @@ public:
 
   //  void QWindow::focusOutEvent(QFocusEvent *a0)
   void focusOutEvent(QFocusEvent *a0) override {
-    if (taken[14]) {
+    if (taken[13]) {
       int cuteHandled = 0;
-      CuteQRasterWindowCall14 cuteCall = reinterpret_cast<CuteQRasterWindowCall14>(taken[14]);
+      CuteQRasterWindowCall13 cuteCall = reinterpret_cast<CuteQRasterWindowCall13>(taken[13]);
       cuteCall(this, a0, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -423,9 +402,9 @@ public:
 
   //  void QWindow::showEvent(QShowEvent *a0)
   void showEvent(QShowEvent *a0) override {
-    if (taken[15]) {
+    if (taken[14]) {
       int cuteHandled = 0;
-      CuteQRasterWindowCall15 cuteCall = reinterpret_cast<CuteQRasterWindowCall15>(taken[15]);
+      CuteQRasterWindowCall14 cuteCall = reinterpret_cast<CuteQRasterWindowCall14>(taken[14]);
       cuteCall(this, a0, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -434,9 +413,9 @@ public:
 
   //  void QWindow::hideEvent(QHideEvent *a0)
   void hideEvent(QHideEvent *a0) override {
-    if (taken[16]) {
+    if (taken[15]) {
       int cuteHandled = 0;
-      CuteQRasterWindowCall16 cuteCall = reinterpret_cast<CuteQRasterWindowCall16>(taken[16]);
+      CuteQRasterWindowCall15 cuteCall = reinterpret_cast<CuteQRasterWindowCall15>(taken[15]);
       cuteCall(this, a0, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -445,9 +424,9 @@ public:
 
   //  void QWindow::closeEvent(QCloseEvent *a0)
   void closeEvent(QCloseEvent *a0) override {
-    if (taken[17]) {
+    if (taken[16]) {
       int cuteHandled = 0;
-      CuteQRasterWindowCall17 cuteCall = reinterpret_cast<CuteQRasterWindowCall17>(taken[17]);
+      CuteQRasterWindowCall16 cuteCall = reinterpret_cast<CuteQRasterWindowCall16>(taken[16]);
       cuteCall(this, a0, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -456,9 +435,9 @@ public:
 
   //  void QWindow::keyPressEvent(QKeyEvent *a0)
   void keyPressEvent(QKeyEvent *a0) override {
-    if (taken[18]) {
+    if (taken[17]) {
       int cuteHandled = 0;
-      CuteQRasterWindowCall18 cuteCall = reinterpret_cast<CuteQRasterWindowCall18>(taken[18]);
+      CuteQRasterWindowCall17 cuteCall = reinterpret_cast<CuteQRasterWindowCall17>(taken[17]);
       cuteCall(this, a0, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -467,9 +446,9 @@ public:
 
   //  void QWindow::keyReleaseEvent(QKeyEvent *a0)
   void keyReleaseEvent(QKeyEvent *a0) override {
-    if (taken[19]) {
+    if (taken[18]) {
       int cuteHandled = 0;
-      CuteQRasterWindowCall19 cuteCall = reinterpret_cast<CuteQRasterWindowCall19>(taken[19]);
+      CuteQRasterWindowCall18 cuteCall = reinterpret_cast<CuteQRasterWindowCall18>(taken[18]);
       cuteCall(this, a0, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -478,9 +457,9 @@ public:
 
   //  void QWindow::mousePressEvent(QMouseEvent *a0)
   void mousePressEvent(QMouseEvent *a0) override {
-    if (taken[20]) {
+    if (taken[19]) {
       int cuteHandled = 0;
-      CuteQRasterWindowCall20 cuteCall = reinterpret_cast<CuteQRasterWindowCall20>(taken[20]);
+      CuteQRasterWindowCall19 cuteCall = reinterpret_cast<CuteQRasterWindowCall19>(taken[19]);
       cuteCall(this, a0, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -489,9 +468,9 @@ public:
 
   //  void QWindow::mouseReleaseEvent(QMouseEvent *a0)
   void mouseReleaseEvent(QMouseEvent *a0) override {
-    if (taken[21]) {
+    if (taken[20]) {
       int cuteHandled = 0;
-      CuteQRasterWindowCall21 cuteCall = reinterpret_cast<CuteQRasterWindowCall21>(taken[21]);
+      CuteQRasterWindowCall20 cuteCall = reinterpret_cast<CuteQRasterWindowCall20>(taken[20]);
       cuteCall(this, a0, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -500,9 +479,9 @@ public:
 
   //  void QWindow::mouseDoubleClickEvent(QMouseEvent *a0)
   void mouseDoubleClickEvent(QMouseEvent *a0) override {
-    if (taken[22]) {
+    if (taken[21]) {
       int cuteHandled = 0;
-      CuteQRasterWindowCall22 cuteCall = reinterpret_cast<CuteQRasterWindowCall22>(taken[22]);
+      CuteQRasterWindowCall21 cuteCall = reinterpret_cast<CuteQRasterWindowCall21>(taken[21]);
       cuteCall(this, a0, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -511,9 +490,9 @@ public:
 
   //  void QWindow::mouseMoveEvent(QMouseEvent *a0)
   void mouseMoveEvent(QMouseEvent *a0) override {
-    if (taken[23]) {
+    if (taken[22]) {
       int cuteHandled = 0;
-      CuteQRasterWindowCall23 cuteCall = reinterpret_cast<CuteQRasterWindowCall23>(taken[23]);
+      CuteQRasterWindowCall22 cuteCall = reinterpret_cast<CuteQRasterWindowCall22>(taken[22]);
       cuteCall(this, a0, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -523,9 +502,9 @@ public:
 #if QT_CONFIG(wheelevent)
   //  void QWindow::wheelEvent(QWheelEvent *a0)
   void wheelEvent(QWheelEvent *a0) override {
-    if (taken[24]) {
+    if (taken[23]) {
       int cuteHandled = 0;
-      CuteQRasterWindowCall24 cuteCall = reinterpret_cast<CuteQRasterWindowCall24>(taken[24]);
+      CuteQRasterWindowCall23 cuteCall = reinterpret_cast<CuteQRasterWindowCall23>(taken[23]);
       cuteCall(this, a0, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -535,9 +514,9 @@ public:
 
   //  void QWindow::touchEvent(QTouchEvent *a0)
   void touchEvent(QTouchEvent *a0) override {
-    if (taken[25]) {
+    if (taken[24]) {
       int cuteHandled = 0;
-      CuteQRasterWindowCall25 cuteCall = reinterpret_cast<CuteQRasterWindowCall25>(taken[25]);
+      CuteQRasterWindowCall24 cuteCall = reinterpret_cast<CuteQRasterWindowCall24>(taken[24]);
       cuteCall(this, a0, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -547,9 +526,9 @@ public:
 #if QT_CONFIG(tabletevent)
   //  void QWindow::tabletEvent(QTabletEvent *a0)
   void tabletEvent(QTabletEvent *a0) override {
-    if (taken[26]) {
+    if (taken[25]) {
       int cuteHandled = 0;
-      CuteQRasterWindowCall26 cuteCall = reinterpret_cast<CuteQRasterWindowCall26>(taken[26]);
+      CuteQRasterWindowCall25 cuteCall = reinterpret_cast<CuteQRasterWindowCall25>(taken[25]);
       cuteCall(this, a0, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -563,31 +542,20 @@ public:
       const QByteArray &eventType,
       void *message,
       qintptr *result) override {
-    if (taken[27]) {
+    if (taken[26]) {
       int cuteHandled = 0;
-      CuteQRasterWindowCall27 cuteCall = reinterpret_cast<CuteQRasterWindowCall27>(taken[27]);
+      CuteQRasterWindowCall26 cuteCall = reinterpret_cast<CuteQRasterWindowCall26>(taken[26]);
       bool cuteGiven = cuteCall(this, &eventType, message, result, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
     return QWindow::nativeEvent(eventType, message, result);
   }
 
-  //  QPlatformSurface *QWindow::surfaceHandle() const
-  QPlatformSurface *surfaceHandle() const override {
-    if (taken[28]) {
-      int cuteHandled = 0;
-      CuteQRasterWindowCall28 cuteCall = reinterpret_cast<CuteQRasterWindowCall28>(taken[28]);
-      void * cuteGiven = cuteCall(this, &cuteHandled);
-      if (cuteHandled) return static_cast<QPlatformSurface *>(cuteGiven);
-    }
-    return QWindow::surfaceHandle();
-  }
-
   //  int QPaintDevice::devType() const
   int devType() const override {
-    if (taken[29]) {
+    if (taken[27]) {
       int cuteHandled = 0;
-      CuteQRasterWindowCall29 cuteCall = reinterpret_cast<CuteQRasterWindowCall29>(taken[29]);
+      CuteQRasterWindowCall27 cuteCall = reinterpret_cast<CuteQRasterWindowCall27>(taken[27]);
       int cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -596,9 +564,9 @@ public:
 
   //  void QPaintDevice::initPainter(QPainter *painter) const
   void initPainter(QPainter *painter) const override {
-    if (taken[30]) {
+    if (taken[28]) {
       int cuteHandled = 0;
-      CuteQRasterWindowCall30 cuteCall = reinterpret_cast<CuteQRasterWindowCall30>(taken[30]);
+      CuteQRasterWindowCall28 cuteCall = reinterpret_cast<CuteQRasterWindowCall28>(taken[28]);
       cuteCall(this, painter, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -607,9 +575,9 @@ public:
 
   //  QPainter *QPaintDevice::sharedPainter() const
   QPainter *sharedPainter() const override {
-    if (taken[31]) {
+    if (taken[29]) {
       int cuteHandled = 0;
-      CuteQRasterWindowCall31 cuteCall = reinterpret_cast<CuteQRasterWindowCall31>(taken[31]);
+      CuteQRasterWindowCall29 cuteCall = reinterpret_cast<CuteQRasterWindowCall29>(taken[29]);
       void * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return static_cast<QPainter *>(cuteGiven);
     }
@@ -619,9 +587,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[32]) {
+    if (taken[30]) {
       int cuteHandled = 0;
-      CuteQRasterWindowCall32 cuteCall = reinterpret_cast<CuteQRasterWindowCall32>(taken[32]);
+      CuteQRasterWindowCall30 cuteCall = reinterpret_cast<CuteQRasterWindowCall30>(taken[30]);
       bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -632,9 +600,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[33]) {
+    if (taken[31]) {
       int cuteHandled = 0;
-      CuteQRasterWindowCall33 cuteCall = reinterpret_cast<CuteQRasterWindowCall33>(taken[33]);
+      CuteQRasterWindowCall31 cuteCall = reinterpret_cast<CuteQRasterWindowCall31>(taken[31]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -645,9 +613,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[34]) {
+    if (taken[32]) {
       int cuteHandled = 0;
-      CuteQRasterWindowCall34 cuteCall = reinterpret_cast<CuteQRasterWindowCall34>(taken[34]);
+      CuteQRasterWindowCall32 cuteCall = reinterpret_cast<CuteQRasterWindowCall32>(taken[32]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -658,9 +626,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[35]) {
+    if (taken[33]) {
       int cuteHandled = 0;
-      CuteQRasterWindowCall35 cuteCall = reinterpret_cast<CuteQRasterWindowCall35>(taken[35]);
+      CuteQRasterWindowCall33 cuteCall = reinterpret_cast<CuteQRasterWindowCall33>(taken[33]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -671,9 +639,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[36]) {
+    if (taken[34]) {
       int cuteHandled = 0;
-      CuteQRasterWindowCall36 cuteCall = reinterpret_cast<CuteQRasterWindowCall36>(taken[36]);
+      CuteQRasterWindowCall34 cuteCall = reinterpret_cast<CuteQRasterWindowCall34>(taken[34]);
       cuteCall(this, &signal, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -684,9 +652,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[37]) {
+    if (taken[35]) {
       int cuteHandled = 0;
-      CuteQRasterWindowCall37 cuteCall = reinterpret_cast<CuteQRasterWindowCall37>(taken[37]);
+      CuteQRasterWindowCall35 cuteCall = reinterpret_cast<CuteQRasterWindowCall35>(taken[35]);
       cuteCall(this, &signal, &cuteHandled);
       if (cuteHandled) return;
     }

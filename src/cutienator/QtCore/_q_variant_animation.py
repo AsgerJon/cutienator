@@ -47,13 +47,13 @@ class QVariantAnimation(QAbstractAnimation):
   -----------
 
   Every function of Qt's QVariantAnimation that has a ritual and that Python
-  can call so far, 25 names in all: 'metaObject', 'tr', 'startValue',
+  can call so far, 23 names in all: 'metaObject', 'tr', 'startValue',
   'setStartValue', 'endValue', 'setEndValue', 'keyValueAt', 'setKeyValueAt',
   'currentValue', 'duration', 'setDuration', 'easingCurve', 'setEasingCurve',
   'valueChanged', 'event', 'updateCurrentTime', 'updateState',
-  'updateCurrentValue', 'interpolated', 'registerInterpolator', 'd_func',
-  'bindableDuration', 'bindableEasingCurve', 'keyValues', 'setKeyValues'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  'updateCurrentValue', 'interpolated', 'bindableDuration',
+  'bindableEasingCurve', 'keyValues', 'setKeyValues'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,9 +64,6 @@ class QVariantAnimation(QAbstractAnimation):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QVariantAnimation::~QVariantAnimation()': the destructor: Python
     never removes a C++ QVariantAnimation.
-  - Qt's 'const QVariantAnimationPrivate *QVariantAnimation::d_func() const':
-    takes in Python what 'QVariantAnimationPrivate
-    *QVariantAnimation::d_func()' takes.
 
   What has no ritual
   ------------------

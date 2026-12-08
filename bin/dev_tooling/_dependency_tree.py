@@ -228,6 +228,16 @@ class DependencyTree:
       ('QtCore', 'QtMetaContainerPrivate::AssociativeConstIterator'),
   ))
 
+  #  Classes whose header Qt puts in a public folder, yet whose code is in
+  #  a library Qt names private, and which are out of Qt's public API
+  #  therefore (his decision of 2026-12-08 on the decision list):
+  #  QDesignerComponents, whose header lies in QtDesigner and whose code
+  #  is in libQt6DesignerComponents, the module Qt names
+  #  'DesignerComponentsPrivate'. See 'isPublicClass'.
+  __private_module_classes__ = frozenset((
+      ('QtDesigner', 'QDesignerComponents'),
+  ))
+
   #  Fallback Variables
 
   #  Private Variables
@@ -1080,6 +1090,10 @@ class DependencyTree:
     'QMetaAssociation::Iterable', with their iterators (his decision of
     2026-12-08; see '__published_private__').
 
+    QDesignerComponents is not, though its header lies in QtDesigner:
+    its code is in a library Qt names private (his decision of
+    2026-12-08; see '__private_module_classes__').
+
     Raises
     ------
 
@@ -1089,6 +1103,8 @@ class DependencyTree:
     key = self.getClassKey(className, partName)
     if key in self.__published_private__:
       return True
+    if key in self.__private_module_classes__:
+      return False
     headerPath = os.path.normpath(self.getHeaderPath(*key[::-1]))
     headerReader = self.getHeaderReader(*key[::-1])
     partFolder = os.path.normpath(headerReader.getPartFolder())

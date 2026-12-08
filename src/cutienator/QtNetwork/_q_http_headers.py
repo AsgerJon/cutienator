@@ -52,15 +52,14 @@ class QHttpHeaders(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHttpHeaders that has a ritual and that Python can
-  call so far, 35 names in all: 'swap', 'append', 'insert', 'replace',
+  call so far, 34 names in all: 'swap', 'append', 'insert', 'replace',
   'replaceOrAppend', 'contains', 'clear', 'removeAll', 'removeAt', 'value',
   'values', 'valueAt', 'nameAt', 'combinedValue', 'intValue', 'intValueAt',
   'dateTimeValue', 'dateTimeValueAt', 'setDateTimeValue', 'rangeValues',
   'setRangeValues', 'size', 'reserve', 'isEmpty', 'wellKnownHeaderName',
   'fromMultiMap', 'fromMultiHash', 'toMultiMap', 'toMultiHash',
-  '__rlshift__', 'verify', 'intValues', 'dateTimeValues',
-  'fromListOfPairs', 'toListOfPairs'. It can be made from Python, in 2
-  ways; see '__init__'.
+  '__rlshift__', 'intValues', 'dateTimeValues', 'fromListOfPairs',
+  'toListOfPairs'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

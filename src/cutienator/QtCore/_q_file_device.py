@@ -46,12 +46,11 @@ class QFileDevice(QIODevice):
   -----------
 
   Every function of Qt's QFileDevice that has a ritual and that Python can
-  call so far, 24 names in all: 'metaObject', 'tr', 'd_func', 'error',
-  'unsetError', 'close', 'isSequential', 'handle', 'fileName', 'pos', 'seek',
-  'atEnd', 'flush', 'size', 'resize', 'permissions', 'setPermissions',
-  'unmap', 'fileTime', 'setFileTime', 'readData', 'writeData',
-  'readLineData', 'map'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  call so far, 23 names in all: 'metaObject', 'tr', 'error', 'unsetError',
+  'close', 'isSequential', 'handle', 'fileName', 'pos', 'seek', 'atEnd',
+  'flush', 'size', 'resize', 'permissions', 'setPermissions', 'unmap',
+  'fileTime', 'setFileTime', 'readData', 'writeData', 'readLineData', 'map'.
+  It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,8 +59,6 @@ class QFileDevice(QIODevice):
     inner workings.
   - Qt's 'int QFileDevice::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QFileDevicePrivate *QFileDevice::d_func() const': takes in
-    Python what 'QFileDevicePrivate *QFileDevice::d_func()' takes.
   - Qt's 'QFileDevice::~QFileDevice()': the destructor: Python never removes
     a C++ QFileDevice.
 

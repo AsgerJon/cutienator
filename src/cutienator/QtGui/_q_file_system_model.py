@@ -55,7 +55,7 @@ class QFileSystemModel(QAbstractItemModel):
   -----------
 
   Every function of Qt's QFileSystemModel that has a ritual and that Python
-  can call so far, 58 names in all: 'metaObject', 'tr', 'rootPathChanged',
+  can call so far, 57 names in all: 'metaObject', 'tr', 'rootPathChanged',
   'fileRenamed', 'directoryLoaded', 'index', 'parent', 'sibling',
   'hasChildren', 'canFetchMore', 'fetchMore', 'rowCount', 'columnCount',
   'myComputer', 'data', 'setData', 'headerData', 'flags', 'sort',
@@ -66,8 +66,8 @@ class QFileSystemModel(QAbstractItemModel):
   'nameFilterDisables', 'setNameFilters', 'nameFilters', 'setOption',
   'testOption', 'setOptions', 'options', 'filePath', 'isDir', 'size', 'type',
   'lastModified', 'mkdir', 'rmdir', 'fileName', 'fileIcon', 'permissions',
-  'fileInfo', 'remove', 'timerEvent', 'event', 'd_func'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'fileInfo', 'remove', 'timerEvent', 'event'. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,9 +78,6 @@ class QFileSystemModel(QAbstractItemModel):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QFileSystemModel::~QFileSystemModel()': the destructor: Python
     never removes a C++ QFileSystemModel.
-  - Qt's 'const QFileSystemModelPrivate *QFileSystemModel::d_func() const':
-    takes in Python what 'QFileSystemModelPrivate
-    *QFileSystemModel::d_func()' takes.
 
   What has no ritual
   ------------------

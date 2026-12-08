@@ -237,34 +237,6 @@ class TestStubsByHandG09QtCoreMore(BaseTest):
   #  QThread  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def test_thread_of_a_future(self) -> None:
-    """The thread waits for the future; what the future raises is raised
-    where Python next comes back from Qt."""
-    from concurrent.futures import Future
-    from cutienator.QtCore import QThread
-    future = Future()
-    thread = self._orSkip(lambda: QThread.createThreadImpl(future))
-    self.assertIsInstance(thread, QThread)
-    thread.start()
-    self.assertFalse(thread.wait(200))
-    self.assertTrue(thread.isRunning())
-    future.set_result(None)
-    self.assertTrue(thread.wait(10000))
-    self.assertTrue(thread.isFinished())
-    self.assertTrue(future.done())
-    self._remove(thread)
-    failing = Future()
-    failed = QThread.createThreadImpl(failing)
-    failing.set_exception(KeyError('gone'))
-    failed.start()
-    with self.assertRaises(KeyError):
-      failed.wait(10000)
-    self.assertTrue(failed.wait(10000))
-    self._remove(failed)
-    for wrong in (None, 5, lambda: None):
-      with self.assertRaises(TypeException):
-        QThread.createThreadImpl(wrong)
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  QXmlEntityResolver   # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

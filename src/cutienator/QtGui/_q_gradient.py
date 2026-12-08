@@ -48,10 +48,7 @@ class QGradient(CuteMixin, metaclass=MetaCute):
   so far, 12 names in all: 'type', 'setSpread', 'spread', 'setColorAt',
   'setStops', 'stops', 'coordinateMode', 'setCoordinateMode',
   'interpolationMode', 'setInterpolationMode', '__eq__', '__ne__'. It can be
-  made from Python, in 3 ways; see '__init__'. The data members of Qt's
-  QGradient that Python can read are attributes, 5 in all: 'm_type',
-  'm_spread', 'm_data', 'm_coordinateMode', 'm_interpolationMode'; see the
-  section 'NAMESPACE'.
+  made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

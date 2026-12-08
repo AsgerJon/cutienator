@@ -42,12 +42,10 @@ class QDomNodeList(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDomNodeList that has a ritual and that Python can
-  call so far, 15 names in all: 'item', 'at', 'length', 'count', 'size',
-  'isEmpty', '__eq__', '__ne__', 'noexceptLength', 'begin', 'end',
-  'cbegin', 'cend', 'constBegin', 'constEnd'. It can be made from Python,
-  in 3 ways; see '__init__'. The data members of Qt's QDomNodeList that
-  Python can read are attributes, 1 in all: 'impl'; see the section
-  'NAMESPACE'.
+  call so far, 14 names in all: 'item', 'at', 'length', 'count', 'size',
+  'isEmpty', '__eq__', '__ne__', 'begin', 'end', 'cbegin', 'cend',
+  'constBegin', 'constEnd'. It can be made from Python, in 3 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

@@ -44,16 +44,6 @@
     "ritual_take_QHelpSearchQueryWidget": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_method_list_QHelpSearchQueryWidget": ["address"],
-    "ritual_own_ZN22QHelpSearchQueryWidget12focusInEventEP11QFocusEvent": [
-      "nothing", "address", "address"
-    ],
-    "ritual_own_ZN22QHelpSearchQueryWidget11changeEventEP6QEvent": [
-      "nothing", "address", "address"
-    ],
-    "ritual_get_22QHelpSearchQueryWidget1d": ["address", "address"],
-    "ritual_set_22QHelpSearchQueryWidget1d": [
-      "nothing", "address", "address"
-    ]
+    "ritual_method_list_QHelpSearchQueryWidget": ["address"]
   }
 }

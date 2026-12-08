@@ -54,7 +54,7 @@ class QNetworkReply(QIODevice):
   -----------
 
   Every function of Qt's QNetworkReply that has a ritual and that Python can
-  call so far, 51 names in all: 'metaObject', 'tr', 'close', 'isSequential',
+  call so far, 50 names in all: 'metaObject', 'tr', 'close', 'isSequential',
   'readBufferSize', 'setReadBufferSize', 'manager', 'operation', 'request',
   'error', 'isFinished', 'isRunning', 'url', 'header', 'hasRawHeader',
   'rawHeaderList', 'rawHeader', 'headers', 'attribute', 'sslConfiguration',
@@ -66,8 +66,8 @@ class QNetworkReply(QIODevice):
   'setRequest', 'setError', 'setFinished', 'setUrl', 'setHeader',
   'setRawHeader', 'setHeaders', 'setWellKnownHeader', 'setAttribute',
   'sslConfigurationImplementation', 'setSslConfigurationImplementation',
-  'ignoreSslErrorsImplementation', 'd_func', 'rawHeaderPairs'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  'ignoreSslErrorsImplementation', 'rawHeaderPairs'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,8 +80,6 @@ class QNetworkReply(QIODevice):
     removes a C++ QNetworkReply.
   - Qt's 'void QNetworkReply::setHeaders(QHttpHeaders &&newHeaders)': takes a
     type Python has no way to hand over yet.
-  - Qt's 'const QNetworkReplyPrivate *QNetworkReply::d_func() const': takes
-    in Python what 'QNetworkReplyPrivate *QNetworkReply::d_func()' takes.
 
   What has no ritual
   ------------------

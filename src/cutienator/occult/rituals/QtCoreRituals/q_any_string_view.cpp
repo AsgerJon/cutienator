@@ -3,6 +3,10 @@
 //  by hand, instances of templates of the class: 5. Kept as it is when the
 //  generator runs again. Edited by hand on 2026-12-06:
 //  ritual_cute_any_string_view_arg, for QAnyStringView.arg.
+//  Edited by hand on 2026-12-08 (Qt's public API alone):
+//  ritual_cute_any_string_view_visit, for QAnyStringView.visit, on Qt's
+//  public template.
+#include <type_traits>
 #include <QtCore/qanystringview.h>
 #include <QtCore/qchar.h>
 #include <QtCore/qbytearray.h>
@@ -402,6 +406,28 @@ QString *ritual_cute_any_string_view_arg(
   bases.append(nullptr);
   return new QString(
       QtPrivate::argToQString(*self, size_t(count), bases.data()));
+}
+
+//  Added by hand on 2026-12-08 (Qt's public API alone), for
+//  QAnyStringView.visit: Qt's public template 'decltype(auto)
+//  QAnyStringView::visit<Visitor>(Visitor &&v) const' with a visitor of
+//  C++ that tells 'call', with 'key', which view Qt hands it (16 for UTF-16,
+//  1 for Latin-1, 8 for UTF-8), where its letters are and how many there
+//  are. Python calls its own function after, with what it was told.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_any_string_view_visit(
+    const QAnyStringView *self,
+    void (*call)(void *, int, const void *, qsizetype),
+    void *key) {
+  self->visit([call, key](auto view) {
+    using View = decltype(view);
+    int kind = 8;
+    if constexpr (std::is_same_v<View, QStringView>)
+      kind = 16;
+    else if constexpr (std::is_same_v<View, QLatin1StringView>)
+      kind = 1;
+    call(key, kind, view.data(), view.size());
+  });
 }
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals

@@ -47,7 +47,7 @@ class QItemSelectionModel(QObject):
   -----------
 
   Every function of Qt's QItemSelectionModel that has a ritual and that
-  Python can call so far, 29 names in all: 'metaObject', 'tr', 'd_func',
+  Python can call so far, 28 names in all: 'metaObject', 'tr',
   'currentIndex', 'isSelected', 'isRowSelected', 'isColumnSelected',
   'rowIntersectsSelection', 'columnIntersectsSelection', 'hasSelection',
   'selectedIndexes', 'selectedRows', 'selectedColumns', 'selection', 'model',
@@ -64,9 +64,6 @@ class QItemSelectionModel(QObject):
     Qt's own inner workings.
   - Qt's 'int QItemSelectionModel::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QItemSelectionModelPrivate *QItemSelectionModel::d_func()
-    const': takes in Python what 'QItemSelectionModelPrivate
-    *QItemSelectionModel::d_func()' takes.
   - Qt's 'QItemSelectionModel::~QItemSelectionModel()': the destructor:
     Python never removes a C++ QItemSelectionModel.
   - Qt's 'QAbstractItemModel *QItemSelectionModel::model()': takes in Python

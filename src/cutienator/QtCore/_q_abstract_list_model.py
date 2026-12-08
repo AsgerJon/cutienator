@@ -303,10 +303,10 @@ class QAbstractListModel(QAbstractItemModel):
       A new cute QModelIndex around the copy Qt gave back. Python owns it.
     """
     #  QModelIndex QAbstractListModel::parent(const QModelIndex &child) const
-    ritual = 'ritual_ZNK18QAbstractListModel6parentERK11QModelIndex'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZNK18QAbstractListModel6parentERK11QModelIndex'
-    address = self.uglySide.call(ritual, self._valueOf(child))
+    address = self.uglySide.call(
+        'ritual_ZNK18QAbstractListModel6parentERK11QModelIndex',
+        self._valueOf(child),
+    )
     from . import QModelIndex
     return QModelIndex._cuteOwning(address)
 
@@ -327,11 +327,10 @@ class QAbstractListModel(QAbstractItemModel):
       Python's own.
     """
     #  int QAbstractListModel::columnCount(const QModelIndex &parent) const
-    ritual = 'ritual_ZNK18QAbstractListModel11columnCountERK11QModelIndex'
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZNK18QAbstractListModel11columnCountERK11QModelIndex')
-    return self.uglySide.call(ritual, self._valueOf(parent))
+    return self.uglySide.call(
+        'ritual_ZNK18QAbstractListModel11columnCountERK11QModelIndex',
+        self._valueOf(parent),
+    )
 
   @overload(QModelIndex)
   def hasChildren(self, parent: QModelIndex) -> bool:
@@ -350,11 +349,10 @@ class QAbstractListModel(QAbstractItemModel):
       Python's own.
     """
     #  bool QAbstractListModel::hasChildren(const QModelIndex &parent) const
-    ritual = 'ritual_ZNK18QAbstractListModel11hasChildrenERK11QModelIndex'
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZNK18QAbstractListModel11hasChildrenERK11QModelIndex')
-    return self.uglySide.call(ritual, self._valueOf(parent))
+    return self.uglySide.call(
+        'ritual_ZNK18QAbstractListModel11hasChildrenERK11QModelIndex',
+        self._valueOf(parent),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

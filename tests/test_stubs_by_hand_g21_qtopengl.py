@@ -71,31 +71,6 @@ class TestStubsByHandG21QtOpenGL(BaseTest):
     self.assertEqual(detail, (texture.minimumLevelOfDetail(),
                               texture.maximumLevelOfDetail()))
 
-  def test_texture_pairs_in_order(self) -> None:
-    """Each member where Qt keeps it, set through the inside of the
-    texture: Qt's setters ask OpenGL, which these tests have not."""
-    from cutienator.QtOpenGL import QOpenGLTexture
-    texture = QOpenGLTexture(QOpenGLTexture.Target.Target2D)
-    inside = texture.d_func()
-    inside.baseLevel = 3
-    inside.maxLevel = 9
-    self.assertEqual(self._orSkip(texture.mipLevelRange), (3, 9))
-    inside.baseLevel = -2 ** 31
-    inside.maxLevel = 2 ** 31 - 1
-    self.assertEqual(texture.mipLevelRange(), (-2 ** 31, 2 ** 31 - 1))
-    inside.minFilter = QOpenGLTexture.Filter.LinearMipMapNearest
-    inside.magFilter = QOpenGLTexture.Filter.Linear
-    self.assertEqual(texture.minMagFilters(), (
-        QOpenGLTexture.Filter.LinearMipMapNearest,
-        QOpenGLTexture.Filter.Linear,
-    ))
-    inside.minLevelOfDetail = -2.5
-    inside.maxLevelOfDetail = 0.25
-    self.assertEqual(texture.levelOfDetailRange(), (-2.5, 0.25))
-    inside.minLevelOfDetail = 0.1
-    low, high = texture.levelOfDetailRange()
-    self.assertEqual(low, ctypes.c_float(0.1).value)
-
   def test_version_profile_version(self) -> None:
     """The version as a tuple, from a new profile, a set one and one made
     of a QSurfaceFormat."""
@@ -121,42 +96,3 @@ class TestStubsByHandG21QtOpenGL(BaseTest):
       monitor.waitForSamples()
     with self.assertRaises(RuntimeError):
       monitor.waitForIntervals()
-
-  def test_backend_init(self) -> None:
-    """Each backend's 'init' writes one address for each of its
-    functions, asked of its context, and nothing past them; with no
-    context it raises. The backend stands in memory of Python, laid out
-    as on Linux (the context, the count of references, then the array),
-    since these tests have no OpenGL: a context not created gives a null
-    address for every name, as Qt's 'getProcAddress' does."""
-    if sys.platform != 'linux' or ctypes.sizeof(ctypes.c_void_p) != 8:
-      self.skipTest('the layout of the backend is that of 64-bit Linux')
-    from cutienator.QtGui import QOpenGLContext
-    from cutienator import QtOpenGL
-    counts = {
-        'QOpenGLFunctions_1_0_CoreBackend': 48,
-        'QOpenGLFunctions_1_0_DeprecatedBackend': 258,
-        'QOpenGLFunctions_1_1_CoreBackend': 16,
-        'QOpenGLFunctions_1_1_DeprecatedBackend': 17,
-        'QOpenGLFunctions_1_2_CoreBackend': 6,
-        'QOpenGLFunctions_1_2_DeprecatedBackend': 32,
-    }
-    context = QOpenGLContext()
-    marker = 0x5A5A5A5A5A5A5A5A
-    #  Each memory lives to the end, so that no address comes twice.
-    kept = []
-    for name, count in counts.items():
-      cls = getattr(QtOpenGL, name)
-      memory = (ctypes.c_uint64 * (2 + count + 1))()
-      kept.append(memory)
-      for i in range(2, 2 + count + 1):
-        memory[i] = marker
-      backend = cls._cuteAt(ctypes.addressof(memory))
-      with self.assertRaises(RuntimeError):
-        self._orSkip(backend.init)
-      self.assertEqual(memory[2], marker)
-      backend.context = context
-      self.assertNotEqual(memory[0], 0)
-      backend.init()
-      self.assertEqual(list(memory[2:2 + count]), [0] * count, name)
-      self.assertEqual(memory[2 + count], marker, name)

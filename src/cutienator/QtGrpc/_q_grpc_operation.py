@@ -50,11 +50,11 @@ class QGrpcOperation(QObject):
   -----------
 
   Every function of Qt's QGrpcOperation that has a ritual and that Python can
-  call so far, 17 names in all: 'metaObject', 'tr', 'read', 'metadata',
+  call so far, 16 names in all: 'metaObject', 'tr', 'read', 'metadata',
   'serverInitialMetadata', 'serverTrailingMetadata', 'method', 'isFinished',
   'responseMetaType', 'finished', 'serverInitialMetadataReceived', 'cancel',
-  'context', 'writeMessage', 'writesDone', 'd_func', 'event'. It can be made
-  from Python, in 1 way, written by hand; see '__init__'.
+  'context', 'writeMessage', 'writesDone', 'event'. It can be made from
+  Python, in 1 way, written by hand; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,8 +68,6 @@ class QGrpcOperation(QObject):
   - Qt's 'QGrpcOperationContext &QGrpcOperation::context()': takes in Python
     what 'const QGrpcOperationContext &QGrpcOperation::context() const'
     takes.
-  - Qt's 'const QGrpcOperationPrivate *QGrpcOperation::d_func() const': takes
-    in Python what 'QGrpcOperationPrivate *QGrpcOperation::d_func()' takes.
 
   What has no ritual
   ------------------

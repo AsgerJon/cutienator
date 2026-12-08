@@ -50,17 +50,17 @@ class QAbstractSeries(QObject, QQmlParserStatus):
   -----------
 
   Every function of Qt's QAbstractSeries that has a ritual and that Python
-  can call so far, 48 names in all: 'metaObject', 'tr', 'd_func',
-  'classBegin', 'componentComplete', 'type', 'name', 'setName', 'isVisible',
-  'setVisible', 'isSelectable', 'setSelectable', 'opacity', 'setOpacity',
-  'valuesMultiplier', 'setValuesMultiplier', 'graph', 'setGraph',
-  'legendData', 'show', 'hide', 'isHoverable', 'setHoverable', 'hasLoaded',
-  'isHovered', 'setHovered', 'axisX', 'setAxisX', 'axisY', 'setAxisY',
-  'zValue', 'setZValue', 'update', 'nameChanged', 'visibleChanged',
-  'selectableChanged', 'hoverableChanged', 'opacityChanged',
-  'valuesMultiplierChanged', 'legendDataChanged', 'hoverEnter', 'hoverExit',
-  'hover', 'hoveredChanged', 'axisXChanged', 'axisYChanged', 'zValueChanged',
-  'seriesChildren'. It can be made from Python, in 1 way; see '__init__'.
+  can call so far, 45 names in all: 'metaObject', 'tr', 'classBegin',
+  'componentComplete', 'type', 'name', 'setName', 'isVisible', 'setVisible',
+  'isSelectable', 'setSelectable', 'opacity', 'setOpacity',
+  'valuesMultiplier', 'setValuesMultiplier', 'legendData', 'show', 'hide',
+  'isHoverable', 'setHoverable', 'hasLoaded', 'isHovered', 'setHovered',
+  'axisX', 'setAxisX', 'axisY', 'setAxisY', 'zValue', 'setZValue', 'update',
+  'nameChanged', 'visibleChanged', 'selectableChanged', 'hoverableChanged',
+  'opacityChanged', 'valuesMultiplierChanged', 'legendDataChanged',
+  'hoverEnter', 'hoverExit', 'hover', 'hoveredChanged', 'axisXChanged',
+  'axisYChanged', 'zValueChanged', 'seriesChildren'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,9 +69,6 @@ class QAbstractSeries(QObject, QQmlParserStatus):
     own inner workings.
   - Qt's 'int QAbstractSeries::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QAbstractSeriesPrivate *QAbstractSeries::d_func() const':
-    takes in Python what 'QAbstractSeriesPrivate *QAbstractSeries::d_func()'
-    takes.
   - Qt's 'void QAbstractSeries::qt_qmlMarker_anonymous()': one of Qt's own
     inner workings.
   - Qt's 'QAbstractSeries::~QAbstractSeries()': the destructor: Python never

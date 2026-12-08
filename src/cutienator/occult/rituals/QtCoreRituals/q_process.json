@@ -113,23 +113,11 @@
     "ritual_ZN8QProcess12splitCommandE11QStringView": ["address", "text"],
     "ritual_ZN8QProcess9terminateEv": ["nothing", "address"],
     "ritual_ZN8QProcess4killEv": ["nothing", "address"],
-    "ritual_ZN8QProcess7startedENS_14QPrivateSignalE": [
-      "nothing", "address"
-    ],
     "ritual_ZN8QProcess8finishedEiNS_10ExitStatusE": [
       "nothing", "address", "int", "int"
     ],
     "ritual_ZN8QProcess13errorOccurredENS_12ProcessErrorE": [
       "nothing", "address", "int"
-    ],
-    "ritual_ZN8QProcess12stateChangedENS_12ProcessStateENS_14QPrivateSignalE": [
-      "nothing", "address", "int"
-    ],
-    "ritual_ZN8QProcess23readyReadStandardOutputENS_14QPrivateSignalE": [
-      "nothing", "address"
-    ],
-    "ritual_ZN8QProcess22readyReadStandardErrorENS_14QPrivateSignalE": [
-      "nothing", "address"
     ],
     "ritual_ZN8QProcess15setProcessStateENS_12ProcessStateE": [
       "nothing", "address", "int"
@@ -156,10 +144,6 @@
       "long long", "address", "address", "long long"
     ],
     "ritual_drop_QProcess__std_function_void": ["nothing", "address"],
-    "ritual_drop_QProcess__QProcess_Use_setChildProcessModifier_Instead": [
-      "nothing", "address"
-    ],
-    "ritual_own_ZN8QProcess17setupChildProcessEv": ["address", "address"],
     "ritual_cute_process_set_child_process_modifier": [
       "nothing", "address", "address", "address", "address"
     ],

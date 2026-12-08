@@ -53,16 +53,13 @@
       "nothing", "address"
     ],
     "ritual_ZN18QWaylandIviSurface12iviIdChangedEv": ["nothing", "address"],
+    "ritual_meta_type_QWaylandIviSurface": ["address"],
+    "ritual_method_list_QWaylandIviSurface": ["address"],
     "ritual_own_ZN18QWaylandIviSurface17createIntegrationEP29QWaylandQuickShellSurfaceItem": [
       "address", "address", "address"
     ],
-    "ritual_own_ZN18QWaylandIviSurface10initializeEv": [
-      "nothing", "address"
-    ],
     "ritual_drop_QWaylandIviSurface__QQmlListProperty_QObject": [
       "nothing", "address"
-    ],
-    "ritual_meta_type_QWaylandIviSurface": ["address"],
-    "ritual_method_list_QWaylandIviSurface": ["address"]
+    ]
   }
 }

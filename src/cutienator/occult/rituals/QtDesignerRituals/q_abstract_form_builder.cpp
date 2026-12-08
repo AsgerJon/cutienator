@@ -3,19 +3,10 @@
 #include <QtDesigner/abstractformbuilder.h>
 #include <QtCore/qdir.h>
 #include <QtCore/qstring.h>
-#include <QtDesigner/QtDesigner>
-#ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
-#include <QtDesigner/private/ui4_p.h>
-#endif  // CUTIENATOR_NOT_IN_COMMON_HEADER
 #include <QtCore/qvariant.h>
-#include <QtGui/qpalette.h>
-#include <QtGui/qbrush.h>
 #include <QtCore/qmetaobject.h>
-#include <QtCore/qlist.h>
-#include <QtCore/qmap.h>
-#include <QtCore/qhash.h>
-#include <iterator>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 
 //  Only a class built on QAbstractFormBuilder may call these functions of it.
 //  This one is, and makes them free for the rituals to call.
@@ -41,7 +32,6 @@ struct OwnQAbstractFormBuilder : QAbstractFormBuilder {
   using QAbstractFormBuilder::saveCustomWidgets;
   using QAbstractFormBuilder::saveTabStops;
   using QAbstractFormBuilder::saveResources;
-  using QAbstractFormBuilder::computeProperties;
   using QAbstractFormBuilder::checkProperty;
   using QAbstractFormBuilder::createProperty;
   using QAbstractFormBuilder::layoutInfo;
@@ -84,14 +74,13 @@ typedef void * (*CuteQAbstractFormBuilderCall30)(const void *, int *);
 typedef void * (*CuteQAbstractFormBuilderCall31)(const void *, int *);
 typedef void * (*CuteQAbstractFormBuilderCall32)(const void *, int *);
 typedef void * (*CuteQAbstractFormBuilderCall33)(const void *, int *);
-typedef const QList<DomProperty *> * (*CuteQAbstractFormBuilderCall34)(const void *, QObject *, int *);
-typedef bool (*CuteQAbstractFormBuilderCall35)(const void *, QObject *, const QString *, int *);
-typedef void * (*CuteQAbstractFormBuilderCall36)(const void *, QObject *, const QString *, const QVariant *, int *);
-typedef void (*CuteQAbstractFormBuilderCall37)(const void *, DomLayout *, QObject *, int *, int *, int *);
+typedef bool (*CuteQAbstractFormBuilderCall34)(const void *, QObject *, const QString *, int *);
+typedef void * (*CuteQAbstractFormBuilderCall35)(const void *, QObject *, const QString *, const QVariant *, int *);
+typedef void (*CuteQAbstractFormBuilderCall36)(const void *, DomLayout *, QObject *, int *, int *, int *);
 class CuteQAbstractFormBuilder : public QAbstractFormBuilder {
 public:
   using QAbstractFormBuilder::QAbstractFormBuilder;
-  void *taken[38] = {};
+  void *taken[37] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZN20QAbstractFormBuilder4loadEP9QIODeviceP7QWidget")) {
@@ -230,20 +219,16 @@ public:
       taken[33] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder17computePropertiesEP7QObject")) {
+    if (!std::strcmp(key, "_ZNK20QAbstractFormBuilder13checkPropertyEP7QObjectRK7QString")) {
       taken[34] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK20QAbstractFormBuilder13checkPropertyEP7QObjectRK7QString")) {
+    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder14createPropertyEP7QObjectRK7QStringRK8QVariant")) {
       taken[35] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZN20QAbstractFormBuilder14createPropertyEP7QObjectRK7QStringRK8QVariant")) {
-      taken[36] = call;
-      return true;
-    }
     if (!std::strcmp(key, "_ZN20QAbstractFormBuilder10layoutInfoEP9DomLayoutP7QObjectPiS4_")) {
-      taken[37] = call;
+      taken[36] = call;
       return true;
     }
     return false;
@@ -689,24 +674,12 @@ public:
     return QAbstractFormBuilder::saveResources();
   }
 
-  //  QList<DomProperty *> QAbstractFormBuilder::computeProperties(QObject
-  //      *obj)
-  QList<DomProperty *> computeProperties(QObject *obj) override {
-    if (taken[34]) {
-      int cuteHandled = 0;
-      CuteQAbstractFormBuilderCall34 cuteCall = reinterpret_cast<CuteQAbstractFormBuilderCall34>(taken[34]);
-      const QList<DomProperty *> * cuteGiven = cuteCall(this, obj, &cuteHandled);
-      if (cuteHandled && cuteGiven) return *cuteGiven;
-    }
-    return QAbstractFormBuilder::computeProperties(obj);
-  }
-
   //  bool QAbstractFormBuilder::checkProperty(QObject *obj, const QString
   //      &prop) const
   bool checkProperty(QObject *obj, const QString &prop) const override {
-    if (taken[35]) {
+    if (taken[34]) {
       int cuteHandled = 0;
-      CuteQAbstractFormBuilderCall35 cuteCall = reinterpret_cast<CuteQAbstractFormBuilderCall35>(taken[35]);
+      CuteQAbstractFormBuilderCall34 cuteCall = reinterpret_cast<CuteQAbstractFormBuilderCall34>(taken[34]);
       bool cuteGiven = cuteCall(this, obj, &prop, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -719,9 +692,9 @@ public:
       QObject *object,
       const QString &propertyName,
       const QVariant &value) override {
-    if (taken[36]) {
+    if (taken[35]) {
       int cuteHandled = 0;
-      CuteQAbstractFormBuilderCall36 cuteCall = reinterpret_cast<CuteQAbstractFormBuilderCall36>(taken[36]);
+      CuteQAbstractFormBuilderCall35 cuteCall = reinterpret_cast<CuteQAbstractFormBuilderCall35>(taken[35]);
       void * cuteGiven = cuteCall(this, object, &propertyName, &value, &cuteHandled);
       if (cuteHandled) return static_cast<DomProperty *>(cuteGiven);
     }
@@ -735,9 +708,9 @@ public:
       QObject *parent,
       int *margin,
       int *spacing) override {
-    if (taken[37]) {
+    if (taken[36]) {
       int cuteHandled = 0;
-      CuteQAbstractFormBuilderCall37 cuteCall = reinterpret_cast<CuteQAbstractFormBuilderCall37>(taken[37]);
+      CuteQAbstractFormBuilderCall36 cuteCall = reinterpret_cast<CuteQAbstractFormBuilderCall36>(taken[36]);
       cuteCall(this, layout, parent, margin, spacing, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -798,13 +771,6 @@ QString *ritual_ZNK20QAbstractFormBuilder11errorStringEv(
   return new QString(self->errorString());
 }
 
-
-
-
-
-
-
-
 //  void QAbstractFormBuilder::addMenuAction(QAction *action)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN20QAbstractFormBuilder13addMenuActionEP7QAction(
@@ -812,7 +778,6 @@ void ritual_ZN20QAbstractFormBuilder13addMenuActionEP7QAction(
     QAction *action) {
   self->addMenuAction(action);
 }
-
 
 //  bool QAbstractFormBuilder::applyPropertyInternally(QObject *o, const
 //      QString &propertyName, const QVariant &value)
@@ -824,7 +789,6 @@ bool ritual_ZN20QAbstractFormBuilder23applyPropertyInternallyEP7QObjectRK7QStrin
     const QVariant *value) {
   return self->applyPropertyInternally(o, *propertyName, *value);
 }
-
 
 //  QWidget *QAbstractFormBuilder::createWidget(const QString &widgetName,
 //      QWidget *parentWidget, const QString &name)
@@ -868,27 +832,6 @@ QActionGroup *ritual_ZN20QAbstractFormBuilder17createActionGroupEP7QObjectRK7QSt
   return self->createActionGroup(parent, *name);
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 //  bool QAbstractFormBuilder::checkProperty(QObject *obj, const QString
 //      &prop) const
 extern "C" Q_DECL_EXPORT
@@ -899,49 +842,17 @@ bool ritual_ZNK20QAbstractFormBuilder13checkPropertyEP7QObjectRK7QString(
   return self->checkProperty(obj, *prop);
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 //  void QAbstractFormBuilder::reset()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN20QAbstractFormBuilder5resetEv(QAbstractFormBuilder *self) {
   self->reset();
 }
 
-
 //  QMetaEnum QAbstractFormBuilder::toolBarAreaMetaEnum()
 extern "C" Q_DECL_EXPORT
 QMetaEnum *ritual_ZN20QAbstractFormBuilder19toolBarAreaMetaEnumEv() {
   return new QMetaEnum(QAbstractFormBuilder::toolBarAreaMetaEnum());
 }
-
-
-
-
 
 //  a Python function taken by a CuteQAbstractFormBuilder, for the function
 //      named by the key
@@ -951,6 +862,12 @@ bool ritual_take_QAbstractFormBuilder(
     const char *key,
     void *call) {
   return static_cast<CuteQAbstractFormBuilder *>(self)->take(key, call);
+}
+
+//  the QMetaType of QAbstractFormBuilder, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QAbstractFormBuilder() {
+  return new QMetaType(QMetaType::fromType<QAbstractFormBuilder>());
 }
 
 //  QWidget *QAbstractFormBuilder::load(QIODevice *dev, QWidget
@@ -1068,6 +985,18 @@ void ritual_own_ZN20QAbstractFormBuilder13addMenuActionEP7QAction(
     QAction *action) {
   static_cast<OwnQAbstractFormBuilder *>(self)->OwnQAbstractFormBuilder::addMenuAction(
       action);
+}
+
+//  void QAbstractFormBuilder::applyProperties(QObject *o, const
+//      QList<DomProperty *> &properties)
+extern "C" Q_DECL_EXPORT
+void ritual_own_ZN20QAbstractFormBuilder15applyPropertiesEP7QObjectRK5QListIP11DomPropertyE(
+    QAbstractFormBuilder *self,
+    QObject *o,
+    const QList<DomProperty *> *properties) {
+  static_cast<OwnQAbstractFormBuilder *>(self)->OwnQAbstractFormBuilder::applyProperties(
+      o,
+      *properties);
 }
 
 //  void QAbstractFormBuilder::applyTabStops(QWidget *widget, DomTabStops
@@ -1355,39 +1284,6 @@ DomProperty *ritual_own_ZN20QAbstractFormBuilder14createPropertyEP7QObjectRK7QSt
       *value);
 }
 
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-//  void QAbstractFormBuilder::applyProperties(QObject *o, const
-//      QList<DomProperty *> &properties)
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZN20QAbstractFormBuilder15applyPropertiesEP7QObjectRK5QListIP11DomPropertyE(
-    QAbstractFormBuilder *self,
-    QObject *o,
-    const QList<DomProperty *> *properties) {
-  static_cast<OwnQAbstractFormBuilder *>(self)->OwnQAbstractFormBuilder::applyProperties(
-      o,
-      *properties);
-}
-
-//  QList<DomProperty *> QAbstractFormBuilder::computeProperties(QObject
-//      *obj)
-extern "C" Q_DECL_EXPORT
-QList<DomProperty *> *ritual_own_ZN20QAbstractFormBuilder17computePropertiesEP7QObject(
-    QAbstractFormBuilder *self,
-    QObject *obj) {
-  return new QList<DomProperty *>(
-      static_cast<OwnQAbstractFormBuilder *>(self)->OwnQAbstractFormBuilder::computeProperties(
-          obj));
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
 //  void QAbstractFormBuilder::layoutInfo(DomLayout *layout, QObject *parent,
 //      int *margin, int *spacing)
 extern "C" Q_DECL_EXPORT
@@ -1402,10 +1298,4 @@ void ritual_own_ZN20QAbstractFormBuilder10layoutInfoEP9DomLayoutP7QObjectPiS4_(
       parent,
       margin,
       spacing);
-}
-
-//  the QMetaType of QAbstractFormBuilder, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QAbstractFormBuilder() {
-  return new QMetaType(QMetaType::fromType<QAbstractFormBuilder>());
 }

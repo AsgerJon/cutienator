@@ -64,7 +64,7 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCborValue that has a ritual and that Python can
-  call so far, 56 names in all: 'swap', 'type', 'isInteger', 'isByteArray',
+  call so far, 51 names in all: 'swap', 'type', 'isInteger', 'isByteArray',
   'isString', 'isArray', 'isMap', 'isTag', 'isFalse', 'isTrue', 'isBool',
   'isNull', 'isUndefined', 'isDouble', 'isDateTime', 'isUrl',
   'isRegularExpression', 'isUuid', 'isInvalid', 'isContainer',
@@ -73,11 +73,8 @@ class QCborValue(CuteMixin, metaclass=MetaCute):
   'toUrl', 'toRegularExpression', 'toUuid', 'toArray', 'toMap',
   '__getitem__', 'compare', 'fromVariant', 'toVariant', 'fromJsonValue',
   'toJsonValue', 'fromCbor', 'toCbor', 'toDiagnosticNotation', '__eq__',
-  '__ne__', '__lt__', '__gt__', '__le__', '__ge__', 'dispose',
-  'value_helper', 'fp_helper', 'type_helper', 'isTag_helper', 'tag'. It can
-  be made from Python, in 19 ways; see '__init__'. The data members of Qt's
-  QCborValue that Python can read are attributes, 3 in all: 'n', 'container',
-  't'; see the section 'NAMESPACE'.
+  '__ne__', '__lt__', '__gt__', '__le__', '__ge__', 'tag'. It can be made
+  from Python, in 19 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

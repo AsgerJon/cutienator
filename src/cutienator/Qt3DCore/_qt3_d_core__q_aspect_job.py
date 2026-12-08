@@ -38,20 +38,15 @@ class QAspectJob(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DCore::QAspectJob that has a ritual and that
-  Python can call so far, 7 names in all: 'addDependency',
-  'removeDependency', 'dependencies', 'run', 'postFrame', 'isRequired',
-  'd_func'. It can be made from Python, in 2 ways; see '__init__'. The data
-  members of Qt's Qt3DCore::QAspectJob that Python can read are attributes,
-  1 in all: 'd_ptr'; see the section 'NAMESPACE'.
+  Python can call so far, 6 names in all: 'addDependency',
+  'removeDependency', 'dependencies', 'run', 'postFrame', 'isRequired'. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'Qt3DCore::QAspectJob::~QAspectJob()': the destructor: Python never
     removes a C++ Qt3DCore::QAspectJob.
-  - Qt's 'const QAspectJobPrivate *Qt3DCore::QAspectJob::d_func() const':
-    takes in Python what 'QAspectJobPrivate *Qt3DCore::QAspectJob::d_func()'
-    takes.
 
   What has no ritual
   ------------------

@@ -175,78 +175,72 @@ typedef const QModelIndex * (*CuteQSqlTableModelCall34)(const void *, int, int, 
 typedef bool (*CuteQSqlTableModelCall35)(const void *, const QMimeData *, int, int, int, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef const QModelIndex * (*CuteQSqlTableModelCall36)(const void *, const QModelIndex *, int *);
+typedef const QMap<int, QVariant> * (*CuteQSqlTableModelCall36)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQSqlTableModelCall37)(const void *, const QModelIndex *, int *);
+typedef bool (*CuteQSqlTableModelCall37)(const void *, const QModelIndex *, const QMap<int, QVariant> *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef const QMap<int, QVariant> * (*CuteQSqlTableModelCall38)(const void *, const QModelIndex *, int *);
+typedef const QList<QString> * (*CuteQSqlTableModelCall38)(const void *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQSqlTableModelCall39)(const void *, const QModelIndex *, const QMap<int, QVariant> *, int *);
+typedef void * (*CuteQSqlTableModelCall39)(const void *, const QList<QModelIndex> *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef const QList<QString> * (*CuteQSqlTableModelCall40)(const void *, int *);
+typedef bool (*CuteQSqlTableModelCall40)(const void *, const QMimeData *, int, int, int, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef void * (*CuteQSqlTableModelCall41)(const void *, const QList<QModelIndex> *, int *);
+typedef int (*CuteQSqlTableModelCall41)(const void *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQSqlTableModelCall42)(const void *, const QMimeData *, int, int, int, const QModelIndex *, int *);
+typedef int (*CuteQSqlTableModelCall42)(const void *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef int (*CuteQSqlTableModelCall43)(const void *, int *);
+typedef bool (*CuteQSqlTableModelCall43)(const void *, const QModelIndex *, int, int, const QModelIndex *, int, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef int (*CuteQSqlTableModelCall44)(const void *, int *);
+typedef bool (*CuteQSqlTableModelCall44)(const void *, const QModelIndex *, int, int, const QModelIndex *, int, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQSqlTableModelCall45)(const void *, const QModelIndex *, int, int, const QModelIndex *, int, int *);
+typedef const QModelIndex * (*CuteQSqlTableModelCall45)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQSqlTableModelCall46)(const void *, const QModelIndex *, int, int, const QModelIndex *, int, int *);
+typedef const QList<QModelIndex> * (*CuteQSqlTableModelCall46)(const void *, const QModelIndex *, int, const QVariant *, int, int, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef const QModelIndex * (*CuteQSqlTableModelCall47)(const void *, const QModelIndex *, int *);
+typedef const QSize * (*CuteQSqlTableModelCall47)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef const QList<QModelIndex> * (*CuteQSqlTableModelCall48)(const void *, const QModelIndex *, int, const QVariant *, int, int, int *);
+typedef void (*CuteQSqlTableModelCall48)(const void *, const QModelIndex *, const QModelRoleDataSpan *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef const QSize * (*CuteQSqlTableModelCall49)(const void *, const QModelIndex *, int *);
-#endif  // QT_CONFIG(itemmodel)
-#if QT_CONFIG(itemmodel)
-typedef void (*CuteQSqlTableModelCall50)(const void *, const QModelIndex *, const QModelRoleDataSpan *, int *);
-#endif  // QT_CONFIG(itemmodel)
-#if QT_CONFIG(itemmodel)
-typedef void (*CuteQSqlTableModelCall51)(const void *, int *);
+typedef void (*CuteQSqlTableModelCall49)(const void *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQSqlTableModelCall52)(const void *, QEvent *, int *);
+typedef bool (*CuteQSqlTableModelCall50)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQSqlTableModelCall53)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQSqlTableModelCall51)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQSqlTableModelCall54)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQSqlTableModelCall52)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQSqlTableModelCall55)(const void *, QChildEvent *, int *);
+typedef void (*CuteQSqlTableModelCall53)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQSqlTableModelCall56)(const void *, QEvent *, int *);
+typedef void (*CuteQSqlTableModelCall54)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQSqlTableModelCall57)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQSqlTableModelCall55)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQSqlTableModelCall58)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQSqlTableModelCall56)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 class CuteQSqlTableModel : public QSqlTableModel {
 public:
   using QSqlTableModel::QSqlTableModel;
-  void *taken[59] = {};
+  void *taken[57] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(sqlmodel)
@@ -502,140 +496,128 @@ public:
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel6parentERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel8itemDataERK11QModelIndex")) {
       taken[36] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel11hasChildrenERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel11setItemDataERK11QModelIndexRK4QMapIi8QVariantE")) {
       taken[37] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel8itemDataERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel9mimeTypesEv")) {
       taken[38] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel11setItemDataERK11QModelIndexRK4QMapIi8QVariantE")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel8mimeDataERK5QListI11QModelIndexE")) {
       taken[39] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel9mimeTypesEv")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel15canDropMimeDataEPK9QMimeDataN2Qt10DropActionEiiRK11QModelIndex")) {
       taken[40] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel8mimeDataERK5QListI11QModelIndexE")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel20supportedDropActionsEv")) {
       taken[41] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel15canDropMimeDataEPK9QMimeDataN2Qt10DropActionEiiRK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel20supportedDragActionsEv")) {
       taken[42] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel20supportedDropActionsEv")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel8moveRowsERK11QModelIndexiiS2_i")) {
       taken[43] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel20supportedDragActionsEv")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel11moveColumnsERK11QModelIndexiiS2_i")) {
       taken[44] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel8moveRowsERK11QModelIndexiiS2_i")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel5buddyERK11QModelIndex")) {
       taken[45] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel11moveColumnsERK11QModelIndexiiS2_i")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel5matchERK11QModelIndexiRK8QVarianti6QFlagsIN2Qt9MatchFlagEE")) {
       taken[46] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel5buddyERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel4spanERK11QModelIndex")) {
       taken[47] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel5matchERK11QModelIndexiRK8QVarianti6QFlagsIN2Qt9MatchFlagEE")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel9multiDataERK11QModelIndex18QModelRoleDataSpan")) {
       taken[48] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel4spanERK11QModelIndex")) {
-      taken[49] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(itemmodel)
-#if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel9multiDataERK11QModelIndex18QModelRoleDataSpan")) {
-      taken[50] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(itemmodel)
-#if QT_CONFIG(itemmodel)
     if (!std::strcmp(key, "_ZN18QAbstractItemModel17resetInternalDataEv")) {
-      taken[51] = call;
+      taken[49] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[52] = call;
+      taken[50] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[53] = call;
+      taken[51] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
-      taken[54] = call;
+      taken[52] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
-      taken[55] = call;
+      taken[53] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
-      taken[56] = call;
+      taken[54] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
-      taken[57] = call;
+      taken[55] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
-      taken[58] = call;
+      taken[56] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -1195,40 +1177,12 @@ public:
 #endif  // QT_CONFIG(itemmodel)
 
 #if QT_CONFIG(itemmodel)
-  //  QModelIndex QAbstractTableModel::parent(const QModelIndex &child)
-  //      const
-  QModelIndex parent(const QModelIndex &child) const override {
-    if (taken[36]) {
-      int cuteHandled = 0;
-      CuteQSqlTableModelCall36 cuteCall = reinterpret_cast<CuteQSqlTableModelCall36>(taken[36]);
-      const QModelIndex * cuteGiven = cuteCall(this, &child, &cuteHandled);
-      if (cuteHandled && cuteGiven) return *cuteGiven;
-    }
-    return QAbstractTableModel::parent(child);
-  }
-#endif  // QT_CONFIG(itemmodel)
-
-#if QT_CONFIG(itemmodel)
-  //  bool QAbstractTableModel::hasChildren(const QModelIndex &parent)
-  //      const
-  bool hasChildren(const QModelIndex &parent) const override {
-    if (taken[37]) {
-      int cuteHandled = 0;
-      CuteQSqlTableModelCall37 cuteCall = reinterpret_cast<CuteQSqlTableModelCall37>(taken[37]);
-      bool cuteGiven = cuteCall(this, &parent, &cuteHandled);
-      if (cuteHandled) return cuteGiven;
-    }
-    return QAbstractTableModel::hasChildren(parent);
-  }
-#endif  // QT_CONFIG(itemmodel)
-
-#if QT_CONFIG(itemmodel)
   //  QMap<int, QVariant> QAbstractItemModel::itemData(const QModelIndex
   //      &index) const
   QMap<int, QVariant> itemData(const QModelIndex &index) const override {
-    if (taken[38]) {
+    if (taken[36]) {
       int cuteHandled = 0;
-      CuteQSqlTableModelCall38 cuteCall = reinterpret_cast<CuteQSqlTableModelCall38>(taken[38]);
+      CuteQSqlTableModelCall36 cuteCall = reinterpret_cast<CuteQSqlTableModelCall36>(taken[36]);
       const QMap<int, QVariant> * cuteGiven = cuteCall(this, &index, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -1242,9 +1196,9 @@ public:
   bool setItemData(
       const QModelIndex &index,
       const QMap<int, QVariant> &roles) override {
-    if (taken[39]) {
+    if (taken[37]) {
       int cuteHandled = 0;
-      CuteQSqlTableModelCall39 cuteCall = reinterpret_cast<CuteQSqlTableModelCall39>(taken[39]);
+      CuteQSqlTableModelCall37 cuteCall = reinterpret_cast<CuteQSqlTableModelCall37>(taken[37]);
       bool cuteGiven = cuteCall(this, &index, &roles, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1255,9 +1209,9 @@ public:
 #if QT_CONFIG(itemmodel)
   //  QStringList QAbstractItemModel::mimeTypes() const
   QStringList mimeTypes() const override {
-    if (taken[40]) {
+    if (taken[38]) {
       int cuteHandled = 0;
-      CuteQSqlTableModelCall40 cuteCall = reinterpret_cast<CuteQSqlTableModelCall40>(taken[40]);
+      CuteQSqlTableModelCall38 cuteCall = reinterpret_cast<CuteQSqlTableModelCall38>(taken[38]);
       const QList<QString> * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -1269,9 +1223,9 @@ public:
   //  QMimeData *QAbstractItemModel::mimeData(const QModelIndexList
   //      &indexes) const
   QMimeData *mimeData(const QModelIndexList &indexes) const override {
-    if (taken[41]) {
+    if (taken[39]) {
       int cuteHandled = 0;
-      CuteQSqlTableModelCall41 cuteCall = reinterpret_cast<CuteQSqlTableModelCall41>(taken[41]);
+      CuteQSqlTableModelCall39 cuteCall = reinterpret_cast<CuteQSqlTableModelCall39>(taken[39]);
       void * cuteGiven = cuteCall(this, &indexes, &cuteHandled);
       if (cuteHandled) return static_cast<QMimeData *>(cuteGiven);
     }
@@ -1289,9 +1243,9 @@ public:
       int row,
       int column,
       const QModelIndex &parent) const override {
-    if (taken[42]) {
+    if (taken[40]) {
       int cuteHandled = 0;
-      CuteQSqlTableModelCall42 cuteCall = reinterpret_cast<CuteQSqlTableModelCall42>(taken[42]);
+      CuteQSqlTableModelCall40 cuteCall = reinterpret_cast<CuteQSqlTableModelCall40>(taken[40]);
       bool cuteGiven = cuteCall(this, data, static_cast<int>(action), row, column, &parent, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1302,9 +1256,9 @@ public:
 #if QT_CONFIG(itemmodel)
   //  Qt::DropActions QAbstractItemModel::supportedDropActions() const
   Qt::DropActions supportedDropActions() const override {
-    if (taken[43]) {
+    if (taken[41]) {
       int cuteHandled = 0;
-      CuteQSqlTableModelCall43 cuteCall = reinterpret_cast<CuteQSqlTableModelCall43>(taken[43]);
+      CuteQSqlTableModelCall41 cuteCall = reinterpret_cast<CuteQSqlTableModelCall41>(taken[41]);
       int cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return QFlags<Qt::DropAction>::fromInt(cuteGiven);
     }
@@ -1315,9 +1269,9 @@ public:
 #if QT_CONFIG(itemmodel)
   //  Qt::DropActions QAbstractItemModel::supportedDragActions() const
   Qt::DropActions supportedDragActions() const override {
-    if (taken[44]) {
+    if (taken[42]) {
       int cuteHandled = 0;
-      CuteQSqlTableModelCall44 cuteCall = reinterpret_cast<CuteQSqlTableModelCall44>(taken[44]);
+      CuteQSqlTableModelCall42 cuteCall = reinterpret_cast<CuteQSqlTableModelCall42>(taken[42]);
       int cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return QFlags<Qt::DropAction>::fromInt(cuteGiven);
     }
@@ -1335,9 +1289,9 @@ public:
       int count,
       const QModelIndex &destinationParent,
       int destinationChild) override {
-    if (taken[45]) {
+    if (taken[43]) {
       int cuteHandled = 0;
-      CuteQSqlTableModelCall45 cuteCall = reinterpret_cast<CuteQSqlTableModelCall45>(taken[45]);
+      CuteQSqlTableModelCall43 cuteCall = reinterpret_cast<CuteQSqlTableModelCall43>(taken[43]);
       bool cuteGiven = cuteCall(this, &sourceParent, sourceRow, count, &destinationParent, destinationChild, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1355,9 +1309,9 @@ public:
       int count,
       const QModelIndex &destinationParent,
       int destinationChild) override {
-    if (taken[46]) {
+    if (taken[44]) {
       int cuteHandled = 0;
-      CuteQSqlTableModelCall46 cuteCall = reinterpret_cast<CuteQSqlTableModelCall46>(taken[46]);
+      CuteQSqlTableModelCall44 cuteCall = reinterpret_cast<CuteQSqlTableModelCall44>(taken[44]);
       bool cuteGiven = cuteCall(this, &sourceParent, sourceColumn, count, &destinationParent, destinationChild, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1368,9 +1322,9 @@ public:
 #if QT_CONFIG(itemmodel)
   //  QModelIndex QAbstractItemModel::buddy(const QModelIndex &index) const
   QModelIndex buddy(const QModelIndex &index) const override {
-    if (taken[47]) {
+    if (taken[45]) {
       int cuteHandled = 0;
-      CuteQSqlTableModelCall47 cuteCall = reinterpret_cast<CuteQSqlTableModelCall47>(taken[47]);
+      CuteQSqlTableModelCall45 cuteCall = reinterpret_cast<CuteQSqlTableModelCall45>(taken[45]);
       const QModelIndex * cuteGiven = cuteCall(this, &index, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -1388,9 +1342,9 @@ public:
       const QVariant &value,
       int hits,
       Qt::MatchFlags flags) const override {
-    if (taken[48]) {
+    if (taken[46]) {
       int cuteHandled = 0;
-      CuteQSqlTableModelCall48 cuteCall = reinterpret_cast<CuteQSqlTableModelCall48>(taken[48]);
+      CuteQSqlTableModelCall46 cuteCall = reinterpret_cast<CuteQSqlTableModelCall46>(taken[46]);
       const QList<QModelIndex> * cuteGiven = cuteCall(this, &start, role, &value, hits, static_cast<int>(flags.toInt()), &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -1401,9 +1355,9 @@ public:
 #if QT_CONFIG(itemmodel)
   //  QSize QAbstractItemModel::span(const QModelIndex &index) const
   QSize span(const QModelIndex &index) const override {
-    if (taken[49]) {
+    if (taken[47]) {
       int cuteHandled = 0;
-      CuteQSqlTableModelCall49 cuteCall = reinterpret_cast<CuteQSqlTableModelCall49>(taken[49]);
+      CuteQSqlTableModelCall47 cuteCall = reinterpret_cast<CuteQSqlTableModelCall47>(taken[47]);
       const QSize * cuteGiven = cuteCall(this, &index, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -1417,9 +1371,9 @@ public:
   void multiData(
       const QModelIndex &index,
       QModelRoleDataSpan roleDataSpan) const override {
-    if (taken[50]) {
+    if (taken[48]) {
       int cuteHandled = 0;
-      CuteQSqlTableModelCall50 cuteCall = reinterpret_cast<CuteQSqlTableModelCall50>(taken[50]);
+      CuteQSqlTableModelCall48 cuteCall = reinterpret_cast<CuteQSqlTableModelCall48>(taken[48]);
       cuteCall(this, &index, &roleDataSpan, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1430,9 +1384,9 @@ public:
 #if QT_CONFIG(itemmodel)
   //  void QAbstractItemModel::resetInternalData()
   void resetInternalData() override {
-    if (taken[51]) {
+    if (taken[49]) {
       int cuteHandled = 0;
-      CuteQSqlTableModelCall51 cuteCall = reinterpret_cast<CuteQSqlTableModelCall51>(taken[51]);
+      CuteQSqlTableModelCall49 cuteCall = reinterpret_cast<CuteQSqlTableModelCall49>(taken[49]);
       cuteCall(this, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1443,9 +1397,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[52]) {
+    if (taken[50]) {
       int cuteHandled = 0;
-      CuteQSqlTableModelCall52 cuteCall = reinterpret_cast<CuteQSqlTableModelCall52>(taken[52]);
+      CuteQSqlTableModelCall50 cuteCall = reinterpret_cast<CuteQSqlTableModelCall50>(taken[50]);
       bool cuteGiven = cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1456,9 +1410,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[53]) {
+    if (taken[51]) {
       int cuteHandled = 0;
-      CuteQSqlTableModelCall53 cuteCall = reinterpret_cast<CuteQSqlTableModelCall53>(taken[53]);
+      CuteQSqlTableModelCall51 cuteCall = reinterpret_cast<CuteQSqlTableModelCall51>(taken[51]);
       bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1469,9 +1423,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[54]) {
+    if (taken[52]) {
       int cuteHandled = 0;
-      CuteQSqlTableModelCall54 cuteCall = reinterpret_cast<CuteQSqlTableModelCall54>(taken[54]);
+      CuteQSqlTableModelCall52 cuteCall = reinterpret_cast<CuteQSqlTableModelCall52>(taken[52]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1482,9 +1436,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[55]) {
+    if (taken[53]) {
       int cuteHandled = 0;
-      CuteQSqlTableModelCall55 cuteCall = reinterpret_cast<CuteQSqlTableModelCall55>(taken[55]);
+      CuteQSqlTableModelCall53 cuteCall = reinterpret_cast<CuteQSqlTableModelCall53>(taken[53]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1495,9 +1449,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[56]) {
+    if (taken[54]) {
       int cuteHandled = 0;
-      CuteQSqlTableModelCall56 cuteCall = reinterpret_cast<CuteQSqlTableModelCall56>(taken[56]);
+      CuteQSqlTableModelCall54 cuteCall = reinterpret_cast<CuteQSqlTableModelCall54>(taken[54]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1508,9 +1462,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[57]) {
+    if (taken[55]) {
       int cuteHandled = 0;
-      CuteQSqlTableModelCall57 cuteCall = reinterpret_cast<CuteQSqlTableModelCall57>(taken[57]);
+      CuteQSqlTableModelCall55 cuteCall = reinterpret_cast<CuteQSqlTableModelCall55>(taken[55]);
       cuteCall(this, &signal, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1521,9 +1475,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[58]) {
+    if (taken[56]) {
       int cuteHandled = 0;
-      CuteQSqlTableModelCall58 cuteCall = reinterpret_cast<CuteQSqlTableModelCall58>(taken[58]);
+      CuteQSqlTableModelCall56 cuteCall = reinterpret_cast<CuteQSqlTableModelCall56>(taken[56]);
       cuteCall(this, &signal, &cuteHandled);
       if (cuteHandled) return;
     }

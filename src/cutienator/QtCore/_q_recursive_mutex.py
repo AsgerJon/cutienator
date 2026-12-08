@@ -40,9 +40,7 @@ class QRecursiveMutex(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QRecursiveMutex that has a ritual and that Python
   can call so far, 4 names in all: 'lock', 'tryLock', 'unlock', 'try_lock'.
-  It can be made from Python, in 1 way; see '__init__'. The data members of
-  Qt's QRecursiveMutex that Python can read are attributes, 1 in all:
-  'count'; see the section 'NAMESPACE'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

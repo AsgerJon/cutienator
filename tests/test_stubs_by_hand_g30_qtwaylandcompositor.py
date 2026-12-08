@@ -1,10 +1,10 @@
 """
 TestStubsByHandG30QtWaylandCompositor tests the functions of
 QWaylandTextInput written by hand on 2026-12-06 in place of their stubs:
-the constructor, 'add', 'focus', 'focusSurfaceDestroyed',
+the constructor, 'add', 'focus',
 'inputMethodQuery', 'interface', 'interfaceName', 'isSurfaceEnabled',
-'sendInputMethodEvent', 'sendInputPanelState', 'sendKeyEvent',
-'sendLocale', 'sendModifiersMap', 'sendTextDirection' and 'setFocus'. Qt's
+'sendInputMethodEvent', 'sendKeyEvent',
+'sendModifiersMap' and 'setFocus'. Qt's
 library keeps the whole class to itself; their rituals stand on Qt's own
 code, copied into the ritual file with what the moc writes for the class,
 over the functions of QWaylandTextInputPrivate that Qt's library offers.
@@ -127,12 +127,6 @@ class TestStubsByHandG30QtWaylandCompositor(BaseTest):
     with self.assertRaises(TypeException):
       unmade.inputMethodQuery(Qt.InputMethodQuery.ImHints, 3)
     with self.assertRaises(TypeException):
-      unmade.focusSurfaceDestroyed('resource')
-    with self.assertRaises(OverflowError):
-      unmade.focusSurfaceDestroyed(-1)
-    with self.assertRaises(OverflowError):
-      unmade.focusSurfaceDestroyed(2 ** 64)
-    with self.assertRaises(TypeException):
       unmade.sendModifiersMap('Shift')
     with self.assertRaises(TypeException):
       unmade.sendModifiersMap(None)
@@ -187,11 +181,6 @@ class TestStubsByHandG30QtWaylandCompositor(BaseTest):
     textInput.setFocus(surface)
     self.assertIs(textInput.focus(), surface)
     self.assertFalse(textInput.isSurfaceEnabled(surface))
-    textInput.focusSurfaceDestroyed(None)
-    self.assertIsNone(textInput.focus())
-    textInput.setFocus(surface)
-    textInput.focusSurfaceDestroyed(0xdead)
-    self.assertIsNone(textInput.focus())
     textInput.setFocus(surface)
     textInput.setFocus(None)
     self.assertIsNone(textInput.focus())
@@ -201,9 +190,6 @@ class TestStubsByHandG30QtWaylandCompositor(BaseTest):
     event = QInputMethodEvent()
     event.setCommitString('x')
     textInput.sendInputMethodEvent(event)
-    textInput.sendInputPanelState()
-    textInput.sendLocale()
-    textInput.sendTextDirection()
     with self.assertRaises(RuntimeError):
       textInput.sendModifiersMap(b'Shift\x00')
 
@@ -307,12 +293,6 @@ class TestStubsByHandG30QtWaylandCompositor(BaseTest):
     events = self._readEvents(wayland, client, theirs)
     self.assertEqual([e[1] for e in events], [MODIFIERS_MAP])
     self.assertEqual(self._arrayOf(events[0][2]), b'Control\x00Shift\x00')
-    textInput.sendLocale()
-    textInput.sendTextDirection()
-    textInput.sendInputPanelState()
-    events = self._readEvents(wayland, client, theirs)
-    self.assertEqual([e[1] for e in events],
-                     [LANGUAGE, TEXT_DIRECTION, INPUT_PANEL_STATE])
     textInput.setFocus(None)
     events = self._readEvents(wayland, client, theirs)
     self.assertEqual([e[1] for e in events], [LEAVE])

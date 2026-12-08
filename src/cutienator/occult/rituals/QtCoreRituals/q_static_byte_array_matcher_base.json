@@ -12,9 +12,6 @@
       "long long", "address", "chars", "size_t", "chars", "long long",
       "long long"
     ],
-    "ritual_drop_QStaticByteArrayMatcherBase__QStaticByteArrayMatcherBase_Skiptable": [
-      "nothing", "address"
-    ],
     "ritual_meta_type_QStaticByteArrayMatcherBase": ["address"]
   }
 }

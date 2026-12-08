@@ -45,15 +45,15 @@ class QVulkanInstance(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QVulkanInstance that has a ritual and that Python
-  can call so far, 29 names in all: 'supportedApiVersion', 'setVkInstance',
+  can call so far, 28 names in all: 'supportedApiVersion', 'setVkInstance',
   'setFlags', 'setLayers', 'setExtensions', 'setApiVersion', 'create',
   'destroy', 'isValid', 'flags', 'layers', 'extensions', 'apiVersion',
-  'handle', 'functions', 'deviceFunctions', 'resetDeviceFunctions',
-  'supportsPresent', 'presentAboutToBeQueued', 'presentQueued',
-  'installDebugOutputFilter', 'removeDebugOutputFilter',
-  'clearDebugOutputFilters', 'errorCode', 'getInstanceProcAddr',
-  'supportedExtensions', 'supportedLayers', 'surfaceForWindow',
-  'vkInstance'. It can be made from Python, in 1 way; see '__init__'.
+  'functions', 'deviceFunctions', 'resetDeviceFunctions', 'supportsPresent',
+  'presentAboutToBeQueued', 'presentQueued', 'installDebugOutputFilter',
+  'removeDebugOutputFilter', 'clearDebugOutputFilters', 'errorCode',
+  'getInstanceProcAddr', 'supportedExtensions', 'supportedLayers',
+  'surfaceForWindow', 'vkInstance'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

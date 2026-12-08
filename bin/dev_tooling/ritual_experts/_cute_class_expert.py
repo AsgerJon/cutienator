@@ -107,14 +107,15 @@ class CuteClassExpert(RitualExpert):
       if nearest['member'].get('explicitlyDeleted'):
         #  Qt forbids the function in the nearest class.
         continue
-      if nearest['access'] == 'private' and root['access'] == 'private':
-        #  cutienator covers Qt's public API alone (his decision of
-        #  2026-12-08): a virtual function Qt declares private where it
-        #  is first declared is Qt's own, even where C++ would let a class
-        #  built on it put one in its place. One a class declares private
-        #  in the place of a public or protected one of a class it is
-        #  built on, as 'QAbstractListModel::columnCount', is not: C++
-        #  calls it through that one.
+      if nearest['access'] == 'private':
+        #  cutienator covers Qt's public API alone (his decisions of
+        #  2026-12-08): a virtual function Qt declares private in the
+        #  nearest class is Qt's own there. The Cute++ class does not put
+        #  one in its place: it would have to fall back on Qt's private
+        #  one. One declared private in the place of a public or
+        #  protected one of a class it is built on, as
+        #  'QAbstractListModel::columnCount', is still called, through
+        #  that class; see 'RitualGenerator._findOpenRoot'.
         continue
       other = generator._getOther(nearest['owner'])
       plan = other._planFunction(nearest['member'])

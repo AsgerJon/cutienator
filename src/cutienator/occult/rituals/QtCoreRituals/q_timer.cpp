@@ -396,12 +396,6 @@ void ritual_ZN6QTimer4stopEv(QTimer *self) {
   self->stop();
 }
 
-//  void QTimer::timeout(QPrivateSignal a0)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN6QTimer7timeoutENS_14QPrivateSignalE(QTimer *self) {
-  self->timeout(QTimer::QPrivateSignal());
-}
-
 //  void QTimer::setInterval(std::chrono::milliseconds value)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN6QTimer11setIntervalENSt6chrono8durationIlSt5ratioILl1ELl1000EEEE(

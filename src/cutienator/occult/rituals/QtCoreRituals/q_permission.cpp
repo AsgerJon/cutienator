@@ -2,6 +2,9 @@
 //  QtCore/qpermissions.h, Qt 6.12.0. Edited by hand on 2026-11-25: added by
 //  hand, instances of templates of the class: 5. Kept as it is when the
 //  generator runs again.
+//  Edited by hand on 2026-12-08 (Qt's public API alone):
+//  ritual_cute_permission_value_ and the name of each permission class, for
+//  QPermission.value, at the end of the file.
 #include <QtCore/qglobal.h>
 #if QT_CONFIG(permissions)
 #if QT_CONFIG(permissions)
@@ -122,4 +125,60 @@ QMetaType *ritual_meta_type_QPermission() {
 }
 
 #endif  // QT_CONFIG(permissions)
+#endif  // QT_CONFIG(permissions)
+
+#if QT_CONFIG(permissions)
+//  Added by hand on 2026-12-08 (Qt's public API alone), for
+//  QPermission.value: Qt's public template 'std::optional<T>
+//  QPermission::value<T>() const' for each permission class Qt declares,
+//  as a new copy, or none where the permission is of another class.
+#include <optional>
+
+//  std::optional<QLocationPermission> QPermission::value<QLocationPermission>() const
+extern "C" Q_DECL_EXPORT
+QLocationPermission *ritual_cute_permission_value_QLocationPermission(
+    const QPermission *self) {
+  const std::optional<QLocationPermission> found = self->value<QLocationPermission>();
+  return found ? new QLocationPermission(*found) : nullptr;
+}
+
+//  std::optional<QCalendarPermission> QPermission::value<QCalendarPermission>() const
+extern "C" Q_DECL_EXPORT
+QCalendarPermission *ritual_cute_permission_value_QCalendarPermission(
+    const QPermission *self) {
+  const std::optional<QCalendarPermission> found = self->value<QCalendarPermission>();
+  return found ? new QCalendarPermission(*found) : nullptr;
+}
+
+//  std::optional<QContactsPermission> QPermission::value<QContactsPermission>() const
+extern "C" Q_DECL_EXPORT
+QContactsPermission *ritual_cute_permission_value_QContactsPermission(
+    const QPermission *self) {
+  const std::optional<QContactsPermission> found = self->value<QContactsPermission>();
+  return found ? new QContactsPermission(*found) : nullptr;
+}
+
+//  std::optional<QBluetoothPermission> QPermission::value<QBluetoothPermission>() const
+extern "C" Q_DECL_EXPORT
+QBluetoothPermission *ritual_cute_permission_value_QBluetoothPermission(
+    const QPermission *self) {
+  const std::optional<QBluetoothPermission> found = self->value<QBluetoothPermission>();
+  return found ? new QBluetoothPermission(*found) : nullptr;
+}
+
+//  std::optional<QCameraPermission> QPermission::value<QCameraPermission>() const
+extern "C" Q_DECL_EXPORT
+QCameraPermission *ritual_cute_permission_value_QCameraPermission(
+    const QPermission *self) {
+  const std::optional<QCameraPermission> found = self->value<QCameraPermission>();
+  return found ? new QCameraPermission(*found) : nullptr;
+}
+
+//  std::optional<QMicrophonePermission> QPermission::value<QMicrophonePermission>() const
+extern "C" Q_DECL_EXPORT
+QMicrophonePermission *ritual_cute_permission_value_QMicrophonePermission(
+    const QPermission *self) {
+  const std::optional<QMicrophonePermission> found = self->value<QMicrophonePermission>();
+  return found ? new QMicrophonePermission(*found) : nullptr;
+}
 #endif  // QT_CONFIG(permissions)

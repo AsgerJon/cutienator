@@ -31,9 +31,6 @@
     "ritual_ZN15QSocketNotifier10setEnabledEb": [
       "nothing", "address", "bool"
     ],
-    "ritual_ZN15QSocketNotifier9activatedE17QSocketDescriptorNS_4TypeENS_14QPrivateSignalE": [
-      "nothing", "address", "address", "int"
-    ],
     "ritual_ZN15QSocketNotifier5eventEP6QEvent": [
       "bool", "address", "address"
     ],

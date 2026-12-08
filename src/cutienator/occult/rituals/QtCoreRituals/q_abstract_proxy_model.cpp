@@ -1712,13 +1712,6 @@ QHash<int, QByteArray> *ritual_ZNK19QAbstractProxyModel9roleNamesEv(
   return new QHash<int, QByteArray>(self->roleNames());
 }
 
-//  void QAbstractProxyModel::sourceModelChanged(QPrivateSignal a0)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN19QAbstractProxyModel18sourceModelChangedENS_14QPrivateSignalE(
-    QAbstractProxyModel *self) {
-  self->sourceModelChanged(QAbstractProxyModel::QPrivateSignal());
-}
-
 //  QModelIndex QAbstractProxyModel::createSourceIndex(int row, int col, void
 //      *internalPtr) const
 extern "C" Q_DECL_EXPORT

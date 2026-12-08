@@ -38,9 +38,8 @@ class QStringEncoder(QStringConverter):
   -----------
 
   Every function of Qt's QStringEncoder that has a ritual and that Python can
-  call so far, 5 names in all: 'requiredSpace', 'appendToBuffer',
-  'invalidateAndReturnNull', 'encodeAsByteArrayImpl', 'encodeAsByteArray'. It
-  can be made from Python, in 4 ways; see '__init__'.
+  call so far, 2 names in all: 'requiredSpace', 'appendToBuffer'. It can be
+  made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,9 +72,8 @@ class QStringEncoder(QStringConverter):
   - Qt's 'encode', which gives a struct template, 'DecodedData', that has
     no cute class, is written by hand: 'encoder.encode(text)' takes a str
     and gives the bytes, a QByteArray, as C++ gets them by taking Qt's
-    result as a QByteArray. It is Qt's own line in Python, on
-    'encodeAsByteArray', and has no ritual of its own. Bytes are refused
-    with 'TypeError'.
+    result as a QByteArray, by a ritual written by hand on Qt's public
+    'encode'. Bytes are refused with 'TypeError'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -298,7 +296,8 @@ class QStringEncoder(QStringConverter):
     QStringEncoder::encode(const QString &str)' and
     'DecodedData<QStringView> QStringEncoder::encode(QStringView in)'
     taken as a QByteArray: 'data = encoder.encode("abc")'. Written by
-    hand, in Python as Qt's own line, on 'encodeAsByteArray'.
+    hand, on a ritual written by hand that takes what Qt's 'encode' gives
+    as a QByteArray.
 
     Qt's own words: https://doc.qt.io/qt-6/qstringencoder.html#encode
 
@@ -307,10 +306,10 @@ class QStringEncoder(QStringConverter):
 
     Qt gives a 'DecodedData', a struct template that has no cute class:
     it holds the encoder and the text, and encodes it only when C++ takes
-    it as a QByteArray, by 'encodeAsByteArray'. Python has nothing that
-    waits, so the text is encoded at the call, by 'encodeAsByteArray' as
-    well, and the bytes come back as a cute QByteArray. As in C++, the
-    encoder keeps what half a letter at the end needs, for the next call.
+    it as a QByteArray. Python has nothing that waits, so the ritual takes
+    it as a QByteArray at the call, and the bytes come back as a cute
+    QByteArray. As in C++, the encoder keeps what half a letter at the end
+    needs, for the next call.
 
     Parameters
     ----------
@@ -324,8 +323,11 @@ class QStringEncoder(QStringConverter):
     QByteArray
       A new cute QByteArray around the copy Qt gave back. Python owns it.
     """
-    #  QStringEncoder::DecodedData<QStringView>::operator QByteArray() const
-    return self.encodeAsByteArray(in_)
+    #  QStringEncoder::DecodedData<QStringView>::operator QByteArray() const,
+    #      by a ritual written by hand
+    from . import QByteArray
+    address = self.uglySide.call('ritual_cute_string_encoder_encode', in_)
+    return QByteArray._cuteOwning(address)
 
   @overload(bytes)
   @overload(bytearray)

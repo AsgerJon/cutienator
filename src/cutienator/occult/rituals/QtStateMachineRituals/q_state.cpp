@@ -432,38 +432,6 @@ void ritual_ZN6QState14assignPropertyEP7QObjectPKcRK8QVariant(
 }
 #endif  // !defined(QT_NO_PROPERTIES)
 
-//  void QState::finished(QPrivateSignal a0)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN6QState8finishedENS_14QPrivateSignalE(QState *self) {
-  self->finished(QState::QPrivateSignal());
-}
-
-//  void QState::propertiesAssigned(QPrivateSignal a0)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN6QState18propertiesAssignedENS_14QPrivateSignalE(
-    QState *self) {
-  self->propertiesAssigned(QState::QPrivateSignal());
-}
-
-//  void QState::childModeChanged(QPrivateSignal a0)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN6QState16childModeChangedENS_14QPrivateSignalE(QState *self) {
-  self->childModeChanged(QState::QPrivateSignal());
-}
-
-//  void QState::initialStateChanged(QPrivateSignal a0)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN6QState19initialStateChangedENS_14QPrivateSignalE(
-    QState *self) {
-  self->initialStateChanged(QState::QPrivateSignal());
-}
-
-//  void QState::errorStateChanged(QPrivateSignal a0)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN6QState17errorStateChangedENS_14QPrivateSignalE(QState *self) {
-  self->errorStateChanged(QState::QPrivateSignal());
-}
-
 //  void QState::onEntry(QEvent *event)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN6QState7onEntryEP6QEvent(QState *self, QEvent *event) {

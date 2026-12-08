@@ -48,15 +48,13 @@ class QHelpSearchEngine(QObject):
   -----------
 
   Every function of Qt's QHelpSearchEngine that has a ritual and that Python
-  can call so far, 21 names in all: 'metaObject', 'tr', 'queryWidget',
+  can call so far, 20 names in all: 'metaObject', 'tr', 'queryWidget',
   'resultWidget', 'hitsCount', 'hitCount', 'query', 'searchResultCount',
   'searchResults', 'searchInput', 'reindexDocumentation', 'cancelIndexing',
   'search', 'cancelSearching', 'scheduleIndexDocumentation',
   'indexingStarted', 'indexingFinished', 'searchingStarted',
-  'searchingFinished', 'indexDocumentation', 'hits'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
-  QHelpSearchEngine that Python can read are attributes, 1 in all: 'd'; see
-  the section 'NAMESPACE'.
+  'searchingFinished', 'hits'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,9 +65,6 @@ class QHelpSearchEngine(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QHelpSearchEngine::~QHelpSearchEngine()': the destructor: Python
     never removes a C++ QHelpSearchEngine.
-  - Qt's 'writes the data member QHelpSearchEnginePrivate *
-    QHelpSearchEngine::d': a data member of a type Python has no way to hand
-    over yet.
 
   What has no ritual
   ------------------

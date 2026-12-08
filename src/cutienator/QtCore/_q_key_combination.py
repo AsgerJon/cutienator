@@ -36,9 +36,7 @@ class QKeyCombination(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QKeyCombination that has a ritual and that Python
   can call so far, 8 names in all: 'keyboardModifiers', 'key',
   'fromCombined', 'toCombined', '__eq__', '__ne__', '__int__', '__index__'.
-  It can be made from Python, in 4 ways; see '__init__'. The data members of
-  Qt's QKeyCombination that Python can read are attributes, 1 in all:
-  'combination'; see the section 'NAMESPACE'.
+  It can be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

@@ -53,18 +53,6 @@
     "ritual_ZN9QTimeLine9setPausedEb": ["nothing", "address", "bool"],
     "ritual_ZN9QTimeLine14setCurrentTimeEi": ["nothing", "address", "int"],
     "ritual_ZN9QTimeLine15toggleDirectionEv": ["nothing", "address"],
-    "ritual_ZN9QTimeLine12valueChangedEdNS_14QPrivateSignalE": [
-      "nothing", "address", "double"
-    ],
-    "ritual_ZN9QTimeLine12frameChangedEiNS_14QPrivateSignalE": [
-      "nothing", "address", "int"
-    ],
-    "ritual_ZN9QTimeLine12stateChangedENS_5StateENS_14QPrivateSignalE": [
-      "nothing", "address", "int"
-    ],
-    "ritual_ZN9QTimeLine8finishedENS_14QPrivateSignalE": [
-      "nothing", "address"
-    ],
     "ritual_ZN9QTimeLine10timerEventEP11QTimerEvent": [
       "nothing", "address", "address"
     ],

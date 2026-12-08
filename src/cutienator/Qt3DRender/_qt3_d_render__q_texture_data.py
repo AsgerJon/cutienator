@@ -5,9 +5,8 @@ Qt3DRender::QTextureData binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  Qt3DRender/qtexturedata.h, Qt 6.12.0. Changes made here are lost, save
-#  'addImageData', 'imageData', written by hand on 2026-12-06, and
-#  'd_func', written by hand on 2026-12-07 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'addImageData', 'imageData', written by hand on 2026-12-06 and kept by
+#  hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -36,7 +35,7 @@ class QTextureData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DRender::QTextureData that has a ritual and that
-  Python can call so far, 33 names in all: 'target', 'setTarget', 'format',
+  Python can call so far, 32 names in all: 'target', 'setTarget', 'format',
   'setFormat', 'width', 'setWidth', 'height', 'setHeight', 'depth',
   'setDepth', 'layers', 'setLayers', 'isAutoMipMapGenerationEnabled',
   'setAutoMipMapGenerationEnabled', 'maximumAnisotropy',
@@ -44,8 +43,8 @@ class QTextureData(CuteMixin, metaclass=MetaCute):
   'magnificationFilter', 'setMagnificationFilter', 'wrapModeX',
   'setWrapModeX', 'wrapModeY', 'setWrapModeY', 'wrapModeZ', 'setWrapModeZ',
   'comparisonFunction', 'setComparisonFunction', 'comparisonMode',
-  'setComparisonMode', 'imageData', 'addImageData', 'd_func'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  'setComparisonMode', 'imageData', 'addImageData'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,15 +52,11 @@ class QTextureData(CuteMixin, metaclass=MetaCute):
   - Qt's 'Qt3DRender::QTextureData::~QTextureData()': the destructor: Python
     removes its C++ Qt3DRender::QTextureData by it, and has no other use for
     it.
-  - Qt's 'const QTextureDataPrivate *Qt3DRender::QTextureData::d_func()
-    const': takes in Python what 'QTextureDataPrivate
-    *Qt3DRender::QTextureData::d_func()' takes.
 
   What has no ritual
   ------------------
 
-  None of the 37 functions Qt declares: the compiler refused the two rituals
-  of 'd_func' as RitualGenerator wrote them, and they are written by hand.
+  None of the 37 functions Qt declares.
 
   What to expect
   --------------
@@ -75,8 +70,6 @@ class QTextureData(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a Qt3DRender::QTextureData back gives a copy the ritual
     made for Python, in a new cute Qt3DRender::QTextureData.
-  - 'd_func' is written by hand: it gives the address of the
-    QTextureDataPrivate, a class with no cute class, as a number.
   - 'addImageData' and 'imageData' are written by hand: Qt's
     QTextureImageDataPtr is the cute image data itself, as
     'addImageData(data)', and the QList of them 'imageData()' gives is a
@@ -870,34 +863,6 @@ class QTextureData(CuteMixin, metaclass=MetaCute):
     #  void Qt3DRender::QTextureData::addImageData(const
     #      QTextureImageDataPtr &imageData)
     self.uglySide.call('ritual_cute_texture_data_add_image_data', held)
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QTextureDataPrivate *Qt3DRender::QTextureData::d_func()',
-    which gives the inside of the texture data: where its
-    QTextureDataPrivate is. Written by hand on 2026-12-07. The compiler
-    refused the ritual as RitualGenerator first wrote it, as it named
-    'QTextureDataPrivate' without its namespace; the ritual file names it
-    'Qt3DRender::QTextureDataPrivate' since 2026-11-25, and this calls
-    that ritual. QTextureDataPrivate is a class Qt writes in
-    qtexturedata.cpp alone, and has no cute class: what Python gets is its
-    address, as a number, as for every 'd_func' whose class has none.
-    Qt's 'const' form, 'd_func() const', gives the same address; Python
-    has no const objects, so this one name stands for both.
-
-    Qt's own words: https://doc.qt.io/qt-6/qt3drender-qtexturedata.html
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QTextureDataPrivate *', as a number;
-      None when Qt gave back no address. A QTextureData made by Python
-      always has one, from its constructor on.
-    """
-    #  QTextureDataPrivate *Qt3DRender::QTextureData::d_func()
-    return self.uglySide.call(
-        'ritual_ZN10Qt3DRender12QTextureData6d_funcEv')
 
   def imageData(self) -> list:
     """

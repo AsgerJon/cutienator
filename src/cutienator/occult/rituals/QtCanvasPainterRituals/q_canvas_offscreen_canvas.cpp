@@ -1,45 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCanvasPainter/qcanvasoffscreencanvas.h, Qt 6.12.0. Changes made here
-//  are lost, save 'ritual_cute_offscreen_canvas_detach', the class
-//  'QCanvasOffscreenCanvasPrivate' and the line including
-//  'qcpainterrhirenderer_p.h', written by hand on 2026-12-06 and kept by
-//  hand; see bin/dev_tooling/by_hand.txt.
+//  are lost.
 #include <QtCanvasPainter/qcanvasoffscreencanvas.h>
 #include <QtCore/qsize.h>
 #include <QtGui/qcolor.h>
-#include <QtCanvasPainter/private/qcpainterrhirenderer_p.h>
-
-//  Qt's own code, from here to the line of dashes: taken from
-//  Qt's source by hand on 2026-12-06, because Qt's private header
-//  'qcanvasoffscreencanvas_p.h' cannot be included as Qt installs it
-//  (it asks for "engine/qcpainterrhirenderer_p.h", a folder the
-//  installed headers do not have; the header itself is included above
-//  by the name it is installed by). 'detach' below needs the class
-//  whole. Copyright (C) The Qt Company Ltd. It stays under the license
-//  of the file it comes from, as its own SPDX line has it:
-//    LicenseRef-Qt-Commercial OR GPL-3.0-only
-//  The class is as Qt wrote it, under Qt's own include guard.
-
-//  from ../qtcanvaspainter/src/canvaspainter/qcanvasoffscreencanvas_p.h
-#ifndef QCANVASOFFSCREENCANVAS_P_H
-#define QCANVASOFFSCREENCANVAS_P_H
-QT_BEGIN_NAMESPACE
-
-class QCanvasOffscreenCanvasPrivate : public QSharedData
-{
-public:
-    static QCanvasOffscreenCanvasPrivate *get(
-        QCanvasOffscreenCanvas *canvas) { return canvas->d.get(); }
-    static const QCanvasOffscreenCanvasPrivate *get(
-        const QCanvasOffscreenCanvas *canvas) { return canvas->d.get(); }
-
-    QCRhiCanvas rhiCanvas;
-    QColor fillColor = {0, 0, 0, 0};
-};
-
-QT_END_NAMESPACE
-#endif  // QCANVASOFFSCREENCANVAS_P_H
-//  -----------------------------------------------------------------------
+#include <QtCore/qmetatype.h>
 
 //  QCanvasOffscreenCanvas::QCanvasOffscreenCanvas()
 extern "C" Q_DECL_EXPORT
@@ -145,13 +110,6 @@ void ritual_ZN22QCanvasOffscreenCanvas12setFillColorE6QColor(
   self->setFillColor(*color);
 }
 
-//  QRhiTexture *QCanvasOffscreenCanvas::texture() const
-extern "C" Q_DECL_EXPORT
-QRhiTexture *ritual_ZNK22QCanvasOffscreenCanvas7textureEv(
-    const QCanvasOffscreenCanvas *self) {
-  return self->texture();
-}
-
 //  bool operator==(const QCanvasOffscreenCanvas &lhs, const
 //      QCanvasOffscreenCanvas &rhs)
 extern "C" Q_DECL_EXPORT
@@ -170,20 +128,15 @@ bool ritual_ZneRK22QCanvasOffscreenCanvasS1_(
   return operator!=(*lhs, *rhs);
 }
 
-//  void QCanvasOffscreenCanvas::detach(), written by hand on 2026-12-06.
-//  Qt's library carries the function under no name (it is private and
-//  not exported), so its body is here, as Qt wrote it in
-//  qcanvasoffscreencanvas.cpp: the data are made this canvas's own where
-//  others share them, and made anew where the canvas has none (a canvas
-//  moved from). The copy compiles where RitualGenerator's did not
-//  because Qt's class QCanvasOffscreenCanvasPrivate, taken above, is a
-//  whole type here, which copying it and removing it need; everything
-//  QExplicitlySharedDataPointer does for it is inline. The private 'd'
-//  is reached as every private member is, by '-fno-access-control'.
+//  the QMetaType of QCanvasOffscreenCanvas, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
-void ritual_cute_offscreen_canvas_detach(QCanvasOffscreenCanvas *self) {
-  if (self->d)
-    self->d.detach();
-  else
-    self->d = new QCanvasOffscreenCanvasPrivate;
+QMetaType *ritual_meta_type_QCanvasOffscreenCanvas() {
+  return new QMetaType(QMetaType::fromType<QCanvasOffscreenCanvas>());
+}
+
+//  the meta-object moc wrote for QCanvasOffscreenCanvas, which Qt marks
+//      Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QCanvasOffscreenCanvas() {
+  return &QCanvasOffscreenCanvas::staticMetaObject;
 }

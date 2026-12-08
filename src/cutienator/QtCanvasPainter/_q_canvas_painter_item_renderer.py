@@ -47,22 +47,17 @@ class QCanvasPainterItemRenderer(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCanvasPainterItemRenderer that has a ritual and
-  that Python can call so far, 18 names in all: 'fillColor', 'painter',
+  that Python can call so far, 14 names in all: 'fillColor', 'painter',
   'width', 'height', 'hasSharedPainter', 'setSharedPainter',
   'initializeResources', 'prePaint', 'paint', 'synchronizeData',
-  'initialize', 'render', 'synchronize', 'beginCanvasPainting',
-  'endCanvasPainting', 'd_func', 'grabCanvasImpl', 'grabCanvas'. It can be
-  made from Python, in 1 way; see '__init__'.
+  'synchronize', 'beginCanvasPainting', 'endCanvasPainting', 'grabCanvas'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QCanvasPainterItemRenderer::~QCanvasPainterItemRenderer()': the
     destructor: Python never removes a C++ QCanvasPainterItemRenderer.
-  - Qt's 'const QCanvasPainterItemRendererPrivate
-    *QCanvasPainterItemRenderer::d_func() const': takes in Python what
-    'QCanvasPainterItemRendererPrivate *QCanvasPainterItemRenderer::d_func()'
-    takes.
 
   What has no ritual
   ------------------

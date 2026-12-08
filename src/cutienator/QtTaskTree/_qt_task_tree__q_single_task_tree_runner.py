@@ -6,8 +6,8 @@ QtTaskTree::QSingleTaskTreeRunner binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtTaskTree/qtasktreerunner.h, Qt 6.12.0. Changes made here are lost, save
 #  '_wrapTreeSetupHandler', '_wrapTreeDoneHandler', '_startForQt', 'start',
-#  '_implHandlers', 'startImpl', written by hand on 2026-12-06 and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-06 and changed by hand on 2026-12-08, and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -30,9 +30,8 @@ class QSingleTaskTreeRunner(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtTaskTree::QSingleTaskTreeRunner that has a ritual
-  and that Python can call so far, 5 names in all: 'isRunning', 'cancel',
-  'reset', 'start', 'startImpl'. It can be made from Python, in 1 way; see
-  '__init__'.
+  and that Python can call so far, 4 names in all: 'isRunning', 'cancel',
+  'reset', 'start'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -45,8 +44,9 @@ class QSingleTaskTreeRunner(CuteMixin, metaclass=MetaCute):
 
   6 of the 13 functions Qt declares: 4 forbidden; 2 the compiler refuses its
   ritual as it would be written here. Its 1 template, 'start', is written by
-  hand, on the ritual of its inner step 'startImpl' and rituals written by
-  hand.
+  hand, on Qt's public template, by a ritual written by hand, and the rituals
+  written by hand that make its handlers (since 2026-12-08; its inner step
+  'startImpl' is private).
 
   What to expect
   --------------
@@ -76,14 +76,6 @@ class QSingleTaskTreeRunner(CuteMixin, metaclass=MetaCute):
     until the task tree has started, the done handler until Qt removes the
     task tree. What a handler raises is raised where Python next comes back
     from Qt.
-  - Qt's private inner step of 'start', 'startImpl', is written by hand, as
-    'runner.startImpl(recipe, setupHandler, doneHandler, callDone)', all
-    four given, as C++ gives its arguments no defaults. Its handlers are
-    Qt's std::function types as they are: the setup handler is called with
-    the task tree, the done handler with the task tree and the
-    'QtTaskTree.DoneWith', and what either gives is let go. None is the
-    empty handler. A function that cannot be called so is refused with
-    'TypeError' and never reaches C++.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -276,9 +268,10 @@ class QSingleTaskTreeRunner(CuteMixin, metaclass=MetaCute):
     """
     Starts a recipe for one of the three task tree runners, as the one
     line of Qt's templates 'start' and 'enqueue' does: the inner step of
-    the runner, 'startImpl' or 'enqueueImpl', by its ritual, with what
-    Qt's 'wrapTreeSetupHandler' and 'wrapTreeDoneHandler' give for the two
-    handlers. Written by hand, for 'start' of this class and of
+    the runner, by a ritual written by hand running Qt's public template
+    (since 2026-12-08; it was the private 'startImpl' or 'enqueueImpl'),
+    with what Qt's 'wrapTreeSetupHandler' and 'wrapTreeDoneHandler' give
+    for the two handlers. Written by hand, for 'start' of this class and of
     QtTaskTree::QParallelTaskTreeRunner and 'enqueue' of
     QtTaskTree::QSequentialTaskTreeRunner.
 
@@ -353,69 +346,6 @@ class QSingleTaskTreeRunner(CuteMixin, metaclass=MetaCute):
       #  function of Python with the last copy of its handler.
       for name, handler in made:
         Rituals.callFrom('QtTaskTree', '%s_drop' % name, handler)
-
-  @staticmethod
-  def _implHandlers(setupHandler: Any, doneHandler: Any) -> tuple:
-    """
-    Gives the two handlers 'startImpl' of this class and of
-    QtTaskTree::QParallelTaskTreeRunner and 'enqueueImpl' of
-    QtTaskTree::QSequentialTaskTreeRunner hand to '_startForQt', as a
-    tuple: each a function taking exactly what Qt's std::function type
-    hands over, the task tree for 'TreeSetupHandler', the task tree and
-    the 'QtTaskTree.DoneWith' for 'TreeDoneHandler', calling the handler
-    so and giving nothing, or None for None, the empty handler. Written by
-    hand.
-
-    Qt's inner steps take the std::function types themselves, which take
-    any function that can be called with what they hand over and let go
-    of what it gives; Qt's templates 'start' and 'enqueue' take the
-    shorter forms too, which '_wrapTreeSetupHandler' and
-    '_wrapTreeDoneHandler' then call. The two given here take only the
-    whole form, and so does what they give: '_startForQt' hands them on as
-    they are.
-
-    Raises
-    ------
-
-    TypeException
-      A handler is neither None nor something that can be called. Nothing
-      reaches C++ then.
-
-    TypeError
-      A handler cannot be called with what its std::function type hands
-      over, which the C++ compiler refuses. Nothing reaches C++ then.
-    """
-    #  Brought in here: ClassGenerator keeps a function written by hand,
-    #  and not a line at the top of the file bringing in for it.
-    from . import QtTaskTree
-    count = QtTaskTree.ExecutableItem._countTaken
-    setup = done = None
-    if setupHandler is not None:
-      takes = ("a TreeSetupHandler, a function it calls with the task "
-               "tree")
-      if count(setupHandler, 1, takes) != 1:
-        infoSpec = """Qt takes %s, and %r takes nothing."""
-        raise TypeError(infoSpec % (takes, setupHandler))
-
-      def setup(tree: Any) -> None:
-        """Calls the setup handler with the task tree, letting go of what
-        it gives, as Qt's 'std::function<void(QTaskTree &)>' does."""
-        setupHandler(tree)
-
-    if doneHandler is not None:
-      takes = ("a TreeDoneHandler, a function it calls with the task "
-               "tree and the DoneWith")
-      if count(doneHandler, 2, takes) != 2:
-        infoSpec = """Qt takes %s, and %r takes fewer arguments."""
-        raise TypeError(infoSpec % (takes, doneHandler))
-
-      def done(tree: Any, result: Any) -> None:
-        """Calls the done handler with the task tree and the DoneWith,
-        letting go of what it gives, as Qt's 'std::function<void(const
-        QTaskTree &, DoneWith)>' does."""
-        doneHandler(tree, result)
-
-    return setup, done
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -531,13 +461,12 @@ class QSingleTaskTreeRunner(CuteMixin, metaclass=MetaCute):
     Starts a recipe, as Qt's template 'void
     QtTaskTree::QSingleTaskTreeRunner::start(const Group &recipe,
     SetupHandler &&setupHandler, DoneHandler &&doneHandler, CallDone
-    callDone)' does: a task tree running before is reset, a new one is
-    made of the recipe, the setup handler is called with it, and it is
-    started; when it is done, the done handler is called where 'callDone'
-    says so. Written by hand: Qt's template is one line, its inner step
-    'startImpl' with what Qt's 'wrapTreeSetupHandler' and
-    'wrapTreeDoneHandler' give for the handlers, and so is this, by the
-    ritual of 'startImpl' and rituals written by hand; see '_startForQt'.
+    callDone)' does: a task tree running before is reset, a new one is made
+    of the recipe, the setup handler is called with it, and it is started;
+    when it is done, the done handler is called where 'callDone' says so.
+    Written by hand: a ritual written by hand runs Qt's template, with the
+    handlers rituals written by hand make around the functions given; see
+    '_startForQt'.
 
     Python holds the setup handler until the task tree has started, and
     the done handler until Qt removes the task tree, done or reset. What a
@@ -579,80 +508,9 @@ class QSingleTaskTreeRunner(CuteMixin, metaclass=MetaCute):
       A handler can be called in none of the ways Qt calls it, which the
       C++ compiler refuses. Nothing reaches C++ then.
     """
-    #  void QtTaskTree::QSingleTaskTreeRunner::startImpl(const Group &recipe,
-    #      const TreeSetupHandler &setupHandler, const TreeDoneHandler
-    #      &doneHandler, CallDone callDone)
+    #  void QtTaskTree::QSingleTaskTreeRunner::start<SetupHandler, DoneHandler>(const Group
+    #      &recipe, SetupHandler &&setupHandler, DoneHandler &&doneHandler,
+    #      CallDone callDone), by a ritual written by hand
     QSingleTaskTreeRunner._startForQt(
-        self,
-        'ritual_ZN10QtTaskTree21QSingleTaskTreeRunner9startImplERKNS_5GroupE'
-        'RKSt8functionIFvRNS_9QTaskTreeEEERKS4_IFvRKS5_NS_8DoneWithEEE6QFlag'
-        'sINS_12CallDoneFlagEE',
+        self, 'ritual_cute_single_runner_start',
         recipe, setupHandler, doneHandler, callDone)
-
-  @overload(WAIT['QtTaskTree.Group'], object, object, object)
-  def startImpl(
-      self,
-      recipe: Any,
-      setupHandler: Optional[Callable],
-      doneHandler: Optional[Callable],
-      callDone: Any,
-  ) -> None:
-    """
-    Calls Qt's private 'void QtTaskTree::QSingleTaskTreeRunner::startImpl(
-    const Group &recipe, const TreeSetupHandler &setupHandler, const
-    TreeDoneHandler &doneHandler, CallDone callDone)', the inner step of
-    'start': a task tree running before is reset, a new one is made of the
-    recipe, the setup handler is called with it, and it is started; when it
-    is done, the done handler is called where 'callDone' says so. Written by
-    hand, on the ritual of 'startImpl' and the rituals written by hand for
-    'start'; see '_implHandlers' and '_startForQt'.
-
-    Python holds the setup handler until the task tree has started, and
-    the done handler until Qt removes the task tree, done or reset. What a
-    handler raises is raised where Python was, by 'Rituals.keepException';
-    Qt goes on as after a handler that gave nothing.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qttasktree-qsingletasktreerunner.html
-
-    Parameters
-    ----------
-
-    recipe : QtTaskTree.Group
-      Passed on as a value: Qt reads the C++ QtTaskTree::Group, which stays
-      Python's own.
-
-    setupHandler : Optional[Callable]
-      A function Qt calls with the QtTaskTree::QTaskTree about to start;
-      what it gives is let go. None is the empty handler.
-
-    doneHandler : Optional[Callable]
-      A function Qt calls with the QtTaskTree::QTaskTree that is done and
-      the 'QtTaskTree.DoneWith'; what it gives is let go. None is the
-      empty handler.
-
-    callDone : QtTaskTree.CallDone
-      Passed on as its number.
-
-    Raises
-    ------
-
-    TypeException
-      'callDone' is no 'QtTaskTree.CallDone', or a handler is neither None
-      nor something that can be called. Nothing reaches C++ then.
-
-    TypeError
-      A handler cannot be called with what Qt hands it, which the C++
-      compiler refuses. Nothing reaches C++ then.
-    """
-    setup, done = QSingleTaskTreeRunner._implHandlers(
-        setupHandler, doneHandler)
-    #  void QtTaskTree::QSingleTaskTreeRunner::startImpl(const Group &recipe,
-    #      const TreeSetupHandler &setupHandler, const TreeDoneHandler
-    #      &doneHandler, CallDone callDone)
-    QSingleTaskTreeRunner._startForQt(
-        self,
-        'ritual_ZN10QtTaskTree21QSingleTaskTreeRunner9startImplERKNS_5GroupE'
-        'RKSt8functionIFvRNS_9QTaskTreeEEERKS4_IFvRKS5_NS_8DoneWithEEE6QFlag'
-        'sINS_12CallDoneFlagEE',
-        recipe, setup, done, callDone)

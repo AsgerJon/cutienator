@@ -52,9 +52,7 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
   'internalPointer', 'constInternalPointer', 'parent', 'sibling',
   'siblingAtColumn', 'siblingAtRow', 'data', 'multiData', 'flags', 'model',
   'isValid', '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__'. It
-  can be made from Python, in 5 ways; see '__init__'. The data members of
-  Qt's QModelIndex that Python can read are attributes, 3 in all: 'r', 'c',
-  'i'; see the section 'NAMESPACE'.
+  can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -609,45 +607,6 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN11QModelIndexC1Ev',
     ))
 
-  @overload(int, int, int, QAbstractItemModel)
-  @overload(int, int, int, NoneType)
-  def __init__(
-      self,
-      arow: int,
-      acolumn: int,
-      id: int,
-      amodel: Optional[QAbstractItemModel],
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QModelIndex::QModelIndex(int arow, int
-    acolumn, quintptr id, const QAbstractItemModel *amodel)', which is called
-    at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmodelindex.html#QModelIndex
-
-    Parameters
-    ----------
-
-    arow : int
-      Passed on as it is.
-
-    acolumn : int
-      Passed on as it is.
-
-    id : int
-      Passed on as it is.
-
-    amodel : Optional[QAbstractItemModel]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QModelIndex::QModelIndex(int arow, int acolumn, quintptr id, const
-    #      QAbstractItemModel *amodel)
-    self._noteCreation(QModelIndex, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QModelIndexC1EiiyPK18QAbstractItemModel',
-        arow, acolumn, id, self._addressOf(amodel),
-    ))
-
   @overload(THIS)
   def __init__(self, other: QModelIndex) -> None:
     """
@@ -694,49 +653,6 @@ class QModelIndex(CuteMixin, metaclass=MetaCute):
         self._valueOf(index),
     ))
     self._getUglySide()
-
-  @overload(int, int, object, QAbstractItemModel)
-  @overload(int, int, object, NoneType)
-  def __init__(
-      self,
-      arow: int,
-      acolumn: int,
-      ptr: object,
-      amodel: Optional[QAbstractItemModel],
-  ) -> None:
-    """
-    Notes what was given, for Qt's 'QModelIndex::QModelIndex(int arow, int
-    acolumn, const void *ptr, const QAbstractItemModel *amodel)', which is
-    called at the first use.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmodelindex.html#QModelIndex
-
-    Parameters
-    ----------
-
-    arow : int
-      Passed on as it is.
-
-    acolumn : int
-      Passed on as it is.
-
-    ptr : object
-      Memory Qt reads: any object with the buffer protocol, as bytes, a
-      bytearray, a memoryview or an array.array. Qt is handed where it begins
-      and reads as much as it needs, as in C++. An int is taken as an address
-      and passed on as it is, and None as no address.
-
-    amodel : Optional[QAbstractItemModel]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  QModelIndex::QModelIndex(int arow, int acolumn, const void *ptr, const
-    #      QAbstractItemModel *amodel)
-    ptr = self._memoryOf(ptr, None, False)
-    self._noteCreation(QModelIndex, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_ZN11QModelIndexC1EiiPKvPK18QAbstractItemModel',
-        arow, acolumn, ptr[0], self._addressOf(amodel),
-    ))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

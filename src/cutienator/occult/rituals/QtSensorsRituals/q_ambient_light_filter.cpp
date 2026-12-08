@@ -16,19 +16,11 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZN19QAmbientLightFilter6filterEP14QSensorReading(
     QAmbientLightFilter *self,
     QSensorReading *reading) {
-  return self->filter(reading);
+  return static_cast<QSensorFilter *>(self)->filter(reading);
 }
 
 //  the QMetaType of QAmbientLightFilter, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QAmbientLightFilter() {
   return new QMetaType(QMetaType::fromType<QAmbientLightFilter>());
-}
-
-//  bool QAmbientLightFilter::filter(QSensorReading *reading)
-extern "C" Q_DECL_EXPORT
-bool ritual_own_ZN19QAmbientLightFilter6filterEP14QSensorReading(
-    QAmbientLightFilter *self,
-    QSensorReading *reading) {
-  return self->QAmbientLightFilter::filter(reading);
 }

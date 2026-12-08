@@ -55,7 +55,7 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPainterPath that has a ritual and that Python can
-  call so far, 65 names in all: 'swap', 'clear', 'reserve', 'capacity',
+  call so far, 59 names in all: 'swap', 'clear', 'reserve', 'capacity',
   'closeSubpath', 'moveTo', 'lineTo', 'arcMoveTo', 'arcTo', 'cubicTo',
   'quadTo', 'currentPosition', 'addRect', 'addEllipse', 'addPolygon',
   'addText', 'addPath', 'addRegion', 'addRoundedRect', 'connectPath',
@@ -67,11 +67,7 @@ class QPainterPath(CuteMixin, metaclass=MetaCute):
   'angleAtPercent', 'slopeAtPercent', 'trimmed', 'united', 'intersected',
   'subtracted', 'simplified', '__eq__', '__ne__', '__and__', '__or__',
   '__add__', '__sub__', '__iand__', '__ior__', '__iadd__', '__isub__',
-  'ensureData', 'ensureData_helper', 'setDirty', 'computeBoundingRect',
-  'computeControlPointRect', 'd_func', '__rlshift__'. It can be made from
-  Python, in 3 ways; see '__init__'. The data members of Qt's QPainterPath
-  that Python can read are attributes, 1 in all: 'd_ptr'; see the section
-  'NAMESPACE'.
+  '__rlshift__'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

@@ -34,9 +34,7 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QLatin1Char that has a ritual and that Python can
   call so far, 10 names in all: 'toLatin1', 'unicode', '__eq__', '__ne__',
   '__lt__', '__gt__', '__le__', '__ge__', '__int__', '__index__'. It can be
-  made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QLatin1Char that Python can read are attributes, 1 in all: 'ch'; see the
-  section 'NAMESPACE'.
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,8 +59,6 @@ class QLatin1Char(CuteMixin, metaclass=MetaCute):
     takes.
   - Qt's 'QLatin1Char::~QLatin1Char()': the destructor: Python removes its
     C++ QLatin1Char by it, and has no other use for it.
-  - Qt's 'writes the data member char QLatin1Char::ch': a data member of a
-    type Python has no way to hand over yet.
 
   What to expect
   --------------

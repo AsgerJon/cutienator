@@ -3,6 +3,8 @@
 //  'QParallelTaskTreeRunner' is final and has no virtual function: no Cute
 //  class and no 'take'. Not written: 'start' (a template) and
 //  'startImpl' (it takes std::function).
+//  Edited by hand on 2026-12-08 (Qt's public API alone): ritual_cute_parallel_runner_start, for
+//  'start', on Qt's public template.
 #include <QtTaskTree/qttasktreeglobal.h>
 #include <QtTaskTree/qtasktreerunner.h>
 
@@ -41,6 +43,26 @@ void ritual_ZN10QtTaskTree23QParallelTaskTreeRunner5resetEv(
 }
 
 
+
+//  Added by hand on 2026-12-08 (Qt's public API alone), for QParallelTaskTreeRunner.start:
+//  Qt's public template 'void QtTaskTree::QParallelTaskTreeRunner::start(const
+//  Group &recipe, SetupHandler &&setupHandler, DoneHandler &&doneHandler,
+//  CallDone callDone)' with the two handlers ritual_cute_tree_setup_handler
+//  and ritual_cute_tree_done_handler gave, as a TreeSetupHandler and a
+//  TreeDoneHandler, of which the template takes copies; an empty one is no
+//  handler, as C++ writes '{}'. 'callDone' is the number of the flags.
+extern "C" Q_DECL_EXPORT
+void ritual_cute_parallel_runner_start(
+    QtTaskTree::QParallelTaskTreeRunner *self,
+    const QtTaskTree::Group *recipe,
+    const QtTaskTree::TreeSetupHandler *setupHandler,
+    const QtTaskTree::TreeDoneHandler *doneHandler,
+    int callDone) {
+  self->start(
+      *recipe, QtTaskTree::TreeSetupHandler(*setupHandler),
+      QtTaskTree::TreeDoneHandler(*doneHandler),
+      QtTaskTree::CallDone::fromInt(callDone));
+}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

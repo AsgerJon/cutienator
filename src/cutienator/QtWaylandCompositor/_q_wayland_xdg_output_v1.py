@@ -50,16 +50,14 @@ class QWaylandXdgOutputV1(QObject):
   -----------
 
   Every function of Qt's QWaylandXdgOutputV1 that has a ritual and that
-  Python can call so far, 26 names in all: 'metaObject', 'tr', 'd_func',
+  Python can call so far, 25 names in all: 'metaObject', 'tr',
   'appendFunction', 'countFunction', 'atFunction', 'clearFunction',
   'manager', 'output', 'name', 'setName', 'description', 'setDescription',
   'logicalPosition', 'setLogicalPosition', 'logicalSize', 'setLogicalSize',
   'logicalGeometry', 'managerChanged', 'outputChanged',
   'logicalPositionChanged', 'logicalSizeChanged', 'logicalGeometryChanged',
   'nameChanged', 'descriptionChanged', 'data'. It can be made from Python, in
-  2 ways; see '__init__'. The data members of Qt's QWaylandXdgOutputV1 that
-  Python can read are attributes, 1 in all: 'm_children'; see the section
-  'NAMESPACE'.
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,9 +66,6 @@ class QWaylandXdgOutputV1(QObject):
     Qt's own inner workings.
   - Qt's 'int QWaylandXdgOutputV1::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QWaylandXdgOutputV1Private *QWaylandXdgOutputV1::d_func()
-    const': takes in Python what 'QWaylandXdgOutputV1Private
-    *QWaylandXdgOutputV1::d_func()' takes.
   - Qt's 'QWaylandXdgOutputV1::~QWaylandXdgOutputV1()': the destructor:
     Python never removes a C++ QWaylandXdgOutputV1.
 

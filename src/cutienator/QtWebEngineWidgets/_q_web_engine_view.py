@@ -71,7 +71,7 @@ class QWebEngineView(QWidget):
   -----------
 
   Every function of Qt's QWebEngineView that has a ritual and that Python can
-  call so far, 55 names in all: 'metaObject', 'tr', 'forPage', 'page',
+  call so far, 54 names in all: 'metaObject', 'tr', 'forPage', 'page',
   'setPage', 'load', 'setHtml', 'setContent', 'history', 'title', 'setUrl',
   'url', 'iconUrl', 'icon', 'hasSelection', 'selectedText', 'pageAction',
   'triggerPageAction', 'zoomFactor', 'setZoomFactor', 'sizeHint', 'settings',
@@ -82,8 +82,8 @@ class QWebEngineView(QWidget):
   'pdfPrintingFinished', 'printRequested', 'printRequestedByFrame',
   'printFinished', 'createWindow', 'contextMenuEvent', 'event', 'showEvent',
   'hideEvent', 'closeEvent', 'dragEnterEvent', 'dragLeaveEvent',
-  'dragMoveEvent', 'dropEvent', 'd_func', 'findText'. It can be made from
-  Python, in 3 ways; see '__init__'.
+  'dragMoveEvent', 'dropEvent', 'findText'. It can be made from Python, in 3
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -98,8 +98,6 @@ class QWebEngineView(QWidget):
     QByteArray &)> &resultCallback, const QPageLayout &layout, const
     QPageRanges &ranges)': names 'std::function<void (const QByteArray &)>',
     which has no cute class yet.
-  - Qt's 'const QWebEngineViewPrivate *QWebEngineView::d_func() const': takes
-    in Python what 'QWebEngineViewPrivate *QWebEngineView::d_func()' takes.
 
   What has no ritual
   ------------------

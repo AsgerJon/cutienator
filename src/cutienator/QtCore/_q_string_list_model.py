@@ -51,8 +51,7 @@ class QStringListModel(QAbstractListModel):
   'sibling', 'data', 'setData', 'clearItemData', 'flags', 'insertRows',
   'removeRows', 'moveRows', 'itemData', 'setItemData', 'sort', 'stringList',
   'setStringList', 'supportedDropActions'. It can be made from Python, in 2
-  ways; see '__init__'. The data members of Qt's QStringListModel that Python
-  can read are attributes, 1 in all: 'lst'; see the section 'NAMESPACE'.
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

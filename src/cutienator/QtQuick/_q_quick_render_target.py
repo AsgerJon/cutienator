@@ -49,14 +49,11 @@ class QQuickRenderTarget(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QQuickRenderTarget that has a ritual and that Python
-  can call so far, 17 names in all: 'isNull', 'devicePixelRatio',
+  can call so far, 12 names in all: 'isNull', 'devicePixelRatio',
   'setDevicePixelRatio', 'mirrorVertically', 'setMirrorVertically',
-  'depthTexture', 'setDepthTexture', 'fromOpenGLTexture',
-  'fromOpenGLRenderBuffer', 'fromMetalTexture', 'fromVulkanImage',
-  'fromRhiRenderTarget', 'fromPaintDevice', 'detach', 'isEqual', '__eq__',
-  '__ne__'. It can be made from Python, in 2 ways; see '__init__'. The data
-  members of Qt's QQuickRenderTarget that Python can read are attributes, 1
-  in all: 'd'; see the section 'NAMESPACE'.
+  'fromOpenGLTexture', 'fromOpenGLRenderBuffer', 'fromMetalTexture',
+  'fromVulkanImage', 'fromPaintDevice', '__eq__', '__ne__'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

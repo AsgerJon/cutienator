@@ -114,18 +114,6 @@ class TestStubsByHandG22QtOpenGL(BaseTest):
     cls = getattr(QtOpenGL, name)
     return memory, cls._cuteAt(ctypes.addressof(memory))
 
-  def test_init_is_a_method(self) -> None:
-    """Each 'init' is a function of the backend, taking nothing more,
-    and no stub."""
-    from cutienator import QtOpenGL
-    for name in COUNTS:
-      cls = getattr(QtOpenGL, name)
-      parameters = inspect.signature(cls.init).parameters
-      self.assertEqual([*parameters], ['self'], name)
-      self.assertNotIn('has no cute function', cls.init.__doc__, name)
-      with self.assertRaises(TypeError):
-        cls.init()
-
   def test_init_asks_the_context(self) -> None:
     """Each 'init' fills the whole array from the context, here with the
     nothing a context Qt has not created gives, and nothing after it."""

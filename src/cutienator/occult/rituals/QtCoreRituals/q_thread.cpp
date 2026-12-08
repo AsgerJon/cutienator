@@ -480,17 +480,7 @@ void ritual_ZN7QThread5sleepENSt6chrono8durationIlSt5ratioILl1ELl1000000000EEEE(
   QThread::sleep(std::chrono::nanoseconds(nsec));
 }
 
-//  void QThread::started(QPrivateSignal a0)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN7QThread7startedENS_14QPrivateSignalE(QThread *self) {
-  self->started(QThread::QPrivateSignal());
-}
 
-//  void QThread::finished(QPrivateSignal a0)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN7QThread8finishedENS_14QPrivateSignalE(QThread *self) {
-  self->finished(QThread::QPrivateSignal());
-}
 
 //  void QThread::run()
 extern "C" Q_DECL_EXPORT

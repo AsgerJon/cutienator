@@ -491,7 +491,4 @@ class ThreadEngineBase(QRunnable):
     https://doc.qt.io/qt-6/qtconcurrent-threadenginebase.html#run
     """
     #  void QtConcurrent::ThreadEngineBase::run()
-    ritual = 'ritual_ZN12QtConcurrent16ThreadEngineBase3runEv'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN12QtConcurrent16ThreadEngineBase3runEv'
-    self.uglySide.call(ritual)
+    self.uglySide.call('ritual_ZN12QtConcurrent16ThreadEngineBase3runEv')

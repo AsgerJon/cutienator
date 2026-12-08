@@ -20,12 +20,6 @@
     "ritual_ZNK14QAbstractState7machineEv": ["address", "address"],
     "ritual_ZNK14QAbstractState6activeEv": ["bool", "address"],
     "ritual_ZN14QAbstractState14bindableActiveEv": ["address", "address"],
-    "ritual_ZN14QAbstractState7enteredENS_14QPrivateSignalE": [
-      "nothing", "address"
-    ],
-    "ritual_ZN14QAbstractState6exitedENS_14QPrivateSignalE": [
-      "nothing", "address"
-    ],
     "ritual_ZN14QAbstractState13activeChangedEb": [
       "nothing", "address", "bool"
     ],

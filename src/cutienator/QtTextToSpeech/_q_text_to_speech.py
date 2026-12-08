@@ -7,8 +7,8 @@ QTextToSpeech binding of the Qt C++
 #  QtTextToSpeech/qtexttospeech.h, Qt 6.12.0. Changes made here are lost,
 #  save '_callSynthesized', '_countSynthesizeTaken', '_dropSynthesized',
 #  '_findVoiceCriteria', '_getSynthesizeHold', 'findVoices', 'synthesize',
-#  'voiceMatches', written by hand on 2026-12-06 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  '_voiceMatches' (named voiceMatches until 2026-12-08), written by hand on
+#  2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -50,15 +50,15 @@ class QTextToSpeech(QObject):
   -----------
 
   Every function of Qt's QTextToSpeech that has a ritual and that Python can
-  call so far, 40 names in all: 'metaObject', 'tr', 'd_func', 'setEngine',
-  'engine', 'engineCapabilities', 'state', 'errorReason', 'errorString',
+  call so far, 38 names in all: 'metaObject', 'tr', 'setEngine', 'engine',
+  'engineCapabilities', 'state', 'errorReason', 'errorString',
   'availableLocales', 'locale', 'voice', 'availableVoices', 'rate', 'pitch',
   'volume', 'availableEngines', 'say', 'enqueue', 'stop', 'pause', 'resume',
   'setLocale', 'setRate', 'setPitch', 'setVolume', 'setVoice',
   'engineChanged', 'stateChanged', 'errorOccurred', 'localeChanged',
   'rateChanged', 'pitchChanged', 'volumeChanged', 'voiceChanged',
-  'sayingWord', 'aboutToSynthesize', 'allVoices', 'synthesizeImpl',
-  'synthesize'. It can be made from Python, in 3 ways; see '__init__'.
+  'sayingWord', 'aboutToSynthesize', 'allVoices', 'synthesize'. It can be
+  made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,18 +67,16 @@ class QTextToSpeech(QObject):
     inner workings.
   - Qt's 'int QTextToSpeech::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QTextToSpeechPrivate *QTextToSpeech::d_func() const': takes
-    in Python what 'QTextToSpeechPrivate *QTextToSpeech::d_func()' takes.
   - Qt's 'QTextToSpeech::~QTextToSpeech()': the destructor: Python never
     removes a C++ QTextToSpeech.
 
   What has no ritual
   ------------------
 
-  6 of the 54 functions Qt declares: 2 a template, 'findVoices' and
-  'voiceMatches', which are written by hand in Python; 2 not a gap; 2
-  forbidden. The 2 templates of 'synthesize' have one ritual written by
-  hand.
+  6 of the 54 functions Qt declares: 2 a template, 'findVoices', written by
+  hand in Python, and its private inner step 'voiceMatches', whose lines are
+  the helper '_voiceMatches'; 2 not a gap; 2 forbidden. The 2 templates of
+  'synthesize' have one ritual written by hand.
 
   What to expect
   --------------
@@ -94,13 +92,13 @@ class QTextToSpeech(QObject):
   - Qt tells when it has removed the C++ QTextToSpeech. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - Qt's templates taking any number of arguments, 'findVoices' and its
-    inner step 'voiceMatches', are written by hand, in Python as Qt's
-    inline lines: the criteria are the arguments, each matched to what
-    its type says, as 'findVoices(QLocale.Language.English,
-    QVoice.Gender.Female, "Mary")'. A criterion of a type Qt matches to
-    nothing of a voice, and a second one of a type, are refused with
-    'TypeError' and never reach C++.
+  - Qt's template taking any number of arguments, 'findVoices', is written by
+    hand, in Python as Qt's inline lines, its private inner step
+    'voiceMatches' as the helper '_voiceMatches': the criteria are the
+    arguments, each matched to what its type says, as
+    'findVoices(QLocale.Language.English, QVoice.Gender.Female, "Mary")'. A
+    criterion of a type Qt matches to nothing of a voice, and a second one of
+    a type, are refused with 'TypeError' and never reach C++.
   - Qt's templates taking a functor, the two forms of 'synthesize', are
     written by hand, on a ritual written by hand: any function of Python
     is taken, as 'synthesize(text, receiver, function)' and
@@ -1048,7 +1046,7 @@ class QTextToSpeech(QObject):
     &&...args) const': 'findVoices(QLocale.Language.English,
     QVoice.Gender.Female)', and 'findVoices()' for every voice. Written by
     hand, in Python as Qt's inline lines, on 'allVoices' and
-    'voiceMatches' and no ritual of its own.
+    '_voiceMatches' and no ritual of its own.
 
     What a criterion is matched to is the type of it, as in C++:
 
@@ -1100,7 +1098,7 @@ class QTextToSpeech(QObject):
     if not args:
       return voices
     return QList[QVoice]([
-        voice for voice in voices if self.voiceMatches(voice, *args)])
+        voice for voice in voices if self._voiceMatches(voice, *args)])
 
   @overload(str, object)
   def synthesize(self, text: str, func: Callable) -> None:
@@ -1304,19 +1302,19 @@ class QTextToSpeech(QObject):
     lets go of its functor. Written by hand."""
     QTextToSpeech._getSynthesizeHold()[2].pop(key, None)
 
-  def voiceMatches(self, voice: QVoice, *args: Any) -> bool:
+  def _voiceMatches(self, voice: QVoice, *args: Any) -> bool:
     """
-    Says whether a voice fits every criterion given, as Qt's template
+    Says whether a voice fits every criterion given, as Qt's private template
     'bool QTextToSpeech::voiceMatches<Arg0, Args...>(const QVoice &voice,
     Arg0 &&arg0, Args &&...args) const', the inner step of 'findVoices':
-    'voiceMatches(voice, QVoice.Age.Adult, "Bob")'. Written by hand, in
-    Python as Qt's inline lines, on the cute functions of QVoice and
+    '_voiceMatches(voice, QVoice.Age.Adult, "Bob")'. A cute function named
+    'voiceMatches' until 2026-12-08 (Qt's public API alone). Written by hand,
+    in Python as Qt's inline lines, on the cute functions of QVoice and
     QLocale and no ritual of its own.
 
     What a criterion is matched to is the type of it; see 'findVoices'.
 
-    Qt's own words:
-    https://doc.qt.io/qt-6/qtexttospeech.html#voiceMatches
+    Qt's own words: Qt documents no private function.
 
     Parameters
     ----------
@@ -1368,7 +1366,7 @@ class QTextToSpeech(QObject):
   @staticmethod
   def _findVoiceCriteria(taker: str, args: tuple) -> List[str]:
     """
-    Gives, for each criterion of 'findVoices' and 'voiceMatches', the
+    Gives, for each criterion of 'findVoices' and '_voiceMatches', the
     type of C++ it stands for, which says what of a voice it is matched
     to. Written by hand.
 

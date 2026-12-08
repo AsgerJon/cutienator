@@ -37,7 +37,6 @@
     "ritual_ZN6QTimer5startEi": ["nothing", "address", "int"],
     "ritual_ZN6QTimer5startEv": ["nothing", "address"],
     "ritual_ZN6QTimer4stopEv": ["nothing", "address"],
-    "ritual_ZN6QTimer7timeoutENS_14QPrivateSignalE": ["nothing", "address"],
     "ritual_ZN6QTimer11setIntervalENSt6chrono8durationIlSt5ratioILl1ELl1000EEEE": [
       "nothing", "address", "long long"
     ],

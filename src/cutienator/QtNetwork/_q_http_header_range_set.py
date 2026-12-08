@@ -42,16 +42,13 @@ class QHttpHeaderRangeSet(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHttpHeaderRangeSet that has a ritual and that
-  Python can call so far, 7 names in all: 'd_func', 'swap', '__rlshift__',
-  '__eq__', '__ne__', 'ranges', 'setRanges'. It can be made from Python, in
-  2 ways; see '__init__'.
+  Python can call so far, 6 names in all: 'swap', '__rlshift__', '__eq__',
+  '__ne__', 'ranges', 'setRanges'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const QHttpHeaderRangeSetPrivate *QHttpHeaderRangeSet::d_func()
-    const': takes in Python what 'QHttpHeaderRangeSetPrivate
-    *QHttpHeaderRangeSet::d_func()' takes.
   - Qt's 'QHttpHeaderRangeSet::QHttpHeaderRangeSet(QHttpHeaderRangeSet
     &&a0)': takes a type Python has no way to hand over yet.
   - Qt's 'QHttpHeaderRangeSet::QHttpHeaderRangeSet(QSpan<const

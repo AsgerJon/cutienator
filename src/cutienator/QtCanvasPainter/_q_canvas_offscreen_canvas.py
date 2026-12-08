@@ -5,8 +5,7 @@ QCanvasOffscreenCanvas binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCanvasPainter/qcanvasoffscreencanvas.h, Qt 6.12.0. Changes made here are
-#  lost, save 'detach', written by hand on 2026-12-06 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  lost.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,7 +17,6 @@ from ..cute import CuteMixin, CuteFlags, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
   from ..QtCore import QSize
   from ..QtGui import QColor
 else:
@@ -41,10 +39,9 @@ class QCanvasOffscreenCanvas(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCanvasOffscreenCanvas that has a ritual and that
-  Python can call so far, 12 names in all: 'swap', 'isNull', 'width',
-  'height', 'size', 'flags', 'fillColor', 'setFillColor', 'texture',
-  '__eq__', '__ne__', 'detach'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  Python can call so far, 10 names in all: 'swap', 'isNull', 'width',
+  'height', 'size', 'flags', 'fillColor', 'setFillColor', '__eq__', '__ne__'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,9 +62,7 @@ class QCanvasOffscreenCanvas(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 21 functions Qt declares: 3 not a gap. The 1 more Qt's library
-  has no name for, whose code copied from Qt's source did not compile apart
-  from its file, 'detach', has a ritual written by hand on 2026-12-06.
+  5 of the 21 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -81,9 +76,6 @@ class QCanvasOffscreenCanvas(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QCanvasOffscreenCanvas back gives a copy the ritual
     made for Python, in a new cute QCanvasOffscreenCanvas.
-  - Qt's private function that Qt's library has no name for, 'detach', is
-    written by hand, on a ritual holding Qt's own lines: 'canvas.detach()'
-    gives the canvas data of its own where others share them.
   """
 
   #  The enums Qt writes inside QCanvasOffscreenCanvas, each a class in here
@@ -403,21 +395,3 @@ class QCanvasOffscreenCanvas(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_ZN22QCanvasOffscreenCanvas4swapERS_', self._addressOf(other),
     )
-
-  def detach(self) -> None:
-    """
-    Calls Qt's 'void QCanvasOffscreenCanvas::detach()', private in C++:
-    where other canvases share the data of this one (a copy made by
-    'QCanvasOffscreenCanvas(canvas)' shares them, as the class is
-    explicitly shared), this canvas gets data of its own, a copy, which
-    still equals them, as '==' compares what the data hold; with nobody
-    sharing, nothing is done. As Qt says, the handles are copied and the
-    texture behind them is not. Written by hand, on the hand ritual
-    'ritual_cute_offscreen_canvas_detach', which holds Qt's own lines:
-    Qt's library carries the function under no name.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qcanvasoffscreencanvas.html#detach
-    """
-    #  void QCanvasOffscreenCanvas::detach()
-    self.uglySide.call('ritual_cute_offscreen_canvas_detach')

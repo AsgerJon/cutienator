@@ -47,11 +47,10 @@ class QRemoteObjectRegistry(QRemoteObjectReplica):
   -----------
 
   Every function of Qt's QRemoteObjectRegistry that has a ritual and that
-  Python can call so far, 9 names in all: 'metaObject', 'tr',
+  Python can call so far, 7 names in all: 'metaObject', 'tr',
   'registerMetatypes', 'sourceLocations', 'pushToRegistryIfNeeded',
-  'initialize', 'notifySourceLocationsChanged', 'd_func',
-  'bindableSourceLocations'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'initialize', 'bindableSourceLocations'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,9 +73,6 @@ class QRemoteObjectRegistry(QRemoteObjectReplica):
   - Qt's 'void QRemoteObjectRegistry::removeSource(const
     QRemoteObjectSourceLocation &entry)': names
     'QRemoteObjectSourceLocation', which has no cute class yet.
-  - Qt's 'const QRemoteObjectRegistryPrivate *QRemoteObjectRegistry::d_func()
-    const': takes in Python what 'QRemoteObjectRegistryPrivate
-    *QRemoteObjectRegistry::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -292,10 +288,7 @@ class QRemoteObjectRegistry(QRemoteObjectReplica):
     https://doc.qt.io/qt-6/qremoteobjectregistry.html#initialize
     """
     #  void QRemoteObjectRegistry::initialize()
-    ritual = 'ritual_ZN21QRemoteObjectRegistry10initializeEv'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN21QRemoteObjectRegistry10initializeEv'
-    self.uglySide.call(ritual)
+    self.uglySide.call('ritual_ZN21QRemoteObjectRegistry10initializeEv')
 
   @staticmethod
   def addSource(*__, **_) -> Never:

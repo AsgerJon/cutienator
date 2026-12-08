@@ -60,10 +60,7 @@ class QQuaternion(CuteMixin, metaclass=MetaCute):
   'getAxisAndAngle', 'fromAxisAndAngle', 'toEulerAngles', 'getEulerAngles',
   'fromEulerAngles', 'toAxes', 'fromAxes', 'getAxes', 'fromDirection',
   'rotationTo', 'slerp', 'nlerp', 'eulerAngles', 'fromRotationMatrix',
-  'toRotationMatrix'. It can be made from Python, in 6 ways; see
-  '__init__'. The data members of Qt's QQuaternion that Python can read
-  are attributes, 4 in all: 'wp', 'xp', 'yp', 'zp'; see the section
-  'NAMESPACE'.
+  'toRotationMatrix'. It can be made from Python, in 6 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

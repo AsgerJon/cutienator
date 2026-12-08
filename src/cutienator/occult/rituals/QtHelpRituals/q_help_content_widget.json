@@ -15,17 +15,6 @@
     ],
     "ritual_ZN18QHelpContentWidget13linkActivatedERK4QUrl": [
       "nothing", "address", "address"
-    ],
-    "ritual_ZN18QHelpContentWidget8showLinkERK11QModelIndex": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZN18QHelpContentWidget17searchContentItemEP17QHelpContentModelRK11QModelIndexRK7QString": [
-      "bool", "address", "address", "address", "text"
-    ],
-    "ritual_ZN18QHelpContentWidgetC1Ev": ["address"],
-    "ritual_get_18QHelpContentWidget11m_syncIndex": ["address", "address"],
-    "ritual_set_18QHelpContentWidget11m_syncIndex": [
-      "nothing", "address", "address"
     ]
   }
 }

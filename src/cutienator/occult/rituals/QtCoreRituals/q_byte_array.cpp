@@ -1,7 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qbytearray.h, Qt 6.12.0. Changes made here are lost. Edited by
 //  hand on 2026-12-06, at the end of the file:
-//  ritual_cute_byte_array_remove_if, for QByteArray.removeIf_helper, and
+//  ritual_cute_byte_array_remove_if, for QByteArray.removeIf (on Qt's
+//  public 'erase_if' since 2026-12-08), and
 //  ritual_cute_byte_array_std_string_make, _data and _size, for
 //  QByteArray.fromStdString and QByteArray.toStdString.
 #include <QtCore/qset.h>
@@ -2739,10 +2740,12 @@ void ritual_map_drop_QMultiMap_QString_QByteArray(
   delete self;
 }
 
-//  Added by hand on 2026-12-06, for QByteArray.removeIf_helper: runs Qt's
-//  template 'qsizetype QByteArray::removeIf_helper<Predicate>(Predicate
-//  pred)' with a predicate that asks 'call' about each byte, a function
-//  of C that Python made of a function of Python. 'call' answers 1 to
+//  Added by hand on 2026-12-06, for QByteArray.removeIf; on Qt's public
+//  API since 2026-12-08: runs Qt's public template 'qsizetype
+//  erase_if(QByteArray &ba, Predicate pred)', which removes as 'QByteArray
+//  &QByteArray::removeIf<Predicate>(Predicate pred)' does and gives how
+//  many went, with a predicate that asks 'call' about each byte, a
+//  function of C that Python made of a function of Python. 'call' answers 1 to
 //  have the byte removed, 0 to have it kept, and anything else when the
 //  function of Python raised: it is then asked no more. Qt's template
 //  runs on a copy of the array, which shares its bytes with the array
@@ -2756,7 +2759,8 @@ qsizetype ritual_cute_byte_array_remove_if(
     int (*call)(char)) {
   QByteArray work(*self);
   bool failed = false;
-  const qsizetype removed = work.removeIf_helper(
+  const qsizetype removed = erase_if(
+      work,
       [call, &failed](char element) {
         if (failed)
           return false;

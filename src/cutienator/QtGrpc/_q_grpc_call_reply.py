@@ -4,22 +4,19 @@ QGrpcCallReply binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtGrpc/qgrpccallreply.h, Qt 6.12.0. Changes made here are lost,
-#  save '__init__', written by hand on 2026-12-06 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  QtGrpc/qgrpccallreply.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
-from worktoy.core.sentinels import THIS
 
 from worktoy.dispatch import overload
 
-from ..cute import CuteMixin, MetaCute, WAIT
+from ..cute import CuteMixin, WAIT
 from ..occult import Rituals
 from . import QGrpcOperation
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
   from ..QtCore import QEvent, QMetaObject
 else:
@@ -45,8 +42,9 @@ class QGrpcCallReply(QGrpcOperation):
   -----------
 
   Every function of Qt's QGrpcCallReply that has a ritual and that Python can
-  call so far, 3 names in all: 'metaObject', 'tr', 'event'. It can be made
-  from Python, in 1 way; see '__init__'.
+  call so far, 3 names in all: 'metaObject', 'tr', 'event'. None can be made
+  from Python: one comes out of a function of another class that gives one
+  back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,7 +59,7 @@ class QGrpcCallReply(QGrpcOperation):
   What has no ritual
   ------------------
 
-  6 of the 13 functions Qt declares: 4 forbidden; 2 not a gap.
+  7 of the 13 functions Qt declares: 4 forbidden; 3 not a gap.
 
   What to expect
   --------------
@@ -77,13 +75,6 @@ class QGrpcCallReply(QGrpcOperation):
   - Qt tells when it has removed the C++ QGrpcCallReply. Every call on the
     cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - '__init__' is written by hand: 'QGrpcCallReply(service, method, options,
-    channel, QGrpcCallReply.PrivateConstructor())', the channel, Qt's
-    'std::weak_ptr<QAbstractGrpcChannel>', the cute channel itself or None,
-    on the shared pointer the channel holds (see
-    'QGrpcClientBase.attachChannel'); the object holds the two cute
-    QLatin1String, whose text Qt keeps the views of. An argument of
-    another class is refused there with worktoy's 'TypeException'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -170,102 +161,6 @@ class QGrpcCallReply(QGrpcOperation):
     address = self.uglySide.call('ritual_ZNK14QGrpcCallReply10metaObjectEv')
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
-
-  def __init__(
-      self,
-      service: QLatin1String,
-      method: QLatin1String,
-      options: QGrpcCallOptions,
-      channel: Optional[QAbstractGrpcChannel],
-      a4: PrivateConstructor,
-  ) -> None:
-    """
-    Makes a call reply for the method 'method' of the service 'service', as
-    Qt's 'QGrpcCallReply::QGrpcCallReply(QLatin1StringView service,
-    QLatin1StringView method, const QGrpcCallOptions &options,
-    std::weak_ptr<QAbstractGrpcChannel> channel, PrivateConstructor a4)':
-    'QGrpcCallReply(service, method, options, channel,
-    QGrpcCallReply.PrivateConstructor())'. Written by hand, on the hand
-    ritual 'ritual_cute_call_reply_make', which makes the weak pointer Qt
-    takes of the shared pointer the channel holds.
-
-    Qt makes a call reply so in QGrpcClientBase, and then has the channel
-    start the call; a reply made here stands for no call until a channel
-    is told to start one with its context. The C++ QGrpcCallReply is made
-    at once, as every QObject Python makes.
-
-    Qt's own words: https://doc.qt.io/qt-6/qgrpccallreply.html
-
-    Parameters
-    ----------
-
-    service : QLatin1String
-      Passed on as a value. Qt keeps the view, not a copy of the text it
-      shows, so the reply holds the cute QLatin1String, which holds the
-      text, for as long as it lives.
-
-    method : QLatin1String
-      As 'service'.
-
-    options : QGrpcCallOptions
-      Passed on as a value: Qt reads the C++ QGrpcCallOptions, which stays
-      Python's own.
-
-    channel : Optional[QAbstractGrpcChannel]
-      The channel stands for the std::weak_ptr<QAbstractGrpcChannel> Qt
-      takes, which is made of the std::shared_ptr Qt shares the channel by,
-      as 'QGrpcClientBase.attachChannel' passes it on: the one the channel
-      holds, or, for a channel Python owned alone, a first one, which
-      takes the channel over. The reply does not keep the channel: when
-      the last holder lets go of it, the reply has none, as in C++. None
-      is passed on as a weak pointer to no channel.
-
-    a4 : PrivateConstructor
-      Passed on as a value: Qt's tag, which C++ lets only Qt's own code
-      make, and which Python makes as any cute object.
-
-    Raises
-    ------
-
-    TypeError
-      An argument is of another class than Qt takes (str for the text
-      among them), with worktoy's 'TypeException'; or 'channel' holds no
-      shared pointer and Python does not own it alone, so a first one
-      would remove it a second time; see 'CuteMixin._sharedOf'.
-    """
-    #  Brought in here: ClassGenerator keeps a function written by hand,
-    #  and not a line at the top of the file bringing in for it.
-    from worktoy.waitaminute import TypeException
-    from ..QtCore import QLatin1String
-    from . import QAbstractGrpcChannel, QGrpcCallOptions
-    #  Each argument is checked here, and not by '@overload': the next
-    #  class run keeps the decorators of a function written by hand only
-    #  where each stands on one line, and these do not fit on one.
-    for name, text in (('service', service), ('method', method)):
-      if not isinstance(text, QLatin1String):
-        raise TypeException(name, text, QLatin1String)
-    if not isinstance(options, QGrpcCallOptions):
-      raise TypeException('options', options, QGrpcCallOptions)
-    if channel is not None and not isinstance(
-        channel, QAbstractGrpcChannel):
-      raise TypeException('channel', channel, QAbstractGrpcChannel)
-    if not isinstance(a4, QGrpcCallReply.PrivateConstructor):
-      raise TypeException('a4', a4, QGrpcCallReply.PrivateConstructor)
-    #  QGrpcCallReply::QGrpcCallReply(QLatin1StringView service,
-    #      QLatin1StringView method, const QGrpcCallOptions &options,
-    #      std::weak_ptr<QAbstractGrpcChannel> channel, PrivateConstructor
-    #      a4)
-    self._noteCreation(QGrpcCallReply, lambda: Rituals.callFrom(
-        'QtGrpc', 'ritual_cute_call_reply_make',
-        self._valueOf(service), self._valueOf(method),
-        self._valueOf(options),
-        self._sharedOf(channel, 'QtGrpc',
-        'QGrpcClientBase__ssp_QAbstractGrpcChannel'),
-        self._valueOf(a4),
-    ))
-    #  Qt keeps the views of the two texts, which the two cute
-    #  QLatin1String hold: they are held as long as this object lives.
-    self.__kept_bytes__ = (*(self.__kept_bytes__ or ()), service, method)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

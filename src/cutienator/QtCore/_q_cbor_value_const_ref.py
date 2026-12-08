@@ -71,7 +71,7 @@ class QCborValueConstRef(CuteMixin, metaclass=MetaCute):
   'concreteIntegral', 'concreteByteArray', 'concreteString',
   'concreteStringView', 'tag'. It can be made from Python, in 3 ways; see
   '__init__'. The data members of Qt's QCborValueConstRef that Python can
-  read are attributes, 2 in all: 'd', 'i'; see the section 'NAMESPACE'.
+  read are attributes, 1 in all: 'i'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

@@ -115,9 +115,6 @@
     "ritual_ZN16QCoreApplication18setQuitLockEnabledEb": ["nothing", "bool"],
     "ritual_ZN16QCoreApplication4quitEv": ["nothing"],
     "ritual_ZN16QCoreApplication4exitEi": ["nothing", "int"],
-    "ritual_ZN16QCoreApplication11aboutToQuitENS_14QPrivateSignalE": [
-      "nothing", "address"
-    ],
     "ritual_ZN16QCoreApplication23organizationNameChangedEv": [
       "nothing", "address"
     ],

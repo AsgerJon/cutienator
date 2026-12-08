@@ -17,9 +17,6 @@
       "nothing", "address", "address", "unsigned int", "int"
     ],
     "ritual_cute_text_input_v3_focus": ["address", "address"],
-    "ritual_cute_text_input_v3_focus_surface_destroyed": [
-      "nothing", "address", "address"
-    ],
     "ritual_cute_text_input_v3_input_method_query": [
       "address", "address", "int", "address"
     ],

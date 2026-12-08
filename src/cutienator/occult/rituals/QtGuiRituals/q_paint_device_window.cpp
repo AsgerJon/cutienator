@@ -107,7 +107,7 @@ bool ritual_ZN18QPaintDeviceWindow5eventEP6QEvent(
 extern "C" Q_DECL_EXPORT
 QPaintEngine *ritual_ZNK18QPaintDeviceWindow11paintEngineEv(
     const QPaintDeviceWindow *self) {
-  return self->paintEngine();
+  return static_cast<const QPaintDevice *>(self)->paintEngine();
 }
 
 //  QPaintDeviceWindow as the QPaintDevice it is built on
@@ -151,11 +151,4 @@ bool ritual_own_ZN18QPaintDeviceWindow5eventEP6QEvent(
     QEvent *event) {
   return static_cast<OwnQPaintDeviceWindow *>(self)->OwnQPaintDeviceWindow::event(
       event);
-}
-
-//  QPaintEngine *QPaintDeviceWindow::paintEngine() const
-extern "C" Q_DECL_EXPORT
-QPaintEngine *ritual_own_ZNK18QPaintDeviceWindow11paintEngineEv(
-    const QPaintDeviceWindow *self) {
-  return self->QPaintDeviceWindow::paintEngine();
 }

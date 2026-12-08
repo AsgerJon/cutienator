@@ -151,48 +151,6 @@
     "ritual_ZN18QAbstractItemModel22layoutAboutToBeChangedERK5QListI21QPersistentModelIndexENS_16LayoutChangeHintE": [
       "nothing", "address", "address", "int"
     ],
-    "ritual_ZN18QAbstractItemModel21rowsAboutToBeInsertedERK11QModelIndexiiNS_14QPrivateSignalE": [
-      "nothing", "address", "address", "int", "int"
-    ],
-    "ritual_ZN18QAbstractItemModel12rowsInsertedERK11QModelIndexiiNS_14QPrivateSignalE": [
-      "nothing", "address", "address", "int", "int"
-    ],
-    "ritual_ZN18QAbstractItemModel20rowsAboutToBeRemovedERK11QModelIndexiiNS_14QPrivateSignalE": [
-      "nothing", "address", "address", "int", "int"
-    ],
-    "ritual_ZN18QAbstractItemModel11rowsRemovedERK11QModelIndexiiNS_14QPrivateSignalE": [
-      "nothing", "address", "address", "int", "int"
-    ],
-    "ritual_ZN18QAbstractItemModel24columnsAboutToBeInsertedERK11QModelIndexiiNS_14QPrivateSignalE": [
-      "nothing", "address", "address", "int", "int"
-    ],
-    "ritual_ZN18QAbstractItemModel15columnsInsertedERK11QModelIndexiiNS_14QPrivateSignalE": [
-      "nothing", "address", "address", "int", "int"
-    ],
-    "ritual_ZN18QAbstractItemModel23columnsAboutToBeRemovedERK11QModelIndexiiNS_14QPrivateSignalE": [
-      "nothing", "address", "address", "int", "int"
-    ],
-    "ritual_ZN18QAbstractItemModel14columnsRemovedERK11QModelIndexiiNS_14QPrivateSignalE": [
-      "nothing", "address", "address", "int", "int"
-    ],
-    "ritual_ZN18QAbstractItemModel19modelAboutToBeResetENS_14QPrivateSignalE": [
-      "nothing", "address"
-    ],
-    "ritual_ZN18QAbstractItemModel10modelResetENS_14QPrivateSignalE": [
-      "nothing", "address"
-    ],
-    "ritual_ZN18QAbstractItemModel18rowsAboutToBeMovedERK11QModelIndexiiS2_iNS_14QPrivateSignalE": [
-      "nothing", "address", "address", "int", "int", "address", "int"
-    ],
-    "ritual_ZN18QAbstractItemModel9rowsMovedERK11QModelIndexiiS2_iNS_14QPrivateSignalE": [
-      "nothing", "address", "address", "int", "int", "address", "int"
-    ],
-    "ritual_ZN18QAbstractItemModel21columnsAboutToBeMovedERK11QModelIndexiiS2_iNS_14QPrivateSignalE": [
-      "nothing", "address", "address", "int", "int", "address", "int"
-    ],
-    "ritual_ZN18QAbstractItemModel12columnsMovedERK11QModelIndexiiS2_iNS_14QPrivateSignalE": [
-      "nothing", "address", "address", "int", "int", "address", "int"
-    ],
     "ritual_ZN18QAbstractItemModel6submitEv": ["bool", "address"],
     "ritual_ZN18QAbstractItemModel6revertEv": ["nothing", "address"],
     "ritual_ZN18QAbstractItemModel17resetInternalDataEv": [

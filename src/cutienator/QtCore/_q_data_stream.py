@@ -50,17 +50,14 @@ class QDataStream(QIODeviceBase):
   -----------
 
   Every function of Qt's QDataStream that has a ritual and that Python can
-  call so far, 27 names in all: 'device', 'setDevice', 'atEnd', 'status',
+  call so far, 24 names in all: 'device', 'setDevice', 'atEnd', 'status',
   'setStatus', 'resetStatus', 'floatingPointPrecision',
   'setFloatingPointPrecision', 'byteOrder', 'setByteOrder', 'version',
   'setVersion', '__lshift__', '__bool__', 'readBytes', 'readRawData',
   'writeBytes', 'writeRawData', 'skipRawData', 'startTransaction',
   'commitTransaction', 'rollbackTransaction', 'abortTransaction',
-  'isDeviceTransactionStarted', 'readBlock', 'readQSizeType',
-  'writeQSizeType'. It can be made from Python, in 4 ways; see '__init__'.
-  The data members of Qt's QDataStream that Python can read are attributes,
-  9 in all: 'd', 'dev', 'owndev', 'noswap', 'fpPrecision', 'q_status',
-  'byteorder', 'ver', 'transactionDepth'; see the section 'NAMESPACE'.
+  'isDeviceTransactionStarted'. It can be made from Python, in 4 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

@@ -2,6 +2,10 @@
 //  QtWebView/qwebview.h, Qt 6.12.0. Changes made here are lost, save
 //  ritual_cute_web_view_run_java_script, written by hand on 2026-12-06 and
 //  kept by hand; see bin/dev_tooling/by_hand.txt.
+//  Edited by hand on 2026-12-08 (Qt's public API alone): the Cute++ class
+//  no longer overrides surfaceHandle, which the class overrides privately
+//  and which gives a type of Qt's platform plugins (QPlatformSurface); its
+//  key and typedef went with it, and its slot stays, unused.
 #include <QtGui/qtguiglobal.h>
 #include <QtWebView/qwebview.h>
 #include <QtCore/qstring.h>
@@ -54,7 +58,6 @@ typedef void (*CuteQWebViewCall22)(const void *, QTouchEvent *, int *);
 typedef void (*CuteQWebViewCall23)(const void *, QTabletEvent *, int *);
 #endif  // QT_CONFIG(tabletevent)
 typedef bool (*CuteQWebViewCall24)(const void *, const QByteArray *, void *, qintptr *, int *);
-typedef void * (*CuteQWebViewCall25)(const void *, int *);
 #if !defined(QT_NO_QOBJECT)
 typedef bool (*CuteQWebViewCall26)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
@@ -183,10 +186,6 @@ public:
 #endif  // QT_CONFIG(tabletevent)
     if (!std::strcmp(key, "_ZN7QWindow11nativeEventERK10QByteArrayPvPx")) {
       taken[24] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZNK8QSurface13surfaceHandleEv")) {
-      taken[25] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
@@ -511,17 +510,6 @@ public:
       if (cuteHandled) return cuteGiven;
     }
     return QWindow::nativeEvent(eventType, message, result);
-  }
-
-  //  QPlatformSurface *QWindow::surfaceHandle() const
-  QPlatformSurface *surfaceHandle() const override {
-    if (taken[25]) {
-      int cuteHandled = 0;
-      CuteQWebViewCall25 cuteCall = reinterpret_cast<CuteQWebViewCall25>(taken[25]);
-      void * cuteGiven = cuteCall(this, &cuteHandled);
-      if (cuteHandled) return static_cast<QPlatformSurface *>(cuteGiven);
-    }
-    return QWindow::surfaceHandle();
   }
 
 #if !defined(QT_NO_QOBJECT)

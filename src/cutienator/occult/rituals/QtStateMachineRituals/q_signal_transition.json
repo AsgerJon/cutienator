@@ -41,12 +41,6 @@
     "ritual_ZN17QSignalTransition5eventEP6QEvent": [
       "bool", "address", "address"
     ],
-    "ritual_ZN17QSignalTransition19senderObjectChangedENS_14QPrivateSignalE": [
-      "nothing", "address"
-    ],
-    "ritual_ZN17QSignalTransition13signalChangedENS_14QPrivateSignalE": [
-      "nothing", "address"
-    ],
     "ritual_take_QSignalTransition": ["bool", "address", "chars", "address"],
     "ritual_method_list_QSignalTransition": ["address"],
     "ritual_own_ZN17QSignalTransition9eventTestEP6QEvent": [

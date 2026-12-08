@@ -52,7 +52,7 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QLatin1String that has a ritual and that Python can
-  call so far, 59 names in all: 'toString', 'toUtf8', 'latin1', 'size',
+  call so far, 56 names in all: 'toString', 'toUtf8', 'latin1', 'size',
   'data', 'constData', 'constBegin', 'constEnd', 'first', 'last', 'length',
   'isNull', 'isEmpty', 'empty', 'at', '__getitem__', 'front', 'back',
   'compare', 'startsWith', 'endsWith', 'indexOf', 'contains', 'lastIndexOf',
@@ -60,10 +60,8 @@ class QLatin1String(CuteMixin, metaclass=MetaCute):
   'toLongLong', 'toULongLong', 'toFloat', 'toDouble', 'begin', 'cbegin',
   'end', 'cend', 'max_size', 'maxSize', 'mid', 'left', 'right', 'sliced',
   'chopped', 'slice', 'chop', 'truncate', 'trimmed', '__eq__', '__ne__',
-  '__lt__', '__gt__', '__le__', '__ge__', 'verify', 'compare_helper',
-  'equal_helper'. It can be made from Python, in 7 ways; see '__init__'. The
-  data members of Qt's QLatin1String that Python can read are attributes, 2
-  in all: 'm_size', 'm_data'; see the section 'NAMESPACE'.
+  '__lt__', '__gt__', '__le__', '__ge__'. It can be made from Python, in 7
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

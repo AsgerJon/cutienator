@@ -46,6 +46,7 @@
     "ritual_take_QAbstractFormBuilder": [
       "bool", "address", "chars", "address"
     ],
+    "ritual_meta_type_QAbstractFormBuilder": ["address"],
     "ritual_own_ZN20QAbstractFormBuilder4loadEP9QIODeviceP7QWidget": [
       "address", "address", "address", "address"
     ],
@@ -75,6 +76,9 @@
     ],
     "ritual_own_ZN20QAbstractFormBuilder13addMenuActionEP7QAction": [
       "nothing", "address", "address"
+    ],
+    "ritual_own_ZN20QAbstractFormBuilder15applyPropertiesEP7QObjectRK5QListIP11DomPropertyE": [
+      "nothing", "address", "address", "address"
     ],
     "ritual_own_ZN20QAbstractFormBuilder13applyTabStopsEP7QWidgetP11DomTabStops": [
       "nothing", "address", "address", "address"
@@ -151,15 +155,8 @@
     "ritual_own_ZN20QAbstractFormBuilder14createPropertyEP7QObjectRK7QStringRK8QVariant": [
       "address", "address", "address", "text", "address"
     ],
-    "ritual_own_ZN20QAbstractFormBuilder15applyPropertiesEP7QObjectRK5QListIP11DomPropertyE": [
-      "nothing", "address", "address", "address"
-    ],
-    "ritual_own_ZN20QAbstractFormBuilder17computePropertiesEP7QObject": [
-      "address", "address", "address"
-    ],
     "ritual_own_ZN20QAbstractFormBuilder10layoutInfoEP9DomLayoutP7QObjectPiS4_": [
       "nothing", "address", "address", "address", "address", "address"
-    ],
-    "ritual_meta_type_QAbstractFormBuilder": ["address"]
+    ]
   }
 }

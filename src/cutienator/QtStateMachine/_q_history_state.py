@@ -48,10 +48,10 @@ class QHistoryState(QAbstractState):
   -----------
 
   Every function of Qt's QHistoryState that has a ritual and that Python can
-  call so far, 17 names in all: 'metaObject', 'tr', 'defaultTransition',
+  call so far, 16 names in all: 'metaObject', 'tr', 'defaultTransition',
   'setDefaultTransition', 'defaultState', 'setDefaultState', 'historyType',
   'setHistoryType', 'defaultTransitionChanged', 'defaultStateChanged',
-  'historyTypeChanged', 'onEntry', 'onExit', 'event', 'd_func',
+  'historyTypeChanged', 'onEntry', 'onExit', 'event',
   'bindableDefaultTransition', 'bindableHistoryType'. It can be made from
   Python, in 2 ways; see '__init__'.
 
@@ -64,8 +64,6 @@ class QHistoryState(QAbstractState):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QHistoryState::~QHistoryState()': the destructor: Python never
     removes a C++ QHistoryState.
-  - Qt's 'const QHistoryStatePrivate *QHistoryState::d_func() const': takes
-    in Python what 'QHistoryStatePrivate *QHistoryState::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -401,26 +399,6 @@ class QHistoryState(QAbstractState):
         type.value, self._addressOf(parent),
     ))
 
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
   def defaultTransitionChanged(self) -> None:
     """
     Calls Qt's 'void QHistoryState::defaultTransitionChanged(QPrivateSignal
@@ -458,6 +436,26 @@ class QHistoryState(QAbstractState):
     self.uglySide.call(
         'ritual_ZN13QHistoryState18historyTypeChangedENS_14QPrivateSignalE',
     )
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(QEvent)
   @overload(NoneType)

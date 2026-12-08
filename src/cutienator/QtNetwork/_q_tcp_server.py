@@ -47,15 +47,14 @@ class QTcpServer(QObject):
   -----------
 
   Every function of Qt's QTcpServer that has a ritual and that Python can
-  call so far, 27 names in all: 'metaObject', 'tr', 'listen', 'close',
+  call so far, 26 names in all: 'metaObject', 'tr', 'listen', 'close',
   'isListening', 'setMaxPendingConnections', 'maxPendingConnections',
   'setListenBacklogSize', 'listenBacklogSize', 'serverPort', 'serverAddress',
   'socketDescriptor', 'setSocketDescriptor', 'waitForNewConnection',
   'hasPendingConnections', 'nextPendingConnection', 'serverError',
   'errorString', 'pauseAccepting', 'resumeAccepting', 'setProxy', 'proxy',
   'incomingConnection', 'addPendingConnection', 'newConnection',
-  'pendingConnectionAvailable', 'acceptError'. It can be made from Python, in
-  1 way; see '__init__'.
+  'acceptError'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,7 +69,7 @@ class QTcpServer(QObject):
   What has no ritual
   ------------------
 
-  7 of the 38 functions Qt declares: 5 not a gap; 2 forbidden.
+  8 of the 38 functions Qt declares: 6 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -625,20 +624,6 @@ class QTcpServer(QObject):
     """
     #  void QTcpServer::newConnection()
     self.uglySide.call('ritual_ZN10QTcpServer13newConnectionEv')
-
-  def pendingConnectionAvailable(self) -> None:
-    """
-    Calls Qt's 'void QTcpServer::pendingConnectionAvailable(QPrivateSignal
-    a0)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qtcpserver.html#pendingConnectionAvailable
-    """
-    #  void QTcpServer::pendingConnectionAvailable(QPrivateSignal a0)
-    self.uglySide.call(
-        'ritual_ZN10QTcpServer26pendingConnectionAvailableENS_14QPrivateSig'
-        'nalE',
-    )
 
   @overload(QAbstractSocket.SocketError)
   def acceptError(self, socketError: QAbstractSocket.SocketError) -> None:

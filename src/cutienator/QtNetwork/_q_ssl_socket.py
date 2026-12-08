@@ -56,7 +56,7 @@ class QSslSocket(QTcpSocket):
   -----------
 
   Every function of Qt's QSslSocket that has a ritual and that Python can
-  call so far, 78 names in all: 'metaObject', 'tr', 'resume',
+  call so far, 77 names in all: 'metaObject', 'tr', 'resume',
   'connectToHostEncrypted', 'setSocketDescriptor', 'connectToHost',
   'disconnectFromHost', 'setSocketOption', 'socketOption', 'mode',
   'isEncrypted', 'protocol', 'setProtocol', 'peerVerifyMode',
@@ -79,9 +79,8 @@ class QSslSocket(QTcpSocket):
   'modeChanged', 'encryptedBytesWritten',
   'preSharedKeyAuthenticationRequired', 'newSessionTicketReceived',
   'alertSent', 'alertReceived', 'handshakeInterruptedOnError', 'readData',
-  'skipData', 'writeData', 'd_func', 'implementedClasses',
-  'supportedFeatures', 'supportedProtocols'. It can be made from Python, in
-  1 way; see '__init__'.
+  'skipData', 'writeData', 'implementedClasses', 'supportedFeatures',
+  'supportedProtocols'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,8 +91,6 @@ class QSslSocket(QTcpSocket):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QSslSocket::~QSslSocket()': the destructor: Python never removes a
     C++ QSslSocket.
-  - Qt's 'const QSslSocketPrivate *QSslSocket::d_func() const': takes in
-    Python what 'QSslSocketPrivate *QSslSocket::d_func()' takes.
 
   What has no ritual
   ------------------

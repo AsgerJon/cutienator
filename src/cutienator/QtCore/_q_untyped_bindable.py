@@ -59,8 +59,7 @@ class QUntypedBindable(CuteMixin, metaclass=MetaCute):
   'hasBinding', 'metaType', and Qt's templates 'addNotifier',
   'onValueChanged', 'subscribe', written by hand for a function of Python;
   see 'QPropertyChangeHandler'. It can be made from Python, in 5 ways; see
-  '__init__'. The data members of Qt's QUntypedBindable that Python can read
-  are attributes, 2 in all: 'data', 'iface'; see the section 'NAMESPACE'.
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

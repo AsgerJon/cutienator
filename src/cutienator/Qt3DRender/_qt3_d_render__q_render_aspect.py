@@ -196,10 +196,9 @@ class QRenderAspect(Qt3DCore.QAbstractAspect):
       A new cute list around the copy Qt gave back. Python owns it.
     """
     #  QStringList Qt3DRender::QRenderAspect::dependencies() const
-    ritual = 'ritual_ZNK10Qt3DRender13QRenderAspect12dependenciesEv'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZNK10Qt3DRender13QRenderAspect12dependenciesEv'
-    address = self.uglySide.call(ritual)
+    address = self.uglySide.call(
+        'ritual_ZNK10Qt3DRender13QRenderAspect12dependenciesEv',
+    )
     return QStringList._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

@@ -1,22 +1,30 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtWaylandCompositor/qwaylandinputmethodcontrol.h, Qt 6.12.0.
-//  Edited by hand on 2026-11-26: moc's output for
-//  'QWaylandInputMethodControl' is pasted in, cut from what the moc of Qt
-//  6.12.0 writes for its header: Qt's library keeps it to itself; added are
-//  4 rituals that lean on what moc writes for a class of the part Qt keeps
-//  to itself, whose ritual file carries moc's output, drafted by a copy of
-//  the generator that lets those names through. A copy of a meta-object is a
-//  second one: 'qobject_cast' between it and Qt's own does not match. Kept
-//  as it is when the generator runs again.
-//  Edited by hand on 2026-12-07: Qt's own code of the constructor,
-//  'inputMethodQuery', 'inputMethodEvent', 'setSurface' and
-//  'defaultSeatChanged', with what it calls of the three text inputs,
-//  copied under '__has_include(<wayland-server-core.h>)', and 6 rituals
-//  over it: ritual_cute_input_method_control_new, _default_seat_changed,
-//  _input_method_event, _input_method_query, _set_surface and
-//  _update_text_input, each name after the first with
-//  'ritual_cute_input_method_control' before it. Kept as it is when the
-//  generator runs again.
+//  QtWaylandCompositor/qwaylandinputmethodcontrol.h, Qt 6.12.0. Edited by
+//  hand on 2026-11-26: moc's output for 'QWaylandInputMethodControl' is
+//  pasted in, cut from what the moc of Qt 6.12.0 writes for its header: Qt's
+//  library keeps it to itself; added are 4 rituals that lean on what moc
+//  writes for a class of the part Qt keeps to itself, whose ritual file
+//  carries moc's output, drafted by a copy of the generator that lets those
+//  names through. A copy of a meta-object is a second one: 'qobject_cast'
+//  between it and Qt's own does not match. Kept as it is when the generator
+//  runs again. Edited by hand on 2026-12-07: Qt's own code of the
+//  constructor, 'inputMethodQuery', 'inputMethodEvent', and 'setSurface',
+//  with what it calls of the three text inputs, copied under
+//  '__has_include(<wayland-server-core.h>)', and 5 rituals over it:
+//  ritual_cute_input_method_control_new, _input_method_event,
+//  _input_method_query, _set_surface and _update_text_input, each name after
+//  the first with 'ritual_cute_input_method_control' before it. Kept as it
+//  is when the generator runs again. Taken out by hand on 2026-12-08 (his
+//  decision of the day, Qt's public API alone):
+//  ritual_cute_input_method_control_default_seat_changed, for a function Qt
+//  declares private; Qt's code of it stays, as the constructor copied here
+//  connects to it.
+//  Put back by hand on 2026-12-08 late evening, on his word ('please
+//  implement those four mentioned wayland things'), after a few hours on
+//  Qt's public API alone, which left the class without its own functions:
+//  Qt's library exports nothing of it, so the copied code stands on Qt's
+//  private headers, by his allowance of Qt's private parts where something
+//  important needs them. Kept as it is when the generator runs again.
 #include <QtGui/qtguiglobal.h>
 #include <QtWaylandCompositor/qtwaylandcompositorglobal.h>
 #include <QtWaylandCompositor/private/qtwaylandcompositorglobal_p.h>
@@ -777,16 +785,6 @@ QWaylandInputMethodControl *ritual_cute_input_method_control_new(
   if (!surface || !surface->compositor())
     return nullptr;
   return new QWaylandInputMethodControl(surface);
-}
-
-//  Added by hand on 2026-12-07, for
-//  'QWaylandInputMethodControl.defaultSeatChanged': Qt's private function,
-//  on the code above, which Qt runs when the compositor's default seat
-//  changes.
-extern "C" Q_DECL_EXPORT
-void ritual_cute_input_method_control_default_seat_changed(
-    QWaylandInputMethodControl *self) {
-  self->defaultSeatChanged();
 }
 
 //  Added by hand on 2026-12-07, for

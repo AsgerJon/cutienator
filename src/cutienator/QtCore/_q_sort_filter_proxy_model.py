@@ -56,7 +56,7 @@ class QSortFilterProxyModel(QAbstractProxyModel):
   -----------
 
   Every function of Qt's QSortFilterProxyModel that has a ritual and that
-  Python can call so far, 85 names in all: 'metaObject', 'tr',
+  Python can call so far, 84 names in all: 'metaObject', 'tr',
   'setSourceModel', 'mapToSource', 'mapFromSource', 'mapSelectionToSource',
   'mapSelectionFromSource', 'filterRegularExpression', 'filterKeyColumn',
   'setFilterKeyColumn', 'filterCaseSensitivity', 'setFilterCaseSensitivity',
@@ -78,7 +78,7 @@ class QSortFilterProxyModel(QAbstractProxyModel):
   'dynamicSortFilterChanged', 'filterCaseSensitivityChanged',
   'sortCaseSensitivityChanged', 'sortLocaleAwareChanged', 'sortRoleChanged',
   'filterRoleChanged', 'recursiveFilteringEnabledChanged',
-  'autoAcceptChildRowsChanged', 'd_func', 'bindableAutoAcceptChildRows',
+  'autoAcceptChildRowsChanged', 'bindableAutoAcceptChildRows',
   'bindableDynamicSortFilter', 'bindableFilterCaseSensitivity',
   'bindableFilterKeyColumn', 'bindableFilterRegularExpression',
   'bindableFilterRole', 'bindableIsSortLocaleAware',
@@ -94,9 +94,6 @@ class QSortFilterProxyModel(QAbstractProxyModel):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QSortFilterProxyModel::~QSortFilterProxyModel()': the destructor:
     Python never removes a C++ QSortFilterProxyModel.
-  - Qt's 'const QSortFilterProxyModelPrivate *QSortFilterProxyModel::d_func()
-    const': takes in Python what 'QSortFilterProxyModelPrivate
-    *QSortFilterProxyModel::d_func()' takes.
 
   What has no ritual
   ------------------

@@ -5,9 +5,9 @@ QDebug binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of QtCore/qdebug.h,
 #  Qt 6.12.0. Changes made here are lost, save '_refuseWide', '_streamBy',
-#  'toBytes', 'toString', 'putTupleLike', 'putTupleLikeImpl',
-#  'streamTypeErased', '_findErased', '_streamErasedBy', written by hand
-#  on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'toBytes', 'toString', '_findErased', written by hand on 2026-12-06, and
+#  '__lshift__', its form taking a tuple written by hand on 2026-12-08, and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -62,16 +62,11 @@ class QDebug(QIODeviceBase):
   -----------
 
   Every function of Qt's QDebug that has a ritual and that Python can call so
-  far, 29 names in all: 'putUcs4', 'putString', 'putByteArray',
-  'putTimeUnit', 'putInt128', 'putUInt128', 'putQtOrdering', 'swap',
-  'resetFormat', 'space', 'nospace', 'maybeSpace', 'verbosity',
-  'setVerbosity', 'autoInsertSpaces', 'setAutoInsertSpaces', 'quoteStrings',
-  'setQuoteStrings', 'quote', 'noquote', 'maybeQuote', '__lshift__',
-  'toStringImpl', 'toBytesImpl', 'putTupleLikeImplImpl', 'toBytes',
-  'toString', 'putTupleLikeImpl', 'streamTypeErased'. It can be made from
-  Python, in 5 ways; see '__init__'. The data members of Qt's QDebug that
-  Python can read are attributes, 1 in all: 'stream'; see the section
-  'NAMESPACE'.
+  far, 17 names in all: 'swap', 'resetFormat', 'space', 'nospace',
+  'maybeSpace', 'verbosity', 'setVerbosity', 'autoInsertSpaces',
+  'setAutoInsertSpaces', 'quoteStrings', 'setQuoteStrings', 'quote',
+  'noquote', 'maybeQuote', '__lshift__', 'toBytes', 'toString'. It can be
+  made from Python, in 5 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -118,15 +113,12 @@ class QDebug(QIODeviceBase):
     has no way to hand over yet.
   - Qt's 'QDebug &QDebug::operator<<(QTextStreamFunction f)': takes in Python
     what 'QDebug &QDebug::operator<<(const char *t)' takes.
-  - Qt's 'writes the data member struct Stream * QDebug::stream': a data
-    member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
 
   14 of the 81 functions Qt declares: 14 a template. Its template
-  'putTupleLike' is one of them and can be called: it is written in
-  Python, as Qt writes it, on 'putTupleLikeImpl'.
+  'operator<<' of a std::tuple is written by hand; see '__lshift__'.
 
   What to expect
   --------------
@@ -147,21 +139,10 @@ class QDebug(QIODeviceBase):
     written by hand for any other type. A type with no operator writing
     it to a QDebug is refused with 'TypeError', as C++ does not compile
     it.
-  - Qt's template choosing a type at the call, 'streamTypeErased', is
-    written by hand: the type is an argument after the value, and the
-    value stands in the place of its address, so
-    'streamTypeErased<QUrl>(d, &url)' is 'QDebug.streamTypeErased(d, url,
-    QUrl)'. It stands on the rituals of Qt's own 'streamTypeErased<T>'
-    for an int, a float, a bool, text and bytes, and on a ritual written
-    by hand for any other type. A value that is none of the type is
-    refused with 'TypeError', where C++ would read it as one.
-  - Qt's templates of a tuple-like, 'putTupleLike' and its inner step
-    'putTupleLikeImpl', are written by hand: the tuple-like is a tuple of
-    Python, each element of its own type, as 'd.putTupleLike('std',
-    'pair', (1, 'a'))' writes 'std::pair(1, "a")'. The places of the
-    elements, which C++ counts as it compiles, are 'range(len(t))', the
-    last argument of 'putTupleLikeImpl'. A ritual written by hand hands
-    the elements to Qt's own 'putTupleLikeImplImpl'.
+  - Qt's template writing a std::tuple, 'operator<<', is written by hand:
+    the std::tuple is a tuple of Python, each element of its own type, as
+    'debug << (1, "a")' writes 'std::tuple(1, "a")'. A ritual written by
+    hand writes it as Qt's own template does.
   """
 
   class Latin1Content(CuteNum):
@@ -612,6 +593,65 @@ class QDebug(QIODeviceBase):
     address = self.uglySide.call('ritual_ZN6QDebuglsEPKDs', t[0])
     return QDebug._cuteAt(address)
 
+  @overload(tuple)
+  def __lshift__(self, t: tuple) -> QDebug:
+    """
+    Writes a tuple as C++ writes a 'std::tuple', as Qt's template 'QDebug
+    &QDebug::operator<<(const std::tuple<Ts...> &t)': 'debug << (1, "a")'
+    writes 'std::tuple(1, "a")'. Written by hand: each element is of its
+    own type, as C++ takes it, and a ritual written by hand writes each
+    by the operator its QMetaType has, as Qt's template does by its type.
+
+    Qt's own words: https://doc.qt.io/qt-6/qdebug.html#operator<<
+
+    What an element is taken as
+    ---------------------------
+
+    The type of each element is that of the element, as C++ takes it,
+    found as for 'toString': a bool, an int ('int', or 'qlonglong' where
+    it does not fit in one), a float, a str, bytes, one of cutienator's
+    sized numbers, a value of a class of Qt, a QObject ('QObject *'), a
+    QVariant, a list or a dict. A tuple among the elements is taken as a
+    list is, a 'QVariantList', and not as a std::tuple again.
+
+    Parameters
+    ----------
+
+    t : tuple
+      The tuple.
+
+    Returns
+    -------
+
+    QDebug
+      This QDebug, as Qt gives it back.
+
+    Raises
+    ------
+
+    TypeError
+      An element is of a type Qt has no QMetaType of, as None or a member
+      of an enum, or of one with no operator writing it to a QDebug, where
+      C++ does not compile. Nothing is written then.
+
+    OverflowError
+      An element is an int that no 'qlonglong' holds, or holds one in a
+      list or a dict. Nothing is written then.
+    """
+    #  What is held until the ritual has read it, the QMetaType and the
+    #  address of each element.
+    erased = [QDebug._findErased(each) for each in t]
+    count = len(erased)
+    types = (ctypes.c_void_p * count)(
+        *[QDebug._valueOf(each[1]) for each in erased])
+    objects = (ctypes.c_void_p * count)(*[each[2] for each in erased])
+    #  QDebug &QDebug::operator<<<Ts...>(const std::tuple<Ts...> &t)
+    self.uglySide.call(
+        'ritual_cute_debug_put_tuple', count,
+        ctypes.addressof(types), ctypes.addressof(objects),
+    )
+    return self
+
   @overload.fallback
   def __lshift__(self, *args: object) -> object:
     """
@@ -927,338 +967,6 @@ class QDebug(QIODeviceBase):
     )
     return QDebug._cuteAt(address)
 
-  @overload(str, str, tuple)
-  @overload(str, NoneType, tuple)
-  @overload(NoneType, str, tuple)
-  @overload(NoneType, NoneType, tuple)
-  def putTupleLike(
-      self,
-      ns: Optional[str],
-      what: Optional[str],
-      t: tuple,
-  ) -> QDebug:
-    """
-    Writes a tuple as C++ writes a tuple-like, its name and then its
-    elements in brackets, as 'std::pair(1, "a")', as Qt's template 'QDebug
-    &QDebug::putTupleLike<TupleLike>(const char *ns, const char *what,
-    const TupleLike &t)' does. Written by hand, in Python as Qt writes
-    it: 'putTupleLikeImpl' with the place of every element, which C++
-    counts as it compiles and Python reads off the tuple,
-    'range(len(t))'. Python's form of a tuple-like of C++ is a tuple; the
-    type of each element is that of the element, as C++ takes it.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdebug.html#putTupleLike
-
-    Parameters
-    ----------
-
-    ns : Optional[str]
-      The namespace of the name, as 'std', written with '::' after it.
-      Passed on as the bytes of the text. None, as no text, and '' leave
-      it out.
-
-    what : Optional[str]
-      The name, as 'pair'. Passed on as the bytes of the text. None is
-      passed on as no text.
-
-    t : tuple
-      The tuple-like: a tuple, of any length. What each element is taken
-      as is said at 'putTupleLikeImpl'.
-
-    Returns
-    -------
-
-    QDebug
-      This QDebug, as Qt gives it back.
-
-    Raises
-    ------
-
-    TypeError
-      As 'putTupleLikeImpl'. Nothing is written then.
-
-    OverflowError
-      As 'putTupleLikeImpl'.
-
-    ValueError
-      As 'putTupleLikeImpl'.
-    """
-    #  QDebug &QDebug::putTupleLike<TupleLike>(const char *ns, const char
-    #      *what, const TupleLike &t)
-    return self.putTupleLikeImpl(ns, what, t, range(len(t)))
-
-  @overload(str, str, tuple, object)
-  @overload(str, NoneType, tuple, object)
-  @overload(NoneType, str, tuple, object)
-  @overload(NoneType, NoneType, tuple, object)
-  def putTupleLikeImpl(
-      self,
-      ns: Optional[str],
-      what: Optional[str],
-      t: tuple,
-      indexes: Any,
-  ) -> QDebug:
-    """
-    Writes elements of a tuple as C++ writes a tuple-like, as Qt's
-    template 'QDebug &QDebug::putTupleLikeImpl<TupleLike, Is...>(const
-    char *ns, const char *what, const TupleLike &t,
-    std::index_sequence<Is...>)' does: the inner step of Qt's
-    'putTupleLike', which hands it the place of every element. Written by
-    hand. Qt's template makes, for each place, the function writing an
-    element of that type ('streamTypeErased<T>') and the address of the
-    element, and hands both rows to its 'putTupleLikeImplImpl'. So does a
-    ritual written by hand, with the QMetaType of each element standing
-    for its type.
-
-    Qt's own words: https://doc.qt.io/qt-6/qdebug.html#putTupleLikeImpl
-
-    What an element is taken as
-    ---------------------------
-
-    The type of each element is that of the element, as C++ takes it,
-    found as for 'toString': a bool, an int ('int', or 'qlonglong' where
-    it does not fit in one), a float, a str, bytes, one of cutienator's
-    sized numbers, a value of a class of Qt, a QObject ('QObject *'), a
-    QVariant, a list or a dict. A tuple among the elements is taken as a
-    list is, a 'QVariantList', and not as a tuple-like again.
-
-    Parameters
-    ----------
-
-    ns : Optional[str]
-      The namespace of the name, as for 'putTupleLike'.
-
-    what : Optional[str]
-      The name, as for 'putTupleLike'.
-
-    t : tuple
-      The tuple-like: a tuple.
-
-    indexes : Any
-      The places of the elements to write, in the order they are written:
-      a range, a tuple or a list of ints, each from 0 to below 'len(t)'.
-      It stands for C++'s 'std::index_sequence<Is...>', the numbers C++
-      fixes as it compiles; 'putTupleLike' gives 'range(len(t))'.
-
-    Returns
-    -------
-
-    QDebug
-      This QDebug, as Qt gives it back.
-
-    Raises
-    ------
-
-    TypeException
-      'indexes' is no range, tuple or list.
-
-    TypeError
-      A place is no int; or an element is of a type Qt has no QMetaType
-      of, as None or a member of an enum, or of one with no operator
-      writing it to a QDebug, where C++ does not compile. Nothing is
-      written then.
-
-    IndexError
-      A place is outside the tuple, where C++ does not compile.
-
-    OverflowError
-      An element is an int that no 'qlonglong' holds, or holds one in a
-      list or a dict.
-
-    ValueError
-      'ns' or 'what' holds a zero character, where C's text ends: Qt
-      would write only what is before it.
-    """
-    if not isinstance(indexes, (range, tuple, list)):
-      raise TypeException('indexes', indexes, range, tuple, list)
-    for text in (ns, what):
-      if text is not None and '\x00' in text:
-        infoSpec = """Qt's 'QDebug::putTupleLikeImpl' reads text as C
-        has it, which ends at its first zero character: %r would be cut
-        there."""
-        raise ValueError(' '.join((infoSpec % text).split()))
-    erased = []
-    for index in indexes:
-      if isinstance(index, bool) or not isinstance(index, int):
-        infoSpec = """Qt's 'QDebug::putTupleLikeImpl' takes the places
-        of the elements as whole numbers, not a '%s'."""
-        info = infoSpec % type(index).__name__
-        raise TypeError(' '.join(info.split()))
-      if not 0 <= index < len(t):
-        infoSpec = """Qt's 'QDebug::putTupleLikeImpl' was given the place
-        %d, which is outside the tuple: its length is %d."""
-        info = infoSpec % (index, len(t))
-        raise IndexError(' '.join(info.split()))
-      #  What is held until the ritual has read it, the QMetaType and the
-      #  address of the element.
-      erased.append(QDebug._findErased(t[index]))
-    count = len(erased)
-    types = (ctypes.c_void_p * count)(
-        *[QDebug._valueOf(each[1]) for each in erased])
-    objects = (ctypes.c_void_p * count)(*[each[2] for each in erased])
-    #  QDebug &QDebug::putTupleLikeImpl<TupleLike, Is...>(const char *ns,
-    #      const char *what, const TupleLike &t, std::index_sequence<Is...>)
-    self.uglySide.call(
-        'ritual_cute_debug_put_tuple_like',
-        self._bytesOf(ns), self._bytesOf(what), count,
-        ctypes.addressof(types), ctypes.addressof(objects),
-    )
-    return self
-
-  @staticmethod
-  @overload(THIS, object, type)
-  def streamTypeErased(d: QDebug, obj: Any, cls: type) -> None:
-    """
-    Writes a value to a QDebug as its type writes it, as 'd << value', as
-    Qt's template 'static void QDebug::streamTypeErased<T>(QDebug &d,
-    const void *obj)' does, which reads a 'T' at an address and is what
-    Qt's 'toString', 'toBytes' and 'putTupleLike' write each value by:
-    'streamTypeErased<QUrl>(d, &url)' is 'QDebug.streamTypeErased(d, url,
-    QUrl)'. Written by hand. C++ writes the type in angle brackets, so it
-    comes after the value. The value stands in the place of its address,
-    and has to be one of the type: C++ reads whatever lies at the address
-    as one, and Python refuses anything else. An 'int', a 'double', a
-    'bool', a 'QString' and a 'QByteArray' go by the rituals of Qt's own
-    'streamTypeErased<T>' for them; any other type by a ritual written
-    by hand, with the operator its QMetaType has
-    ('QMetaType::debugStream').
-
-    Qt's own words: https://doc.qt.io/qt-6/qdebug.html#streamTypeErased
-
-    What the type stands for
-    ------------------------
-
-    - bool, int, float, str, bytes: 'bool', 'int', 'double', 'QString',
-      'QByteArray'. The value is one of that class of Python; for int, a
-      whole number that C++'s 'int' holds, and no bool.
-    - One of cutienator's sized numbers, as 'quint8' or 'qint64': the
-      number of C++ of that width and sign. The value is a whole number
-      it holds, a plain int too, and no bool.
-    - A cute class of a value of Qt, as QUrl, QVariant or 'QList[int]':
-      that class of Qt. The value is an object of it.
-    - A QObject class: the address of one, as 'QTimer *', written by Qt's
-      operator for 'const QObject *'. The value is an object of it, or
-      None for the null address, written 'QObject(0x0)' as in C++.
-    - list, dict: 'QVariantList', 'QVariantMap'. The value is a list or a
-      tuple, or a dict with text keys; a list of text alone is a
-      'QVariantList' too. QStringList takes a list of text, an empty one
-      too.
-
-    Parameters
-    ----------
-
-    d : QDebug
-      The QDebug written to. Qt reads and changes the C++ QDebug, which
-      stays Python's own.
-
-    obj : Any
-      The value.
-
-    cls : type
-      The type the value is written as.
-
-    Raises
-    ------
-
-    TypeError
-      The value is none of the type; Qt has no QMetaType of the type, as
-      of a tuple or an enum; or the type has no operator writing it to a
-      QDebug, where C++ does not compile. Nothing is written then.
-
-    OverflowError
-      The value is a whole number the type cannot hold.
-    """
-    from ..cute import CuteNumber, CuteValue
-    from . import QMetaType, QObject, QStringList, QVariant
-    sized = issubclass(cls, CuteNumber) and cls.__qt_type__ is not None
-    value = obj
-    if cls is int or sized:
-      if isinstance(obj, bool) or not isinstance(obj, int):
-        infoSpec = """Qt's 'QDebug::streamTypeErased<%s>' reads a whole
-        number, not a '%s'."""
-        info = infoSpec % (cls.__name__, type(obj).__name__)
-        raise TypeError(' '.join(info.split()))
-      if sized:
-        value = cls(obj)
-      elif not -2 ** 31 <= obj < 2 ** 31:
-        infoSpec = """C++'s 'int' holds %d to %d, not %d."""
-        raise OverflowError(infoSpec % (-2 ** 31, 2 ** 31 - 1, obj))
-      else:
-        value = int(obj)
-    elif cls is QStringList and isinstance(obj, (list, tuple)):
-      #  The 'QStringList' asked for, an empty one too; an element that is
-      #  no text is refused by QStringList with TypeError.
-      value = QStringList(list(obj))
-    if cls in (list, dict):
-      kinds = (list, tuple) if cls is list else (dict,)
-      if not isinstance(obj, kinds):
-        infoSpec = """Qt's 'QDebug::streamTypeErased<%s>' reads a '%s',
-        not a '%s'."""
-        wanted = 'QVariantList' if cls is list else 'QVariantMap'
-        info = infoSpec % (cls.__name__, wanted, type(obj).__name__)
-        raise TypeError(' '.join(info.split()))
-      #  The 'QVariantList' or 'QVariantMap' asked for, a list of text
-      #  alone too, which 'QVariant.fromValue' makes a 'QStringList'.
-      QDebug._refuseWide(obj)
-      held = CuteValue._variantOfKind(cls, obj)
-      QDebug._streamErasedBy(d, held.metaType(), held.constData())
-      return
-    if obj is None and issubclass(cls, QObject):
-      #  The null address of the class, which C++ writes as
-      #  'QObject(0x0)'.
-      null = ctypes.c_void_p(None)
-      held = QVariant._cuteOwning(Rituals.callFrom(
-          'QtCore', 'ritual_cute_variant_of', QVariant.__qobject_star__,
-          ctypes.addressof(null)))
-      QDebug._streamErasedBy(d, held.metaType(), held.constData())
-      return
-    held, target, place = QDebug._findErased(value)
-    if issubclass(cls, QObject):
-      wanted = '%s *' % cls.__name__
-      fits = isinstance(obj, cls)
-    elif sized:
-      wanted = cls.__qt_type__
-      fits = target.name() == wanted
-    else:
-      asked = QMetaType.fromType(cls)
-      wanted = asked.name()
-      fits = True if target == asked else False
-    if not fits:
-      infoSpec = """Qt's 'QDebug::streamTypeErased<%s>' reads C++'s '%s',
-      and the '%s' given is C++'s '%s'."""
-      found = target.name()
-      if isinstance(obj, QObject):
-        found = '%s *' % type(obj).__name__
-      info = infoSpec % (cls.__name__, wanted, type(obj).__name__, found)
-      raise TypeError(' '.join(info.split()))
-    QDebug._streamErasedBy(d, target, place)
-
-  @staticmethod
-  def _streamErasedBy(d: QDebug, target: Any, place: int) -> None:
-    """Writes the value at an address to a QDebug by its QMetaType: by
-    the ritual of Qt's own 'streamTypeErased<T>' where there is one for
-    the type, else by the ritual written by hand for any type. The
-    caller holds what is at the address until it is written. Written by
-    hand, for 'streamTypeErased'."""
-    #  The rituals of Qt's own 'streamTypeErased<T>', by the name
-    #  QMetaType has for T (written by hand on 2026-11-25).
-    own = {
-        'int': 'ritual_ZN6QDebug16streamTypeErasedIiEEvRS_PKv',
-        'double': 'ritual_ZN6QDebug16streamTypeErasedIdEEvRS_PKv',
-        'bool': 'ritual_ZN6QDebug16streamTypeErasedIbEEvRS_PKv',
-        'QString': 'ritual_ZN6QDebug16streamTypeErasedI7QStringEEvRS_PKv',
-        'QByteArray':
-            'ritual_ZN6QDebug16streamTypeErasedI10QByteArrayEEvRS_PKv',
-    }.get(target.name(), None)
-    if own is not None:
-      #  static void QDebug::streamTypeErased<T>(QDebug &d, const void
-      #      *obj)
-      Rituals.callFrom('QtCore', own, QDebug._valueOf(d), place)
-      return
-    Rituals.callFrom(
-        'QtCore', 'ritual_cute_debug_stream_erased',
-        QDebug._valueOf(d), QDebug._valueOf(target), place)
-
   @staticmethod
   def _findErased(value: Any) -> Tuple[Any, Any, int]:
     """Gives what a ritual writing a value to a QDebug by its type takes:
@@ -1267,7 +975,7 @@ class QDebug(QIODeviceBase):
     from an argument, as 'toString' says it. A value of a class of Qt, a
     QVariant too, is read where it is; a QObject, and a value Python has
     as its own, in the QVariant 'QVariant.fromValue' makes of it.
-    Written by hand, for 'streamTypeErased' and 'putTupleLikeImpl'.
+    Written by hand, for '__lshift__' of a tuple.
 
     Raises
     ------

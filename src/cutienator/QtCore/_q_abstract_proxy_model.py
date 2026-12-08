@@ -49,7 +49,7 @@ class QAbstractProxyModel(QAbstractItemModel):
   -----------
 
   Every function of Qt's QAbstractProxyModel that has a ritual and that
-  Python can call so far, 36 names in all: 'metaObject', 'tr',
+  Python can call so far, 35 names in all: 'metaObject', 'tr',
   'setSourceModel', 'sourceModel', 'mapToSource', 'mapFromSource',
   'mapSelectionToSource', 'mapSelectionFromSource', 'submit', 'revert',
   'data', 'headerData', 'itemData', 'flags', 'setData', 'setItemData',
@@ -57,8 +57,8 @@ class QAbstractProxyModel(QAbstractItemModel):
   'sort', 'span', 'hasChildren', 'sibling', 'mimeData', 'canDropMimeData',
   'dropMimeData', 'mimeTypes', 'supportedDragActions',
   'supportedDropActions', 'roleNames', 'sourceModelChanged',
-  'createSourceIndex', 'd_func', 'bindableSourceModel'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'createSourceIndex', 'bindableSourceModel'. It can be made from Python, in
+  2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,9 +69,6 @@ class QAbstractProxyModel(QAbstractItemModel):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QAbstractProxyModel::~QAbstractProxyModel()': the destructor:
     Python never removes a C++ QAbstractProxyModel.
-  - Qt's 'const QAbstractProxyModelPrivate *QAbstractProxyModel::d_func()
-    const': takes in Python what 'QAbstractProxyModelPrivate
-    *QAbstractProxyModel::d_func()' takes.
 
   What has no ritual
   ------------------

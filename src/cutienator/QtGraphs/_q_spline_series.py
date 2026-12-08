@@ -40,11 +40,10 @@ class QSplineSeries(QXYSeries):
   -----------
 
   Every function of Qt's QSplineSeries that has a ritual and that Python can
-  call so far, 15 names in all: 'metaObject', 'tr', 'type', 'width',
+  call so far, 14 names in all: 'metaObject', 'tr', 'type', 'width',
   'setWidth', 'capStyle', 'setCapStyle', 'isOptimized', 'setOptimized',
   'widthChanged', 'capStyleChanged', 'optimizedChanged', 'componentComplete',
-  'd_func', 'getControlPoints'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'getControlPoints'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,8 +54,6 @@ class QSplineSeries(QXYSeries):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QSplineSeries::~QSplineSeries()': the destructor: Python never
     removes a C++ QSplineSeries.
-  - Qt's 'const QSplineSeriesPrivate *QSplineSeries::d_func() const': takes
-    in Python what 'QSplineSeriesPrivate *QSplineSeries::d_func()' takes.
 
   What has no ritual
   ------------------

@@ -43,15 +43,6 @@
       "nothing", "address", "address"
     ],
     "ritual_ZNK19QAbstractTransition10animationsEv": ["address", "address"],
-    "ritual_ZN19QAbstractTransition9triggeredENS_14QPrivateSignalE": [
-      "nothing", "address"
-    ],
-    "ritual_ZN19QAbstractTransition18targetStateChangedENS_14QPrivateSignalE": [
-      "nothing", "address"
-    ],
-    "ritual_ZN19QAbstractTransition19targetStatesChangedENS_14QPrivateSignalE": [
-      "nothing", "address"
-    ],
     "ritual_ZN19QAbstractTransition9eventTestEP6QEvent": [
       "bool", "address", "address"
     ],

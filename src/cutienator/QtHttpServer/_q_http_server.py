@@ -49,10 +49,9 @@ class QHttpServer(QAbstractHttpServer):
   -----------
 
   Every function of Qt's QHttpServer that has a ritual and that Python can
-  call so far, 10 names in all: 'metaObject', 'tr', 'd_func', 'router',
-  'clearMissingHandler', 'setMissingHandlerImpl',
-  'addAfterRequestHandlerImpl', 'handleRequest', 'missingHandler',
-  'sendResponse'. It can be made from Python, in 1 way; see '__init__'.
+  call so far, 7 names in all: 'metaObject', 'tr', 'router',
+  'clearMissingHandler', 'handleRequest', 'missingHandler', 'sendResponse'.
+  It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,8 +60,6 @@ class QHttpServer(QAbstractHttpServer):
     inner workings.
   - Qt's 'int QHttpServer::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QHttpServerPrivate *QHttpServer::d_func() const': takes in
-    Python what 'QHttpServerPrivate *QHttpServer::d_func()' takes.
   - Qt's 'QHttpServer::~QHttpServer()': the destructor: Python never removes
     a C++ QHttpServer.
   - Qt's 'const QHttpServerRouter *QHttpServer::router() const': takes in

@@ -52,8 +52,8 @@ class QCoreApplication(QObject):
   -----------
 
   Every function of Qt's QCoreApplication that has a ritual and that Python
-  can call so far, 59 names in all: 'metaObject', 'tr', 'd_func',
-  'arguments', 'setAttribute', 'testAttribute', 'setOrganizationDomain',
+  can call so far, 53 names in all: 'metaObject', 'tr', 'arguments',
+  'setAttribute', 'testAttribute', 'setOrganizationDomain',
   'organizationDomain', 'setOrganizationName', 'organizationName',
   'setApplicationName', 'applicationName', 'setApplicationVersion',
   'applicationVersion', 'setSetuidAllowed', 'isSetuidAllowed', 'instance',
@@ -67,10 +67,8 @@ class QCoreApplication(QObject):
   'installNativeEventFilter', 'removeNativeEventFilter', 'isQuitLockEnabled',
   'setQuitLockEnabled', 'quit', 'exit', 'aboutToQuit',
   'organizationNameChanged', 'organizationDomainChanged',
-  'applicationNameChanged', 'applicationVersionChanged', 'event',
-  'compressEvent', 'sendSpontaneousEvent', 'notifyInternal2', 'forwardEvent',
-  'requestPermissionImpl'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'applicationNameChanged', 'applicationVersionChanged', 'event'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,9 +77,6 @@ class QCoreApplication(QObject):
     own inner workings.
   - Qt's 'int QCoreApplication::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QCoreApplicationPrivate *QCoreApplication::d_func() const':
-    takes in Python what 'QCoreApplicationPrivate
-    *QCoreApplication::d_func()' takes.
   - Qt's 'QCoreApplication::~QCoreApplication()': the destructor: Python
     never removes a C++ QCoreApplication.
 

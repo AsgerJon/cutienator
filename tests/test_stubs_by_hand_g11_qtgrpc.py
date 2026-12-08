@@ -112,7 +112,6 @@ class TestStubsByHandG11QtGrpc(BaseTest):
     context = operation.context()
     serializer = self._orSkip(lambda: context.serializer())
     self.assertIs(serializer, channel.serializer())
-    self.assertIs(context.operation(), operation)
 
   def test_operation_without_channel(self) -> None:
     """None is an empty weak pointer: Qt finishes the operation as
@@ -141,42 +140,6 @@ class TestStubsByHandG11QtGrpc(BaseTest):
     self._orSkip(lambda: made.uglySide.getAddress())
     with self.assertRaises(TypeError):
       QGrpcOperation(QtGrpc.RpcDescriptor(), QGrpcCallOptions(), made)
-
-  def test_call_keeps_the_message(self) -> None:
-    """'call' hands Qt a copy of the message, which stays as it was, and
-    starts the call: nobody listens, so it finishes unavailable."""
-    from worktoy.waitaminute.dispatch import DispatchException
-    from cutienator.QtCore import QByteArray
-    from cutienator.QtGrpc import QtGrpc
-    channel = self._channel()
-    operation = self._operation(channel)
-    statuses = []
-    operation.finished.connect(statuses.append)
-    data = QByteArray(b'payload')
-    self._orSkip(lambda: channel.call(operation.context(), data))
-    self.assertEqual(data.data(), 'payload')
-    self.assertEqual(data.size(), 7)
-    with self.assertRaises(DispatchException):
-      channel.call(None, data)
-    _spin(lambda: bool(statuses), 5.0)
-    self.assertEqual(len(statuses), 1)
-    self.assertEqual(statuses[0].code(), QtGrpc.StatusCode.Unavailable)
-    self.assertTrue(operation.isFinished())
-
-  def test_streams_keep_the_message(self) -> None:
-    """'serverStream', 'clientStream' and 'bidiStream' hand Qt a copy of
-    the message, which stays as it was."""
-    from cutienator.QtCore import QByteArray
-    channel = self._channel()
-    for name in ('serverStream', 'clientStream', 'bidiStream'):
-      with self.subTest(name=name):
-        operation = self._operation(channel)
-        data = QByteArray(b'xyz')
-        start = getattr(channel, name)
-        self._orSkip(lambda: start(operation.context(), data))
-        self.assertEqual(data.data(), 'xyz')
-        self.assertEqual(data.size(), 3)
-    _spin(lambda: False, 0.5)
 
   def test_metadata_setters_copy(self) -> None:
     """The metadata setters hand Qt a copy of the map, which stays as it

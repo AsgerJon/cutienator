@@ -328,18 +328,6 @@ void ritual_ZN15QSocketNotifier10setEnabledEb(
 }
 
 #if !(defined(Q_MOC_RUN))
-//  void QSocketNotifier::activated(QSocketDescriptor socket,
-//      QSocketNotifier::Type activationEvent, QPrivateSignal a2)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN15QSocketNotifier9activatedE17QSocketDescriptorNS_4TypeENS_14QPrivateSignalE(
-    QSocketNotifier *self,
-    const QSocketDescriptor *socket,
-    QSocketNotifier::Type activationEvent) {
-  self->activated(
-      *socket,
-      activationEvent,
-      QSocketNotifier::QPrivateSignal());
-}
 #endif  // !(defined(Q_MOC_RUN))
 
 //  bool QSocketNotifier::event(QEvent *a0)

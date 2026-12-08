@@ -146,34 +146,3 @@ class TestFunctionTemplatesAnyValue(BaseTest):
     self.assertEqual(held.data().value(), 'kept')
     self.assertTrue(boxed.uglySide.isOwned())
     self.assertEqual(boxed.value(), 'kept')
-
-  def test_capture_session_objects(self) -> None:
-    """An object set by its class, as Qt's own setter of that class
-    sets it; an object of another class and None refused."""
-    from cutienator.QtCore import QTimer
-    from cutienator.QtMultimedia import (QImageCapture, QMediaCaptureSession,
-                                         QMediaRecorder)
-    session = self._orSkip(QMediaCaptureSession)
-    recorder, capture = QMediaRecorder(), QImageCapture()
-    self._orSkip(lambda: session.setObject(recorder))
-    self.assertIs(session.recorder(), recorder)
-    self.assertIs(recorder.captureSession(), session)
-    session.setObject(capture)
-    self.assertIs(session.imageCapture(), capture)
-
-    class Recorder(QMediaRecorder):
-      """A recorder of Python, taken as a QMediaRecorder."""
-
-    mine = Recorder()
-    session.setObject(mine)
-    self.assertIs(session.recorder(), mine)
-    self.assertIsNone(recorder.captureSession())
-    other = QMediaCaptureSession()
-    other.setObject(mine)
-    self.assertIs(other.recorder(), mine)
-    self.assertIsNone(session.recorder())
-    with self.assertRaises(TypeError):
-      session.setObject(QTimer())
-    with self.assertRaises(TypeError):
-      session.setObject(None)
-    self.assertIsNone(session.recorder())

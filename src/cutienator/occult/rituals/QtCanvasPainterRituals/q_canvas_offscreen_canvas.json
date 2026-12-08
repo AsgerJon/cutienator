@@ -1,8 +1,8 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtCanvasPainter/qcanvasoffscreencanvas.h, Qt 6.12.0. Edited by hand:",
-    "see the ritual file."
+    "QtCanvasPainter/qcanvasoffscreencanvas.h, Qt 6.12.0. Changes made",
+    "here are lost."
   ],
   "sigils": {
     "ritual_ZN22QCanvasOffscreenCanvasC1Ev": ["address"],
@@ -27,13 +27,13 @@
     "ritual_ZN22QCanvasOffscreenCanvas12setFillColorE6QColor": [
       "nothing", "address", "address"
     ],
-    "ritual_ZNK22QCanvasOffscreenCanvas7textureEv": ["address", "address"],
     "ritual_ZeqRK22QCanvasOffscreenCanvasS1_": [
       "bool", "address", "address"
     ],
     "ritual_ZneRK22QCanvasOffscreenCanvasS1_": [
       "bool", "address", "address"
     ],
-    "ritual_cute_offscreen_canvas_detach": ["nothing", "address"]
+    "ritual_meta_type_QCanvasOffscreenCanvas": ["address"],
+    "ritual_method_list_QCanvasOffscreenCanvas": ["address"]
   }
 }

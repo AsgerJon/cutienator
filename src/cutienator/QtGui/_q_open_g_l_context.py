@@ -51,15 +51,15 @@ class QOpenGLContext(QObject):
   -----------
 
   Every function of Qt's QOpenGLContext that has a ritual and that Python can
-  call so far, 36 names in all: 'metaObject', 'tr', 'd_func', 'setFormat',
+  call so far, 30 names in all: 'metaObject', 'tr', 'setFormat',
   'setShareContext', 'setScreen', 'create', 'isValid', 'format',
   'shareContext', 'shareGroup', 'screen', 'defaultFramebufferObject',
   'makeCurrent', 'doneCurrent', 'swapBuffers', 'getProcAddress', 'surface',
-  'currentContext', 'areSharing', 'handle', 'shareHandle', 'functions',
-  'extraFunctions', 'extensions', 'hasExtension', 'openGLModuleType',
-  'isOpenGLES', 'supportsThreadedOpenGL', 'globalShareContext',
-  'resolveInterface', 'aboutToBeDestroyed', 'textureFunctions', 'destroy',
-  'nativeInterface'. It can be made from Python, in 1 way; see '__init__'.
+  'currentContext', 'areSharing', 'functions', 'extraFunctions',
+  'extensions', 'hasExtension', 'openGLModuleType', 'isOpenGLES',
+  'supportsThreadedOpenGL', 'globalShareContext', 'resolveInterface',
+  'aboutToBeDestroyed', 'nativeInterface'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -68,8 +68,6 @@ class QOpenGLContext(QObject):
     inner workings.
   - Qt's 'int QOpenGLContext::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QOpenGLContextPrivate *QOpenGLContext::d_func() const': takes
-    in Python what 'QOpenGLContextPrivate *QOpenGLContext::d_func()' takes.
   - Qt's 'QOpenGLContext::~QOpenGLContext()': the destructor: Python never
     removes a C++ QOpenGLContext.
 

@@ -84,18 +84,6 @@ class TestLedgerByHandMixed1Core(_OrSkip, BaseTest):
     self.assertIn('qgeometryview.h, line 71', str(caught.exception))
     self.assertIn('defined nowhere', str(caught.exception))
 
-  def test_texture_data_d_func(self) -> None:
-    """'d_func' gives the address of the inside of the texture data: the
-    same each time, another for another texture data."""
-    from cutienator.Qt3DRender import Qt3DRender
-    data = Qt3DRender.QTextureData()
-    address = self._orSkip(lambda: data.d_func())
-    self.assertIsInstance(address, int)
-    self.assertNotEqual(address, 0)
-    self.assertEqual(data.d_func(), address)
-    other = Qt3DRender.QTextureData()
-    self.assertNotEqual(other.d_func(), address)
-
   def _hit(self, distance: float) -> Any:
     """Gives a new hit at the distance."""
     from cutienator.Qt3DRender import Qt3DRender

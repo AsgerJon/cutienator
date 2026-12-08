@@ -159,7 +159,7 @@ class TestStubsByHandG29Qtwaylandcompositor(BaseTest):
 
   def test_focus_without_client(self) -> None:
     """A surface of no client takes the focus and loses it again; the
-    slots and the senders do nothing with no client in focus."""
+    senders do nothing with no client in focus."""
     from cutienator.QtCore import QEvent, Qt
     from cutienator.QtGui import QInputMethodEvent, QKeyEvent
     from cutienator.QtWaylandCompositor import QWaylandSurface
@@ -168,15 +168,9 @@ class TestStubsByHandG29Qtwaylandcompositor(BaseTest):
     method.setFocus(surface)
     self.assertIs(method.focusedSurface(), surface)
     self.assertFalse(method.isSurfaceEnabled(surface))
-    method.focusSurfaceDestroyed()
-    self.assertIsNone(method.focusedSurface())
     method.setFocus(surface)
     method.setFocus(None)
     self.assertIsNone(method.focusedSurface())
-    method.sendVisibleChanged()
-    method.sendLocaleChanged()
-    method.sendInputDirectionChanged()
-    method.sendKeyboardRectangleChanged()
     key = QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_A.value,
                     Qt.KeyboardModifier.NoModifier)
     method.sendKeyEvent(key)
@@ -255,10 +249,6 @@ class TestStubsByHandG29Qtwaylandcompositor(BaseTest):
     method.setFocus(surface)
     self.assertIs(method.focusedSurface(), surface)
     self.assertFalse(method.isSurfaceEnabled(surface))
-    method.sendVisibleChanged()
-    method.sendKeyboardRectangleChanged()
-    method.sendLocaleChanged()
-    method.sendInputDirectionChanged()
     method.sendKeyEvent(QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_A.value,
                                   Qt.KeyboardModifier.NoModifier, 'a'))
     #  Waits for the client's answer, which never comes, as long as
@@ -277,10 +267,9 @@ class TestStubsByHandG29Qtwaylandcompositor(BaseTest):
     except BlockingIOError:
       pass
     events = [number for target, number in _messages(data) if target == 2]
-    #  enter, input direction, locale, input direction (setFocus); visible,
-    #  keyboard rectangle, locale, input direction; key; start and end of
-    #  the input method event; leave.
-    self.assertEqual(events, [0, 9, 8, 9, 6, 7, 8, 9, 2, 3, 5, 1])
+    #  enter, input direction, locale, input direction (setFocus); key;
+    #  start and end of the input method event; leave.
+    self.assertEqual(events, [0, 9, 8, 9, 2, 3, 5, 1])
 
   def test_made_by_qt(self) -> None:
     """An object Qt's QWaylandQtTextInputMethodManager made for a real

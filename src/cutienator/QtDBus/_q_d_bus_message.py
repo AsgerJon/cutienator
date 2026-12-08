@@ -56,8 +56,7 @@ class QDBusMessage(CuteMixin, metaclass=MetaCute):
   'isDelayedReply', 'setAutoStartService', 'autoStartService',
   'setInteractiveAuthorizationAllowed', 'isInteractiveAuthorizationAllowed',
   'setArguments', 'arguments', '__lshift__'. It can be made from Python, in 3
-  ways; see '__init__'. The data members of Qt's QDBusMessage that Python can
-  read are attributes, 1 in all: 'd_ptr'; see the section 'NAMESPACE'.
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

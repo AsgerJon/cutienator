@@ -55,18 +55,18 @@ class QAbstractOAuth(QObject):
   -----------
 
   Every function of Qt's QAbstractOAuth that has a ritual and that Python can
-  call so far, 40 names in all: 'metaObject', 'tr', 'clientIdentifier',
+  call so far, 39 names in all: 'metaObject', 'tr', 'clientIdentifier',
   'setClientIdentifier', 'token', 'setToken', 'networkAccessManager',
   'setNetworkAccessManager', 'status', 'authorizationUrl',
   'setAuthorizationUrl', 'extraTokens', 'replyHandler', 'setReplyHandler',
   'head', 'get', 'post', 'put', 'deleteResource', 'prepareRequest',
-  'modifyParametersFunction', 'setModifyParametersFunction',
-  'contentType', 'setContentType', 'grant', 'clientIdentifierChanged',
-  'tokenChanged', 'statusChanged', 'authorizationUrlChanged',
-  'extraTokensChanged', 'contentTypeChanged', 'authorizeWithBrowser',
-  'granted', 'finished', 'replyDataReceived', 'setStatus', 'callback',
-  'resourceOwnerAuthorization', 'generateRandomString', 'd_func'. It can be
-  made from Python, in 1 way; see '__init__'.
+  'modifyParametersFunction', 'setModifyParametersFunction', 'contentType',
+  'setContentType', 'grant', 'clientIdentifierChanged', 'tokenChanged',
+  'statusChanged', 'authorizationUrlChanged', 'extraTokensChanged',
+  'contentTypeChanged', 'authorizeWithBrowser', 'granted', 'finished',
+  'replyDataReceived', 'setStatus', 'callback', 'resourceOwnerAuthorization',
+  'generateRandomString'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,8 +79,6 @@ class QAbstractOAuth(QObject):
     removes a C++ QAbstractOAuth.
   - Qt's 'void QAbstractOAuth::requestFailed(const Error error)': takes a
     type Python has no way to hand over yet.
-  - Qt's 'const QAbstractOAuthPrivate *QAbstractOAuth::d_func() const': takes
-    in Python what 'QAbstractOAuthPrivate *QAbstractOAuth::d_func()' takes.
 
   What has no ritual
   ------------------

@@ -45,9 +45,9 @@ class QAbstractObjectRegistryRef(QObject):
   -----------
 
   Every function of Qt's QAbstractObjectRegistryRef that has a ritual and
-  that Python can call so far, 9 names in all: 'metaObject', 'tr', 'd_func',
-  'key', 'setKey', 'event', 'keyChanged', 'dataChanged', 'data'. It can be
-  made from Python, in 1 way; see '__init__'.
+  that Python can call so far, 8 names in all: 'metaObject', 'tr', 'key',
+  'setKey', 'event', 'keyChanged', 'dataChanged', 'data'. It can be made from
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,10 +56,6 @@ class QAbstractObjectRegistryRef(QObject):
     of Qt's own inner workings.
   - Qt's 'int QAbstractObjectRegistryRef::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QAbstractObjectRegistryRefPrivate
-    *QAbstractObjectRegistryRef::d_func() const': takes in Python what
-    'QAbstractObjectRegistryRefPrivate *QAbstractObjectRegistryRef::d_func()'
-    takes.
   - Qt's 'void QAbstractObjectRegistryRef::qt_qmlMarker_uncreatable()': one
     of Qt's own inner workings.
   - Qt's 'QAbstractObjectRegistryRef::~QAbstractObjectRegistryRef()': the

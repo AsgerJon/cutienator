@@ -55,14 +55,14 @@ class QCborMap(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCborMap that has a ritual and that Python can call
-  so far, 39 names in all: 'swap', 'toCborValue', 'size', 'isEmpty', 'clear',
+  so far, 38 names in all: 'swap', 'toCborValue', 'size', 'isEmpty', 'clear',
   'keys', 'value', '__getitem__', 'take', 'remove', 'contains', 'compare',
   'begin', 'constBegin', 'cbegin', 'end', 'constEnd', 'cend', 'erase',
   'extract', 'empty', 'find', 'constFind', 'insert', 'fromVariantMap',
   'fromVariantHash', 'fromJsonObject', 'toVariantMap', 'toVariantHash',
-  'toJsonObject', 'detach', '__eq__', '__ne__', '__lt__', '__gt__', '__le__',
-  '__ge__', 'comparesEqual_helper', 'compareThreeWay_helper'. It can be made
-  from Python, in 3 ways; see '__init__'.
+  'toJsonObject', '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__',
+  'comparesEqual_helper', 'compareThreeWay_helper'. It can be made from
+  Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

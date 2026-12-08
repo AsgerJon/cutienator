@@ -49,9 +49,7 @@ class QModelRoleDataSpan(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QModelRoleDataSpan that has a ritual and that Python
   can call so far, 7 names in all: 'size', 'length', 'data', 'begin', 'end',
   '__getitem__', 'dataForRole'. It can be made from Python, in 4 ways; see
-  '__init__'. The data members of Qt's QModelRoleDataSpan that Python can
-  read are attributes, 2 in all: 'm_modelRoleData', 'm_len'; see the section
-  'NAMESPACE'.
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

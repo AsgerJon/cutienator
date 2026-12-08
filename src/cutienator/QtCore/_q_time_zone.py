@@ -59,9 +59,7 @@ class QTimeZone(CuteMixin, metaclass=MetaCute):
   'systemTimeZone', 'utc', 'isTimeZoneIdAvailable', 'availableTimeZoneIds',
   'ianaIdToWindowsId', 'windowsIdToDefaultIanaId', 'windowsIdToIanaIds',
   '__eq__', '__ne__', '__rlshift__', 'transitions'. It can be made from
-  Python, in 6 ways; see '__init__'. The data members of Qt's QTimeZone that
-  Python can read are attributes, 1 in all: 'd'; see the section
-  'NAMESPACE'.
+  Python, in 6 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

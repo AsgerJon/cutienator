@@ -47,10 +47,10 @@ class QChronoTimer(QObject):
   -----------
 
   Every function of Qt's QChronoTimer that has a ritual and that Python can
-  call so far, 20 names in all: 'metaObject', 'tr', 'isActive', 'id',
+  call so far, 19 names in all: 'metaObject', 'tr', 'isActive', 'id',
   'setInterval', 'interval', 'remainingTime', 'setTimerType', 'timerType',
   'setSingleShot', 'isSingleShot', 'start', 'stop', 'timeout', 'timerEvent',
-  'd_func', 'bindableActive', 'bindableInterval', 'bindableSingleShot',
+  'bindableActive', 'bindableInterval', 'bindableSingleShot',
   'bindableTimerType'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
@@ -62,8 +62,6 @@ class QChronoTimer(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QChronoTimer::~QChronoTimer()': the destructor: Python never
     removes a C++ QChronoTimer.
-  - Qt's 'const QTimerPrivate *QChronoTimer::d_func() const': takes in Python
-    what 'QTimerPrivate *QChronoTimer::d_func()' takes.
 
   What has no ritual
   ------------------

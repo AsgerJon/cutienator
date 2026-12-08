@@ -519,10 +519,9 @@ class QWaveDecoder(QIODevice):
     """
     #  qint64 QWaveDecoder::readData(char *data, qint64 maxlen)
     data = self._memoryOf(data, ctypes.c_char, True)
-    ritual = 'ritual_ZN12QWaveDecoder8readDataEPcx'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN12QWaveDecoder8readDataEPcx'
-    return self.uglySide.call(ritual, data[0], maxlen)
+    return self.uglySide.call(
+        'ritual_ZN12QWaveDecoder8readDataEPcx', data[0], maxlen,
+    )
 
   @overload(bytes)
   def writeData(self, data: bytes) -> int:
@@ -540,7 +539,6 @@ class QWaveDecoder(QIODevice):
       are.
     """
     #  qint64 QWaveDecoder::writeData(const char *data, qint64 len)
-    ritual = 'ritual_ZN12QWaveDecoder9writeDataEPKcx'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN12QWaveDecoder9writeDataEPKcx'
-    return self.uglySide.call(ritual, data, len(data))
+    return self.uglySide.call(
+        'ritual_ZN12QWaveDecoder9writeDataEPKcx', data, len(data),
+    )

@@ -44,9 +44,7 @@ class QDBusContext(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QDBusContext that has a ritual and that Python can
   call so far, 6 names in all: 'calledFromDBus', 'connection', 'message',
   'isDelayedReply', 'setDelayedReply', 'sendErrorReply'. It can be made from
-  Python, in 2 ways; see '__init__'. The data members of Qt's QDBusContext
-  that Python can read are attributes, 1 in all: 'd_ptr'; see the section
-  'NAMESPACE'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

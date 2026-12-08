@@ -1,5 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtSerialPort/qserialport.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-08 (Qt's public API alone): the ritual of
+//  handle spells its type as what handle() gives, not by the private name
+//  Handle.
+#include <utility>
 #include <QtSerialPort/qserialport.h>
 #include <QtCore/qstring.h>
 #include <QtSerialPort/qserialportinfo.h>
@@ -883,9 +887,11 @@ void ritual_ZN11QSerialPort26setSettingsRestoredOnCloseEb(
 }
 
 //  Handle QSerialPort::handle() const
+//  Its type is spelled as what Qt's public handle() gives, not by the name
+//  Qt declares private, Handle (by hand on 2026-12-08).
 extern "C" Q_DECL_EXPORT
-QSerialPort::Handle ritual_ZNK11QSerialPort6handleEv(
-    const QSerialPort *self) {
+decltype(std::declval<const QSerialPort &>().handle())
+ritual_ZNK11QSerialPort6handleEv(const QSerialPort *self) {
   return self->handle();
 }
 

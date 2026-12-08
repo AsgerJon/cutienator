@@ -347,14 +347,6 @@ qsizetype ritual_ZNK10QtTaskTree8QBarrier7currentEv(
   return self->current();
 }
 
-//  void QtTaskTree::QBarrier::done(QtTaskTree::DoneResult success,
-//      QPrivateSignal a1)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN10QtTaskTree8QBarrier4doneENS_10DoneResultENS0_14QPrivateSignalE(
-    QtTaskTree::QBarrier *self,
-    QtTaskTree::DoneResult success) {
-  self->done(success, QtTaskTree::QBarrier::QPrivateSignal());
-}
 
 //  bool QtTaskTree::QBarrier::event(QEvent *event)
 extern "C" Q_DECL_EXPORT

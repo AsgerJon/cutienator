@@ -10,9 +10,6 @@
     "ritual_ZN20QAccelerometerFilter6filterEP14QSensorReading": [
       "bool", "address", "address"
     ],
-    "ritual_meta_type_QAccelerometerFilter": ["address"],
-    "ritual_own_ZN20QAccelerometerFilter6filterEP14QSensorReading": [
-      "bool", "address", "address"
-    ]
+    "ritual_meta_type_QAccelerometerFilter": ["address"]
   }
 }

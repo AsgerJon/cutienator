@@ -19,15 +19,14 @@ from . import QAbstractItemView, QTreeView, QWidget
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtCore import QAbstractItemModel, QEvent, QMetaObject, QMimeData
-  from ..QtCore import QModelIndex, QPoint, QRect
+  from ..QtCore import QEvent, QMetaObject, QMimeData, QModelIndex, QPoint
+  from ..QtCore import QRect
   from ..QtGui import QDropEvent
   from . import QTreeWidgetItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QAbstractItemModel = WAIT['QAbstractItemModel']
   QDropEvent = WAIT['QDropEvent']
   QEvent = WAIT['QEvent']
   QMimeData = WAIT['QMimeData']
@@ -52,7 +51,7 @@ class QTreeWidget(QTreeView):
   -----------
 
   Every function of Qt's QTreeWidget that has a ritual and that Python can
-  call so far, 61 names in all: 'metaObject', 'tr', 'columnCount',
+  call so far, 60 names in all: 'metaObject', 'tr', 'columnCount',
   'setColumnCount', 'invisibleRootItem', 'topLevelItem', 'topLevelItemCount',
   'insertTopLevelItem', 'addTopLevelItem', 'takeTopLevelItem',
   'indexOfTopLevelItem', 'insertTopLevelItems', 'addTopLevelItems',
@@ -67,8 +66,8 @@ class QTreeWidget(QTreeView):
   'itemClicked', 'itemDoubleClicked', 'itemActivated', 'itemEntered',
   'itemChanged', 'itemExpanded', 'itemCollapsed', 'currentItemChanged',
   'itemSelectionChanged', 'event', 'mimeTypes', 'mimeData', 'dropMimeData',
-  'supportedDropActions', 'dropEvent', 'setModel'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'supportedDropActions', 'dropEvent'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -83,7 +82,7 @@ class QTreeWidget(QTreeView):
   What has no ritual
   ------------------
 
-  6 of the 74 functions Qt declares: 4 not a gap; 2 forbidden.
+  7 of the 74 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -1076,27 +1075,6 @@ class QTreeWidget(QTreeView):
         'ActionEE',
         actions.value,
     )
-
-  @overload(QAbstractItemModel)
-  @overload(NoneType)
-  def setModel(self, model: Optional[QAbstractItemModel]) -> None:
-    """
-    Calls Qt's 'void QTreeWidget::setModel(QAbstractItemModel *model)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtreewidget.html#setModel
-
-    Parameters
-    ----------
-
-    model : Optional[QAbstractItemModel]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QTreeWidget::setModel(QAbstractItemModel *model)
-    ritual = 'ritual_ZN11QTreeWidget8setModelEP18QAbstractItemModel'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN11QTreeWidget8setModelEP18QAbstractItemModel'
-    self.uglySide.call(ritual, self._addressOf(model))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

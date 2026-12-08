@@ -238,14 +238,6 @@
     "ritual_ZN8QVariant8setValueI7QStringvEEvOT_": [
       "nothing", "address", "text"
     ],
-    "ritual_ZN8QVariant9typedDataIiEEPT_v": ["address", "address"],
-    "ritual_ZN8QVariant9typedDataIdEEPT_v": ["address", "address"],
-    "ritual_ZN8QVariant9typedDataIbEEPT_v": ["address", "address"],
-    "ritual_ZN8QVariant9typedDataI7QStringEEPT_v": ["address", "address"],
-    "ritual_ZNK8QVariant9typedDataIiEEPKT_v": ["address", "address"],
-    "ritual_ZNK8QVariant9typedDataIdEEPKT_v": ["address", "address"],
-    "ritual_ZNK8QVariant9typedDataIbEEPKT_v": ["address", "address"],
-    "ritual_ZNK8QVariant9typedDataI7QStringEEPKT_v": ["address", "address"],
     "ritual_ZNKR8QVariant5valueIiEET_v": ["int", "address"],
     "ritual_ZNKR8QVariant5valueIdEET_v": ["double", "address"],
     "ritual_ZNKR8QVariant5valueIbEET_v": ["bool", "address"],

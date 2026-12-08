@@ -5,8 +5,7 @@ QtROServerFactory binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtRemoteObjects/qconnectionfactories.h, Qt 6.12.0. Changes made here are
-#  lost, save 'registerType', '_findServerCreator', written by hand on
-#  2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  lost.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -18,7 +17,7 @@ from ..cute import CuteMixin, MetaCute, WAIT
 from ..occult import Rituals
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Any, Never, Optional
+  from typing import Never, Optional
 
   from ..QtCore import QObject, QUrl
   from . import QConnectionAbstractServer
@@ -47,8 +46,8 @@ class QtROServerFactory(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtROServerFactory that has a ritual and that Python
-  can call so far, 4 names in all: 'instance', 'create', 'isValid',
-  'registerType'. It can be made from Python, in 1 way; see '__init__'.
+  can call so far, 3 names in all: 'instance', 'create', 'isValid'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,10 +58,7 @@ class QtROServerFactory(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  1 of the 7 functions Qt declares: 1 leans on 'vtable for TcpServerImpl',
-  which Qt's source does not mark for use from outside Qt and has no code for
-  that could be taken. Its template, 'registerType', has a ritual written by
-  hand.
+  2 of the 7 functions Qt declares: 1 a template; 1 not a gap.
 
   What to expect
   --------------
@@ -76,13 +72,9 @@ class QtROServerFactory(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QtROServerFactory back gives a copy the ritual made
     for Python, in a new cute QtROServerFactory.
-  - Qt's template choosing a type at the call, 'registerType', is written by
-    hand: the type is an argument, after the id, as
-    'registerType<MyServer>(id)' is 'registerType(id, MyServer)'. Qt then
-    makes a server for an address of that scheme by calling the class with
-    the parent, as C++'s 'new MyServer(parent)'. The class is held as long
-    as the program runs: Qt never says that it lets go of it. What making
-    the server raises is raised where Python was.
+  - Each name of Qt's QtROServerFactory that has no cute function yet,
+    'registerType', holds a function that raises 'NotImplementedError', and
+    its docstring says why.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -263,100 +255,13 @@ class QtROServerFactory(CuteMixin, metaclass=MetaCute):
         'ritual_ZN17QtROServerFactory7isValidERK4QUrl', self._valueOf(url),
     )
 
-  @overload(str, type)
-  def registerType(self, id: str, cls: type) -> None:
-    """
-    Has the factory make servers of a class for the addresses of a scheme,
-    as Qt's template 'void QtROServerFactory::registerType<T>(const QString
-    &id)': 'registerType<MyServer>(id)' is 'registerType(id, MyServer)'.
-    Written by hand, on a ritual written by hand.
-
-    Qt keeps, under the id, a function making a 'T' with the parent it is
-    handed, 'new T(parent)'. Here that function calls the class,
-    'cls(parent)', when Qt asks for a server, as 'create' and
-    QRemoteObjectHost do for an address whose scheme is the id. Qt takes
-    the server made over. What making it raises is raised where Python
-    was, by 'Rituals.keepException', and Qt is given no server.
-
-    Qt never says that it lets go of the function: the factory, and every
-    copy of it, holds it under the id until another class is registered
-    there. So the class is held as long as the program runs.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qtroserverfactory.html#registerType
-
-    Parameters
-    ----------
-
-    id : str
-      The scheme of the addresses, as 'tcp' is that of 'tcp://host:1'.
-
-    cls : type
-      The class of the servers: one built on QConnectionAbstractServer
-      that writes every abstract method of it and is made from a parent,
-      a QObject or None.
-
-    Raises
-    ------
-
-    TypeError
-      'cls' is no class built on QConnectionAbstractServer, or leaves an
-      abstract method unwritten ('MissingImplementation'): the C++
-      compiler refuses both.
-    """
-    import ctypes
-    from worktoy.waitaminute.meta import MissingImplementation
-    from . import QConnectionAbstractServer
-    if not issubclass(cls, QConnectionAbstractServer):
-      infoSpec = """Qt's 'QtROServerFactory::registerType' takes a class
-      built on QConnectionAbstractServer, not '%s'."""
-      raise TypeError(' '.join((infoSpec % cls.__name__).split()))
-    #  Qt's abstract methods of QConnectionAbstractServer: the C++
-    #  compiler makes no 'new T(parent)' of a class leaving one unwritten.
-    #  worktoy's '__missing_implementations__' misses one written under
-    #  '@overload', as 'listen', so each is asked by its name.
-    order = cls.__mro__[:cls.__mro__.index(QConnectionAbstractServer)]
-    unwritten = [name for name in (
-        'hasPendingConnections', 'address', 'listen', 'serverError',
-        'close', 'configureNewConnection') if not any(
-        CuteMixin._wroteItself(one, name) for one in order)]
-    if unwritten:
-      raise MissingImplementation(cls, *unwritten)
-    call = QtROServerFactory._findServerCreator(cls)
-    #  m_creatorFuncs[id] = [](QObject *parent) { return new T(parent); };
-    self.uglySide.call(
-        'ritual_cute_register_server_type', id,
-        ctypes.cast(call, ctypes.c_void_p).value)
-
   @staticmethod
-  def _findServerCreator(cls: type) -> Any:
-    """Gives the function of C that makes a server of the class for Qt,
-    as 'registerType' hands it over: called with the address of the
-    parent, it gives that of a new 'cls(parent)', which Qt takes over, or
-    none where making it raised, the exception kept by
-    'Rituals.keepException'. One for each class, made at the first asking
-    and held on QtROServerFactory as long as the program runs, as Qt
-    holds its address. Written by hand."""
-    import ctypes
-    held = vars(QtROServerFactory).get('__server_creators__', None)
-    if held is None:
-      held = dict()
-      type.__setattr__(QtROServerFactory, '__server_creators__', held)
-    if cls in held:
-      return held[cls]
-
-    def create(parent: Optional[int]) -> Optional[int]:
-      """Called by Qt, as the function 'registerType<T>' keeps."""
-      if Rituals.hasKeptException():
-        return None
-      try:
-        from ..QtCore import QObject
-        made = cls(QObject._cuteAt(parent))
-        return CuteMixin._addressOf(made, 'QConnectionAbstractServer')
-      except BaseException as exception:
-        Rituals.keepException(exception)
-        return None
-
-    shape = ctypes.CFUNCTYPE(ctypes.c_void_p, ctypes.c_void_p)
-    held[cls] = shape(create)
-    return held[cls]
+  def registerType(*__, **_) -> Never:
+    """
+    Qt's 'QtROServerFactory::registerType': a template: a pattern and no
+    single function.
+    """
+    raise NotImplementedError(
+        "'QtROServerFactory.registerType' has no cute function yet. Qt's "
+        "'QtROServerFactory::registerType': a template: a pattern and no "
+        "single function.")

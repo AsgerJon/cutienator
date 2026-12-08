@@ -45,8 +45,8 @@ class QShortcut(QObject):
   -----------
 
   Every function of Qt's QShortcut that has a ritual and that Python can call
-  so far, 19 names in all: 'metaObject', 'tr', 'd_func', 'setKey', 'key',
-  'setKeys', 'keys', 'setEnabled', 'isEnabled', 'setContext', 'context',
+  so far, 18 names in all: 'metaObject', 'tr', 'setKey', 'key', 'setKeys',
+  'keys', 'setEnabled', 'isEnabled', 'setContext', 'context',
   'setAutoRepeat', 'autoRepeat', 'id', 'setWhatsThis', 'whatsThis',
   'activated', 'activatedAmbiguously', 'event'. It can be made from Python,
   in 3 ways; see '__init__'.
@@ -58,8 +58,6 @@ class QShortcut(QObject):
     inner workings.
   - Qt's 'int QShortcut::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QShortcutPrivate *QShortcut::d_func() const': takes in Python
-    what 'QShortcutPrivate *QShortcut::d_func()' takes.
   - Qt's 'QShortcut::~QShortcut()': the destructor: Python never removes a
     C++ QShortcut.
 

@@ -200,18 +200,3 @@ class TestLedgerByHandQtcore1(BaseTest):
     self.assertEqual(list(made), given)
 
   #  QOperatingSystemVersionBase
-
-  def test_current_impl(self) -> None:
-    """Qt's own code asked afresh gives what 'current' kept."""
-    from cutienator.QtCore import QOperatingSystemVersionBase
-    kept = QOperatingSystemVersionBase.current()
-    asked = self._orSkip(QOperatingSystemVersionBase.current_impl)
-    self.assertIsInstance(asked, QOperatingSystemVersionBase)
-    self.assertIsNot(asked, kept)
-    self.assertEqual(asked.type(), kept.type())
-    self.assertEqual(asked.type(), QOperatingSystemVersionBase.currentType())
-    self.assertEqual(
-        (asked.majorVersion(), asked.minorVersion(), asked.microVersion()),
-        (kept.majorVersion(), kept.minorVersion(), kept.microVersion()))
-    if sys.platform.startswith('linux'):
-      self.assertEqual(asked.segmentCount(), 0)

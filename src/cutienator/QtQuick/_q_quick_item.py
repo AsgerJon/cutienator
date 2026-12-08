@@ -80,7 +80,7 @@ class QQuickItem(QObject, QQmlParserStatus):
   -----------
 
   Every function of Qt's QQuickItem that has a ritual and that Python can
-  call so far, 188 names in all: 'metaObject', 'tr', 'window', 'parentItem',
+  call so far, 187 names in all: 'metaObject', 'tr', 'window', 'parentItem',
   'setParentItem', 'stackBefore', 'stackAfter', 'childrenRect', 'childItems',
   'clip', 'setClip', 'state', 'setState', 'baselineOffset',
   'setBaselineOffset', 'x', 'y', 'position', 'setX', 'setY', 'setPosition',
@@ -124,9 +124,9 @@ class QQuickItem(QObject, QQmlParserStatus):
   'mouseUngrabEvent', 'touchUngrabEvent', 'wheelEvent', 'touchEvent',
   'hoverEnterEvent', 'hoverMoveEvent', 'hoverLeaveEvent', 'dragEnterEvent',
   'dragMoveEvent', 'dragLeaveEvent', 'dropEvent', 'childMouseEventFilter',
-  'updatePaintNode', 'releaseResources', 'updatePolish', 'd_func',
-  'bindableHeight', 'bindableWidth', 'bindableX', 'bindableY', 'transform'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  'updatePaintNode', 'releaseResources', 'updatePolish', 'bindableHeight',
+  'bindableWidth', 'bindableX', 'bindableY', 'transform'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -141,8 +141,6 @@ class QQuickItem(QObject, QQmlParserStatus):
     QSize &targetSize)': gives a type Python has no way to take yet.
   - Qt's 'QDebug operator<<(QDebug debug, QQuickItem *item)': an operator
     between other classes, written inside this one.
-  - Qt's 'const QQuickItemPrivate *QQuickItem::d_func() const': takes in
-    Python what 'QQuickItemPrivate *QQuickItem::d_func()' takes.
 
   What has no ritual
   ------------------

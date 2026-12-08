@@ -37,10 +37,10 @@ class QTextureDataUpdate(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt3DRender::QTextureDataUpdate that has a ritual and
-  that Python can call so far, 17 names in all: 'swap', 'x', 'y', 'z',
+  that Python can call so far, 16 names in all: 'swap', 'x', 'y', 'z',
   'layer', 'mipLevel', 'face', 'data', 'setX', 'setY', 'setZ', 'setLayer',
-  'setMipLevel', 'setFace', 'setData', '__eq__', 'd_func'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  'setMipLevel', 'setFace', 'setData', '__eq__'. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,10 +54,6 @@ class QTextureDataUpdate(CuteMixin, metaclass=MetaCute):
   - Qt's 'Qt3DRender::QTextureDataUpdate::~QTextureDataUpdate()': the
     destructor: Python removes its C++ Qt3DRender::QTextureDataUpdate by it,
     and has no other use for it.
-  - Qt's 'const QTextureDataUpdatePrivate
-    *Qt3DRender::QTextureDataUpdate::d_func() const': takes in Python what
-    'QTextureDataUpdatePrivate *Qt3DRender::QTextureDataUpdate::d_func()'
-    takes.
 
   What to expect
   --------------

@@ -51,13 +51,11 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWaylandIviSurface that has a ritual and that Python
-  can call so far, 19 names in all: 'metaObject', 'tr', 'd_func',
-  'appendFunction', 'countFunction', 'atFunction', 'clearFunction',
-  'initialize', 'surface', 'iviId', 'interface', 'interfaceName', 'role',
-  'fromResource', 'sendConfigure', 'createIntegration', 'surfaceChanged',
-  'iviIdChanged', 'data'. It can be made from Python, in 2 ways; see
-  '__init__'. The data members of Qt's QWaylandIviSurface that Python can
-  read are attributes, 1 in all: 'm_children'; see the section 'NAMESPACE'.
+  can call so far, 18 names in all: 'metaObject', 'tr', 'appendFunction',
+  'countFunction', 'atFunction', 'clearFunction', 'initialize', 'surface',
+  'iviId', 'interface', 'interfaceName', 'role', 'fromResource',
+  'sendConfigure', 'createIntegration', 'surfaceChanged', 'iviIdChanged',
+  'data'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,9 +64,6 @@ class QWaylandIviSurface(CuteMixin, metaclass=MetaCute):
     own inner workings.
   - Qt's 'int QWaylandIviSurface::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QWaylandIviSurfacePrivate *QWaylandIviSurface::d_func()
-    const': takes in Python what 'QWaylandIviSurfacePrivate
-    *QWaylandIviSurface::d_func()' takes.
 
   What has no ritual
   ------------------

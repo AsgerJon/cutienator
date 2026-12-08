@@ -43,7 +43,7 @@ class QMetaSequence(QMetaContainer):
   -----------
 
   Every function of Qt's QMetaSequence that has a ritual and that Python can
-  call so far, 34 names in all: 'valueMetaType', 'isSortable',
+  call so far, 32 names in all: 'valueMetaType', 'isSortable',
   'canAddValueAtBegin', 'addValueAtBegin', 'canAddValueAtEnd',
   'addValueAtEnd', 'canRemoveValueAtBegin', 'removeValueAtBegin',
   'canRemoveValueAtEnd', 'removeValueAtEnd', 'canGetValueAtIndex',
@@ -53,8 +53,8 @@ class QMetaSequence(QMetaContainer):
   'canInsertValueAtIterator', 'insertValueAtIterator',
   'canEraseValueAtIterator', 'eraseValueAtIterator',
   'canEraseRangeAtIterator', 'eraseRangeAtIterator',
-  'canGetValueAtConstIterator', 'valueAtConstIterator', 'iface', '__eq__',
-  '__ne__', 'd'. It can be made from Python, in 3 ways; see '__init__'.
+  'canGetValueAtConstIterator', 'valueAtConstIterator', '__eq__', '__ne__'.
+  It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

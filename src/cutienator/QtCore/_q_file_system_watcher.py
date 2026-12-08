@@ -37,10 +37,9 @@ class QFileSystemWatcher(QObject):
   -----------
 
   Every function of Qt's QFileSystemWatcher that has a ritual and that Python
-  can call so far, 10 names in all: 'metaObject', 'tr', 'addPath',
-  'addPaths', 'removePath', 'removePaths', 'files', 'directories',
-  'fileChanged', 'directoryChanged'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  can call so far, 8 names in all: 'metaObject', 'tr', 'addPath', 'addPaths',
+  'removePath', 'removePaths', 'files', 'directories'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,7 +54,7 @@ class QFileSystemWatcher(QObject):
   What has no ritual
   ------------------
 
-  4 of the 19 functions Qt declares: 4 not a gap.
+  6 of the 19 functions Qt declares: 6 not a gap.
 
   What to expect
   --------------
@@ -400,49 +399,3 @@ class QFileSystemWatcher(QObject):
         self._valueOf(files),
     )
     return QStringList._cuteOwning(address)
-
-  @overload(str)
-  def fileChanged(self, path: str) -> None:
-    """
-    Calls Qt's 'void QFileSystemWatcher::fileChanged(const QString &path,
-    QPrivateSignal a1)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qfilesystemwatcher.html#fileChanged
-
-    Parameters
-    ----------
-
-    path : str
-      Passed on as it is: a QString is made of it for the call.
-    """
-    #  void QFileSystemWatcher::fileChanged(const QString &path,
-    #      QPrivateSignal a1)
-    self.uglySide.call(
-        'ritual_ZN18QFileSystemWatcher11fileChangedERK7QStringNS_14QPrivate'
-        'SignalE',
-        path,
-    )
-
-  @overload(str)
-  def directoryChanged(self, path: str) -> None:
-    """
-    Calls Qt's 'void QFileSystemWatcher::directoryChanged(const QString
-    &path, QPrivateSignal a1)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qfilesystemwatcher.html#directoryChanged
-
-    Parameters
-    ----------
-
-    path : str
-      Passed on as it is: a QString is made of it for the call.
-    """
-    #  void QFileSystemWatcher::directoryChanged(const QString &path,
-    #      QPrivateSignal a1)
-    self.uglySide.call(
-        'ritual_ZN18QFileSystemWatcher16directoryChangedERK7QStringNS_14QPr'
-        'ivateSignalE',
-        path,
-    )

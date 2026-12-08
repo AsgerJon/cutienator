@@ -55,21 +55,17 @@ class QStringView(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QStringView that has a ritual and that Python can
-  call so far, 67 names in all: 'lengthHelperPointer', 'castHelper',
-  'toString', 'maxSize', 'size', 'data', 'constData', 'utf16', '__getitem__',
-  'toLatin1', 'toUtf8', 'toLocal8Bit', 'toUcs4', 'at', 'mid', 'left',
-  'right', 'first', 'last', 'sliced', 'chopped', 'truncate', 'chop',
-  'trimmed', 'slice', 'compare', 'localeAwareCompare', 'startsWith',
-  'endsWith', 'indexOf', 'contains', 'count', 'lastIndexOf', 'isRightToLeft',
-  'isValidUtf16', 'isUpper', 'isLower', 'toShort', 'toUShort', 'toInt',
-  'toUInt', 'toLong', 'toULong', 'toLongLong', 'toULongLong', 'toFloat',
-  'toDouble', 'toWCharArray', 'split', 'begin', 'end', 'cbegin', 'cend',
-  'empty', 'front', 'back', 'max_size', 'constBegin', 'constEnd', 'isNull',
-  'isEmpty', 'length', 'verify', 'compare_single_char_helper',
-  'equal_helper', 'compare_helper', '__str__'. It can be made from
-  Python, in 4 ways; see '__init__'. The data members of Qt's QStringView
-  that Python can read are attributes, 2 in all: 'm_size', 'm_data'; see
-  the section 'NAMESPACE'.
+  call so far, 61 names in all: 'toString', 'maxSize', 'size', 'data',
+  'constData', 'utf16', '__getitem__', 'toLatin1', 'toUtf8', 'toLocal8Bit',
+  'toUcs4', 'at', 'mid', 'left', 'right', 'first', 'last', 'sliced',
+  'chopped', 'truncate', 'chop', 'trimmed', 'slice', 'compare',
+  'localeAwareCompare', 'startsWith', 'endsWith', 'indexOf', 'contains',
+  'count', 'lastIndexOf', 'isRightToLeft', 'isValidUtf16', 'isUpper',
+  'isLower', 'toShort', 'toUShort', 'toInt', 'toUInt', 'toLong', 'toULong',
+  'toLongLong', 'toULongLong', 'toFloat', 'toDouble', 'toWCharArray',
+  'split', 'begin', 'end', 'cbegin', 'cend', 'empty', 'front', 'back',
+  'max_size', 'constBegin', 'constEnd', 'isNull', 'isEmpty', 'length',
+  '__str__'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -200,8 +196,6 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     an operator between other classes, written inside this one.
   - Qt's 'QStringView::~QStringView()': the destructor: Python removes its
     C++ QStringView by it, and has no other use for it.
-  - Qt's 'writes the data member const storage_type * QStringView::m_data': a
-    data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -241,14 +235,13 @@ class QStringView(CuteMixin, metaclass=MetaCute):
   - Qt's conversion operator 'operator std::u16string_view()', which C++
     calls by itself wherever a std::u16string_view is taken, is '__str__',
     written by hand: "str(QStringView.fromArray('abc'))" gives 'abc'.
-  - The conversion operators to QStringView of Qt's QtPrivate::QXmlString
-    and of QtCore5Compat's QStringRef are written by hand, as two more
-    ways of '__init__': 'QStringView(ref)' makes a view of the letters the
-    QStringRef reads. The view keeps the object it was made of for as long
-    as it lives. '__implicit_from__' names both, for a cute function
-    whose signature names QStringView. Where Qt takes a QStringView, a
-    cute function takes a str today and refuses a QXmlString or a
-    QStringRef: give it 'str(QStringView(x))' there.
+  - Qt's conversion operator to QStringView of QtCore5Compat's QStringRef
+    is written by hand, as one more way of '__init__': 'QStringView(ref)'
+    makes a view of the letters the QStringRef reads. The view keeps the
+    QStringRef for as long as it lives. '__implicit_from__' names it, for a
+    cute function whose signature names QStringView. Where Qt takes a
+    QStringView, a cute function takes a str today and refuses a
+    QStringRef: give it 'str(QStringView(ref))' there.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -277,7 +270,7 @@ class QStringView(CuteMixin, metaclass=MetaCute):
   #  the one argument of each constructor Qt does not declare 'explicit'. A
   #  call given one of these where a QStringView is taken makes one of it;
   #  see 'CuteSpace'.
-  __implicit_from__ = ('str', 'QtPrivate::QXmlString', 'QStringRef',)
+  __implicit_from__ = ('str', 'QStringRef',)
 
   #  Qt's '~QStringView()'. Naming it makes this a value class: Python owns
   #  every C++ QStringView behind a cute one, and removes it by this ritual.
@@ -2383,31 +2376,6 @@ class QStringView(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN11QStringViewC1ERKS_', other,
     ))
 
-  @overload(WAIT['QtPrivate.QXmlString'])
-  def __init__(self, other: object) -> None:
-    """
-    Notes what was given, for Qt's 'QStringView
-    QtPrivate::QXmlString::operator QStringView() const', which is called
-    at the first use: a view of the letters the QXmlString holds, read
-    where they are, as C++ makes it unasked wherever a QStringView is
-    taken. Written by hand, on the ritual written by hand
-    'ritual_cute_xml_string_string_view'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qstringview.html
-
-    Parameters
-    ----------
-
-    other : QtPrivate.QXmlString
-      The text, which the view keeps for as long as it lives.
-    """
-    #  QStringView QtPrivate::QXmlString::operator QStringView() const
-    self._noteCreation(QStringView, lambda: Rituals.callFrom(
-        'QtCore', 'ritual_cute_xml_string_string_view',
-        self._valueOf(other),
-    ))
-    self.__kept_bytes__ = (other,)
-
   @overload(WAIT['QStringRef'])
   def __init__(self, other: object) -> None:
     """
@@ -2593,17 +2561,6 @@ class QStringView(CuteMixin, metaclass=MetaCute):
         'QStringView::arg', self, args)
 
   @staticmethod
-  def castHelper(*__, **_) -> Never:
-    """
-    Qt's 'QStringView::castHelper': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QStringView.castHelper' has no cute function yet. Qt's "
-        "'QStringView::castHelper': a template: a pattern and no single "
-        "function.")
-
-  @staticmethod
   def crbegin(*__, **_) -> Never:
     """
     Qt's 'const_reverse_iterator QStringView::crbegin() const': gives an
@@ -2690,17 +2647,6 @@ class QStringView(CuteMixin, metaclass=MetaCute):
     view = QStringView._cuteOwning(made)
     view.__kept_bytes__ = (keeper,)
     return view
-
-  @staticmethod
-  def lengthHelperPointer(*__, **_) -> Never:
-    """
-    Qt's 'QStringView::lengthHelperPointer': a template: a pattern and no
-    single function.
-    """
-    raise NotImplementedError(
-        "'QStringView.lengthHelperPointer' has no cute function yet. Qt's "
-        "'QStringView::lengthHelperPointer': a template: a pattern and no "
-        "single function.")
 
   @staticmethod
   def rbegin(*__, **_) -> Never:

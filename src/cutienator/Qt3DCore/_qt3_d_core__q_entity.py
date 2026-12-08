@@ -40,9 +40,9 @@ class QEntity(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DCore::QEntity that has a ritual and that Python
-  can call so far, 8 names in all: 'metaObject', 'tr', 'components',
-  'addComponent', 'removeComponent', 'parentEntity', 'onParentChanged',
-  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
+  can call so far, 6 names in all: 'metaObject', 'tr', 'components',
+  'addComponent', 'removeComponent', 'parentEntity'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -53,8 +53,6 @@ class QEntity(Qt3DCore.QNode):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DCore::QEntity::~QEntity()': the destructor: Python never
     removes a C++ Qt3DCore::QEntity.
-  - Qt's 'const QEntityPrivate *Qt3DCore::QEntity::d_func() const': takes in
-    Python what 'QEntityPrivate *Qt3DCore::QEntity::d_func()' takes.
 
   What has no ritual
   ------------------

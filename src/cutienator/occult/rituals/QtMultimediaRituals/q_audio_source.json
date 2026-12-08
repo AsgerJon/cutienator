@@ -59,9 +59,6 @@
     "ritual_method_list_QAudioSource": ["address"],
     "ritual_cute_audio_source_start": [
       "nothing", "address", "address", "address", "address", "int"
-    ],
-    "ritual_cute_audio_source_start_abi": [
-      "nothing", "address", "address", "address", "address", "int"
     ]
   }
 }

@@ -47,13 +47,13 @@ class QGeoSatelliteInfoSource(QObject):
   -----------
 
   Every function of Qt's QGeoSatelliteInfoSource that has a ritual and that
-  Python can call so far, 20 names in all: 'metaObject', 'tr',
+  Python can call so far, 19 names in all: 'metaObject', 'tr',
   'createDefaultSource', 'createSource', 'availableSources', 'sourceName',
   'setUpdateInterval', 'updateInterval', 'minimumUpdateInterval', 'error',
   'setBackendProperty', 'backendProperty', 'startUpdates', 'stopUpdates',
   'requestUpdate', 'satellitesInViewUpdated', 'satellitesInUseUpdated',
-  'errorOccurred', 'd_func', 'bindableUpdateInterval'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'errorOccurred', 'bindableUpdateInterval'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,10 +64,6 @@ class QGeoSatelliteInfoSource(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QGeoSatelliteInfoSource::~QGeoSatelliteInfoSource()': the
     destructor: Python never removes a C++ QGeoSatelliteInfoSource.
-  - Qt's 'const QGeoSatelliteInfoSourcePrivate
-    *QGeoSatelliteInfoSource::d_func() const': takes in Python what
-    'QGeoSatelliteInfoSourcePrivate *QGeoSatelliteInfoSource::d_func()'
-    takes.
 
   What has no ritual
   ------------------

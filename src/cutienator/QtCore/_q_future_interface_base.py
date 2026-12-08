@@ -51,7 +51,7 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QFutureInterfaceBase that has a ritual and that
-  Python can call so far, 67 names in all: 'reportStarted', 'reportFinished',
+  Python can call so far, 65 names in all: 'reportStarted', 'reportFinished',
   'reportCanceled', 'reportException', 'reportResultsReady', 'setRunnable',
   'setThreadPool', 'threadPool', 'setFilterMode', 'setProgressRange',
   'progressMinimum', 'progressMaximum', 'isProgressUpdateNeeded',
@@ -64,13 +64,11 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
   'setAddResultsIfCanceledEnabled', 'isAddResultsIfCanceledEnabled',
   'setSuspended', 'toggleSuspended', 'reportSuspended', 'setThrottled',
   'waitForFinished', 'waitForNextResult', 'waitForResult', 'waitForResume',
-  'suspendIfRequested', 'mutex', 'hasException', 'exceptionStore',
-  'resultStoreBase', '__eq__', '__ne__', 'swap', 'isChainCanceled', 'refT',
-  'derefT', 'reset', 'rethrowPossibleException', 'setContinuation',
-  'cleanContinuation', 'runContinuation', 'setLaunchAsync', 'launchAsync',
-  'isRunningOrPending', 'get'. It can be made from Python, in 2 ways; see
-  '__init__'. The data members of Qt's QFutureInterfaceBase that Python can
-  read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+  'suspendIfRequested', 'mutex', 'hasException', '__eq__', '__ne__', 'swap',
+  'isChainCanceled', 'refT', 'derefT', 'reset', 'rethrowPossibleException',
+  'setContinuation', 'cleanContinuation', 'runContinuation',
+  'setLaunchAsync', 'launchAsync', 'isRunningOrPending', 'get'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -88,10 +86,6 @@ class QFutureInterfaceBase(CuteMixin, metaclass=MetaCute):
     for it.
   - Qt's 'void QFutureInterfaceBase::reportException(std::exception_ptr e)':
     takes a type Python has no way to hand over yet.
-  - Qt's 'const QtPrivate::ResultStoreBase
-    &QFutureInterfaceBase::resultStoreBase() const': takes in Python what
-    'QtPrivate::ResultStoreBase &QFutureInterfaceBase::resultStoreBase()'
-    takes.
 
   What has no ritual
   ------------------

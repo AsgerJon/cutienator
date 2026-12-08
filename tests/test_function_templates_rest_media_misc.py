@@ -2,18 +2,19 @@
 TestFunctionTemplatesRestMediaMisc tests templates of Qt written by hand
 on 2026-12-06 in QtMultimedia, QtCanvasPainter, QtTextToSpeech, QtSensors
 and QtScxml: 'asKeyValueRange' of QMediaMetaData, whose range is a list
-of pairs; 'findVoices', 'voiceMatches' and 'synthesize' of QTextToSpeech;
-'setReading' of QSensorBackend, whose class comes after the reading;
+of pairs; 'findVoices', its helper '_voiceMatches' (Qt's private
+'voiceMatches'), and 'synthesize' of QTextToSpeech;
 'onEntry' and 'onExit' of QScxmlStateMachine, whose 'std::function' is a
 function of Python; 'grabCanvas' of the three classes of QtCanvasPainter
-that have it; and 'startImpl' of QAudioSink and QAudioSource. They run
+that have it; and 'start' of QAudioSink and QAudioSource with a function
+(until 2026-12-08 named 'startImpl'). They run
 against the real target files. Where a check stands on a ritual the
 target files here do not have yet (one written by hand on 2026-12-06),
 or on a part of Qt this machine does not have, it is skipped, saying so:
 the four horsemen build them.
 
 What no machine without a sound device can do is said where it is: Qt
-never calls the function of 'startImpl' there, so the functions of C Qt
+never calls the function of 'start' there, so the functions of C Qt
 would call are called as Qt calls them.
 """
 #  Apache-2.0 license
@@ -211,31 +212,31 @@ class TestFunctionTemplatesRestMediaMisc(BaseTest):
     from cutienator.QtTextToSpeech import QVoice
     speech = self._speech()
     voice = speech.findVoices('Bob')[0]
-    self.assertIs(speech.voiceMatches(voice, 'Bob'), True)
-    self.assertIs(speech.voiceMatches(voice, 'Anne'), False)
-    self.assertIs(speech.voiceMatches(voice, voice.gender()), True)
-    self.assertIs(speech.voiceMatches(voice, voice.age()), True)
-    self.assertIs(speech.voiceMatches(voice, voice.locale()), True)
+    self.assertIs(speech._voiceMatches(voice, 'Bob'), True)
+    self.assertIs(speech._voiceMatches(voice, 'Anne'), False)
+    self.assertIs(speech._voiceMatches(voice, voice.gender()), True)
+    self.assertIs(speech._voiceMatches(voice, voice.age()), True)
+    self.assertIs(speech._voiceMatches(voice, voice.locale()), True)
     self.assertIs(
-        speech.voiceMatches(voice, voice.locale().language()), True)
+        speech._voiceMatches(voice, voice.locale().language()), True)
     self.assertIs(
-        speech.voiceMatches(voice, voice.locale().territory()), True)
+        speech._voiceMatches(voice, voice.locale().territory()), True)
     self.assertIs(
-        speech.voiceMatches(voice, QRegularExpression('^B.b$')), True)
+        speech._voiceMatches(voice, QRegularExpression('^B.b$')), True)
     self.assertIs(
-        speech.voiceMatches(voice, QRegularExpression('^b')), False)
+        speech._voiceMatches(voice, QRegularExpression('^b')), False)
     other = [each for each in QVoice.Gender if each != voice.gender()][0]
-    self.assertIs(speech.voiceMatches(voice, other), False)
+    self.assertIs(speech._voiceMatches(voice, other), False)
     self.assertIs(
-        speech.voiceMatches(
+        speech._voiceMatches(
             voice, voice.age(), 'Bob', voice.locale(), voice.gender(),
             voice.locale().language(), QRegularExpression('o'),
             voice.locale().territory()), True)
     #  The last one alone does not fit.
     self.assertIs(
-        speech.voiceMatches(voice, voice.age(), 'Bob', other), False)
+        speech._voiceMatches(voice, voice.age(), 'Bob', other), False)
     self.assertIs(
-        speech.voiceMatches(voice, QLocale(QLocale.Language.C)), False)
+        speech._voiceMatches(voice, QLocale(QLocale.Language.C)), False)
 
   def test_voice_criteria_refused(self) -> None:
     """What the C++ compiler refuses: a type Qt matches to nothing of a
@@ -258,20 +259,20 @@ class TestFunctionTemplatesRestMediaMisc(BaseTest):
       with self.assertRaises(TypeError):
         speech.findVoices(*criteria)
       with self.assertRaises(TypeError):
-        speech.voiceMatches(voice, *criteria)
+        speech._voiceMatches(voice, *criteria)
     with self.assertRaises(TypeError) as caught:
       speech.findVoices(5)
     self.assertIn('findVoices', str(caught.exception))
     self.assertIn('QVoice.Gender', str(caught.exception))
     with self.assertRaises(TypeError) as caught:
-      speech.voiceMatches(voice, 'a', 'b')
+      speech._voiceMatches(voice, 'a', 'b')
     self.assertIn('voiceMatches', str(caught.exception))
     with self.assertRaises(TypeError):
-      speech.voiceMatches(voice)
+      speech._voiceMatches(voice)
     with self.assertRaises(TypeError):
-      speech.voiceMatches('Bob', 'Bob')
+      speech._voiceMatches('Bob', 'Bob')
     with self.assertRaises(TypeError):
-      speech.voiceMatches(None, 'Bob')
+      speech._voiceMatches(None, 'Bob')
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  QTextToSpeech.synthesize   # # # # # # # # # # # # # # # # # # # # # # #
@@ -535,95 +536,6 @@ class TestFunctionTemplatesRestMediaMisc(BaseTest):
       maker(timer, lambda receiver, more=None: None)(False)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  QSensorBackend.setReading  # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def _backend(self) -> Any:
-    """Gives a backend written in Python on an accelerometer, with the
-    sensor; skips the test where QtSensors is not here."""
-    from cutienator.QtSensors import QAccelerometer, QSensorBackend
-
-    class Backend(QSensorBackend):
-      """A backend that measures nothing."""
-
-      def start(self) -> None:
-        """Nothing to start."""
-
-      def stop(self) -> None:
-        """Nothing to stop."""
-
-    sensor = self._orSkip(QAccelerometer)
-    return Backend(sensor), sensor
-
-  def test_sensor_reading_made(self) -> None:
-    """With no reading given, three are made of the class named, each a
-    child of the backend; what the backend writes into the one given
-    back reaches the one the sensor shows."""
-    from cutienator.QtSensors import QAccelerometerReading
-    backend, sensor = self._backend()
-    self.assertIsNone(backend.reading())
-    made = backend.setReading(None, QAccelerometerReading)
-    self.assertIsInstance(made, QAccelerometerReading)
-    self.assertIs(backend.reading(), made)
-    self.assertIs(made.parent(), backend)
-    shown = sensor.reading()
-    self.assertIsInstance(shown, QAccelerometerReading)
-    self.assertIsNot(shown, made)
-    self.assertIs(shown.parent(), backend)
-    self.assertEqual(
-        [type(child) for child in backend.children()],
-        [QAccelerometerReading] * 3)
-    made.setX(1.5)
-    made.setY(-2.5)
-    made.setZ(9.0)
-    self.assertEqual(shown.x(), 0.0)
-    backend.newReadingAvailable()
-    self.assertEqual((shown.x(), shown.y(), shown.z()), (1.5, -2.5, 9.0))
-
-  def test_sensor_reading_given(self) -> None:
-    """A reading given is the one the backend writes into, its class
-    taken from it or named after it."""
-    from cutienator.QtSensors import QAccelerometerReading
-    backend, sensor = self._backend()
-    own = QAccelerometerReading()
-    self.assertIs(backend.setReading(own), own)
-    self.assertIs(backend.reading(), own)
-    self.assertIsNot(sensor.reading(), own)
-    self.assertIsInstance(sensor.reading(), QAccelerometerReading)
-    own.setX(4.0)
-    backend.newReadingAvailable()
-    self.assertEqual(sensor.reading().x(), 4.0)
-    second, secondSensor = self._backend()
-    named = QAccelerometerReading(second)
-    self.assertIs(second.setReading(named, QAccelerometerReading), named)
-    self.assertIs(second.reading(), named)
-    self.assertIsNot(secondSensor.reading(), named)
-
-  def test_sensor_reading_refused(self) -> None:
-    """What the C++ compiler refuses: no class to make readings of, a
-    class that is none of readings, a reading of another class."""
-    from cutienator.QtCore import QObject
-    from cutienator.QtSensors import QAccelerometerReading, QCompassReading
-    backend, sensor = self._backend()
-    own = QAccelerometerReading(backend)
-    backend.setReading(own)
-    refused = (
-        (), (None,), (5,), (QObject(),), (QAccelerometerReading,),
-        (None, int), (None, QObject), (None, 'QAccelerometerReading'),
-        (None, None), (own, QCompassReading), (own, QObject),
-        (own, QAccelerometerReading, QAccelerometerReading),
-    )
-    for given in refused:
-      with self.assertRaises(TypeError):
-        backend.setReading(*given)
-    with self.assertRaises(TypeError) as caught:
-      backend.setReading(None, QObject)
-    self.assertIn('QSensorReading', str(caught.exception))
-    #  Nothing reached Qt: the readings are as they were.
-    self.assertIs(backend.reading(), own)
-    self.assertEqual(len(backend.children()), 3)
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  grabCanvas   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
@@ -786,7 +698,7 @@ class TestFunctionTemplatesRestMediaMisc(BaseTest):
     self.assertEqual(len(held), before)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  QAudioSink.startImpl, QAudioSource.startImpl   # # # # # # # # # # # # #
+  #  QAudioSink.start, QAudioSource.start (with a function)  # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @staticmethod
@@ -807,19 +719,17 @@ class TestFunctionTemplatesRestMediaMisc(BaseTest):
       held = cls._getStartHold()[2]
       before = len(held)
       box = self._orSkip(lambda: cls(self._soundFormat()))
-      for callback in (5, None, 'text', b'bytes'):
+      for callback in (5, 'text', b'bytes'):
         with self.assertRaises(TypeError):
-          box.startImpl(callback)
+          box.start(callback)
       for callback in (lambda: None, lambda one, two: None,
                        lambda samples, *, name: None):
         with self.assertRaises(TypeError) as caught:
-          box.startImpl(callback)
+          box.start(callback)
         self.assertIn(
-            "'%s::startImpl'" % cls.__name__, str(caught.exception))
+            "'%s::start'" % cls.__name__, str(caught.exception))
       with self.assertRaises(TypeError):
-        box.startImpl()
-      with self.assertRaises(TypeError):
-        box.startImpl(lambda samples: None, lambda samples: None)
+        box.start(lambda samples: None, lambda samples: None)
       self.assertEqual(len(held), before)
 
   def test_audio_start(self) -> None:
@@ -840,7 +750,7 @@ class TestFunctionTemplatesRestMediaMisc(BaseTest):
         if not samples.readonly:
           samples[:] = array.array(samples.format, [0]) * len(samples)
 
-      self._orSkip(lambda: box.startImpl(take))
+      self._orSkip(lambda: box.start(take))
       if box.isNull():
         self.assertEqual(calls, [])
         self.assertEqual(len(held), before)
@@ -851,8 +761,8 @@ class TestFunctionTemplatesRestMediaMisc(BaseTest):
           def take(self, samples: memoryview) -> None:
             """Takes them."""
 
-        box.startImpl(Taker().take)
-        box.startImpl(lambda samples, more=None: None)
+        box.start(Taker().take)
+        box.start(lambda samples, more=None: None)
         self.assertEqual(len(held), before)
         continue
       #  A sound device is here.
@@ -948,7 +858,7 @@ class TestFunctionTemplatesRestMediaMisc(BaseTest):
       call(key, memory.buffer_info()[0], 3)
       with self.assertRaises(RuntimeError) as caught:
         Rituals._raiseKept()
-      self.assertIn('startImpl', str(caught.exception))
+      self.assertIn("'QAudioSink.start'", str(caught.exception))
       self.assertIsInstance(caught.exception.__cause__, BufferError)
     finally:
       held.pop(key, None)

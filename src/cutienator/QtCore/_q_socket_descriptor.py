@@ -34,9 +34,7 @@ class QSocketDescriptor(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QSocketDescriptor that has a ritual and that Python
   can call so far, 5 names in all: 'isValid', '__eq__', '__ne__', '__int__',
-  '__index__'. It can be made from Python, in 2 ways; see '__init__'. The
-  data members of Qt's QSocketDescriptor that Python can read are
-  attributes, 1 in all: 'sockfd'; see the section 'NAMESPACE'.
+  '__index__'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

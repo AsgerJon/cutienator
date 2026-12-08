@@ -58,7 +58,7 @@ class QWebEngineProfile(QObject):
   -----------
 
   Every function of Qt's QWebEngineProfile that has a ritual and that Python
-  can call so far, 57 names in all: 'metaObject', 'tr', 'storageName',
+  can call so far, 56 names in all: 'metaObject', 'tr', 'storageName',
   'isOffTheRecord', 'persistentStoragePath', 'setPersistentStoragePath',
   'cachePath', 'setCachePath', 'httpUserAgent', 'setHttpUserAgent',
   'httpCacheType', 'setHttpCacheType', 'setHttpAcceptLanguage',
@@ -76,7 +76,7 @@ class QWebEngineProfile(QObject):
   'additionalTrustedCertificates', 'queryPermission', 'listAllPermissions',
   'listPermissionsForOrigin', 'listPermissionsForPermissionType',
   'extensionManager', 'defaultProfile', 'downloadRequested',
-  'clearHttpCacheCompleted', 'd_func', 'requestIconForIconURL',
+  'clearHttpCacheCompleted', 'requestIconForIconURL',
   'requestIconForPageURL', 'setCryptoModulePasswordFunction',
   'setNotificationPresenter'. It can be made from Python, in 3 ways; see
   '__init__'.
@@ -90,9 +90,6 @@ class QWebEngineProfile(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QWebEngineProfile::~QWebEngineProfile()': the destructor: Python
     never removes a C++ QWebEngineProfile.
-  - Qt's 'const QWebEngineProfilePrivate *QWebEngineProfile::d_func() const':
-    takes in Python what 'QWebEngineProfilePrivate
-    *QWebEngineProfile::d_func()' takes.
   - Qt's 'std::function<void (std::unique_ptr<QWebEngineNotification>)>
     QWebEngineProfile::notificationPresenter()': gives a type Python has no
     way to take yet.

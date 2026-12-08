@@ -5,10 +5,9 @@ QWaylandInputMethodControl binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWaylandCompositor/qwaylandinputmethodcontrol.h, Qt 6.12.0. Changes made
-#  here are lost, save '__init__', 'defaultSeatChanged', 'inputMethodEvent',
-#  'inputMethodQuery', 'setEnabled', 'setSurface', 'surfaceDisabled',
-#  'surfaceEnabled', 'updateTextInput', written by hand on 2026-12-07 and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  here are lost, save '__init__', 'inputMethodEvent', 'inputMethodQuery',
+#  'setEnabled', 'setSurface', 'updateTextInput', written by hand on
+#  2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -37,11 +36,10 @@ class QWaylandInputMethodControl(QObject):
   -----------
 
   Every function of Qt's QWaylandInputMethodControl that has a ritual and
-  that Python can call so far, 13 names in all: 'metaObject', 'd_func',
-  'enabled', 'enabledChanged', 'updateInputMethod', 'defaultSeatChanged',
-  'inputMethodEvent', 'inputMethodQuery', 'setEnabled', 'setSurface',
-  'surfaceDisabled', 'surfaceEnabled', 'updateTextInput'. It can be made
-  from Python, in 1 way; see '__init__'.
+  that Python can call so far, 9 names in all: 'metaObject', 'enabled',
+  'enabledChanged', 'updateInputMethod', 'inputMethodEvent',
+  'inputMethodQuery', 'setEnabled', 'setSurface', 'updateTextInput'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -50,10 +48,6 @@ class QWaylandInputMethodControl(QObject):
     of Qt's own inner workings.
   - Qt's 'int QWaylandInputMethodControl::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QWaylandInputMethodControlPrivate
-    *QWaylandInputMethodControl::d_func() const': takes in Python what
-    'QWaylandInputMethodControlPrivate *QWaylandInputMethodControl::d_func()'
-    takes.
 
   What has no ritual
   ------------------
@@ -79,20 +73,18 @@ class QWaylandInputMethodControl(QObject):
   - Qt tells when it has removed the C++ QWaylandInputMethodControl. Every
     call on the cute object, and every use of it as an argument, then raises
     'RuntimeError', and nothing reaches C++.
-  - '__init__', 'defaultSeatChanged', 'inputMethodEvent',
-    'inputMethodQuery', 'setEnabled', 'setSurface', 'surfaceDisabled',
-    'surfaceEnabled' and 'updateTextInput' are written by hand, called as
-    C++ calls them, as 'control.setSurface(surface)'; 'defaultSeatChanged',
-    'surfaceDisabled' and 'surfaceEnabled', which C++ marks 'private',
-    too. Qt's library keeps the whole class to itself, and the three text
-    inputs whose functions it calls, so their rituals stand on Qt's own
-    code, copied into the ritual file with what the moc of Qt writes for
-    the class, over the functions of QWaylandInputMethodControlPrivate,
-    which Qt's library offers. A wrong argument is refused with
-    'TypeException'. None is refused for the surface of '__init__' and
-    'setSurface', and for the event of 'inputMethodEvent', which Qt reads
-    at once; '__init__' raises 'ValueError' for a surface with no
-    compositor, which Qt's code would read.
+  - '__init__', 'inputMethodEvent', 'inputMethodQuery', 'setEnabled',
+    'setSurface' and 'updateTextInput' are written by hand, called as C++
+    calls them, as 'control.setSurface(surface)'. Qt's library keeps the
+    whole class to itself, and the three text inputs whose functions it
+    calls, so their rituals stand on Qt's own code, copied into the ritual
+    file with what the moc of Qt writes for the class, over the functions
+    of QWaylandInputMethodControlPrivate, which Qt's library offers. A
+    wrong argument is refused with 'TypeException'. None is refused for the
+    surface of '__init__' and 'setSurface', and for the event of
+    'inputMethodEvent', which Qt reads at once; '__init__' raises
+    'ValueError' for a surface with no compositor, which Qt's code would
+    read.
   - A QWaylandInputMethodControl Python makes has the meta-object of that
     copy, a second one: 'qobject_cast' between it and Qt's own does not
     match. One Qt made has Qt's own. The signals reach Python from both.
@@ -303,24 +295,6 @@ class QWaylandInputMethodControl(QObject):
         queries.value,
     )
 
-  def defaultSeatChanged(self) -> None:
-    """
-    Calls Qt's 'void QWaylandInputMethodControl::defaultSeatChanged()',
-    which Qt runs itself when the default seat of the compositor changes:
-    the control leaves the text inputs of the seat it had, takes those of
-    the default seat, and is enabled where one of them has the surface
-    enabled. C++ marks it 'private'; cutienator takes it all the same.
-    Written by hand on 2026-12-07, on Qt's own code copied into the ritual
-    file.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandinputmethodcontrol.html#defaultSeatChanged
-    """
-    #  void QWaylandInputMethodControl::defaultSeatChanged(), by hand
-    self.uglySide.call(
-        'ritual_cute_input_method_control_default_seat_changed',
-    )
-
   def inputMethodEvent(self, event: QInputMethodEvent) -> None:
     """
     Calls Qt's 'void QWaylandInputMethodControl::inputMethodEvent(
@@ -481,82 +455,6 @@ class QWaylandInputMethodControl(QObject):
       raise RuntimeError(
           "'QWaylandInputMethodControl.setSurface' reached C++ with no "
           "surface, and did nothing.")
-
-  def surfaceDisabled(self, surface: Optional[QWaylandSurface]) -> None:
-    """
-    Calls Qt's 'void QWaylandInputMethodControl::surfaceDisabled(
-    QWaylandSurface *surface)', which Qt runs itself when a text input
-    turns off for a surface: where 'surface' is the surface of the
-    control, the control is disabled. C++ marks it 'private'; cutienator
-    takes it all the same. Written by hand on 2026-12-07, on Qt's own code,
-    copied into the ritual file with what the moc writes for the class on
-    2026-11-26.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandinputmethodcontrol.html#surfaceDisabled
-
-    Parameters
-    ----------
-
-    surface : Optional[QWaylandSurface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object, which Qt only compares.
-
-    Raises
-    ------
-
-    TypeException
-      'surface' is neither a QWaylandSurface nor None.
-    """
-    from worktoy.waitaminute import TypeException
-    from . import QWaylandSurface
-    if not isinstance(surface, (QWaylandSurface, type(None))):
-      raise TypeException('surface', surface, QWaylandSurface, type(None))
-    #  void QWaylandInputMethodControl::surfaceDisabled(QWaylandSurface
-    #      *surface)
-    self.uglySide.call(
-        'ritual_ZN26QWaylandInputMethodControl15surfaceDisabledEP15QWayland'
-        'Surface',
-        self._addressOf(surface),
-    )
-
-  def surfaceEnabled(self, surface: Optional[QWaylandSurface]) -> None:
-    """
-    Calls Qt's 'void QWaylandInputMethodControl::surfaceEnabled(
-    QWaylandSurface *surface)', which Qt runs itself when a text input
-    turns on for a surface: where 'surface' is the surface of the control,
-    the control is enabled. C++ marks it 'private'; cutienator takes it
-    all the same. Written by hand on 2026-12-07, on Qt's own code, copied
-    into the ritual file with what the moc writes for the class on
-    2026-11-26.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandinputmethodcontrol.html#surfaceEnabled
-
-    Parameters
-    ----------
-
-    surface : Optional[QWaylandSurface]
-      Passed on as the address of its C++ object. None is passed on as no
-      object, which Qt only compares.
-
-    Raises
-    ------
-
-    TypeException
-      'surface' is neither a QWaylandSurface nor None.
-    """
-    from worktoy.waitaminute import TypeException
-    from . import QWaylandSurface
-    if not isinstance(surface, (QWaylandSurface, type(None))):
-      raise TypeException('surface', surface, QWaylandSurface, type(None))
-    #  void QWaylandInputMethodControl::surfaceEnabled(QWaylandSurface
-    #      *surface)
-    self.uglySide.call(
-        'ritual_ZN26QWaylandInputMethodControl14surfaceEnabledEP15QWayland'
-        'Surface',
-        self._addressOf(surface),
-    )
 
   def updateTextInput(self) -> None:
     """

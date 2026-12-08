@@ -16,6 +16,9 @@
     "ritual_ZN10QtTaskTree23QParallelTaskTreeRunner5resetEv": [
       "nothing", "address"
     ],
-    "ritual_meta_type_QtTaskTree_QParallelTaskTreeRunner": ["address"]
+    "ritual_meta_type_QtTaskTree_QParallelTaskTreeRunner": ["address"],
+    "ritual_cute_parallel_runner_start": [
+      "nothing", "address", "address", "address", "address", "int"
+    ]
   }
 }

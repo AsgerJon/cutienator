@@ -54,7 +54,7 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMatrix4x4 that has a ritual and that Python can
-  call so far, 48 names in all: '__call__', 'column', 'setColumn', 'row',
+  call so far, 46 names in all: '__call__', 'column', 'setColumn', 'row',
   'setRow', 'isAffine', 'isIdentity', 'setToIdentity', 'fill', 'determinant',
   'inverted', 'transposed', '__iadd__', '__isub__', '__imul__',
   '__itruediv__', '__eq__', '__ne__', '__add__', '__sub__', '__mul__',
@@ -62,10 +62,8 @@ class QMatrix4x4(CuteMixin, metaclass=MetaCute):
   'ortho', 'frustum', 'perspective', 'lookAt', 'viewport', 'flipCoordinates',
   'copyDataTo', 'toTransform', 'map', 'mapVector', 'mapRect', 'data',
   'constData', 'optimize', '__rlshift__', 'projectedRotate', 'flags',
-  'orthonormalInverse', 'toGenericMatrix_impl', 'normalMatrix',
-  'toGenericMatrix'. It can be made from Python, in 7 ways; see
-  '__init__'. The data members of Qt's QMatrix4x4 that Python can read are
-  attributes, 1 in all: 'flagBits'; see the section 'NAMESPACE'.
+  'normalMatrix', 'toGenericMatrix'. It can be made from Python, in 7 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

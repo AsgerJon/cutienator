@@ -49,10 +49,9 @@ class QOffscreenSurface(QObject, QSurface):
   -----------
 
   Every function of Qt's QOffscreenSurface that has a ritual and that Python
-  can call so far, 19 names in all: 'metaObject', 'tr', 'd_func',
-  'surfaceType', 'create', 'destroy', 'isValid', 'setFormat', 'format',
-  'requestedFormat', 'size', 'screen', 'setScreen', 'handle',
-  'resolveInterface', 'screenChanged', 'screenDestroyed', 'surfaceHandle',
+  can call so far, 15 names in all: 'metaObject', 'tr', 'surfaceType',
+  'create', 'destroy', 'isValid', 'setFormat', 'format', 'requestedFormat',
+  'size', 'screen', 'setScreen', 'resolveInterface', 'screenChanged',
   'nativeInterface'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
@@ -62,9 +61,6 @@ class QOffscreenSurface(QObject, QSurface):
     own inner workings.
   - Qt's 'int QOffscreenSurface::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QOffscreenSurfacePrivate *QOffscreenSurface::d_func() const':
-    takes in Python what 'QOffscreenSurfacePrivate
-    *QOffscreenSurface::d_func()' takes.
   - Qt's 'QOffscreenSurface::~QOffscreenSurface()': the destructor: Python
     never removes a C++ QOffscreenSurface.
 

@@ -1071,17 +1071,6 @@ bool ritual_ZN18QXmlDefaultHandler13resolveEntityERK7QStringS2_RP15QXmlInputSour
   return self->resolveEntity(*publicId, *systemId, *ret);
 }
 
-//  bool QXmlDefaultHandler::resolveEntity(const QString &publicId, const
-//      QString &systemId, QXmlInputSource *&ret)
-extern "C" Q_DECL_EXPORT
-bool ritual_own_ZN18QXmlDefaultHandler13resolveEntityERK7QStringS2_RP15QXmlInputSource(
-    QXmlDefaultHandler *self,
-    const QString *publicId,
-    const QString *systemId,
-    QXmlInputSource **ret) {
-  return self->QXmlDefaultHandler::resolveEntity(
-      *publicId, *systemId, *ret);
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
 //  what the compiler writes itself, data members, lists, and lists

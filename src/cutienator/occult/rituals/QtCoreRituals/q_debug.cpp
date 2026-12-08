@@ -5,7 +5,11 @@
 //  Edited by hand on 2026-12-06: ritual_cute_debug_to_string and _to_bytes.
 //  Edited by hand on 2026-12-06: ritual_cute_debug_stream_erased and
 //  ritual_cute_debug_put_tuple_like, for QDebug.streamTypeErased and
-//  QDebug.putTupleLikeImpl.
+//  QDebug.putTupleLikeImpl. Edited by hand on 2026-12-08 (Qt's public API
+//  alone): the 5 instances of Qt's private template streamTypeErased and
+//  ritual_cute_debug_stream_erased taken out, and
+//  ritual_cute_debug_put_tuple_like is ritual_cute_debug_put_tuple, for
+//  QDebug's operator<< of a tuple, on Qt's public functions.
 #include <QtCore/qdebug.h>
 #include <QtCore/qcompare.h>
 #include <QtCore/qchar.h>
@@ -419,36 +423,6 @@ QByteArray *ritual_ZN6QDebug7toBytesI10QByteArrayEES1_RKT_(const QByteArray *obj
   return new QByteArray(QDebug::toBytes(*object));
 }
 
-//  static void QDebug::streamTypeErased<int>(QDebug &d, const void *obj)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN6QDebug16streamTypeErasedIiEEvRS_PKv(QDebug *d, const void *obj) {
-  QDebug::streamTypeErased<int>(*d, obj);
-}
-
-//  static void QDebug::streamTypeErased<double>(QDebug &d, const void *obj)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN6QDebug16streamTypeErasedIdEEvRS_PKv(QDebug *d, const void *obj) {
-  QDebug::streamTypeErased<double>(*d, obj);
-}
-
-//  static void QDebug::streamTypeErased<bool>(QDebug &d, const void *obj)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN6QDebug16streamTypeErasedIbEEvRS_PKv(QDebug *d, const void *obj) {
-  QDebug::streamTypeErased<bool>(*d, obj);
-}
-
-//  static void QDebug::streamTypeErased<QString>(QDebug &d, const void *obj)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN6QDebug16streamTypeErasedI7QStringEEvRS_PKv(QDebug *d, const void *obj) {
-  QDebug::streamTypeErased<QString>(*d, obj);
-}
-
-//  static void QDebug::streamTypeErased<QByteArray>(QDebug &d, const void *obj)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN6QDebug16streamTypeErasedI10QByteArrayEEvRS_PKv(QDebug *d, const void *obj) {
-  QDebug::streamTypeErased<QByteArray>(*d, obj);
-}
-
 //  QDebug &QDebug::operator<<<long, std::ratio<1l, 1000l> >(
 //      std::chrono::duration<long, std::ratio<1l, 1000l> > duration)
 extern "C" Q_DECL_EXPORT
@@ -523,21 +497,15 @@ QByteArray *ritual_cute_debug_to_bytes(
 }
 
 //  Added by hand on 2026-12-06, for QDebug.streamTypeErased and
-//  QDebug.putTupleLikeImpl: Qt's templates 'static void
-//  streamTypeErased<T>(QDebug &d, const void *obj)' and 'QDebug
-//  &putTupleLikeImpl<TupleLike, Is...>(const char *ns, const char *what,
-//  const TupleLike &t, std::index_sequence<Is...>)', for types Python
+//  QDebug.putTupleLikeImpl; on Qt's public API since 2026-12-08, for
+//  'debug << (1, "a")', Qt's public template 'QDebug
+//  &QDebug::operator<<(const std::tuple<Ts...> &t)', for types Python
 //  knows only when it runs. A value comes as its QMetaType and its
-//  address, and 'cuteStreamErased' is for it what Qt's
-//  'streamTypeErased<T>' is for a T: QMetaType::debugStream runs the same
-//  'd << *static_cast<const T *>(obj)' the template holds, and a QObject
-//  is streamed by Qt's operator for 'const QObject *', as above. A
-//  tuple-like goes to Qt's own 'putTupleLikeImplImpl', which the
-//  template hands on to: there every element has 'cuteStreamErased' as
-//  its function, and the pair of its type and its address as its data,
-//  so one function serves every type. The cute functions ask
-//  'hasRegisteredDebugStreamOperator' first, so a type with no operator
-//  never comes here.
+//  address, and 'cuteStreamErased' writes it as 'd << value' would:
+//  QMetaType::debugStream runs the operator of its type, and a QObject is
+//  streamed by Qt's operator for 'const QObject *', as above. The cute
+//  functions ask 'hasRegisteredDebugStreamOperator' first, so a type with
+//  no operator never comes here.
 #include <vector>
 
 namespace {
@@ -547,47 +515,34 @@ struct CuteDebugErased {
 };
 }  // namespace
 
-static void cuteStreamErased(QDebug &d, const void *obj) {
-  const CuteDebugErased *erased = static_cast<const CuteDebugErased *>(obj);
-  QMetaType type = erased->type;
+static void cuteStreamErased(QDebug &d, const CuteDebugErased &erased) {
+  QMetaType type = erased.type;
   if (type.flags() & QMetaType::PointerToQObject)
-    d << *static_cast<const QObject *const *>(erased->object);
+    d << *static_cast<const QObject *const *>(erased.object);
   else
-    type.debugStream(d, erased->object);
+    type.debugStream(d, erased.object);
 }
 
+//  Writes 'n' values as Qt's template of 'operator<<' for a std::tuple
+//  writes them: as Qt's own 'QDebug::putTupleLikeImplImpl' does (Qt's
+//  src/corelib/io/qdebug.cpp), on Qt's public QDebugStateSaver,
+//  'nospace' and 'operator<<': 'std::tuple(1, "a")', the QDebug left set
+//  as it was.
 extern "C" Q_DECL_EXPORT
-void ritual_cute_debug_stream_erased(
-    QDebug *d,
-    const QMetaType *type,
-    const void *object) {
-  const CuteDebugErased erased = {*type, object};
-  cuteStreamErased(*d, &erased);
-}
-
-extern "C" Q_DECL_EXPORT
-void ritual_cute_debug_put_tuple_like(
+void ritual_cute_debug_put_tuple(
     QDebug *self,
-    const char *ns,
-    const char *what,
     size_t n,
     const QMetaType *const *types,
     const void *const *objects) {
-  if (!n) {
-    //  As the template for a tuple-like of no elements.
-    self->putTupleLikeImplImpl(ns, what, 0, nullptr, nullptr);
-    return;
+  const QDebugStateSaver saver(*self);
+  self->nospace();
+  *self << "std::tuple(";
+  for (size_t i = 0; i < n; ++i) {
+    cuteStreamErased(*self, CuteDebugErased{*types[i], objects[i]});
+    if (i + 1 < n)
+      *self << ", ";
   }
-  std::vector<CuteDebugErased> erased;
-  erased.reserve(n);
-  for (size_t i = 0; i < n; ++i)
-    erased.push_back({*types[i], objects[i]});
-  std::vector<QDebug::StreamTypeErased> ops(n, &cuteStreamErased);
-  std::vector<const void *> data;
-  data.reserve(n);
-  for (size_t i = 0; i < n; ++i)
-    data.push_back(&erased[i]);
-  self->putTupleLikeImplImpl(ns, what, n, ops.data(), data.data());
+  *self << ')';
 }
 #endif  // QT_NO_DEBUG_STREAM
 

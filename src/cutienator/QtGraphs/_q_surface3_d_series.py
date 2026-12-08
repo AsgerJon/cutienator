@@ -53,8 +53,8 @@ class QSurface3DSeries(QAbstract3DSeries):
   -----------
 
   Every function of Qt's QSurface3DSeries that has a ritual and that Python
-  can call so far, 46 names in all: 'metaObject', 'tr', 'd_func',
-  'setDataProxy', 'dataProxy', 'setSelectedPoint', 'selectedPoint',
+  can call so far, 45 names in all: 'metaObject', 'tr', 'setDataProxy',
+  'dataProxy', 'setSelectedPoint', 'selectedPoint',
   'invalidSelectionPosition', 'shading', 'setDrawMode', 'drawMode',
   'isFlatShadingSupported', 'setTexture', 'texture', 'setTextureFile',
   'textureFile', 'setWireframeColor', 'wireframeColor', 'setRowsSanitized',
@@ -74,9 +74,6 @@ class QSurface3DSeries(QAbstract3DSeries):
     own inner workings.
   - Qt's 'int QSurface3DSeries::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QSurface3DSeriesPrivate *QSurface3DSeries::d_func() const':
-    takes in Python what 'QSurface3DSeriesPrivate
-    *QSurface3DSeries::d_func()' takes.
   - Qt's 'void QSurface3DSeries::qt_qmlMarker_uncreatable()': one of Qt's own
     inner workings.
   - Qt's 'QSurface3DSeries::~QSurface3DSeries()': the destructor: Python

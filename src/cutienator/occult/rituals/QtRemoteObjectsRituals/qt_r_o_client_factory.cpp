@@ -1,7 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtRemoteObjects/qconnectionfactories.h, Qt 6.12.0. Changes made here are
 //  lost. Edited by hand on 2026-12-06: ritual_cute_register_client_type, for
-//  QtROClientFactory.registerType.
+//  QtROClientFactory.registerType; taken out by hand on 2026-12-08 (Qt's public
+//  API alone): it wrote m_creatorFuncs, which Qt declares private.
 #include <QtCore/private/qglobal_p.h>
 #include <QtRemoteObjects/qconnectionfactories.h>
 #include <QtCore/qurl.h>
@@ -100,19 +101,4 @@ extern "C" Q_DECL_EXPORT
 QtROClientFactory *ritual_ZN17QtROClientFactoryC1ERKS_(
     const QtROClientFactory *other) {
   return new QtROClientFactory(*other);
-}
-
-//  QtROClientFactory::registerType<T>(id), written by hand on 2026-12-06,
-//  for QtROClientFactory.registerType. Qt's template keeps, under the id, a
-//  function of C++ that makes a T with the parent it is handed, and can keep
-//  nothing but the address of such a function. For a class of Python that
-//  function is one Python hands over: called with the parent, it makes an
-//  object of the class and gives its address, or none. So this keeps it
-//  where Qt's template keeps its own, in the factory's own table.
-extern "C" Q_DECL_EXPORT
-void ritual_cute_register_client_type(
-    QtROClientFactory *self,
-    const QString *id,
-    QtROClientIoDevice *(*creator)(QObject *)) {
-  self->m_creatorFuncs[*id] = creator;
 }

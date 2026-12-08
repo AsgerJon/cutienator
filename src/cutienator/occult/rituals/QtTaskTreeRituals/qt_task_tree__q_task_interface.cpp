@@ -60,15 +60,6 @@ void ritual_ZN10QtTaskTree14QTaskInterface10reportDoneENS_10DoneResultE(
   self->reportDone(result);
 }
 
-//  void QtTaskTree::QTaskInterface::done(QtTaskTree::DoneResult result,
-//      QPrivateSignal a1)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN10QtTaskTree14QTaskInterface4doneENS_10DoneResultENS0_14QPrivateSignalE(
-    QtTaskTree::QTaskInterface *self,
-    QtTaskTree::DoneResult result) {
-  self->done(result, QtTaskTree::QTaskInterface::QPrivateSignal());
-}
-
 //  bool QtTaskTree::QTaskInterface::event(QEvent *event)
 extern "C" Q_DECL_EXPORT
 bool ritual_ZN10QtTaskTree14QTaskInterface5eventEP6QEvent(

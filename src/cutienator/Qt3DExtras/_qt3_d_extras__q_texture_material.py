@@ -49,10 +49,10 @@ class QTextureMaterial(Qt3DRender.QMaterial):
   -----------
 
   Every function of Qt's Qt3DExtras::QTextureMaterial that has a ritual and
-  that Python can call so far, 15 names in all: 'metaObject', 'tr',
+  that Python can call so far, 14 names in all: 'metaObject', 'tr',
   'texture', 'textureOffset', 'isAlphaBlendingEnabled', 'setTexture',
   'setTextureOffset', 'setAlphaBlendingEnabled', 'textureChanged',
-  'textureOffsetChanged', 'alphaBlendingEnabledChanged', 'd_func',
+  'textureOffsetChanged', 'alphaBlendingEnabledChanged',
   'setTextureTransform', 'textureTransform', 'textureTransformChanged'. It
   can be made from Python, in 1 way; see '__init__'.
 
@@ -65,9 +65,6 @@ class QTextureMaterial(Qt3DRender.QMaterial):
     int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DExtras::QTextureMaterial::~QTextureMaterial()': the destructor:
     Python never removes a C++ Qt3DExtras::QTextureMaterial.
-  - Qt's 'const QTextureMaterialPrivate
-    *Qt3DExtras::QTextureMaterial::d_func() const': takes in Python what
-    'QTextureMaterialPrivate *Qt3DExtras::QTextureMaterial::d_func()' takes.
 
   What has no ritual
   ------------------

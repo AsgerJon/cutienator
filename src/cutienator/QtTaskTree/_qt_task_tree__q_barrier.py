@@ -44,10 +44,9 @@ class QBarrier(QObject):
   -----------
 
   Every function of Qt's QtTaskTree::QBarrier that has a ritual and that
-  Python can call so far, 12 names in all: 'metaObject', 'tr', 'setLimit',
+  Python can call so far, 11 names in all: 'metaObject', 'tr', 'setLimit',
   'limit', 'start', 'advance', 'stopWithResult', 'isRunning', 'current',
-  'result', 'done', 'event'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'result', 'event'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,7 +61,7 @@ class QBarrier(QObject):
   What has no ritual
   ------------------
 
-  4 of the 21 functions Qt declares: 4 not a gap.
+  5 of the 21 functions Qt declares: 5 not a gap.
 
   What to expect
   --------------
@@ -349,28 +348,6 @@ class QBarrier(QObject):
     self.uglySide.call(
         'ritual_ZN10QtTaskTree8QBarrier14stopWithResultENS_10DoneResultE',
         result.value,
-    )
-
-  @overload(QtTaskTree.DoneResult)
-  def done(self, success: QtTaskTree.DoneResult) -> None:
-    """
-    Calls Qt's 'void QtTaskTree::QBarrier::done(QtTaskTree::DoneResult
-    success, QPrivateSignal a1)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qttasktree-qbarrier.html#done
-
-    Parameters
-    ----------
-
-    success : QtTaskTree.DoneResult
-      Passed on as its number.
-    """
-    #  void QtTaskTree::QBarrier::done(QtTaskTree::DoneResult success,
-    #      QPrivateSignal a1)
-    self.uglySide.call(
-        'ritual_ZN10QtTaskTree8QBarrier4doneENS_10DoneResultENS0_14QPrivate'
-        'SignalE',
-        success.value,
     )
 
   @overload(QEvent)

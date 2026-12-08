@@ -57,7 +57,7 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTreeWidgetItem that has a ritual and that Python
-  can call so far, 62 names in all: 'clone', 'treeWidget', 'setSelected',
+  can call so far, 58 names in all: 'clone', 'treeWidget', 'setSelected',
   'isSelected', 'setHidden', 'isHidden', 'setExpanded', 'isExpanded',
   'setFirstColumnSpanned', 'isFirstColumnSpanned', 'setDisabled',
   'isDisabled', 'setChildIndicatorPolicy', 'childIndicatorPolicy', 'flags',
@@ -69,11 +69,7 @@ class QTreeWidgetItem(CuteMixin, metaclass=MetaCute):
   'read', 'write', 'parent', 'child', 'childCount', 'columnCount',
   'indexOfChild', 'addChild', 'insertChild', 'removeChild', 'takeChild',
   'addChildren', 'insertChildren', 'takeChildren', 'type', 'sortChildren',
-  'emitDataChanged', 'childrenCheckState', 'itemChanged',
-  'executePendingSort', 'treeModel'. It can be made from Python, in 8 ways;
-  see '__init__'. The data members of Qt's QTreeWidgetItem that Python can
-  read are attributes, 7 in all: 'rtti', 'values', 'view', 'd', 'par',
-  'children', 'itemFlags'; see the section 'NAMESPACE'.
+  'emitDataChanged'. It can be made from Python, in 8 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

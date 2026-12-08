@@ -49,7 +49,7 @@ class QProcess(QIODevice):
   -----------
 
   Every function of Qt's QProcess that has a ritual and that Python can call
-  so far, 63 names in all: 'metaObject', 'tr', 'start', 'startCommand',
+  so far, 61 names in all: 'metaObject', 'tr', 'start', 'startCommand',
   'startDetached', 'open', 'program', 'setProgram', 'arguments',
   'setArguments', 'processChannelMode', 'setProcessChannelMode',
   'inputChannelMode', 'setInputChannelMode', 'readChannel', 'setReadChannel',
@@ -59,15 +59,14 @@ class QProcess(QIODevice):
   'failChildProcessModifier', 'unixProcessParameters',
   'setUnixProcessParameters', 'workingDirectory', 'setWorkingDirectory',
   'setEnvironment', 'environment', 'setProcessEnvironment',
-  'processEnvironment', 'error', 'state',
-  'processId', 'waitForStarted', 'waitForReadyRead', 'waitForBytesWritten',
-  'waitForFinished', 'readAllStandardOutput', 'readAllStandardError',
-  'exitCode', 'exitStatus', 'bytesToWrite', 'isSequential', 'close',
-  'execute', 'systemEnvironment', 'nullDevice', 'splitCommand', 'terminate',
-  'kill', 'started', 'finished', 'errorOccurred', 'stateChanged',
-  'readyReadStandardOutput', 'readyReadStandardError', 'setProcessState',
-  'readData', 'writeData', 'd_func', 'setupChildProcess'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'processEnvironment', 'error', 'state', 'processId', 'waitForStarted',
+  'waitForReadyRead', 'waitForBytesWritten', 'waitForFinished',
+  'readAllStandardOutput', 'readAllStandardError', 'exitCode', 'exitStatus',
+  'bytesToWrite', 'isSequential', 'close', 'execute', 'systemEnvironment',
+  'nullDevice', 'splitCommand', 'terminate', 'kill', 'started', 'finished',
+  'errorOccurred', 'stateChanged', 'readyReadStandardOutput',
+  'readyReadStandardError', 'setProcessState', 'readData', 'writeData'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,8 +79,6 @@ class QProcess(QIODevice):
     QProcess.
   - Qt's 'std::function<void ()> QProcess::childProcessModifier() const':
     gives a type Python has no way to take yet.
-  - Qt's 'const QProcessPrivate *QProcess::d_func() const': takes in Python
-    what 'QProcessPrivate *QProcess::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -548,19 +545,6 @@ class QProcess(QIODevice):
   #  take functions over. This ritual hands one over; see
   #  'CuteMixin._takeOver'.
   __take_ritual__ = 'ritual_take_QProcess'
-
-  #  The functions Qt calls itself that QProcess is the first to declare. A
-  #  class of a program built on it can write one anew, and Qt then calls
-  #  that. For each name: the key C++ knows the function by, what it gives,
-  #  and what it takes.
-  __virtual_functions__ = {
-      'setupChildProcess': (
-          ('_ZN8QProcess17setupChildProcessEv',
-           ('address', 'value',
-            'QtCore:QProcess.Use_setChildProcessModifier_Instead'),
-           ()),
-      ),
-  }
 
   #  The functions Qt calls itself that QProcess is the first to declare and
   #  that cannot be handed to Python yet, each as Qt declares it. A class of

@@ -2,6 +2,9 @@
 //  QtGui/qaction.h, Qt 6.12.0. Edited by hand on 2026-11-25: added by hand,
 //  instances of templates of the class: 3. Kept as it is when the generator
 //  runs again.
+//  Edited by hand on 2026-12-08 (Qt's public API alone):
+//  ritual_cute_action_menu and ritual_cute_action_set_menu, for QAction.menu
+//  and QAction.setMenu, on Qt's public templates.
 #include <QtCore/qglobal.h>
 #include <QtGui/qtguiglobal.h>
 #if QT_CONFIG(action)
@@ -870,6 +873,20 @@ void ritual_map_drop_QHash_QString_QAction_ptr(QHash<QString, QAction *> *self) 
 }
 #endif  // QT_CONFIG(action)
 #endif  // QT_CONFIG(action)
+
+//  Added by hand on 2026-12-08 (Qt's public API alone), for QAction.menu
+//  and QAction.setMenu: Qt's public templates 'T QAction::menu() const' and
+//  'void QAction::setMenu(T m)' with T a 'QObject *', which take the menu
+//  of any class, a QMenu among them, as Qt keeps it.
+extern "C" Q_DECL_EXPORT
+QObject *ritual_cute_action_menu(const QAction *self) {
+  return self->menu<QObject *>();
+}
+
+extern "C" Q_DECL_EXPORT
+void ritual_cute_action_set_menu(QAction *self, QObject *menu) {
+  self->setMenu<QObject *>(menu);
+}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

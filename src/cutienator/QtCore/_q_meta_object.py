@@ -59,7 +59,7 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QMetaObject that has a ritual and that Python can
-  call so far, 44 names in all: 'className', 'superClass', 'inherits',
+  call so far, 40 names in all: 'className', 'superClass', 'inherits',
   'cast', 'tr', 'metaType', 'methodOffset', 'enumeratorOffset',
   'propertyOffset', 'classInfoOffset', 'constructorCount', 'methodCount',
   'enumeratorCount', 'propertyCount', 'classInfoCount', 'indexOfConstructor',
@@ -68,9 +68,8 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
   'enumerator', 'property', 'classInfo', 'userProperty', 'checkConnectArgs',
   'normalizedSignature', 'normalizedType', 'connect', 'disconnect',
   'disconnectOne', 'connectSlotsByName', 'activate', 'invokeMethod',
-  'newInstance', 'static_metacall', 'metacall', 'invokeMethodImpl',
-  'newInstanceImpl', 'connectImpl'. It can be made from Python, in 2 ways;
-  see '__init__'.
+  'newInstance', 'static_metacall', 'metacall'. It can be made from Python,
+  in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -2860,17 +2859,6 @@ class QMetaObject(CuteMixin, metaclass=MetaCute):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  @staticmethod
-  def invokeMethodCallableHelper(*__, **_) -> Never:
-    """
-    Qt's 'QMetaObject::invokeMethodCallableHelper': a template: a pattern and
-    no single function.
-    """
-    raise NotImplementedError(
-        "'QMetaObject.invokeMethodCallableHelper' has no cute function yet. "
-        "Qt's 'QMetaObject::invokeMethodCallableHelper': a template: a "
-        "pattern and no single function.")
 
   @staticmethod
   @overload(type)

@@ -5,6 +5,9 @@
 //  the generator runs again. Changes made here are lost, save
 //  ritual_cute_help_search_engine_hits, written by hand on 2026-12-07 and
 //  kept by hand; see bin/dev_tooling/by_hand.txt.
+//  Edited by hand on 2026-12-08 (Qt's public API alone): taken out, the
+//  rituals of indexDocumentation and of the private data member d, which Qt
+//  declares private.
 #include <QtHelp/qhelp_global.h>
 #include <QtTools/qttools-config.h>
 #if QT_CONFIG(fullqthelp)
@@ -409,13 +412,6 @@ void ritual_ZN17QHelpSearchEngine17searchingFinishedEi(
   self->searchingFinished(searchResultCount);
 }
 
-//  void QHelpSearchEngine::indexDocumentation()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN17QHelpSearchEngine18indexDocumentationEv(
-    QHelpSearchEngine *self) {
-  self->indexDocumentation();
-}
-
 //  a Python function taken by a CuteQHelpSearchEngine, for the function
 //      named by the key
 extern "C" Q_DECL_EXPORT
@@ -440,21 +436,6 @@ const QMetaObject *ritual_method_list_QHelpSearchEngine() {
 //  in the place of an address and a count.
 
 #if QT_CONFIG(fullqthelp)
-
-//  reads the data member QHelpSearchEnginePrivate * QHelpSearchEngine::d
-extern "C" Q_DECL_EXPORT
-QHelpSearchEnginePrivate *ritual_get_17QHelpSearchEngine1d(
-    QHelpSearchEngine *self) {
-  return self->d;
-}
-
-//  writes the data member QHelpSearchEnginePrivate * QHelpSearchEngine::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_17QHelpSearchEngine1d(
-    QHelpSearchEngine *self,
-    QHelpSearchEnginePrivate *value) {
-  self->d = value;
-}
 
 #endif  // QT_CONFIG(fullqthelp)
 

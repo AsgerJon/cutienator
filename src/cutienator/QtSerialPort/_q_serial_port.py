@@ -48,7 +48,7 @@ class QSerialPort(QIODevice):
   -----------
 
   Every function of Qt's QSerialPort that has a ritual and that Python can
-  call so far, 61 names in all: 'metaObject', 'tr', 'd_func', 'setPortName',
+  call so far, 60 names in all: 'metaObject', 'tr', 'setPortName',
   'portName', 'setPort', 'open', 'close', 'setBaudRate', 'baudRate',
   'setDataBits', 'dataBits', 'setParity', 'parity', 'setStopBits',
   'stopBits', 'setFlowControl', 'flowControl', 'setDataTerminalReady',
@@ -73,8 +73,6 @@ class QSerialPort(QIODevice):
     inner workings.
   - Qt's 'int QSerialPort::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QSerialPortPrivate *QSerialPort::d_func() const': takes in
-    Python what 'QSerialPortPrivate *QSerialPort::d_func()' takes.
   - Qt's 'QSerialPort::~QSerialPort()': the destructor: Python never removes
     a C++ QSerialPort.
 

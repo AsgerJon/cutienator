@@ -51,11 +51,11 @@ class QJsonValueRef(QJsonValueConstRef):
   -----------
 
   Every function of Qt's QJsonValueRef that has a ritual and that Python can
-  call so far, 22 names in all: 'toVariant', 'type', 'isNull', 'isBool',
+  call so far, 20 names in all: 'toVariant', 'type', 'isNull', 'isBool',
   'isDouble', 'isString', 'isArray', 'isObject', 'isUndefined', 'toBool',
   'toInt', 'toInteger', 'toDouble', 'toString', 'toStringView', 'toArray',
-  'toObject', '__getitem__', '__eq__', '__ne__', 'toValue', 'detach'. It can
-  be made from Python, in 3 ways; see '__init__'.
+  'toObject', '__getitem__', '__eq__', '__ne__'. It can be made from Python,
+  in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

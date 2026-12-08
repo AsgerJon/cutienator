@@ -45,10 +45,10 @@ class QWebChannel(QObject):
   -----------
 
   Every function of Qt's QWebChannel that has a ritual and that Python can
-  call so far, 16 names in all: 'metaObject', 'tr', 'registerObjects',
+  call so far, 15 names in all: 'metaObject', 'tr', 'registerObjects',
   'registeredObjects', 'registerObject', 'deregisterObject', 'blockUpdates',
   'setBlockUpdates', 'propertyUpdateInterval', 'setPropertyUpdateInterval',
-  'blockUpdatesChanged', 'connectTo', 'disconnectFrom', 'd_func',
+  'blockUpdatesChanged', 'connectTo', 'disconnectFrom',
   'bindableBlockUpdates', 'bindablePropertyUpdateInterval'. It can be made
   from Python, in 2 ways; see '__init__'.
 
@@ -61,8 +61,6 @@ class QWebChannel(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QWebChannel::~QWebChannel()': the destructor: Python never removes
     a C++ QWebChannel.
-  - Qt's 'const QWebChannelPrivate *QWebChannel::d_func() const': takes in
-    Python what 'QWebChannelPrivate *QWebChannel::d_func()' takes.
 
   What has no ritual
   ------------------

@@ -18,10 +18,6 @@
     "ritual_ZN14QGrpcCallReplyD1Ev": ["nothing", "address"],
     "ritual_ZN14QGrpcCallReply5eventEP6QEvent": [
       "bool", "address", "address"
-    ],
-    "ritual_cute_call_reply_make": [
-      "address", "address", "address", "address", "address",
-      "address"
     ]
   }
 }

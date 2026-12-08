@@ -113,18 +113,19 @@ class TestFunctionTemplatesTypeAtCall(BaseTest):
     QMetaType.unregisterConverterFunction(
         QMetaType.fromType(QFileInfo), QMetaType.fromType(str))
 
-  def test_typed_data_in_place(self) -> None:
-    """What the box holds, changed in place."""
+  def test_value_in_place(self) -> None:
+    """What the box holds, changed in place, as 'emplace' gives it back
+    (by '_findInPlace', on Qt's public 'data')."""
     from cutienator.QtCore import QVariant
     box = QVariant(5)
-    place = box.typedData(int)
+    place = box._findInPlace(int)
     self.assertIsInstance(place, ctypes.c_int)
     place.value = 7
     self.assertEqual(box.value(), 7)
     with self.assertRaises(TypeError):
-      box.typedData(float)
+      box._findInPlace(float)
     with self.assertRaises(TypeError):
-      box.typedData(str)
+      box._findInPlace(str)
 
   def test_encoded_revision(self) -> None:
     """The class of the number as an argument; Qt's refusal too."""
@@ -138,3 +139,15 @@ class TestFunctionTemplatesTypeAtCall(BaseTest):
         QTypeRevision.fromVersion(3, 4).toEncodedVersion(int), 772)
     with self.assertRaises(TypeError):
       revision.toEncodedVersion(quint8)
+
+  def test_permission_value(self) -> None:
+    """Qt's public template value<T>() for a permission class: None for a
+    permission of another class; what is no permission class is refused
+    before C++."""
+    from cutienator.QtCore import QCameraPermission, QPermission
+    self.assertIsNone(
+        self._orSkip(lambda: QPermission().value(QCameraPermission)))
+    for wrong in (int, QPermission, 5, None):
+      with self.assertRaises(TypeError):
+        QPermission().value(wrong)
+

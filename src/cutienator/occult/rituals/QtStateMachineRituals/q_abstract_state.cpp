@@ -328,20 +328,6 @@ QBindable<bool> *ritual_ZN14QAbstractState14bindableActiveEv(
   return new QBindable<bool>(self->bindableActive());
 }
 
-//  void QAbstractState::entered(QPrivateSignal a0)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN14QAbstractState7enteredENS_14QPrivateSignalE(
-    QAbstractState *self) {
-  self->entered(QAbstractState::QPrivateSignal());
-}
-
-//  void QAbstractState::exited(QPrivateSignal a0)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN14QAbstractState6exitedENS_14QPrivateSignalE(
-    QAbstractState *self) {
-  self->exited(QAbstractState::QPrivateSignal());
-}
-
 //  void QAbstractState::activeChanged(bool active)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN14QAbstractState13activeChangedEb(

@@ -39,11 +39,9 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDirListing that has a ritual and that Python can
-  call so far, 11 names in all: 'swap', 'iteratorPath', 'iteratorFlags',
-  'nameFilters', 'begin', 'cbegin', 'end', 'cend', 'constBegin',
-  'constEnd', 'next'. It can be made from Python, in 2 ways; see
-  '__init__'. The data members of Qt's QDirListing that Python can read
-  are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+  call so far, 10 names in all: 'swap', 'iteratorPath', 'iteratorFlags',
+  'nameFilters', 'begin', 'cbegin', 'end', 'cend', 'constBegin', 'constEnd'.
+  It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -54,8 +52,6 @@ class QDirListing(CuteMixin, metaclass=MetaCute):
     assignment: Python binds a name and has no operator for it.
   - Qt's 'QDirListing::~QDirListing()': the destructor: Python never removes
     a C++ QDirListing.
-  - Qt's 'writes the data member QDirListingPrivate * QDirListing::d': a data
-    member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------

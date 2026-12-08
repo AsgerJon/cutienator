@@ -59,23 +59,22 @@ class QVulkanWindow(QWindow):
   -----------
 
   Every function of Qt's QVulkanWindow that has a ritual and that Python can
-  call so far, 49 names in all: 'metaObject', 'tr', 'd_func', 'setFlags',
-  'flags', 'setPhysicalDeviceIndex', 'setDeviceExtensions',
-  'supportedSampleCounts', 'setSampleCount', 'isValid', 'createRenderer',
-  'frameReady', 'physicalDeviceProperties', 'graphicsQueueFamilyIndex',
+  call so far, 48 names in all: 'metaObject', 'tr', 'setFlags', 'flags',
+  'setPhysicalDeviceIndex', 'setDeviceExtensions', 'supportedSampleCounts',
+  'setSampleCount', 'isValid', 'createRenderer', 'frameReady',
+  'physicalDeviceProperties', 'graphicsQueueFamilyIndex',
   'hostVisibleMemoryIndex', 'deviceLocalMemoryIndex', 'swapChainImageSize',
   'currentFrame', 'concurrentFrameCount', 'swapChainImageCount',
   'currentSwapChainImageIndex', 'supportsGrab', 'grab',
   'clipCorrectionMatrix', 'frameGrabbed', 'exposeEvent', 'resizeEvent',
   'event', 'availablePhysicalDevices', 'supportedDeviceExtensions',
   'setEnabledFeaturesModifier', 'setPreferredColorFormats',
-  'setQueueCreateInfoModifier', 'physicalDevice', 'device',
-  'graphicsQueue', 'graphicsCommandPool', 'defaultRenderPass',
-  'colorFormat', 'depthStencilFormat', 'currentCommandBuffer',
-  'currentFramebuffer', 'swapChainImage', 'swapChainImageView',
-  'depthStencilImage', 'depthStencilImageView', 'sampleCountFlagBits',
-  'msaaColorImage', 'msaaColorImageView'. It can be made from Python, in 1
-  way; see '__init__'.
+  'setQueueCreateInfoModifier', 'physicalDevice', 'device', 'graphicsQueue',
+  'graphicsCommandPool', 'defaultRenderPass', 'colorFormat',
+  'depthStencilFormat', 'currentCommandBuffer', 'currentFramebuffer',
+  'swapChainImage', 'swapChainImageView', 'depthStencilImage',
+  'depthStencilImageView', 'sampleCountFlagBits', 'msaaColorImage',
+  'msaaColorImageView'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -84,8 +83,6 @@ class QVulkanWindow(QWindow):
     inner workings.
   - Qt's 'int QVulkanWindow::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QVulkanWindowPrivate *QVulkanWindow::d_func() const': takes
-    in Python what 'QVulkanWindowPrivate *QVulkanWindow::d_func()' takes.
   - Qt's 'QVulkanWindow::~QVulkanWindow()': the destructor: Python never
     removes a C++ QVulkanWindow.
   - Qt's 'void QVulkanWindow::setEnabledFeaturesModifier(const

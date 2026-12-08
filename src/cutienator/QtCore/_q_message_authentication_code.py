@@ -46,9 +46,7 @@ class QMessageAuthenticationCode(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QMessageAuthenticationCode that has a ritual and
   that Python can call so far, 8 names in all: 'swap', 'reset', 'setKey',
   'addData', 'resultView', 'result', 'hash', 'hashInto'. It can be made from
-  Python, in 1 way; see '__init__'. The data members of Qt's
-  QMessageAuthenticationCode that Python can read are attributes, 1 in all:
-  'd'; see the section 'NAMESPACE'.
+  Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,9 +64,6 @@ class QMessageAuthenticationCode(CuteMixin, metaclass=MetaCute):
     and 'QSpan<std::byte>', with one message and with the message in parts:
     each takes a QSpan by its address, and Python makes no QSpan. 'hashInto'
     stands on rituals written by hand instead; see 'What to expect'.
-  - Qt's 'writes the data member QMessageAuthenticationCodePrivate *
-    QMessageAuthenticationCode::d': a data member of a type Python has no way
-    to hand over yet.
 
   What has no ritual
   ------------------

@@ -190,7 +190,7 @@ class QCompassFilter(QSensorFilter):
       object.
     """
     #  bool QCompassFilter::filter(QSensorReading *reading)
-    ritual = 'ritual_ZN14QCompassFilter6filterEP14QSensorReading'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN14QCompassFilter6filterEP14QSensorReading'
-    return self.uglySide.call(ritual, self._addressOf(reading))
+    return self.uglySide.call(
+        'ritual_ZN14QCompassFilter6filterEP14QSensorReading',
+        self._addressOf(reading),
+    )

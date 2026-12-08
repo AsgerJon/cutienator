@@ -46,10 +46,10 @@ class QAbstractState(QObject):
   -----------
 
   Every function of Qt's QAbstractState that has a ritual and that Python can
-  call so far, 13 names in all: 'metaObject', 'tr', 'parentState', 'machine',
+  call so far, 12 names in all: 'metaObject', 'tr', 'parentState', 'machine',
   'active', 'entered', 'exited', 'activeChanged', 'onEntry', 'onExit',
-  'event', 'd_func', 'bindableActive'. It can be made from Python, in 1 way;
-  see '__init__'.
+  'event', 'bindableActive'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -62,8 +62,6 @@ class QAbstractState(QObject):
     removes a C++ QAbstractState.
   - Qt's 'QAbstractState::QAbstractState(QAbstractStatePrivate &dd, QState
     *parent)': names 'QAbstractStatePrivate', which has no cute class yet.
-  - Qt's 'const QAbstractStatePrivate *QAbstractState::d_func() const': takes
-    in Python what 'QAbstractStatePrivate *QAbstractState::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -293,26 +291,6 @@ class QAbstractState(QObject):
         self._addressOf(parent),
     ))
 
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
   def entered(self) -> None:
     """
     Calls Qt's 'void QAbstractState::entered(QPrivateSignal a0)'.
@@ -334,6 +312,26 @@ class QAbstractState(QObject):
     self.uglySide.call(
         'ritual_ZN14QAbstractState6exitedENS_14QPrivateSignalE',
     )
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  OPTIONAL METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  REQUIRED METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  PARENT METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   @overload(bool)
   def activeChanged(self, active: bool) -> None:

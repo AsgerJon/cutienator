@@ -45,7 +45,7 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpenGLTexture that has a ritual and that Python can
-  call so far, 70 names in all: 'target', 'create', 'destroy', 'isCreated',
+  call so far, 69 names in all: 'target', 'create', 'destroy', 'isCreated',
   'textureId', 'bind', 'release', 'isBound', 'boundTextureId', 'setFormat',
   'format', 'setSize', 'width', 'height', 'depth', 'setMipLevels',
   'mipLevels', 'maximumMipLevels', 'setLayers', 'layers', 'faces',
@@ -63,8 +63,8 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
   'setBorderColor', 'borderColor', 'setMinimumLevelOfDetail',
   'minimumLevelOfDetail', 'setMaximumLevelOfDetail', 'maximumLevelOfDetail',
   'setLevelOfDetailRange', 'setLevelofDetailBias', 'levelofDetailBias',
-  'd_func', 'levelOfDetailRange', 'minMagFilters', 'mipLevelRange'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  'levelOfDetailRange', 'minMagFilters', 'mipLevelRange'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,8 +82,6 @@ class QOpenGLTexture(CuteMixin, metaclass=MetaCute):
     takes in Python what 'QColor QOpenGLTexture::borderColor() const' takes.
   - Qt's 'QDebug operator<<(QDebug dbg, const QOpenGLTexture *t)': an
     operator between other classes, written inside this one.
-  - Qt's 'const QOpenGLTexturePrivate *QOpenGLTexture::d_func() const': takes
-    in Python what 'QOpenGLTexturePrivate *QOpenGLTexture::d_func()' takes.
 
   What has no ritual
   ------------------

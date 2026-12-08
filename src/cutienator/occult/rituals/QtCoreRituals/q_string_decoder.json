@@ -53,6 +53,7 @@
     "ritual_ZN14QStringDecoder14appendToBufferEPDs14QByteArrayView": [
       "address", "address", "address", "address"
     ],
-    "ritual_meta_type_QStringDecoder": ["address"]
+    "ritual_meta_type_QStringDecoder": ["address"],
+    "ritual_cute_string_decoder_decode": ["text", "address", "address"]
   }
 }

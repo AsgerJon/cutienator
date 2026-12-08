@@ -46,10 +46,10 @@ class QKeyEventTransition(QEventTransition):
   -----------
 
   Every function of Qt's QKeyEventTransition that has a ritual and that
-  Python can call so far, 11 names in all: 'metaObject', 'tr', 'key',
+  Python can call so far, 10 names in all: 'metaObject', 'tr', 'key',
   'setKey', 'modifierMask', 'setModifierMask', 'onTransition', 'eventTest',
-  'd_func', 'bindableKey', 'bindableModifierMask'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'bindableKey', 'bindableModifierMask'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,9 +60,6 @@ class QKeyEventTransition(QEventTransition):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QKeyEventTransition::~QKeyEventTransition()': the destructor:
     Python never removes a C++ QKeyEventTransition.
-  - Qt's 'const QKeyEventTransitionPrivate *QKeyEventTransition::d_func()
-    const': takes in Python what 'QKeyEventTransitionPrivate
-    *QKeyEventTransition::d_func()' takes.
 
   What has no ritual
   ------------------

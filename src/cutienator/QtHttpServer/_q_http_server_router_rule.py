@@ -46,16 +46,13 @@ class QHttpServerRouterRule(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHttpServerRouterRule that has a ritual and that
-  Python can call so far, 6 names in all: 'd_func', 'contextObject', 'exec',
+  Python can call so far, 5 names in all: 'contextObject', 'exec',
   'hasValidMethods', 'createPathRegexp', 'matches'. It can be made from
   Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const QHttpServerRouterRulePrivate *QHttpServerRouterRule::d_func()
-    const': takes in Python what 'QHttpServerRouterRulePrivate
-    *QHttpServerRouterRule::d_func()' takes.
   - Qt's 'QHttpServerRouterRule::~QHttpServerRouterRule()': the destructor:
     Python never removes a C++ QHttpServerRouterRule.
   - Qt's 'bool

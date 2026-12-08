@@ -48,7 +48,7 @@ class QUrl(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QUrl that has a ritual and that Python can call so
-  far, 53 names in all: 'swap', 'setUrl', 'fromEncoded', 'fromUserInput',
+  far, 52 names in all: 'swap', 'setUrl', 'fromEncoded', 'fromUserInput',
   'isValid', 'errorString', 'isEmpty', 'clear', 'setScheme', 'scheme',
   'setAuthority', 'authority', 'setUserInfo', 'userInfo', 'setUserName',
   'userName', 'setPassword', 'password', 'setHost', 'host', 'setPort',
@@ -57,10 +57,8 @@ class QUrl(CuteMixin, metaclass=MetaCute):
   'isParentOf', 'isLocalFile', 'fromLocalFile', 'toLocalFile', 'detach',
   'isDetached', 'fromPercentEncoding', 'toPercentEncoding', 'fromAce',
   'toAce', 'idnWhitelist', 'fromStringList', 'setIdnWhitelist', '__eq__',
-  '__ne__', '__lt__', '__gt__', '__le__', '__ge__', 'detachToClear'. It can
-  be made from Python, in 3 ways; see '__init__'. The data members of Qt's
-  QUrl that Python can read are attributes, 1 in all: 'd'; see the section
-  'NAMESPACE'.
+  '__ne__', '__lt__', '__gt__', '__le__', '__ge__'. It can be made from
+  Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -92,8 +90,6 @@ class QUrl(CuteMixin, metaclass=MetaCute):
     yet.
   - Qt's 'DataPtr &QUrl::data_ptr()': gives 'QUrlPrivate *', which has no
     cute class yet.
-  - Qt's 'writes the data member QUrlPrivate * QUrl::d': a data member of a
-    type Python has no way to hand over yet.
 
   What to expect
   --------------

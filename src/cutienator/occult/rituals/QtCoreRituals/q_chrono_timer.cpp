@@ -388,13 +388,6 @@ void ritual_ZN12QChronoTimer4stopEv(QChronoTimer *self) {
   self->stop();
 }
 
-//  void QChronoTimer::timeout(QPrivateSignal a0)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN12QChronoTimer7timeoutENS_14QPrivateSignalE(
-    QChronoTimer *self) {
-  self->timeout(QChronoTimer::QPrivateSignal());
-}
-
 //  void QChronoTimer::timerEvent(QTimerEvent *a0)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN12QChronoTimer10timerEventEP11QTimerEvent(

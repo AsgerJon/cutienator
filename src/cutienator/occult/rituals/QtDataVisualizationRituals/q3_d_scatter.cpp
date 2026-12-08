@@ -47,29 +47,28 @@ typedef void (*CuteQ3DScatterCall23)(const void *, QKeyEvent *, int *);
 typedef void (*CuteQ3DScatterCall24)(const void *, QTabletEvent *, int *);
 #endif  // QT_CONFIG(tabletevent)
 typedef bool (*CuteQ3DScatterCall25)(const void *, const QByteArray *, void *, qintptr *, int *);
-typedef void * (*CuteQ3DScatterCall26)(const void *, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQ3DScatterCall27)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQ3DScatterCall26)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQ3DScatterCall28)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQ3DScatterCall27)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQ3DScatterCall29)(const void *, QChildEvent *, int *);
+typedef void (*CuteQ3DScatterCall28)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQ3DScatterCall30)(const void *, QEvent *, int *);
+typedef void (*CuteQ3DScatterCall29)(const void *, QEvent *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQ3DScatterCall30)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQ3DScatterCall31)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQ3DScatterCall32)(const void *, const QMetaMethod *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
 class CuteQ3DScatter : public Q3DScatter {
 public:
   using Q3DScatter::Q3DScatter;
-  void *taken[33] = {};
+  void *taken[32] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK16QAbstract3DGraph16shadowsSupportedEv")) {
@@ -182,43 +181,39 @@ public:
       taken[25] = call;
       return true;
     }
-    if (!std::strcmp(key, "_ZNK8QSurface13surfaceHandleEv")) {
-      taken[26] = call;
-      return true;
-    }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[27] = call;
+      taken[26] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
-      taken[28] = call;
+      taken[27] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
-      taken[29] = call;
+      taken[28] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
-      taken[30] = call;
+      taken[29] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
-      taken[31] = call;
+      taken[30] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
-      taken[32] = call;
+      taken[31] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -521,23 +516,12 @@ public:
     return QWindow::nativeEvent(eventType, message, result);
   }
 
-  //  QPlatformSurface *QWindow::surfaceHandle() const
-  QPlatformSurface *surfaceHandle() const override {
-    if (taken[26]) {
-      int cuteHandled = 0;
-      CuteQ3DScatterCall26 cuteCall = reinterpret_cast<CuteQ3DScatterCall26>(taken[26]);
-      void * cuteGiven = cuteCall(this, &cuteHandled);
-      if (cuteHandled) return static_cast<QPlatformSurface *>(cuteGiven);
-    }
-    return QWindow::surfaceHandle();
-  }
-
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[27]) {
+    if (taken[26]) {
       int cuteHandled = 0;
-      CuteQ3DScatterCall27 cuteCall = reinterpret_cast<CuteQ3DScatterCall27>(taken[27]);
+      CuteQ3DScatterCall26 cuteCall = reinterpret_cast<CuteQ3DScatterCall26>(taken[26]);
       bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -548,9 +532,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[28]) {
+    if (taken[27]) {
       int cuteHandled = 0;
-      CuteQ3DScatterCall28 cuteCall = reinterpret_cast<CuteQ3DScatterCall28>(taken[28]);
+      CuteQ3DScatterCall27 cuteCall = reinterpret_cast<CuteQ3DScatterCall27>(taken[27]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -561,9 +545,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[29]) {
+    if (taken[28]) {
       int cuteHandled = 0;
-      CuteQ3DScatterCall29 cuteCall = reinterpret_cast<CuteQ3DScatterCall29>(taken[29]);
+      CuteQ3DScatterCall28 cuteCall = reinterpret_cast<CuteQ3DScatterCall28>(taken[28]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -574,9 +558,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[30]) {
+    if (taken[29]) {
       int cuteHandled = 0;
-      CuteQ3DScatterCall30 cuteCall = reinterpret_cast<CuteQ3DScatterCall30>(taken[30]);
+      CuteQ3DScatterCall29 cuteCall = reinterpret_cast<CuteQ3DScatterCall29>(taken[29]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -587,9 +571,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[31]) {
+    if (taken[30]) {
       int cuteHandled = 0;
-      CuteQ3DScatterCall31 cuteCall = reinterpret_cast<CuteQ3DScatterCall31>(taken[31]);
+      CuteQ3DScatterCall30 cuteCall = reinterpret_cast<CuteQ3DScatterCall30>(taken[30]);
       cuteCall(this, &signal, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -600,9 +584,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[32]) {
+    if (taken[31]) {
       int cuteHandled = 0;
-      CuteQ3DScatterCall32 cuteCall = reinterpret_cast<CuteQ3DScatterCall32>(taken[32]);
+      CuteQ3DScatterCall31 cuteCall = reinterpret_cast<CuteQ3DScatterCall31>(taken[31]);
       cuteCall(this, &signal, &cuteHandled);
       if (cuteHandled) return;
     }

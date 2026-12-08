@@ -3,6 +3,8 @@
 //  the config header of QtTools is included before the first #if,
 //  as QT_CONFIG(fullqthelp) is defined there. Kept as it is when
 //  the generator runs again.
+//  Edited by hand on 2026-12-08 (Qt's public API alone): taken out, the
+//  rituals of the private data member d, which Qt declares private.
 #include <QtHelp/qhelp_global.h>
 #include <QtTools/qttools-config.h>
 #if QT_CONFIG(fullqthelp)
@@ -323,19 +325,5 @@ const QMetaObject *ritual_method_list_QHelpEngine() {
 //  in the place of an address and a count.
 
 #if QT_CONFIG(fullqthelp)
-
-//  reads the data member QHelpEnginePrivate * QHelpEngine::d
-extern "C" Q_DECL_EXPORT
-QHelpEnginePrivate *ritual_get_11QHelpEngine1d(QHelpEngine *self) {
-  return self->d;
-}
-
-//  writes the data member QHelpEnginePrivate * QHelpEngine::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_11QHelpEngine1d(
-    QHelpEngine *self,
-    QHelpEnginePrivate *value) {
-  self->d = value;
-}
 
 #endif  // QT_CONFIG(fullqthelp)

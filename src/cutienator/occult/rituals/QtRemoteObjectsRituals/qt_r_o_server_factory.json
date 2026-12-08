@@ -13,9 +13,6 @@
       "bool", "address", "address"
     ],
     "ritual_ZN17QtROServerFactoryD1Ev": ["nothing", "address"],
-    "ritual_ZN17QtROServerFactoryC1ERKS_": ["address", "address"],
-    "ritual_cute_register_server_type": [
-      "nothing", "address", "text", "address"
-    ]
+    "ritual_ZN17QtROServerFactoryC1ERKS_": ["address", "address"]
   }
 }

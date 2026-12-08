@@ -41,14 +41,12 @@ class QWaylandKeymap(QObject):
   -----------
 
   Every function of Qt's QWaylandKeymap that has a ritual and that Python can
-  call so far, 23 names in all: 'metaObject', 'tr', 'd_func',
-  'appendFunction', 'countFunction', 'atFunction', 'clearFunction', 'layout',
-  'setLayout', 'variant', 'setVariant', 'options', 'setOptions', 'rules',
-  'setRules', 'model', 'setModel', 'layoutChanged', 'variantChanged',
-  'optionsChanged', 'rulesChanged', 'modelChanged', 'data'. It can be made
-  from Python, in 1 way; see '__init__'. The data members of Qt's
-  QWaylandKeymap that Python can read are attributes, 1 in all:
-  'm_children'; see the section 'NAMESPACE'.
+  call so far, 22 names in all: 'metaObject', 'tr', 'appendFunction',
+  'countFunction', 'atFunction', 'clearFunction', 'layout', 'setLayout',
+  'variant', 'setVariant', 'options', 'setOptions', 'rules', 'setRules',
+  'model', 'setModel', 'layoutChanged', 'variantChanged', 'optionsChanged',
+  'rulesChanged', 'modelChanged', 'data'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,8 +55,6 @@ class QWaylandKeymap(QObject):
     inner workings.
   - Qt's 'int QWaylandKeymap::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QWaylandKeymapPrivate *QWaylandKeymap::d_func() const': takes
-    in Python what 'QWaylandKeymapPrivate *QWaylandKeymap::d_func()' takes.
 
   What has no ritual
   ------------------

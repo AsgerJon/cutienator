@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGrpc/qgrpchttp2channel.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-08 (Qt's public API alone): serializer,
+//  which the class overrides privately, is called through Qt's public
+//  QAbstractGrpcChannel.
 #include <QtGrpc/qgrpchttp2channel.h>
 #include <QtCore/qurl.h>
 #include <QtGrpc/qgrpcchanneloptions.h>
@@ -44,8 +47,10 @@ QUrl *ritual_ZNK17QGrpcHttp2Channel7hostUriEv(
 extern "C" Q_DECL_EXPORT
 std::shared_ptr<QAbstractProtobufSerializer> *ritual_ZNK17QGrpcHttp2Channel10serializerEv(
     const QGrpcHttp2Channel *self) {
+  //  Through Qt's public QAbstractGrpcChannel, whose virtual function this
+  //  one overrides privately (by hand on 2026-12-08): the same code runs.
   return new std::shared_ptr<QAbstractProtobufSerializer>(
-      self->serializer());
+      static_cast<const QAbstractGrpcChannel *>(self)->serializer());
 }
 
 //  a std::shared_ptr<QAbstractProtobufSerializer> a ritual of

@@ -54,9 +54,7 @@ class QCanvasGradient(CuteMixin, metaclass=MetaCute):
   can call so far, 14 names in all: 'type', 'startColor', 'setStartColor',
   'endColor', 'setEndColor', 'setColorAt', 'setStops', 'stops', 'setImage',
   'addColorStop', 'swap', '__eq__', '__ne__', '__rlshift__'. It can be made
-  from Python, in 3 ways; see '__init__'. The data members of Qt's
-  QCanvasGradient that Python can read are attributes, 1 in all: 'm_brush';
-  see the section 'NAMESPACE'.
+  from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

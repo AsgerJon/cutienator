@@ -5,8 +5,8 @@ QtTaskTree::QThreadFunctionBase binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtTaskTree/qthreadfunctiontask.h, Qt 6.12.0. Changes made here are lost,
-#  save 'storeFuture', 'd_func', written by hand on 2026-12-07 and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  save 'storeFuture', written by hand on 2026-12-07 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -40,20 +40,16 @@ class QThreadFunctionBase(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QtTaskTree::QThreadFunctionBase that has a ritual
-  and that Python can call so far, 9 names in all: 'setThreadPool',
+  and that Python can call so far, 8 names in all: 'setThreadPool',
   'threadPool', 'setAutoDelayedSync', 'isAutoDelayedSync', 'setSyncSkipped',
-  'isSyncSkipped', 'syncAll', 'storeFuture', 'd_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'isSyncSkipped', 'syncAll', 'storeFuture'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QtTaskTree::QThreadFunctionBase::~QThreadFunctionBase()': the
     destructor: Python never removes a C++ QtTaskTree::QThreadFunctionBase.
-  - Qt's 'const QThreadFunctionBasePrivate
-    *QtTaskTree::QThreadFunctionBase::d_func() const': takes in Python what
-    'QThreadFunctionBasePrivate *QtTaskTree::QThreadFunctionBase::d_func()'
-    takes.
 
   What has no ritual
   ------------------
@@ -73,9 +69,6 @@ class QThreadFunctionBase(CuteMixin, metaclass=MetaCute):
   - Python never removes the C++ QtTaskTree::QThreadFunctionBase.
   - 'storeFuture', written by hand, takes a cute 'QFuture' of any type,
     as C++ makes the QFuture<void> it takes of any QFuture by itself.
-  - 'd_func', written by hand, gives the address of Qt's private data of
-    the object as a number: its class, QThreadFunctionBasePrivate, is
-    defined in Qt's .cpp alone and has no cute class.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -257,30 +250,6 @@ class QThreadFunctionBase(CuteMixin, metaclass=MetaCute):
     self._noteCreation(QThreadFunctionBase, lambda: Rituals.callFrom(
         'QtTaskTree', 'ritual_ZN10QtTaskTree19QThreadFunctionBaseC1Ev',
     ))
-
-  def d_func(self) -> Optional[int]:
-    """
-    Calls Qt's 'QThreadFunctionBasePrivate
-    *QtTaskTree::QThreadFunctionBase::d_func()'. Written by hand on
-    2026-12-07, on the ritual the hand edit of 2026-11-25 made compile:
-    'QtTaskTree::QThreadFunctionBasePrivate' is defined in Qt's
-    qthreadfunctiontask.cpp alone (line 61) and has no cute class, so its
-    address is given as a number, as every 'd_func' of such a class is.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qttasktree-qthreadfunctionbase.html#d_func
-
-    Returns
-    -------
-
-    Optional[int]
-      The address Qt gave back, a 'QThreadFunctionBasePrivate *', as a
-      number; None when Qt gave back no address.
-    """
-    #  QThreadFunctionBasePrivate *QtTaskTree::QThreadFunctionBase::d_func()
-    return self.uglySide.call(
-        'ritual_ZN10QtTaskTree19QThreadFunctionBase6d_funcEv',
-    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

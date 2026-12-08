@@ -100,9 +100,6 @@
       "int", "address"
     ],
     "ritual_ZNK19QAbstractProxyModel9roleNamesEv": ["address", "address"],
-    "ritual_ZN19QAbstractProxyModel18sourceModelChangedENS_14QPrivateSignalE": [
-      "nothing", "address"
-    ],
     "ritual_ZNK19QAbstractProxyModel17createSourceIndexEiiPv": [
       "address", "address", "int", "int", "address"
     ],

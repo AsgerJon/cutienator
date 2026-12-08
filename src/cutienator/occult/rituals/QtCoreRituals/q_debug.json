@@ -81,21 +81,6 @@
     "ritual_ZN6QDebug7toBytesI10QByteArrayEES1_RKT_": [
       "address", "address"
     ],
-    "ritual_ZN6QDebug16streamTypeErasedIiEEvRS_PKv": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZN6QDebug16streamTypeErasedIdEEvRS_PKv": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZN6QDebug16streamTypeErasedIbEEvRS_PKv": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZN6QDebug16streamTypeErasedI7QStringEEvRS_PKv": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZN6QDebug16streamTypeErasedI10QByteArrayEEvRS_PKv": [
-      "nothing", "address", "address"
-    ],
     "ritual_ZN6QDebuglsIlSt5ratioILl1ELl1000EEEERS_NSt6chrono8durationIT_T0_EE": [
       "address", "address", "long long"
     ],
@@ -110,11 +95,8 @@
     ],
     "ritual_cute_debug_to_string": ["text", "address", "address"],
     "ritual_cute_debug_to_bytes": ["address", "address", "address"],
-    "ritual_cute_debug_stream_erased": [
-      "nothing", "address", "address", "address"
-    ],
-    "ritual_cute_debug_put_tuple_like": [
-      "nothing", "address", "chars", "chars", "size_t", "address", "address"
+    "ritual_cute_debug_put_tuple": [
+      "nothing", "address", "size_t", "address", "address"
     ],
     "ritual_meta_type_QDebug": ["address"]
   }

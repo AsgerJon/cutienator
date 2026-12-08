@@ -58,16 +58,15 @@ class QCborValueRef(QCborValueConstRef):
   -----------
 
   Every function of Qt's QCborValueRef that has a ritual and that Python can
-  call so far, 43 names in all: '__getitem__', 'type', 'isInteger',
+  call so far, 40 names in all: '__getitem__', 'type', 'isInteger',
   'isByteArray', 'isString', 'isArray', 'isMap', 'isTag', 'isFalse',
   'isTrue', 'isBool', 'isNull', 'isUndefined', 'isDouble', 'isDateTime',
   'isUrl', 'isRegularExpression', 'isUuid', 'isInvalid', 'isContainer',
   'isSimpleType', 'toSimpleType', 'taggedValue', 'toInteger', 'toBool',
   'toDouble', 'toByteArray', 'toString', 'toDateTime', 'toUrl',
   'toRegularExpression', 'toUuid', 'toArray', 'toMap', 'compare',
-  'toVariant', 'toJsonValue', 'toCbor', 'toDiagnosticNotation', 'concrete',
-  'concreteType', 'assign', 'tag'. It can be made from Python, in 3 ways;
-  see '__init__'.
+  'toVariant', 'toJsonValue', 'toCbor', 'toDiagnosticNotation', 'tag'. It can
+  be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,8 +88,6 @@ class QCborValueRef(QCborValueConstRef):
   - Qt's 'const QCborValue QCborValueRef::operator[](qint64 key) const':
     takes in Python what 'QCborValueRef QCborValueRef::operator[](qint64
     key)' takes.
-  - Qt's 'void QCborValueRef::assign(QCborValueRef that, QCborValue
-    &&other)': takes a type Python has no way to hand over yet.
   - Qt's 'QCborValueRef::~QCborValueRef()': the destructor: Python removes
     its C++ QCborValueRef by it, and has no other use for it.
 

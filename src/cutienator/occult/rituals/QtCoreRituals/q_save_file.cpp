@@ -1,5 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qsavefile.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-08 (Qt's public API alone): the Cute++ class
+//  no longer overrides close, which QSaveFile declares private (Qt forbids
+//  it: 'commit' ends the file); its key and typedef went with it, and its
+//  slot stays, unused.
 #include <QtCore/qglobal.h>
 #if QT_CONFIG(temporaryfile)
 #include <QtCore/qsavefile.h>
@@ -25,9 +29,6 @@ typedef bool (*CuteQSaveFileCall1)(const void *, int, int *);
 #endif  // QT_CONFIG(temporaryfile)
 #if QT_CONFIG(temporaryfile)
 typedef qint64 (*CuteQSaveFileCall2)(const void *, const char *, qint64, int *);
-#endif  // QT_CONFIG(temporaryfile)
-#if QT_CONFIG(temporaryfile)
-typedef void (*CuteQSaveFileCall3)(const void *, int *);
 #endif  // QT_CONFIG(temporaryfile)
 typedef bool (*CuteQSaveFileCall4)(const void *, int *);
 typedef qint64 (*CuteQSaveFileCall5)(const void *, int *);
@@ -88,12 +89,6 @@ public:
 #if QT_CONFIG(temporaryfile)
     if (!std::strcmp(key, "_ZN9QIODevice9writeDataEPKcx")) {
       taken[2] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(temporaryfile)
-#if QT_CONFIG(temporaryfile)
-    if (!std::strcmp(key, "_ZN9QIODevice5closeEv")) {
-      taken[3] = call;
       return true;
     }
 #endif  // QT_CONFIG(temporaryfile)
@@ -250,19 +245,6 @@ public:
       if (cuteHandled) return cuteGiven;
     }
     return QSaveFile::writeData(data, len);
-  }
-#endif  // QT_CONFIG(temporaryfile)
-
-#if QT_CONFIG(temporaryfile)
-  //  void QSaveFile::close()
-  void close() override {
-    if (taken[3]) {
-      int cuteHandled = 0;
-      CuteQSaveFileCall3 cuteCall = reinterpret_cast<CuteQSaveFileCall3>(taken[3]);
-      cuteCall(this, &cuteHandled);
-      if (cuteHandled) return;
-    }
-    QSaveFile::close();
   }
 #endif  // QT_CONFIG(temporaryfile)
 
@@ -714,11 +696,6 @@ qint64 ritual_ZN9QSaveFile9writeDataEPKcx(
   return self->writeData(data, len);
 }
 
-//  void QSaveFile::close()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN9QSaveFile5closeEv(QSaveFile *self) {
-  self->close();
-}
 
 //  a Python function taken by a CuteQSaveFile, for the function named by the
 //      key
@@ -749,11 +726,6 @@ bool ritual_own_ZN9QSaveFile4openE6QFlagsIN13QIODeviceBase12OpenModeFlagEE(
       QFlags<QIODeviceBase::OpenModeFlag>::fromInt(flags));
 }
 
-//  void QSaveFile::close()
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZN9QSaveFile5closeEv(QSaveFile *self) {
-  self->QSaveFile::close();
-}
 
 //  a std::filesystem::path a ritual of QSaveFile gave
 extern "C" Q_DECL_EXPORT

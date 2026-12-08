@@ -50,15 +50,13 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWaylandXdgSurface that has a ritual and that Python
-  can call so far, 26 names in all: 'metaObject', 'tr', 'd_func',
-  'appendFunction', 'countFunction', 'atFunction', 'clearFunction',
-  'initialize', 'windowType', 'shell', 'surface', 'toplevel', 'popup',
-  'windowGeometry', 'interface', 'interfaceName', 'fromResource',
-  'createIntegration', 'shellChanged', 'surfaceChanged', 'toplevelCreated',
-  'popupCreated', 'windowGeometryChanged', 'handleSurfaceSizeChanged',
-  'handleBufferScaleChanged', 'data'. It can be made from Python, in 2 ways;
-  see '__init__'. The data members of Qt's QWaylandXdgSurface that Python can
-  read are attributes, 1 in all: 'm_children'; see the section 'NAMESPACE'.
+  can call so far, 23 names in all: 'metaObject', 'tr', 'appendFunction',
+  'countFunction', 'atFunction', 'clearFunction', 'initialize', 'windowType',
+  'shell', 'surface', 'toplevel', 'popup', 'windowGeometry', 'interface',
+  'interfaceName', 'fromResource', 'createIntegration', 'shellChanged',
+  'surfaceChanged', 'toplevelCreated', 'popupCreated',
+  'windowGeometryChanged', 'data'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,9 +65,6 @@ class QWaylandXdgSurface(CuteMixin, metaclass=MetaCute):
     own inner workings.
   - Qt's 'int QWaylandXdgSurface::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QWaylandXdgSurfacePrivate *QWaylandXdgSurface::d_func()
-    const': takes in Python what 'QWaylandXdgSurfacePrivate
-    *QWaylandXdgSurface::d_func()' takes.
 
   What has no ritual
   ------------------

@@ -4,6 +4,12 @@
 //  <QtTools/qttools-config.h> before the #if, as it defines
 //  QT_CONFIG(fullqthelp).
 //  Kept as it is when the generator runs again.
+//  Edited by hand on 2026-12-08 (Qt's public API alone): taken out, the
+//  rituals of the private constructor, of the class's own changeEvent and of
+//  the private data member d, and the Cute++ class's override of changeEvent
+//  (with its key and typedef), which Qt declares private; the ordinary ritual
+//  of changeEvent, which the class overrides privately, calls it through
+//  QWidget.
 #include <QtGui/qtguiglobal.h>
 #include <QtHelp/qhelp_global.h>
 #include <QtTools/qttools-config.h>
@@ -21,7 +27,6 @@
 //  A QHelpSearchResultWidget that Python can take functions over in. Every QHelpSearchResultWidget
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
-typedef void (*CuteQHelpSearchResultWidgetCall0)(const void *, QEvent *, int *);
 typedef int (*CuteQHelpSearchResultWidgetCall1)(const void *, int *);
 typedef void (*CuteQHelpSearchResultWidgetCall2)(const void *, bool, int *);
 typedef const QSize * (*CuteQHelpSearchResultWidgetCall3)(const void *, int *);
@@ -103,10 +108,6 @@ public:
   void *taken[46] = {};
 
   bool take(const char *key, void *call) {
-    if (!std::strcmp(key, "_ZN7QWidget11changeEventEP6QEvent")) {
-      taken[0] = call;
-      return true;
-    }
     if (!std::strcmp(key, "_ZNK12QPaintDevice7devTypeEv")) {
       taken[1] = call;
       return true;
@@ -318,17 +319,6 @@ public:
     }
 #endif  // !defined(QT_NO_QOBJECT)
     return false;
-  }
-
-  //  void QHelpSearchResultWidget::changeEvent(QEvent *event)
-  void changeEvent(QEvent *event) override {
-    if (taken[0]) {
-      int handled = 0;
-      CuteQHelpSearchResultWidgetCall0 call = reinterpret_cast<CuteQHelpSearchResultWidgetCall0>(taken[0]);
-      call(this, event, &handled);
-      if (handled) return;
-    }
-    QHelpSearchResultWidget::changeEvent(event);
   }
 
   //  int QWidget::devType() const
@@ -951,20 +941,14 @@ void ritual_ZN23QHelpSearchResultWidget15requestShowLinkERK4QUrl(
   self->requestShowLink(*url);
 }
 
-//  QHelpSearchResultWidget::QHelpSearchResultWidget(QHelpSearchEngine
-//      *engine)
-extern "C" Q_DECL_EXPORT
-QHelpSearchResultWidget *ritual_ZN23QHelpSearchResultWidgetC1EP17QHelpSearchEngine(
-    QHelpSearchEngine *engine) {
-  return new CuteQHelpSearchResultWidget(engine);
-}
-
 //  void QHelpSearchResultWidget::changeEvent(QEvent *event)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN23QHelpSearchResultWidget11changeEventEP6QEvent(
     QHelpSearchResultWidget *self,
     QEvent *event) {
-  self->changeEvent(event);
+  //  Through QWidget, whose virtual function this one overrides privately
+  //  (by hand on 2026-12-08): the same code runs.
+  static_cast<QWidget *>(self)->changeEvent(event);
 }
 
 //  a Python function taken by a CuteQHelpSearchResultWidget, for the
@@ -984,14 +968,6 @@ const QMetaObject *ritual_method_list_QHelpSearchResultWidget() {
   return &QHelpSearchResultWidget::staticMetaObject;
 }
 
-//  void QHelpSearchResultWidget::changeEvent(QEvent *event)
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZN23QHelpSearchResultWidget11changeEventEP6QEvent(
-    QHelpSearchResultWidget *self,
-    QEvent *event) {
-  self->QHelpSearchResultWidget::changeEvent(event);
-}
-
 #endif  // QT_CONFIG(fullqthelp)
 
 //  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
@@ -999,22 +975,5 @@ void ritual_own_ZN23QHelpSearchResultWidget11changeEventEP6QEvent(
 //  in the place of an address and a count.
 
 #if QT_CONFIG(fullqthelp)
-
-//  reads the data member QHelpSearchResultWidgetPrivate *
-//      QHelpSearchResultWidget::d
-extern "C" Q_DECL_EXPORT
-QHelpSearchResultWidgetPrivate *ritual_get_23QHelpSearchResultWidget1d(
-    QHelpSearchResultWidget *self) {
-  return self->d;
-}
-
-//  writes the data member QHelpSearchResultWidgetPrivate *
-//      QHelpSearchResultWidget::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_23QHelpSearchResultWidget1d(
-    QHelpSearchResultWidget *self,
-    QHelpSearchResultWidgetPrivate *value) {
-  self->d = value;
-}
 
 #endif  // QT_CONFIG(fullqthelp)

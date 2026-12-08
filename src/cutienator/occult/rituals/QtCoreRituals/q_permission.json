@@ -26,6 +26,12 @@
       "address", "address"
     ],
     "ritual_ZN11QPermissionC1ERKS_": ["address", "address"],
-    "ritual_meta_type_QPermission": ["address"]
+    "ritual_meta_type_QPermission": ["address"],
+    "ritual_cute_permission_value_QLocationPermission": ["address", "address"],
+    "ritual_cute_permission_value_QCalendarPermission": ["address", "address"],
+    "ritual_cute_permission_value_QContactsPermission": ["address", "address"],
+    "ritual_cute_permission_value_QBluetoothPermission": ["address", "address"],
+    "ritual_cute_permission_value_QCameraPermission": ["address", "address"],
+    "ritual_cute_permission_value_QMicrophonePermission": ["address", "address"]
   }
 }

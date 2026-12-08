@@ -1,5 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtQuick/qquickwindow.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-08 (Qt's public API alone): the Cute++ class
+//  no longer overrides surfaceHandle, which the class overrides privately
+//  and which gives a type of Qt's platform plugins (QPlatformSurface); its
+//  key and typedef went with it, and its slot stays, unused.
 #include <QtCore/qset.h>
 #include <iterator>
 #include <QtGui/qtguiglobal.h>
@@ -75,7 +79,6 @@ typedef void (*CuteQQuickWindowCall21)(const void *, QPaintEvent *, int *);
 typedef void (*CuteQQuickWindowCall22)(const void *, QMoveEvent *, int *);
 typedef void (*CuteQQuickWindowCall23)(const void *, QTouchEvent *, int *);
 typedef bool (*CuteQQuickWindowCall24)(const void *, const QByteArray *, void *, qintptr *, int *);
-typedef void * (*CuteQQuickWindowCall25)(const void *, int *);
 #if !defined(QT_NO_QOBJECT)
 typedef bool (*CuteQQuickWindowCall26)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
@@ -206,10 +209,6 @@ public:
     }
     if (!std::strcmp(key, "_ZN7QWindow11nativeEventERK10QByteArrayPvPx")) {
       taken[24] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZNK8QSurface13surfaceHandleEv")) {
-      taken[25] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
@@ -536,17 +535,6 @@ public:
       if (cuteHandled) return cuteGiven;
     }
     return QWindow::nativeEvent(eventType, message, result);
-  }
-
-  //  QPlatformSurface *QWindow::surfaceHandle() const
-  QPlatformSurface *surfaceHandle() const override {
-    if (taken[25]) {
-      int cuteHandled = 0;
-      CuteQQuickWindowCall25 cuteCall = reinterpret_cast<CuteQQuickWindowCall25>(taken[25]);
-      void * cuteGiven = cuteCall(this, &cuteHandled);
-      if (cuteHandled) return static_cast<QPlatformSurface *>(cuteGiven);
-    }
-    return QWindow::surfaceHandle();
   }
 
 #if !defined(QT_NO_QOBJECT)

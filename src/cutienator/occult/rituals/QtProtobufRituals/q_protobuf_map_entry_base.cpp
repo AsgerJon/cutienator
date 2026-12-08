@@ -1,5 +1,7 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtProtobuf/qprotobufmessage.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-08 (Qt's public API alone): the constructor
+//  names the type its private StaticMetaCallFn stands for, not that name.
 #include <QtProtobuf/qprotobufmessage.h>
 #include <QtCore/qmetatype.h>
 
@@ -13,7 +15,10 @@ QProtobufMapEntryBase *ritual_ZN21QProtobufMapEntryBaseC1E9QMetaTypeS0_PFvP7QObj
   return new QProtobufMapEntryBase(
       *key,
       *value,
-      reinterpret_cast<QProtobufMapEntryBase::StaticMetaCallFn>(metaCall));
+      //  The type QProtobufMapEntryBase::StaticMetaCallFn stands for, which
+      //  Qt declares private (by hand on 2026-12-08).
+      reinterpret_cast<void (*)(QObject *, QMetaObject::Call, int, void **)>(
+          metaCall));
 }
 
 //  QProtobufMapEntryBase::~QProtobufMapEntryBase()

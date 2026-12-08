@@ -23,10 +23,6 @@
     "ritual_ZN15QGrpcBidiStream15messageReceivedEv": ["nothing", "address"],
     "ritual_ZN15QGrpcBidiStream5eventEP6QEvent": [
       "bool", "address", "address"
-    ],
-    "ritual_cute_bidi_stream_make": [
-      "address", "address", "address", "address", "address",
-      "address"
     ]
   }
 }

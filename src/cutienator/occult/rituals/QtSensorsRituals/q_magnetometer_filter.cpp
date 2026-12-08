@@ -16,19 +16,11 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZN19QMagnetometerFilter6filterEP14QSensorReading(
     QMagnetometerFilter *self,
     QSensorReading *reading) {
-  return self->filter(reading);
+  return static_cast<QSensorFilter *>(self)->filter(reading);
 }
 
 //  the QMetaType of QMagnetometerFilter, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QMagnetometerFilter() {
   return new QMetaType(QMetaType::fromType<QMagnetometerFilter>());
-}
-
-//  bool QMagnetometerFilter::filter(QSensorReading *reading)
-extern "C" Q_DECL_EXPORT
-bool ritual_own_ZN19QMagnetometerFilter6filterEP14QSensorReading(
-    QMagnetometerFilter *self,
-    QSensorReading *reading) {
-  return self->QMagnetometerFilter::filter(reading);
 }

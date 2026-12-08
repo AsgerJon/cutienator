@@ -47,14 +47,12 @@ class QTimer(QObject):
   -----------
 
   Every function of Qt's QTimer that has a ritual and that Python can call so
-  far, 30 names in all: 'metaObject', 'tr', 'isActive', 'timerId', 'id',
+  far, 23 names in all: 'metaObject', 'tr', 'isActive', 'timerId', 'id',
   'setInterval', 'interval', 'remainingTime', 'setTimerType', 'timerType',
   'setSingleShot', 'isSingleShot', 'singleShot', 'start', 'stop', 'timeout',
-  'intervalAsDuration', 'remainingTimeAsDuration', 'timerEvent', 'd_func',
-  'from_msecs', 'toDuration', 'startTimer', 'killTimer', 'defaultTypeFor',
-  'singleShotImpl', 'bindableActive', 'bindableInterval',
-  'bindableSingleShot', 'bindableTimerType'. It can be made from Python, in 1
-  way; see '__init__'.
+  'intervalAsDuration', 'remainingTimeAsDuration', 'timerEvent',
+  'bindableActive', 'bindableInterval', 'bindableSingleShot',
+  'bindableTimerType'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,14 +75,6 @@ class QTimer(QObject):
     timerType, const QObject *receiver, const char *member)' takes.
   - Qt's 'void QTimer::start(std::chrono::milliseconds value)': takes in
     Python what 'void QTimer::start(int msec)' takes.
-  - Qt's 'const QTimerPrivate *QTimer::d_func() const': takes in Python what
-    'QTimerPrivate *QTimer::d_func()' takes.
-  - Qt's 'std::chrono::nanoseconds
-    QTimer::toDuration(std::chrono::nanoseconds ns)': takes in Python what
-    'std::chrono::nanoseconds QTimer::toDuration(int msecs)' takes.
-  - Qt's 'Qt::TimerType QTimer::defaultTypeFor(std::chrono::nanoseconds
-    interval)': takes in Python what 'Qt::TimerType
-    QTimer::defaultTypeFor(int msecs)' takes.
 
   What has no ritual
   ------------------

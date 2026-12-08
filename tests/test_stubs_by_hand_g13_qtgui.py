@@ -151,23 +151,6 @@ class TestStubsByHandG13QtGui(BaseTest):
     with self.assertRaises(TypeError):
       event.passiveGrabbers(None)
 
-  def test_open_gl_functions_private_init(self) -> None:
-    """Every one of the 144 functions filled from a context, nothing
-    from one that is not created, and nothing written after them."""
-    from cutienator.QtCore import QObject
-    from cutienator.QtGui import QOpenGLContext, QOpenGLFunctionsPrivate
-    from worktoy.waitaminute import TypeException
-    memory = (ctypes.c_void_p * 200)(*([1] * 200))
-    functions = QOpenGLFunctionsPrivate._cuteAt(ctypes.addressof(memory))
-    context = QOpenGLContext()
-    self._orSkip(lambda: functions.init(context))
-    self.assertEqual([memory[i] for i in range(144)], [None] * 144)
-    self.assertEqual([memory[i] for i in range(144, 200)], [1] * 56)
-    with self.assertRaises(TypeException):
-      functions.init(None)
-    with self.assertRaises(TypeException):
-      functions.init(QObject())
-
   def test_surface_role(self) -> None:
     """A cute function of its own, on a ritual of the sigil files: a
     window of Wayland is not to be had where the tests run."""

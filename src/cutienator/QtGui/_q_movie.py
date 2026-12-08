@@ -52,8 +52,8 @@ class QMovie(QObject):
   -----------
 
   Every function of Qt's QMovie that has a ritual and that Python can call so
-  far, 43 names in all: 'metaObject', 'tr', 'd_func', 'supportedFormats',
-  'setDevice', 'device', 'setFileName', 'fileName', 'setFormat', 'format',
+  far, 42 names in all: 'metaObject', 'tr', 'supportedFormats', 'setDevice',
+  'device', 'setFileName', 'fileName', 'setFormat', 'format',
   'setBackgroundColor', 'backgroundColor', 'state', 'frameRect',
   'currentImage', 'currentPixmap', 'isValid', 'lastError', 'lastErrorString',
   'jumpToFrame', 'loopCount', 'frameCount', 'nextFrameDelay',
@@ -70,8 +70,6 @@ class QMovie(QObject):
     workings.
   - Qt's 'int QMovie::qt_metacall(QMetaObject::Call a0, int a1, void **a2)':
     one of Qt's own inner workings.
-  - Qt's 'const QMoviePrivate *QMovie::d_func() const': takes in Python what
-    'QMoviePrivate *QMovie::d_func()' takes.
   - Qt's 'QMovie::~QMovie()': the destructor: Python never removes a C++
     QMovie.
 

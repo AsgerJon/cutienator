@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qmetaobject.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-08 (Qt's public API alone):
+//  ritual_drop_QMetaProperty__QMetaProperty_Data, the ritual removing a
+//  QMetaProperty::Data, a type Qt declares private, taken out.
 #include <QtCore/qmetaobject.h>
 #include <QtCore/qmetatype.h>
 #include <QtCore/qvariant.h>
@@ -361,13 +364,6 @@ QMetaProperty *ritual_map_get_QHash_int_QMetaProperty(
 extern "C" Q_DECL_EXPORT
 void ritual_map_drop_QHash_int_QMetaProperty(
     QHash<int, QMetaProperty> *self) {
-  delete self;
-}
-
-//  a QMetaProperty::Data a ritual of QMetaProperty gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QMetaProperty__QMetaProperty_Data(
-    QMetaProperty::Data *self) {
   delete self;
 }
 

@@ -51,7 +51,7 @@ class QAction(QObject):
   -----------
 
   Every function of Qt's QAction that has a ritual and that Python can call
-  so far, 65 names in all: 'metaObject', 'tr', 'd_func', 'associatedObjects',
+  so far, 62 names in all: 'metaObject', 'tr', 'associatedObjects',
   'setActionGroup', 'actionGroup', 'setIcon', 'icon', 'setText', 'text',
   'setIconText', 'iconText', 'setToolTip', 'toolTip', 'setStatusTip',
   'statusTip', 'setWhatsThis', 'whatsThis', 'setPriority', 'priority',
@@ -64,8 +64,8 @@ class QAction(QObject):
   'showStatusText', 'event', 'trigger', 'hover', 'setChecked', 'toggle',
   'setEnabled', 'resetEnabled', 'setDisabled', 'setVisible', 'changed',
   'enabledChanged', 'checkableChanged', 'visibleChanged', 'triggered',
-  'hovered', 'toggled', 'menuObject', 'setMenuObject'. It can be made from
-  Python, in 4 ways; see '__init__'.
+  'hovered', 'toggled'. It can be made from Python, in 4 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -74,8 +74,6 @@ class QAction(QObject):
     workings.
   - Qt's 'int QAction::qt_metacall(QMetaObject::Call a0, int a1, void **a2)':
     one of Qt's own inner workings.
-  - Qt's 'const QActionPrivate *QAction::d_func() const': takes in Python
-    what 'QActionPrivate *QAction::d_func()' takes.
   - Qt's 'QAction::~QAction()': the destructor: Python never removes a C++
     QAction.
 
@@ -1310,13 +1308,17 @@ class QAction(QObject):
   def menu(self) -> Optional[QObject]:
     """
     Gives the menu of the action, or None, as Qt's template 'T
-    QAction::menu() const', 'menu<QMenu *>()'. Written by hand: Qt's
-    template casts 'menuObject', and a cute object is of its own class
-    already.
+    QAction::menu() const', 'menu<QMenu *>()'. Written by hand, on a ritual
+    written by hand that runs Qt's template for 'QObject *' (since
+    2026-12-08; it stood on the private 'menuObject' before): a cute object
+    is of its own class already, a QMenu among them.
 
     Qt's own words: https://doc.qt.io/qt-6/qaction.html#menu
     """
-    return self.menuObject()
+    #  T QAction::menu<QObject *>() const, by a ritual written by hand
+    from ..QtCore import QObject
+    address = self.uglySide.call('ritual_cute_action_menu')
+    return QObject._cuteAt(address)
 
   def parentWidget(self) -> Optional[QObject]:
     """
@@ -1334,12 +1336,15 @@ class QAction(QObject):
   def setMenu(self, menu: Optional[QObject]) -> None:
     """
     Sets the menu of the action, as Qt's template 'void QAction::setMenu(T
-    menu)'. Written by hand: Qt's template hands the menu to
-    'setMenuObject', and so does this.
+    menu)'. Written by hand, on a ritual written by hand that runs Qt's
+    template for 'QObject *' (since 2026-12-08; it stood on the private
+    'setMenuObject' before). None takes the menu away.
 
     Qt's own words: https://doc.qt.io/qt-6/qaction.html#setMenu
     """
-    self.setMenuObject(menu)
+    #  void QAction::setMenu<QObject *>(QObject *m), by a ritual written by
+    #      hand
+    self.uglySide.call('ritual_cute_action_set_menu', self._addressOf(menu))
 
 
 #  Qt's 'QList<QAction *>': the list of QAction, which 'QList[QAction]'

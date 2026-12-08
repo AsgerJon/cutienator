@@ -46,17 +46,13 @@ class QHttpServerRouter(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QHttpServerRouter that has a ritual and that Python
-  can call so far, 8 names in all: 'd_func', 'addConverter',
-  'removeConverter', 'clearConverters', 'converters', 'handleRequest',
-  'addRuleHelper', 'addRuleImpl'. It can be made from Python, in 1 way; see
-  '__init__'.
+  can call so far, 7 names in all: 'addConverter', 'removeConverter',
+  'clearConverters', 'converters', 'handleRequest', 'addRuleHelper',
+  'addRuleImpl'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const QHttpServerRouterPrivate *QHttpServerRouter::d_func() const':
-    takes in Python what 'QHttpServerRouterPrivate
-    *QHttpServerRouter::d_func()' takes.
   - Qt's 'QHttpServerRouter::~QHttpServerRouter()': the destructor: Python
     never removes a C++ QHttpServerRouter.
   - Qt's 'QHttpServerRouterRule

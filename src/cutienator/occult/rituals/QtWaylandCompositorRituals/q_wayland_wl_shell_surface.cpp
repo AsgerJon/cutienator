@@ -9,6 +9,7 @@
 #include <QtCore/qpoint.h>
 #include <QtCore/qlist.h>
 #include <cstring>
+#include <QtCore/qmetatype.h>
 #include <QtQml/QQmlListProperty>
 #include <QtCore/QObject>
 
@@ -19,11 +20,10 @@ typedef int (*CuteQWaylandWlShellSurfaceCall0)(const void *, int *);
 #if QT_CONFIG(wayland_compositor_quick)
 typedef void * (*CuteQWaylandWlShellSurfaceCall1)(const void *, QWaylandQuickShellSurfaceItem *, int *);
 #endif  // QT_CONFIG(wayland_compositor_quick)
-typedef void (*CuteQWaylandWlShellSurfaceCall2)(const void *, int *);
 class CuteQWaylandWlShellSurface : public QWaylandWlShellSurface {
 public:
   using QWaylandWlShellSurface::QWaylandWlShellSurface;
-  void *taken[3] = {};
+  void *taken[2] = {};
 
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK22QWaylandWlShellSurface10windowTypeEv")) {
@@ -36,20 +36,16 @@ public:
       return true;
     }
 #endif  // QT_CONFIG(wayland_compositor_quick)
-    if (!std::strcmp(key, "_ZN22QWaylandWlShellSurface10initializeEv")) {
-      taken[2] = call;
-      return true;
-    }
     return false;
   }
 
   //  Qt::WindowType QWaylandWlShellSurface::windowType() const
   Qt::WindowType windowType() const override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQWaylandWlShellSurfaceCall0 call = reinterpret_cast<CuteQWaylandWlShellSurfaceCall0>(taken[0]);
-      int given = call(this, &handled);
-      if (handled) return static_cast<Qt::WindowType>(given);
+      int cuteHandled = 0;
+      CuteQWaylandWlShellSurfaceCall0 cuteCall = reinterpret_cast<CuteQWaylandWlShellSurfaceCall0>(taken[0]);
+      int cuteGiven = cuteCall(this, &cuteHandled);
+      if (cuteHandled) return static_cast<Qt::WindowType>(cuteGiven);
     }
     return QWaylandWlShellSurface::windowType();
   }
@@ -60,25 +56,14 @@ public:
   QWaylandQuickShellIntegration *createIntegration(
       QWaylandQuickShellSurfaceItem *item) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQWaylandWlShellSurfaceCall1 call = reinterpret_cast<CuteQWaylandWlShellSurfaceCall1>(taken[1]);
-      void * given = call(this, item, &handled);
-      if (handled) return static_cast<QWaylandQuickShellIntegration *>(given);
+      int cuteHandled = 0;
+      CuteQWaylandWlShellSurfaceCall1 cuteCall = reinterpret_cast<CuteQWaylandWlShellSurfaceCall1>(taken[1]);
+      void * cuteGiven = cuteCall(this, item, &cuteHandled);
+      if (cuteHandled) return static_cast<QWaylandQuickShellIntegration *>(cuteGiven);
     }
     return QWaylandWlShellSurface::createIntegration(item);
   }
 #endif  // QT_CONFIG(wayland_compositor_quick)
-
-  //  void QWaylandWlShellSurface::initialize()
-  void initialize() override {
-    if (taken[2]) {
-      int handled = 0;
-      CuteQWaylandWlShellSurfaceCall2 call = reinterpret_cast<CuteQWaylandWlShellSurfaceCall2>(taken[2]);
-      call(this, &handled);
-      if (handled) return;
-    }
-    QWaylandWlShellSurface::initialize();
-  }
 };
 
 //  const QMetaObject *QWaylandWlShellSurface::metaObject() const
@@ -115,8 +100,6 @@ QString *ritual_ZN22QWaylandWlShellSurface2trEPKcS1_i(
     int n) {
   return new QString(QWaylandWlShellSurface::tr(s, c, n));
 }
-
-
 
 #if QT_CONFIG(wayland_compositor_quick)
 //  QQmlListProperty<QObject> QWaylandWlShellSurface::data()
@@ -409,7 +392,6 @@ void ritual_ZN22QWaylandWlShellSurface12setMaximizedEP14QWaylandOutput(
   self->setMaximized(output);
 }
 
-
 //  a Python function taken by a CuteQWaylandWlShellSurface, for the function
 //      named by the key
 extern "C" Q_DECL_EXPORT
@@ -418,6 +400,19 @@ bool ritual_take_QWaylandWlShellSurface(
     const char *key,
     void *call) {
   return static_cast<CuteQWaylandWlShellSurface *>(self)->take(key, call);
+}
+
+//  the QMetaType of QWaylandWlShellSurface, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QWaylandWlShellSurface() {
+  return new QMetaType(QMetaType::fromType<QWaylandWlShellSurface>());
+}
+
+//  the meta-object moc wrote for QWaylandWlShellSurface, which Qt marks
+//      Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QWaylandWlShellSurface() {
+  return &QWaylandWlShellSurface::staticMetaObject;
 }
 
 //  Qt::WindowType QWaylandWlShellSurface::windowType() const
@@ -438,13 +433,6 @@ QWaylandQuickShellIntegration *ritual_own_ZN22QWaylandWlShellSurface17createInte
   return self->QWaylandWlShellSurface::createIntegration(item);
 }
 #endif  // QT_CONFIG(wayland_compositor_quick)
-
-//  void QWaylandWlShellSurface::initialize()
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZN22QWaylandWlShellSurface10initializeEv(
-    QWaylandWlShellSurface *self) {
-  self->QWaylandWlShellSurface::initialize();
-}
 
 //  QList<QWaylandWlShellSurface *>::QList()
 extern "C" Q_DECL_EXPORT
@@ -484,44 +472,6 @@ void ritual_list_drop_QWaylandWlShellSurface_ptr(
   delete self;
 }
 
-//  a QQmlListProperty<QObject> a ritual of QWaylandWlShellSurface gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QWaylandWlShellSurface__QQmlListProperty_QObject(
-    QQmlListProperty<QObject> *self) {
-  delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#include <QtCore/qobject.h>
-
-#if QT_CONFIG(wayland_compositor_quick)
-#endif  // QT_CONFIG(wayland_compositor_quick)
-
-#if QT_CONFIG(wayland_compositor_quick)
-#endif  // QT_CONFIG(wayland_compositor_quick)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QWaylandWlShellSurface, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QWaylandWlShellSurface() {
-  return new QMetaType(QMetaType::fromType<QWaylandWlShellSurface>());
-}
-
-//  the meta-object moc wrote for QWaylandWlShellSurface, which Qt marks
-//      Q_GADGET
-extern "C" Q_DECL_EXPORT
-const QMetaObject *ritual_method_list_QWaylandWlShellSurface() {
-  return &QWaylandWlShellSurface::staticMetaObject;
-}
-
 //  the QMetaType of QList<QWaylandWlShellSurface *>, as QMetaType::fromType
 //      gives it
 extern "C" Q_DECL_EXPORT
@@ -534,4 +484,11 @@ QMetaType *ritual_list_meta_type_QWaylandWlShellSurface_ptr() {
 extern "C" Q_DECL_EXPORT
 QMetaSequence *ritual_list_meta_sequence_QWaylandWlShellSurface_ptr() {
   return new QMetaSequence(QMetaSequence::fromContainer<QList<QWaylandWlShellSurface *>>());
+}
+
+//  a QQmlListProperty<QObject> a ritual of QWaylandWlShellSurface gave
+extern "C" Q_DECL_EXPORT
+void ritual_drop_QWaylandWlShellSurface__QQmlListProperty_QObject(
+    QQmlListProperty<QObject> *self) {
+  delete self;
 }

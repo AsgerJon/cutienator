@@ -45,14 +45,13 @@ class QUuid(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QUuid that has a ritual and that Python can call so
-  far, 22 names in all: 'fromString', 'toString', 'toByteArray', 'toBytes',
-  'toRfc4122', 'fromBytes', 'fromRfc4122', 'isNull',
-  'compareThreeWay_helper', '__eq__', '__ne__', '__lt__', '__gt__', '__le__',
-  '__ge__', 'createUuid', 'createUuidV5', 'createUuidV3', 'createUuidV7',
-  'isKnownVersion', 'variant', 'version'. It can be made from Python, in 6
-  ways; see '__init__'. The data members of Qt's QUuid that Python can read
-  are attributes, 3 in all: 'data1', 'data2', 'data3'; see the section
-  'NAMESPACE'.
+  far, 20 names in all: 'fromString', 'toString', 'toByteArray', 'toBytes',
+  'toRfc4122', 'fromBytes', 'fromRfc4122', 'isNull', '__eq__', '__ne__',
+  '__lt__', '__gt__', '__le__', '__ge__', 'createUuid', 'createUuidV5',
+  'createUuidV3', 'createUuidV7', 'variant', 'version'. It can be made from
+  Python, in 6 ways; see '__init__'. The data members of Qt's QUuid that
+  Python can read are attributes, 3 in all: 'data1', 'data2', 'data3'; see
+  the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

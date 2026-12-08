@@ -22,6 +22,9 @@
     "ritual_ZN10QtTaskTree25QSequentialTaskTreeRunner12resetCurrentEv": [
       "nothing", "address"
     ],
-    "ritual_meta_type_QtTaskTree_QSequentialTaskTreeRunner": ["address"]
+    "ritual_meta_type_QtTaskTree_QSequentialTaskTreeRunner": ["address"],
+    "ritual_cute_sequential_runner_enqueue": [
+      "nothing", "address", "address", "address", "address", "int"
+    ]
   }
 }

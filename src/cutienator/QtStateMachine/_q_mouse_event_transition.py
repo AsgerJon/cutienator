@@ -48,9 +48,9 @@ class QMouseEventTransition(QEventTransition):
   -----------
 
   Every function of Qt's QMouseEventTransition that has a ritual and that
-  Python can call so far, 13 names in all: 'metaObject', 'tr', 'button',
+  Python can call so far, 12 names in all: 'metaObject', 'tr', 'button',
   'setButton', 'modifierMask', 'setModifierMask', 'hitTestPath',
-  'setHitTestPath', 'onTransition', 'eventTest', 'd_func', 'bindableButton',
+  'setHitTestPath', 'onTransition', 'eventTest', 'bindableButton',
   'bindableModifierMask'. It can be made from Python, in 2 ways; see
   '__init__'.
 
@@ -63,9 +63,6 @@ class QMouseEventTransition(QEventTransition):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QMouseEventTransition::~QMouseEventTransition()': the destructor:
     Python never removes a C++ QMouseEventTransition.
-  - Qt's 'const QMouseEventTransitionPrivate *QMouseEventTransition::d_func()
-    const': takes in Python what 'QMouseEventTransitionPrivate
-    *QMouseEventTransition::d_func()' takes.
 
   What has no ritual
   ------------------

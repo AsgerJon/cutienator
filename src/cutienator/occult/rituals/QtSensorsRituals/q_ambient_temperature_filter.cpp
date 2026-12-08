@@ -18,7 +18,7 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZN25QAmbientTemperatureFilter6filterEP14QSensorReading(
     QAmbientTemperatureFilter *self,
     QSensorReading *reading) {
-  return self->filter(reading);
+  return static_cast<QSensorFilter *>(self)->filter(reading);
 }
 
 //  the QMetaType of QAmbientTemperatureFilter, as QMetaType::fromType gives
@@ -26,12 +26,4 @@ bool ritual_ZN25QAmbientTemperatureFilter6filterEP14QSensorReading(
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QAmbientTemperatureFilter() {
   return new QMetaType(QMetaType::fromType<QAmbientTemperatureFilter>());
-}
-
-//  bool QAmbientTemperatureFilter::filter(QSensorReading *reading)
-extern "C" Q_DECL_EXPORT
-bool ritual_own_ZN25QAmbientTemperatureFilter6filterEP14QSensorReading(
-    QAmbientTemperatureFilter *self,
-    QSensorReading *reading) {
-  return self->QAmbientTemperatureFilter::filter(reading);
 }

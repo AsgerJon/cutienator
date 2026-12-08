@@ -40,18 +40,13 @@ class QAbstractNativeEventFilter(CuteMixin, metaclass=MetaCute):
 
   Every function of Qt's QAbstractNativeEventFilter that has a ritual and
   that Python can call so far, 1 name in all: 'nativeEventFilter'. It can be
-  made from Python; see '__init__'. The data members of Qt's
-  QAbstractNativeEventFilter that Python can read are attributes, 1 in all:
-  'd'; see the section 'NAMESPACE'.
+  made from Python; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
   - Qt's 'QAbstractNativeEventFilter::~QAbstractNativeEventFilter()': the
     destructor: Python never removes a C++ QAbstractNativeEventFilter.
-  - Qt's 'writes the data member QAbstractNativeEventFilterPrivate *
-    QAbstractNativeEventFilter::d': a data member of a type Python has no way
-    to hand over yet.
 
   What has no ritual
   ------------------

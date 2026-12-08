@@ -47,13 +47,11 @@ class QHelpContentModel(QAbstractItemModel):
   -----------
 
   Every function of Qt's QHelpContentModel that has a ritual and that Python
-  can call so far, 14 names in all: 'metaObject', 'tr',
+  can call so far, 13 names in all: 'metaObject', 'tr',
   'createContentsForCurrentFilter', 'createContents', 'contentItemAt',
   'data', 'index', 'parent', 'rowCount', 'columnCount', 'isCreatingContents',
-  'contentsCreationStarted', 'contentsCreated', 'insertContents'. It can be
-  made from Python, in 1 way; see '__init__'. The data members of Qt's
-  QHelpContentModel that Python can read are attributes, 1 in all: 'd'; see
-  the section 'NAMESPACE'.
+  'contentsCreationStarted', 'contentsCreated'. It can be made from Python,
+  in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,9 +62,6 @@ class QHelpContentModel(QAbstractItemModel):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QHelpContentModel::~QHelpContentModel()': the destructor: Python
     never removes a C++ QHelpContentModel.
-  - Qt's 'writes the data member QHelpContentModelPrivate *
-    QHelpContentModel::d': a data member of a type Python has no way to hand
-    over yet.
 
   What has no ritual
   ------------------

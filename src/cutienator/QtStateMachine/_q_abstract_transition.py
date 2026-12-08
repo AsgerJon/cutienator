@@ -49,11 +49,11 @@ class QAbstractTransition(QObject):
   -----------
 
   Every function of Qt's QAbstractTransition that has a ritual and that
-  Python can call so far, 21 names in all: 'metaObject', 'tr', 'sourceState',
+  Python can call so far, 20 names in all: 'metaObject', 'tr', 'sourceState',
   'targetState', 'setTargetState', 'targetStates', 'setTargetStates',
   'transitionType', 'setTransitionType', 'machine', 'addAnimation',
   'removeAnimation', 'animations', 'triggered', 'targetStateChanged',
-  'targetStatesChanged', 'eventTest', 'onTransition', 'event', 'd_func',
+  'targetStatesChanged', 'eventTest', 'onTransition', 'event',
   'bindableTransitionType'. It can be made from Python, in 1 way; see
   '__init__'.
 
@@ -69,9 +69,6 @@ class QAbstractTransition(QObject):
   - Qt's 'QAbstractTransition::QAbstractTransition(QAbstractTransitionPrivate
     &dd, QState *parent)': names 'QAbstractTransitionPrivate', which has no
     cute class yet.
-  - Qt's 'const QAbstractTransitionPrivate *QAbstractTransition::d_func()
-    const': takes in Python what 'QAbstractTransitionPrivate
-    *QAbstractTransition::d_func()' takes.
 
   What has no ritual
   ------------------

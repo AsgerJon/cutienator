@@ -43,8 +43,8 @@ class QTaskInterface(QObject):
   -----------
 
   Every function of Qt's QtTaskTree::QTaskInterface that has a ritual and
-  that Python can call so far, 5 names in all: 'metaObject', 'tr',
-  'reportDone', 'done', 'event'. It can be made from Python, in 2 ways; see
+  that Python can call so far, 4 names in all: 'metaObject', 'tr',
+  'reportDone', 'event'. It can be made from Python, in 2 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -58,7 +58,7 @@ class QTaskInterface(QObject):
   What has no ritual
   ------------------
 
-  2 of the 11 functions Qt declares: 2 not a gap.
+  3 of the 11 functions Qt declares: 3 not a gap.
 
   What to expect
   --------------
@@ -262,29 +262,6 @@ class QTaskInterface(QObject):
     #  void QtTaskTree::QTaskInterface::reportDone(DoneResult result)
     self.uglySide.call(
         'ritual_ZN10QtTaskTree14QTaskInterface10reportDoneENS_10DoneResultE',
-        result.value,
-    )
-
-  @overload(QtTaskTree.DoneResult)
-  def done(self, result: QtTaskTree.DoneResult) -> None:
-    """
-    Calls Qt's 'void QtTaskTree::QTaskInterface::done(QtTaskTree::DoneResult
-    result, QPrivateSignal a1)'.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qttasktree-qtaskinterface.html#done
-
-    Parameters
-    ----------
-
-    result : QtTaskTree.DoneResult
-      Passed on as its number.
-    """
-    #  void QtTaskTree::QTaskInterface::done(QtTaskTree::DoneResult result,
-    #      QPrivateSignal a1)
-    self.uglySide.call(
-        'ritual_ZN10QtTaskTree14QTaskInterface4doneENS_10DoneResultENS0_14Q'
-        'PrivateSignalE',
         result.value,
     )
 

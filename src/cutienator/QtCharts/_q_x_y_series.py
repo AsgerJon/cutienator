@@ -56,7 +56,7 @@ class QXYSeries(QAbstractSeries):
   -----------
 
   Every function of Qt's QXYSeries that has a ritual and that Python can call
-  so far, 91 names in all: 'metaObject', 'tr', 'append', 'replace', 'remove',
+  so far, 90 names in all: 'metaObject', 'tr', 'append', 'replace', 'remove',
   'removePoints', 'insert', 'clear', 'count', 'points', 'pointsVector', 'at',
   '__lshift__', 'setPen', 'pen', 'setBrush', 'brush', 'setColor', 'color',
   'setSelectedColor', 'selectedColor', 'setPointsVisible', 'pointsVisible',
@@ -80,9 +80,9 @@ class QXYSeries(QAbstractSeries):
   'selectedPointsChanged', 'lightMarkerChanged',
   'selectedLightMarkerChanged', 'bestFitLineVisibilityChanged',
   'bestFitLinePenChanged', 'bestFitLineColorChanged', 'markerSizeChanged',
-  'd_func', 'bestFitLineEquation', 'pointsConfiguration',
-  'pointsConfigurationChanged', 'setPointsConfiguration'. It can be made
-  from Python, in 1 way; see '__init__'.
+  'bestFitLineEquation', 'pointsConfiguration', 'pointsConfigurationChanged',
+  'setPointsConfiguration'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -101,8 +101,6 @@ class QXYSeries(QAbstractSeries):
   - Qt's 'void QXYSeries::setPointConfiguration(const int index, const
     PointConfiguration key, const QVariant &value)': takes a type Python has
     no way to hand over yet.
-  - Qt's 'const QXYSeriesPrivate *QXYSeries::d_func() const': takes in Python
-    what 'QXYSeriesPrivate *QXYSeries::d_func()' takes.
 
   What has no ritual
   ------------------

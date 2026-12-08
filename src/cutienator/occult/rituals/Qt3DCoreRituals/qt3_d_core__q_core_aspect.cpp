@@ -1,5 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  Qt3DCore/qcoreaspect.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-08 (Qt's public API alone): the Cute++ class no
+//  longer overrides Qt's private hooks of QAbstractAspect (executeCommand,
+//  onRegistered, onUnregistered, onEngineStartup, frameDone,
+//  onEngineShutdown, jobsDone); their keys and typedefs went with them, and
+//  their slots stay, unused.
 #include <Qt3DCore/qcoreaspect.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qvariant.h>
@@ -12,14 +17,7 @@
 //  A Qt3DCore::QCoreAspect that Python can take functions over in. Every Qt3DCore::QCoreAspect
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
-typedef const QVariant * (*CuteQt3DCore_QCoreAspectCall0)(const void *, const QList<QString> *, int *);
-typedef void (*CuteQt3DCore_QCoreAspectCall1)(const void *, int *);
-typedef void (*CuteQt3DCore_QCoreAspectCall2)(const void *, int *);
-typedef void (*CuteQt3DCore_QCoreAspectCall3)(const void *, int *);
-typedef void (*CuteQt3DCore_QCoreAspectCall4)(const void *, int *);
 typedef const QList<QString> * (*CuteQt3DCore_QCoreAspectCall5)(const void *, int *);
-typedef void (*CuteQt3DCore_QCoreAspectCall6)(const void *, int *);
-typedef void (*CuteQt3DCore_QCoreAspectCall7)(const void *, int *);
 #if !defined(QT_NO_QOBJECT)
 typedef bool (*CuteQt3DCore_QCoreAspectCall8)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
@@ -47,36 +45,8 @@ public:
   void *taken[15] = {};
 
   bool take(const char *key, void *call) {
-    if (!std::strcmp(key, "_ZN8Qt3DCore15QAbstractAspect14executeCommandERK5QListI7QStringE")) {
-      taken[0] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZN8Qt3DCore15QAbstractAspect12onRegisteredEv")) {
-      taken[1] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZN8Qt3DCore15QAbstractAspect14onUnregisteredEv")) {
-      taken[2] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZN8Qt3DCore15QAbstractAspect15onEngineStartupEv")) {
-      taken[3] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZN8Qt3DCore15QAbstractAspect9frameDoneEv")) {
-      taken[4] = call;
-      return true;
-    }
     if (!std::strcmp(key, "_ZNK8Qt3DCore15QAbstractAspect12dependenciesEv")) {
       taken[5] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZN8Qt3DCore15QAbstractAspect16onEngineShutdownEv")) {
-      taken[6] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZN8Qt3DCore15QAbstractAspect8jobsDoneEv")) {
-      taken[7] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
@@ -124,62 +94,6 @@ public:
     return false;
   }
 
-  //  QVariant Qt3DCore::QCoreAspect::executeCommand(const QStringList
-  //      &args)
-  QVariant executeCommand(const QStringList &args) override {
-    if (taken[0]) {
-      int cuteHandled = 0;
-      CuteQt3DCore_QCoreAspectCall0 cuteCall = reinterpret_cast<CuteQt3DCore_QCoreAspectCall0>(taken[0]);
-      const QVariant * cuteGiven = cuteCall(this, &args, &cuteHandled);
-      if (cuteHandled && cuteGiven) return *cuteGiven;
-    }
-    return Qt3DCore::QCoreAspect::executeCommand(args);
-  }
-
-  //  void Qt3DCore::QCoreAspect::onRegistered()
-  void onRegistered() override {
-    if (taken[1]) {
-      int cuteHandled = 0;
-      CuteQt3DCore_QCoreAspectCall1 cuteCall = reinterpret_cast<CuteQt3DCore_QCoreAspectCall1>(taken[1]);
-      cuteCall(this, &cuteHandled);
-      if (cuteHandled) return;
-    }
-    Qt3DCore::QCoreAspect::onRegistered();
-  }
-
-  //  void Qt3DCore::QCoreAspect::onUnregistered()
-  void onUnregistered() override {
-    if (taken[2]) {
-      int cuteHandled = 0;
-      CuteQt3DCore_QCoreAspectCall2 cuteCall = reinterpret_cast<CuteQt3DCore_QCoreAspectCall2>(taken[2]);
-      cuteCall(this, &cuteHandled);
-      if (cuteHandled) return;
-    }
-    Qt3DCore::QCoreAspect::onUnregistered();
-  }
-
-  //  void Qt3DCore::QCoreAspect::onEngineStartup()
-  void onEngineStartup() override {
-    if (taken[3]) {
-      int cuteHandled = 0;
-      CuteQt3DCore_QCoreAspectCall3 cuteCall = reinterpret_cast<CuteQt3DCore_QCoreAspectCall3>(taken[3]);
-      cuteCall(this, &cuteHandled);
-      if (cuteHandled) return;
-    }
-    Qt3DCore::QCoreAspect::onEngineStartup();
-  }
-
-  //  void Qt3DCore::QCoreAspect::frameDone()
-  void frameDone() override {
-    if (taken[4]) {
-      int cuteHandled = 0;
-      CuteQt3DCore_QCoreAspectCall4 cuteCall = reinterpret_cast<CuteQt3DCore_QCoreAspectCall4>(taken[4]);
-      cuteCall(this, &cuteHandled);
-      if (cuteHandled) return;
-    }
-    Qt3DCore::QCoreAspect::frameDone();
-  }
-
   //  QStringList Qt3DCore::QAbstractAspect::dependencies() const
   QStringList dependencies() const override {
     if (taken[5]) {
@@ -189,28 +103,6 @@ public:
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return Qt3DCore::QAbstractAspect::dependencies();
-  }
-
-  //  void Qt3DCore::QAbstractAspect::onEngineShutdown()
-  void onEngineShutdown() override {
-    if (taken[6]) {
-      int cuteHandled = 0;
-      CuteQt3DCore_QCoreAspectCall6 cuteCall = reinterpret_cast<CuteQt3DCore_QCoreAspectCall6>(taken[6]);
-      cuteCall(this, &cuteHandled);
-      if (cuteHandled) return;
-    }
-    Qt3DCore::QAbstractAspect::onEngineShutdown();
-  }
-
-  //  void Qt3DCore::QAbstractAspect::jobsDone()
-  void jobsDone() override {
-    if (taken[7]) {
-      int cuteHandled = 0;
-      CuteQt3DCore_QCoreAspectCall7 cuteCall = reinterpret_cast<CuteQt3DCore_QCoreAspectCall7>(taken[7]);
-      cuteCall(this, &cuteHandled);
-      if (cuteHandled) return;
-    }
-    Qt3DCore::QAbstractAspect::jobsDone();
   }
 
 #if !defined(QT_NO_QOBJECT)
@@ -433,33 +325,9 @@ const QMetaObject *ritual_method_list_Qt3DCore_QCoreAspect() {
   return &Qt3DCore::QCoreAspect::staticMetaObject;
 }
 
-//  void Qt3DCore::QCoreAspect::onRegistered()
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZN8Qt3DCore11QCoreAspect12onRegisteredEv(
-    Qt3DCore::QCoreAspect *self) {
-  self->Qt3DCore::QCoreAspect::onRegistered();
-}
 
-//  void Qt3DCore::QCoreAspect::onUnregistered()
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZN8Qt3DCore11QCoreAspect14onUnregisteredEv(
-    Qt3DCore::QCoreAspect *self) {
-  self->Qt3DCore::QCoreAspect::onUnregistered();
-}
 
-//  void Qt3DCore::QCoreAspect::onEngineStartup()
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZN8Qt3DCore11QCoreAspect15onEngineStartupEv(
-    Qt3DCore::QCoreAspect *self) {
-  self->Qt3DCore::QCoreAspect::onEngineStartup();
-}
 
-//  void Qt3DCore::QCoreAspect::frameDone()
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZN8Qt3DCore11QCoreAspect9frameDoneEv(
-    Qt3DCore::QCoreAspect *self) {
-  self->Qt3DCore::QCoreAspect::frameDone();
-}
 
 //  a Qt3DCore::QAspectJobPtr a ritual of Qt3DCore::QCoreAspect gave
 extern "C" Q_DECL_EXPORT
@@ -480,13 +348,6 @@ void ritual_drop_Qt3DCore_QCoreAspect__std_vector_Qt3DCore_QAspectJobPtr(
 //  running only Qt's own function of what Python takes over, and the
 //  constructors of a class whose abstract methods Python now writes.
 
-//  QVariant Qt3DCore::QCoreAspect::executeCommand(const QStringList &args)
-extern "C" Q_DECL_EXPORT
-QVariant *ritual_own_ZN8Qt3DCore11QCoreAspect14executeCommandERK5QListI7QStringE(
-    Qt3DCore::QCoreAspect *self,
-    const QList<QString> *args) {
-  return new QVariant(self->Qt3DCore::QCoreAspect::executeCommand(*args));
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

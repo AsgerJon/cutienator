@@ -5,8 +5,8 @@ QModbusPdu binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtSerialBus/qmodbuspdu.h, Qt 6.12.0. Changes made here are lost, save
-#  'decode', 'decodeData', 'encode', 'encodeData', written by hand on
-#  2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'decodeData', 'encodeData', written by hand on 2026-12-06 and again on
+#  2026-12-08, and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -44,11 +44,9 @@ class QModbusPdu(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QModbusPdu that has a ritual and that Python can
-  call so far, 11 names in all: 'isValid', 'exceptionCode', 'isException',
-  'size', 'dataSize', 'functionCode', 'setFunctionCode', 'data', 'setData',
-  'decode', 'encode'. It can be made from Python, in 3 ways; see '__init__'.
-  The data members of Qt's QModbusPdu that Python can read are attributes, 2
-  in all: 'm_code', 'm_data'; see the section 'NAMESPACE'.
+  call so far, 9 names in all: 'isValid', 'exceptionCode', 'isException',
+  'size', 'dataSize', 'functionCode', 'setFunctionCode', 'data', 'setData'.
+  It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -61,10 +59,8 @@ class QModbusPdu(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  5 of the 22 functions Qt declares: 5 a template. Qt's other 3 templates,
-  those taking a stream, 'encode' of one number, 'encode' of one list and
-  'decode' of one number, have rituals written by hand, one for each type
-  Qt lets them take.
+  5 of the 22 functions Qt declares: 5 a template. Qt's other templates,
+  'encode' and 'decode', are private.
 
   What to expect
   --------------
@@ -77,18 +73,17 @@ class QModbusPdu(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QModbusPdu back gives a copy the ritual made for
     Python, in a new cute QModbusPdu.
-  - Qt's templates taking any number of arguments, 'encodeData',
-    'decodeData' and the forms of 'encode' and 'decode' they hand on to,
-    are written by hand, in Python, on the rituals of Qt's templates for
-    one number or one list: any number of arguments is taken, as
+  - Qt's templates taking any number of arguments, 'encodeData' and
+    'decodeData', are written by hand, in Python, on Qt's 'setData' and
+    'data': any number of arguments is taken, as
     'encodeData(quint16(100), quint8(2))'. The type of each argument is its
     own, as C++ takes it from the argument: a 'quint8' or a 'quint16' of
     'cutienator.cute', or a 'QList['quint8']' or a 'QList['quint16']'.
     Anything else, a plain int among them, is refused with 'TypeError' and
     never reaches C++, as Qt's templates refuse it when C++ compiles.
-  - Where C++ hands 'decodeData' and 'decode' the addresses of numbers to
-    read into, Python hands them the classes of the numbers and is given
-    the numbers: 'address, count = pdu.decodeData(quint16, quint16)'.
+  - Where C++ hands 'decodeData' the addresses of numbers to read into,
+    Python hands it the classes of the numbers and is given the numbers:
+    'address, count = pdu.decodeData(quint16, quint16)'.
   - Qt's template of a constructor, 'QModbusPdu(FunctionCode code, Args ...
     newData)', has no cute form: 'QModbusPdu(code, QByteArray())' and then
     'encodeData(...)' do what it does.
@@ -426,47 +421,37 @@ class QModbusPdu(CuteMixin, metaclass=MetaCute):
   #  PUBLIC METHODS   # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def decode(self, *newData: Any) -> Any:
+  def decodeData(self, *newData: Any) -> Tuple[Any, ...]:
     """
-    Reads numbers from the data of the QModbusPdu, or one number from a
-    stream, as Qt's two templates named 'decode' do. Written by hand. C++
-    hands them the address of each number to read into, as
-    'decode(&address, &count)', and takes the type of the number from it.
-    Python has no address of a number: each argument is the class of a
-    number, and the numbers read are given back, as a cute function gives
-    back what Qt writes through an address.
+    Reads numbers from the data of the QModbusPdu, as Qt's template 'void
+    QModbusPdu::decodeData<Args...>(Args &&... newData) const' does: any
+    number of arguments, each the class of a number to read, 'quint8' or
+    'quint16', where C++ hands the address of a number of that type, and
+    the numbers read are given back. 'pdu.decodeData(&address, &count)'
+    with two quint16 of C++ is
+
+      address, count = pdu.decodeData(quint16, quint16)
+
+    Written by hand, in Python, on Qt's public 'data' (since 2026-12-08,
+    Qt's public API alone): Qt's template reads the numbers with a
+    QDataStream, a quint8 from one byte and a quint16 from two, the high
+    byte first, and so does this.
 
     Qt's own words: https://doc.qt.io/qt-6/qmodbuspdu.html#decodeData
-
-    The forms
-    ---------
-
-    - 'decode(stream, cls)', a QDataStream and one class, is Qt's 'void
-      QModbusPdu::decode<T>(QDataStream *stream, T &t) const': one number
-      is read from the stream, by the ritual written by hand of the
-      template for its type, and given back.
-    - Any other call is Qt's 'void QModbusPdu::decode<Args...>(Args ...
-      newData) const': one number of each class is read from the data of
-      the QModbusPdu, in the order given, each through the form above,
-      and all are given back in a tuple. C++ fixes the count of the
-      arguments as it compiles, so these lines of Qt are done in Python.
 
     Parameters
     ----------
 
     *newData : Any
       Each the class 'quint8' or the class 'quint16' of 'cutienator.cute'.
-      Qt reads a quint8 from one byte and a quint16 from two, the high
-      byte first.
 
     Returns
     -------
 
-    Any
-      For a stream and one class, the number read, of that class. Else a
-      tuple of the numbers read, each of its class, in the order given,
-      and empty with no argument. A number Qt does not write is 0: every
-      one where the data is empty, and each the data ends before.
+    Tuple[Any, ...]
+      The numbers read, each of its class, in the order given, and empty
+      with no argument. A number Qt does not write is 0: every one where
+      the data is empty, and each the data ends before.
 
     Raises
     ------
@@ -474,149 +459,33 @@ class QModbusPdu(CuteMixin, metaclass=MetaCute):
     TypeError
       An argument is anything but one of the two classes, a number among
       them: Qt's template refuses it as the program is compiled ("Only
-      quint8* and quint16* supported."). Nothing reaches C++ then.
+      quint8* and quint16* supported."). Nothing is read then.
     """
     #  Brought in here: ClassGenerator keeps a function written by hand,
     #  and not a line at the top of the file.
-    import ctypes
-
     from ..cute import quint8, quint16
-    from ..QtCore import QDataStream
-
-    def find(item: Any) -> Tuple[str, Any]:
-      """Gives the ritual of Qt's template for a number of one class,
-      and a number of C for Qt to read into."""
+    sizes = []
+    for item in newData:
       if isinstance(item, type) and issubclass(item, quint8):
-        return 'ritual_cute_modbus_pdu_decode_quint8', ctypes.c_ubyte()
-      if isinstance(item, type) and issubclass(item, quint16):
-        return 'ritual_cute_modbus_pdu_decode_quint16', ctypes.c_ushort()
-      infoSpec = """Qt's 'QModbusPdu::decode' reads a quint8 or a quint16
-      and nothing else: give the class of each number to read, as
-      'decodeData(quint16, quint8)', not %r."""
-      raise TypeError(' '.join((infoSpec % (item,)).split()))
-
-    if len(newData) == 2 and isinstance(newData[0], QDataStream):
-      #  void QModbusPdu::decode<T>(QDataStream *stream, T &t) const
-      ritual, number = find(newData[1])
-      self.uglySide.call(
-          ritual, self._valueOf(newData[0]), ctypes.addressof(number))
-      return newData[1](number.value)
-    #  void QModbusPdu::decode<Args...>(Args ... newData) const
-    found = [find(item) for item in newData]
-    data = self.m_data
-    if found and not data.isEmpty():
-      stream = QDataStream(data)
-      where = self._valueOf(stream)
-      for ritual, number in found:
-        self.uglySide.call(ritual, where, ctypes.addressof(number))
-    return tuple(
-        cls(number.value) for cls, (_, number) in zip(newData, found))
-
-  def decodeData(self, *newData: Any) -> Any:
-    """
-    Reads numbers from the data of the QModbusPdu, as Qt's template 'void
-    QModbusPdu::decodeData<Args...>(Args &&... newData) const' does: any
-    number of arguments, each the class of a number to read, 'quint8' or
-    'quint16', where C++ hands the address of a number of that type.
-    'pdu.decodeData(&address, &count)' with two quint16 of C++ is
-
-      address, count = pdu.decodeData(quint16, quint16)
-
-    Written by hand: it hands everything to 'decode', as Qt's does; see
-    there for what is taken, given back and raised.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmodbuspdu.html#decodeData
-    """
-    return self.decode(*newData)
-
-  def encode(self, *newData: Any) -> None:
-    """
-    Writes numbers as the data of the QModbusPdu, or one number or one
-    list to a stream, as Qt's three templates named 'encode' do. Written
-    by hand: the type of each argument is that of the value given, as C++
-    takes it from the argument.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmodbuspdu.html#encodeData
-
-    The forms
-    ---------
-
-    - 'encode(stream, t)', a QDataStream and one number, is Qt's 'void
-      QModbusPdu::encode<T>(QDataStream *stream, const T &t)': the number
-      is written to the stream, by the ritual written by hand of the
-      template for its type.
-    - 'encode(stream, vector)', a QDataStream and one list of Qt, is Qt's
-      'void QModbusPdu::encode<T>(QDataStream *stream, const QList<T>
-      &vector)': each number of the list is written to the stream, by the
-      ritual of that template.
-    - Any other call is Qt's 'void QModbusPdu::encode<Args...>(Args ...
-      newData)': the data of the QModbusPdu is emptied, and each argument
-      is written to it, in the order given, through the two forms above.
-      With no argument the data is left empty. C++ fixes the count of
-      the arguments as it compiles, so these lines of Qt are done in
-      Python.
-
-    Parameters
-    ----------
-
-    *newData : Any
-      Each a 'quint8' or a 'quint16' of 'cutienator.cute', or a list of
-      Qt of one of them, a 'QList['quint8']' or a 'QList['quint16']'. Qt
-      writes a quint8 as one byte and a quint16 as two, the high byte
-      first.
-
-    Raises
-    ------
-
-    TypeError
-      An argument is anything else, a plain int among them, which is
-      C++'s 'int', and a list of Python, which says no size: Qt's template
-      refuses it as the program is compiled ("Only quint8 and quint16
-      supported."). Nothing reaches C++ then, and the data stays as it
-      was.
-    """
-    #  Brought in here: ClassGenerator keeps a function written by hand,
-    #  and not a line at the top of the file.
-    from ..cute import quint8, quint16
-    from ..QtCore import QDataStream, QIODeviceBase, QList
-
-    def find(item: Any) -> Tuple[str, Any]:
-      """Gives the ritual of Qt's template for one argument, and what
-      the ritual takes in the place of the argument."""
-      if isinstance(item, quint8):
-        return 'ritual_cute_modbus_pdu_encode_quint8', int(item)
-      if isinstance(item, quint16):
-        return 'ritual_cute_modbus_pdu_encode_quint16', int(item)
-      if isinstance(item, QList['quint8']):
-        return (
-            'ritual_cute_modbus_pdu_encode_list_quint8',
-            self._valueOf(item))
-      if isinstance(item, QList['quint16']):
-        return (
-            'ritual_cute_modbus_pdu_encode_list_quint16',
-            self._valueOf(item))
-      infoSpec = """Qt's 'QModbusPdu::encode' takes a quint8, a quint16, a
-      QList['quint8'] or a QList['quint16'] and nothing else, not a '%s':
-      say the size of a whole number, as 'quint16(5)'."""
-      raise TypeError(' '.join((infoSpec % type(item).__name__).split()))
-
-    if len(newData) == 2 and isinstance(newData[0], QDataStream):
-      #  void QModbusPdu::encode<T>(QDataStream *stream, const T &t), or
-      #  the same of a 'const QList<T> &vector'
-      ritual, handed = find(newData[1])
-      self.uglySide.call(ritual, self._valueOf(newData[0]), handed)
-      return
-    #  void QModbusPdu::encode<Args...>(Args ... newData). Every argument
-    #  is looked at first, so one that is refused leaves the data alone.
-    found = [find(item) for item in newData]
-    data = self.m_data
-    data.clear()
-    if not found:
-      return
-    stream = QDataStream(data, QIODeviceBase.OpenModeFlag.WriteOnly)
-    where = self._valueOf(stream)
-    for ritual, handed in found:
-      self.uglySide.call(ritual, where, handed)
+        sizes.append(1)
+      elif isinstance(item, type) and issubclass(item, quint16):
+        sizes.append(2)
+      else:
+        infoSpec = """Qt's 'QModbusPdu::decodeData' reads a quint8 or a
+        quint16 and nothing else: give the class of each number to read,
+        as 'decodeData(quint16, quint8)', not %r."""
+        raise TypeError(' '.join((infoSpec % (item,)).split()))
+    data = bytes(self.data())
+    place, found = 0, []
+    for cls, size in zip(newData, sizes):
+      #  As QDataStream reads: a number the data ends before is 0, and the
+      #  bytes left are read all the same.
+      if place + size <= len(data):
+        found.append(cls(int.from_bytes(data[place:place + size], 'big')))
+      else:
+        found.append(cls(0))
+      place = min(place + size, len(data))
+    return (*found,)
 
   def encodeData(self, *newData: Any) -> None:
     """
@@ -625,9 +494,52 @@ class QModbusPdu(CuteMixin, metaclass=MetaCute):
     number of arguments, each a 'quint8', a 'quint16' or a list of Qt of
     one of them, written one after the other in place of the data there
     was. 'pdu.encodeData(quint16(100), quint8(2))' leaves the three bytes
-    00 64 02 as the data. Written by hand: it hands everything to
-    'encode', as Qt's does; see there for what is taken and raised.
+    00 64 02 as the data. Written by hand, in Python, on Qt's public
+    'setData' (since 2026-12-08, Qt's public API alone): Qt's template
+    writes the numbers with a QDataStream, a quint8 as one byte and a
+    quint16 as two, the high byte first, and so does this.
 
     Qt's own words: https://doc.qt.io/qt-6/qmodbuspdu.html#encodeData
+
+    Parameters
+    ----------
+
+    *newData : Any
+      Each a 'quint8' or a 'quint16' of 'cutienator.cute', or a list of
+      Qt of one of them, a 'QList['quint8']' or a 'QList['quint16']'. With
+      none the data is left empty.
+
+    Raises
+    ------
+
+    TypeError
+      An argument is anything else, a plain int among them, which is
+      C++'s 'int', and a list of Python, which says no size: Qt's template
+      refuses it as the program is compiled ("Only quint8 and quint16
+      supported."). Nothing is written then, and the data stays as it
+      was.
     """
-    self.encode(*newData)
+    #  Brought in here: ClassGenerator keeps a function written by hand,
+    #  and not a line at the top of the file.
+    from ..cute import quint8, quint16
+    from ..QtCore import QByteArray, QList
+    written = bytearray()
+    for item in newData:
+      if isinstance(item, quint8):
+        written += int(item).to_bytes(1, 'big')
+      elif isinstance(item, quint16):
+        written += int(item).to_bytes(2, 'big')
+      elif isinstance(item, QList['quint8']):
+        for each in item:
+          written += int(each).to_bytes(1, 'big')
+      elif isinstance(item, QList['quint16']):
+        for each in item:
+          written += int(each).to_bytes(2, 'big')
+      else:
+        infoSpec = """Qt's 'QModbusPdu::encodeData' takes a quint8, a
+        quint16, a QList['quint8'] or a QList['quint16'] and nothing
+        else, not a '%s': say the size of a whole number, as
+        'quint16(5)'."""
+        raise TypeError(
+            ' '.join((infoSpec % type(item).__name__).split()))
+    self.setData(QByteArray(bytes(written)))

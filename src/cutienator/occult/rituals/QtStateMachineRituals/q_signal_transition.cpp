@@ -391,20 +391,6 @@ bool ritual_ZN17QSignalTransition5eventEP6QEvent(
   return self->event(e);
 }
 
-//  void QSignalTransition::senderObjectChanged(QPrivateSignal a0)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN17QSignalTransition19senderObjectChangedENS_14QPrivateSignalE(
-    QSignalTransition *self) {
-  self->senderObjectChanged(QSignalTransition::QPrivateSignal());
-}
-
-//  void QSignalTransition::signalChanged(QPrivateSignal a0)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN17QSignalTransition13signalChangedENS_14QPrivateSignalE(
-    QSignalTransition *self) {
-  self->signalChanged(QSignalTransition::QPrivateSignal());
-}
-
 //  a Python function taken by a CuteQSignalTransition, for the function
 //      named by the key
 extern "C" Q_DECL_EXPORT

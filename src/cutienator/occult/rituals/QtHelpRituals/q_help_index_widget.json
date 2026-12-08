@@ -24,10 +24,6 @@
     ],
     "ritual_ZN16QHelpIndexWidget19activateCurrentItemEv": [
       "nothing", "address"
-    ],
-    "ritual_ZN16QHelpIndexWidget8showLinkERK11QModelIndex": [
-      "nothing", "address", "address"
-    ],
-    "ritual_ZN16QHelpIndexWidgetC1Ev": ["address"]
+    ]
   }
 }

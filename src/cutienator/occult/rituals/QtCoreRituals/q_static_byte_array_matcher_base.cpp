@@ -1,5 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qbytearraymatcher.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-08 (Qt's public API alone):
+//  ritual_drop_QStaticByteArrayMatcherBase__QStaticByteArrayMatcherBase_Skiptable,
+//  the ritual removing a QStaticByteArrayMatcherBase::Skiptable, a type Qt
+//  declares private, taken out.
 #include <QtCore/qbytearraymatcher.h>
 #include <QtCore/QStaticByteArrayMatcherBase>
 
@@ -33,14 +37,6 @@ qsizetype ritual_ZNK27QStaticByteArrayMatcherBase9indexOfInEPKcmS1_xx(
   return self->indexOfIn(needle, nlen, haystack, hlen, from);
 }
 
-
-//  a QStaticByteArrayMatcherBase::Skiptable a ritual of
-//      QStaticByteArrayMatcherBase gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QStaticByteArrayMatcherBase__QStaticByteArrayMatcherBase_Skiptable(
-    QStaticByteArrayMatcherBase::Skiptable *self) {
-  delete self;
-}
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
 //  running only Qt's own function of what Python takes over, and the

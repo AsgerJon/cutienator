@@ -327,24 +327,6 @@ QList<QString> *ritual_ZNK18QFileSystemWatcher11directoriesEv(
   return new QList<QString>(self->directories());
 }
 
-//  void QFileSystemWatcher::fileChanged(const QString &path, QPrivateSignal
-//      a1)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN18QFileSystemWatcher11fileChangedERK7QStringNS_14QPrivateSignalE(
-    QFileSystemWatcher *self,
-    const QString *path) {
-  self->fileChanged(*path, QFileSystemWatcher::QPrivateSignal());
-}
-
-//  void QFileSystemWatcher::directoryChanged(const QString &path,
-//      QPrivateSignal a1)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN18QFileSystemWatcher16directoryChangedERK7QStringNS_14QPrivateSignalE(
-    QFileSystemWatcher *self,
-    const QString *path) {
-  self->directoryChanged(*path, QFileSystemWatcher::QPrivateSignal());
-}
-
 //  a Python function taken by a CuteQFileSystemWatcher, for the function
 //      named by the key
 extern "C" Q_DECL_EXPORT

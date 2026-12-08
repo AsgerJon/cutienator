@@ -5,9 +5,8 @@ QOperatingSystemVersionBase binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qoperatingsystemversion.h, Qt 6.12.0. Changes made here are lost,
-#  save '_osTypeNumber', 'isAnyOfType', written by hand on 2026-12-06, and
-#  'current_impl', written by hand on 2026-12-07 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  save '_osTypeNumber', 'isAnyOfType', written by hand on 2026-12-06 and
+#  kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -41,13 +40,10 @@ class QOperatingSystemVersionBase(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOperatingSystemVersionBase that has a ritual and
-  that Python can call so far, 16 names in all: 'current', 'name',
+  that Python can call so far, 15 names in all: 'current', 'name',
   'isAnyOfType', 'currentType', 'version', 'majorVersion', 'minorVersion',
   'microVersion', 'segmentCount', 'type', 'compare', '__gt__', '__ge__',
-  '__lt__', '__le__', 'current_impl'.
-  It can be made from Python, in 3 ways; see '__init__'. The data members of
-  Qt's QOperatingSystemVersionBase that Python can read are attributes, 4 in
-  all: 'm_os', 'm_major', 'm_minor', 'm_micro'; see the section 'NAMESPACE'.
+  '__lt__', '__le__'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,9 +63,7 @@ class QOperatingSystemVersionBase(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  0 of the 22 functions Qt declares. The 1 more RitualGenerator leaves out,
-  as it cannot be called, 'current_impl', has a ritual written by hand on
-  2026-12-07, on a copy of Qt's code.
+  0 of the 22 functions Qt declares.
 
   What to expect
   --------------
@@ -83,9 +77,6 @@ class QOperatingSystemVersionBase(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QOperatingSystemVersionBase back gives a copy the
     ritual made for Python, in a new cute QOperatingSystemVersionBase.
-  - Qt's 'current_impl' is written by hand, on a ritual written by hand
-    calling a copy of Qt's own code for the system: Qt's library keeps the
-    function to itself. Each call asks the system afresh.
   - Qt's 'isAnyOfType', both, are written by hand: the list in braces of
     C++ is any iterable of Python holding members of 'OSType', as
     'isAnyOfType([OSType.MacOS, OSType.IOS], OSType.IOS)' and
@@ -627,34 +618,6 @@ class QOperatingSystemVersionBase(CuteMixin, metaclass=MetaCute):
         'QtCore', 'ritual_ZN27QOperatingSystemVersionBaseC1ERKS_',
         self._valueOf(other),
     ))
-
-  @staticmethod
-  def current_impl() -> QOperatingSystemVersionBase:
-    """
-    Calls Qt's 'QOperatingSystemVersionBase
-    QOperatingSystemVersionBase::current_impl()': asks the system for its
-    type and version afresh, where 'current' gives the first answer Qt
-    kept. Written by hand: Qt's library keeps the function to itself, so a
-    ritual written by hand calls a copy of Qt's own code for the system it
-    runs on, which reads nothing of the library's own. As in Qt, Linux
-    gives no version, each number -1.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qoperatingsystemversionbase.html
-
-    Returns
-    -------
-
-    QOperatingSystemVersionBase
-      A new cute QOperatingSystemVersionBase around the copy the ritual gave
-      back. Python owns it.
-    """
-    #  QOperatingSystemVersionBase
-    #      QOperatingSystemVersionBase::current_impl()
-    address = Rituals.callFrom(
-        'QtCore', 'ritual_cute_os_version_current_impl',
-    )
-    return QOperatingSystemVersionBase._cuteOwning(address)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

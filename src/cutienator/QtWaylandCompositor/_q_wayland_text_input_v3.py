@@ -5,12 +5,11 @@ QWaylandTextInputV3 binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWaylandCompositor/qwaylandtextinputv3.h, Qt 6.12.0. Changes made here
-#  are lost, save '__init__', 'add', 'focus', 'focusSurfaceDestroyed',
-#  'inputMethodQuery', 'interface', 'interfaceName', 'isSurfaceEnabled',
-#  'sendInputMethodEvent', 'sendKeyEvent', 'setFocus', written by hand on
-#  2026-12-06, and 'surfaceDisabled', 'surfaceEnabled', 'tr',
-#  'updateInputMethod', written by hand on 2026-12-07 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  are lost, save '__init__', 'add', 'focus', 'inputMethodQuery',
+#  'interface', 'interfaceName', 'isSurfaceEnabled', 'sendInputMethodEvent',
+#  'sendKeyEvent', 'setFocus', written by hand on 2026-12-06, and
+#  'surfaceDisabled', 'surfaceEnabled', 'tr', 'updateInputMethod', written by
+#  hand on 2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -32,12 +31,11 @@ class QWaylandTextInputV3(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWaylandTextInputV3 that has a ritual and that
-  Python can call so far, 16 names in all: 'metaObject', 'd_func', 'add',
-  'focus', 'focusSurfaceDestroyed', 'inputMethodQuery', 'interface',
-  'interfaceName', 'isSurfaceEnabled', 'sendInputMethodEvent',
-  'sendKeyEvent', 'setFocus', 'surfaceDisabled', 'surfaceEnabled', 'tr',
-  'updateInputMethod'. It can be made from Python, in 1 way; see
-  '__init__'.
+  Python can call so far, 14 names in all: 'metaObject', 'add', 'focus',
+  'inputMethodQuery', 'interface', 'interfaceName', 'isSurfaceEnabled',
+  'sendInputMethodEvent', 'sendKeyEvent', 'setFocus', 'surfaceDisabled',
+  'surfaceEnabled', 'tr', 'updateInputMethod'. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -46,9 +44,6 @@ class QWaylandTextInputV3(CuteMixin, metaclass=MetaCute):
     Qt's own inner workings.
   - Qt's 'int QWaylandTextInputV3::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QWaylandTextInputV3Private *QWaylandTextInputV3::d_func()
-    const': takes in Python what 'QWaylandTextInputV3Private
-    *QWaylandTextInputV3::d_func()' takes.
   - Qt's 'QWaylandTextInputV3::~QWaylandTextInputV3()': the destructor:
     Python never removes a C++ QWaylandTextInputV3.
 
@@ -73,19 +68,18 @@ class QWaylandTextInputV3(CuteMixin, metaclass=MetaCute):
     has it, and is passed on as nothing. Whether Qt can do with nothing there
     is as in C++.
   - Python never removes the C++ QWaylandTextInputV3.
-  - '__init__', 'add', 'focus', 'focusSurfaceDestroyed',
-    'inputMethodQuery', 'interface', 'interfaceName', 'isSurfaceEnabled',
-    'sendInputMethodEvent', 'sendKeyEvent' and 'setFocus' are written by
-    hand, called as C++ calls them, as 'textInput.setFocus(surface)'. Qt's
-    library keeps the whole class to itself, so their rituals stand on
-    Qt's own code, copied into the ritual file with what the moc of Qt
-    writes for the class. A wrong argument is refused with
-    'TypeException', a number too large for its type of C++ with
-    'OverflowError'. None is refused for the event of
-    'sendInputMethodEvent' and 'sendKeyEvent', and for the client of
-    'add', which Qt reads at once; so is a bool for an address. 'add'
-    refuses with 'ValueError' a number the client already has an object
-    of, as Qt's own check does.
+  - '__init__', 'add', 'focus', 'inputMethodQuery', 'interface',
+    'interfaceName', 'isSurfaceEnabled', 'sendInputMethodEvent',
+    'sendKeyEvent' and 'setFocus' are written by hand, called as C++ calls
+    them, as 'textInput.setFocus(surface)'. Qt's library keeps the whole
+    class to itself, so their rituals stand on Qt's own code, copied into
+    the ritual file with what the moc of Qt writes for the class. A wrong
+    argument is refused with 'TypeException', a number too large for its
+    type of C++ with 'OverflowError'. None is refused for the event of
+    'sendInputMethodEvent' and 'sendKeyEvent', and for the client of 'add',
+    which Qt reads at once; so is a bool for an address. 'add' refuses with
+    'ValueError' a number the client already has an object of, as Qt's own
+    check does.
   - A QWaylandTextInputV3 Python makes has the meta-object of that copy, a
     second one: Qt's own code looking for the text input of a seat, by
     'qobject_cast' as 'QWaylandTextInputV3::findIn' does, finds none made
@@ -350,46 +344,6 @@ class QWaylandTextInputV3(CuteMixin, metaclass=MetaCute):
     address = self.uglySide.call('ritual_cute_text_input_v3_focus')
     from . import QWaylandSurface
     return QWaylandSurface._cuteAt(address)
-
-  def focusSurfaceDestroyed(self, a0: Optional[int]) -> None:
-    """
-    Calls Qt's 'void QWaylandTextInputV3::focusSurfaceDestroyed(void *a0)',
-    which Qt calls itself when the Wayland resource of the surface that has
-    the focus goes: the text input forgets the surface and its client. C++
-    marks it 'private'; cutienator takes it all the same. Written by hand
-    on 2026-12-06, on Qt's own code copied into the ritual file.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandtextinputv3.html#focusSurfaceDestroyed
-
-    Parameters
-    ----------
-
-    a0 : Optional[int]
-      The address of the 'wl_resource' that went, as a number, or None for
-      no address. Qt reads nothing of it. A bool is refused: C++ does not
-      take it for an address.
-
-    Raises
-    ------
-
-    TypeException
-      'a0' is no int and not None, or a bool.
-
-    OverflowError
-      'a0' is no address, below 0 or from 2**64 on.
-    """
-    from worktoy.waitaminute import TypeException
-    if a0 is not None:
-      if not isinstance(a0, int) or isinstance(a0, bool):
-        raise TypeException('a0', a0, int, type(None))
-      if not 0 <= a0 < 2 ** 64:
-        raise OverflowError(
-            "'a0' is an address, from 0 to 2**64 - 1, but %d was given."
-            % a0)
-    #  void QWaylandTextInputV3::focusSurfaceDestroyed(void *a0), by hand
-    self.uglySide.call(
-        'ritual_cute_text_input_v3_focus_surface_destroyed', a0)
 
   def inputMethodQuery(
       self,

@@ -8,8 +8,8 @@ QByteArray binding of the Qt C++
 #  save '__bytes__', written by hand on 2026-11-29 and again on
 #  2026-12-07, '__reversed__', 'crbegin', 'crend', 'rbegin', 'rend',
 #  written by hand on 2026-12-05, and 'fromStdString', 'removeIf',
-#  'removeIf_helper', 'toStdString', written by hand on 2026-12-06 and kept
-#  by hand; see bin/dev_tooling/by_hand.txt.
+#  'toStdString', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -54,7 +54,7 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QByteArray that has a ritual and that Python can
-  call so far, 114 names in all: 'swap', 'isEmpty', 'resize',
+  call so far, 105 names in all: 'swap', 'isEmpty', 'resize',
   'resizeForOverwrite', 'fill', 'capacity', 'reserve', 'squeeze', 'data',
   'constData', 'detach', 'isDetached', 'isSharedWith', 'clear', 'at',
   '__getitem__', 'front', 'back', 'indexOf', 'lastIndexOf', 'contains',
@@ -71,10 +71,8 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
   'constEnd', 'push_back', 'push_front', 'shrink_to_fit', 'erase',
   'max_size', 'fromStdString', 'toStdString', 'maxSize', 'size', 'length',
   'isNull', 'nullTerminated', 'nullTerminate', '__eq__', '__ne__', '__lt__',
-  '__gt__', '__le__', '__ge__', 'reallocData', 'reallocGrowData', 'expand',
-  'verify', 'sliced_helper', 'toLower_helper', 'toUpper_helper',
-  'trimmed_helper', 'simplified_helper', 'removeIf_helper', '__bytes__'.
-  It can be made from Python, in 6 ways; see '__init__'.
+  '__gt__', '__le__', '__ge__', 'removeIf', '__bytes__'. It can be made from
+  Python, in 6 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -268,18 +266,6 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
   - Qt's 'bool operator>=(const char16_t &lhs, const QByteArray &rhs)': takes
     in Python what 'bool operator<=(const QByteArray &lhs, const char16_t
     &rhs)' takes.
-  - Qt's 'QByteArray QByteArray::toLower_helper(QByteArray &a)': takes in
-    Python what 'QByteArray QByteArray::toLower_helper(const QByteArray &a)'
-    takes.
-  - Qt's 'QByteArray QByteArray::toUpper_helper(QByteArray &a)': takes in
-    Python what 'QByteArray QByteArray::toUpper_helper(const QByteArray &a)'
-    takes.
-  - Qt's 'QByteArray QByteArray::trimmed_helper(QByteArray &a)': takes in
-    Python what 'QByteArray QByteArray::trimmed_helper(const QByteArray &a)'
-    takes.
-  - Qt's 'QByteArray QByteArray::simplified_helper(QByteArray &a)': takes in
-    Python what 'QByteArray QByteArray::simplified_helper(const QByteArray
-    &a)' takes.
 
   What has no ritual
   ------------------
@@ -300,13 +286,11 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
   - Each name of Qt's QByteArray that has no cute function yet, 'crbegin',
     'crend', 'data_ptr', 'rbegin', 'rend', holds a function that raises
     'NotImplementedError', and its docstring says why.
-  - Qt's templates taking a function, 'removeIf' and its inner step
-    'removeIf_helper', are written by hand: any callable of Python is
-    taken, as 'removeIf(lambda c: c == " ")'. Qt calls it with each byte, a
-    str of one letter as 'at' gives it, while the call runs; what it raises
-    is raised by the call, and the array then stays as it was. 'removeIf'
-    is Qt's own two lines in Python, on 'removeIf_helper', and has no
-    ritual of its own.
+  - Qt's template taking a function, 'removeIf', is written by hand: any
+    callable of Python is taken, as 'removeIf(lambda c: c == " ")'. Qt
+    calls it with each byte, a str of one letter as 'at' gives it, while
+    the call runs; what it raises is raised by the call, and the array
+    then stays as it was.
   - Qt's 'fromStdString' and 'toStdString' are written by hand: C++'s
     std::string is 'bytes' in Python, every byte, zero bytes too, as
     'fromStdString(b"abc")' and 'toStdString()'. Rituals written by hand
@@ -4748,45 +4732,9 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     """
     Removes every byte a function of Python says yes to, as Qt's template
     'QByteArray &QByteArray::removeIf<Predicate>(Predicate pred)':
-    'data.removeIf(lambda c: c == " ")'. Written by hand, as Qt's own two
-    lines: 'removeIf_helper' does the removing, and the array is given
-    back.
-
-    Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#removeIf
-
-    Parameters
-    ----------
-
-    pred : Any
-      Any callable of Python taking one byte, a str of one letter, and
-      giving something true where the byte is to go; see
-      'removeIf_helper'.
-
-    Returns
-    -------
-
-    QByteArray
-      This cute QByteArray itself, as Qt gives back its own object.
-
-    Raises
-    ------
-
-    TypeException
-      'pred' is no callable. Nothing reaches C++ then.
-
-    BaseException
-      Whatever 'pred' raised. The array stays as it was.
-    """
-    self.removeIf_helper(pred)
-    return self
-
-  def removeIf_helper(self, pred: Any) -> int:
-    """
-    Removes every byte a function of Python says yes to and gives how many
-    went, as Qt's template 'qsizetype
-    QByteArray::removeIf_helper<Predicate>(Predicate pred)', the inner
-    step of 'removeIf'. Written by hand: a ritual written by hand runs
-    Qt's template with a predicate of C++ that asks the function of
+    'data.removeIf(lambda c: c == " ")'. Written by hand: a ritual written
+    by hand runs Qt's public template 'erase_if', which removes as
+    'removeIf' does, with a predicate of C++ that asks the function of
     Python.
 
     Qt's own words: https://doc.qt.io/qt-6/qbytearray.html#removeIf
@@ -4804,8 +4752,8 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     Returns
     -------
 
-    int
-      How many bytes were removed.
+    QByteArray
+      This cute QByteArray itself, as Qt gives back its own object.
 
     Raises
     ------
@@ -4836,14 +4784,14 @@ class QByteArray(CuteMixin, metaclass=MetaCute):
     #  The function of C Qt's predicate calls, held until the ritual has
     #  run: C++ has its address alone.
     call = ctypes.CFUNCTYPE(ctypes.c_int, ctypes.c_char)(askPython)
-    #  qsizetype QByteArray::removeIf_helper<Predicate>(Predicate pred)
-    removed = self.uglySide.call(
+    #  qsizetype erase_if<Predicate>(QByteArray &ba, Predicate pred)
+    self.uglySide.call(
         'ritual_cute_byte_array_remove_if',
         ctypes.cast(call, ctypes.c_void_p).value,
     )
     if raised:
       raise raised[0]
-    return removed
+    return self
 
   @staticmethod
   def rend(*__, **_) -> Never:

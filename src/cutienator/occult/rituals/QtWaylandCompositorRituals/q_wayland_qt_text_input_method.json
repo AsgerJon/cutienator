@@ -21,9 +21,6 @@
     "ritual_cute_qt_text_input_method_add": [
       "nothing", "address", "address", "unsigned int", "int"
     ],
-    "ritual_cute_qt_text_input_method_focus_surface_destroyed": [
-      "nothing", "address"
-    ],
     "ritual_cute_qt_text_input_method_focused_surface": [
       "address", "address"
     ],
@@ -35,23 +32,11 @@
     "ritual_cute_qt_text_input_method_is_surface_enabled": [
       "bool", "address", "address"
     ],
-    "ritual_cute_qt_text_input_method_send_input_direction_changed": [
-      "nothing", "address"
-    ],
     "ritual_cute_qt_text_input_method_send_input_method_event": [
       "nothing", "address", "address"
     ],
     "ritual_cute_qt_text_input_method_send_key_event": [
       "nothing", "address", "address"
-    ],
-    "ritual_cute_qt_text_input_method_send_keyboard_rectangle_changed": [
-      "nothing", "address"
-    ],
-    "ritual_cute_qt_text_input_method_send_locale_changed": [
-      "nothing", "address"
-    ],
-    "ritual_cute_qt_text_input_method_send_visible_changed": [
-      "nothing", "address"
     ],
     "ritual_cute_qt_text_input_method_set_focus": [
       "nothing", "address", "address"

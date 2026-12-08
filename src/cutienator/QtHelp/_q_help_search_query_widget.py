@@ -410,12 +410,10 @@ class QHelpSearchQueryWidget(QWidget):
       object.
     """
     #  void QHelpSearchQueryWidget::focusInEvent(QFocusEvent *focusEvent)
-    ritual = 'ritual_ZN22QHelpSearchQueryWidget12focusInEventEP11QFocusEvent'
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZN22QHelpSearchQueryWidget12focusInEventEP11QFocusEve'
-          'nt')
-    self.uglySide.call(ritual, self._addressOf(focusEvent))
+    self.uglySide.call(
+        'ritual_ZN22QHelpSearchQueryWidget12focusInEventEP11QFocusEvent',
+        self._addressOf(focusEvent),
+    )
 
   @overload(QEvent)
   @overload(NoneType)
@@ -434,7 +432,7 @@ class QHelpSearchQueryWidget(QWidget):
       object.
     """
     #  void QHelpSearchQueryWidget::changeEvent(QEvent *event)
-    ritual = 'ritual_ZN22QHelpSearchQueryWidget11changeEventEP6QEvent'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN22QHelpSearchQueryWidget11changeEventEP6QEvent'
-    self.uglySide.call(ritual, self._addressOf(event))
+    self.uglySide.call(
+        'ritual_ZN22QHelpSearchQueryWidget11changeEventEP6QEvent',
+        self._addressOf(event),
+    )

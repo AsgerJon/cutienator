@@ -1,14 +1,15 @@
 """
 TestFunctionTemplatesRestMeta tests the templates of Qt's meta-object
-classes written by hand on 2026-12-06: 'QVariant.emplace' with its inner
-steps and 'fromStdVariant', the inner steps of 'QMetaType.registerConverter'
-and 'registerMutableView', 'QMetaEnum.value_helper',
+classes written by hand on 2026-12-06: 'QVariant.emplace' (on Qt's
+public 'swap' and 'data' since 2026-12-08) and 'fromStdVariant',
 'QMetaMethod.fromSignal', 'QMetaObject.invokeMethod' with a function (on
 Qt's public template since 2026-12-08) and the two functions of
-'QtMetaTypePrivate.QPairVariantInterfaceImpl'. They run
-against the real target files. Where a check stands on a ritual the target
-files here do not have yet (one written by hand on 2026-12-06), it is
-skipped, saying so: the four horsemen build them.
+'QtMetaTypePrivate.QPairVariantInterfaceImpl'. (The tests of Qt's
+private 'registerConverterImpl', 'registerMutableViewImpl' and
+'value_helper' went with them on 2026-12-08.) They run against the real
+target files. Where a check stands on a ritual the target files here do
+not have yet (one written by hand on 2026-12-06), it is skipped, saying
+so: the four horsemen build them.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -87,69 +88,11 @@ class TestFunctionTemplatesRestMeta(BaseTest):
   #  QMetaEnum.value_helper   # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def test_value_helper_as_qt_chooses(self) -> None:
-    """With no mode, the value is the one 'value64' gives, for an enum
-    with a sign, one without, and one with the top bit set."""
-    from cutienator.QtCore import QMetaEnum, Qt
-    from cutienator.QtNetwork import QAbstractSocket
-    for cls in (QAbstractSocket.SocketError, Qt.WindowType, Qt.GestureType,
-                Qt.Orientation):
-      found = QMetaEnum.fromType(cls)
-      self.assertGreater(found.keyCount(), 0)
-      for index in range(found.keyCount()):
-        self.assertEqual(found.value_helper(index), found.value64(index))
-
-  def test_value_helper_modes(self) -> None:
-    """The mode says how the 32 bits are read: with a sign below 0,
-    without one at 0."""
-    from cutienator.QtCore import QMetaEnum, Qt
-    from cutienator.QtNetwork import QAbstractSocket
-    errors = QMetaEnum.fromType(QAbstractSocket.SocketError)
-    last = errors.keyCount() - 1
-    self.assertEqual(errors.key(last), 'UnknownSocketError')
-    self.assertEqual(errors.value(last), -1)
-    self.assertEqual(errors.value_helper(last), 2 ** 64 - 1)
-    self.assertEqual(errors.value_helper(last, -1), 2 ** 64 - 1)
-    self.assertEqual(errors.value_helper(last, -64), 2 ** 64 - 1)
-    self.assertEqual(errors.value_helper(last, 0), 2 ** 32 - 1)
-    self.assertEqual(errors.value_helper(last, False), 2 ** 32 - 1)
-    self.assertEqual(errors.value_helper(0, -1), errors.value(0))
-    self.assertEqual(errors.value_helper(0, 0), errors.value(0))
-    windows = QMetaEnum.fromType(Qt.WindowType)
-    top = windows.keyCount() - 1
-    self.assertEqual(windows.key(top), 'WindowFullscreenButtonHint')
-    self.assertEqual(windows.value_helper(top), 2 ** 31)
-    self.assertEqual(windows.value_helper(top, 0), 2 ** 31)
-    self.assertEqual(windows.value_helper(top, -1), 2 ** 64 - 2 ** 31)
-
-  def test_value_helper_refused(self) -> None:
-    """A place with no key, all 64 bits of an enum of 32, and two modes
-    are refused before C++."""
-    from cutienator.QtCore import QMetaEnum, Qt
-    found = QMetaEnum.fromType(Qt.Orientation)
-    self.assertFalse(found.is64Bit())
-    with self.assertRaises(IndexError):
-      found.value_helper(found.keyCount())
-    with self.assertRaises(IndexError):
-      found.value_helper(-1)
-    with self.assertRaises(IndexError):
-      found.value_helper(found.keyCount(), 0)
-    with self.assertRaises(IndexError):
-      QMetaEnum().value_helper(0)
-    with self.assertRaises(ValueError):
-      found.value_helper(0, 64)
-    with self.assertRaises(ValueError):
-      found.value_helper(0, True)
-    with self.assertRaises(DispatchException):
-      found.value_helper(0, -1, 0)
-    with self.assertRaises(DispatchException):
-      found.value_helper('first')
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  QVariant.emplace   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def test_verify_suitable_for_emplace(self) -> None:
+  def test_refuse_unsuitable(self) -> None:
     """A class a QVariant can hold gives nothing; one Qt has no QMetaType
     of is refused."""
     from cutienator.cute import quint8
@@ -157,13 +100,160 @@ class TestFunctionTemplatesRestMeta(BaseTest):
     box = QVariant(5)
     for cls in (bool, int, float, str, bytes, list, dict, quint8, QPoint,
                 QVariant, Qt.Orientation, QObject, QTimer):
-      self.assertIsNone(box.verifySuitableForEmplace(cls))
+      self.assertIsNone(box._refuseUnsuitable(cls))
     with self.assertRaises(TypeError):
-      box.verifySuitableForEmplace(object)
+      box._refuseUnsuitable(object)
     with self.assertRaises(TypeException):
-      box.verifySuitableForEmplace(5)
+      box._refuseUnsuitable(5)
     with self.assertRaises(TypeError):
-      box.verifySuitableForEmplace()
+      box._refuseUnsuitable()
+
+  def test_emplace_values_of_python(self) -> None:
+    """A new value of each type Python has as its own, of nothing and of
+    one value; a number comes back in place."""
+    from cutienator.QtCore import QVariant
+    box = QVariant('before')
+    whole = box.emplace(7, int)
+    self.assertEqual((box.typeName(), box.value()), ('int', 7))
+    self.assertFalse(box.isNull())
+    whole.value = 9
+    self.assertEqual(box.value(), 9)
+    self.assertEqual(box.emplace(int).value, 0)
+    self.assertEqual((box.typeName(), box.value()), ('int', 0))
+    self.assertEqual(box.emplace(True, int).value, 1)
+    self.assertEqual(box.emplace(-2 ** 31, int).value, -2 ** 31)
+    self.assertEqual(box.emplace(2.5, float).value, 2.5)
+    self.assertEqual((box.typeName(), box.value()), ('double', 2.5))
+    self.assertEqual(box.emplace(3, float).value, 3.0)
+    self.assertEqual(box.emplace(float).value, 0.0)
+    self.assertIs(box.emplace(1, bool).value, True)
+    self.assertEqual((box.typeName(), box.value()), ('bool', True))
+    self.assertIs(box.emplace(bool).value, False)
+    self.assertEqual(box.emplace('text', str), 'text')
+    self.assertEqual((box.typeName(), box.value()), ('QString', 'text'))
+    self.assertEqual(box.emplace(str), '')
+    self.assertEqual(box.typeName(), 'QString')
+    self.assertEqual(box.emplace(b'by', bytes), b'by')
+    self.assertEqual((box.typeName(), box.value()), ('QByteArray', b'by'))
+    self.assertEqual(box.emplace(['a', 'b'], list), ['a', 'b'])
+    self.assertEqual(box.typeName(), 'QVariantList')
+    self.assertEqual(box.emplace([1, 'b', 2.5], list), [1, 'b', 2.5])
+    self.assertEqual(box.emplace(list), [])
+    self.assertEqual(box.emplace({'k': 1}, dict), {'k': 1})
+    self.assertEqual(box.typeName(), 'QVariantMap')
+    self.assertEqual(box.value(), {'k': 1})
+
+  def test_emplace_sized_numbers_and_enums(self) -> None:
+    """A sized number is the number of C++ of its width; an enum is
+    made of one member of it."""
+    from cutienator.cute import qint64, quint8, quint32
+    from cutienator.QtCore import QVariant, Qt
+    box = QVariant()
+    small = box.emplace(200, quint8)
+    self.assertEqual((box.typeName(), box.value()), ('uchar', 200))
+    small.value = 201
+    self.assertEqual(box.value(), 201)
+    self.assertEqual(box.emplace(2 ** 40, qint64).value, 2 ** 40)
+    self.assertEqual(box.typeName(), 'qlonglong')
+    self.assertEqual(box.emplace(quint32).value, 0)
+    self.assertEqual(box.typeName(), 'uint')
+    turned = box.emplace(Qt.Orientation.Vertical, Qt.Orientation)
+    self.assertEqual(box.typeName(), 'Qt::Orientation')
+    self.assertEqual(turned.value, Qt.Orientation.Vertical.value)
+    self.assertEqual(box.value(Qt.Orientation), Qt.Orientation.Vertical)
+    self.assertEqual(box.emplace(Qt.Orientation).value, 0)
+    joined = Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop
+    self.assertEqual(box.emplace(joined, Qt.AlignmentFlag).value, 33)
+    self.assertEqual(box.value(int), 33)
+
+  def test_emplace_values_of_qt(self) -> None:
+    """A value of a class of Qt is made by its own constructors and
+    comes back in place; a QVariant may hold a QVariant."""
+    from cutienator.QtCore import QPoint, QRect, QUrl, QVariant
+    box = QVariant('before')
+    point = box.emplace(3, 4, QPoint)
+    self.assertEqual(box.typeName(), 'QPoint')
+    self.assertEqual((box.value().x(), box.value().y()), (3, 4))
+    point.setX(11)
+    self.assertEqual(box.value().x(), 11)
+    self.assertEqual(box.emplace(QPoint).isNull(), True)
+    self.assertEqual(box.emplace(1, 2, 3, 4, QRect).width(), 3)
+    self.assertEqual(box.typeName(), 'QRect')
+    self.assertEqual(
+        box.emplace('https://a.b/c', QUrl).toString(), 'https://a.b/c')
+    self.assertEqual(box.value().host(), 'a.b')
+    inner = box.emplace(QVariant(5), QVariant)
+    self.assertEqual(box.typeName(), 'QVariant')
+    self.assertEqual((inner.typeName(), inner.value()), ('int', 5))
+    #  A value in the box itself is copied before the box lets go of it.
+    point = box.emplace(3, 4, QPoint)
+    again = box.emplace(point, QPoint)
+    self.assertEqual((again.x(), again.y()), (3, 4))
+
+  def test_emplace_memory(self) -> None:
+    """A value too large to lie inside the box has memory of its own:
+    another box sharing it keeps the old value. (Qt's private way of
+    putting the new value in the memory the box has is not Qt's public
+    API, so where the value lies is not asked.)"""
+    from cutienator.QtCore import QLineF, QRectF, QVariant
+    box = QVariant()
+    box.emplace(1, 2, 3, 4, QLineF)
+    other = QVariant(box)
+    #  The copy is made at its first use: now, before the box changes.
+    self.assertEqual(other.typeName(), 'QLineF')
+    self.assertFalse(box.isDetached())
+    rect = box.emplace(5, 6, 7, 8, QRectF)
+    self.assertEqual((rect.x(), rect.width()), (5.0, 7.0))
+    self.assertEqual(other.typeName(), 'QLineF')
+    self.assertEqual(other.value().x1(), 1.0)
+    self.assertEqual((box.typeName(), box.value().height()), ('QRectF', 8.0))
+    self.assertTrue(box.isDetached())
+    line = box.emplace(9, 8, 7, 6, QLineF)
+    self.assertEqual((line.x1(), box.value().y2()), (9.0, 6.0))
+    self.assertFalse(box.isNull())
+
+  def test_emplace_objects(self) -> None:
+    """A QObject class stands for the address of an object, as the box
+    'fromValue' makes of one holds it."""
+    from cutienator.QtCore import QObject, QTimer, QVariant
+    timer = QTimer()
+    box = QVariant(5)
+    place = box.emplace(timer, QTimer)
+    self.assertEqual(box.typeName(), 'QObject*')
+    self.assertEqual(place.value, timer._addressAs('QObject'))
+    self.assertIs(box.value(), timer)
+    self.assertIs(box.value(QTimer), timer)
+    self.assertIsNone(box.emplace(None, QObject).value)
+    self.assertEqual(box.typeName(), 'QObject*')
+    self.assertIsNone(box.value())
+    self.assertIsNone(box.emplace(QTimer).value)
+
+  def test_emplace_refused(self) -> None:
+    """What the C++ compiler refuses is refused before C++, and the box
+    keeps what it held."""
+    from cutienator.cute import quint8
+    from cutienator.QtCore import QObject, QPoint, QTimer, QVariant, Qt
+    box = QVariant()
+    box.emplace(3, 4, QPoint)
+    refused = (
+        (TypeError, (5,)), (TypeError, ()), (TypeError, ('a', QPoint)),
+        (TypeError, (1, 2, 3, QPoint)), (TypeError, ('5', int)),
+        (TypeError, (2.5, int)), (TypeError, (1, 2, int)),
+        (OverflowError, (2 ** 31, int)), (OverflowError, (300, quint8)),
+        (OverflowError, (-1, quint8)), (TypeError, (2.5, quint8)),
+        (TypeError, ('1', float)), (TypeError, (5, str)),
+        (TypeError, ('a', 'b', str)), (TypeError, ('a', bytes)),
+        (TypeError, ((1, 2), list)), (TypeError, ({1: 2}, dict)),
+        (TypeError, (2, Qt.Orientation)),
+        (TypeError, (Qt.AlignmentFlag.AlignLeft, Qt.Orientation)),
+        (TypeError, (QObject(), QTimer)), (TypeError, (5, QTimer)),
+        (TypeError, (object,)), (TypeError, (5, object)),
+    )
+    for error, args in refused:
+      with self.assertRaises(error, msg=repr(args)):
+        box.emplace(*args)
+      self.assertEqual(box.typeName(), 'QPoint', msg=repr(args))
+      self.assertEqual(box.value().x(), 3, msg=repr(args))
 
   def test_from_std_variant(self) -> None:
     """The value a std::variant holds is the value itself; None is the
@@ -180,8 +270,7 @@ class TestFunctionTemplatesRestMeta(BaseTest):
     self.assertIs(QVariant.fromStdVariant(timer).value(), timer)
     empty = QVariant.fromStdVariant(None)
     self.assertFalse(empty.isValid())
-    self.assertFalse(QVariant.fromStdVariantImpl(None).isValid())
-    self.assertEqual(QVariant.fromStdVariantImpl(True).typeName(), 'bool')
+    self.assertEqual(QVariant.fromStdVariant(True).typeName(), 'bool')
     with self.assertRaises(TypeError):
       QVariant.fromStdVariant(object())
     with self.assertRaises(TypeError):
@@ -190,140 +279,6 @@ class TestFunctionTemplatesRestMeta(BaseTest):
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  QMetaType.registerConverterImpl, registerMutableViewImpl  # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def test_converter_impl(self) -> None:
-    """Qt converts by a function of Python taking the two addresses; it
-    is held until the pair of types is unregistered."""
-    from cutienator.QtCore import QMetaType, QPointF, QSizeF, QVariant
-    sizeType = QMetaType.fromType(QSizeF)
-    pointType = QMetaType.fromType(QPointF)
-    key = (sizeType.id(), pointType.id())
-    seen = []
-
-    def converter(source: int, target: int) -> bool:
-      """Reads the two numbers of a QSizeF and writes a QPointF."""
-      seen.append((source, target))
-      pair = (ctypes.c_double * 2).from_address(source)
-      written = (ctypes.c_double * 2).from_address(target)
-      written[0], written[1] = pair[0] * 10, pair[1] * 10
-      return True
-
-    self.assertFalse(
-        QMetaType.hasRegisteredConverterFunction(sizeType, pointType))
-    done = QMetaType.registerConverterImpl(
-        QSizeF, QPointF, converter, sizeType, pointType)
-    try:
-      self.assertTrue(done)
-      self.assertTrue(
-          QMetaType.hasRegisteredConverterFunction(sizeType, pointType))
-      self.assertIn(key, QMetaType.__converters__)
-      found = QVariant.fromValue(QSizeF(3, 4)).value(QPointF)
-      self.assertEqual((found.x(), found.y()), (30.0, 40.0))
-      self.assertEqual(len(seen), 1)
-      self.assertTrue(all(isinstance(each, int) for each in seen[0]))
-      again = QMetaType.registerConverterImpl(
-          QSizeF, QPointF, lambda source, target: False, sizeType,
-          pointType)
-      self.assertFalse(again)
-      gc.collect()
-      found = QVariant.fromValue(QSizeF(5, 6)).value(QPointF)
-      self.assertEqual((found.x(), found.y()), (50.0, 60.0))
-    finally:
-      QMetaType.unregisterConverterFunction(sizeType, pointType)
-    self.assertFalse(
-        QMetaType.hasRegisteredConverterFunction(sizeType, pointType))
-    self.assertNotIn(key, QMetaType.__converters__)
-
-  def test_converter_impl_answers(self) -> None:
-    """False says the converter could not; what it raises is raised
-    where Python was, and so is an answer that is neither."""
-    from cutienator.QtCore import QMetaType, QPointF, QSizeF, QVariant
-    sizeType = QMetaType.fromType(QSizeF)
-    pointType = QMetaType.fromType(QPointF)
-
-    def failing(source: int, target: int) -> bool:
-      """Raises."""
-      raise ZeroDivisionError('inside the converter')
-
-    answers = (
-        (lambda source, target: False, TypeError),
-        (failing, ZeroDivisionError),
-        (lambda source, target: None, TypeError),
-        (lambda source, target: 1, TypeError),
-    )
-    for converter, error in answers:
-      self.assertTrue(QMetaType.registerConverterImpl(
-          QSizeF, QPointF, converter, sizeType, pointType))
-      try:
-        with self.assertRaises(error):
-          QVariant.fromValue(QSizeF(1, 2)).value(QPointF)
-      finally:
-        QMetaType.unregisterConverterFunction(sizeType, pointType)
-    with self.assertRaises(TypeException):
-      QMetaType.registerConverterImpl(
-          QSizeF, QPointF, 5, sizeType, pointType)
-    #  A converter not taking the two addresses is refused before Qt.
-    with self.assertRaises(TypeError):
-      QMetaType.registerConverterImpl(
-          QSizeF, QPointF, lambda source: True, sizeType, pointType)
-    with self.assertRaises(TypeError):
-      QMetaType.registerMutableViewImpl(
-          QSizeF, QPointF, lambda: True, sizeType, pointType)
-    with self.assertRaises(DispatchException):
-      QMetaType.registerConverterImpl(failing, sizeType, pointType)
-    with self.assertRaises(DispatchException):
-      QMetaType.registerConverterImpl(
-          QSizeF, QPointF, failing, QSizeF, QPointF)
-    self.assertFalse(
-        QMetaType.hasRegisteredConverterFunction(sizeType, pointType))
-
-  def test_mutable_view_impl(self) -> None:
-    """Qt views by a function of Python taking the two addresses, which
-    changes the value viewed where it is."""
-    from cutienator.QtCore import QLineF, QMetaType, QRectF, QVariant
-    lineType = QMetaType.fromType(QLineF)
-    rectType = QMetaType.fromType(QRectF)
-    key = (lineType.id(), rectType.id())
-
-    def view(source: int, target: int) -> bool:
-      """Moves the line Qt hands over and writes its numbers."""
-      four = (ctypes.c_double * 4).from_address(source)
-      four[0] += 100
-      written = (ctypes.c_double * 4).from_address(target)
-      for place in range(4):
-        written[place] = four[place]
-      return True
-
-    done = QMetaType.registerMutableViewImpl(
-        QLineF, QRectF, view, lineType, rectType)
-    try:
-      self.assertTrue(done)
-      self.assertTrue(
-          QMetaType.hasRegisteredMutableViewFunction(lineType, rectType))
-      self.assertTrue(QMetaType.canView(lineType, rectType))
-      self.assertIn(key, QMetaType.__mutable_views__)
-      line = QVariant.fromValue(QLineF(1, 2, 3, 4))
-      rect = QVariant.fromValue(QRectF())
-      self.assertTrue(
-          QMetaType.view(lineType, line.data(), rectType, rect.data()))
-      self.assertEqual(line.value().x1(), 101.0)
-      seen = rect.value()
-      self.assertEqual(
-          (seen.x(), seen.y(), seen.width(), seen.height()),
-          (101.0, 2.0, 3.0, 4.0))
-      self.assertTrue(line.view(rectType.id(), rect.data()))
-      self.assertEqual(line.value().x1(), 201.0)
-      again = QMetaType.registerMutableViewImpl(
-          QLineF, QRectF, lambda source, target: False, lineType, rectType)
-      self.assertFalse(again)
-    finally:
-      QMetaType.unregisterMutableViewFunction(lineType, rectType)
-    self.assertFalse(
-        QMetaType.hasRegisteredMutableViewFunction(lineType, rectType))
-    self.assertNotIn(key, QMetaType.__mutable_views__)
-    with self.assertRaises(TypeException):
-      QMetaType.registerMutableViewImpl(
-          QLineF, QRectF, 'view', lineType, rectType)
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  QMetaMethod.fromSignal   # # # # # # # # # # # # # # # # # # # # # # # #

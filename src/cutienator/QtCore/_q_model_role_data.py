@@ -39,10 +39,8 @@ class QModelRoleData(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QModelRoleData that has a ritual and that Python can
-  call so far, 4 names in all: 'role', 'data', 'clearData', 'setData'. It
-  can be made from Python, in 2 ways; see '__init__'. The data members of
-  Qt's QModelRoleData that Python can read are attributes, 2 in all:
-  'm_role', 'm_data'; see the section 'NAMESPACE'.
+  call so far, 4 names in all: 'role', 'data', 'clearData', 'setData'. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

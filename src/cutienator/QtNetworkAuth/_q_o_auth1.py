@@ -52,19 +52,18 @@ class QOAuth1(QAbstractOAuth):
   -----------
 
   Every function of Qt's QOAuth1 that has a ritual and that Python can call
-  so far, 35 names in all: 'metaObject', 'tr', 'clientSharedSecret',
+  so far, 34 names in all: 'metaObject', 'tr', 'clientSharedSecret',
   'setClientSharedSecret', 'clientCredentials', 'setClientCredentials',
-  'tokenSecret', 'setTokenSecret', 'tokenCredentials',
-  'setTokenCredentials', 'temporaryCredentialsUrl',
-  'setTemporaryCredentialsUrl', 'tokenCredentialsUrl',
-  'setTokenCredentialsUrl', 'signatureMethod', 'setSignatureMethod',
-  'prepareRequest', 'head', 'get', 'post', 'put', 'deleteResource', 'grant',
-  'continueGrantWithVerifier', 'signatureMethodChanged',
-  'clientSharedSecretChanged', 'tokenSecretChanged',
-  'temporaryCredentialsUrlChanged', 'tokenCredentialsUrlChanged',
-  'requestTemporaryCredentials', 'requestTokenCredentials', 'setup',
-  'nonce', 'generateAuthorizationHeader', 'd_func'. It can be made from
-  Python, in 3 ways; see '__init__'.
+  'tokenSecret', 'setTokenSecret', 'tokenCredentials', 'setTokenCredentials',
+  'temporaryCredentialsUrl', 'setTemporaryCredentialsUrl',
+  'tokenCredentialsUrl', 'setTokenCredentialsUrl', 'signatureMethod',
+  'setSignatureMethod', 'prepareRequest', 'head', 'get', 'post', 'put',
+  'deleteResource', 'grant', 'continueGrantWithVerifier',
+  'signatureMethodChanged', 'clientSharedSecretChanged',
+  'tokenSecretChanged', 'temporaryCredentialsUrlChanged',
+  'tokenCredentialsUrlChanged', 'requestTemporaryCredentials',
+  'requestTokenCredentials', 'setup', 'nonce', 'generateAuthorizationHeader'.
+  It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -79,8 +78,6 @@ class QOAuth1(QAbstractOAuth):
   - Qt's 'void QOAuth1::setTokenCredentials(const std::pair<QString, QString>
     &tokenCredentials)': names 'std::pair<QString, QString>', which has no
     cute class yet.
-  - Qt's 'const QOAuth1Private *QOAuth1::d_func() const': takes in Python
-    what 'QOAuth1Private *QOAuth1::d_func()' takes.
 
   What has no ritual
   ------------------

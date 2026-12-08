@@ -1,12 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  Qt3DRender/qtexturedata.h, Qt 6.12.0. Edited by hand on 2026-11-25:
-//  QTextureDataPrivate is written Qt3DRender::QTextureDataPrivate in the two
-//  d_func rituals, as Qt declares it. Kept as it is when the generator runs
-//  again. Edited by hand on 2026-12-06:
+//  Qt3DRender/qtexturedata.h, Qt 6.12.0. Edited by hand on 2026-12-06:
 //  ritual_cute_texture_data_add_image_data,
 //  ritual_cute_texture_image_data_list_size and
-//  ritual_cute_texture_image_data_list_at, for QTextureData.addImageData
-//  and QTextureData.imageData.
+//  ritual_cute_texture_image_data_list_at, for QTextureData.addImageData and
+//  QTextureData.imageData.
 #include <Qt3DRender/qtexturedata.h>
 
 

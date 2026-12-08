@@ -54,9 +54,7 @@ class QRemoteObjectReplica(QObject):
   'setNode', 'initialized', 'notified', 'stateChanged', 'initialize', 'send',
   'sendWithReply', 'setChild', 'propAsVariant', 'persistProperties',
   'retrieveProperties', 'initializeNode', 'setProperties'. It can be made
-  from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QRemoteObjectReplica that Python can read are attributes, 1 in all:
-  'd_impl'; see the section 'NAMESPACE'.
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,10 +65,6 @@ class QRemoteObjectReplica(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QRemoteObjectReplica::~QRemoteObjectReplica()': the destructor:
     Python never removes a C++ QRemoteObjectReplica.
-  - Qt's 'writes the data member
-    QSharedPointer<QReplicaImplementationInterface>
-    QRemoteObjectReplica::d_impl': a data member of a type Python has no way
-    to hand over yet.
 
   What has no ritual
   ------------------

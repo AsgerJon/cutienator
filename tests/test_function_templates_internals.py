@@ -3,12 +3,12 @@ TestFunctionTemplatesInternals tests the templates of Qt's inner
 functions that take a type from their arguments, written by hand on
 2026-12-06: the type is that of the value given, as C++ takes it, and a
 type C++ writes in angle brackets is an argument after the others, as
-'QVariant::canGetTypeFromVariant<QColor>(&box)' is
-'QVariant.canGetTypeFromVariant(box, QColor)'. They run against the real
-target files. What Python refuses before C++ is checked everywhere. Where
-a check stands on a ritual written by hand on 2026-12-06 that the target
-files here do not have yet, it is skipped, saying so: the four horsemen
-build them.
+'QMetaType::registerMutableView<QTimer, QString>(view)' is
+'QMetaType.registerMutableView(QTimer, str, view)'. They run against the
+real target files. What Python refuses before C++ is checked everywhere.
+Where a check stands on a ritual written by hand on 2026-12-06 that the
+target files here do not have yet, it is skipped, saying so: the four
+horsemen build them.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -57,40 +57,6 @@ class TestFunctionTemplatesInternals(BaseTest):
     """Gives the keys of a QJsonObject with their values, in Qt's order."""
     return [(key, jsonObject.value(key).toVariant().value())
             for key in jsonObject.keys()]
-
-  def test_can_get_type_from_variant(self) -> None:
-    """The exact type a box holds, the class after the box."""
-    from cutienator.cute import qint64, quint32
-    from cutienator.QtCore import QObject, QTimer, QUrl, QVariant
-    canGet = QVariant.canGetTypeFromVariant
-    self.assertTrue(canGet(QVariant(5), int))
-    self.assertFalse(canGet(QVariant(5), float))
-    self.assertFalse(canGet(QVariant(5), quint32))
-    self.assertTrue(canGet(QVariant(2.5), float))
-    self.assertTrue(canGet(QVariant('a'), str))
-    self.assertTrue(canGet(QVariant(True), bool))
-    self.assertFalse(canGet(QVariant(True), int))
-    large = QVariant.fromValue(2 ** 40)
-    self.assertFalse(canGet(large, int))
-    self.assertTrue(canGet(large, qint64))
-    url = QVariant.fromValue(QUrl('http://example.org'))
-    self.assertTrue(canGet(url, QUrl))
-    self.assertFalse(canGet(url, str))
-    self.assertFalse(canGet(None, int))
-    self.assertFalse(canGet(QVariant(), int))
-    timer = QTimer()
-    box = QVariant.fromValue(timer)
-    self.assertTrue(canGet(box, QObject))
-    self.assertFalse(canGet(box, QTimer))
-    self.assertFalse(canGet(QVariant(5), QObject))
-    with self.assertRaises(TypeError):
-      canGet(QVariant(5), object)
-    with self.assertRaises(TypeError):
-      canGet(None, object)
-    with self.assertRaises(TypeException):
-      canGet(QVariant(5), 5)
-    with self.assertRaises(TypeException):
-      canGet(5, int)
 
   def test_a_mutable_view_of_python(self) -> None:
     """Qt views by a function of Python, which changes the value where
@@ -262,84 +228,6 @@ class TestFunctionTemplatesInternals(BaseTest):
     with self.assertRaises(DispatchException):
       QMetaType.registerMutableView(QTimer, str)
     self.assertEqual(len(QMetaType.__mutable_views__), 0)
-
-  def test_insert_at(self) -> None:
-    """A key and its value at a place, as Qt's own 'insert' ends."""
-    from cutienator.QtCore import QJsonObject, QJsonValue, QLatin1String
-    made = QJsonObject()
-    first = self._orSkip(
-        lambda: made.insertAt(0, 'b', QJsonValue(2), False))
-    self.assertEqual(first.key(), 'b')
-    made.insertAt(0, 'a', QJsonValue('x'), False)
-    last = made.insertAt(4, 'c', QJsonValue(True), False)
-    self.assertEqual(last.key(), 'c')
-    self.assertEqual(self._texts(made), [('a', 'x'), ('b', 2), ('c', True)])
-    replaced = made.insertAt(2, 'not looked at', QJsonValue('new'), True)
-    self.assertEqual(replaced.key(), 'b')
-    self.assertEqual(made.value('b').toString(), 'new')
-    self.assertEqual(made.size(), 3)
-    byQt = QJsonObject()
-    for key, value in (('a', 'x'), ('b', 'new'), ('c', True)):
-      byQt.insert(key, QJsonValue(value))
-    self.assertTrue(made == byQt)
-    latin = QJsonObject()
-    latin.insertAt(0, QLatin1String(b'key'), QJsonValue(5), False)
-    latin.insertAt(0, QLatin1String(b'key'), QJsonValue(6), True)
-    self.assertEqual(self._texts(latin), [('key', 6)])
-
-  def test_insert_at_shared_and_nested(self) -> None:
-    """A copy keeps its own; objects, the object itself and long texts
-    go in whole."""
-    from cutienator.QtCore import QJsonObject, QJsonValue
-    made = QJsonObject()
-    made.insert('a', QJsonValue(1))
-    copy = QJsonObject(made)
-    copy.size()  # the C++ copy is made at the first use
-    self._orSkip(lambda: made.insertAt(2, 'b', QJsonValue(2), False))
-    made.insertAt(0, 'a', QJsonValue(9), True)
-    self.assertEqual(self._texts(copy), [('a', 1)])
-    self.assertEqual(self._texts(made), [('a', 9), ('b', 2)])
-    inner = QJsonObject()
-    inner.insert('k', QJsonValue('v'))
-    outer = QJsonObject()
-    outer.insertAt(0, 'obj', QJsonValue(inner), False)
-    outer.insertAt(2, 'whole', QJsonValue(outer), False)
-    self.assertEqual([*outer.keys()], ['obj', 'whole'])
-    whole = outer.value('whole').toObject()
-    self.assertEqual([*whole.keys()], ['obj'])
-    innerAgain = whole.value('obj').toObject()
-    self.assertEqual(innerAgain.value('k').toString(), 'v')
-    texts = QJsonObject()
-    texts.insert('k1', QJsonValue('a' * 500))
-    texts.insert('k2', QJsonValue('b' * 500))
-    for count in range(60):
-      texts.insertAt(0, 'k1', QJsonValue('c' * (300 + count)), True)
-      texts.insertAt(2, 'k2', QJsonValue('d' * (count + 1)), True)
-    self.assertEqual(texts.value('k1').toString(), 'c' * 359)
-    self.assertEqual(texts.value('k2').toString(), 'd' * 60)
-    self.assertEqual(texts.size(), 2)
-    kept = QJsonObject()
-    kept.insertAt(0, 'u', QJsonValue(QJsonValue.Type.Undefined), False)
-    self.assertEqual(kept.size(), 1)
-    self.assertTrue(kept.value('u').isUndefined())
-
-  def test_insert_at_refused(self) -> None:
-    """A place outside the object is refused before C++, and so is a
-    key of another type."""
-    from cutienator.QtCore import QJsonObject, QJsonValue
-    made = QJsonObject()
-    made.insert('a', QJsonValue(1))
-    for place, exists in ((-2, False), (1, False), (4, False), (2, True),
-                          (-1, True), (1, True)):
-      with self.assertRaises(IndexError):
-        made.insertAt(place, 'k', QJsonValue(0), exists)
-    with self.assertRaises(IndexError):
-      QJsonObject().insertAt(0, 'k', QJsonValue(0), True)
-    with self.assertRaises(DispatchException):
-      made.insertAt(0, 5, QJsonValue(0), False)
-    with self.assertRaises(DispatchException):
-      made.insertAt(0, 'k', QJsonValue(0))
-    self.assertEqual(self._texts(made), [('a', 1)])
 
   def test_what_stays_a_stub(self) -> None:
     """Where cutienator has no form of the type Qt takes, the function

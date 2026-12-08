@@ -225,16 +225,6 @@ void ritual_ZN21QGrpcOperationContext19writesDoneRequestedEv(
   self->writesDoneRequested();
 }
 
-//  void QGrpcOperationContext::serverInitialMetadataReceived(const
-//      QMultiHash<QByteArray, QByteArray> &metadata, QPrivateSignal a1)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN21QGrpcOperationContext29serverInitialMetadataReceivedERK10QMultiHashI10QByteArrayS1_ENS_14QPrivateSignalE(
-    QGrpcOperationContext *self,
-    const QMultiHash<QByteArray, QByteArray> *metadata) {
-  self->serverInitialMetadataReceived(
-      *metadata,
-      QGrpcOperationContext::QPrivateSignal());
-}
 
 
 

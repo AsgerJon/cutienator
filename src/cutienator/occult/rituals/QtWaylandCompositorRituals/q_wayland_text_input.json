@@ -17,9 +17,6 @@
       "bool", "address", "address", "unsigned int", "int"
     ],
     "ritual_cute_text_input_focus": ["address", "address"],
-    "ritual_cute_text_input_focus_surface_destroyed": [
-      "nothing", "address", "address"
-    ],
     "ritual_cute_text_input_input_method_query": [
       "address", "address", "unsigned int", "address"
     ],
@@ -31,17 +28,12 @@
     "ritual_cute_text_input_send_input_method_event": [
       "nothing", "address", "address"
     ],
-    "ritual_cute_text_input_send_input_panel_state": [
-      "nothing", "address"
-    ],
     "ritual_cute_text_input_send_key_event": [
       "nothing", "address", "address"
     ],
-    "ritual_cute_text_input_send_locale": ["nothing", "address"],
     "ritual_cute_text_input_send_modifiers_map": [
       "bool", "address", "address"
     ],
-    "ritual_cute_text_input_send_text_direction": ["nothing", "address"],
     "ritual_cute_text_input_set_focus": [
       "bool", "address", "address"
     ],

@@ -333,7 +333,12 @@ class RetakeExpert(RitualExpert):
     #  'operator char16_t' of 2026-12-07, whose line names the class file.
     ownNames = {plan['ritualName'] for plan in generator.getWritten()}
     ownNames.update(generator.getClosedRituals())
-    extra = set(json.loads(jsonText).get('sigils', {})) - ownNames
+    #  A Cute++ class's own rituals ('ritual_own_...') are RitualGenerator's
+    #  alone; one it no longer writes, as that of a function Qt declares
+    #  private (his decisions of 2026-12-08), marks no hand work.
+    extra = {
+        name for name in json.loads(jsonText).get('sigils', {})
+        if name not in ownNames and not name.startswith('ritual_own_')}
     if not done.get('byHand') and not self.isByHand(text) and not extra:
       generator.setWorkFolder(folder)
       generator.write()
@@ -342,6 +347,11 @@ class RetakeExpert(RitualExpert):
     #  rituals RitualGenerator now leaves out of Qt's public API.
     shipped = json.loads(jsonText).get('sigils', {})
     closed = [n for n in generator.getClosedRituals() if n in shipped]
+    #  And a Cute++ class's own ritual RitualGenerator no longer writes
+    #  goes from a file a hand worked on as well; see above.
+    closed += [
+        n for n in shipped if n.startswith('ritual_own_')
+        and n not in ownNames and n not in closed]
     if closed:
       text, jsonText = self.takeOut(text, jsonText, closed, cppPath)
       for name in closed:

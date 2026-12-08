@@ -55,7 +55,7 @@ class QFileDialog(QDialog):
   -----------
 
   Every function of Qt's QFileDialog that has a ritual and that Python can
-  call so far, 74 names in all: 'metaObject', 'tr', 'setDirectory',
+  call so far, 73 names in all: 'metaObject', 'tr', 'setDirectory',
   'directory', 'setDirectoryUrl', 'directoryUrl', 'selectFile',
   'selectedFiles', 'selectUrl', 'selectedUrls', 'setNameFilter',
   'setNameFilters', 'nameFilters', 'selectNameFilter',
@@ -73,7 +73,7 @@ class QFileDialog(QDialog):
   'getOpenFileName', 'getOpenFileUrl', 'getSaveFileName', 'getSaveFileUrl',
   'getExistingDirectory', 'getExistingDirectoryUrl', 'getOpenFileNames',
   'getOpenFileUrls', 'saveFileContent', 'done', 'accept', 'changeEvent',
-  'd_func', 'getOpenFileContent'. It can be made from Python, in 3 ways; see
+  'getOpenFileContent'. It can be made from Python, in 3 ways; see
   '__init__'.
 
   What has a ritual and is left out, and why
@@ -85,8 +85,6 @@ class QFileDialog(QDialog):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QFileDialog::~QFileDialog()': the destructor: Python never removes
     a C++ QFileDialog.
-  - Qt's 'const QFileDialogPrivate *QFileDialog::d_func() const': takes in
-    Python what 'QFileDialogPrivate *QFileDialog::d_func()' takes.
 
   What has no ritual
   ------------------

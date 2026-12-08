@@ -49,10 +49,10 @@ class QWebEngineCookieStore(QObject):
   -----------
 
   Every function of Qt's QWebEngineCookieStore that has a ritual and that
-  Python can call so far, 11 names in all: 'metaObject', 'tr', 'setCookie',
+  Python can call so far, 10 names in all: 'metaObject', 'tr', 'setCookie',
   'deleteCookie', 'deleteSessionCookies', 'deleteAllCookies',
-  'loadAllCookies', 'cookieAdded', 'cookieRemoved', 'd_func',
-  'setCookieFilter'. It can be made from Python, in 1 way; see '__init__'.
+  'loadAllCookies', 'cookieAdded', 'cookieRemoved', 'setCookieFilter'. It can
+  be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,9 +63,6 @@ class QWebEngineCookieStore(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QWebEngineCookieStore::~QWebEngineCookieStore()': the destructor:
     Python never removes a C++ QWebEngineCookieStore.
-  - Qt's 'const QWebEngineCookieStorePrivate *QWebEngineCookieStore::d_func()
-    const': takes in Python what 'QWebEngineCookieStorePrivate
-    *QWebEngineCookieStore::d_func()' takes.
 
   What has no ritual
   ------------------

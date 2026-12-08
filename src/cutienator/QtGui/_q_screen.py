@@ -46,21 +46,20 @@ class QScreen(QObject):
   -----------
 
   Every function of Qt's QScreen that has a ritual and that Python can call
-  so far, 48 names in all: 'metaObject', 'tr', 'd_func', 'handle', 'name',
-  'manufacturer', 'model', 'serialNumber', 'depth', 'size', 'geometry',
-  'physicalSize', 'physicalDotsPerInchX', 'physicalDotsPerInchY',
-  'physicalDotsPerInch', 'logicalDotsPerInchX', 'logicalDotsPerInchY',
-  'logicalDotsPerInch', 'devicePixelRatio', 'availableSize',
-  'availableGeometry', 'virtualSiblings', 'virtualSiblingAt', 'virtualSize',
-  'virtualGeometry', 'availableVirtualSize', 'availableVirtualGeometry',
-  'primaryOrientation', 'orientation', 'nativeOrientation', 'angleBetween',
-  'transformBetween', 'mapBetween', 'isPortrait', 'isLandscape',
-  'grabWindow', 'refreshRate', 'resolveInterface', 'geometryChanged',
-  'availableGeometryChanged', 'physicalSizeChanged',
-  'physicalDotsPerInchChanged', 'logicalDotsPerInchChanged',
-  'virtualGeometryChanged', 'primaryOrientationChanged',
-  'orientationChanged', 'refreshRateChanged', 'nativeInterface'. It can be
-  made from Python, in 1 way; see '__init__'.
+  so far, 46 names in all: 'metaObject', 'tr', 'name', 'manufacturer',
+  'model', 'serialNumber', 'depth', 'size', 'geometry', 'physicalSize',
+  'physicalDotsPerInchX', 'physicalDotsPerInchY', 'physicalDotsPerInch',
+  'logicalDotsPerInchX', 'logicalDotsPerInchY', 'logicalDotsPerInch',
+  'devicePixelRatio', 'availableSize', 'availableGeometry',
+  'virtualSiblings', 'virtualSiblingAt', 'virtualSize', 'virtualGeometry',
+  'availableVirtualSize', 'availableVirtualGeometry', 'primaryOrientation',
+  'orientation', 'nativeOrientation', 'angleBetween', 'transformBetween',
+  'mapBetween', 'isPortrait', 'isLandscape', 'grabWindow', 'refreshRate',
+  'resolveInterface', 'geometryChanged', 'availableGeometryChanged',
+  'physicalSizeChanged', 'physicalDotsPerInchChanged',
+  'logicalDotsPerInchChanged', 'virtualGeometryChanged',
+  'primaryOrientationChanged', 'orientationChanged', 'refreshRateChanged',
+  'nativeInterface'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,8 +68,6 @@ class QScreen(QObject):
     workings.
   - Qt's 'int QScreen::qt_metacall(QMetaObject::Call a0, int a1, void **a2)':
     one of Qt's own inner workings.
-  - Qt's 'const QScreenPrivate *QScreen::d_func() const': takes in Python
-    what 'QScreenPrivate *QScreen::d_func()' takes.
   - Qt's 'QScreen::~QScreen()': the destructor: Python never removes a C++
     QScreen.
 

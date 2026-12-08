@@ -55,7 +55,7 @@ class QRangeModel(QAbstractItemModel):
   -----------
 
   Every function of Qt's QRangeModel that has a ritual and that Python can
-  call so far, 60 names in all: 'metaObject', 'tr', 'index', 'parent',
+  call so far, 59 names in all: 'metaObject', 'tr', 'index', 'parent',
   'sibling', 'rowCount', 'columnCount', 'flags', 'headerData',
   'setHeaderData', 'data', 'setData', 'itemData', 'setItemData',
   'clearItemData', 'insertColumns', 'removeColumns', 'moveColumns',
@@ -70,8 +70,8 @@ class QRangeModel(QAbstractItemModel):
   'autoConnectPolicy', 'setAutoConnectPolicy', 'roleNamesChanged',
   'autoConnectPolicyChanged', 'sortRoleChanged', 'sortCollatorChanged',
   'supportedDragActionsChanged', 'supportedDropActionsChanged',
-  'resetInternalData', 'event', 'eventFilter', 'd_func'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'resetInternalData', 'event', 'eventFilter'. It can be made from Python, in
+  1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,8 +82,6 @@ class QRangeModel(QAbstractItemModel):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QRangeModel::~QRangeModel()': the destructor: Python never removes
     a C++ QRangeModel.
-  - Qt's 'const QRangeModelPrivate *QRangeModel::d_func() const': takes in
-    Python what 'QRangeModelPrivate *QRangeModel::d_func()' takes.
 
   What has no ritual
   ------------------

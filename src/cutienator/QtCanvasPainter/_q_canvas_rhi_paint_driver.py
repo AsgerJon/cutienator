@@ -46,9 +46,9 @@ class QCanvasRhiPaintDriver(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCanvasRhiPaintDriver that has a ritual and that
-  Python can call so far, 6 names in all: 'resetForNewFrame', 'beginPaint',
-  'endPaint', 'renderPaint', 'grabCanvasImpl', 'grabCanvas'. It can be made
-  from Python, in 1 way; see '__init__'.
+  Python can call so far, 4 names in all: 'resetForNewFrame', 'endPaint',
+  'renderPaint', 'grabCanvas'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

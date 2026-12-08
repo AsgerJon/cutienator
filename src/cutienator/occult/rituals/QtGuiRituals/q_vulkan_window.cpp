@@ -14,6 +14,10 @@
 //  ritual_cute_vulkan_window_queue_info_at and
 //  ritual_cute_vulkan_window_queue_info_assign, written by hand on
 //  2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
+//  Edited by hand on 2026-12-08 (Qt's public API alone): the Cute++ class
+//  no longer overrides surfaceHandle, which the class overrides privately
+//  and which gives a type of Qt's platform plugins (QPlatformSurface); its
+//  key and typedef went with it, and its slot stays, unused.
 #include <QtGui/qtguiglobal.h>
 #if QT_CONFIG(vulkan)
 #if (QT_CONFIG(vulkan) && __has_include(<vulkan/vulkan.h>)) || defined(Q_QDOC)
@@ -89,7 +93,6 @@ typedef void (*CuteQVulkanWindowCall23)(const void *, QTouchEvent *, int *);
 typedef void (*CuteQVulkanWindowCall24)(const void *, QTabletEvent *, int *);
 #endif  // QT_CONFIG(tabletevent)
 typedef bool (*CuteQVulkanWindowCall25)(const void *, const QByteArray *, void *, qintptr *, int *);
-typedef void * (*CuteQVulkanWindowCall26)(const void *, int *);
 #if !defined(QT_NO_QOBJECT)
 typedef bool (*CuteQVulkanWindowCall27)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
@@ -234,10 +237,6 @@ public:
 #endif  // QT_CONFIG(tabletevent)
     if (!std::strcmp(key, "_ZN7QWindow11nativeEventERK10QByteArrayPvPx")) {
       taken[25] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZNK8QSurface13surfaceHandleEv")) {
-      taken[26] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
@@ -585,17 +584,6 @@ public:
       if (cuteHandled) return cuteGiven;
     }
     return QWindow::nativeEvent(eventType, message, result);
-  }
-
-  //  QPlatformSurface *QWindow::surfaceHandle() const
-  QPlatformSurface *surfaceHandle() const override {
-    if (taken[26]) {
-      int cuteHandled = 0;
-      CuteQVulkanWindowCall26 cuteCall = reinterpret_cast<CuteQVulkanWindowCall26>(taken[26]);
-      void * cuteGiven = cuteCall(this, &cuteHandled);
-      if (cuteHandled) return static_cast<QPlatformSurface *>(cuteGiven);
-    }
-    return QWindow::surfaceHandle();
   }
 
 #if !defined(QT_NO_QOBJECT)

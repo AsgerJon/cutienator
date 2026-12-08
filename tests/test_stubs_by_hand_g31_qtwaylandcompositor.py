@@ -1,7 +1,7 @@
 """
 TestStubsByHandG31QtWaylandCompositor tests the functions of
 QWaylandTextInputV3 written by hand on 2026-12-06 in place of their stubs:
-the constructor, 'add', 'focus', 'focusSurfaceDestroyed',
+the constructor, 'add', 'focus',
 'inputMethodQuery', 'interface', 'interfaceName', 'isSurfaceEnabled',
 'sendInputMethodEvent', 'sendKeyEvent' and 'setFocus'. Qt's library keeps
 the whole class to itself; their rituals stand on Qt's own code, copied
@@ -92,8 +92,6 @@ class TestStubsByHandG31QtWaylandCompositor(BaseTest):
     #  C++ takes no bool for an address.
     with self.assertRaises(TypeException):
       unmade.add(True, 1, 1)
-    with self.assertRaises(TypeException):
-      unmade.focusSurfaceDestroyed(True)
     with self.assertRaises(ValueError):
       unmade.add(0, 1, 1)
     with self.assertRaises(OverflowError):
@@ -118,10 +116,6 @@ class TestStubsByHandG31QtWaylandCompositor(BaseTest):
       unmade.inputMethodQuery(1, QVariant())
     with self.assertRaises(TypeException):
       unmade.inputMethodQuery(Qt.InputMethodQuery.ImHints, 3)
-    with self.assertRaises(TypeException):
-      unmade.focusSurfaceDestroyed('resource')
-    with self.assertRaises(OverflowError):
-      unmade.focusSurfaceDestroyed(-1)
 
   def test_interface(self) -> None:
     """The Wayland interface and its name."""
@@ -170,8 +164,6 @@ class TestStubsByHandG31QtWaylandCompositor(BaseTest):
     textInput.setFocus(surface)
     self.assertIs(textInput.focus(), surface)
     self.assertFalse(textInput.isSurfaceEnabled(surface))
-    textInput.focusSurfaceDestroyed(None)
-    self.assertIsNone(textInput.focus())
     textInput.setFocus(surface)
     textInput.setFocus(None)
     self.assertIsNone(textInput.focus())

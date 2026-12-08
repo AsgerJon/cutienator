@@ -62,7 +62,7 @@ class QPixmap(QPaintDevice):
   -----------
 
   Every function of Qt's QPixmap that has a ritual and that Python can call
-  so far, 44 names in all: 'swap', 'isNull', 'devType', 'width', 'height',
+  so far, 41 names in all: 'swap', 'isNull', 'devType', 'width', 'height',
   'size', 'rect', 'depth', 'defaultDepth', 'fill', 'mask', 'setMask',
   'devicePixelRatio', 'setDevicePixelRatio', 'deviceIndependentSize',
   'hasAlpha', 'hasAlphaChannel', 'createHeuristicMask',
@@ -70,8 +70,8 @@ class QPixmap(QPaintDevice):
   'transformed', 'trueMatrix', 'toImage', 'fromImage', 'fromImageReader',
   'load', 'loadFromData', 'save', 'convertFromImage', 'copy', 'scroll',
   'cacheKey', 'isDetached', 'detach', 'isQBitmap', 'paintEngine', 'metric',
-  'fromImageInPlace', 'doImageIO', 'doInit', 'handle', '__bool__'. It can
-  be made from Python, in 8 ways; see '__init__'.
+  'fromImageInPlace', '__bool__'. It can be made from Python, in 8 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

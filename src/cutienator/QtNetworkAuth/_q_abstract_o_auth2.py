@@ -55,7 +55,7 @@ class QAbstractOAuth2(QAbstractOAuth):
   -----------
 
   Every function of Qt's QAbstractOAuth2 that has a ritual and that Python
-  can call so far, 63 names in all: 'metaObject', 'tr',
+  can call so far, 61 names in all: 'metaObject', 'tr',
   'createAuthenticatedUrl', 'head', 'get', 'post', 'put', 'deleteResource',
   'scope', 'setScope', 'grantedScopeTokens', 'requestedScopeTokens',
   'setRequestedScopeTokens', 'userAgent', 'setUserAgent', 'responseType',
@@ -72,9 +72,8 @@ class QAbstractOAuth2(QAbstractOAuth):
   'refreshLeadTimeChanged', 'autoRefreshChanged', 'nonceModeChanged',
   'nonceChanged', 'idTokenChanged', 'tokenUrlChanged',
   'sslConfigurationChanged', 'error', 'serverReportedErrorOccurred',
-  'authorizationCallbackReceived', 'setResponseType',
-  'setNetworkRequestModifierImpl', 'd_func'. It can be made from Python, in 3
-  ways; see '__init__'.
+  'authorizationCallbackReceived', 'setResponseType'. It can be made from
+  Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,9 +84,6 @@ class QAbstractOAuth2(QAbstractOAuth):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QAbstractOAuth2::~QAbstractOAuth2()': the destructor: Python never
     removes a C++ QAbstractOAuth2.
-  - Qt's 'const QAbstractOAuth2Private *QAbstractOAuth2::d_func() const':
-    takes in Python what 'QAbstractOAuth2Private *QAbstractOAuth2::d_func()'
-    takes.
 
   What has no ritual
   ------------------

@@ -19,15 +19,14 @@ from . import QAbstractItemView, QTableView, QWidget
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtCore import QAbstractItemModel, QEvent, QMetaObject, QMimeData
-  from ..QtCore import QModelIndex, QPoint, QRect
+  from ..QtCore import QEvent, QMetaObject, QMimeData, QModelIndex, QPoint
+  from ..QtCore import QRect
   from ..QtGui import QDropEvent
   from . import QTableWidgetItem, QTableWidgetSelectionRange
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QAbstractItemModel = WAIT['QAbstractItemModel']
   QDropEvent = WAIT['QDropEvent']
   QEvent = WAIT['QEvent']
   QMimeData = WAIT['QMimeData']
@@ -53,7 +52,7 @@ class QTableWidget(QTableView):
   -----------
 
   Every function of Qt's QTableWidget that has a ritual and that Python can
-  call so far, 78 names in all: 'metaObject', 'tr', 'setRowCount',
+  call so far, 77 names in all: 'metaObject', 'tr', 'setRowCount',
   'rowCount', 'setColumnCount', 'columnCount', 'row', 'column', 'item',
   'setItem', 'takeItem', 'items', 'indexFromItem', 'itemFromIndex',
   'verticalHeaderItem', 'setVerticalHeaderItem', 'takeVerticalHeaderItem',
@@ -73,8 +72,7 @@ class QTableWidget(QTableView):
   'itemSelectionChanged', 'cellPressed', 'cellClicked', 'cellDoubleClicked',
   'cellActivated', 'cellEntered', 'cellChanged', 'currentCellChanged',
   'event', 'mimeTypes', 'mimeData', 'dropMimeData', 'supportedDropActions',
-  'dropEvent', 'setModel'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'dropEvent'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -89,7 +87,7 @@ class QTableWidget(QTableView):
   What has no ritual
   ------------------
 
-  6 of the 92 functions Qt declares: 4 not a gap; 2 forbidden.
+  7 of the 92 functions Qt declares: 5 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -1303,27 +1301,6 @@ class QTableWidget(QTableView):
         'pActionEE',
         actions.value,
     )
-
-  @overload(QAbstractItemModel)
-  @overload(NoneType)
-  def setModel(self, model: Optional[QAbstractItemModel]) -> None:
-    """
-    Calls Qt's 'void QTableWidget::setModel(QAbstractItemModel *model)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qtablewidget.html#setModel
-
-    Parameters
-    ----------
-
-    model : Optional[QAbstractItemModel]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QTableWidget::setModel(QAbstractItemModel *model)
-    ritual = 'ritual_ZN12QTableWidget8setModelEP18QAbstractItemModel'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN12QTableWidget8setModelEP18QAbstractItemModel'
-    self.uglySide.call(ritual, self._addressOf(model))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

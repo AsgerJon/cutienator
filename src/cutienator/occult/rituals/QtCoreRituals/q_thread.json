@@ -55,10 +55,6 @@
     "ritual_ZN7QThread5sleepENSt6chrono8durationIlSt5ratioILl1ELl1000000000EEEE": [
       "nothing", "long long"
     ],
-    "ritual_ZN7QThread7startedENS_14QPrivateSignalE": ["nothing", "address"],
-    "ritual_ZN7QThread8finishedENS_14QPrivateSignalE": [
-      "nothing", "address"
-    ],
     "ritual_ZN7QThread3runEv": ["nothing", "address"],
     "ritual_ZN7QThread4execEv": ["int", "address"],
     "ritual_ZN7QThread21setTerminationEnabledEb": ["nothing", "bool"],

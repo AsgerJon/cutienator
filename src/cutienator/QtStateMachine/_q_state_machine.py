@@ -50,15 +50,15 @@ class QStateMachine(QState):
   -----------
 
   Every function of Qt's QStateMachine that has a ritual and that Python can
-  call so far, 34 names in all: 'metaObject', 'tr', 'addState',
+  call so far, 33 names in all: 'metaObject', 'tr', 'addState',
   'removeState', 'error', 'errorString', 'clearError', 'isRunning',
   'isAnimated', 'setAnimated', 'addDefaultAnimation', 'defaultAnimations',
   'removeDefaultAnimation', 'globalRestorePolicy', 'setGlobalRestorePolicy',
   'postEvent', 'postDelayedEvent', 'cancelDelayedEvent', 'configuration',
   'eventFilter', 'start', 'stop', 'setRunning', 'started', 'stopped',
   'runningChanged', 'onEntry', 'onExit', 'beginSelectTransitions',
-  'endSelectTransitions', 'beginMicrostep', 'endMicrostep', 'event',
-  'd_func'. It can be made from Python, in 2 ways; see '__init__'.
+  'endSelectTransitions', 'beginMicrostep', 'endMicrostep', 'event'. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,8 +85,6 @@ class QStateMachine(QState):
     QStateMachine::postDelayedEvent(QEvent *event, int delay)' takes.
   - Qt's 'QStateMachine::QStateMachine(QStateMachinePrivate &dd, QObject
     *parent)': names 'QStateMachinePrivate', which has no cute class yet.
-  - Qt's 'const QStateMachinePrivate *QStateMachine::d_func() const': takes
-    in Python what 'QStateMachinePrivate *QStateMachine::d_func()' takes.
 
   What has no ritual
   ------------------

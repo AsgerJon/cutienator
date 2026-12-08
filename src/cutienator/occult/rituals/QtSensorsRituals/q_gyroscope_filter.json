@@ -10,9 +10,6 @@
     "ritual_ZN16QGyroscopeFilter6filterEP14QSensorReading": [
       "bool", "address", "address"
     ],
-    "ritual_meta_type_QGyroscopeFilter": ["address"],
-    "ritual_own_ZN16QGyroscopeFilter6filterEP14QSensorReading": [
-      "bool", "address", "address"
-    ]
+    "ritual_meta_type_QGyroscopeFilter": ["address"]
   }
 }

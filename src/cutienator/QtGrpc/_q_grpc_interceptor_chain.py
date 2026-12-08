@@ -40,10 +40,7 @@ class QGrpcInterceptorChain(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QGrpcInterceptorChain that has a ritual and that
   Python can call so far, 15 names in all: 'swap', 'clear', 'size',
   'isEmpty', 'empty', 'hasHandlerFor', 'add', 'set', 'capabilities',
-  'capabilitiesAt'. It can be made from Python, in 1
-  way; see '__init__'. The data members of Qt's QGrpcInterceptorChain that
-  Python can read are attributes, 1 in all: 'd_ptr'; see the section
-  'NAMESPACE'.
+  'capabilitiesAt'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -471,17 +468,6 @@ class QGrpcInterceptorChain(CuteMixin, metaclass=MetaCute):
       return drop
     return 0 if back is None else back
 
-  @staticmethod
-  def addHelper(*__, **_) -> Never:
-    """
-    Qt's 'QGrpcInterceptorChain::addHelper': a template: a pattern and no
-    single function.
-    """
-    raise NotImplementedError(
-        "'QGrpcInterceptorChain.addHelper' has no cute function yet. Qt's "
-        "'QGrpcInterceptorChain::addHelper': a template: a pattern and no "
-        "single function.")
-
   def capabilities(self) -> QtGrpc.InterceptorCapabilities:
     """
     Calls Qt's 'QtGrpc::InterceptorCapabilities
@@ -625,14 +611,3 @@ class QGrpcInterceptorChain(CuteMixin, metaclass=MetaCute):
     #  here, so that this chain lets go of it now.
     other.clear()
     return True
-
-  @staticmethod
-  def setHelper(*__, **_) -> Never:
-    """
-    Qt's 'QGrpcInterceptorChain::setHelper': a template: a pattern and no
-    single function.
-    """
-    raise NotImplementedError(
-        "'QGrpcInterceptorChain.setHelper' has no cute function yet. Qt's "
-        "'QGrpcInterceptorChain::setHelper': a template: a pattern and no "
-        "single function.")

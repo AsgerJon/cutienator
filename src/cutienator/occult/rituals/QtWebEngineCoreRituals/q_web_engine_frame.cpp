@@ -1,13 +1,12 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWebEngineCore/qwebengineframe.h, Qt 6.12.0. Changes made here are lost.
 //  Edited by hand on 2026-12-05: the header of Qt WebEngine 6.12.0 has
-//  no std::nullptr_t overloads of runJavaScript and printToPdf and no
-//  printToPdfImpl (later headers have them), so every system refused
-//  those 4 rituals. The two runJavaScript rituals now run Qt's own
-//  inline body (runJavaScriptImpl with no callback), printToPdf(nullptr)
-//  calls printToPdfImpl where the header has it, else printToPdf with an
-//  empty callback, and printToPdfImpl is compiled only where the header
-//  of Qt WebEngine is newer than 6.12.0.
+//  no std::nullptr_t overloads of runJavaScript and printToPdf (later
+//  headers have them), so every system refused those rituals. Edited by
+//  hand on 2026-12-08 (Qt's public API alone): they run Qt's public
+//  runJavaScript(script, worldId) and printToPdf with an empty callback,
+//  which run the same, in place of Qt's private runJavaScriptImpl and
+//  printToPdfImpl.
 #include <QtWebEngineCore/qwebengineframe.h>
 #include <QtWebEngineCore/qtwebenginecoreversion.h>
 #include <functional>
@@ -241,8 +240,10 @@ void ritual_ZN15QWebEngineFrame13runJavaScriptERK7QStringDn(
     QWebEngineFrame *self,
     const QString *script) {
   //  Qt's own inline body of this overload (edited by hand on
-  //  2026-12-05: the header of 6.12.0 lacks the overload).
-  self->runJavaScriptImpl(*script, 0, nullptr);
+  //  2026-12-05: the header of 6.12.0 lacks the overload), less its
+  //  private call: Qt's public runJavaScript without a callback runs the
+  //  same (by hand on 2026-12-08: runJavaScriptImpl is private).
+  self->runJavaScript(*script, quint32(0));
 }
 #endif  // QT_DEPRECATED_SINCE(6, 15)
 
@@ -255,82 +256,25 @@ void ritual_ZN15QWebEngineFrame13runJavaScriptERK7QStringjDn(
     const QString *script,
     quint32 worldId) {
   //  Qt's own inline body of this overload (edited by hand on
-  //  2026-12-05: the header of 6.12.0 lacks the overload).
-  self->runJavaScriptImpl(*script, worldId, nullptr);
+  //  2026-12-05: the header of 6.12.0 lacks the overload), less its
+  //  private call: Qt's public runJavaScript without a callback runs the
+  //  same (by hand on 2026-12-08: runJavaScriptImpl is private).
+  self->runJavaScript(*script, worldId);
 }
 #endif  // QT_DEPRECATED_SINCE(6, 15)
 
 #if QT_DEPRECATED_SINCE(6, 12)
-//  Edited by hand on 2026-12-05: tells whether the header of Qt
-//  WebEngine has QWebEngineFrame::printToPdfImpl (6.12.0 has not).
-template <typename Frame, typename = void>
-struct CuteFrameHasPrintToPdfImpl : std::false_type {};
-
-template <typename Frame>
-struct CuteFrameHasPrintToPdfImpl<
-    Frame,
-    std::void_t<decltype(std::declval<Frame &>().printToPdfImpl(nullptr))>>
-    : std::true_type {};
-
-//  Edited by hand on 2026-12-05: Qt's own inline body of
-//  printToPdf(std::nullptr_t) is printToPdfImpl(nullptr), printing with
-//  no callback. The header of 6.12.0 has neither, and there an empty
-//  std::function is the callback that means the same.
-template <typename Frame>
-void cuteFramePrintToPdfNoCallback(Frame *self) {
-  if constexpr (CuteFrameHasPrintToPdfImpl<Frame>::value) {
-    self->printToPdfImpl(nullptr);
-  } else {
-    self->printToPdf(std::function<void (const QByteArray &)>());
-  }
-}
-
+//  Edited by hand on 2026-12-05, and on 2026-12-08 (Qt's public API
+//  alone): Qt's own inline body of printToPdf(std::nullptr_t) is its
+//  private printToPdfImpl, with no callback; an empty std::function
+//  given to Qt's public printToPdf means the same, and the header of
+//  6.12.0 has that alone.
 //  void QWebEngineFrame::printToPdf(std::nullptr_t a0)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN15QWebEngineFrame10printToPdfEDn(QWebEngineFrame *self) {
-  cuteFramePrintToPdfNoCallback(self);
+  self->printToPdf(std::function<void (const QByteArray &)>());
 }
 #endif  // QT_DEPRECATED_SINCE(6, 12)
-
-//  Edited by hand on 2026-12-05, a second time: Qt WebEngine 6.12.0 has
-//  no printToPdfImpl. The first edit asked the version number of Qt
-//  WebEngine, which passed on the runners of the four horsemen while
-//  their header lacked the function. Now the compiler is asked whether
-//  the header has it.
-template <typename Frame, typename = void>
-struct CuteFrameHasSlotPrintToPdf : std::false_type {};
-
-template <typename Frame>
-struct CuteFrameHasSlotPrintToPdf<
-    Frame,
-    std::void_t<decltype(std::declval<Frame &>().printToPdfImpl(
-        std::declval<QtPrivate::QSlotObjectBase *>()))>>
-    : std::true_type {};
-
-//  Where the header has printToPdfImpl it is called. Where it has not,
-//  the frame takes ownership of the slot object and calls it once with
-//  the PDF as a QByteArray, as printToPdfImpl does; with no slot object
-//  an empty std::function asks for no result.
-template <typename Frame>
-void cuteFramePrintToPdfSlot(
-    Frame *self,
-    QtPrivate::QSlotObjectBase *callback) {
-  if constexpr (CuteFrameHasSlotPrintToPdf<Frame>::value) {
-    self->printToPdfImpl(callback);
-  } else {
-    if (!callback) {
-      self->printToPdf(std::function<void (const QByteArray &)>());
-      return;
-    }
-    QtPrivate::SlotObjSharedPtr shared(
-        QtPrivate::SlotObjUniquePtr{callback});
-    self->printToPdf(std::function<void (const QByteArray &)>(
-        [shared](const QByteArray &result) {
-          void *args[] = {nullptr, const_cast<QByteArray *>(&result)};
-          shared->call(nullptr, args);
-        }));
-  }
-}
 
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals

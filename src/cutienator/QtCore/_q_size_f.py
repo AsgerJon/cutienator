@@ -48,10 +48,8 @@ class QSizeF(CuteMixin, metaclass=MetaCute):
   'setWidth', 'setHeight', 'transpose', 'transposed', 'scale', 'scaled',
   'expandedTo', 'boundedTo', 'grownBy', 'shrunkBy', '__iadd__', '__isub__',
   '__imul__', '__itruediv__', '__eq__', '__ne__', '__add__', '__sub__',
-  '__mul__', '__rmul__', '__truediv__', 'toSize', 'rheight', 'rwidth'. It
-  can be made from Python, in 4 ways; see '__init__'. The data members of
-  Qt's QSizeF that Python can read are attributes, 2 in all: 'wd', 'ht'; see
-  the section 'NAMESPACE'.
+  '__mul__', '__rmul__', '__truediv__', 'toSize', 'rheight', 'rwidth'. It can
+  be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

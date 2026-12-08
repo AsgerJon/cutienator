@@ -122,9 +122,6 @@
       "bool", "address", "address", "address", "address", "int"
     ],
     "ritual_ZN11QMetaObjectD1Ev": ["nothing", "address"],
-    "ritual_listed_ZN11QMetaObject15newInstanceImplEPKS_xPPKvPPKcPPKN9QtPrivate18QMetaTypeInterfaceE": [
-      "address", "address", "address", "address", "address"
-    ],
     "ritual_ZN11QMetaObjectC1Ev": ["address"],
     "ritual_ZN11QMetaObjectC1ERKS_": ["address", "address"],
     "ritual_list_make_QMetaObject": ["address"],

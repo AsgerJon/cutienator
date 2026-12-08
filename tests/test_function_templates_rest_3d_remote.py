@@ -1,8 +1,9 @@
 """
 TestFunctionTemplatesRest3DRemote tests the templates of Qt3DCore and
 QtRemoteObjects written by hand on 2026-12-06: 'functor_cast',
-'componentsOfType', 'registerBackendType' of Qt3DCore, and 'acquire' and
-the two 'registerType' of QtRemoteObjects. The type is an argument after
+'componentsOfType', 'registerBackendType' of Qt3DCore ('acquire' and the
+two 'registerType' of QtRemoteObjects went on 2026-12-08, Qt's public API
+alone). The type is an argument after
 the others, as 'componentsOfType<Qt3DCore::QTransform>()' is
 'componentsOfType(Qt3DCore.QTransform)'. They run against the real target
 files. Where a check stands on a ritual the target files here do not have
@@ -374,136 +375,6 @@ class TestFunctionTemplatesRest3DRemote(BaseTest):
   #  QRemoteObjectNode.acquire
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def test_acquire(self) -> None:
-    """A new replica of the class, from the node and the name, the name
-    left out as Qt fills it in."""
-    from cutienator.QtRemoteObjects import (QRemoteObjectDynamicReplica,
-                                            QRemoteObjectNode,
-                                            QRemoteObjectRegistry)
-    node = self._orSkip(lambda: QRemoteObjectNode())
-    self._orSkip(lambda: node.uglySide)
-    registry = node.acquire(QRemoteObjectRegistry)
-    self.assertIsInstance(registry, QRemoteObjectRegistry)
-    replica = node.acquire('cute', QRemoteObjectDynamicReplica)
-    self.assertIsInstance(replica, QRemoteObjectDynamicReplica)
-    self.assertIs(replica.node(), node)
-
-  def test_acquire_refusals(self) -> None:
-    """A class not built on QRemoteObjectReplica, and one that cannot be
-    made from a node and a name."""
-    from worktoy.waitaminute.dispatch import DispatchException
-    from cutienator.QtRemoteObjects import (QRemoteObjectNode,
-                                            QRemoteObjectReplica)
-    node = self._orSkip(lambda: QRemoteObjectNode())
-    with self.assertRaises(TypeError):
-      node.acquire('cute', int)
-    with self.assertRaises(DispatchException):
-      self._orSkip(lambda: node.acquire('cute', QRemoteObjectReplica))
-
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  QtROServerFactory.registerType and QtROClientFactory.registerType
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  def test_register_type(self) -> None:
-    """Qt makes a server and a client device of the classes for an
-    address of the scheme, with the parent, and takes them over."""
-    from cutienator.QtCore import QObject, QUrl
-    from cutienator.QtRemoteObjects import (QtROClientFactory,
-                                            QtROServerFactory)
-    Server, Client, _, _, log = _ioClasses()
-    servers = self._orSkip(lambda: QtROServerFactory.instance())
-    clients = QtROClientFactory.instance()
-    self.assertFalse(servers.isValid(QUrl('cutea://x')))
-    self._orSkip(lambda: servers.registerType('cutea', Server))
-    clients.registerType('cutea', Client)
-    self.assertTrue(servers.isValid(QUrl('cutea://x')))
-    self.assertTrue(clients.isValid(QUrl('cutea://x')))
-    parent = QObject()
-    server = servers.create(QUrl('cutea://x'), parent)
-    self.assertIsInstance(server, Server)
-    self.assertIs(server.parent(), parent)
-    self.assertIsNone(servers.create(QUrl('cutea://x')).parent())
-    device = clients.create(QUrl('cutea://there:5'), parent)
-    self.assertIsInstance(device, Client)
-    self.assertEqual(device.url().toString(), 'cutea://there:5')
-    from cutienator.QtRemoteObjects import QRemoteObjectNode
-    node = QRemoteObjectNode()
-    del log[:]
-    self.assertTrue(node.connectToNode(QUrl('cutea://server:1')))
-    self.assertIn(('connectToServer', 'cutea://server:1'), log)
-
-  def test_register_type_raising(self) -> None:
-    """What making a device raises is raised where Python was, and the
-    factory goes on working."""
-    from cutienator.QtCore import QUrl
-    from cutienator.QtRemoteObjects import QtROClientFactory
-    _, Client, Raising, _, _ = _ioClasses()
-    clients = self._orSkip(lambda: QtROClientFactory.instance())
-    self._orSkip(lambda: clients.registerType('cuteb', Raising))
-    clients.registerType('cutec', Client)
-    with self.assertRaises(ValueError):
-      clients.create(QUrl('cuteb://x'))
-    self.assertIsInstance(clients.create(QUrl('cutec://x')), Client)
-
-  def test_register_type_copy(self) -> None:
-    """A copy of a factory has its own table."""
-    from cutienator.QtCore import QUrl
-    from cutienator.QtRemoteObjects import QtROServerFactory
-    Server, _, _, _, _ = _ioClasses()
-    servers = self._orSkip(lambda: QtROServerFactory.instance())
-    copy = QtROServerFactory(servers)
-    self._orSkip(lambda: copy.registerType('cuted', Server))
-    self.assertTrue(copy.isValid(QUrl('cuted://x')))
-    self.assertFalse(servers.isValid(QUrl('cuted://x')))
-
-  def test_register_type_refusals(self) -> None:
-    """What is no class of the right kind, or leaves abstract methods
-    unwritten, is refused before Qt."""
-    from worktoy.waitaminute.dispatch import DispatchException
-    from worktoy.waitaminute.meta import MissingImplementation
-    from cutienator.QtCore import QUrl
-    from cutienator.QtRemoteObjects import (QConnectionAbstractServer,
-                                            QtROClientFactory,
-                                            QtROServerFactory)
-    _, Client, _, Half, _ = _ioClasses()
-    servers = self._orSkip(lambda: QtROServerFactory.instance())
-    clients = QtROClientFactory.instance()
-    with self.assertRaises(TypeError):
-      servers.registerType('cutee', int)
-    with self.assertRaises(TypeError):
-      servers.registerType('cutee', Client)
-    with self.assertRaises(MissingImplementation):
-      servers.registerType('cutee', QConnectionAbstractServer)
-    with self.assertRaises(MissingImplementation):
-      clients.registerType('cutee', Half)
-    from cutienator.QtNetwork import QAbstractSocket
-
-    class NoListen(QConnectionAbstractServer):
-      """Writes every abstract method but 'listen', one of '@overload',
-      which worktoy's record of what is missing leaves out."""
-
-      def hasPendingConnections(self) -> bool:
-        """None waits."""
-        return False
-
-      def address(self) -> Any:
-        """The address it listens at."""
-        return QUrl('cute://here')
-
-      def serverError(self) -> Any:
-        """No error to tell of."""
-        return QAbstractSocket.SocketError.UnknownSocketError
-
-      def close(self) -> None:
-        """Nothing to close."""
-
-      def configureNewConnection(self) -> Any:
-        """No connection."""
-        return None
-
-    with self.assertRaises(MissingImplementation):
-      servers.registerType('cutee', NoListen)
-    with self.assertRaises(DispatchException):
-      clients.registerType(Client)
-    self.assertFalse(servers.isValid(QUrl('cutee://x')))
-    self.assertFalse(clients.isValid(QUrl('cutee://x')))

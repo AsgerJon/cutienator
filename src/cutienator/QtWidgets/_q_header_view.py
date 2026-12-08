@@ -2553,9 +2553,7 @@ class QHeaderView(QAbstractItemView):
       object.
     """
     #  void QHeaderView::initStyleOption(QStyleOptionFrame *option) const
-    ritual = 'ritual_ZNK11QHeaderView15initStyleOptionEP17QStyleOptionFrame'
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZNK11QHeaderView15initStyleOptionEP17QStyleOptionFram'
-          'e')
-    self.uglySide.call(ritual, self._addressOf(option))
+    self.uglySide.call(
+        'ritual_ZNK11QHeaderView15initStyleOptionEP17QStyleOptionFrame',
+        self._addressOf(option),
+    )

@@ -280,7 +280,7 @@ class QHelpSearchResultWidget(QWidget):
       object.
     """
     #  void QHelpSearchResultWidget::changeEvent(QEvent *event)
-    ritual = 'ritual_ZN23QHelpSearchResultWidget11changeEventEP6QEvent'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN23QHelpSearchResultWidget11changeEventEP6QEvent'
-    self.uglySide.call(ritual, self._addressOf(event))
+    self.uglySide.call(
+        'ritual_ZN23QHelpSearchResultWidget11changeEventEP6QEvent',
+        self._addressOf(event),
+    )

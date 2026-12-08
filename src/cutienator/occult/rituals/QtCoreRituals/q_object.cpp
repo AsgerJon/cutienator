@@ -621,14 +621,6 @@ void ritual_ZN7QObject9destroyedEPS_(QObject *self, QObject *a0) {
   self->destroyed(a0);
 }
 
-//  void QObject::objectNameChanged(const QString &objectName, QPrivateSignal
-//      a1)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN7QObject17objectNameChangedERK7QStringNS_14QPrivateSignalE(
-    QObject *self,
-    const QString *objectName) {
-  self->objectNameChanged(*objectName, QObject::QPrivateSignal());
-}
 
 //  QObject *QObject::parent() const
 extern "C" Q_DECL_EXPORT

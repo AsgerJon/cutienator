@@ -42,9 +42,7 @@ class QTypeRevision(CuteMixin, metaclass=MetaCute):
   'hasMinorVersion', 'minorVersion', 'isValid', '__eq__', '__ne__', '__lt__',
   '__gt__', '__le__', '__ge__', 'fromEncodedVersion', 'fromMajorVersion',
   'fromMinorVersion', 'fromVersion', 'isValidSegment'. It can be made from
-  Python, in 3 ways; see '__init__'. The data members of Qt's QTypeRevision
-  that Python can read are attributes, 2 in all: 'm_minorVersion',
-  'm_majorVersion'; see the section 'NAMESPACE'.
+  Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

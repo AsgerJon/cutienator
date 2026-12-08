@@ -49,117 +49,108 @@ typedef bool (*CuteQPdfSearchModelCall6)(const void *, const QMimeData *, int, i
 typedef int (*CuteQPdfSearchModelCall7)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef const QModelIndex * (*CuteQPdfSearchModelCall8)(const void *, const QModelIndex *, int *);
+typedef bool (*CuteQPdfSearchModelCall8)(const void *, const QModelIndex *, const QVariant *, int, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef int (*CuteQPdfSearchModelCall9)(const void *, const QModelIndex *, int *);
+typedef const QVariant * (*CuteQPdfSearchModelCall9)(const void *, int, int, int, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQPdfSearchModelCall10)(const void *, const QModelIndex *, int *);
+typedef bool (*CuteQPdfSearchModelCall10)(const void *, int, int, const QVariant *, int, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQPdfSearchModelCall11)(const void *, const QModelIndex *, const QVariant *, int, int *);
+typedef const QMap<int, QVariant> * (*CuteQPdfSearchModelCall11)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef const QVariant * (*CuteQPdfSearchModelCall12)(const void *, int, int, int, int *);
+typedef bool (*CuteQPdfSearchModelCall12)(const void *, const QModelIndex *, const QMap<int, QVariant> *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQPdfSearchModelCall13)(const void *, int, int, const QVariant *, int, int *);
+typedef bool (*CuteQPdfSearchModelCall13)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef const QMap<int, QVariant> * (*CuteQPdfSearchModelCall14)(const void *, const QModelIndex *, int *);
+typedef const QList<QString> * (*CuteQPdfSearchModelCall14)(const void *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQPdfSearchModelCall15)(const void *, const QModelIndex *, const QMap<int, QVariant> *, int *);
+typedef void * (*CuteQPdfSearchModelCall15)(const void *, const QList<QModelIndex> *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQPdfSearchModelCall16)(const void *, const QModelIndex *, int *);
+typedef bool (*CuteQPdfSearchModelCall16)(const void *, const QMimeData *, int, int, int, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef const QList<QString> * (*CuteQPdfSearchModelCall17)(const void *, int *);
+typedef int (*CuteQPdfSearchModelCall17)(const void *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef void * (*CuteQPdfSearchModelCall18)(const void *, const QList<QModelIndex> *, int *);
+typedef int (*CuteQPdfSearchModelCall18)(const void *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQPdfSearchModelCall19)(const void *, const QMimeData *, int, int, int, const QModelIndex *, int *);
+typedef bool (*CuteQPdfSearchModelCall19)(const void *, int, int, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef int (*CuteQPdfSearchModelCall20)(const void *, int *);
+typedef bool (*CuteQPdfSearchModelCall20)(const void *, int, int, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef int (*CuteQPdfSearchModelCall21)(const void *, int *);
+typedef bool (*CuteQPdfSearchModelCall21)(const void *, int, int, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
 typedef bool (*CuteQPdfSearchModelCall22)(const void *, int, int, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQPdfSearchModelCall23)(const void *, int, int, const QModelIndex *, int *);
+typedef bool (*CuteQPdfSearchModelCall23)(const void *, const QModelIndex *, int, int, const QModelIndex *, int, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQPdfSearchModelCall24)(const void *, int, int, const QModelIndex *, int *);
+typedef bool (*CuteQPdfSearchModelCall24)(const void *, const QModelIndex *, int, int, const QModelIndex *, int, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQPdfSearchModelCall25)(const void *, int, int, const QModelIndex *, int *);
+typedef void (*CuteQPdfSearchModelCall25)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQPdfSearchModelCall26)(const void *, const QModelIndex *, int, int, const QModelIndex *, int, int *);
+typedef bool (*CuteQPdfSearchModelCall26)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQPdfSearchModelCall27)(const void *, const QModelIndex *, int, int, const QModelIndex *, int, int *);
+typedef void (*CuteQPdfSearchModelCall27)(const void *, int, int, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef void (*CuteQPdfSearchModelCall28)(const void *, const QModelIndex *, int *);
+typedef const QModelIndex * (*CuteQPdfSearchModelCall28)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef bool (*CuteQPdfSearchModelCall29)(const void *, const QModelIndex *, int *);
+typedef const QList<QModelIndex> * (*CuteQPdfSearchModelCall29)(const void *, const QModelIndex *, int, const QVariant *, int, int, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef void (*CuteQPdfSearchModelCall30)(const void *, int, int, int *);
+typedef const QSize * (*CuteQPdfSearchModelCall30)(const void *, const QModelIndex *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef const QModelIndex * (*CuteQPdfSearchModelCall31)(const void *, const QModelIndex *, int *);
+typedef void (*CuteQPdfSearchModelCall31)(const void *, const QModelIndex *, const QModelRoleDataSpan *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef const QList<QModelIndex> * (*CuteQPdfSearchModelCall32)(const void *, const QModelIndex *, int, const QVariant *, int, int, int *);
+typedef bool (*CuteQPdfSearchModelCall32)(const void *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef const QSize * (*CuteQPdfSearchModelCall33)(const void *, const QModelIndex *, int *);
+typedef void (*CuteQPdfSearchModelCall33)(const void *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-typedef void (*CuteQPdfSearchModelCall34)(const void *, const QModelIndex *, const QModelRoleDataSpan *, int *);
-#endif  // QT_CONFIG(itemmodel)
-#if QT_CONFIG(itemmodel)
-typedef bool (*CuteQPdfSearchModelCall35)(const void *, int *);
-#endif  // QT_CONFIG(itemmodel)
-#if QT_CONFIG(itemmodel)
-typedef void (*CuteQPdfSearchModelCall36)(const void *, int *);
-#endif  // QT_CONFIG(itemmodel)
-#if QT_CONFIG(itemmodel)
-typedef void (*CuteQPdfSearchModelCall37)(const void *, int *);
+typedef void (*CuteQPdfSearchModelCall34)(const void *, int *);
 #endif  // QT_CONFIG(itemmodel)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQPdfSearchModelCall38)(const void *, QEvent *, int *);
+typedef bool (*CuteQPdfSearchModelCall35)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQPdfSearchModelCall39)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQPdfSearchModelCall36)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPdfSearchModelCall40)(const void *, QChildEvent *, int *);
+typedef void (*CuteQPdfSearchModelCall37)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPdfSearchModelCall41)(const void *, QEvent *, int *);
+typedef void (*CuteQPdfSearchModelCall38)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPdfSearchModelCall42)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQPdfSearchModelCall39)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQPdfSearchModelCall43)(const void *, const QMetaMethod *, int *);
+typedef void (*CuteQPdfSearchModelCall40)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 class CuteQPdfSearchModel : public QPdfSearchModel {
 public:
   using QPdfSearchModel::QPdfSearchModel;
-  void *taken[44] = {};
+  void *taken[41] = {};
 
   bool take(const char *key, void *call) {
 #if QT_CONFIG(itemmodel)
@@ -211,218 +202,200 @@ public:
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel6parentERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel7setDataERK11QModelIndexRK8QVarianti")) {
       taken[8] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel11columnCountERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel10headerDataEiN2Qt11OrientationEi")) {
       taken[9] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel11hasChildrenERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel13setHeaderDataEiN2Qt11OrientationERK8QVarianti")) {
       taken[10] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel7setDataERK11QModelIndexRK8QVarianti")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel8itemDataERK11QModelIndex")) {
       taken[11] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel10headerDataEiN2Qt11OrientationEi")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel11setItemDataERK11QModelIndexRK4QMapIi8QVariantE")) {
       taken[12] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel13setHeaderDataEiN2Qt11OrientationERK8QVarianti")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel13clearItemDataERK11QModelIndex")) {
       taken[13] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel8itemDataERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel9mimeTypesEv")) {
       taken[14] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel11setItemDataERK11QModelIndexRK4QMapIi8QVariantE")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel8mimeDataERK5QListI11QModelIndexE")) {
       taken[15] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel13clearItemDataERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel15canDropMimeDataEPK9QMimeDataN2Qt10DropActionEiiRK11QModelIndex")) {
       taken[16] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel9mimeTypesEv")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel20supportedDropActionsEv")) {
       taken[17] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel8mimeDataERK5QListI11QModelIndexE")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel20supportedDragActionsEv")) {
       taken[18] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel15canDropMimeDataEPK9QMimeDataN2Qt10DropActionEiiRK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel10insertRowsEiiRK11QModelIndex")) {
       taken[19] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel20supportedDropActionsEv")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel13insertColumnsEiiRK11QModelIndex")) {
       taken[20] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel20supportedDragActionsEv")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel10removeRowsEiiRK11QModelIndex")) {
       taken[21] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel10insertRowsEiiRK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel13removeColumnsEiiRK11QModelIndex")) {
       taken[22] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel13insertColumnsEiiRK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel8moveRowsERK11QModelIndexiiS2_i")) {
       taken[23] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel10removeRowsEiiRK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel11moveColumnsERK11QModelIndexiiS2_i")) {
       taken[24] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel13removeColumnsEiiRK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel9fetchMoreERK11QModelIndex")) {
       taken[25] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel8moveRowsERK11QModelIndexiiS2_i")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel12canFetchMoreERK11QModelIndex")) {
       taken[26] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel11moveColumnsERK11QModelIndexiiS2_i")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel4sortEiN2Qt9SortOrderE")) {
       taken[27] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel9fetchMoreERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel5buddyERK11QModelIndex")) {
       taken[28] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel12canFetchMoreERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel5matchERK11QModelIndexiRK8QVarianti6QFlagsIN2Qt9MatchFlagEE")) {
       taken[29] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel4sortEiN2Qt9SortOrderE")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel4spanERK11QModelIndex")) {
       taken[30] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel5buddyERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZNK18QAbstractItemModel9multiDataERK11QModelIndex18QModelRoleDataSpan")) {
       taken[31] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel5matchERK11QModelIndexiRK8QVarianti6QFlagsIN2Qt9MatchFlagEE")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel6submitEv")) {
       taken[32] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel4spanERK11QModelIndex")) {
+    if (!std::strcmp(key, "_ZN18QAbstractItemModel6revertEv")) {
       taken[33] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZNK18QAbstractItemModel9multiDataERK11QModelIndex18QModelRoleDataSpan")) {
-      taken[34] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(itemmodel)
-#if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel6submitEv")) {
-      taken[35] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(itemmodel)
-#if QT_CONFIG(itemmodel)
-    if (!std::strcmp(key, "_ZN18QAbstractItemModel6revertEv")) {
-      taken[36] = call;
-      return true;
-    }
-#endif  // QT_CONFIG(itemmodel)
-#if QT_CONFIG(itemmodel)
     if (!std::strcmp(key, "_ZN18QAbstractItemModel17resetInternalDataEv")) {
-      taken[37] = call;
+      taken[34] = call;
       return true;
     }
 #endif  // QT_CONFIG(itemmodel)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[38] = call;
+      taken[35] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[39] = call;
+      taken[36] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
-      taken[40] = call;
+      taken[37] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
-      taken[41] = call;
+      taken[38] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
-      taken[42] = call;
+      taken[39] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
-      taken[43] = call;
+      taken[40] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
@@ -551,55 +524,15 @@ public:
 #endif  // QT_CONFIG(itemmodel)
 
 #if QT_CONFIG(itemmodel)
-  //  QModelIndex QAbstractListModel::parent(const QModelIndex &child)
-  //      const
-  QModelIndex parent(const QModelIndex &child) const override {
-    if (taken[8]) {
-      int cuteHandled = 0;
-      CuteQPdfSearchModelCall8 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall8>(taken[8]);
-      const QModelIndex * cuteGiven = cuteCall(this, &child, &cuteHandled);
-      if (cuteHandled && cuteGiven) return *cuteGiven;
-    }
-    return QAbstractListModel::parent(child);
-  }
-#endif  // QT_CONFIG(itemmodel)
-
-#if QT_CONFIG(itemmodel)
-  //  int QAbstractListModel::columnCount(const QModelIndex &parent) const
-  int columnCount(const QModelIndex &parent) const override {
-    if (taken[9]) {
-      int cuteHandled = 0;
-      CuteQPdfSearchModelCall9 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall9>(taken[9]);
-      int cuteGiven = cuteCall(this, &parent, &cuteHandled);
-      if (cuteHandled) return cuteGiven;
-    }
-    return QAbstractListModel::columnCount(parent);
-  }
-#endif  // QT_CONFIG(itemmodel)
-
-#if QT_CONFIG(itemmodel)
-  //  bool QAbstractListModel::hasChildren(const QModelIndex &parent) const
-  bool hasChildren(const QModelIndex &parent) const override {
-    if (taken[10]) {
-      int cuteHandled = 0;
-      CuteQPdfSearchModelCall10 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall10>(taken[10]);
-      bool cuteGiven = cuteCall(this, &parent, &cuteHandled);
-      if (cuteHandled) return cuteGiven;
-    }
-    return QAbstractListModel::hasChildren(parent);
-  }
-#endif  // QT_CONFIG(itemmodel)
-
-#if QT_CONFIG(itemmodel)
   //  bool QAbstractItemModel::setData(const QModelIndex &index, const
   //      QVariant &value, int role)
   bool setData(
       const QModelIndex &index,
       const QVariant &value,
       int role) override {
-    if (taken[11]) {
+    if (taken[8]) {
       int cuteHandled = 0;
-      CuteQPdfSearchModelCall11 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall11>(taken[11]);
+      CuteQPdfSearchModelCall8 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall8>(taken[8]);
       bool cuteGiven = cuteCall(this, &index, &value, role, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -614,9 +547,9 @@ public:
       int section,
       Qt::Orientation orientation,
       int role) const override {
-    if (taken[12]) {
+    if (taken[9]) {
       int cuteHandled = 0;
-      CuteQPdfSearchModelCall12 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall12>(taken[12]);
+      CuteQPdfSearchModelCall9 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall9>(taken[9]);
       const QVariant * cuteGiven = cuteCall(this, section, static_cast<int>(orientation), role, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -632,9 +565,9 @@ public:
       Qt::Orientation orientation,
       const QVariant &value,
       int role) override {
-    if (taken[13]) {
+    if (taken[10]) {
       int cuteHandled = 0;
-      CuteQPdfSearchModelCall13 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall13>(taken[13]);
+      CuteQPdfSearchModelCall10 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall10>(taken[10]);
       bool cuteGiven = cuteCall(this, section, static_cast<int>(orientation), &value, role, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -646,9 +579,9 @@ public:
   //  QMap<int, QVariant> QAbstractItemModel::itemData(const QModelIndex
   //      &index) const
   QMap<int, QVariant> itemData(const QModelIndex &index) const override {
-    if (taken[14]) {
+    if (taken[11]) {
       int cuteHandled = 0;
-      CuteQPdfSearchModelCall14 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall14>(taken[14]);
+      CuteQPdfSearchModelCall11 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall11>(taken[11]);
       const QMap<int, QVariant> * cuteGiven = cuteCall(this, &index, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -662,9 +595,9 @@ public:
   bool setItemData(
       const QModelIndex &index,
       const QMap<int, QVariant> &roles) override {
-    if (taken[15]) {
+    if (taken[12]) {
       int cuteHandled = 0;
-      CuteQPdfSearchModelCall15 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall15>(taken[15]);
+      CuteQPdfSearchModelCall12 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall12>(taken[12]);
       bool cuteGiven = cuteCall(this, &index, &roles, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -675,9 +608,9 @@ public:
 #if QT_CONFIG(itemmodel)
   //  bool QAbstractItemModel::clearItemData(const QModelIndex &index)
   bool clearItemData(const QModelIndex &index) override {
-    if (taken[16]) {
+    if (taken[13]) {
       int cuteHandled = 0;
-      CuteQPdfSearchModelCall16 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall16>(taken[16]);
+      CuteQPdfSearchModelCall13 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall13>(taken[13]);
       bool cuteGiven = cuteCall(this, &index, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -688,9 +621,9 @@ public:
 #if QT_CONFIG(itemmodel)
   //  QStringList QAbstractItemModel::mimeTypes() const
   QStringList mimeTypes() const override {
-    if (taken[17]) {
+    if (taken[14]) {
       int cuteHandled = 0;
-      CuteQPdfSearchModelCall17 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall17>(taken[17]);
+      CuteQPdfSearchModelCall14 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall14>(taken[14]);
       const QList<QString> * cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -702,9 +635,9 @@ public:
   //  QMimeData *QAbstractItemModel::mimeData(const QModelIndexList
   //      &indexes) const
   QMimeData *mimeData(const QModelIndexList &indexes) const override {
-    if (taken[18]) {
+    if (taken[15]) {
       int cuteHandled = 0;
-      CuteQPdfSearchModelCall18 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall18>(taken[18]);
+      CuteQPdfSearchModelCall15 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall15>(taken[15]);
       void * cuteGiven = cuteCall(this, &indexes, &cuteHandled);
       if (cuteHandled) return static_cast<QMimeData *>(cuteGiven);
     }
@@ -722,9 +655,9 @@ public:
       int row,
       int column,
       const QModelIndex &parent) const override {
-    if (taken[19]) {
+    if (taken[16]) {
       int cuteHandled = 0;
-      CuteQPdfSearchModelCall19 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall19>(taken[19]);
+      CuteQPdfSearchModelCall16 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall16>(taken[16]);
       bool cuteGiven = cuteCall(this, data, static_cast<int>(action), row, column, &parent, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -735,9 +668,9 @@ public:
 #if QT_CONFIG(itemmodel)
   //  Qt::DropActions QAbstractItemModel::supportedDropActions() const
   Qt::DropActions supportedDropActions() const override {
-    if (taken[20]) {
+    if (taken[17]) {
       int cuteHandled = 0;
-      CuteQPdfSearchModelCall20 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall20>(taken[20]);
+      CuteQPdfSearchModelCall17 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall17>(taken[17]);
       int cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return QFlags<Qt::DropAction>::fromInt(cuteGiven);
     }
@@ -748,9 +681,9 @@ public:
 #if QT_CONFIG(itemmodel)
   //  Qt::DropActions QAbstractItemModel::supportedDragActions() const
   Qt::DropActions supportedDragActions() const override {
-    if (taken[21]) {
+    if (taken[18]) {
       int cuteHandled = 0;
-      CuteQPdfSearchModelCall21 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall21>(taken[21]);
+      CuteQPdfSearchModelCall18 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall18>(taken[18]);
       int cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return QFlags<Qt::DropAction>::fromInt(cuteGiven);
     }
@@ -762,9 +695,9 @@ public:
   //  bool QAbstractItemModel::insertRows(int row, int count, const
   //      QModelIndex &parent)
   bool insertRows(int row, int count, const QModelIndex &parent) override {
-    if (taken[22]) {
+    if (taken[19]) {
       int cuteHandled = 0;
-      CuteQPdfSearchModelCall22 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall22>(taken[22]);
+      CuteQPdfSearchModelCall19 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall19>(taken[19]);
       bool cuteGiven = cuteCall(this, row, count, &parent, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -779,9 +712,9 @@ public:
       int column,
       int count,
       const QModelIndex &parent) override {
-    if (taken[23]) {
+    if (taken[20]) {
       int cuteHandled = 0;
-      CuteQPdfSearchModelCall23 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall23>(taken[23]);
+      CuteQPdfSearchModelCall20 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall20>(taken[20]);
       bool cuteGiven = cuteCall(this, column, count, &parent, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -793,9 +726,9 @@ public:
   //  bool QAbstractItemModel::removeRows(int row, int count, const
   //      QModelIndex &parent)
   bool removeRows(int row, int count, const QModelIndex &parent) override {
-    if (taken[24]) {
+    if (taken[21]) {
       int cuteHandled = 0;
-      CuteQPdfSearchModelCall24 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall24>(taken[24]);
+      CuteQPdfSearchModelCall21 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall21>(taken[21]);
       bool cuteGiven = cuteCall(this, row, count, &parent, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -810,9 +743,9 @@ public:
       int column,
       int count,
       const QModelIndex &parent) override {
-    if (taken[25]) {
+    if (taken[22]) {
       int cuteHandled = 0;
-      CuteQPdfSearchModelCall25 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall25>(taken[25]);
+      CuteQPdfSearchModelCall22 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall22>(taken[22]);
       bool cuteGiven = cuteCall(this, column, count, &parent, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -830,9 +763,9 @@ public:
       int count,
       const QModelIndex &destinationParent,
       int destinationChild) override {
-    if (taken[26]) {
+    if (taken[23]) {
       int cuteHandled = 0;
-      CuteQPdfSearchModelCall26 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall26>(taken[26]);
+      CuteQPdfSearchModelCall23 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall23>(taken[23]);
       bool cuteGiven = cuteCall(this, &sourceParent, sourceRow, count, &destinationParent, destinationChild, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -850,9 +783,9 @@ public:
       int count,
       const QModelIndex &destinationParent,
       int destinationChild) override {
-    if (taken[27]) {
+    if (taken[24]) {
       int cuteHandled = 0;
-      CuteQPdfSearchModelCall27 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall27>(taken[27]);
+      CuteQPdfSearchModelCall24 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall24>(taken[24]);
       bool cuteGiven = cuteCall(this, &sourceParent, sourceColumn, count, &destinationParent, destinationChild, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -863,9 +796,9 @@ public:
 #if QT_CONFIG(itemmodel)
   //  void QAbstractItemModel::fetchMore(const QModelIndex &parent)
   void fetchMore(const QModelIndex &parent) override {
-    if (taken[28]) {
+    if (taken[25]) {
       int cuteHandled = 0;
-      CuteQPdfSearchModelCall28 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall28>(taken[28]);
+      CuteQPdfSearchModelCall25 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall25>(taken[25]);
       cuteCall(this, &parent, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -877,9 +810,9 @@ public:
   //  bool QAbstractItemModel::canFetchMore(const QModelIndex &parent)
   //      const
   bool canFetchMore(const QModelIndex &parent) const override {
-    if (taken[29]) {
+    if (taken[26]) {
       int cuteHandled = 0;
-      CuteQPdfSearchModelCall29 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall29>(taken[29]);
+      CuteQPdfSearchModelCall26 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall26>(taken[26]);
       bool cuteGiven = cuteCall(this, &parent, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -890,9 +823,9 @@ public:
 #if QT_CONFIG(itemmodel)
   //  void QAbstractItemModel::sort(int column, Qt::SortOrder order)
   void sort(int column, Qt::SortOrder order) override {
-    if (taken[30]) {
+    if (taken[27]) {
       int cuteHandled = 0;
-      CuteQPdfSearchModelCall30 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall30>(taken[30]);
+      CuteQPdfSearchModelCall27 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall27>(taken[27]);
       cuteCall(this, column, static_cast<int>(order), &cuteHandled);
       if (cuteHandled) return;
     }
@@ -903,9 +836,9 @@ public:
 #if QT_CONFIG(itemmodel)
   //  QModelIndex QAbstractItemModel::buddy(const QModelIndex &index) const
   QModelIndex buddy(const QModelIndex &index) const override {
-    if (taken[31]) {
+    if (taken[28]) {
       int cuteHandled = 0;
-      CuteQPdfSearchModelCall31 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall31>(taken[31]);
+      CuteQPdfSearchModelCall28 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall28>(taken[28]);
       const QModelIndex * cuteGiven = cuteCall(this, &index, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -923,9 +856,9 @@ public:
       const QVariant &value,
       int hits,
       Qt::MatchFlags flags) const override {
-    if (taken[32]) {
+    if (taken[29]) {
       int cuteHandled = 0;
-      CuteQPdfSearchModelCall32 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall32>(taken[32]);
+      CuteQPdfSearchModelCall29 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall29>(taken[29]);
       const QList<QModelIndex> * cuteGiven = cuteCall(this, &start, role, &value, hits, static_cast<int>(flags.toInt()), &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -936,9 +869,9 @@ public:
 #if QT_CONFIG(itemmodel)
   //  QSize QAbstractItemModel::span(const QModelIndex &index) const
   QSize span(const QModelIndex &index) const override {
-    if (taken[33]) {
+    if (taken[30]) {
       int cuteHandled = 0;
-      CuteQPdfSearchModelCall33 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall33>(taken[33]);
+      CuteQPdfSearchModelCall30 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall30>(taken[30]);
       const QSize * cuteGiven = cuteCall(this, &index, &cuteHandled);
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
@@ -952,9 +885,9 @@ public:
   void multiData(
       const QModelIndex &index,
       QModelRoleDataSpan roleDataSpan) const override {
-    if (taken[34]) {
+    if (taken[31]) {
       int cuteHandled = 0;
-      CuteQPdfSearchModelCall34 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall34>(taken[34]);
+      CuteQPdfSearchModelCall31 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall31>(taken[31]);
       cuteCall(this, &index, &roleDataSpan, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -965,9 +898,9 @@ public:
 #if QT_CONFIG(itemmodel)
   //  bool QAbstractItemModel::submit()
   bool submit() override {
-    if (taken[35]) {
+    if (taken[32]) {
       int cuteHandled = 0;
-      CuteQPdfSearchModelCall35 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall35>(taken[35]);
+      CuteQPdfSearchModelCall32 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall32>(taken[32]);
       bool cuteGiven = cuteCall(this, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -978,9 +911,9 @@ public:
 #if QT_CONFIG(itemmodel)
   //  void QAbstractItemModel::revert()
   void revert() override {
-    if (taken[36]) {
+    if (taken[33]) {
       int cuteHandled = 0;
-      CuteQPdfSearchModelCall36 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall36>(taken[36]);
+      CuteQPdfSearchModelCall33 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall33>(taken[33]);
       cuteCall(this, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -991,9 +924,9 @@ public:
 #if QT_CONFIG(itemmodel)
   //  void QAbstractItemModel::resetInternalData()
   void resetInternalData() override {
-    if (taken[37]) {
+    if (taken[34]) {
       int cuteHandled = 0;
-      CuteQPdfSearchModelCall37 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall37>(taken[37]);
+      CuteQPdfSearchModelCall34 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall34>(taken[34]);
       cuteCall(this, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1004,9 +937,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[38]) {
+    if (taken[35]) {
       int cuteHandled = 0;
-      CuteQPdfSearchModelCall38 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall38>(taken[38]);
+      CuteQPdfSearchModelCall35 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall35>(taken[35]);
       bool cuteGiven = cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1017,9 +950,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[39]) {
+    if (taken[36]) {
       int cuteHandled = 0;
-      CuteQPdfSearchModelCall39 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall39>(taken[39]);
+      CuteQPdfSearchModelCall36 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall36>(taken[36]);
       bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
       if (cuteHandled) return cuteGiven;
     }
@@ -1030,9 +963,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[40]) {
+    if (taken[37]) {
       int cuteHandled = 0;
-      CuteQPdfSearchModelCall40 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall40>(taken[40]);
+      CuteQPdfSearchModelCall37 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall37>(taken[37]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1043,9 +976,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[41]) {
+    if (taken[38]) {
       int cuteHandled = 0;
-      CuteQPdfSearchModelCall41 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall41>(taken[41]);
+      CuteQPdfSearchModelCall38 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall38>(taken[38]);
       cuteCall(this, event, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1056,9 +989,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[42]) {
+    if (taken[39]) {
       int cuteHandled = 0;
-      CuteQPdfSearchModelCall42 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall42>(taken[42]);
+      CuteQPdfSearchModelCall39 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall39>(taken[39]);
       cuteCall(this, &signal, &cuteHandled);
       if (cuteHandled) return;
     }
@@ -1069,9 +1002,9 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[43]) {
+    if (taken[40]) {
       int cuteHandled = 0;
-      CuteQPdfSearchModelCall43 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall43>(taken[43]);
+      CuteQPdfSearchModelCall40 cuteCall = reinterpret_cast<CuteQPdfSearchModelCall40>(taken[40]);
       cuteCall(this, &signal, &cuteHandled);
       if (cuteHandled) return;
     }

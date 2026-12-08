@@ -10,9 +10,6 @@
     "ritual_ZN14QCompassFilter6filterEP14QSensorReading": [
       "bool", "address", "address"
     ],
-    "ritual_meta_type_QCompassFilter": ["address"],
-    "ritual_own_ZN14QCompassFilter6filterEP14QSensorReading": [
-      "bool", "address", "address"
-    ]
+    "ritual_meta_type_QCompassFilter": ["address"]
   }
 }

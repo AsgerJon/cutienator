@@ -1,8 +1,7 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtGrpc/qabstractgrpcchannel.h, Qt 6.12.0. Edited by hand: see the",
-    "ritual file."
+    "QtGrpc/qabstractgrpcchannel.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
     "ritual_ZN20QAbstractGrpcChannelD1Ev": ["nothing", "address"],
@@ -30,18 +29,6 @@
     ],
     "ritual_drop_QAbstractGrpcChannel__ssp_QAbstractProtobufSerializer": [
       "nothing", "address"
-    ],
-    "ritual_cute_grpc_channel_call": [
-      "nothing", "address", "address", "address"
-    ],
-    "ritual_cute_grpc_channel_server_stream": [
-      "nothing", "address", "address", "address"
-    ],
-    "ritual_cute_grpc_channel_client_stream": [
-      "nothing", "address", "address", "address"
-    ],
-    "ritual_cute_grpc_channel_bidi_stream": [
-      "nothing", "address", "address", "address"
     ],
     "ritual_meta_type_QAbstractGrpcChannel": ["address"]
   }

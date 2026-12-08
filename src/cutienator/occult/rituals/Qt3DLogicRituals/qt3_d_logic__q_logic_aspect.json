@@ -22,12 +22,6 @@
       "bool", "address", "chars", "address"
     ],
     "ritual_method_list_Qt3DLogic_QLogicAspect": ["address"],
-    "ritual_own_ZN9Qt3DLogic12QLogicAspect12onRegisteredEv": [
-      "nothing", "address"
-    ],
-    "ritual_own_ZN9Qt3DLogic12QLogicAspect15onEngineStartupEv": [
-      "nothing", "address"
-    ],
     "ritual_drop_Qt3DLogic_QLogicAspect__std_vector_Qt3DCore_QAspectJobPtr": [
       "nothing", "address"
     ]

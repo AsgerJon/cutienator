@@ -411,27 +411,6 @@ QList<QAbstractAnimation *> *ritual_ZNK19QAbstractTransition10animationsEv(
 }
 #endif  // QT_CONFIG(animation)
 
-//  void QAbstractTransition::triggered(QPrivateSignal a0)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN19QAbstractTransition9triggeredENS_14QPrivateSignalE(
-    QAbstractTransition *self) {
-  self->triggered(QAbstractTransition::QPrivateSignal());
-}
-
-//  void QAbstractTransition::targetStateChanged(QPrivateSignal a0)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN19QAbstractTransition18targetStateChangedENS_14QPrivateSignalE(
-    QAbstractTransition *self) {
-  self->targetStateChanged(QAbstractTransition::QPrivateSignal());
-}
-
-//  void QAbstractTransition::targetStatesChanged(QPrivateSignal a0)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN19QAbstractTransition19targetStatesChangedENS_14QPrivateSignalE(
-    QAbstractTransition *self) {
-  self->targetStatesChanged(QAbstractTransition::QPrivateSignal());
-}
-
 //  bool QAbstractTransition::eventTest(QEvent *event)
 extern "C" Q_DECL_EXPORT
 bool ritual_ZN19QAbstractTransition9eventTestEP6QEvent(

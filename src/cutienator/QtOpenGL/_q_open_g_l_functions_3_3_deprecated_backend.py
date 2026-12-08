@@ -4,9 +4,7 @@ QOpenGLFunctions_3_3_DeprecatedBackend binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtOpenGL/qopenglversionfunctions.h, Qt 6.12.0. Changes made here are
-#  lost, save 'init', written by hand on 2026-12-06 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  QtOpenGL/qopenglversionfunctions.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -20,7 +18,7 @@ from ..occult import Rituals
 from . import QOpenGLVersionFunctionsBackend
 
 if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
+  from typing import Optional
 
 
 class QOpenGLFunctions_3_3_DeprecatedBackend(QOpenGLVersionFunctionsBackend):
@@ -42,8 +40,8 @@ class QOpenGLFunctions_3_3_DeprecatedBackend(QOpenGLVersionFunctionsBackend):
   -----------
 
   Every function of Qt's QOpenGLFunctions_3_3_DeprecatedBackend that has a
-  ritual and that Python can call so far, 2 names in all: 'versionStatus',
-  'init'. It can be made from Python, in 1 way; see '__init__'.
+  ritual and that Python can call so far, 1 name in all: 'versionStatus'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -56,7 +54,7 @@ class QOpenGLFunctions_3_3_DeprecatedBackend(QOpenGLVersionFunctionsBackend):
   What has no ritual
   ------------------
 
-  1 of the 5 functions Qt declares: 1 leans on
+  2 of the 5 functions Qt declares: 1 not a gap; 1 leans on
   'QOpenGLFunctions_3_3_DeprecatedBackend.
 
   What to expect
@@ -72,11 +70,6 @@ class QOpenGLFunctions_3_3_DeprecatedBackend(QOpenGLVersionFunctionsBackend):
   - A function giving a QOpenGLFunctions_3_3_DeprecatedBackend back gives a
     copy the ritual made for Python, in a new cute
     QOpenGLFunctions_3_3_DeprecatedBackend.
-  - Qt's private 'init', for which Qt's library has no name, is written by
-    hand on Qt's code: 'backend.init()' asks the backend's context again for
-    the address of each function of OpenGL 3.3's compatibility profile the
-    class declares. A backend without a context is refused with
-    'RuntimeError'.
   """
 
   #  The classes Qt writes inside QOpenGLFunctions_3_3_DeprecatedBackend,
@@ -901,37 +894,6 @@ class QOpenGLFunctions_3_3_DeprecatedBackend(QOpenGLVersionFunctionsBackend):
             'ritual_ZN38QOpenGLFunctions_3_3_DeprecatedBackendC1ERKS_',
             self._valueOf(other),
         ))
-
-  def init(self) -> None:
-    """
-    Asks the backend's context, by name, for the address of each function
-    of OpenGL 3.3's compatibility profile the class declares, and keeps
-    them in the backend, as Qt's private 'void
-    QOpenGLFunctions_3_3_DeprecatedBackend::init()' does, which Qt's
-    constructor calls. Written by hand on Qt's code, by the ritual
-    'ritual_cute_functions_3_3_deprecated_backend_init': Qt's library has
-    no name for it. A function the context has no address for (one the
-    driver lacks, or any, where the context is not created) is kept as
-    null, as in Qt.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qopenglfunctions_3_3_deprecatedbackend.html
-
-    Raises
-    ------
-
-    RuntimeError
-      The backend has no context ('context' is None): Qt would read
-      through a null address. Nothing reaches the context.
-    """
-    #  void QOpenGLFunctions_3_3_DeprecatedBackend::init()
-    asked = self.uglySide.call(
-        'ritual_cute_functions_3_3_deprecated_backend_init')
-    if not asked:
-      infoSpec = """The QOpenGLFunctions_3_3_DeprecatedBackend has no
-      context to ask for the addresses of its functions: 'context' is
-      None."""
-      raise RuntimeError(' '.join(infoSpec.split()))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  DOMAIN SPECIFIC  # # # # # # # # # # # # # # # # # # # # # # # # # # # #

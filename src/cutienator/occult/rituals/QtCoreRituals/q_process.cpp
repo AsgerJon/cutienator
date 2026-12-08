@@ -2,6 +2,12 @@
 //  QtCore/qprocess.h, Qt 6.12.0. Changes made here are lost, save
 //  ritual_cute_process_set_child_process_modifier, written by hand on
 //  2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
+//  Edited by hand on 2026-12-08 (Qt's public API alone): the Cute++ class
+//  no longer overrides setupChildProcess, Qt's private trap that forbids
+//  the old way (QProcess::setChildProcessModifier is the new one); its key
+//  and typedef went with it, and its slot stays, unused. The ritual
+//  removing a Use_setChildProcessModifier_Instead, a private type, went
+//  too.
 #include <QtCore/qglobal.h>
 #if (QT_CONFIG(processenvironment)) || (!QT_CONFIG(process))
 #if QT_CONFIG(processenvironment)
@@ -65,13 +71,6 @@ typedef qint64 (*CuteQProcessCall6)(const void *, char *, qint64, int *);
 #if QT_CONFIG(processenvironment)
 #if QT_CONFIG(process)
 typedef qint64 (*CuteQProcessCall7)(const void *, const char *, qint64, int *);
-#endif  // QT_CONFIG(process)
-#endif  // QT_CONFIG(processenvironment)
-#if QT_CONFIG(processenvironment)
-#if QT_CONFIG(process)
-#if QT_VERSION < QT_VERSION_CHECK(7,0,0)
-typedef const QProcess::Use_setChildProcessModifier_Instead * (*CuteQProcessCall8)(const void *, int *);
-#endif  // QT_VERSION < QT_VERSION_CHECK(7,0,0)
 #endif  // QT_CONFIG(process)
 #endif  // QT_CONFIG(processenvironment)
 typedef qint64 (*CuteQProcessCall9)(const void *, int *);
@@ -172,16 +171,6 @@ public:
       taken[7] = call;
       return true;
     }
-#endif  // QT_CONFIG(process)
-#endif  // QT_CONFIG(processenvironment)
-#if QT_CONFIG(processenvironment)
-#if QT_CONFIG(process)
-#if QT_VERSION < QT_VERSION_CHECK(7,0,0)
-    if (!std::strcmp(key, "_ZN8QProcess17setupChildProcessEv")) {
-      taken[8] = call;
-      return true;
-    }
-#endif  // QT_VERSION < QT_VERSION_CHECK(7,0,0)
 #endif  // QT_CONFIG(process)
 #endif  // QT_CONFIG(processenvironment)
     if (!std::strcmp(key, "_ZNK9QIODevice3posEv")) {
@@ -382,23 +371,6 @@ public:
     }
     return QProcess::writeData(data, len);
   }
-#endif  // QT_CONFIG(process)
-#endif  // QT_CONFIG(processenvironment)
-
-#if QT_CONFIG(processenvironment)
-#if QT_CONFIG(process)
-#if QT_VERSION < QT_VERSION_CHECK(7,0,0)
-  //  Use_setChildProcessModifier_Instead QProcess::setupChildProcess()
-  QProcess::Use_setChildProcessModifier_Instead setupChildProcess() override {
-    if (taken[8]) {
-      int cuteHandled = 0;
-      CuteQProcessCall8 cuteCall = reinterpret_cast<CuteQProcessCall8>(taken[8]);
-      const QProcess::Use_setChildProcessModifier_Instead * cuteGiven = cuteCall(this, &cuteHandled);
-      if (cuteHandled && cuteGiven) return *cuteGiven;
-    }
-    return QProcess::setupChildProcess();
-  }
-#endif  // QT_VERSION < QT_VERSION_CHECK(7,0,0)
 #endif  // QT_CONFIG(process)
 #endif  // QT_CONFIG(processenvironment)
 
@@ -1138,11 +1110,6 @@ void ritual_ZN8QProcess4killEv(QProcess *self) {
   self->kill();
 }
 
-//  void QProcess::started(QPrivateSignal a0)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN8QProcess7startedENS_14QPrivateSignalE(QProcess *self) {
-  self->started(QProcess::QPrivateSignal());
-}
 
 //  void QProcess::finished(int exitCode, QProcess::ExitStatus exitStatus)
 extern "C" Q_DECL_EXPORT
@@ -1161,28 +1128,8 @@ void ritual_ZN8QProcess13errorOccurredENS_12ProcessErrorE(
   self->errorOccurred(error);
 }
 
-//  void QProcess::stateChanged(QProcess::ProcessState state, QPrivateSignal
-//      a1)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN8QProcess12stateChangedENS_12ProcessStateENS_14QPrivateSignalE(
-    QProcess *self,
-    QProcess::ProcessState state) {
-  self->stateChanged(state, QProcess::QPrivateSignal());
-}
 
-//  void QProcess::readyReadStandardOutput(QPrivateSignal a0)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN8QProcess23readyReadStandardOutputENS_14QPrivateSignalE(
-    QProcess *self) {
-  self->readyReadStandardOutput(QProcess::QPrivateSignal());
-}
 
-//  void QProcess::readyReadStandardError(QPrivateSignal a0)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN8QProcess22readyReadStandardErrorENS_14QPrivateSignalE(
-    QProcess *self) {
-  self->readyReadStandardError(QProcess::QPrivateSignal());
-}
 
 //  void QProcess::setProcessState(ProcessState state)
 extern "C" Q_DECL_EXPORT
@@ -1287,13 +1234,6 @@ void ritual_drop_QProcess__std_function_void(std::function<void ()> *self) {
   delete self;
 }
 
-//  a QProcess::Use_setChildProcessModifier_Instead a ritual of QProcess gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QProcess__QProcess_Use_setChildProcessModifier_Instead(
-    QProcess::Use_setChildProcessModifier_Instead *self) {
-  delete self;
-}
-
 #endif  // QT_CONFIG(process)
 #endif  // QT_CONFIG(processenvironment)
 #endif  // (QT_CONFIG(processenvironment)) || (!QT_CONFIG(process))
@@ -1306,13 +1246,6 @@ void ritual_drop_QProcess__QProcess_Use_setChildProcessModifier_Instead(
 #if QT_CONFIG(process)
 
 #if QT_VERSION < QT_VERSION_CHECK(7,0,0)
-//  Use_setChildProcessModifier_Instead QProcess::setupChildProcess()
-extern "C" Q_DECL_EXPORT
-QProcess::Use_setChildProcessModifier_Instead *ritual_own_ZN8QProcess17setupChildProcessEv(
-    QProcess *self) {
-  return new QProcess::Use_setChildProcessModifier_Instead(
-      self->QProcess::setupChildProcess());
-}
 #endif  // QT_VERSION < QT_VERSION_CHECK(7,0,0)
 
 #endif  // QT_CONFIG(process)

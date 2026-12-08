@@ -1,13 +1,13 @@
 """
 TestStubsByHandG26 tests the stubs of QtRemoteObjects and QtTaskTree
 written by hand on 2026-12-06: the callbacks Qt keeps ('proxy',
-'reverseProxy', 'registerExternalSchema', 'withTimeout',
-'setupStorageHandler'), the list C++ moves in ('setProperties') and the
-private getters whose code Qt's library carries under no name ('children',
-'body', 'condition', 'iterator'). They run against the real target files.
-Where a check stands on a ritual the target files here do not have yet (one
-written by hand on 2026-12-06), it is skipped, saying so: the four
-horsemen build them.
+'reverseProxy', 'registerExternalSchema', 'withTimeout';
+'setupStorageHandler' went on 2026-12-08, as Qt declares it private), the
+list C++ moves in ('setProperties') and the private getters whose code Qt's
+library carries under no name ('children', 'body', 'condition',
+'iterator'). They run against the real target files. Where a check stands
+on a ritual the target files here do not have yet (one written by hand on
+2026-12-06), it is skipped, saying so: the four horsemen build them.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -193,43 +193,6 @@ class TestStubsByHandG26(BaseTest):
       item.withTimeout(timedelta(seconds=1), 5)
 
   #  setupStorageHandler
-
-  @_orSkipAll
-  def test_setup_storage_handler_refused(self) -> None:
-    """No StorageBase can be made in Python yet; what is no StorageBase
-    is refused before C++."""
-    from cutienator.QtTaskTree import QtTaskTree
-    tree = QtTaskTree.QTaskTree()
-    with self.assertRaises(TypeError):
-      tree.setupStorageHandler(5, None, None)
-    with self.assertRaises(TypeError):
-      tree.setupStorageHandler(object(), lambda: None, None)
-
-  @_orSkipAll
-  def test_setup_storage_handler_kept(self) -> None:
-    """Each handler is held while the tree keeps it and let go when it
-    is replaced or the tree goes. The storage is one of 8 bytes of zero,
-    a StorageBase with no data: Python has no way yet to make one, and
-    the tree only compares and copies it here."""
-    from cutienator.QtTaskTree import QtTaskTree
-    zero = (ctypes.c_char * 8)()
-    storage = QtTaskTree.StorageBase._cuteAnew(ctypes.addressof(zero))
-    tree = QtTaskTree.QTaskTree()
-    held = _keptForQt()
-    first = lambda address: None
-    self._orSkip(lambda: tree.setupStorageHandler(storage, first, None))
-    self.assertEqual(_keptForQt(), held + 1)
-    tree.setupStorageHandler(storage, None, lambda address: None)
-    self.assertEqual(_keptForQt(), held + 2)
-    tree.setupStorageHandler(storage, lambda address: None, None)
-    self.assertEqual(_keptForQt(), held + 2)
-    from cutienator.QtTaskTree import _qt_task_tree__executable_item as ei
-    kept = [each for each, _ in ei.__dict__['__kept_for_qt__'][0].values()]
-    self.assertNotIn(first, kept)
-    tree.setupStorageHandler(storage, None, None)
-    self.assertEqual(_keptForQt(), held + 2)
-    _removeLater(tree)
-    self.assertEqual(_keptForQt(), held)
 
   #  registerExternalSchema
 

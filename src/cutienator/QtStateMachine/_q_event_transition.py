@@ -46,10 +46,10 @@ class QEventTransition(QAbstractTransition):
   -----------
 
   Every function of Qt's QEventTransition that has a ritual and that Python
-  can call so far, 12 names in all: 'metaObject', 'tr', 'eventSource',
+  can call so far, 11 names in all: 'metaObject', 'tr', 'eventSource',
   'setEventSource', 'eventType', 'setEventType', 'eventTest', 'onTransition',
-  'event', 'd_func', 'bindableEventSource', 'bindableEventType'. It can be
-  made from Python, in 2 ways; see '__init__'.
+  'event', 'bindableEventSource', 'bindableEventType'. It can be made from
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,9 +66,6 @@ class QEventTransition(QAbstractTransition):
   - Qt's 'QEventTransition::QEventTransition(QEventTransitionPrivate &dd,
     QObject *object, QEvent::Type type, QState *parent)': names
     'QEventTransitionPrivate', which has no cute class yet.
-  - Qt's 'const QEventTransitionPrivate *QEventTransition::d_func() const':
-    takes in Python what 'QEventTransitionPrivate
-    *QEventTransition::d_func()' takes.
 
   What has no ritual
   ------------------

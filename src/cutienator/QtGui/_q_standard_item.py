@@ -55,7 +55,7 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QStandardItem that has a ritual and that Python can
-  call so far, 82 names in all: 'data', 'multiData', 'setData', 'clearData',
+  call so far, 81 names in all: 'data', 'multiData', 'setData', 'clearData',
   'text', 'setText', 'icon', 'setIcon', 'toolTip', 'setToolTip', 'statusTip',
   'setStatusTip', 'whatsThis', 'setWhatsThis', 'sizeHint', 'setSizeHint',
   'font', 'setFont', 'textAlignment', 'setTextAlignment', 'background',
@@ -71,8 +71,8 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
   'insertColumn', 'insertRows', 'insertColumns', 'removeRow', 'removeColumn',
   'removeRows', 'removeColumns', 'appendRow', 'appendRows', 'appendColumn',
   'takeChild', 'takeRow', 'takeColumn', 'sortChildren', 'clone', 'type',
-  'read', 'write', '__lt__', 'emitDataChanged', 'd_func'. It can be made from
-  Python, in 6 ways; see '__init__'.
+  'read', 'write', '__lt__', 'emitDataChanged'. It can be made from Python,
+  in 6 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,8 +81,6 @@ class QStandardItem(CuteMixin, metaclass=MetaCute):
     its C++ QStandardItem by it, and has no other use for it.
   - Qt's 'QStandardItem &QStandardItem::operator=(const QStandardItem
     &other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'const QStandardItemPrivate *QStandardItem::d_func() const': takes
-    in Python what 'QStandardItemPrivate *QStandardItem::d_func()' takes.
 
   What to expect
   --------------

@@ -49,12 +49,12 @@ class QSurfaceDataProxy(QAbstractDataProxy):
   -----------
 
   Every function of Qt's QSurfaceDataProxy that has a ritual and that Python
-  can call so far, 27 names in all: 'metaObject', 'tr', 'series', 'rowCount',
+  can call so far, 25 names in all: 'metaObject', 'tr', 'series', 'rowCount',
   'columnCount', 'array', 'itemAt', 'resetArray', 'setRow', 'setRows',
   'setItem', 'addRow', 'addRows', 'insertRow', 'insertRows', 'removeRows',
   'arrayReset', 'rowsAdded', 'rowsChanged', 'rowsRemoved', 'rowsInserted',
-  'itemChanged', 'rowCountChanged', 'columnCountChanged', 'seriesChanged',
-  'dptr', 'dptrc'. It can be made from Python, in 2 ways; see '__init__'.
+  'itemChanged', 'rowCountChanged', 'columnCountChanged', 'seriesChanged'. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

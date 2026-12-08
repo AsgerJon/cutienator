@@ -58,7 +58,7 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWaylandWlShellSurface that has a ritual and that
-  Python can call so far, 35 names in all: 'metaObject', 'tr', 'd_func',
+  Python can call so far, 34 names in all: 'metaObject', 'tr',
   'appendFunction', 'countFunction', 'atFunction', 'clearFunction',
   'initialize', 'title', 'className', 'surface', 'shell', 'windowType',
   'interface', 'interfaceName', 'role', 'fromResource', 'sizeForResize',
@@ -66,9 +66,7 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
   'surfaceChanged', 'shellChanged', 'titleChanged', 'classNameChanged',
   'pong', 'startMove', 'startResize', 'setDefaultToplevel', 'setTransient',
   'setFullScreen', 'setPopup', 'setMaximized', 'data'. It can be made from
-  Python, in 2 ways; see '__init__'. The data members of Qt's
-  QWaylandWlShellSurface that Python can read are attributes, 1 in all:
-  'm_children'; see the section 'NAMESPACE'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -77,9 +75,6 @@ class QWaylandWlShellSurface(CuteMixin, metaclass=MetaCute):
     Qt's own inner workings.
   - Qt's 'int QWaylandWlShellSurface::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QWaylandWlShellSurfacePrivate
-    *QWaylandWlShellSurface::d_func() const': takes in Python what
-    'QWaylandWlShellSurfacePrivate *QWaylandWlShellSurface::d_func()' takes.
   - Qt's 'QWaylandWlShellSurface::~QWaylandWlShellSurface()': the destructor:
     Python never removes a C++ QWaylandWlShellSurface.
 

@@ -48,13 +48,13 @@ class QScxmlDataModel(QObject):
   -----------
 
   Every function of Qt's QScxmlDataModel that has a ritual and that Python
-  can call so far, 20 names in all: 'metaObject', 'tr', 'd_func',
+  can call so far, 19 names in all: 'metaObject', 'tr',
   'createScxmlDataModel', 'setStateMachine', 'stateMachine', 'setup',
   'evaluateToString', 'evaluateToBool', 'evaluateToVariant',
   'evaluateToVoid', 'evaluateAssignment', 'evaluateInitialization',
   'evaluateForeach', 'setScxmlEvent', 'scxmlProperty', 'hasScxmlProperty',
-  'setScxmlProperty', 'stateMachineChanged', 'bindableStateMachine'. None
-  can be made from Python: one comes out of a function of another class that
+  'setScxmlProperty', 'stateMachineChanged', 'bindableStateMachine'. None can
+  be made from Python: one comes out of a function of another class that
   gives one back.
 
   What has a ritual and is left out, and why
@@ -64,9 +64,6 @@ class QScxmlDataModel(QObject):
     own inner workings.
   - Qt's 'int QScxmlDataModel::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QScxmlDataModelPrivate *QScxmlDataModel::d_func() const':
-    takes in Python what 'QScxmlDataModelPrivate *QScxmlDataModel::d_func()'
-    takes.
 
   What has no ritual
   ------------------

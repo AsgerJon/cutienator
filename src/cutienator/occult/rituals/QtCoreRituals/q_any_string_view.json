@@ -72,6 +72,9 @@
     "ritual_cute_any_string_view_arg": [
       "text", "address", "address", "long long"
     ],
-    "ritual_meta_type_QAnyStringView": ["address"]
+    "ritual_meta_type_QAnyStringView": ["address"],
+    "ritual_cute_any_string_view_visit": [
+      "nothing", "address", "address", "address"
+    ]
   }
 }

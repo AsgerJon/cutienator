@@ -4,6 +4,12 @@
 //  <QtTools/qttools-config.h> before the #if, as it defines
 //  QT_CONFIG(fullqthelp).
 //  Kept as it is when the generator runs again.
+//  Edited by hand on 2026-12-08 (Qt's public API alone): taken out, the
+//  rituals running the class's own focusInEvent and changeEvent and those of
+//  the private data member d, and the Cute++ class's overrides of
+//  focusInEvent and changeEvent (with their keys and typedefs), which Qt
+//  declares private; the ordinary rituals of focusInEvent and changeEvent,
+//  which the class overrides privately, call them through QWidget.
 #include <QtGui/qtguiglobal.h>
 #include <QtHelp/qhelp_global.h>
 #include <QtTools/qttools-config.h>
@@ -21,8 +27,6 @@
 //  A QHelpSearchQueryWidget that Python can take functions over in. Every QHelpSearchQueryWidget
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
-typedef void (*CuteQHelpSearchQueryWidgetCall0)(const void *, QFocusEvent *, int *);
-typedef void (*CuteQHelpSearchQueryWidgetCall1)(const void *, QEvent *, int *);
 typedef int (*CuteQHelpSearchQueryWidgetCall2)(const void *, int *);
 typedef void (*CuteQHelpSearchQueryWidgetCall3)(const void *, bool, int *);
 typedef const QSize * (*CuteQHelpSearchQueryWidgetCall4)(const void *, int *);
@@ -103,14 +107,6 @@ public:
   void *taken[46] = {};
 
   bool take(const char *key, void *call) {
-    if (!std::strcmp(key, "_ZN7QWidget12focusInEventEP11QFocusEvent")) {
-      taken[0] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZN7QWidget11changeEventEP6QEvent")) {
-      taken[1] = call;
-      return true;
-    }
     if (!std::strcmp(key, "_ZNK12QPaintDevice7devTypeEv")) {
       taken[2] = call;
       return true;
@@ -318,28 +314,6 @@ public:
     }
 #endif  // !defined(QT_NO_QOBJECT)
     return false;
-  }
-
-  //  void QHelpSearchQueryWidget::focusInEvent(QFocusEvent *focusEvent)
-  void focusInEvent(QFocusEvent *focusEvent) override {
-    if (taken[0]) {
-      int handled = 0;
-      CuteQHelpSearchQueryWidgetCall0 call = reinterpret_cast<CuteQHelpSearchQueryWidgetCall0>(taken[0]);
-      call(this, focusEvent, &handled);
-      if (handled) return;
-    }
-    QHelpSearchQueryWidget::focusInEvent(focusEvent);
-  }
-
-  //  void QHelpSearchQueryWidget::changeEvent(QEvent *event)
-  void changeEvent(QEvent *event) override {
-    if (taken[1]) {
-      int handled = 0;
-      CuteQHelpSearchQueryWidgetCall1 call = reinterpret_cast<CuteQHelpSearchQueryWidgetCall1>(taken[1]);
-      call(this, event, &handled);
-      if (handled) return;
-    }
-    QHelpSearchQueryWidget::changeEvent(event);
   }
 
   //  int QWidget::devType() const
@@ -1018,7 +992,9 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN22QHelpSearchQueryWidget12focusInEventEP11QFocusEvent(
     QHelpSearchQueryWidget *self,
     QFocusEvent *focusEvent) {
-  self->focusInEvent(focusEvent);
+  //  Through QWidget, whose virtual function this one overrides privately
+  //  (by hand on 2026-12-08): the same code runs.
+  static_cast<QWidget *>(self)->focusInEvent(focusEvent);
 }
 
 //  void QHelpSearchQueryWidget::changeEvent(QEvent *event)
@@ -1026,7 +1002,9 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN22QHelpSearchQueryWidget11changeEventEP6QEvent(
     QHelpSearchQueryWidget *self,
     QEvent *event) {
-  self->changeEvent(event);
+  //  Through QWidget, whose virtual function this one overrides privately
+  //  (by hand on 2026-12-08): the same code runs.
+  static_cast<QWidget *>(self)->changeEvent(event);
 }
 
 //  a Python function taken by a CuteQHelpSearchQueryWidget, for the function
@@ -1046,22 +1024,6 @@ const QMetaObject *ritual_method_list_QHelpSearchQueryWidget() {
   return &QHelpSearchQueryWidget::staticMetaObject;
 }
 
-//  void QHelpSearchQueryWidget::focusInEvent(QFocusEvent *focusEvent)
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZN22QHelpSearchQueryWidget12focusInEventEP11QFocusEvent(
-    QHelpSearchQueryWidget *self,
-    QFocusEvent *focusEvent) {
-  self->QHelpSearchQueryWidget::focusInEvent(focusEvent);
-}
-
-//  void QHelpSearchQueryWidget::changeEvent(QEvent *event)
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZN22QHelpSearchQueryWidget11changeEventEP6QEvent(
-    QHelpSearchQueryWidget *self,
-    QEvent *event) {
-  self->QHelpSearchQueryWidget::changeEvent(event);
-}
-
 #endif  // QT_CONFIG(fullqthelp)
 
 //  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
@@ -1069,22 +1031,5 @@ void ritual_own_ZN22QHelpSearchQueryWidget11changeEventEP6QEvent(
 //  in the place of an address and a count.
 
 #if QT_CONFIG(fullqthelp)
-
-//  reads the data member QHelpSearchQueryWidgetPrivate *
-//      QHelpSearchQueryWidget::d
-extern "C" Q_DECL_EXPORT
-QHelpSearchQueryWidgetPrivate *ritual_get_22QHelpSearchQueryWidget1d(
-    QHelpSearchQueryWidget *self) {
-  return self->d;
-}
-
-//  writes the data member QHelpSearchQueryWidgetPrivate *
-//      QHelpSearchQueryWidget::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_22QHelpSearchQueryWidget1d(
-    QHelpSearchQueryWidget *self,
-    QHelpSearchQueryWidgetPrivate *value) {
-  self->d = value;
-}
 
 #endif  // QT_CONFIG(fullqthelp)

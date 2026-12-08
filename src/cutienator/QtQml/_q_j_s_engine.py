@@ -57,19 +57,13 @@ class QJSEngine(QObject):
   -----------
 
   Every function of Qt's QJSEngine that has a ritual and that Python can call
-  so far, 38 names in all: 'metaObject', 'tr', 'globalObject', 'evaluate',
+  so far, 24 names in all: 'metaObject', 'tr', 'globalObject', 'evaluate',
   'importModule', 'registerModule', 'newObject', 'newSymbol', 'newArray',
   'newQObject', 'newQMetaObject', 'newErrorObject', 'collectGarbage',
   'setObjectOwnership', 'objectOwnership', 'installExtensions',
-  'setInterrupted', 'isInterrupted', 'handle', 'throwError', 'hasError',
-  'catchError', 'uiLanguage', 'setUiLanguage', 'uiLanguageChanged',
-  'createPrimitive', 'create', 'convertPrimitive', 'convertManaged',
-  'convertV2', 'convertString', 'convertVariant', 'convertMetaType',
-  'convertQObjectToString', 'convertDateTimeToString',
-  'convertDateTimeToNumber', 'convertDateTimeToDate', 'd_func'. It can be
-  made from Python, in 3 ways; see '__init__'. The data members of Qt's
-  QJSEngine that Python can read are attributes, 1 in all: 'm_v4Engine'; see
-  the section 'NAMESPACE'.
+  'setInterrupted', 'isInterrupted', 'throwError', 'hasError', 'catchError',
+  'uiLanguage', 'setUiLanguage', 'uiLanguageChanged'. It can be made from
+  Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -82,8 +76,6 @@ class QJSEngine(QObject):
     C++ QJSEngine.
   - Qt's 'QJSManagedValue QJSEngine::createManaged(QMetaType type, const void
     *ptr)': gives a type Python has no way to take yet.
-  - Qt's 'const QJSEnginePrivate *QJSEngine::d_func() const': takes in Python
-    what 'QJSEnginePrivate *QJSEngine::d_func()' takes.
 
   What has no ritual
   ------------------

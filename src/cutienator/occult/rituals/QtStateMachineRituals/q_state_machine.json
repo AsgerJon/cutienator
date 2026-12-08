@@ -69,12 +69,6 @@
     "ritual_ZN13QStateMachine5startEv": ["nothing", "address"],
     "ritual_ZN13QStateMachine4stopEv": ["nothing", "address"],
     "ritual_ZN13QStateMachine10setRunningEb": ["nothing", "address", "bool"],
-    "ritual_ZN13QStateMachine7startedENS_14QPrivateSignalE": [
-      "nothing", "address"
-    ],
-    "ritual_ZN13QStateMachine7stoppedENS_14QPrivateSignalE": [
-      "nothing", "address"
-    ],
     "ritual_ZN13QStateMachine14runningChangedEb": [
       "nothing", "address", "bool"
     ],

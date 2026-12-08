@@ -51,10 +51,10 @@ class QSplashScreen(QWidget):
   -----------
 
   Every function of Qt's QSplashScreen that has a ritual and that Python can
-  call so far, 14 names in all: 'metaObject', 'tr', 'setPixmap', 'pixmap',
+  call so far, 13 names in all: 'metaObject', 'tr', 'setPixmap', 'pixmap',
   'finish', 'repaint', 'message', 'showMessage', 'clearMessage',
-  'messageChanged', 'event', 'drawContents', 'mousePressEvent', 'd_func'. It
-  can be made from Python, in 2 ways; see '__init__'.
+  'messageChanged', 'event', 'drawContents', 'mousePressEvent'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -65,8 +65,6 @@ class QSplashScreen(QWidget):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QSplashScreen::~QSplashScreen()': the destructor: Python never
     removes a C++ QSplashScreen.
-  - Qt's 'const QSplashScreenPrivate *QSplashScreen::d_func() const': takes
-    in Python what 'QSplashScreenPrivate *QSplashScreen::d_func()' takes.
 
   What has no ritual
   ------------------

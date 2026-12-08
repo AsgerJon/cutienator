@@ -488,13 +488,6 @@ void ritual_ZN10QTcpServer13newConnectionEv(QTcpServer *self) {
   self->newConnection();
 }
 
-//  void QTcpServer::pendingConnectionAvailable(QPrivateSignal a0)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN10QTcpServer26pendingConnectionAvailableENS_14QPrivateSignalE(
-    QTcpServer *self) {
-  self->pendingConnectionAvailable(QTcpServer::QPrivateSignal());
-}
-
 //  void QTcpServer::acceptError(QAbstractSocket::SocketError socketError)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN10QTcpServer11acceptErrorEN15QAbstractSocket11SocketErrorE(

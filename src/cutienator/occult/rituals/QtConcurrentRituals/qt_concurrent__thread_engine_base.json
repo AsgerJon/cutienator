@@ -72,9 +72,6 @@
     "ritual_own_ZN12QtConcurrent16ThreadEngineBase20shouldThrottleThreadEv": [
       "bool", "address"
     ],
-    "ritual_own_ZN12QtConcurrent16ThreadEngineBase3runEv": [
-      "nothing", "address"
-    ],
     "ritual_get_12QtConcurrent16ThreadEngineBase15futureInterface": [
       "address", "address"
     ],

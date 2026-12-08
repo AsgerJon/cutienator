@@ -3,17 +3,23 @@
 //  'ritual_ZN7QString8asprintfEPKcz'. Kept as it is when the generator runs
 //  again. Also added by hand on 2026-11-25, instances of templates of the
 //  class: 5. Edited by hand on 2026-12-06, at the end of the file:
-//  ritual_cute_string_remove_if, for QString.removeIf_helper;
-//  ritual_cute_string_assign_helper_char8, for
-//  QString.assign_helper_char8; ritual_cute_string_tokenize,
-//  ritual_cute_string_tokenize_char, ritual_cute_string_tokenize_latin1,
-//  ritual_cute_string_token_next and ritual_cute_string_token_drop, for
-//  QString.tokenize; ritual_cute_string_asprintf, for QString.asprintf;
+//  ritual_cute_string_remove_if, for QString.removeIf;
+//  ritual_cute_string_assign_helper_char8, for QString.assign (renamed
+//  ritual_cute_string_assign_char8 on 2026-12-08);
+//  ritual_cute_string_tokenize, ritual_cute_string_tokenize_char,
+//  ritual_cute_string_tokenize_latin1, ritual_cute_string_token_next and
+//  ritual_cute_string_token_drop, for QString.tokenize;
+//  ritual_cute_string_asprintf, for QString.asprintf;
 //  ritual_cute_string_std_string_make, _data and _size, and the same for
 //  std_wstring, std_u16string and std_u32string, for QString.fromStdString,
 //  toStdString and the other three pairs. Edited by hand on 2026-12-07, at
 //  the end of the file: ritual_cute_string_std_u16string_view_data and
-//  _size, for QString.__str__.
+//  _size, for QString.__str__. Edited by hand on 2026-12-08:
+//  ritual_ZNK7QString3argIxLb1EEES_T_ii5QChar and
+//  ritual_ZNK7QString3argIyLb1EEES_T_ii5QChar, Qt's public template arg for
+//  qlonglong and qulonglong, for QString.arg of whole numbers;
+//  ritual_cute_string_remove_if and ritual_cute_string_assign_char8 on
+//  Qt's public API: 'erase_if' and 'assign(first, last)'.
 #include <QtCore/qstring.h>
 #include <QtCore/qchar.h>
 #include <QtCore/qlatin1stringview.h>
@@ -3091,6 +3097,34 @@ QString *ritual_ZNK7QString3argIbLb1EEES_T_ii5QChar(
   return new QString(self->arg<bool>(a, fieldWidth, base, *fillChar));
 }
 
+//  QString QString::arg<qlonglong>(qlonglong a, int fieldWidth, int base,
+//      QChar fillChar) const, added by hand on 2026-12-08: the public
+//  template for a whole number with a sign, in the place of the private
+//  'arg_impl' it hands the number to.
+extern "C" Q_DECL_EXPORT
+QString *ritual_ZNK7QString3argIxLb1EEES_T_ii5QChar(
+    const QString *self,
+    qlonglong a,
+    int fieldWidth,
+    int base,
+    const QChar *fillChar) {
+  return new QString(self->arg<qlonglong>(a, fieldWidth, base, *fillChar));
+}
+
+//  QString QString::arg<qulonglong>(qulonglong a, int fieldWidth, int
+//      base, QChar fillChar) const, added by hand on 2026-12-08: the
+//  public template for a whole number without a sign, in the place of
+//  the private 'arg_impl' it hands the number to.
+extern "C" Q_DECL_EXPORT
+QString *ritual_ZNK7QString3argIyLb1EEES_T_ii5QChar(
+    const QString *self,
+    qulonglong a,
+    int fieldWidth,
+    int base,
+    const QChar *fillChar) {
+  return new QString(self->arg<qulonglong>(a, fieldWidth, base, *fillChar));
+}
+
 //  QString QString::arg<double>(double a, int fieldWidth, char format,
 //      int precision, QChar fillChar) const
 extern "C" Q_DECL_EXPORT
@@ -3128,24 +3162,27 @@ qsizetype ritual_ZNK7QString11lastIndexOfI23QRegularExpressionMatchLb0EEExRK18QR
 }
 #endif  // QT_CONFIG(regularexpression)
 
-//  Added by hand on 2026-12-06, for QString.removeIf_helper: runs Qt's
-//  template 'qsizetype QString::removeIf_helper<Predicate>(Predicate
-//  pred)' with a predicate that asks 'call' about each element, a
-//  function of C that Python made of a function of Python. 'call' answers
-//  1 to have the element removed, 0 to have it kept, and anything else
-//  when the function of Python raised: it is then asked no more. Qt's
-//  template runs on a copy of the text, which shares its letters with the
-//  text until the first of them goes, and the text takes the copy only
-//  when all went well. So a function of Python that raises, or that
-//  changes the very text it is asked about, leaves no text half done and
-//  no memory read that is gone. Gives how many elements were removed.
+//  Added by hand on 2026-12-06, for QString.removeIf; on Qt's public API
+//  since 2026-12-08: runs Qt's public template 'qsizetype
+//  erase_if(QString &s, Predicate pred)', which removes as 'QString
+//  &QString::removeIf<Predicate>(Predicate pred)' does and gives how many
+//  went, with a predicate that asks 'call' about each element, a function
+//  of C that Python made of a function of Python. 'call' answers 1 to have
+//  the element removed, 0 to have it kept, and anything else when the
+//  function of Python raised: it is then asked no more. Qt's template runs
+//  on a copy of the text, which shares its letters with the text until the
+//  first of them goes, and the text takes the copy only when all went
+//  well. So a function of Python that raises, or that changes the very
+//  text it is asked about, leaves no text half done and no memory read
+//  that is gone. Gives how many elements were removed.
 extern "C" Q_DECL_EXPORT
 qsizetype ritual_cute_string_remove_if(
     QString *self,
     int (*call)(char16_t)) {
   QString work(*self);
   bool failed = false;
-  const qsizetype removed = work.removeIf_helper(
+  const qsizetype removed = erase_if(
+      work,
       [call, &failed](QChar element) {
         if (failed)
           return false;
@@ -3161,10 +3198,12 @@ qsizetype ritual_cute_string_remove_if(
 
 namespace {
 
-//  Added by hand on 2026-12-06, for ritual_cute_string_assign_helper_char8:
-//  goes through bytes one by one and is no address, as the iterators
-//  Qt's template 'QString::assign_helper_char8' takes; an address it
-//  refuses as it is compiled.
+//  Added by hand on 2026-12-06, for ritual_cute_string_assign_char8: goes
+//  through bytes one by one and is no address, so that Qt's public
+//  template 'QString::assign(first, last)' reads them one at a time, as
+//  bytes of UTF-8 (by its inner step 'assign_helper_char8'); an address
+//  it reads all at once, as a QAnyStringView, which ends a letter cut
+//  short otherwise.
 struct CuteChar8Walk {
   using iterator_category = std::forward_iterator_tag;
   using value_type = char;
@@ -3224,22 +3263,17 @@ CuteTokenWalk *cuteTokenWalk(Tokenizer &&made) {
 
 }  // namespace
 
-//  Added by hand on 2026-12-06, for QString.assign_helper_char8: runs
-//  Qt's template 'void QString::assign_helper_char8<InputIterator>(
-//  InputIterator first, InputIterator last)' over the bytes Python
-//  gathered from one iterable, which Qt reads as UTF-8, one byte at a
-//  time. Then the text is ended in a zero, by the two lines of Qt's
-//  'QString::assign' that follow its call of the helper: the helper
-//  leaves that to whoever calls it.
+//  Added by hand on 2026-12-06, for QString.assign; on Qt's public API
+//  since 2026-12-08: runs Qt's public template 'QString
+//  &QString::assign<InputIterator>(InputIterator first, InputIterator
+//  last)' over the bytes Python gathered from one iterable, which Qt reads
+//  as UTF-8, one byte at a time, and ends in a zero.
 extern "C" Q_DECL_EXPORT
-void ritual_cute_string_assign_helper_char8(
+void ritual_cute_string_assign_char8(
     QString *self,
     const char *data,
     qsizetype size) {
-  self->assign_helper_char8(
-      CuteChar8Walk{data}, CuteChar8Walk{data + size});
-  if (self->d.constAllocatedCapacity())
-    self->d.data()[self->d.size] = u'\0';
+  self->assign(CuteChar8Walk{data}, CuteChar8Walk{data + size});
 }
 
 //  Added by hand on 2026-12-06, for QString.tokenize with text for a

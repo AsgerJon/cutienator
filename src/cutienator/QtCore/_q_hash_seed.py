@@ -35,9 +35,7 @@ class QHashSeed(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QHashSeed that has a ritual and that Python can call
   so far, 5 names in all: 'globalSeed', 'setDeterministicGlobalSeed',
   'resetRandomGlobalSeed', '__int__', '__index__'. It can be made from
-  Python, in 2 ways; see '__init__'. The data members of Qt's QHashSeed that
-  Python can read are attributes, 1 in all: 'data'; see the section
-  'NAMESPACE'.
+  Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

@@ -6,8 +6,7 @@ QByteArrayView binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qbytearrayview.h, Qt 6.12.0. Changes made here are lost,
 #  save '__reversed__', 'crbegin', 'crend', 'rbegin', 'rend', written by
-#  hand on 2026-12-05, 'fromArray', 'lengthHelperContainer', written by
-#  hand on 2026-12-06, and '__bytes__', '__init__', written by hand on
+#  hand on 2026-12-05, 'fromArray', written by hand on 2026-12-06, and '__bytes__', '__init__', written by hand on
 #  2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
@@ -47,18 +46,16 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QByteArrayView that has a ritual and that Python can
-  call so far, 57 names in all: 'lengthHelperCharArray', 'castHelper',
-  'toByteArray', 'maxSize', 'size', 'data', 'constData', '__getitem__', 'at',
-  'first', 'last', 'sliced', 'slice', 'chopped', 'left', 'right', 'mid',
-  'truncate', 'chop', 'trimmed', 'toShort', 'toUShort', 'toInt', 'toUInt',
-  'toLong', 'toULong', 'toLongLong', 'toULongLong', 'toFloat', 'toDouble',
-  'startsWith', 'endsWith', 'indexOf', 'contains', 'lastIndexOf', 'count',
-  'compare', 'isValidUtf8', 'begin', 'end', 'cbegin', 'cend', 'empty',
-  'front', 'back', 'max_size', 'isNull', 'isEmpty', 'length', 'verify',
-  '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__', '__bytes__'.
-  It can be made from Python, in 3 ways; see '__init__'. The data members
-  of Qt's QByteArrayView that Python can read are attributes, 2 in all:
-  'm_size', 'm_data'; see the section 'NAMESPACE'.
+  call so far, 54 names in all: 'toByteArray', 'maxSize', 'size', 'data',
+  'constData', '__getitem__', 'at', 'first', 'last', 'sliced', 'slice',
+  'chopped', 'left', 'right', 'mid', 'truncate', 'chop', 'trimmed',
+  'toShort', 'toUShort', 'toInt', 'toUInt', 'toLong', 'toULong',
+  'toLongLong', 'toULongLong', 'toFloat', 'toDouble', 'startsWith',
+  'endsWith', 'indexOf', 'contains', 'lastIndexOf', 'count', 'compare',
+  'isValidUtf8', 'begin', 'end', 'cbegin', 'cend', 'empty', 'front', 'back',
+  'max_size', 'isNull', 'isEmpty', 'length', '__eq__', '__ne__', '__lt__',
+  '__gt__', '__le__', '__ge__', '__bytes__'. It can be made from Python, in 3
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -133,9 +130,6 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     char16_t &rhs)' takes.
   - Qt's 'QByteArrayView::~QByteArrayView()': the destructor: Python removes
     its C++ QByteArrayView by it, and has no other use for it.
-  - Qt's 'writes the data member const storage_type *
-    QByteArrayView::m_data': a data member of a type Python has no way to
-    hand over yet.
 
   What has no ritual
   ------------------
@@ -163,10 +157,6 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     Qt's own line in Python, on the ritual of Qt's template constructor
     taking an address and a length, and has no ritual of its own. The view
     holds the memory for as long as it lives.
-  - Qt's template taking its type from an argument,
-    'lengthHelperContainer', the inner step of making a view of a
-    container, is written by hand, in Python on no ritual: it gives the
-    size of what is given, as 'lengthHelperContainer(b"abc")' gives 3.
   - Qt's conversion operator 'operator std::string_view()', which C++
     calls by itself wherever a std::string_view is taken, is '__bytes__',
     written by hand: 'bytes(view)' gives a copy of every byte the view
@@ -2082,17 +2072,6 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     self.uglySide.call('ritual_ZN14QByteArrayView4chopEx', n)
 
   @staticmethod
-  def castHelper(*__, **_) -> Never:
-    """
-    Qt's 'QByteArrayView::castHelper': a template: a pattern and no single
-    function.
-    """
-    raise NotImplementedError(
-        "'QByteArrayView.castHelper' has no cute function yet. Qt's "
-        "'QByteArrayView::castHelper': a template: a pattern and no single "
-        "function.")
-
-  @staticmethod
   def crbegin(*__, **_) -> Never:
     """
     Qt's 'const_reverse_iterator QByteArrayView::crbegin() const': gives an
@@ -2196,50 +2175,6 @@ class QByteArrayView(CuteMixin, metaclass=MetaCute):
     #  that of its text: what holds them lives as long as the cute object.
     view.__kept_bytes__ = (held,)
     return view
-
-  @staticmethod
-  def lengthHelperContainer(c: object) -> int:
-    """
-    Gives how many elements a container holds, as Qt's template 'qsizetype
-    QByteArrayView::lengthHelperContainer<Container>(const Container &c)',
-    the inner step by which Qt measures a container it makes a
-    QByteArrayView of. Written by hand, in Python as Qt's own line,
-    'qsizetype(std::size(c))', on no ritual: the type of the container is
-    that of what is given.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qbytearrayview.html#lengthHelperContainer
-
-    Parameters
-    ----------
-
-    c : object
-      The container. A cute object says its size by its own 'size', as
-      C++'s 'std::size' asks the container. A str is Qt's QString, whose
-      size is that of its text in UTF-16, so a letter beyond U+FFFF counts
-      for two. Anything else of Python that has a length, as bytes, a
-      bytearray, a list or a tuple, says it by 'len'.
-
-    Raises
-    ------
-
-    TypeError
-      'c' has no size that is a whole number: a number, None, a cute
-      object without a 'size', or one whose 'size' gives something else,
-      as a QSize. C++ refuses these as it is compiled.
-    """
-    if isinstance(c, str):
-      return len(c.encode('utf-16-le', 'surrogatepass')) // 2
-    if isinstance(c, CuteMixin):
-      size = getattr(c, 'size', None)
-      found = size() if callable(size) else None
-      if type(found) is int:
-        return found
-    elif hasattr(type(c), '__len__'):
-      return len(c)
-    infoSpec = """Qt's 'QByteArrayView::lengthHelperContainer' takes a
-    container, which says its size as a whole number, not a '%s'."""
-    raise TypeError(' '.join((infoSpec % type(c).__name__).split()))
 
   @staticmethod
   def rbegin(*__, **_) -> Never:

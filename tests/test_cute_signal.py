@@ -114,12 +114,14 @@ class TestCuteSignal(BaseTest):
       self.Watched.destroyed.emit()
 
   def test_private_signal(self) -> None:
-    """A private signal of Qt connects and emits."""
+    """A private signal of Qt connects; only its own class sends it,
+    so Python cannot (his decision of 2026-12-08)."""
     watched = self.Watched()
     watched.objectNameChanged.connect(lambda name: self.seen.append(name))
     watched.setObjectName('hej')
-    watched.objectNameChanged.emit('x')
-    self.assertEqual(self.seen, ['hej', 'x'])
+    with self.assertRaises(NotImplementedError):
+      watched.objectNameChanged.emit('x')
+    self.assertEqual(self.seen, ['hej'])
 
   def test_destroyed_hands_the_object(self) -> None:
     """'destroyed' hands over an object, or None."""

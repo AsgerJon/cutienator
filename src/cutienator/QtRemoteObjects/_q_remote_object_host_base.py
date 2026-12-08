@@ -52,10 +52,10 @@ class QRemoteObjectHostBase(QRemoteObjectNode):
   -----------
 
   Every function of Qt's QRemoteObjectHostBase that has a ritual and that
-  Python can call so far, 11 names in all: 'metaObject', 'tr', 'setName',
+  Python can call so far, 10 names in all: 'metaObject', 'tr', 'setName',
   'enableRemoting', 'disableRemoting', 'addHostSideConnection', 'hostUrl',
-  'setHostUrl', 'd_func', 'proxy', 'reverseProxy'. It can be made from
-  Python, in 1 way; see '__init__'.
+  'setHostUrl', 'proxy', 'reverseProxy'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -66,9 +66,6 @@ class QRemoteObjectHostBase(QRemoteObjectNode):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QRemoteObjectHostBase::~QRemoteObjectHostBase()': the destructor:
     Python never removes a C++ QRemoteObjectHostBase.
-  - Qt's 'const QRemoteObjectHostBasePrivate *QRemoteObjectHostBase::d_func()
-    const': takes in Python what 'QRemoteObjectHostBasePrivate
-    *QRemoteObjectHostBase::d_func()' takes.
 
   What has no ritual
   ------------------

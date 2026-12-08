@@ -4,27 +4,17 @@ QNativeIpcKey binding of the Qt C++
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
-#  QtCore/qtipccommon.h, Qt 6.12.0. Changes made here are lost, save
-#  'move_internal', written by hand on 2026-12-06 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  QtCore/qtipccommon.h, Qt 6.12.0. Changes made here are lost.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
 from worktoy.core.sentinels import THIS
 from worktoy.dispatch import overload
-from worktoy.desc import Field
 from worktoy.keenum import Kee
-from worktoy.waitaminute import TypeException
 
 from ..cute import CuteMixin, CuteNum, MetaCute
 from ..occult import Rituals
-#  The class of None, for a signature that takes None in the place of an
-#  object or of text.
-NoneType = type(None)
-
-if TYPE_CHECKING:  # pragma: no cover, no mutate
-  from typing import Never, Optional
 
 
 class QNativeIpcKey(CuteMixin, metaclass=MetaCute):
@@ -40,14 +30,10 @@ class QNativeIpcKey(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QNativeIpcKey that has a ritual and that Python can
-  call so far, 20 names in all: 'legacyDefaultTypeForOs', 'swap', 'isEmpty',
+  call so far, 12 names in all: 'legacyDefaultTypeForOs', 'swap', 'isEmpty',
   'isValid', 'type', 'setType', 'nativeKey', 'setNativeKey', 'toString',
-  'fromString', 'isSlowPath', 'copy_internal', 'move_internal',
-  'assign_internal', 'destroy_internal', 'setType_internal',
-  'setNativeKey_internal', 'compare_internal', '__eq__', '__ne__'. It can be
-  made from Python, in 4 ways; see '__init__'. The data members of Qt's
-  QNativeIpcKey that Python can read are attributes, 3 in all: 'd', 'key',
-  'typeAndFlags'; see the section 'NAMESPACE'.
+  'fromString', '__eq__', '__ne__'. It can be made from Python, in 4 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,7 +50,7 @@ class QNativeIpcKey(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  3 of the 31 functions Qt declares: 3 not a gap.
+  11 of the 31 functions Qt declares: 11 not a gap.
 
   What to expect
   --------------
@@ -78,9 +64,6 @@ class QNativeIpcKey(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QNativeIpcKey back gives a copy the ritual made for
     Python, in a new cute QNativeIpcKey.
-  - Qt's 'move_internal', taking the other key moved in, is written by
-    hand: 'key.move_internal(other)' hands Qt a copy of 'other', and 'other'
-    stays as it was.
   """
 
   #  The enums Qt writes inside QNativeIpcKey, each a class in here as in
@@ -482,33 +465,4 @@ class QNativeIpcKey(CuteMixin, metaclass=MetaCute):
     #  void QNativeIpcKey::swap(QNativeIpcKey &other)
     self.uglySide.call(
         'ritual_ZN13QNativeIpcKey4swapERS_', self._addressOf(other),
-    )
-
-  @overload(THIS)
-  def move_internal(self, other: QNativeIpcKey) -> None:
-    """
-    Calls Qt's 'void QNativeIpcKey::move_internal(QNativeIpcKey &&other)'.
-    Written by hand: where C++ moves 'other' in and leaves it empty, Python
-    hands Qt a new copy of it, made by Qt's copy constructor
-    ('QNativeIpcKey(other)'), and 'other' stays as it was. The copy is
-    Python's own, and is removed by Qt's destructor once the call is done.
-
-    Qt's move constructor calls this, for a key holding private data, after
-    its inline lines have moved what there is to move; Qt's own does
-    nothing more, so the call changes neither key.
-
-    Qt's own words: https://doc.qt.io/qt-6/qnativeipckey.html#move_internal
-
-    Parameters
-    ----------
-
-    other : QNativeIpcKey
-      Copied, and the copy handed to Qt as the key moved in; the C++
-      QNativeIpcKey of 'other' stays Python's own, as it was. Text is made
-      a key first, as C++ makes one of a QString unasked.
-    """
-    #  void QNativeIpcKey::move_internal(QNativeIpcKey &&other)
-    moved = QNativeIpcKey(other)
-    self.uglySide.call(
-        'ritual_ZN13QNativeIpcKey13move_internalEOS_', self._valueOf(moved),
     )

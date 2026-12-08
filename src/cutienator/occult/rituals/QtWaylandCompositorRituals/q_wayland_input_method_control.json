@@ -28,9 +28,6 @@
       "nothing", "address", "int"
     ],
     "ritual_cute_input_method_control_new": ["address", "address"],
-    "ritual_cute_input_method_control_default_seat_changed": [
-      "nothing", "address"
-    ],
     "ritual_cute_input_method_control_input_method_event": [
       "nothing", "address", "address"
     ],

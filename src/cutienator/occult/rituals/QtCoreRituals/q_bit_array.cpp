@@ -1,7 +1,5 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtCore/qbitarray.h, Qt 6.12.0. Edited by hand on 2026-11-25: added by
-//  hand, rituals for functions the generator leaves out: 1. Kept as it is
-//  when the generator runs again.
+//  QtCore/qbitarray.h, Qt 6.12.0. Changes made here are lost.
 #include <QtCore/qbitarray.h>
 
 //  QBitArray operator&(const QBitArray &a1, const QBitArray &a2)

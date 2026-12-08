@@ -44,9 +44,9 @@ class QPauseAnimation(QAbstractAnimation):
   -----------
 
   Every function of Qt's QPauseAnimation that has a ritual and that Python
-  can call so far, 8 names in all: 'metaObject', 'tr', 'duration',
-  'setDuration', 'event', 'updateCurrentTime', 'd_func', 'bindableDuration'.
-  It can be made from Python, in 2 ways; see '__init__'.
+  can call so far, 7 names in all: 'metaObject', 'tr', 'duration',
+  'setDuration', 'event', 'updateCurrentTime', 'bindableDuration'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -57,9 +57,6 @@ class QPauseAnimation(QAbstractAnimation):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QPauseAnimation::~QPauseAnimation()': the destructor: Python never
     removes a C++ QPauseAnimation.
-  - Qt's 'const QPauseAnimationPrivate *QPauseAnimation::d_func() const':
-    takes in Python what 'QPauseAnimationPrivate *QPauseAnimation::d_func()'
-    takes.
 
   What has no ritual
   ------------------

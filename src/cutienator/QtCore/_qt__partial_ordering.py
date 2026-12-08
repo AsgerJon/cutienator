@@ -34,11 +34,8 @@ class partial_ordering(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt::partial_ordering that has a ritual and that
-  Python can call so far, 7 names in all: '__eq__', '__ne__', '__lt__',
-  '__le__', '__gt__', '__ge__', 'isOrdered'. It can be made from Python, in 6
-  ways; see '__init__'. The data members of Qt's Qt::partial_ordering that
-  Python can read are attributes, 1 in all: 'm_order'; see the section
-  'NAMESPACE'.
+  Python can call so far, 2 names in all: '__eq__', '__ne__'. It can be made
+  from Python, in 6 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

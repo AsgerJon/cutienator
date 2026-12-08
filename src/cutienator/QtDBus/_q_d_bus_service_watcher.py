@@ -47,13 +47,12 @@ class QDBusServiceWatcher(QObject):
   -----------
 
   Every function of Qt's QDBusServiceWatcher that has a ritual and that
-  Python can call so far, 16 names in all: 'metaObject', 'tr',
+  Python can call so far, 15 names in all: 'metaObject', 'tr',
   'watchedServices', 'setWatchedServices', 'addWatchedService',
   'removeWatchedService', 'watchMode', 'setWatchMode', 'connection',
   'setConnection', 'serviceRegistered', 'serviceUnregistered',
-  'serviceOwnerChanged', 'd_func', 'bindableWatchMode',
-  'bindableWatchedServices'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'serviceOwnerChanged', 'bindableWatchMode', 'bindableWatchedServices'. It
+  can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -64,9 +63,6 @@ class QDBusServiceWatcher(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QDBusServiceWatcher::~QDBusServiceWatcher()': the destructor:
     Python never removes a C++ QDBusServiceWatcher.
-  - Qt's 'const QDBusServiceWatcherPrivate *QDBusServiceWatcher::d_func()
-    const': takes in Python what 'QDBusServiceWatcherPrivate
-    *QDBusServiceWatcher::d_func()' takes.
 
   What has no ritual
   ------------------

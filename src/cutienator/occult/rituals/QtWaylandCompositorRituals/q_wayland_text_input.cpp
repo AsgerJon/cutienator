@@ -1,38 +1,46 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtWaylandCompositor/qwaylandtextinput.h, Qt 6.12.0.
-//  Edited by hand on 2026-11-25: the line pulling in Qt's 'qxkbcommon_p.h',
-//  copied from Qt's source and used by no code here, stands also under
+//  QtWaylandCompositor/qwaylandtextinput.h, Qt 6.12.0. Edited by hand on
+//  2026-11-25: the line pulling in Qt's 'qxkbcommon_p.h', copied from Qt's
+//  source and used by no code here, stands also under
 //  '__has_include(<xkbcommon/xkbcommon.h>)', as that header includes
 //  xkbcommon's, which a machine with Qt's kit but without the development
 //  headers of xkbcommon lacks. Kept as it is when the generator runs again.
 //  Edited by hand on 2026-12-06: moc's output for 'QWaylandTextInput' is
 //  pasted in, as the moc of Qt 6.12.0 writes it for Qt's header, with Qt's
 //  own code of the functions of the class, which Qt's library keeps to
-//  itself, and 15 rituals over them: ritual_cute_text_input_new,
+//  itself, and 11 rituals over them: ritual_cute_text_input_new,
 //  ritual_cute_text_input_add, ritual_cute_text_input_focus,
-//  ritual_cute_text_input_focus_surface_destroyed,
 //  ritual_cute_text_input_input_method_query,
-//  ritual_cute_text_input_interface,
-//  ritual_cute_text_input_interface_name,
+//  ritual_cute_text_input_interface, ritual_cute_text_input_interface_name,
 //  ritual_cute_text_input_is_surface_enabled,
 //  ritual_cute_text_input_send_input_method_event,
-//  ritual_cute_text_input_send_input_panel_state,
 //  ritual_cute_text_input_send_key_event,
-//  ritual_cute_text_input_send_locale,
-//  ritual_cute_text_input_send_modifiers_map,
-//  ritual_cute_text_input_send_text_direction and
+//  ritual_cute_text_input_send_modifiers_map and
 //  ritual_cute_text_input_set_focus. All of it stands under
 //  '__has_include(<wayland-server-core.h>)', as Qt's private header it needs
 //  includes the header of the Wayland server library, which a machine with
 //  Qt's kit but without the development headers of that library lacks. A
-//  copy of a meta-object is a second one: 'qobject_cast' between it and
-//  Qt's own does not match. Kept as it is when the generator runs again.
-//  Edited by hand on 2026-12-07: 4 rituals more over the code pasted in,
+//  copy of a meta-object is a second one: 'qobject_cast' between it and Qt's
+//  own does not match. Kept as it is when the generator runs again. Edited
+//  by hand on 2026-12-07: 4 rituals more over the code pasted in,
 //  ritual_cute_text_input_surface_disabled,
 //  ritual_cute_text_input_surface_enabled,
 //  ritual_cute_text_input_update_input_method, emitting the signals, and
-//  ritual_cute_text_input_tr, under the same '__has_include'. Kept as it
-//  is when the generator runs again.
+//  ritual_cute_text_input_tr, under the same '__has_include'. Kept as it is
+//  when the generator runs again. Taken out by hand on 2026-12-08 (his
+//  decision of the day, Qt's public API alone):
+//  ritual_cute_text_input_focus_surface_destroyed,
+//  ritual_cute_text_input_send_input_panel_state,
+//  ritual_cute_text_input_send_locale and
+//  ritual_cute_text_input_send_text_direction, for functions Qt declares
+//  private; Qt's code of them stays, as the code copied here connects to
+//  them.
+//  Put back by hand on 2026-12-08 late evening, on his word ('please
+//  implement those four mentioned wayland things'), after a few hours on
+//  Qt's public API alone, which left the class without its own functions:
+//  Qt's library exports nothing of it, so the copied code stands on Qt's
+//  private headers, by his allowance of Qt's private parts where something
+//  important needs them. Kept as it is when the generator runs again.
 #include <QtWaylandCompositor/private/qtwaylandcompositorglobal_p.h>
 #include <QtWaylandCompositor/qwaylandtextinput.h>
 #ifndef CUTIENATOR_NOT_IN_COMMON_HEADER
@@ -486,16 +494,6 @@ QWaylandSurface *ritual_cute_text_input_focus(
   return self->focus();
 }
 
-//  Added by hand on 2026-12-06, for
-//  'QWaylandTextInput.focusSurfaceDestroyed': Qt's function, on the code
-//  above. Qt reads nothing of 'a0', the Wayland resource that went.
-extern "C" Q_DECL_EXPORT
-void ritual_cute_text_input_focus_surface_destroyed(
-    QWaylandTextInput *self,
-    void *a0) {
-  self->focusSurfaceDestroyed(a0);
-}
-
 //  Added by hand on 2026-12-06, for 'QWaylandTextInput.inputMethodQuery':
 //  Qt's function, on the code above. The member of the enum comes as its
 //  number, an unsigned one, since Qt's 'ImQueryAll' is 0xffffffff; the
@@ -544,16 +542,6 @@ void ritual_cute_text_input_send_input_method_event(
   self->sendInputMethodEvent(event);
 }
 
-//  Added by hand on 2026-12-06, for
-//  'QWaylandTextInput.sendInputPanelState': Qt's private function, on the
-//  code above, which Qt runs when the input method of the application
-//  shows, hides or moves its keyboard.
-extern "C" Q_DECL_EXPORT
-void ritual_cute_text_input_send_input_panel_state(
-    QWaylandTextInput *self) {
-  self->sendInputPanelState();
-}
-
 //  Added by hand on 2026-12-06, for 'QWaylandTextInput.sendKeyEvent':
 //  Qt's function, on the code above. Qt reads the event and keeps nothing
 //  of it.
@@ -562,14 +550,6 @@ void ritual_cute_text_input_send_key_event(
     QWaylandTextInput *self,
     QKeyEvent *event) {
   self->sendKeyEvent(event);
-}
-
-//  Added by hand on 2026-12-06, for 'QWaylandTextInput.sendLocale': Qt's
-//  private function, on the code above, which Qt runs when the input
-//  method of the application changes its locale.
-extern "C" Q_DECL_EXPORT
-void ritual_cute_text_input_send_locale(QWaylandTextInput *self) {
-  self->sendLocale();
 }
 
 //  Added by hand on 2026-12-06, for 'QWaylandTextInput.sendModifiersMap':
@@ -586,14 +566,6 @@ bool ritual_cute_text_input_send_modifiers_map(
     return false;
   self->sendModifiersMap(*modifiersMap);
   return true;
-}
-
-//  Added by hand on 2026-12-06, for 'QWaylandTextInput.sendTextDirection':
-//  Qt's private function, on the code above, which Qt runs when the input
-//  method of the application changes its direction of text.
-extern "C" Q_DECL_EXPORT
-void ritual_cute_text_input_send_text_direction(QWaylandTextInput *self) {
-  self->sendTextDirection();
 }
 
 //  Added by hand on 2026-12-06, for 'QWaylandTextInput.setFocus': Qt's

@@ -49,39 +49,6 @@
     "ritual_ZN24QOpcUaBinaryDataEncoding6encodeI10QByteArrayLN6QOpcUa5TypesE4294967295EEEbRKT_": [
       "bool", "address", "address"
     ],
-    "ritual_ZN24QOpcUaBinaryDataEncoding24decodeValueArrayOrScalarIiLN6QOpcUa5TypesE4294967295EEE8QVariantbRb": [
-      "address", "address", "bool", "address"
-    ],
-    "ritual_ZN24QOpcUaBinaryDataEncoding24decodeValueArrayOrScalarIdLN6QOpcUa5TypesE4294967295EEE8QVariantbRb": [
-      "address", "address", "bool", "address"
-    ],
-    "ritual_ZN24QOpcUaBinaryDataEncoding24decodeValueArrayOrScalarIbLN6QOpcUa5TypesE4294967295EEE8QVariantbRb": [
-      "address", "address", "bool", "address"
-    ],
-    "ritual_ZN24QOpcUaBinaryDataEncoding24decodeValueArrayOrScalarI7QStringLN6QOpcUa5TypesE4294967295EEE8QVariantbRb": [
-      "address", "address", "bool", "address"
-    ],
-    "ritual_ZN24QOpcUaBinaryDataEncoding24encodeValueArrayOrScalarIiLN6QOpcUa5TypesE4294967295EEEbRK13QOpcUaVariant": [
-      "bool", "address", "address"
-    ],
-    "ritual_ZN24QOpcUaBinaryDataEncoding24encodeValueArrayOrScalarIdLN6QOpcUa5TypesE4294967295EEEbRK13QOpcUaVariant": [
-      "bool", "address", "address"
-    ],
-    "ritual_ZN24QOpcUaBinaryDataEncoding24encodeValueArrayOrScalarIbLN6QOpcUa5TypesE4294967295EEEbRK13QOpcUaVariant": [
-      "bool", "address", "address"
-    ],
-    "ritual_ZN24QOpcUaBinaryDataEncoding24encodeValueArrayOrScalarI7QStringLN6QOpcUa5TypesE4294967295EEEbRK13QOpcUaVariant": [
-      "bool", "address", "address"
-    ],
-    "ritual_ZN24QOpcUaBinaryDataEncoding10upperBoundIiEET_v": [
-      "int", "address"
-    ],
-    "ritual_ZN24QOpcUaBinaryDataEncoding10upperBoundIjEET_v": [
-      "unsigned int", "address"
-    ],
-    "ritual_ZN24QOpcUaBinaryDataEncoding10upperBoundIxEET_v": [
-      "long long", "address"
-    ],
     "ritual_ZN24QOpcUaBinaryDataEncodingC1ERKS_": ["address", "address"],
     "ritual_cute_opc_ua_decode_qint8": ["signed char", "address", "address"],
     "ritual_cute_opc_ua_decode_quint8": [
@@ -119,16 +86,6 @@
       "bool", "address", "unsigned int"
     ],
     "ritual_cute_opc_ua_encode_node_id": ["bool", "address", "text"],
-    "ritual_cute_opc_ua_upper_bound_bool": ["bool", "address"],
-    "ritual_cute_opc_ua_upper_bound_qint8": ["signed char", "address"],
-    "ritual_cute_opc_ua_upper_bound_quint8": ["unsigned char", "address"],
-    "ritual_cute_opc_ua_upper_bound_qint16": ["short", "address"],
-    "ritual_cute_opc_ua_upper_bound_quint16": ["unsigned short", "address"],
-    "ritual_cute_opc_ua_upper_bound_quint64": [
-      "unsigned long long", "address"
-    ],
-    "ritual_cute_opc_ua_upper_bound_float": ["float", "address"],
-    "ritual_cute_opc_ua_upper_bound_double": ["double", "address"],
     "ritual_cute_opc_ua_decode_object": [
       "address", "address", "chars", "address"
     ],
@@ -139,12 +96,6 @@
       "address", "address", "chars", "address"
     ],
     "ritual_cute_opc_ua_encode_array": [
-      "int", "address", "chars", "address"
-    ],
-    "ritual_cute_opc_ua_decode_value_array_or_scalar": [
-      "address", "address", "chars", "bool", "address"
-    ],
-    "ritual_cute_opc_ua_encode_value_array_or_scalar": [
       "int", "address", "chars", "address"
     ],
     "ritual_meta_type_QOpcUaBinaryDataEncoding": ["address"]

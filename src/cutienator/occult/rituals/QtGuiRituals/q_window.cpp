@@ -2,6 +2,10 @@
 //  QtGui/qwindow.h, Qt 6.12.0. Edited by hand on 2026-11-25: added by hand,
 //  instances of templates of the class: 5. Kept as it is when the generator
 //  runs again.
+//  Edited by hand on 2026-12-08 (Qt's public API alone): the Cute++ class
+//  no longer overrides surfaceHandle, which the class overrides privately
+//  and which gives a type of Qt's platform plugins (QPlatformSurface); its
+//  key and typedef went with it, and its slot stays, unused.
 #include <QtGui/qwindow.h>
 #include <QtCore/qstring.h>
 #include <QtGui/qsurfaceformat.h>
@@ -77,7 +81,6 @@ typedef void (*CuteQWindowCall22)(const void *, QTouchEvent *, int *);
 typedef void (*CuteQWindowCall23)(const void *, QTabletEvent *, int *);
 #endif  // QT_CONFIG(tabletevent)
 typedef bool (*CuteQWindowCall24)(const void *, const QByteArray *, void *, qintptr *, int *);
-typedef void * (*CuteQWindowCall25)(const void *, int *);
 #if !defined(QT_NO_QOBJECT)
 typedef bool (*CuteQWindowCall26)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
@@ -206,10 +209,6 @@ public:
 #endif  // QT_CONFIG(tabletevent)
     if (!std::strcmp(key, "_ZN7QWindow11nativeEventERK10QByteArrayPvPx")) {
       taken[24] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZNK8QSurface13surfaceHandleEv")) {
-      taken[25] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
@@ -534,17 +533,6 @@ public:
       if (cuteHandled) return cuteGiven;
     }
     return QWindow::nativeEvent(eventType, message, result);
-  }
-
-  //  QPlatformSurface *QWindow::surfaceHandle() const
-  QPlatformSurface *surfaceHandle() const override {
-    if (taken[25]) {
-      int cuteHandled = 0;
-      CuteQWindowCall25 cuteCall = reinterpret_cast<CuteQWindowCall25>(taken[25]);
-      void * cuteGiven = cuteCall(this, &cuteHandled);
-      if (cuteHandled) return static_cast<QPlatformSurface *>(cuteGiven);
-    }
-    return QWindow::surfaceHandle();
   }
 
 #if !defined(QT_NO_QOBJECT)
@@ -2009,12 +1997,6 @@ void ritual_own_ZN7QWindow11tabletEventEP12QTabletEvent(
 }
 #endif  // QT_CONFIG(tabletevent)
 
-//  QPlatformSurface *QWindow::surfaceHandle() const
-extern "C" Q_DECL_EXPORT
-QPlatformSurface *ritual_own_ZNK7QWindow13surfaceHandleEv(
-    const QWindow *self) {
-  return self->QWindow::surfaceHandle();
-}
 
 //  QList<QWindow *>::QList()
 extern "C" Q_DECL_EXPORT

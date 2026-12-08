@@ -22,10 +22,6 @@
     "ritual_ZN17QGrpcClientStream10writesDoneEv": ["nothing", "address"],
     "ritual_ZN17QGrpcClientStream5eventEP6QEvent": [
       "bool", "address", "address"
-    ],
-    "ritual_cute_client_stream_make": [
-      "address", "address", "address", "address", "address",
-      "address"
     ]
   }
 }

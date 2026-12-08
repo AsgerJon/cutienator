@@ -80,7 +80,7 @@ class QWindow(QObject, QSurface):
   -----------
 
   Every function of Qt's QWindow that has a ritual and that Python can call
-  so far, 155 names in all: 'metaObject', 'tr', 'd_func', 'setSurfaceType',
+  so far, 152 names in all: 'metaObject', 'tr', 'setSurfaceType',
   'surfaceType', 'isVisible', 'visibility', 'setVisibility', 'create',
   'winId', 'parent', 'setParent', 'isTopLevel', 'isModal', 'modality',
   'setModality', 'setFormat', 'format', 'requestedFormat', 'setFlags',
@@ -94,14 +94,14 @@ class QWindow(QObject, QSurface):
   'geometry', 'frameMargins', 'frameGeometry', 'framePosition',
   'setFramePosition', 'safeAreaMargins', 'width', 'height', 'x', 'y', 'size',
   'position', 'setPosition', 'resize', 'setFilePath', 'filePath', 'setIcon',
-  'icon', 'destroy', 'handle', 'setKeyboardGrabEnabled',
-  'setMouseGrabEnabled', 'screen', 'setScreen', 'accessibleRoot',
-  'focusObject', 'mapToGlobal', 'mapFromGlobal', 'cursor', 'setCursor',
-  'unsetCursor', 'fromWinId', 'setVulkanInstance', 'vulkanInstance',
-  'resolveInterface', 'requestActivate', 'setVisible', 'show', 'hide',
-  'showMinimized', 'showMaximized', 'showFullScreen', 'showNormal', 'close',
-  'raise_', 'lower', 'startSystemResize', 'startSystemMove', 'setTitle',
-  'setX', 'setY', 'setWidth', 'setHeight', 'setGeometry', 'setMinimumWidth',
+  'icon', 'destroy', 'setKeyboardGrabEnabled', 'setMouseGrabEnabled',
+  'screen', 'setScreen', 'accessibleRoot', 'focusObject', 'mapToGlobal',
+  'mapFromGlobal', 'cursor', 'setCursor', 'unsetCursor', 'fromWinId',
+  'setVulkanInstance', 'vulkanInstance', 'resolveInterface',
+  'requestActivate', 'setVisible', 'show', 'hide', 'showMinimized',
+  'showMaximized', 'showFullScreen', 'showNormal', 'close', 'raise_',
+  'lower', 'startSystemResize', 'startSystemMove', 'setTitle', 'setX',
+  'setY', 'setWidth', 'setHeight', 'setGeometry', 'setMinimumWidth',
   'setMinimumHeight', 'setMaximumWidth', 'setMaximumHeight', 'alert',
   'requestUpdate', 'screenChanged', 'modalityChanged', 'flagsChanged',
   'windowStateChanged', 'windowTitleChanged', 'xChanged', 'yChanged',
@@ -114,8 +114,7 @@ class QWindow(QObject, QSurface):
   'hideEvent', 'closeEvent', 'event', 'keyPressEvent', 'keyReleaseEvent',
   'mousePressEvent', 'mouseReleaseEvent', 'mouseDoubleClickEvent',
   'mouseMoveEvent', 'wheelEvent', 'touchEvent', 'tabletEvent', 'nativeEvent',
-  'surfaceHandle', 'nativeInterface'. It can be made from Python, in 3 ways;
-  see '__init__'.
+  'nativeInterface'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -124,8 +123,6 @@ class QWindow(QObject, QSurface):
     workings.
   - Qt's 'int QWindow::qt_metacall(QMetaObject::Call a0, int a1, void **a2)':
     one of Qt's own inner workings.
-  - Qt's 'const QWindowPrivate *QWindow::d_func() const': takes in Python
-    what 'QWindowPrivate *QWindow::d_func()' takes.
   - Qt's 'QWindow::~QWindow()': the destructor: Python never removes a C++
     QWindow.
 

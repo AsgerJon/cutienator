@@ -5,8 +5,8 @@ QThread binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qthread.h, Qt 6.12.0. Changes made here are lost, save 'wait',
-#  written by hand on 2026-12-03, and 'create', 'createThreadImpl', written
-#  by hand on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  written by hand on 2026-12-03, and 'create', written by hand on 2026-12-06
+#  and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -49,16 +49,15 @@ class QThread(QObject):
   -----------
 
   Every function of Qt's QThread that has a ritual and that Python can call
-  so far, 39 names in all: 'metaObject', 'tr', 'currentThreadId',
+  so far, 36 names in all: 'metaObject', 'tr', 'currentThreadId',
   'currentThread', 'isMainThread', 'idealThreadCount', 'yieldCurrentThread',
   'setPriority', 'priority', 'isFinished', 'isRunning',
   'requestInterruption', 'isInterruptionRequested', 'setStackSize',
   'stackSize', 'eventDispatcher', 'setEventDispatcher', 'event', 'loopLevel',
   'isCurrentThread', 'setServiceLevel', 'serviceLevel', 'create', 'start',
   'terminate', 'exit', 'quit', 'wait', 'sleep', 'msleep', 'usleep',
-  'started', 'finished', 'run', 'exec', 'setTerminationEnabled', 'd_func',
-  'createThreadImpl', 'currentThreadIdImpl'. It can be made from Python, in
-  2 ways; see '__init__'.
+  'started', 'finished', 'run', 'exec', 'setTerminationEnabled'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -71,8 +70,6 @@ class QThread(QObject):
     QThread.
   - Qt's 'void QThread::sleep(std::chrono::nanoseconds nsec)': takes in
     Python what 'void QThread::sleep(unsigned long a0)' takes.
-  - Qt's 'const QThreadPrivate *QThread::d_func() const': takes in Python
-    what 'QThreadPrivate *QThread::d_func()' takes.
 
   What has no ritual
   ------------------
@@ -99,11 +96,6 @@ class QThread(QObject):
     'QThread.create(function, 1, "two")'. Python holds the function and the
     arguments as long as Qt keeps the thread, and what the function raises
     in that thread is raised where Python next comes back from Qt.
-  - Qt's 'createThreadImpl', taking a std::future<void> moved in, is
-    written by hand: Python's future, a 'concurrent.futures.Future', stands
-    for C++'s, as 'QThread.createThreadImpl(future)'; the thread, once
-    started, waits for its result, as Qt's thread calls 'get' of its
-    std::future. The future stays Python's own and as it was.
   """
 
   #  The enums Qt writes inside QThread, each a class in here as in C++, and
@@ -913,58 +905,3 @@ class QThread(QObject):
       waiting.pop(key, None)
       raise
     return QThread._cuteAt(address)
-
-  @staticmethod
-  def createThreadImpl(future: object) -> QThread:
-    """
-    Gives a new QThread that, once started, waits for the result of a
-    future, as Qt's 'QThread *QThread::createThreadImpl(std::future<void>
-    &&future)' gives one whose 'run' calls 'get' of the std::future:
-    'QThread.createThreadImpl(future)'. Written by hand: Python's future,
-    a 'concurrent.futures.Future', stands for C++'s std::future<void>.
-
-    Qt's template 'create' makes its std::future with
-    'std::async(std::launch::deferred, ...)' and hands it to
-    'createThreadImpl', and so does this, through 'create' and its ritual
-    written by hand: the function deferred is 'future.result', which the
-    thread calls in its 'run'. It waits there until the future is done.
-    What the future raises (its exception, or 'CancelledError' for a
-    future cancelled) is kept by 'Rituals.keepException' and raised where
-    Python next comes back from Qt, as from 'wait', where C++'s 'get'
-    would throw it in the thread. Where C++ moves the std::future in and
-    leaves it empty, the future stays Python's own and as it was: the
-    thread only waits for it and reads its result. The thread is not
-    started here, and is the caller's, as in C++; it is started once, as
-    'create' says.
-
-    Qt's own words: Qt documents no private function; see
-    https://doc.qt.io/qt-6/qthread.html#create
-
-    Parameters
-    ----------
-
-    future : object
-      A 'concurrent.futures.Future'.
-
-    Returns
-    -------
-
-    QThread
-      The cute object standing for the thread Qt made.
-
-    Raises
-    ------
-
-    TypeException
-      'future' is no 'concurrent.futures.Future': C++ takes nothing else
-      for std::future<void>, and Python has no other future that can be
-      waited for from another thread.
-    """
-    #  QThread *QThread::createThreadImpl(std::future<void> &&future)
-    #  Brought in here: ClassGenerator keeps a function written by hand,
-    #  and not a line at the top of the file bringing in for it.
-    from concurrent.futures import Future
-    from worktoy.waitaminute import TypeException
-    if not isinstance(future, Future):
-      raise TypeException('future', future, Future)
-    return QThread.create(future.result)

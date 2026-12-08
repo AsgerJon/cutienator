@@ -3,9 +3,10 @@ TestFunctionTemplatesRestTextViews tests the templates of Qt's views of
 text, written by hand on 2026-12-06 in QAnyStringView, QStringView,
 QLatin1String and QLatin1StringMatcher: 'arg' with any number of
 arguments, 'fromArray' with the length of what is given, 'tokenize' with
-a list for Qt's range, 'visit' with a callable, and Qt's inner steps
-'fromCharInternal', 'lengthHelperPointer',
-'isAsciiOnlyCharsAtCompileTime' and 'indexIn_helper'. They run against
+a list for Qt's range, 'visit' with a callable, and the view of one
+letter Qt's private 'fromCharInternal' makes, now the helper
+'_fromCharInternal' on Qt's public constructors (its other private inner
+steps went on 2026-12-08, Qt's public API alone). They run against
 the real target files. Where a check stands on a ritual the target files
 here do not have yet (the one written by hand on 2026-12-06 for 'arg'),
 it is skipped, saying so: the four horsemen build them.
@@ -50,6 +51,7 @@ class TestFunctionTemplatesRestTextViews(BaseTest):
   def test_a_view_keeps_its_letters(self) -> None:
     """A view made of a value nothing else holds reads it still, after
     much else was made and let go."""
+    from cutienator.cute import quint8
     from cutienator.QtCore import QAnyStringView, QChar, QStringView
     views = [
         QAnyStringView.fromArray('wide ' + 'w' * 40),
@@ -57,12 +59,13 @@ class TestFunctionTemplatesRestTextViews(BaseTest):
         QAnyStringView.fromArray(bytearray(b'row ' + b'r' * 40)),
         QAnyStringView.fromArray([QChar(0x41 + i, 0) for i in range(26)]),
         QStringView.fromArray('view ' + 'v' * 40),
-        QAnyStringView.fromCharInternal(QChar(0x51, 0)),
+        QAnyStringView._fromCharInternal(QChar(0x51, 0)),
+        QAnyStringView._fromCharInternal(quint8(0xE6)),
     ]
     held = self._churn()
     expected = [
         'wide ' + 'w' * 40, 'narrow ' + 'n' * 40, 'row ' + 'r' * 40,
-        'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'view ' + 'v' * 40, 'Q',
+        'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'view ' + 'v' * 40, 'Q', 'æ',
     ]
     self.assertEqual([view.toString() for view in views], expected)
     self.assertEqual(len(held), 128)
@@ -114,53 +117,6 @@ class TestFunctionTemplatesRestTextViews(BaseTest):
                    (ctypes.c_char * 2)(b'a', b'b')):
       with self.assertRaises(TypeError):
         QStringView.fromArray(narrow)
-
-  def test_length_to_the_first_zero(self) -> None:
-    """Letters are counted to the first of the number 0, each of the
-    size the type of the text says."""
-    from cutienator.QtCore import QAnyStringView
-    count = QAnyStringView.lengthHelperPointer
-    self.assertEqual(count('abc'), 3)
-    self.assertEqual(count('ab\x00cd'), 2)
-    self.assertEqual(count(''), 0)
-    #  A letter outside the plane is two letters of two bytes.
-    self.assertEqual(count('a\U0001F600'), 3)
-    self.assertEqual(count(b'abcd'), 4)
-    self.assertEqual(count(b'ab\x00cd'), 2)
-    self.assertEqual(count(b''), 0)
-    self.assertEqual(count(bytearray(b'abcde')), 5)
-    #  UTF-8 is counted in bytes.
-    self.assertEqual(count('hæ'.encode()), 3)
-    self.assertEqual(count('x' * 5000), 5000)
-    for refused in (5, None, 1.5, ['a'], object()):
-      with self.assertRaises(TypeError):
-        count(refused)
-
-  def test_ascii_only_at_compile_time(self) -> None:
-    """Qt answers only while C++ compiles: a call made while a program
-    runs gets False, whatever the letters."""
-    from cutienator.QtCore import QAnyStringView
-    ask = QAnyStringView.isAsciiOnlyCharsAtCompileTime
-    self.assertIs(ask(b'abc', 3), False)
-    self.assertIs(ask(bytearray(b'abc'), 3), False)
-    self.assertIs(ask('abc', 3), False)
-    self.assertIs(ask(b'\xe6', 1), False)
-    self.assertIs(ask(b'', 0), False)
-    for refused in (5, None, ['a'], object()):
-      with self.assertRaises(TypeError):
-        ask(refused, 1)
-    with self.assertRaises(OverflowError):
-      ask('abc', 2 ** 63)
-    with self.assertRaises(OverflowError):
-      ask('abc', -2 ** 63 - 1)
-    with self.assertRaises(TypeError):
-      ask('abc')
-    with self.assertRaises(TypeError):
-      ask('abc', 1.5)
-    #  'encodeType' gives no 'Tag.Latin1' for the same reason.
-    tags = QAnyStringView.Tag
-    encoded = QAnyStringView.encodeType(b'abc', 3)
-    self.assertEqual(encoded & tags.Unused.value, tags.Utf8.value)
 
   def test_arg_of_each_view(self) -> None:
     """The three views fill their markers by one function of Qt: the
@@ -368,51 +324,3 @@ class TestFunctionTemplatesRestTextViews(BaseTest):
         view.tokenize(',', loose, loose)
       with self.assertRaises(TypeError):
         view.tokenize(',', skip, loose, skip)
-
-  def test_matcher_inner_step(self) -> None:
-    """Qt's 'indexIn' is its inner step and nothing more: the same
-    answers, for the two views Qt's template takes and no other text."""
-    from cutienator.QtCore import (QByteArray, QLatin1String,
-                                   QLatin1StringMatcher, QStringView, Qt)
-    pattern = QLatin1String('lo')
-    matcher = QLatin1StringMatcher(pattern)
-    text = 'hello, hello'
-    latin = QLatin1String(text)
-    view = QStringView.fromArray(text)
-    for start, found in ((0, 3), (3, 3), (4, 10), (-3, 10), (11, -1),
-                         (12, -1), (99, -1)):
-      self.assertEqual(matcher.indexIn_helper(latin, start), found)
-      self.assertEqual(matcher.indexIn(latin, start), found)
-      self.assertEqual(matcher.indexIn_helper(text, start), found)
-      self.assertEqual(matcher.indexIn(text, start), found)
-      self.assertEqual(matcher.indexIn_helper(view, start), found)
-    self.assertEqual(matcher.indexIn_helper('abc', 0), -1)
-    upper = QLatin1String('LO')
-    loose = QLatin1StringMatcher(upper, Qt.CaseSensitivity.CaseInsensitive)
-    self.assertEqual(loose.indexIn_helper(text, 0), 3)
-    self.assertEqual(loose.indexIn_helper(latin, 5), 10)
-    self.assertEqual(loose.indexIn_helper(view, 5), 10)
-    for refused in (b'hello', bytearray(b'hello'), QByteArray(b'hello'),
-                    5, None, ['hello'], object()):
-      with self.assertRaises(TypeError):
-        matcher.indexIn_helper(refused, 0)
-    #  Qt's template has no number for 'from' where it is left out.
-    with self.assertRaises(TypeError):
-      matcher.indexIn_helper(text)
-    with self.assertRaises(TypeError):
-      matcher.indexIn_helper(text, 1.5)
-    #  A place below 0 counts from the end, down to the first letter: Qt
-    #  checks nothing, and would search the memory before the text.
-    for haystack in (text, latin, view):
-      self.assertEqual(matcher.indexIn_helper(haystack, -12), 3)
-      for before in (-13, -200, -2 ** 70):
-        with self.assertRaises(ValueError):
-          matcher.indexIn_helper(haystack, before)
-      for wide in (2 ** 63, 2 ** 70):
-        with self.assertRaises(OverflowError):
-          matcher.indexIn_helper(haystack, wide)
-      self.assertEqual(matcher.indexIn_helper(haystack, 2 ** 63 - 1), -1)
-    #  The size is in letters of two bytes.
-    self.assertEqual(matcher.indexIn_helper('\U0001F600lo', -4), 2)
-    with self.assertRaises(ValueError):
-      matcher.indexIn_helper('\U0001F600lo', -5)

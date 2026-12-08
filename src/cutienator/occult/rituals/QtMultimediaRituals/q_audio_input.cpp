@@ -1,17 +1,10 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtMultimedia/qaudioinput.h, Qt 6.12.0. Edited by hand on 2026-11-25:
-//  added by hand: 'ritual_callback_ZN11QAudioInput21setDisconnectFunctionESt
-//  8functionIFvvEE'. Kept as it is when the generator runs again.
-//  Edited by hand on 2026-12-06: ritual_cute_audio_input_set_disconnect_
-//  function, for QAudioInput.setDisconnectFunction, with the line bringing
-//  in std::shared_ptr for it.
+//  QtMultimedia/qaudioinput.h, Qt 6.12.0. Changes made here are lost.
 #include <QtMultimedia/qaudioinput.h>
 #include <QtCore/qstring.h>
 #include <QtMultimedia/qaudiodevice.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
-#include <functional>
-#include <memory>
 
 //  A QAudioInput that Python can take functions over in. Every QAudioInput
 //  Python makes is one. Each function below asks the Python
@@ -92,10 +85,10 @@ public:
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
     if (taken[0]) {
-      int handled = 0;
-      CuteQAudioInputCall0 call = reinterpret_cast<CuteQAudioInputCall0>(taken[0]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAudioInputCall0 cuteCall = reinterpret_cast<CuteQAudioInputCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -105,10 +98,10 @@ public:
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
     if (taken[1]) {
-      int handled = 0;
-      CuteQAudioInputCall1 call = reinterpret_cast<CuteQAudioInputCall1>(taken[1]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+      int cuteHandled = 0;
+      CuteQAudioInputCall1 cuteCall = reinterpret_cast<CuteQAudioInputCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -118,10 +111,10 @@ public:
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
     if (taken[2]) {
-      int handled = 0;
-      CuteQAudioInputCall2 call = reinterpret_cast<CuteQAudioInputCall2>(taken[2]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAudioInputCall2 cuteCall = reinterpret_cast<CuteQAudioInputCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -131,10 +124,10 @@ public:
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
     if (taken[3]) {
-      int handled = 0;
-      CuteQAudioInputCall3 call = reinterpret_cast<CuteQAudioInputCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAudioInputCall3 cuteCall = reinterpret_cast<CuteQAudioInputCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -144,10 +137,10 @@ public:
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
     if (taken[4]) {
-      int handled = 0;
-      CuteQAudioInputCall4 call = reinterpret_cast<CuteQAudioInputCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAudioInputCall4 cuteCall = reinterpret_cast<CuteQAudioInputCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -157,10 +150,10 @@ public:
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
     if (taken[5]) {
-      int handled = 0;
-      CuteQAudioInputCall5 call = reinterpret_cast<CuteQAudioInputCall5>(taken[5]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAudioInputCall5 cuteCall = reinterpret_cast<CuteQAudioInputCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -170,10 +163,10 @@ public:
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
     if (taken[6]) {
-      int handled = 0;
-      CuteQAudioInputCall6 call = reinterpret_cast<CuteQAudioInputCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+      int cuteHandled = 0;
+      CuteQAudioInputCall6 cuteCall = reinterpret_cast<CuteQAudioInputCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -340,8 +333,6 @@ void ritual_ZN11QAudioInput12mutedChangedEb(QAudioInput *self, bool muted) {
   self->mutedChanged(muted);
 }
 
-
-
 //  a Python function taken by a CuteQAudioInput, for the function named by
 //      the key
 extern "C" Q_DECL_EXPORT
@@ -357,51 +348,4 @@ bool ritual_take_QAudioInput(
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_QAudioInput() {
   return &QAudioInput::staticMetaObject;
-}
-
-//  void QAudioInput::setDisconnectFunction(std::function<void ()>
-//      disconnectFunction)
-extern "C" Q_DECL_EXPORT
-void ritual_callback_ZN11QAudioInput21setDisconnectFunctionESt8functionIFvvEE(
-    QAudioInput *self,
-    void *call,
-    void *context) {
-  auto function = reinterpret_cast<void (*)(void *)>(call);
-  self->setDisconnectFunction([function, context]() {
-    function(context);
-  });
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-
-
-//  void QAudioInput::setDisconnectFunction(std::function<void ()>
-//      disconnectFunction), written by hand on 2026-12-06, for
-//  QAudioInput.setDisconnectFunction: Qt's function with a functor of C++
-//  around two functions of C that Python hands over, and with C++'s empty
-//  function where 'call' is no address, as Python's None.
-//
-//  Qt holds the functor until it is handed the next one, or the
-//  QAudioInput is removed, and then calls it once and lets go of it.
-//  'call' gets 'key' when Qt calls the functor, and Python holds its
-//  function as long as Qt holds the functor: 'drop' is called with 'key'
-//  when the last copy of the functor goes. The shared pointer counts the
-//  copies, as Qt copies the functor before it calls it. The ritual made
-//  by hand on 2026-11-25 above, 'ritual_callback_...', never says when Qt
-//  lets go, so Python could not know how long to hold the function.
-extern "C" Q_DECL_EXPORT
-void ritual_cute_audio_input_set_disconnect_function(
-    QAudioInput *self,
-    void (*call)(void *),
-    void (*drop)(void *),
-    void *key) {
-  if (!call) {
-    self->setDisconnectFunction({});
-    return;
-  }
-  std::shared_ptr<void> held(key, drop);
-  self->setDisconnectFunction([call, held]() { call(held.get()); });
 }

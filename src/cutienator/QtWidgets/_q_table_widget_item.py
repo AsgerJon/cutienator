@@ -55,16 +55,14 @@ class QTableWidgetItem(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QTableWidgetItem that has a ritual and that Python
-  can call so far, 37 names in all: 'clone', 'tableWidget', 'row', 'column',
+  can call so far, 36 names in all: 'clone', 'tableWidget', 'row', 'column',
   'setSelected', 'isSelected', 'flags', 'setFlags', 'text', 'setText',
   'icon', 'setIcon', 'statusTip', 'setStatusTip', 'toolTip', 'setToolTip',
   'whatsThis', 'setWhatsThis', 'font', 'setFont', 'textAlignment',
   'setTextAlignment', 'background', 'setBackground', 'foreground',
   'setForeground', 'checkState', 'setCheckState', 'sizeHint', 'setSizeHint',
-  'data', 'setData', '__lt__', 'read', 'write', 'type', 'tableModel'. It can
-  be made from Python, in 4 ways; see '__init__'. The data members of Qt's
-  QTableWidgetItem that Python can read are attributes, 5 in all: 'rtti',
-  'values', 'view', 'd', 'itemFlags'; see the section 'NAMESPACE'.
+  'data', 'setData', '__lt__', 'read', 'write', 'type'. It can be made from
+  Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

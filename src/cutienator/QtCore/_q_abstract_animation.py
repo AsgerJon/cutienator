@@ -46,12 +46,12 @@ class QAbstractAnimation(QObject):
   -----------
 
   Every function of Qt's QAbstractAnimation that has a ritual and that Python
-  can call so far, 33 names in all: 'metaObject', 'tr', 'state', 'group',
+  can call so far, 32 names in all: 'metaObject', 'tr', 'state', 'group',
   'direction', 'setDirection', 'currentTime', 'currentLoopTime', 'loopCount',
   'setLoopCount', 'currentLoop', 'duration', 'totalDuration', 'finished',
   'stateChanged', 'currentLoopChanged', 'directionChanged', 'start', 'pause',
   'resume', 'setPaused', 'stop', 'setCurrentTime', 'event',
-  'updateCurrentTime', 'updateState', 'updateDirection', 'd_func',
+  'updateCurrentTime', 'updateState', 'updateDirection',
   'bindableCurrentLoop', 'bindableCurrentTime', 'bindableDirection',
   'bindableLoopCount', 'bindableState'. It can be made from Python, in 2
   ways; see '__init__'.
@@ -65,9 +65,6 @@ class QAbstractAnimation(QObject):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QAbstractAnimation::~QAbstractAnimation()': the destructor: Python
     never removes a C++ QAbstractAnimation.
-  - Qt's 'const QAbstractAnimationPrivate *QAbstractAnimation::d_func()
-    const': takes in Python what 'QAbstractAnimationPrivate
-    *QAbstractAnimation::d_func()' takes.
 
   What has no ritual
   ------------------

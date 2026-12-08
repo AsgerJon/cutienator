@@ -30,9 +30,6 @@
     ],
     "ritual_ZNK10QtTaskTree8QBarrier9isRunningEv": ["bool", "address"],
     "ritual_ZNK10QtTaskTree8QBarrier7currentEv": ["long long", "address"],
-    "ritual_ZN10QtTaskTree8QBarrier4doneENS_10DoneResultENS0_14QPrivateSignalE": [
-      "nothing", "address", "int"
-    ],
     "ritual_ZN10QtTaskTree8QBarrier5eventEP6QEvent": [
       "bool", "address", "address"
     ],

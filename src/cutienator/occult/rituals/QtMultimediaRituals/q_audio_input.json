@@ -1,8 +1,7 @@
 {
   "about": [
     "Written by dev_tooling.RitualGenerator from the records of",
-    "QtMultimedia/qaudioinput.h, Qt 6.12.0. Edited by hand: see the",
-    "ritual file."
+    "QtMultimedia/qaudioinput.h, Qt 6.12.0. Changes made here are lost."
   ],
   "sigils": {
     "ritual_ZNK11QAudioInput10metaObjectEv": ["address", "address"],
@@ -32,12 +31,6 @@
     ],
     "ritual_ZN11QAudioInput12mutedChangedEb": ["nothing", "address", "bool"],
     "ritual_take_QAudioInput": ["bool", "address", "chars", "address"],
-    "ritual_method_list_QAudioInput": ["address"],
-    "ritual_callback_ZN11QAudioInput21setDisconnectFunctionESt8functionIFvvEE": [
-      "nothing", "address", "address", "address"
-    ],
-    "ritual_cute_audio_input_set_disconnect_function": [
-      "nothing", "address", "address", "address", "address"
-    ]
+    "ritual_method_list_QAudioInput": ["address"]
   }
 }

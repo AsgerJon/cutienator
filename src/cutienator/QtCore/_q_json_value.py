@@ -62,9 +62,7 @@ class QJsonValue(CuteMixin, metaclass=MetaCute):
   'isArray', 'isObject', 'isUndefined', 'toBool', 'toInt', 'toInteger',
   'toDouble', 'toString', 'toStringView', 'toArray', 'toObject',
   '__getitem__', '__eq__', '__ne__', '__rlshift__'. It can be made from
-  Python, in 11 ways; see '__init__'. The data members of Qt's QJsonValue
-  that Python can read are attributes, 1 in all: 'value'; see the section
-  'NAMESPACE'.
+  Python, in 11 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

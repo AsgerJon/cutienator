@@ -50,16 +50,10 @@
     "ritual_own_ZNK12QWaveDecoder14bytesAvailableEv": [
       "long long", "address"
     ],
-    "ritual_own_ZN12QWaveDecoder8readDataEPcx": [
-      "long long", "address", "address", "long long"
-    ],
     "ritual_ZN12QWaveDecoder11formatKnownEv": ["nothing", "address"],
     "ritual_ZN12QWaveDecoder12parsingErrorEv": ["nothing", "address"],
     "ritual_ZN12QWaveDecoder11qt_metacallEN11QMetaObject4CallEiPPv": [
       "int", "address", "int", "int", "address"
-    ],
-    "ritual_own_ZN12QWaveDecoder9writeDataEPKcx": [
-      "long long", "address", "chars", "long long"
     ]
   }
 }

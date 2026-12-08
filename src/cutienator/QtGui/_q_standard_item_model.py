@@ -53,7 +53,7 @@ class QStandardItemModel(QAbstractItemModel):
   -----------
 
   Every function of Qt's QStandardItemModel that has a ritual and that Python
-  can call so far, 58 names in all: 'metaObject', 'tr', 'setItemRoleNames',
+  can call so far, 57 names in all: 'metaObject', 'tr', 'setItemRoleNames',
   'roleNames', 'index', 'parent', 'rowCount', 'columnCount', 'hasChildren',
   'data', 'multiData', 'setData', 'clearItemData', 'headerData',
   'setHeaderData', 'insertRows', 'insertColumns', 'removeRows',
@@ -66,8 +66,8 @@ class QStandardItemModel(QAbstractItemModel):
   'takeItem', 'takeRow', 'takeColumn', 'takeHorizontalHeaderItem',
   'takeVerticalHeaderItem', 'itemPrototype', 'setItemPrototype', 'findItems',
   'sortRole', 'setSortRole', 'mimeTypes', 'mimeData', 'dropMimeData',
-  'itemChanged', 'd_func', 'bindableSortRole'. It can be made from Python, in
-  3 ways; see '__init__'.
+  'itemChanged', 'bindableSortRole'. It can be made from Python, in 3 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,9 +78,6 @@ class QStandardItemModel(QAbstractItemModel):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QStandardItemModel::~QStandardItemModel()': the destructor: Python
     never removes a C++ QStandardItemModel.
-  - Qt's 'const QStandardItemModelPrivate *QStandardItemModel::d_func()
-    const': takes in Python what 'QStandardItemModelPrivate
-    *QStandardItemModel::d_func()' takes.
 
   What has no ritual
   ------------------

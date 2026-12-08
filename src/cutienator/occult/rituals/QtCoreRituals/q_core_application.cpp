@@ -749,12 +749,6 @@ void ritual_ZN16QCoreApplication4exitEi(int retcode) {
 #endif  // !defined(QT_NO_QOBJECT)
 
 #if !defined(QT_NO_QOBJECT)
-//  void QCoreApplication::aboutToQuit(QPrivateSignal a0)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN16QCoreApplication11aboutToQuitENS_14QPrivateSignalE(
-    QCoreApplication *self) {
-  self->aboutToQuit(QCoreApplication::QPrivateSignal());
-}
 #endif  // !defined(QT_NO_QOBJECT)
 
 #if !defined(QT_NO_QOBJECT)

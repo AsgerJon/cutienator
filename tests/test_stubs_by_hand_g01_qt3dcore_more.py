@@ -136,35 +136,6 @@ class TestStubsByHandG01Qt3dcoreMore(BaseTest):
     self.assertEqual(len(ran), 102)
     self.assertNotIn(address, held)
 
-  def test_jobs_to_execute(self) -> None:
-    """Qt's own gives no jobs, a list; a time beyond a qint64 is refused
-    before C++."""
-    from cutienator.Qt3DCore import Qt3DCore
-    aspect = self._orSkip(lambda: Qt3DCore.QAbstractAspect())
-    self.assertEqual(self._orSkip(lambda: aspect.jobsToExecute(0)), [])
-    self.assertEqual(aspect.jobsToExecute(-2 ** 63), [])
-    self.assertEqual(aspect.jobsToExecute(2 ** 63 - 1), [])
-    with self.assertRaises(OverflowError):
-      aspect.jobsToExecute(2 ** 63)
-    with self.assertRaises(OverflowError):
-      aspect.jobsToExecute(-2 ** 63 - 1)
-    with self.assertRaises(DispatchException):
-      aspect.jobsToExecute('now')
-
-  def test_jobs_of_qt(self) -> None:
-    """A job Qt gave as a shared pointer: its dependencies, and handed to
-    'scheduleSingleShotJob' by the pointer it holds."""
-    from cutienator.Qt3DCore import Qt3DCore
-    core = self._orSkip(lambda: Qt3DCore.QCoreAspect())
-    core.onRegistered()
-    job = core.calculateBoundingVolumeJob()
-    self.assertIsInstance(job, Qt3DCore.QAspectJob)
-    self.assertFalse(job.uglySide.isOurs())
-    self.assertEqual(self._orSkip(lambda: job.dependencies()), [])
-    other = Qt3DCore.QAbstractAspect()
-    other.scheduleSingleShotJob(job)
-    other.scheduleSingleShotJob(None)
-
   def test_dependencies_of_a_new_job(self) -> None:
     """A job Python made waits for nothing: an empty list."""
     from cutienator.Qt3DCore import Qt3DCore

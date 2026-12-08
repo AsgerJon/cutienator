@@ -38,9 +38,6 @@
     "ritual_ZN12QChronoTimer18bindableSingleShotEv": ["address", "address"],
     "ritual_ZN12QChronoTimer5startEv": ["nothing", "address"],
     "ritual_ZN12QChronoTimer4stopEv": ["nothing", "address"],
-    "ritual_ZN12QChronoTimer7timeoutENS_14QPrivateSignalE": [
-      "nothing", "address"
-    ],
     "ritual_ZN12QChronoTimer10timerEventEP11QTimerEvent": [
       "nothing", "address", "address"
     ],

@@ -374,20 +374,21 @@ class QAudioBuffer(CuteMixin, metaclass=MetaCute):
 
   def data(self) -> memoryview:
     """
-    Calls Qt's 'void *QAudioBuffer::data()', and gives the bytes of the
-    sound it points at as a 'memoryview', which Python can read and
-    write.
+    Calls Qt's template 'T *QAudioBuffer::data<T>()' for 'unsigned char',
+    and gives the bytes of the sound it points at as a 'memoryview', which
+    Python can read and write.
 
     Qt's own words: https://doc.qt.io/qt-6/qaudiobuffer.html#data
 
     Written by hand on 2026-11-28, and kept by hand: 'ClassGenerator'
     writes no function that gives 'void *'; see
-    'bin/dev_tooling/by_hand.txt'.
+    'bin/dev_tooling/by_hand.txt'. On Qt's public template since
+    2026-12-08: the untyped 'data()' it stood on is private.
 
-    It is Qt's 'data()', not 'data() const': as in C++ on a buffer that
-    is not const, the buffer first gets bytes of its own, where it shares
-    them with another QAudioBuffer, so what is written into the view
-    changes this buffer alone.
+    It is Qt's 'data<T>()', not 'data<T>() const': as in C++ on a buffer
+    that is not const, the buffer first gets bytes of its own, where it
+    shares them with another QAudioBuffer, so what is written into the
+    view changes this buffer alone.
 
     The view is 'byteCount' long: 'frameCount' frames, each of
     'channelCount' samples of the 'sampleFormat' of its 'format', one
@@ -403,8 +404,8 @@ class QAudioBuffer(CuteMixin, metaclass=MetaCute):
       The bytes of the sound, of the format 'B'. Empty for a buffer that
       is not valid, which has no bytes and for which Qt gives no pointer.
     """
-    #  void *QAudioBuffer::data()
-    address = self.uglySide.call('ritual_ZN12QAudioBuffer4dataEv')
+    #  T *QAudioBuffer::data<unsigned char>()
+    address = self.uglySide.call('ritual_ZN12QAudioBuffer4dataIhEEPT_v')
     size = self.byteCount()
     if not address or not size:
       return memoryview(bytearray())

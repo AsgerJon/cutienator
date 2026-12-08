@@ -3,6 +3,9 @@
 //  the config header of QtTools is included before the first #if,
 //  as QT_CONFIG(fullqthelp) is defined there. Kept as it is when
 //  the generator runs again.
+//  Edited by hand on 2026-12-08 (Qt's public API alone): taken out, the
+//  rituals of insertContents, of the private constructor and of the private
+//  data member d, which Qt declares private.
 #include <QtCore/qglobal.h>
 #include <QtHelp/qhelp_global.h>
 #include <QtTools/qttools-config.h>
@@ -1242,20 +1245,6 @@ void ritual_ZN17QHelpContentModel15contentsCreatedEv(
   self->contentsCreated();
 }
 
-//  void QHelpContentModel::insertContents()
-extern "C" Q_DECL_EXPORT
-void ritual_ZN17QHelpContentModel14insertContentsEv(
-    QHelpContentModel *self) {
-  self->insertContents();
-}
-
-//  QHelpContentModel::QHelpContentModel(QHelpEngineCore *helpEngine)
-extern "C" Q_DECL_EXPORT
-QHelpContentModel *ritual_ZN17QHelpContentModelC1EP15QHelpEngineCore(
-    QHelpEngineCore *helpEngine) {
-  return new CuteQHelpContentModel(helpEngine);
-}
-
 //  a Python function taken by a CuteQHelpContentModel, for the function
 //      named by the key
 extern "C" Q_DECL_EXPORT
@@ -1329,20 +1318,5 @@ int ritual_own_ZNK17QHelpContentModel11columnCountERK11QModelIndex(
 //  in the place of an address and a count.
 
 #if QT_CONFIG(fullqthelp)
-
-//  reads the data member QHelpContentModelPrivate * QHelpContentModel::d
-extern "C" Q_DECL_EXPORT
-QHelpContentModelPrivate *ritual_get_17QHelpContentModel1d(
-    QHelpContentModel *self) {
-  return self->d;
-}
-
-//  writes the data member QHelpContentModelPrivate * QHelpContentModel::d
-extern "C" Q_DECL_EXPORT
-void ritual_set_17QHelpContentModel1d(
-    QHelpContentModel *self,
-    QHelpContentModelPrivate *value) {
-  self->d = value;
-}
 
 #endif  // QT_CONFIG(fullqthelp)

@@ -51,14 +51,14 @@ class QSqlTableModel(QSqlQueryModel):
   -----------
 
   Every function of Qt's QSqlTableModel that has a ritual and that Python can
-  call so far, 47 names in all: 'metaObject', 'tr', 'd_func', 'setTable',
-  'tableName', 'flags', 'record', 'data', 'setData', 'clearItemData',
-  'headerData', 'isDirty', 'clear', 'setEditStrategy', 'editStrategy',
-  'primaryKey', 'database', 'fieldIndex', 'sort', 'setSort', 'filter',
-  'setFilter', 'rowCount', 'removeColumns', 'removeRows', 'insertRows',
-  'insertRecord', 'setRecord', 'revertRow', 'select', 'selectRow', 'submit',
-  'revert', 'submitAll', 'revertAll', 'primeInsert', 'beforeInsert',
-  'beforeUpdate', 'beforeDelete', 'updateRowInTable', 'insertRowIntoTable',
+  call so far, 46 names in all: 'metaObject', 'tr', 'setTable', 'tableName',
+  'flags', 'record', 'data', 'setData', 'clearItemData', 'headerData',
+  'isDirty', 'clear', 'setEditStrategy', 'editStrategy', 'primaryKey',
+  'database', 'fieldIndex', 'sort', 'setSort', 'filter', 'setFilter',
+  'rowCount', 'removeColumns', 'removeRows', 'insertRows', 'insertRecord',
+  'setRecord', 'revertRow', 'select', 'selectRow', 'submit', 'revert',
+  'submitAll', 'revertAll', 'primeInsert', 'beforeInsert', 'beforeUpdate',
+  'beforeDelete', 'updateRowInTable', 'insertRowIntoTable',
   'deleteRowFromTable', 'orderByClause', 'selectStatement', 'setPrimaryKey',
   'indexInQuery', 'primaryValues'. It can be made from Python, in 2 ways; see
   '__init__'.
@@ -70,8 +70,6 @@ class QSqlTableModel(QSqlQueryModel):
     inner workings.
   - Qt's 'int QSqlTableModel::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QSqlTableModelPrivate *QSqlTableModel::d_func() const': takes
-    in Python what 'QSqlTableModelPrivate *QSqlTableModel::d_func()' takes.
   - Qt's 'QSqlTableModel::~QSqlTableModel()': the destructor: Python never
     removes a C++ QSqlTableModel.
 

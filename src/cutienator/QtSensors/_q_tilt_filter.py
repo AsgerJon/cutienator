@@ -190,7 +190,7 @@ class QTiltFilter(QSensorFilter):
       object.
     """
     #  bool QTiltFilter::filter(QSensorReading *reading)
-    ritual = 'ritual_ZN11QTiltFilter6filterEP14QSensorReading'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN11QTiltFilter6filterEP14QSensorReading'
-    return self.uglySide.call(ritual, self._addressOf(reading))
+    return self.uglySide.call(
+        'ritual_ZN11QTiltFilter6filterEP14QSensorReading',
+        self._addressOf(reading),
+    )

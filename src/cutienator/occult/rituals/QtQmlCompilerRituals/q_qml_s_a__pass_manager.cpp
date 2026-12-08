@@ -1,8 +1,5 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtQmlCompiler/qqmlsa.h, Qt 6.12.0. Changes made here are lost, save
-//  'ritual_cute_pass_manager_bindings_count',
-//  'ritual_cute_pass_manager_bindings_take', written by hand on 2026-12-06
-//  and kept by hand; see bin/dev_tooling/by_hand.txt.
+//  QtQmlCompiler/qqmlsa.h, Qt 6.12.0. Changes made here are lost.
 #include <QtQmlCompiler/qqmlsa.h>
 #include <QtCore/qanystringview.h>
 #include <QtCore/qstring.h>
@@ -110,37 +107,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_drop_QQmlSA_PassManager__ssp_QQmlSA_PropertyPass(
     std::shared_ptr<QQmlSA::PropertyPass> *self) {
   delete self;
-}
-
-//  How many bindings a std::unordered_map<quint32, Binding> Python holds
-//  has, written by hand on 2026-12-06 for
-//  'QQmlSA.PassManager.bindingsByLocation'. Python holds the map the
-//  ritual of 'bindingsByLocation' made, asks its size here, and makes room
-//  for that many entries before 'ritual_cute_pass_manager_bindings_take'.
-extern "C" Q_DECL_EXPORT
-qsizetype ritual_cute_pass_manager_bindings_count(
-    const std::unordered_map<quint32, QQmlSA::Binding> *self) {
-  return qsizetype(self->size());
-}
-
-//  The entries of a std::unordered_map<quint32, Binding> Python holds,
-//  written by hand on 2026-12-06 for
-//  'QQmlSA.PassManager.bindingsByLocation': each key, the offset of a
-//  binding in the file, goes to 'keys', and a copy of its binding, made
-//  here for Python to own, to 'bindings', both arrays of the length
-//  'ritual_cute_pass_manager_bindings_count' gave. The map stays as it is;
-//  Python drops it afterwards, by the drop ritual of the map above.
-extern "C" Q_DECL_EXPORT
-void ritual_cute_pass_manager_bindings_take(
-    const std::unordered_map<quint32, QQmlSA::Binding> *self,
-    quint32 *keys,
-    QQmlSA::Binding **bindings) {
-  qsizetype index = 0;
-  for (const auto &entry : *self) {
-    keys[index] = entry.first;
-    bindings[index] = new QQmlSA::Binding(entry.second);
-    ++index;
-  }
 }
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals

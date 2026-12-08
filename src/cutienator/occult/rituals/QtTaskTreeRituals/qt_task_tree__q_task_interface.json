@@ -23,9 +23,6 @@
     "ritual_ZN10QtTaskTree14QTaskInterface10reportDoneENS_10DoneResultE": [
       "nothing", "address", "int"
     ],
-    "ritual_ZN10QtTaskTree14QTaskInterface4doneENS_10DoneResultENS0_14QPrivateSignalE": [
-      "nothing", "address", "int"
-    ],
     "ritual_ZN10QtTaskTree14QTaskInterface5eventEP6QEvent": [
       "bool", "address", "address"
     ]

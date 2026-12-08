@@ -48,13 +48,12 @@ class QCanvasBoxShadow(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCanvasBoxShadow that has a ritual and that Python
-  can call so far, 24 names in all: 'rect', 'setRect', 'boundingRect',
+  can call so far, 23 names in all: 'rect', 'setRect', 'boundingRect',
   'radius', 'setRadius', 'blur', 'setBlur', 'spread', 'setSpread', 'color',
   'setColor', 'topLeftRadius', 'setTopLeftRadius', 'topRightRadius',
   'setTopRightRadius', 'bottomLeftRadius', 'setBottomLeftRadius',
   'bottomRightRadius', 'setBottomRightRadius', 'swap', '__eq__', '__ne__',
-  'detach', '__rlshift__'. It can be made from Python, in 5 ways; see
-  '__init__'.
+  '__rlshift__'. It can be made from Python, in 5 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

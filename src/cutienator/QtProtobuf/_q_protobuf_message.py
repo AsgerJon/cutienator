@@ -50,11 +50,10 @@ class QProtobufMessage(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QProtobufMessage that has a ritual and that Python
-  can call so far, 13 names in all: 'property', 'setProperty',
+  can call so far, 10 names in all: 'property', 'setProperty',
   'unknownFieldNumbers', 'unknownFieldData', 'serialize', 'deserialize',
-  'propertyOrdering', 'swap', 'metaObject', '__eq__', '__ne__', 'd_func',
-  'constructByName'. It can be made from Python, in 3 ways; see
-  '__init__'.
+  'swap', '__eq__', '__ne__', 'constructByName'. It can be made from Python,
+  in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,9 +69,6 @@ class QProtobufMessage(CuteMixin, metaclass=MetaCute):
     takes a type Python has no way to hand over yet.
   - Qt's 'QProtobufMessage &QProtobufMessage::operator=(QProtobufMessage
     &&other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'const QProtobufMessagePrivate *QProtobufMessage::d_func() const':
-    takes in Python what 'QProtobufMessagePrivate
-    *QProtobufMessage::d_func()' takes.
 
   What has no ritual
   ------------------

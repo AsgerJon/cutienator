@@ -47,9 +47,6 @@
     "ritual_own_ZNK17QOffscreenSurface11surfaceTypeEv": ["int", "address"],
     "ritual_own_ZNK17QOffscreenSurface6formatEv": ["address", "address"],
     "ritual_own_ZNK17QOffscreenSurface4sizeEv": ["address", "address"],
-    "ritual_own_ZNK17QOffscreenSurface13surfaceHandleEv": [
-      "address", "address"
-    ],
     "ritual_ZNK17QOffscreenSurface15nativeInterfaceIN16QNativeInterface24QAndroidOffscreenSurfaceENS1_7Private15NativeInterfaceIS2_EES_Lb1EEEPT_v": [
       "address", "address"
     ]

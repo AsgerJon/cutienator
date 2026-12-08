@@ -178,31 +178,3 @@ class TestStubsByHandG02QtCanvasPainterMore(BaseTest):
     self.assertAlmostEqual(b, 0.1)
     with self.assertRaises(TypeError):
       series.bestFitLineEquation(True)
-
-  def test_offscreen_canvas_detach(self) -> None:
-    """detach gives a canvas data of its own where others share them,
-    and does nothing where nobody does."""
-    from cutienator.cute import CuteMixin
-    from cutienator.QtCanvasPainter import QCanvasOffscreenCanvas
-
-    def dataOf(canvas: Any) -> int:
-      """The address of the shared data: the canvas holds only 'd'."""
-      address = CuteMixin._valueOf(canvas)
-      return ctypes.c_void_p.from_address(address).value
-
-    first = self._orSkip(QCanvasOffscreenCanvas)
-    self._orSkip(first.isNull)
-    second = QCanvasOffscreenCanvas(first)
-    self.assertEqual(dataOf(first), dataOf(second))
-    alone = dataOf(first)
-    self._orSkip(second.detach)
-    self.assertNotEqual(dataOf(first), dataOf(second))
-    self.assertEqual(dataOf(first), alone)
-    self.assertTrue(first == second)
-    self.assertEqual(first.fillColor(), second.fillColor())
-    own = dataOf(second)
-    second.detach()
-    self.assertEqual(dataOf(second), own)
-    first.detach()
-    self.assertEqual(dataOf(first), alone)
-    self.assertTrue(second.isNull())

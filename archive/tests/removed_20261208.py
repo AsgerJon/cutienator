@@ -1405,192 +1405,6 @@
 
 
 #  From tests/test_function_templates_rest_meta.py, class TestFunctionTemplatesRestMeta:
-  def test_emplace_values_of_python(self) -> None:
-    """A new value of each type Python has as its own, of nothing and of
-    one value; a number comes back in place."""
-    from cutienator.QtCore import QVariant
-    box = QVariant('before')
-    whole = box.emplace(7, int)
-    self.assertEqual((box.typeName(), box.value()), ('int', 7))
-    self.assertFalse(box.isNull())
-    whole.value = 9
-    self.assertEqual(box.value(), 9)
-    self.assertEqual(box.emplace(int).value, 0)
-    self.assertEqual((box.typeName(), box.value()), ('int', 0))
-    self.assertEqual(box.emplace(True, int).value, 1)
-    self.assertEqual(box.emplace(-2 ** 31, int).value, -2 ** 31)
-    self.assertEqual(box.emplace(2.5, float).value, 2.5)
-    self.assertEqual((box.typeName(), box.value()), ('double', 2.5))
-    self.assertEqual(box.emplace(3, float).value, 3.0)
-    self.assertEqual(box.emplace(float).value, 0.0)
-    self.assertIs(box.emplace(1, bool).value, True)
-    self.assertEqual((box.typeName(), box.value()), ('bool', True))
-    self.assertIs(box.emplace(bool).value, False)
-    self.assertEqual(box.emplace('text', str), 'text')
-    self.assertEqual((box.typeName(), box.value()), ('QString', 'text'))
-    self.assertEqual(box.emplace(str), '')
-    self.assertEqual(box.typeName(), 'QString')
-    self.assertEqual(box.emplace(b'by', bytes), b'by')
-    self.assertEqual((box.typeName(), box.value()), ('QByteArray', b'by'))
-    self.assertEqual(box.emplace(['a', 'b'], list), ['a', 'b'])
-    self.assertEqual(box.typeName(), 'QVariantList')
-    self.assertEqual(box.emplace([1, 'b', 2.5], list), [1, 'b', 2.5])
-    self.assertEqual(box.emplace(list), [])
-    self.assertEqual(box.emplace({'k': 1}, dict), {'k': 1})
-    self.assertEqual(box.typeName(), 'QVariantMap')
-    self.assertEqual(box.value(), {'k': 1})
-    self.assertEqual(box.emplaceImpl(5, int).value, 5)
-
-
-#  From tests/test_function_templates_rest_meta.py, class TestFunctionTemplatesRestMeta:
-  def test_emplace_sized_numbers_and_enums(self) -> None:
-    """A sized number is the number of C++ of its width; an enum is
-    made of one member of it."""
-    from cutienator.cute import qint64, quint8, quint32
-    from cutienator.QtCore import QVariant, Qt
-    box = QVariant()
-    small = box.emplace(200, quint8)
-    self.assertEqual((box.typeName(), box.value()), ('uchar', 200))
-    small.value = 201
-    self.assertEqual(box.value(), 201)
-    self.assertEqual(box.emplace(2 ** 40, qint64).value, 2 ** 40)
-    self.assertEqual(box.typeName(), 'qlonglong')
-    self.assertEqual(box.emplace(quint32).value, 0)
-    self.assertEqual(box.typeName(), 'uint')
-    turned = box.emplace(Qt.Orientation.Vertical, Qt.Orientation)
-    self.assertEqual(box.typeName(), 'Qt::Orientation')
-    self.assertEqual(turned.value, Qt.Orientation.Vertical.value)
-    self.assertEqual(box.value(Qt.Orientation), Qt.Orientation.Vertical)
-    self.assertEqual(box.emplace(Qt.Orientation).value, 0)
-    joined = Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignTop
-    self.assertEqual(box.emplace(joined, Qt.AlignmentFlag).value, 33)
-    self.assertEqual(box.value(int), 33)
-
-
-#  From tests/test_function_templates_rest_meta.py, class TestFunctionTemplatesRestMeta:
-  def test_emplace_values_of_qt(self) -> None:
-    """A value of a class of Qt is made by its own constructors and
-    comes back in place; a QVariant may hold a QVariant."""
-    from cutienator.QtCore import QPoint, QRect, QUrl, QVariant
-    box = QVariant('before')
-    point = box.emplace(3, 4, QPoint)
-    self.assertEqual(box.typeName(), 'QPoint')
-    self.assertEqual((box.value().x(), box.value().y()), (3, 4))
-    point.setX(11)
-    self.assertEqual(box.value().x(), 11)
-    self.assertEqual(box.emplace(QPoint).isNull(), True)
-    self.assertEqual(box.emplace(1, 2, 3, 4, QRect).width(), 3)
-    self.assertEqual(box.typeName(), 'QRect')
-    self.assertEqual(
-        box.emplace('https://a.b/c', QUrl).toString(), 'https://a.b/c')
-    self.assertEqual(box.value().host(), 'a.b')
-    inner = box.emplace(QVariant(5), QVariant)
-    self.assertEqual(box.typeName(), 'QVariant')
-    self.assertEqual((inner.typeName(), inner.value()), ('int', 5))
-    #  A value in the box itself is copied before the box lets go of it.
-    box.emplace(3, 4, QPoint)
-    again = box.emplace(box.typedData(QPoint), QPoint)
-    self.assertEqual((again.x(), again.y()), (3, 4))
-
-
-#  From tests/test_function_templates_rest_meta.py, class TestFunctionTemplatesRestMeta:
-  def test_emplace_memory(self) -> None:
-    """A value too large to lie inside the box has memory of its own:
-    another box sharing it keeps the old value, and a box alone has the
-    new value put in the memory it has."""
-    from cutienator.QtCore import QLineF, QRectF, QVariant
-    box = QVariant()
-    box.emplace(1, 2, 3, 4, QLineF)
-    other = QVariant(box)
-    #  The copy is made at its first use: now, before the box changes.
-    self.assertEqual(other.typeName(), 'QLineF')
-    self.assertFalse(box.isDetached())
-    rect = box.emplace(5, 6, 7, 8, QRectF)
-    self.assertEqual((rect.x(), rect.width()), (5.0, 7.0))
-    self.assertEqual(other.typeName(), 'QLineF')
-    self.assertEqual(other.value().x1(), 1.0)
-    self.assertEqual((box.typeName(), box.value().height()), ('QRectF', 8.0))
-    self.assertTrue(box.isDetached())
-    place = box.data()
-    line = box.emplace(9, 8, 7, 6, QLineF)
-    self.assertEqual(box.data(), place)
-    self.assertEqual((line.x1(), box.value().y2()), (9.0, 6.0))
-    self.assertFalse(box.isNull())
-
-
-#  From tests/test_function_templates_rest_meta.py, class TestFunctionTemplatesRestMeta:
-  def test_emplace_objects(self) -> None:
-    """A QObject class stands for the address of an object, as the box
-    'fromValue' makes of one holds it."""
-    from cutienator.QtCore import QObject, QTimer, QVariant
-    timer = QTimer()
-    box = QVariant(5)
-    place = box.emplace(timer, QTimer)
-    self.assertEqual(box.typeName(), 'QObject*')
-    self.assertEqual(place.value, timer._addressAs('QObject'))
-    self.assertIs(box.value(), timer)
-    self.assertIs(box.value(QTimer), timer)
-    self.assertIsNone(box.emplace(None, QObject).value)
-    self.assertEqual(box.typeName(), 'QObject*')
-    self.assertIsNone(box.value())
-    self.assertIsNone(box.emplace(QTimer).value)
-
-
-#  From tests/test_function_templates_rest_meta.py, class TestFunctionTemplatesRestMeta:
-  def test_emplace_refused(self) -> None:
-    """What the C++ compiler refuses is refused before C++, and the box
-    keeps what it held."""
-    from cutienator.cute import quint8
-    from cutienator.QtCore import QObject, QPoint, QTimer, QVariant, Qt
-    box = QVariant()
-    box.emplace(3, 4, QPoint)
-    refused = (
-        (TypeError, (5,)), (TypeError, ()), (TypeError, ('a', QPoint)),
-        (TypeError, (1, 2, 3, QPoint)), (TypeError, ('5', int)),
-        (TypeError, (2.5, int)), (TypeError, (1, 2, int)),
-        (OverflowError, (2 ** 31, int)), (OverflowError, (300, quint8)),
-        (OverflowError, (-1, quint8)), (TypeError, (2.5, quint8)),
-        (TypeError, ('1', float)), (TypeError, (5, str)),
-        (TypeError, ('a', 'b', str)), (TypeError, ('a', bytes)),
-        (TypeError, ((1, 2), list)), (TypeError, ({1: 2}, dict)),
-        (TypeError, (2, Qt.Orientation)),
-        (TypeError, (Qt.AlignmentFlag.AlignLeft, Qt.Orientation)),
-        (TypeError, (QObject(), QTimer)), (TypeError, (5, QTimer)),
-        (TypeError, (object,)), (TypeError, (5, object)),
-    )
-    for error, args in refused:
-      with self.assertRaises(error, msg=repr(args)):
-        box.emplace(*args)
-      self.assertEqual(box.typeName(), 'QPoint', msg=repr(args))
-      self.assertEqual(box.value().x(), 3, msg=repr(args))
-    with self.assertRaises(TypeError):
-      box.emplaceImpl(5)
-
-
-#  From tests/test_function_templates_rest_meta.py, class TestFunctionTemplatesRestMeta:
-  def test_verify_what_qt_cannot_copy(self) -> None:
-    """A class whose values Qt cannot copy, as QJSManagedValue, is
-    refused in the words of Qt's 'static_assert', and 'emplace' of it
-    leaves the box as it was."""
-    from cutienator.QtCore import QMetaType, QUrl, QVariant
-    from cutienator.QtQml import QJSEngine, QJSManagedValue
-    engine = QJSEngine()
-    #  A conversion Qt refuses has it look at the type, which tells Qt
-    #  its name.
-    with self.assertRaises(TypeError):
-      engine.coerceValue(5, QUrl)
-    found = self._orSkip(lambda: QMetaType.fromType(QJSManagedValue))
-    self.assertFalse(found.isCopyConstructible())
-    box = QVariant(5)
-    with self.assertRaises(TypeError) as caught:
-      box.verifySuitableForEmplace(QJSManagedValue)
-    self.assertIn('copyable', str(caught.exception))
-    with self.assertRaises(TypeError):
-      box.emplace(QJSManagedValue)
-    self.assertEqual((box.typeName(), box.value()), ('int', 5))
-
-
-#  From tests/test_function_templates_rest_meta.py, class TestFunctionTemplatesRestMeta:
   def test_pair_of_numbers(self) -> None:
     """Each member of a pair of two ints, as Qt's own instance of the
     template for that pair gives it."""
@@ -1751,44 +1565,6 @@
 
 
 #  From tests/test_function_templates_rest_opcua_serialbus.py, class TestFunctionTemplatesRestOpcuaSerialbus:
-  def test_modbus_encode_and_decode_data(self) -> None:
-    """Any number of numbers and lists of numbers, written as the data
-    and read back, each of its own class."""
-    from cutienator.cute import quint8, quint16
-    from cutienator.QtCore import QList
-    from cutienator.QtSerialBus import QModbusPdu
-    pdu = QModbusPdu()
-    self._orSkip(lambda: pdu.encodeData(quint16(100), quint8(2)))
-    self.assertEqual(bytes(pdu.data()), b'\x00\x64\x02')
-    self.assertEqual(pdu.dataSize(), 3)
-    address, count = pdu.decodeData(quint16, quint8)
-    self.assertEqual((address, count), (100, 2))
-    self.assertIs(type(address), quint16)
-    self.assertIs(type(count), quint8)
-    self.assertEqual(pdu.decodeData(quint8, quint8, quint8, quint8),
-                     (0, 100, 2, 0))
-    self.assertEqual(pdu.decodeData(), ())
-    pdu.encodeData(QList['quint16']([1, 65535]), quint8(255),
-                   QList['quint8']([0, 7]), QList['quint8']())
-    self.assertEqual(bytes(pdu.data()), bytes.fromhex('0001ffffff0007'))
-    self.assertEqual(
-        pdu.decodeData(quint16, quint16, quint8, quint8, quint8),
-        (1, 65535, 255, 0, 7))
-    pdu.encodeData()
-    self.assertEqual(bytes(pdu.data()), b'')
-    self.assertEqual(pdu.decodeData(quint16, quint8), (0, 0))
-    pdu.encode(quint8(1), quint8(2))
-    self.assertEqual(bytes(pdu.data()), b'\x01\x02')
-
-    class Wide(quint16):
-      """A class of the user's own, a quint16 all the same."""
-
-    pdu.encodeData(Wide(300))
-    self.assertEqual(bytes(pdu.data()), b'\x01\x2c')
-    self.assertIs(type(pdu.decodeData(Wide)[0]), Wide)
-
-
-#  From tests/test_function_templates_rest_opcua_serialbus.py, class TestFunctionTemplatesRestOpcuaSerialbus:
   def test_modbus_streams(self) -> None:
     """Qt's templates of one number or one list and a stream."""
     from cutienator.cute import quint8, quint16
@@ -1813,51 +1589,6 @@
     self.assertEqual(found, 5)
     self.assertIs(type(found), quint8)
     self.assertEqual(pdu.decode(reader, quint16), 0)
-
-
-#  From tests/test_function_templates_rest_opcua_serialbus.py, class TestFunctionTemplatesRestOpcuaSerialbus:
-  def test_modbus_request_and_response(self) -> None:
-    """A request and a response, as a program of Modbus makes them."""
-    from cutienator.cute import quint8, quint16
-    from cutienator.QtCore import QByteArray
-    from cutienator.QtSerialBus import (QModbusPdu, QModbusRequest,
-                                        QModbusResponse)
-    code = QModbusPdu.FunctionCode.ReadHoldingRegisters
-    request = QModbusRequest(code, QByteArray())
-    self._orSkip(lambda: request.encodeData(quint16(0x6b), quint16(3)))
-    self.assertEqual(bytes(request.data()), bytes.fromhex('006b0003'))
-    self.assertTrue(request.isValid())
-    self.assertEqual(request.decodeData(quint16, quint16), (0x6b, 3))
-    response = QModbusResponse(code, QByteArray(bytes([4, 0, 10, 1, 2])))
-    self.assertEqual(response.decodeData(quint8, quint16, quint16),
-                     (4, 10, 258))
-
-
-#  From tests/test_function_templates_rest_opcua_serialbus.py, class TestFunctionTemplatesRestOpcuaSerialbus:
-  def test_modbus_refusals(self) -> None:
-    """What Qt's 'static_assert' refuses is refused before C++, and the
-    data stays as it was."""
-    from cutienator.cute import qint16, quint8, quint16, quint32
-    from cutienator.QtCore import QByteArray, QList
-    from cutienator.QtSerialBus import QModbusPdu
-    pdu = QModbusPdu()
-    for wrong in ((5,), (quint16(1), 5), (True,), (2.5,), ([quint8(1)],),
-                  (qint16(1),), (quint32(1),), (QList[int]([1]),),
-                  (None,), ('a',), (quint16,), (QByteArray(b'a'), 1)):
-      with self.assertRaises(TypeError):
-        pdu.encodeData(*wrong)
-      with self.assertRaises(TypeError):
-        pdu.encode(*wrong)
-    for wrong in ((quint16(1),), (int,), (bool,), (5,), (qint16,),
-                  (quint16, None), ('quint8',)):
-      with self.assertRaises(TypeError):
-        pdu.decodeData(*wrong)
-      with self.assertRaises(TypeError):
-        pdu.decode(*wrong)
-    self._orSkip(lambda: pdu.encodeData(quint8(7)))
-    with self.assertRaises(TypeError):
-      pdu.encodeData(quint8(1), 2)
-    self.assertEqual(bytes(pdu.data()), b'\x07')
 
 
 #  From tests/test_function_templates_rest_text_bytes.py, class TestFunctionTemplatesRestTextBytes:
@@ -1902,68 +1633,6 @@
       QBitArray.bitLocation(5, 0)
     with self.assertRaises(DispatchException):
       QBitArray.bitLocation(bits)
-
-
-#  From tests/test_function_templates_rest_text_bytes.py, class TestFunctionTemplatesRestTextBytes:
-  def test_decode(self) -> None:
-    """Bytes of each form into text, as C++ takes Qt's result."""
-    from cutienator.QtCore import QByteArray, QByteArrayView
-    from cutienator.QtCore import QStringConverter, QStringDecoder
-    decoder = QStringDecoder(QStringConverter.Encoding.Utf8)
-    whole = 'h\u00e9\u20ac\U0001d11e'
-    self.assertEqual(decoder.decode(whole.encode()), whole)
-    self.assertEqual(decoder.decode(QByteArray(whole.encode())), whole)
-    view = QByteArrayView.fromArray(whole.encode())
-    self.assertEqual(decoder.decode(view), whole)
-    self.assertEqual(decoder.decode(b''), '')
-    self.assertEqual(decoder.decode(QByteArray()), '')
-    self.assertEqual(decoder.decode(b'a\x00b'), 'a\x00b')
-    #  The decoder keeps a letter cut short for the next call, as in C++.
-    self.assertEqual(decoder.decode(b'a\xe2\x82'), 'a')
-    self.assertEqual(decoder.decode(b'\xacb'), '\u20acb')
-    utf16 = QStringDecoder(QStringConverter.Encoding.Utf16LE)
-    self.assertEqual(utf16.decode('h\u00e9'.encode('utf-16-le')), 'h\u00e9')
-    latin1 = QStringDecoder(QStringConverter.Encoding.Latin1)
-    self.assertEqual(latin1.decode(b'\xe9t\xe9'), '\u00e9t\u00e9')
-    #  A decoder of no encoding gives no text, as Qt has it.
-    unknown = QStringDecoder('no-such-encoding')
-    self.assertFalse(unknown.isValid())
-    self.assertEqual(unknown.decode(b'abc'), '')
-    with self.assertRaises(TypeError):
-      decoder.decode('abc')
-    for wrong in (5, None, 2.5, [97]):
-      with self.assertRaises(DispatchException):
-        decoder.decode(wrong)
-    with self.assertRaises(DispatchException):
-      decoder.decode()
-
-
-#  From tests/test_function_templates_rest_text_bytes.py, class TestFunctionTemplatesRestTextBytes:
-  def test_encode(self) -> None:
-    """Text into bytes, as C++ takes Qt's result."""
-    from cutienator.QtCore import QByteArray, QStringConverter
-    from cutienator.QtCore import QStringDecoder, QStringEncoder
-    encoder = QStringEncoder(QStringConverter.Encoding.Utf8)
-    whole = 'h\u00e9\u20ac\U0001d11e'
-    made = encoder.encode(whole)
-    self.assertIsInstance(made, QByteArray)
-    self.assertEqual(bytes(made), whole.encode())
-    self.assertEqual(bytes(encoder.encode('')), b'')
-    self.assertEqual(bytes(encoder.encode('a\x00b')), b'a\x00b')
-    latin1 = QStringEncoder(QStringConverter.Encoding.Latin1)
-    self.assertEqual(bytes(latin1.encode('\u00e9t\u00e9')), b'\xe9t\xe9')
-    utf16 = QStringEncoder(QStringConverter.Encoding.Utf16LE)
-    self.assertEqual(bytes(utf16.encode('a')), b'a\x00')
-    decoder = QStringDecoder(QStringConverter.Encoding.Utf8)
-    self.assertEqual(decoder.decode(encoder.encode(whole)), whole)
-    for wrong in (b'abc', bytearray(b'abc')):
-      with self.assertRaises(TypeError):
-        encoder.encode(wrong)
-    for wrong in (5, None, 2.5):
-      with self.assertRaises(DispatchException):
-        encoder.encode(wrong)
-    with self.assertRaises(DispatchException):
-      encoder.encode()
 
 
 #  From tests/test_function_templates_rest_text_views.py, class TestFunctionTemplatesRestTextViews:
@@ -3223,3 +2892,1694 @@
     self.assertEqual(held['speed'].name(), 'speed')
     self.assertEqual(held['speed'].bitLength(), 8)
     self.assertEqual(held.value('none').name(), '')
+
+
+#  From tests/test_function_templates_rest_3d_remote.py, class TestFunctionTemplatesRest3DRemote:
+  def test_acquire(self) -> None:
+    """A new replica of the class, from the node and the name, the name
+    left out as Qt fills it in."""
+    from cutienator.QtRemoteObjects import (QRemoteObjectDynamicReplica,
+                                            QRemoteObjectNode,
+                                            QRemoteObjectRegistry)
+    node = self._orSkip(lambda: QRemoteObjectNode())
+    self._orSkip(lambda: node.uglySide)
+    registry = node.acquire(QRemoteObjectRegistry)
+    self.assertIsInstance(registry, QRemoteObjectRegistry)
+    replica = node.acquire('cute', QRemoteObjectDynamicReplica)
+    self.assertIsInstance(replica, QRemoteObjectDynamicReplica)
+    self.assertIs(replica.node(), node)
+
+
+#  From tests/test_function_templates_rest_3d_remote.py, class TestFunctionTemplatesRest3DRemote:
+  def test_acquire_refusals(self) -> None:
+    """A class not built on QRemoteObjectReplica, and one that cannot be
+    made from a node and a name."""
+    from worktoy.waitaminute.dispatch import DispatchException
+    from cutienator.QtRemoteObjects import (QRemoteObjectNode,
+                                            QRemoteObjectReplica)
+    node = self._orSkip(lambda: QRemoteObjectNode())
+    with self.assertRaises(TypeError):
+      node.acquire('cute', int)
+    with self.assertRaises(DispatchException):
+      self._orSkip(lambda: node.acquire('cute', QRemoteObjectReplica))
+
+
+#  From tests/test_function_templates_rest_media_misc.py, class TestFunctionTemplatesRestMediaMisc:
+  def test_sensor_reading_made(self) -> None:
+    """With no reading given, three are made of the class named, each a
+    child of the backend; what the backend writes into the one given
+    back reaches the one the sensor shows."""
+    from cutienator.QtSensors import QAccelerometerReading
+    backend, sensor = self._backend()
+    self.assertIsNone(backend.reading())
+    made = backend.setReading(None, QAccelerometerReading)
+    self.assertIsInstance(made, QAccelerometerReading)
+    self.assertIs(backend.reading(), made)
+    self.assertIs(made.parent(), backend)
+    shown = sensor.reading()
+    self.assertIsInstance(shown, QAccelerometerReading)
+    self.assertIsNot(shown, made)
+    self.assertIs(shown.parent(), backend)
+    self.assertEqual(
+        [type(child) for child in backend.children()],
+        [QAccelerometerReading] * 3)
+    made.setX(1.5)
+    made.setY(-2.5)
+    made.setZ(9.0)
+    self.assertEqual(shown.x(), 0.0)
+    backend.newReadingAvailable()
+    self.assertEqual((shown.x(), shown.y(), shown.z()), (1.5, -2.5, 9.0))
+
+
+#  From tests/test_function_templates_rest_media_misc.py, class TestFunctionTemplatesRestMediaMisc:
+  def test_sensor_reading_given(self) -> None:
+    """A reading given is the one the backend writes into, its class
+    taken from it or named after it."""
+    from cutienator.QtSensors import QAccelerometerReading
+    backend, sensor = self._backend()
+    own = QAccelerometerReading()
+    self.assertIs(backend.setReading(own), own)
+    self.assertIs(backend.reading(), own)
+    self.assertIsNot(sensor.reading(), own)
+    self.assertIsInstance(sensor.reading(), QAccelerometerReading)
+    own.setX(4.0)
+    backend.newReadingAvailable()
+    self.assertEqual(sensor.reading().x(), 4.0)
+    second, secondSensor = self._backend()
+    named = QAccelerometerReading(second)
+    self.assertIs(second.setReading(named, QAccelerometerReading), named)
+    self.assertIs(second.reading(), named)
+    self.assertIsNot(secondSensor.reading(), named)
+
+
+#  From tests/test_function_templates_rest_media_misc.py, class TestFunctionTemplatesRestMediaMisc:
+  def test_sensor_reading_refused(self) -> None:
+    """What the C++ compiler refuses: no class to make readings of, a
+    class that is none of readings, a reading of another class."""
+    from cutienator.QtCore import QObject
+    from cutienator.QtSensors import QAccelerometerReading, QCompassReading
+    backend, sensor = self._backend()
+    own = QAccelerometerReading(backend)
+    backend.setReading(own)
+    refused = (
+        (), (None,), (5,), (QObject(),), (QAccelerometerReading,),
+        (None, int), (None, QObject), (None, 'QAccelerometerReading'),
+        (None, None), (own, QCompassReading), (own, QObject),
+        (own, QAccelerometerReading, QAccelerometerReading),
+    )
+    for given in refused:
+      with self.assertRaises(TypeError):
+        backend.setReading(*given)
+    with self.assertRaises(TypeError) as caught:
+      backend.setReading(None, QObject)
+    self.assertIn('QSensorReading', str(caught.exception))
+    #  Nothing reached Qt: the readings are as they were.
+    self.assertIs(backend.reading(), own)
+    self.assertEqual(len(backend.children()), 3)
+
+
+#  From tests/test_ledger_by_hand_conv_gui_canvas.py, class TestLedgerByHandConvGuiCanvas:
+  def test_custom_brush_detach(self) -> None:
+    """A copy shares the data of the brush until 'detach' gives it a
+    copy of its own, equal to the first; a brush alone keeps its own."""
+    from cutienator.QtCanvasPainter import QCanvasCustomBrush
+
+    def dataOf(brush: Any) -> int:
+      """The address of the data the brush holds, its one member."""
+      address = brush.uglySide.getAddress()
+      return ctypes.c_void_p.from_address(address).value
+
+    first = QCanvasCustomBrush()
+    second = QCanvasCustomBrush(first)
+    shared = self._orSkip(lambda: dataOf(second))
+    self.assertEqual(shared, dataOf(first))
+    self._orSkip(lambda: second.detach())
+    self.assertNotEqual(dataOf(second), dataOf(first))
+    self.assertTrue(first == second)
+    own = dataOf(second)
+    second.detach()
+    self.assertEqual(dataOf(second), own)
+    alone = QCanvasCustomBrush()
+    before = dataOf(alone)
+    alone.detach()
+    self.assertEqual(dataOf(alone), before)
+
+
+#  From tests/test_ledger_by_hand_future.py, class TestLedgerByHandFuture:
+  def test_d_func(self) -> None:
+    """Qt's 'd' pointer, of a private class with no cute class, is its
+    address as a number, the same at each call."""
+    from cutienator.QtTaskTree import QtTaskTree
+    function = QtTaskTree.QThreadFunctionBase()
+    address = self._orSkip(function.d_func)
+    self.assertIsInstance(address, int)
+    self.assertNotEqual(address, 0)
+    self.assertEqual(function.d_func(), address)
+    other = QtTaskTree.QThreadFunctionBase()
+    self.assertNotEqual(other.d_func(), address)
+    with self.assertRaises(TypeError):
+      function.d_func(1)
+
+
+#  From tests/test_ledger_by_hand_mixed_1.py, class TestLedgerByHandMixed1Core:
+  def test_texture_data_d_func(self) -> None:
+    """'d_func' gives the address of the inside of the texture data: the
+    same each time, another for another texture data."""
+    from cutienator.Qt3DRender import Qt3DRender
+    data = Qt3DRender.QTextureData()
+    address = self._orSkip(lambda: data.d_func())
+    self.assertIsInstance(address, int)
+    self.assertNotEqual(address, 0)
+    self.assertEqual(data.d_func(), address)
+    other = Qt3DRender.QTextureData()
+    self.assertNotEqual(other.d_func(), address)
+
+
+#  From tests/test_ledger_by_hand_qtcore_1.py, class TestLedgerByHandQtcore1:
+  def test_current_impl(self) -> None:
+    """Qt's own code asked afresh gives what 'current' kept."""
+    from cutienator.QtCore import QOperatingSystemVersionBase
+    kept = QOperatingSystemVersionBase.current()
+    asked = self._orSkip(QOperatingSystemVersionBase.current_impl)
+    self.assertIsInstance(asked, QOperatingSystemVersionBase)
+    self.assertIsNot(asked, kept)
+    self.assertEqual(asked.type(), kept.type())
+    self.assertEqual(asked.type(), QOperatingSystemVersionBase.currentType())
+    self.assertEqual(
+        (asked.majorVersion(), asked.minorVersion(), asked.microVersion()),
+        (kept.majorVersion(), kept.minorVersion(), kept.microVersion()))
+    if sys.platform.startswith('linux'):
+      self.assertEqual(asked.segmentCount(), 0)
+
+
+#  From tests/test_stubs_by_hand_g01_qt3dcore_more.py, class TestStubsByHandG01Qt3dcoreMore:
+  def test_jobs_to_execute(self) -> None:
+    """Qt's own gives no jobs, a list; a time beyond a qint64 is refused
+    before C++."""
+    from cutienator.Qt3DCore import Qt3DCore
+    aspect = self._orSkip(lambda: Qt3DCore.QAbstractAspect())
+    self.assertEqual(self._orSkip(lambda: aspect.jobsToExecute(0)), [])
+    self.assertEqual(aspect.jobsToExecute(-2 ** 63), [])
+    self.assertEqual(aspect.jobsToExecute(2 ** 63 - 1), [])
+    with self.assertRaises(OverflowError):
+      aspect.jobsToExecute(2 ** 63)
+    with self.assertRaises(OverflowError):
+      aspect.jobsToExecute(-2 ** 63 - 1)
+    with self.assertRaises(DispatchException):
+      aspect.jobsToExecute('now')
+
+
+#  From tests/test_stubs_by_hand_g02_qtcanvaspainter_more.py, class TestStubsByHandG02QtCanvasPainterMore:
+  def test_offscreen_canvas_detach(self) -> None:
+    """detach gives a canvas data of its own where others share them,
+    and does nothing where nobody does."""
+    from cutienator.cute import CuteMixin
+    from cutienator.QtCanvasPainter import QCanvasOffscreenCanvas
+
+    def dataOf(canvas: Any) -> int:
+      """The address of the shared data: the canvas holds only 'd'."""
+      address = CuteMixin._valueOf(canvas)
+      return ctypes.c_void_p.from_address(address).value
+
+    first = self._orSkip(QCanvasOffscreenCanvas)
+    self._orSkip(first.isNull)
+    second = QCanvasOffscreenCanvas(first)
+    self.assertEqual(dataOf(first), dataOf(second))
+    alone = dataOf(first)
+    self._orSkip(second.detach)
+    self.assertNotEqual(dataOf(first), dataOf(second))
+    self.assertEqual(dataOf(first), alone)
+    self.assertTrue(first == second)
+    self.assertEqual(first.fillColor(), second.fillColor())
+    own = dataOf(second)
+    second.detach()
+    self.assertEqual(dataOf(second), own)
+    first.detach()
+    self.assertEqual(dataOf(first), alone)
+    self.assertTrue(second.isNull())
+
+
+#  From tests/test_stubs_by_hand_g08_qtcore.py, class TestStubsByHandG08QtCore:
+  def test_cbor_helpers(self) -> None:
+    """The three '_helper' functions give what the public ones give."""
+    from cutienator.QtCore import QCborStreamReader
+    Code = QCborStreamReader.StringResultCode
+    reader = QCborStreamReader(STRINGS)
+    reader.enterContainer()
+    first = self._orSkip(lambda: reader._readString_helper())
+    self.assertEqual(first, ('abc', Code.Ok))
+    self.assertEqual(reader._readString_helper(), ('', Code.EndOfString))
+    reader.next()
+    data, status = reader._readByteArray_helper()
+    self.assertEqual((bytes(data), status), (b'\x01\x02\x03', Code.Ok))
+    self.assertEqual(reader._readByteArray_helper()[1], Code.EndOfString)
+    data, status = reader._readUtf8String_helper()
+    self.assertEqual((bytes(data), status), ('é😀'.encode(), Code.Ok))
+
+
+#  From tests/test_stubs_by_hand_g09_qtcore_more.py, class TestStubsByHandG09QtCoreMore:
+  def test_thread_of_a_future(self) -> None:
+    """The thread waits for the future; what the future raises is raised
+    where Python next comes back from Qt."""
+    from concurrent.futures import Future
+    from cutienator.QtCore import QThread
+    future = Future()
+    thread = self._orSkip(lambda: QThread.createThreadImpl(future))
+    self.assertIsInstance(thread, QThread)
+    thread.start()
+    self.assertFalse(thread.wait(200))
+    self.assertTrue(thread.isRunning())
+    future.set_result(None)
+    self.assertTrue(thread.wait(10000))
+    self.assertTrue(thread.isFinished())
+    self.assertTrue(future.done())
+    self._remove(thread)
+    failing = Future()
+    failed = QThread.createThreadImpl(failing)
+    failing.set_exception(KeyError('gone'))
+    failed.start()
+    with self.assertRaises(KeyError):
+      failed.wait(10000)
+    self.assertTrue(failed.wait(10000))
+    self._remove(failed)
+    for wrong in (None, 5, lambda: None):
+      with self.assertRaises(TypeException):
+        QThread.createThreadImpl(wrong)
+
+
+#  From tests/test_stubs_by_hand_g11_qtgrpc.py, class TestStubsByHandG11QtGrpc:
+  def test_call_keeps_the_message(self) -> None:
+    """'call' hands Qt a copy of the message, which stays as it was, and
+    starts the call: nobody listens, so it finishes unavailable."""
+    from worktoy.waitaminute.dispatch import DispatchException
+    from cutienator.QtCore import QByteArray
+    from cutienator.QtGrpc import QtGrpc
+    channel = self._channel()
+    operation = self._operation(channel)
+    statuses = []
+    operation.finished.connect(statuses.append)
+    data = QByteArray(b'payload')
+    self._orSkip(lambda: channel.call(operation.context(), data))
+    self.assertEqual(data.data(), 'payload')
+    self.assertEqual(data.size(), 7)
+    with self.assertRaises(DispatchException):
+      channel.call(None, data)
+    _spin(lambda: bool(statuses), 5.0)
+    self.assertEqual(len(statuses), 1)
+    self.assertEqual(statuses[0].code(), QtGrpc.StatusCode.Unavailable)
+    self.assertTrue(operation.isFinished())
+
+
+#  From tests/test_stubs_by_hand_g11_qtgrpc.py, class TestStubsByHandG11QtGrpc:
+  def test_streams_keep_the_message(self) -> None:
+    """'serverStream', 'clientStream' and 'bidiStream' hand Qt a copy of
+    the message, which stays as it was."""
+    from cutienator.QtCore import QByteArray
+    channel = self._channel()
+    for name in ('serverStream', 'clientStream', 'bidiStream'):
+      with self.subTest(name=name):
+        operation = self._operation(channel)
+        data = QByteArray(b'xyz')
+        start = getattr(channel, name)
+        self._orSkip(lambda: start(operation.context(), data))
+        self.assertEqual(data.data(), 'xyz')
+        self.assertEqual(data.size(), 3)
+    _spin(lambda: False, 0.5)
+
+
+#  From tests/test_stubs_by_hand_g13_qtgui.py, class TestStubsByHandG13QtGui:
+  def test_open_gl_functions_private_init(self) -> None:
+    """Every one of the 144 functions filled from a context, nothing
+    from one that is not created, and nothing written after them."""
+    from cutienator.QtCore import QObject
+    from cutienator.QtGui import QOpenGLContext, QOpenGLFunctionsPrivate
+    from worktoy.waitaminute import TypeException
+    memory = (ctypes.c_void_p * 200)(*([1] * 200))
+    functions = QOpenGLFunctionsPrivate._cuteAt(ctypes.addressof(memory))
+    context = QOpenGLContext()
+    self._orSkip(lambda: functions.init(context))
+    self.assertEqual([memory[i] for i in range(144)], [None] * 144)
+    self.assertEqual([memory[i] for i in range(144, 200)], [1] * 56)
+    with self.assertRaises(TypeException):
+      functions.init(None)
+    with self.assertRaises(TypeException):
+      functions.init(QObject())
+
+
+#  From tests/test_stubs_by_hand_g21_qtopengl.py, class TestStubsByHandG21QtOpenGL:
+  def test_texture_pairs_in_order(self) -> None:
+    """Each member where Qt keeps it, set through the inside of the
+    texture: Qt's setters ask OpenGL, which these tests have not."""
+    from cutienator.QtOpenGL import QOpenGLTexture
+    texture = QOpenGLTexture(QOpenGLTexture.Target.Target2D)
+    inside = texture.d_func()
+    inside.baseLevel = 3
+    inside.maxLevel = 9
+    self.assertEqual(self._orSkip(texture.mipLevelRange), (3, 9))
+    inside.baseLevel = -2 ** 31
+    inside.maxLevel = 2 ** 31 - 1
+    self.assertEqual(texture.mipLevelRange(), (-2 ** 31, 2 ** 31 - 1))
+    inside.minFilter = QOpenGLTexture.Filter.LinearMipMapNearest
+    inside.magFilter = QOpenGLTexture.Filter.Linear
+    self.assertEqual(texture.minMagFilters(), (
+        QOpenGLTexture.Filter.LinearMipMapNearest,
+        QOpenGLTexture.Filter.Linear,
+    ))
+    inside.minLevelOfDetail = -2.5
+    inside.maxLevelOfDetail = 0.25
+    self.assertEqual(texture.levelOfDetailRange(), (-2.5, 0.25))
+    inside.minLevelOfDetail = 0.1
+    low, high = texture.levelOfDetailRange()
+    self.assertEqual(low, ctypes.c_float(0.1).value)
+
+
+#  From tests/test_stubs_by_hand_g21_qtopengl.py, class TestStubsByHandG21QtOpenGL:
+  def test_backend_init(self) -> None:
+    """Each backend's 'init' writes one address for each of its
+    functions, asked of its context, and nothing past them; with no
+    context it raises. The backend stands in memory of Python, laid out
+    as on Linux (the context, the count of references, then the array),
+    since these tests have no OpenGL: a context not created gives a null
+    address for every name, as Qt's 'getProcAddress' does."""
+    if sys.platform != 'linux' or ctypes.sizeof(ctypes.c_void_p) != 8:
+      self.skipTest('the layout of the backend is that of 64-bit Linux')
+    from cutienator.QtGui import QOpenGLContext
+    from cutienator import QtOpenGL
+    counts = {
+        'QOpenGLFunctions_1_0_CoreBackend': 48,
+        'QOpenGLFunctions_1_0_DeprecatedBackend': 258,
+        'QOpenGLFunctions_1_1_CoreBackend': 16,
+        'QOpenGLFunctions_1_1_DeprecatedBackend': 17,
+        'QOpenGLFunctions_1_2_CoreBackend': 6,
+        'QOpenGLFunctions_1_2_DeprecatedBackend': 32,
+    }
+    context = QOpenGLContext()
+    marker = 0x5A5A5A5A5A5A5A5A
+    #  Each memory lives to the end, so that no address comes twice.
+    kept = []
+    for name, count in counts.items():
+      cls = getattr(QtOpenGL, name)
+      memory = (ctypes.c_uint64 * (2 + count + 1))()
+      kept.append(memory)
+      for i in range(2, 2 + count + 1):
+        memory[i] = marker
+      backend = cls._cuteAt(ctypes.addressof(memory))
+      with self.assertRaises(RuntimeError):
+        self._orSkip(backend.init)
+      self.assertEqual(memory[2], marker)
+      backend.context = context
+      self.assertNotEqual(memory[0], 0)
+      backend.init()
+      self.assertEqual(list(memory[2:2 + count]), [0] * count, name)
+      self.assertEqual(memory[2 + count], marker, name)
+
+
+#  From tests/test_stubs_by_hand_g22_qtopengl.py, class TestStubsByHandG22QtOpenGL:
+  def test_init_is_a_method(self) -> None:
+    """Each 'init' is a function of the backend, taking nothing more,
+    and no stub."""
+    from cutienator import QtOpenGL
+    for name in COUNTS:
+      cls = getattr(QtOpenGL, name)
+      parameters = inspect.signature(cls.init).parameters
+      self.assertEqual([*parameters], ['self'], name)
+      self.assertNotIn('has no cute function', cls.init.__doc__, name)
+      with self.assertRaises(TypeError):
+        cls.init()
+
+
+#  From tests/test_ledger_by_hand_qtdesigner.py, the whole class (his
+#  go of 2026-12-08 on the decision list: QDesignerComponents is out of
+#  Qt's public API):
+class TestLedgerByHandQtDesignerComponents(_OrSkip, BaseTest):
+  """The functions of QDesignerComponents written by hand."""
+
+  @classmethod
+  def setUpClass(cls) -> None:
+    """The application, a QApplication, which the editors want; the
+    objects Qt keeps an address of, kept as long as the run."""
+    cls.app = _app()
+    from cutienator.QtWidgets import QApplication
+    if not isinstance(cls.app, QApplication):
+      raise unittest.SkipTest(
+          'these tests need a QApplication, and another '
+          'application was made before them in this run')
+    cls.kept = []
+
+  def _createCore(self, settings: bool, extensions: bool) -> Any:
+    """Gives a core, with a settings manager written in Python and an
+    extension manager where asked, kept as long as the run: Qt's editors
+    keep its address and read its settings as they go; and the list of
+    what Qt asked the settings."""
+    from cutienator.QtDesigner import QDesignerFormEditorInterface
+    from cutienator.QtDesigner import QDesignerSettingsInterface
+    from cutienator.QtDesigner import QExtensionManager
+    from cutienator.QtCore import QVariant
+    core = QDesignerFormEditorInterface()
+    self.kept.append(core)
+    asked = []  # type: List[str]
+
+    class Settings(QDesignerSettingsInterface):
+      """Settings that keep nothing and say what Qt asked."""
+
+      def beginGroup(self, prefix: str) -> None:
+        """Notes the group."""
+        asked.append('beginGroup %s' % prefix)
+
+      def endGroup(self) -> None:
+        """Notes the end."""
+        asked.append('endGroup')
+
+      def contains(self, key: str) -> bool:
+        """Holds nothing."""
+        return False
+
+      def setValue(self, key: str, value: Any) -> None:
+        """Notes the key."""
+        asked.append('setValue %s' % key)
+
+      def value(self, key: str, defaultValue: Any) -> Any:
+        """Gives the default."""
+        asked.append('value %s' % key)
+        return QVariant(defaultValue)
+
+      def remove(self, key: str) -> None:
+        """Removes nothing."""
+
+    if settings:
+      manager = Settings()
+      self.kept.append(manager)
+      core.setSettingsManager(manager)
+    if extensions:
+      extensionManager = QExtensionManager()
+      self.kept.append(extensionManager)
+      core.setExtensionManager(extensionManager)
+    return core, asked
+
+  def test_default_plugin_paths(self) -> None:
+    """The plugin paths of Qt's plugin manager, as a QStringList."""
+    from cutienator.QtCore import QStringList
+    from cutienator.QtDesigner import QDesignerComponents
+    from cutienator.QtDesigner import QDesignerPluginManager
+    found = self._orSkip(QDesignerComponents.defaultPluginPaths)
+    self.assertIsInstance(found, QStringList)
+    self.assertEqual(list(found),
+                     list(QDesignerPluginManager.defaultPluginPaths()))
+    self.assertTrue(len(found) > 0)
+    for path in found:
+      self.assertIsInstance(path, str)
+      self.assertIn('designer', path)
+
+  def test_initialize_plugins(self) -> None:
+    """Plugins loaded into a core with no widget database: nothing to
+    load into, as in Qt; None and others refused before C++."""
+    from cutienator.QtDesigner import QDesignerComponents
+    core, _ = self._createCore(False, False)
+    self.assertIsNone(self._orSkip(
+        lambda: QDesignerComponents.initializePlugins(core)))
+    for wrong in [None, 5, 'core', self.app]:
+      with self.assertRaises(TypeException):
+        QDesignerComponents.initializePlugins(wrong)
+
+  def test_initialize_plugins_refuses_lacking(self) -> None:
+    """A core whose widget database or widget factory of Qt's own
+    classes lacks what Qt's code reads, refused before C++; with a
+    plugin manager the factory takes the plugins."""
+    from cutienator.QtDesigner import QDesignerComponents
+    from cutienator.QtDesigner import QDesignerPluginManager
+    from cutienator.QtDesigner import qdesigner_internal
+    load = QDesignerComponents.initializePlugins
+    core, _ = self._createCore(True, True)
+    factory = qdesigner_internal.WidgetFactory(core, None)
+    self.kept.append(factory)
+    core.setWidgetFactory(factory)
+    with self.assertRaises(RuntimeError):
+      self._orSkip(lambda: load(core))
+    base = qdesigner_internal.WidgetDataBase(core, None)
+    self.kept.append(base)
+    core.setWidgetDataBase(base)
+    with self.assertRaises(RuntimeError):
+      load(core)
+    other, _ = self._createCore(True, True)
+    plugins = QDesignerPluginManager(other)
+    self.kept.append(plugins)
+    plugins.setPluginPaths([])
+    other.setPluginManager(plugins)
+    alone = qdesigner_internal.WidgetDataBase(other, None)
+    self.kept.append(alone)
+    other.setWidgetDataBase(alone)
+    #  Its core has no widget factory of Qt's own.
+    with self.assertRaises(RuntimeError):
+      load(other)
+    ready, _ = self._createCore(True, True)
+    readyPlugins = QDesignerPluginManager(ready)
+    self.kept.append(readyPlugins)
+    #  No plugin paths, so that no plugin of the machine is loaded into
+    #  the run.
+    readyPlugins.setPluginPaths([])
+    ready.setPluginManager(readyPlugins)
+    readyFactory = qdesigner_internal.WidgetFactory(ready, None)
+    self.kept.append(readyFactory)
+    ready.setWidgetFactory(readyFactory)
+    self.assertIsNone(load(ready))
+    #  A database of Qt's own as well, its default values grabbed from
+    #  a widget of each item.
+    readyBase = qdesigner_internal.WidgetDataBase(ready, None)
+    self.kept.append(readyBase)
+    ready.setWidgetDataBase(readyBase)
+    count = readyBase.count()
+    self.assertTrue(count > 0)
+    self.assertIsNone(load(ready))
+    self.assertEqual(readyBase.count(), count)
+
+  def test_create_action_editor(self) -> None:
+    """Qt's action editor, on a core and with or without a parent."""
+    from cutienator.QtDesigner import QDesignerActionEditorInterface
+    from cutienator.QtDesigner import QDesignerComponents
+    from cutienator.QtDesigner import qdesigner_internal
+    from cutienator.QtWidgets import QWidget
+    core, asked = self._createCore(True, False)
+    parent = QWidget()
+    self.kept.append(parent)
+    editor = self._orSkip(
+        lambda: QDesignerComponents.createActionEditor(core, parent))
+    self.kept.append(editor)
+    self.assertIsInstance(editor, QDesignerActionEditorInterface)
+    self.assertIsInstance(editor, qdesigner_internal.ActionEditor)
+    self.assertEqual(editor.metaObject().className(),
+                     'qdesigner_internal::ActionEditor')
+    #  Qt's ActionEditor's own functions, not abstract methods.
+    self.assertIsNone(editor.formWindow())
+    editor.setFormWindow(None)
+    self.assertEqual(editor.filter(), '')
+    self.assertIs(editor.parentWidget(), parent)
+    self.assertEqual(editor.core().uglySide.getAddress(),
+                     core.uglySide.getAddress())
+    self.assertIn('value ActionEditorViewMode', asked)
+    alone = QDesignerComponents.createActionEditor(core, None)
+    self.kept.append(alone)
+    self.assertIsNone(alone.parentWidget())
+
+  def test_create_action_editor_refuses(self) -> None:
+    """A core that is none, or has no settings, and a parent that is
+    no widget, refused before C++."""
+    from cutienator.QtDesigner import QDesignerComponents
+    create = QDesignerComponents.createActionEditor
+    core, _ = self._createCore(True, False)
+    for wrong in [None, 5, self.app]:
+      with self.assertRaises(TypeException):
+        create(wrong, None)
+    for wrong in [5, 'parent', core]:
+      with self.assertRaises(TypeException):
+        create(core, wrong)
+    with self.assertRaises(RuntimeError):
+      create(self._createCore(False, True)[0], None)
+
+  def test_create_resource_editor(self) -> None:
+    """Qt's resource view, on a core with no language extension."""
+    from cutienator.QtDesigner import QDesignerComponents, QtResourceView
+    from cutienator.QtWidgets import QWidget
+    core, asked = self._createCore(True, True)
+    parent = QWidget()
+    self.kept.append(parent)
+    view = self._orSkip(
+        lambda: QDesignerComponents.createResourceEditor(core, parent))
+    self.kept.append(view)
+    self.assertIsInstance(view, QtResourceView)
+    self.assertIs(view.parentWidget(), parent)
+    self.assertIn('beginGroup ResourceBrowser', asked)
+    self.assertTrue(view.isResourceEditingEnabled())
+    alone = QDesignerComponents.createResourceEditor(core, None)
+    self.kept.append(alone)
+    self.assertIsInstance(alone, QtResourceView)
+    self.assertIsNone(alone.parentWidget())
+
+  def test_create_resource_editor_refuses(self) -> None:
+    """A core that is none, or lacks an extension manager or settings,
+    and a parent that is no widget, refused before C++."""
+    from cutienator.QtDesigner import QDesignerComponents
+    create = QDesignerComponents.createResourceEditor
+    core, _ = self._createCore(True, True)
+    for wrong in [None, 5]:
+      with self.assertRaises(TypeException):
+        create(wrong, None)
+    with self.assertRaises(TypeException):
+      create(core, 5)
+    with self.assertRaises(RuntimeError):
+      create(self._createCore(True, False)[0], None)
+    with self.assertRaises(RuntimeError):
+      create(self._createCore(False, True)[0], None)
+
+
+#  From tests/test_function_templates_internals.py, class TestFunctionTemplatesInternals:
+  def test_can_get_type_from_variant(self) -> None:
+    """The exact type a box holds, the class after the box."""
+    from cutienator.cute import qint64, quint32
+    from cutienator.QtCore import QObject, QTimer, QUrl, QVariant
+    canGet = QVariant.canGetTypeFromVariant
+    self.assertTrue(canGet(QVariant(5), int))
+    self.assertFalse(canGet(QVariant(5), float))
+    self.assertFalse(canGet(QVariant(5), quint32))
+    self.assertTrue(canGet(QVariant(2.5), float))
+    self.assertTrue(canGet(QVariant('a'), str))
+    self.assertTrue(canGet(QVariant(True), bool))
+    self.assertFalse(canGet(QVariant(True), int))
+    large = QVariant.fromValue(2 ** 40)
+    self.assertFalse(canGet(large, int))
+    self.assertTrue(canGet(large, qint64))
+    url = QVariant.fromValue(QUrl('http://example.org'))
+    self.assertTrue(canGet(url, QUrl))
+    self.assertFalse(canGet(url, str))
+    self.assertFalse(canGet(None, int))
+    self.assertFalse(canGet(QVariant(), int))
+    timer = QTimer()
+    box = QVariant.fromValue(timer)
+    self.assertTrue(canGet(box, QObject))
+    self.assertFalse(canGet(box, QTimer))
+    self.assertFalse(canGet(QVariant(5), QObject))
+    with self.assertRaises(TypeError):
+      canGet(QVariant(5), object)
+    with self.assertRaises(TypeError):
+      canGet(None, object)
+    with self.assertRaises(TypeException):
+      canGet(QVariant(5), 5)
+    with self.assertRaises(TypeException):
+      canGet(5, int)
+
+
+#  From tests/test_function_templates_rest_meta.py, class TestFunctionTemplatesRestMeta:
+  def test_verify_what_qt_cannot_copy(self) -> None:
+    """A class whose values Qt cannot copy, as QJSManagedValue, is
+    refused in the words of Qt's 'static_assert', and 'emplace' of it
+    leaves the box as it was."""
+    from cutienator.QtCore import QMetaType, QUrl, QVariant
+    from cutienator.QtQml import QJSEngine, QJSManagedValue
+    engine = QJSEngine()
+    #  A conversion Qt refuses has it look at the type, which tells Qt
+    #  its name.
+    with self.assertRaises(TypeError):
+      engine.coerceValue(5, QUrl)
+    found = self._orSkip(lambda: QMetaType.fromType(QJSManagedValue))
+    self.assertFalse(found.isCopyConstructible())
+    box = QVariant(5)
+    with self.assertRaises(TypeError) as caught:
+      box._refuseUnsuitable(QJSManagedValue)
+    self.assertIn('copyable', str(caught.exception))
+    with self.assertRaises(TypeError):
+      box.emplace(QJSManagedValue)
+    self.assertEqual((box.typeName(), box.value()), ('int', 5))
+
+
+#  From tests/test_function_templates_internals.py, class TestFunctionTemplatesInternals:
+  def test_insert_at(self) -> None:
+    """A key and its value at a place, as Qt's own 'insert' ends."""
+    from cutienator.QtCore import QJsonObject, QJsonValue, QLatin1String
+    made = QJsonObject()
+    first = self._orSkip(
+        lambda: made.insertAt(0, 'b', QJsonValue(2), False))
+    self.assertEqual(first.key(), 'b')
+    made.insertAt(0, 'a', QJsonValue('x'), False)
+    last = made.insertAt(4, 'c', QJsonValue(True), False)
+    self.assertEqual(last.key(), 'c')
+    self.assertEqual(self._texts(made), [('a', 'x'), ('b', 2), ('c', True)])
+    replaced = made.insertAt(2, 'not looked at', QJsonValue('new'), True)
+    self.assertEqual(replaced.key(), 'b')
+    self.assertEqual(made.value('b').toString(), 'new')
+    self.assertEqual(made.size(), 3)
+    byQt = QJsonObject()
+    for key, value in (('a', 'x'), ('b', 'new'), ('c', True)):
+      byQt.insert(key, QJsonValue(value))
+    self.assertTrue(made == byQt)
+    latin = QJsonObject()
+    latin.insertAt(0, QLatin1String(b'key'), QJsonValue(5), False)
+    latin.insertAt(0, QLatin1String(b'key'), QJsonValue(6), True)
+    self.assertEqual(self._texts(latin), [('key', 6)])
+
+
+#  From tests/test_function_templates_internals.py, class TestFunctionTemplatesInternals:
+  def test_insert_at_shared_and_nested(self) -> None:
+    """A copy keeps its own; objects, the object itself and long texts
+    go in whole."""
+    from cutienator.QtCore import QJsonObject, QJsonValue
+    made = QJsonObject()
+    made.insert('a', QJsonValue(1))
+    copy = QJsonObject(made)
+    copy.size()  # the C++ copy is made at the first use
+    self._orSkip(lambda: made.insertAt(2, 'b', QJsonValue(2), False))
+    made.insertAt(0, 'a', QJsonValue(9), True)
+    self.assertEqual(self._texts(copy), [('a', 1)])
+    self.assertEqual(self._texts(made), [('a', 9), ('b', 2)])
+    inner = QJsonObject()
+    inner.insert('k', QJsonValue('v'))
+    outer = QJsonObject()
+    outer.insertAt(0, 'obj', QJsonValue(inner), False)
+    outer.insertAt(2, 'whole', QJsonValue(outer), False)
+    self.assertEqual([*outer.keys()], ['obj', 'whole'])
+    whole = outer.value('whole').toObject()
+    self.assertEqual([*whole.keys()], ['obj'])
+    innerAgain = whole.value('obj').toObject()
+    self.assertEqual(innerAgain.value('k').toString(), 'v')
+    texts = QJsonObject()
+    texts.insert('k1', QJsonValue('a' * 500))
+    texts.insert('k2', QJsonValue('b' * 500))
+    for count in range(60):
+      texts.insertAt(0, 'k1', QJsonValue('c' * (300 + count)), True)
+      texts.insertAt(2, 'k2', QJsonValue('d' * (count + 1)), True)
+    self.assertEqual(texts.value('k1').toString(), 'c' * 359)
+    self.assertEqual(texts.value('k2').toString(), 'd' * 60)
+    self.assertEqual(texts.size(), 2)
+    kept = QJsonObject()
+    kept.insertAt(0, 'u', QJsonValue(QJsonValue.Type.Undefined), False)
+    self.assertEqual(kept.size(), 1)
+    self.assertTrue(kept.value('u').isUndefined())
+
+
+#  From tests/test_function_templates_internals.py, class TestFunctionTemplatesInternals:
+  def test_insert_at_refused(self) -> None:
+    """A place outside the object is refused before C++, and so is a
+    key of another type."""
+    from cutienator.QtCore import QJsonObject, QJsonValue
+    made = QJsonObject()
+    made.insert('a', QJsonValue(1))
+    for place, exists in ((-2, False), (1, False), (4, False), (2, True),
+                          (-1, True), (1, True)):
+      with self.assertRaises(IndexError):
+        made.insertAt(place, 'k', QJsonValue(0), exists)
+    with self.assertRaises(IndexError):
+      QJsonObject().insertAt(0, 'k', QJsonValue(0), True)
+    with self.assertRaises(DispatchException):
+      made.insertAt(0, 5, QJsonValue(0), False)
+    with self.assertRaises(DispatchException):
+      made.insertAt(0, 'k', QJsonValue(0))
+    self.assertEqual(self._texts(made), [('a', 1)])
+
+
+#  From tests/test_function_templates_rest_json_debug.py, class TestFunctionTemplatesRestJsonDebug:
+  def test_stream_type_erased_of_python(self) -> None:
+    """A value of a type Python has as its own, by Qt's own instances
+    of the template."""
+    from cutienator.QtCore import QDebug
+
+    def write(value: Any, cls: type) -> str:
+      """Gives what one value writes."""
+      return self._written(
+          lambda debug: QDebug.streamTypeErased(debug, value, cls))
+
+    self.assertEqual(write(5, int), '5 ')
+    self.assertEqual(write(-2 ** 31, int), '-2147483648 ')
+    self.assertEqual(write(2 ** 31 - 1, int), '2147483647 ')
+    self.assertEqual(write(1.5, float), '1.5 ')
+    self.assertEqual(write(-0.25, float), '-0.25 ')
+    self.assertEqual(write(True, bool), 'true ')
+    self.assertEqual(write(False, bool), 'false ')
+    self.assertEqual(write('a"b', str), '"a\\"b" ')
+    self.assertEqual(write('', str), '"" ')
+    self.assertEqual(write(b'xy', bytes), '"xy" ')
+    several = self._written(lambda debug: [
+        QDebug.streamTypeErased(debug, each, type(each))
+        for each in (1, 2.5, 'three', False)])
+    self.assertEqual(several, '1 2.5 "three" false ')
+
+
+#  From tests/test_function_templates_rest_json_debug.py, class TestFunctionTemplatesRestJsonDebug:
+  def test_stream_type_erased_keeps_the_debug(self) -> None:
+    """The QDebug stays Python's own, and is written to as it is set."""
+    from cutienator.QtCore import QByteArray, QDebug
+    buffer = QByteArray()
+    debug = QDebug(buffer)
+    debug.nospace()
+    self.assertIsNone(QDebug.streamTypeErased(debug, 7, int))
+    QDebug.streamTypeErased(debug, 'x', str)
+    self.assertTrue(debug.uglySide.isOwned())
+    del debug
+    gc.collect()
+    self.assertEqual(bytes(buffer), b'7"x"')
+
+
+#  From tests/test_function_templates_rest_json_debug.py, class TestFunctionTemplatesRestJsonDebug:
+  def test_stream_type_erased_of_qt(self) -> None:
+    """A sized number, a value and an object of Qt, a QVariant, a list
+    and a dict, by the ritual written by hand."""
+    from cutienator.cute import qint16, qint64, quint8, quint64
+    from cutienator.QtCore import (QDate, QDebug, QList, QObject, QPoint,
+                                   QStringList, QTimer, QUrl, QVariant)
+
+    def write(value: Any, cls: type) -> str:
+      """Gives what one value writes."""
+      return self._written(
+          lambda debug: QDebug.streamTypeErased(debug, value, cls))
+
+    self.assertEqual(self._orSkip(lambda: write(200, quint8)), '200 ')
+    self.assertEqual(write(quint8(7), quint8), '7 ')
+    self.assertEqual(write(quint8(7), int), '7 ')
+    self.assertEqual(write(-3, qint16), '-3 ')
+    self.assertEqual(write(2 ** 40, qint64), '1099511627776 ')
+    self.assertEqual(
+        write(2 ** 64 - 1, quint64), '18446744073709551615 ')
+    self.assertEqual(write(QUrl('http://a.b/c'), QUrl),
+                     'QUrl("http://a.b/c") ')
+    self.assertEqual(write(QPoint(1, 2), QPoint), 'QPoint(1,2) ')
+    self.assertEqual(
+        write(QDate(2024, 5, 6), QDate), 'QDate("2024-05-06") ')
+    self.assertEqual(write(QVariant(5), QVariant), 'QVariant(int, 5) ')
+    self.assertEqual(write(QVariant(), QVariant), 'QVariant(Invalid) ')
+    self.assertEqual(write(['a', 'b'], QStringList), 'QList("a", "b") ')
+    self.assertEqual(write(QList[int]([1, 2, 3]), QList[int]),
+                     'QList(1, 2, 3) ')
+    self.assertEqual(
+        write([1.5, 'a'], list),
+        'QList(QVariant(double, 1.5), QVariant(QString, "a")) ')
+    self.assertEqual(
+        write({'k': 'v'}, dict), 'QMap(("k", QVariant(QString, "v"))) ')
+    self.assertEqual(
+        write(['a', 'b'], list),
+        'QList(QVariant(QString, "a"), QVariant(QString, "b")) ')
+    self.assertEqual(write([], QStringList), 'QList() ')
+    self.assertEqual(write(('a',), QStringList), 'QList("a") ')
+    timer = QTimer()
+    timer.setObjectName('tick')
+    asTimer = write(timer, QTimer)
+    self.assertTrue(asTimer.startswith('QTimer(0x'))
+    self.assertTrue(asTimer.endswith(', name = "tick") '))
+    self.assertEqual(write(timer, QObject), asTimer)
+    self.assertEqual(write(None, QTimer), 'QObject(0x0) ')
+    self.assertEqual(write(None, QObject), 'QObject(0x0) ')
+
+
+#  From tests/test_function_templates_rest_json_debug.py, class TestFunctionTemplatesRestJsonDebug:
+  def test_stream_type_erased_refused(self) -> None:
+    """A value that is none of the type, a type Qt has no QMetaType of
+    and a number the type cannot hold are refused before C++."""
+    from cutienator.cute import quint8, quint64
+    from cutienator.QtCore import QByteArray, QDebug, QStringList, QTimer
+    from cutienator.QtCore import QUrl, QVariant
+    buffer = QByteArray()
+    debug = QDebug(buffer)
+    timer = QTimer()
+    for value, cls in (
+        (True, int), (5, bool), (5, float), (5.0, int), ('5', int),
+        (b'x', str), ('x', bytes), ('ab', list), ([1], QStringList),
+        ((1, 2), tuple), ('u', QUrl), (5, QVariant), ({'k': 1}, list),
+        ([('k', 1)], dict), ({1: 2}, dict), (None, list),
+        (None, int), (None, QUrl), (timer, QUrl),
+        (QUrl('a:b'), QTimer), (5, object), (5.5, quint8), (True, quint8),
+        (object(), object)):
+      with self.assertRaises(TypeError):
+        QDebug.streamTypeErased(debug, value, cls)
+    for value, cls in ((2 ** 31, int), (-2 ** 31 - 1, int), (256, quint8),
+                       (-1, quint64), (2 ** 64, quint64)):
+      with self.assertRaises(OverflowError):
+        QDebug.streamTypeErased(debug, value, cls)
+    for args in ((5, 5, int), (None, 5, int), (debug, 5, 'int'),
+                 (debug, 5), (debug,)):
+      with self.assertRaises(DispatchException):
+        QDebug.streamTypeErased(*args)
+    self.assertTrue(debug.uglySide.isOwned())
+    del debug
+    gc.collect()
+    self.assertEqual(bytes(buffer), b'')
+
+
+#  From tests/test_function_templates_rest_json_debug.py, class TestFunctionTemplatesRestJsonDebug:
+  def test_put_tuple_like_impl(self) -> None:
+    """The places of the elements, as C++'s index sequence has them."""
+
+    def write(t: tuple, indexes: Any) -> str:
+      """Gives what the elements at some places of a tuple write."""
+      return self._written(
+          lambda debug: debug.putTupleLikeImpl('std', 'tuple', t, indexes))
+
+    three = (1, 'a', 2.5)
+    self.assertEqual(self._orSkip(lambda: write(three, range(3))),
+                     'std::tuple(1, "a", 2.5) ')
+    self.assertEqual(write(three, (2, 0)), 'std::tuple(2.5, 1) ')
+    self.assertEqual(write(three, [1, 1, 1]), 'std::tuple("a", "a", "a") ')
+    self.assertEqual(write(three, range(0)), 'std::tuple() ')
+    self.assertEqual(write(three, ()), 'std::tuple() ')
+    self.assertEqual(write((), []), 'std::tuple() ')
+    self.assertEqual(write((1, None, object()), (0,)), 'std::tuple(1) ')
+
+
+#  From tests/test_function_templates_rest_3d_remote.py, class TestFunctionTemplatesRest3DRemote:
+  def test_register_type(self) -> None:
+    """Qt makes a server and a client device of the classes for an
+    address of the scheme, with the parent, and takes them over."""
+    from cutienator.QtCore import QObject, QUrl
+    from cutienator.QtRemoteObjects import (QtROClientFactory,
+                                            QtROServerFactory)
+    Server, Client, _, _, log = _ioClasses()
+    servers = self._orSkip(lambda: QtROServerFactory.instance())
+    clients = QtROClientFactory.instance()
+    self.assertFalse(servers.isValid(QUrl('cutea://x')))
+    self._orSkip(lambda: servers.registerType('cutea', Server))
+    clients.registerType('cutea', Client)
+    self.assertTrue(servers.isValid(QUrl('cutea://x')))
+    self.assertTrue(clients.isValid(QUrl('cutea://x')))
+    parent = QObject()
+    server = servers.create(QUrl('cutea://x'), parent)
+    self.assertIsInstance(server, Server)
+    self.assertIs(server.parent(), parent)
+    self.assertIsNone(servers.create(QUrl('cutea://x')).parent())
+    device = clients.create(QUrl('cutea://there:5'), parent)
+    self.assertIsInstance(device, Client)
+    self.assertEqual(device.url().toString(), 'cutea://there:5')
+    from cutienator.QtRemoteObjects import QRemoteObjectNode
+    node = QRemoteObjectNode()
+    del log[:]
+    self.assertTrue(node.connectToNode(QUrl('cutea://server:1')))
+    self.assertIn(('connectToServer', 'cutea://server:1'), log)
+
+
+#  From tests/test_function_templates_rest_3d_remote.py, class TestFunctionTemplatesRest3DRemote:
+  def test_register_type_raising(self) -> None:
+    """What making a device raises is raised where Python was, and the
+    factory goes on working."""
+    from cutienator.QtCore import QUrl
+    from cutienator.QtRemoteObjects import QtROClientFactory
+    _, Client, Raising, _, _ = _ioClasses()
+    clients = self._orSkip(lambda: QtROClientFactory.instance())
+    self._orSkip(lambda: clients.registerType('cuteb', Raising))
+    clients.registerType('cutec', Client)
+    with self.assertRaises(ValueError):
+      clients.create(QUrl('cuteb://x'))
+    self.assertIsInstance(clients.create(QUrl('cutec://x')), Client)
+
+
+#  From tests/test_function_templates_rest_3d_remote.py, class TestFunctionTemplatesRest3DRemote:
+  def test_register_type_copy(self) -> None:
+    """A copy of a factory has its own table."""
+    from cutienator.QtCore import QUrl
+    from cutienator.QtRemoteObjects import QtROServerFactory
+    Server, _, _, _, _ = _ioClasses()
+    servers = self._orSkip(lambda: QtROServerFactory.instance())
+    copy = QtROServerFactory(servers)
+    self._orSkip(lambda: copy.registerType('cuted', Server))
+    self.assertTrue(copy.isValid(QUrl('cuted://x')))
+    self.assertFalse(servers.isValid(QUrl('cuted://x')))
+
+
+#  From tests/test_function_templates_rest_3d_remote.py, class TestFunctionTemplatesRest3DRemote:
+  def test_register_type_refusals(self) -> None:
+    """What is no class of the right kind, or leaves abstract methods
+    unwritten, is refused before Qt."""
+    from worktoy.waitaminute.dispatch import DispatchException
+    from worktoy.waitaminute.meta import MissingImplementation
+    from cutienator.QtCore import QUrl
+    from cutienator.QtRemoteObjects import (QConnectionAbstractServer,
+                                            QtROClientFactory,
+                                            QtROServerFactory)
+    _, Client, _, Half, _ = _ioClasses()
+    servers = self._orSkip(lambda: QtROServerFactory.instance())
+    clients = QtROClientFactory.instance()
+    with self.assertRaises(TypeError):
+      servers.registerType('cutee', int)
+    with self.assertRaises(TypeError):
+      servers.registerType('cutee', Client)
+    with self.assertRaises(MissingImplementation):
+      servers.registerType('cutee', QConnectionAbstractServer)
+    with self.assertRaises(MissingImplementation):
+      clients.registerType('cutee', Half)
+    from cutienator.QtNetwork import QAbstractSocket
+
+    class NoListen(QConnectionAbstractServer):
+      """Writes every abstract method but 'listen', one of '@overload',
+      which worktoy's record of what is missing leaves out."""
+
+      def hasPendingConnections(self) -> bool:
+        """None waits."""
+        return False
+
+      def address(self) -> Any:
+        """The address it listens at."""
+        return QUrl('cute://here')
+
+      def serverError(self) -> Any:
+        """No error to tell of."""
+        return QAbstractSocket.SocketError.UnknownSocketError
+
+      def close(self) -> None:
+        """Nothing to close."""
+
+      def configureNewConnection(self) -> Any:
+        """No connection."""
+        return None
+
+    with self.assertRaises(MissingImplementation):
+      servers.registerType('cutee', NoListen)
+    with self.assertRaises(DispatchException):
+      clients.registerType(Client)
+    self.assertFalse(servers.isValid(QUrl('cutee://x')))
+    self.assertFalse(clients.isValid(QUrl('cutee://x')))
+
+
+#  From tests/test_stubs_by_hand_g01_qt3dcore_more.py, class TestStubsByHandG01Qt3dcoreMore:
+  def test_jobs_of_qt(self) -> None:
+    """A job Qt gave as a shared pointer: its dependencies, and handed to
+    'scheduleSingleShotJob' by the pointer it holds."""
+    from cutienator.Qt3DCore import Qt3DCore
+    core = self._orSkip(lambda: Qt3DCore.QCoreAspect())
+    core.onRegistered()
+    job = core.calculateBoundingVolumeJob()
+    self.assertIsInstance(job, Qt3DCore.QAspectJob)
+    self.assertFalse(job.uglySide.isOurs())
+    self.assertEqual(self._orSkip(lambda: job.dependencies()), [])
+    other = Qt3DCore.QAbstractAspect()
+    other.scheduleSingleShotJob(job)
+    other.scheduleSingleShotJob(None)
+
+
+#  From tests/test_stubs_by_hand_g27_qttasktree.py, class TestStubsByHandG27QtTaskTree:
+  def test_impl_handlers_in_python(self) -> None:
+    """The handlers of the inner steps take the whole form of Qt's
+    std::function types: the task tree, the task tree and the DoneWith;
+    what they give is let go; None is the empty handler; anything else
+    is refused before Qt."""
+    from worktoy.waitaminute import TypeException
+    from cutienator.QtTaskTree import QtTaskTree
+    implHandlers = QtTaskTree.QSingleTaskTreeRunner._implHandlers
+    self.assertEqual(implHandlers(None, None), (None, None))
+    seen = []
+    setup, done = implHandlers(
+        lambda tree: seen.append(tree) or 'given',
+        lambda tree, result: seen.append((tree, result)) or 5)
+    self.assertIsNone(setup('tree'))
+    self.assertIsNone(done('tree', QtTaskTree.DoneWith.Error))
+    self.assertEqual(
+        seen, ['tree', ('tree', QtTaskTree.DoneWith.Error)])
+    self.assertIsNone(implHandlers(None, print)[0])
+    self.assertIsNone(implHandlers(print, None)[1])
+    opaque = _Opaque()
+    setup, done = implHandlers(opaque, opaque)
+    setup('tree')
+    done('tree', 'result')
+    self.assertEqual(opaque.calls, [('tree',), ('tree', 'result')])
+    setup, done = implHandlers(
+        lambda *args: seen.append(args), lambda tree, result=None: None)
+    setup('again')
+    self.assertEqual(seen[-1], ('again',))
+    for wrong in ((lambda: None, None), (None, lambda: None),
+                  (None, lambda tree: None),
+                  (lambda tree, more: None, None),
+                  (None, lambda tree, result, more: None)):
+      with self.assertRaises(TypeError):
+        implHandlers(*wrong)
+    for wrong in ((5, None), (None, 'done')):
+      with self.assertRaises(TypeException):
+        implHandlers(*wrong)
+
+
+#  From tests/test_stubs_by_hand_g26_qtremoteobjects_more.py, class TestStubsByHandG26:
+  @_orSkipAll
+  def test_setup_storage_handler_refused(self) -> None:
+    """No StorageBase can be made in Python yet; what is no StorageBase
+    is refused before C++."""
+    from cutienator.QtTaskTree import QtTaskTree
+    tree = QtTaskTree.QTaskTree()
+    with self.assertRaises(TypeError):
+      tree.setupStorageHandler(5, None, None)
+    with self.assertRaises(TypeError):
+      tree.setupStorageHandler(object(), lambda: None, None)
+
+
+#  From tests/test_stubs_by_hand_g26_qtremoteobjects_more.py, class TestStubsByHandG26:
+  @_orSkipAll
+  def test_setup_storage_handler_kept(self) -> None:
+    """Each handler is held while the tree keeps it and let go when it
+    is replaced or the tree goes. The storage is one of 8 bytes of zero,
+    a StorageBase with no data: Python has no way yet to make one, and
+    the tree only compares and copies it here."""
+    from cutienator.QtTaskTree import QtTaskTree
+    zero = (ctypes.c_char * 8)()
+    storage = QtTaskTree.StorageBase._cuteAnew(ctypes.addressof(zero))
+    tree = QtTaskTree.QTaskTree()
+    held = _keptForQt()
+    first = lambda address: None
+    self._orSkip(lambda: tree.setupStorageHandler(storage, first, None))
+    self.assertEqual(_keptForQt(), held + 1)
+    tree.setupStorageHandler(storage, None, lambda address: None)
+    self.assertEqual(_keptForQt(), held + 2)
+    tree.setupStorageHandler(storage, lambda address: None, None)
+    self.assertEqual(_keptForQt(), held + 2)
+    from cutienator.QtTaskTree import _qt_task_tree__executable_item as ei
+    kept = [each for each, _ in ei.__dict__['__kept_for_qt__'][0].values()]
+    self.assertNotIn(first, kept)
+    tree.setupStorageHandler(storage, None, None)
+    self.assertEqual(_keptForQt(), held + 2)
+    _removeLater(tree)
+    self.assertEqual(_keptForQt(), held)
+
+
+#  From tests/test_function_templates_any_value.py, class TestFunctionTemplatesAnyValue:
+  def test_capture_session_objects(self) -> None:
+    """An object set by its class, as Qt's own setter of that class
+    sets it; an object of another class and None refused."""
+    from cutienator.QtCore import QTimer
+    from cutienator.QtMultimedia import (QImageCapture, QMediaCaptureSession,
+                                         QMediaRecorder)
+    session = self._orSkip(QMediaCaptureSession)
+    recorder, capture = QMediaRecorder(), QImageCapture()
+    self._orSkip(lambda: session.setObject(recorder))
+    self.assertIs(session.recorder(), recorder)
+    self.assertIs(recorder.captureSession(), session)
+    session.setObject(capture)
+    self.assertIs(session.imageCapture(), capture)
+
+    class Recorder(QMediaRecorder):
+      """A recorder of Python, taken as a QMediaRecorder."""
+
+    mine = Recorder()
+    session.setObject(mine)
+    self.assertIs(session.recorder(), mine)
+    self.assertIsNone(recorder.captureSession())
+    other = QMediaCaptureSession()
+    other.setObject(mine)
+    self.assertIs(other.recorder(), mine)
+    self.assertIsNone(session.recorder())
+    with self.assertRaises(TypeError):
+      session.setObject(QTimer())
+    with self.assertRaises(TypeError):
+      session.setObject(None)
+    self.assertIsNone(session.recorder())
+
+
+#  From tests/test_function_templates_rest_json_debug.py, class TestFunctionTemplatesRestJsonDebug:
+  def test_json_value_and_contains(self) -> None:
+    """The value of a key and whether it is there, by a str and by a
+    QLatin1String."""
+    from cutienator.QtCore import QByteArray, QJsonObject, QJsonValue
+    from cutienator.QtCore import QLatin1String
+    made = QJsonObject()
+    self.assertTrue(made.valueImpl('a').isUndefined())
+    self.assertFalse(made.containsImpl('a'))
+    self.assertFalse(made.containsImpl(QLatin1String(b'a')))
+    made.insert('a', QJsonValue(1))
+    made.insert('æ', QJsonValue('text'))
+    made.insert('', QJsonValue(True))
+    self.assertEqual(made.valueImpl('a').toInt(), 1)
+    self.assertEqual(made.valueImpl(QLatin1String(b'a')).toInt(), 1)
+    self.assertEqual(made.valueImpl('æ').toString(), 'text')
+    oneByte = QByteArray('æ'.encode('latin-1'))
+    latin = QLatin1String(oneByte)
+    self.assertEqual(made.valueImpl(latin).toString(), 'text')
+    self.assertTrue(made.valueImpl('').toBool())
+    self.assertTrue(made.valueImpl('A').isUndefined())
+    self.assertTrue(made.valueImpl(QLatin1String(b'b')).isUndefined())
+    self.assertTrue(made.containsImpl('a'))
+    self.assertTrue(made.containsImpl('æ'))
+    self.assertTrue(made.containsImpl(latin))
+    self.assertTrue(made.containsImpl(''))
+    self.assertFalse(made.containsImpl('A'))
+    self.assertFalse(made.containsImpl(QLatin1String(b'b')))
+    for key in ('a', 'æ', '', 'none'):
+      self.assertTrue(made.valueImpl(key) == made.value(key))
+      self.assertEqual(made.containsImpl(key), made.contains(key))
+
+
+#  From tests/test_function_templates_rest_json_debug.py, class TestFunctionTemplatesRestJsonDebug:
+  def test_json_at(self) -> None:
+    """A reference to the value of a key, which puts a key that is not
+    there in with a null value."""
+    from cutienator.QtCore import QJsonObject, QJsonValue, QJsonValueRef
+    from cutienator.QtCore import QLatin1String
+    made = QJsonObject()
+    made.insert('b', QJsonValue(2))
+    there = made.atImpl('b')
+    self.assertIsInstance(there, QJsonValueRef)
+    self.assertEqual(there.toInt(), 2)
+    self.assertEqual(made.size(), 1)
+    new = made.atImpl('c')
+    self.assertTrue(new.isNull())
+    self.assertEqual([*made.keys()], ['b', 'c'])
+    self.assertTrue(made.value('c').isNull())
+    made.insert('c', QJsonValue('now'))
+    self.assertEqual(new.toString(), 'now')
+    first = made.atImpl(QLatin1String(b'a'))
+    self.assertTrue(first.isNull())
+    self.assertEqual([*made.keys()], ['a', 'b', 'c'])
+    self.assertEqual(made.atImpl(QLatin1String(b'b')).toInt(), 2)
+    self.assertEqual(made.size(), 3)
+    empty = QJsonObject()
+    self.assertTrue(empty.atImpl('k').isNull())
+    self.assertEqual([*empty.keys()], ['k'])
+
+
+#  From tests/test_function_templates_rest_json_debug.py, class TestFunctionTemplatesRestJsonDebug:
+  def test_json_insert(self) -> None:
+    """A key and its value put in, as Qt's own 'insert' puts them."""
+    from cutienator.QtCore import QJsonObject, QJsonValue, QLatin1String
+    made = QJsonObject()
+    first = made.insertImpl('b', QJsonValue(2))
+    self.assertEqual(first.key(), 'b')
+    self.assertEqual(first.value().toInt(), 2)
+    made.insertImpl(QLatin1String(b'a'), QJsonValue('x'))
+    made.insertImpl('c', QJsonValue(True))
+    self.assertEqual(self._texts(made), [('a', 'x'), ('b', 2), ('c', True)])
+    again = made.insertImpl('b', QJsonValue('new'))
+    self.assertEqual(again.key(), 'b')
+    self.assertEqual(made.size(), 3)
+    made.insertImpl(QLatin1String(b'c'), QJsonValue(1.5))
+    self.assertEqual(
+        self._texts(made), [('a', 'x'), ('b', 'new'), ('c', 1.5)])
+    byQt = QJsonObject()
+    for key, value in (('a', 'x'), ('b', 'new'), ('c', 1.5)):
+      byQt.insert(key, QJsonValue(value))
+    self.assertTrue(made == byQt)
+    undefined = QJsonValue(QJsonValue.Type.Undefined)
+    gone = made.insertImpl('b', undefined)
+    self.assertTrue(gone == made.end())
+    self.assertEqual([*made.keys()], ['a', 'c'])
+    self.assertTrue(made.insertImpl('none', undefined) == made.end())
+    self.assertEqual(made.size(), 2)
+    inner = QJsonObject()
+    inner.insertImpl('k', QJsonValue('v' * 300))
+    made.insertImpl('obj', QJsonValue(inner))
+    self.assertEqual(
+        made.valueImpl('obj').toObject().valueImpl('k').toString(),
+        'v' * 300)
+
+
+#  From tests/test_function_templates_rest_json_debug.py, class TestFunctionTemplatesRestJsonDebug:
+  def test_json_remove_and_take(self) -> None:
+    """A key removed, and removed with its value given."""
+    from cutienator.QtCore import QJsonObject, QJsonValue, QLatin1String
+    made = QJsonObject()
+    for key, value in (('a', 1), ('b', 'two'), ('c', 3.5), ('d', False)):
+      made.insert(key, QJsonValue(value))
+    copy = QJsonObject(made)
+    copy.size()  # the C++ copy is made at the first use
+    made.removeImpl('a')
+    made.removeImpl('none')
+    made.removeImpl(QLatin1String(b'd'))
+    made.removeImpl(QLatin1String(b'none'))
+    self.assertEqual(self._texts(made), [('b', 'two'), ('c', 3.5)])
+    taken = made.takeImpl('b')
+    self.assertEqual(taken.toString(), 'two')
+    self.assertTrue(made.takeImpl('b').isUndefined())
+    self.assertEqual(made.takeImpl(QLatin1String(b'c')).toDouble(), 3.5)
+    self.assertTrue(made.takeImpl(QLatin1String(b'c')).isUndefined())
+    self.assertEqual(made.size(), 0)
+    self.assertTrue(made.takeImpl('a').isUndefined())
+    made.removeImpl('a')
+    self.assertEqual(
+        self._texts(copy),
+        [('a', 1), ('b', 'two'), ('c', 3.5), ('d', False)])
+    self.assertTrue(QJsonObject().takeImpl('a').isUndefined())
+    QJsonObject().removeImpl('a')
+
+
+#  From tests/test_function_templates_rest_json_debug.py, class TestFunctionTemplatesRestJsonDebug:
+  def test_json_find(self) -> None:
+    """An iterator at a key, or the end where it is not there."""
+    from cutienator.QtCore import QJsonObject, QJsonValue, QLatin1String
+    made = QJsonObject()
+    for key, value in (('a', 1), ('b', 'two'), ('c', 3.5)):
+      made.insert(key, QJsonValue(value))
+    found = made.findImpl('b')
+    self.assertIsInstance(found, QJsonObject.iterator)
+    self.assertEqual(found.key(), 'b')
+    self.assertEqual(found.value().toString(), 'two')
+    self.assertTrue(found == made.find('b'))
+    self.assertEqual(made.findImpl(QLatin1String(b'c')).key(), 'c')
+    self.assertTrue(made.findImpl('none') == made.end())
+    self.assertTrue(made.findImpl(QLatin1String(b'B')) == made.end())
+    const = made.constFindImpl('a')
+    self.assertIsInstance(const, QJsonObject.const_iterator)
+    self.assertEqual(const.key(), 'a')
+    self.assertEqual(const.value().toInt(), 1)
+    self.assertTrue(const == made.constFind('a'))
+    self.assertEqual(made.constFindImpl(QLatin1String(b'b')).key(), 'b')
+    self.assertTrue(made.constFindImpl('none') == made.constEnd())
+    self.assertTrue(
+        made.constFindImpl(QLatin1String(b'')) == made.constEnd())
+    empty = QJsonObject()
+    self.assertTrue(empty.findImpl('a') == empty.end())
+    self.assertTrue(empty.constFindImpl('a') == empty.constEnd())
+
+
+#  From tests/test_function_templates_rest_json_debug.py, class TestFunctionTemplatesRestJsonDebug:
+  def test_json_holds_its_object(self) -> None:
+    """What points into the object keeps it alive."""
+    from cutienator.QtCore import QJsonObject, QJsonValue
+    reference = QJsonObject().atImpl('k')
+    put = QJsonObject().insertImpl('k', QJsonValue(4))
+    source = QJsonObject()
+    source.insert('k', QJsonValue('kept'))
+    found = source.findImpl('k')
+    const = source.constFindImpl('k')
+    del source
+    gc.collect()
+    self.assertTrue(reference.isNull())
+    self.assertEqual(put.key(), 'k')
+    self.assertEqual(put.value().toInt(), 4)
+    self.assertEqual(found.value().toString(), 'kept')
+    self.assertEqual(const.value().toString(), 'kept')
+
+
+#  From tests/test_function_templates_rest_json_debug.py, class TestFunctionTemplatesRestJsonDebug:
+  def test_json_refused(self) -> None:
+    """A key of another type is refused before C++, as Qt writes the
+    templates for two types only."""
+    from cutienator.QtCore import QJsonObject, QJsonValue
+    made = QJsonObject()
+    made.insert('a', QJsonValue(1))
+    for name in ('valueImpl', 'atImpl', 'removeImpl', 'takeImpl',
+                 'containsImpl', 'findImpl', 'constFindImpl'):
+      for key in (5, None, 1.5, ['a'], QJsonValue('a')):
+        with self.assertRaises(DispatchException):
+          getattr(made, name)(key)
+      with self.assertRaises(DispatchException):
+        getattr(made, name)()
+    for args in ((5, QJsonValue(0)), ('k',), ('k', object()),
+                 (None, QJsonValue(0)), ()):
+      with self.assertRaises(DispatchException):
+        made.insertImpl(*args)
+    self.assertEqual(self._texts(made), [('a', 1)])
+
+
+#  From tests/test_function_templates_rest_meta.py, class TestFunctionTemplatesRestMeta:
+  def test_value_helper_as_qt_chooses(self) -> None:
+    """With no mode, the value is the one 'value64' gives, for an enum
+    with a sign, one without, and one with the top bit set."""
+    from cutienator.QtCore import QMetaEnum, Qt
+    from cutienator.QtNetwork import QAbstractSocket
+    for cls in (QAbstractSocket.SocketError, Qt.WindowType, Qt.GestureType,
+                Qt.Orientation):
+      found = QMetaEnum.fromType(cls)
+      self.assertGreater(found.keyCount(), 0)
+      for index in range(found.keyCount()):
+        self.assertEqual(found.value_helper(index), found.value64(index))
+
+
+#  From tests/test_function_templates_rest_meta.py, class TestFunctionTemplatesRestMeta:
+  def test_value_helper_modes(self) -> None:
+    """The mode says how the 32 bits are read: with a sign below 0,
+    without one at 0."""
+    from cutienator.QtCore import QMetaEnum, Qt
+    from cutienator.QtNetwork import QAbstractSocket
+    errors = QMetaEnum.fromType(QAbstractSocket.SocketError)
+    last = errors.keyCount() - 1
+    self.assertEqual(errors.key(last), 'UnknownSocketError')
+    self.assertEqual(errors.value(last), -1)
+    self.assertEqual(errors.value_helper(last), 2 ** 64 - 1)
+    self.assertEqual(errors.value_helper(last, -1), 2 ** 64 - 1)
+    self.assertEqual(errors.value_helper(last, -64), 2 ** 64 - 1)
+    self.assertEqual(errors.value_helper(last, 0), 2 ** 32 - 1)
+    self.assertEqual(errors.value_helper(last, False), 2 ** 32 - 1)
+    self.assertEqual(errors.value_helper(0, -1), errors.value(0))
+    self.assertEqual(errors.value_helper(0, 0), errors.value(0))
+    windows = QMetaEnum.fromType(Qt.WindowType)
+    top = windows.keyCount() - 1
+    self.assertEqual(windows.key(top), 'WindowFullscreenButtonHint')
+    self.assertEqual(windows.value_helper(top), 2 ** 31)
+    self.assertEqual(windows.value_helper(top, 0), 2 ** 31)
+    self.assertEqual(windows.value_helper(top, -1), 2 ** 64 - 2 ** 31)
+
+
+#  From tests/test_function_templates_rest_meta.py, class TestFunctionTemplatesRestMeta:
+  def test_value_helper_refused(self) -> None:
+    """A place with no key, all 64 bits of an enum of 32, and two modes
+    are refused before C++."""
+    from cutienator.QtCore import QMetaEnum, Qt
+    found = QMetaEnum.fromType(Qt.Orientation)
+    self.assertFalse(found.is64Bit())
+    with self.assertRaises(IndexError):
+      found.value_helper(found.keyCount())
+    with self.assertRaises(IndexError):
+      found.value_helper(-1)
+    with self.assertRaises(IndexError):
+      found.value_helper(found.keyCount(), 0)
+    with self.assertRaises(IndexError):
+      QMetaEnum().value_helper(0)
+    with self.assertRaises(ValueError):
+      found.value_helper(0, 64)
+    with self.assertRaises(ValueError):
+      found.value_helper(0, True)
+    with self.assertRaises(DispatchException):
+      found.value_helper(0, -1, 0)
+    with self.assertRaises(DispatchException):
+      found.value_helper('first')
+
+
+#  From tests/test_function_templates_rest_meta.py, class TestFunctionTemplatesRestMeta:
+  def test_converter_impl(self) -> None:
+    """Qt converts by a function of Python taking the two addresses; it
+    is held until the pair of types is unregistered."""
+    from cutienator.QtCore import QMetaType, QPointF, QSizeF, QVariant
+    sizeType = QMetaType.fromType(QSizeF)
+    pointType = QMetaType.fromType(QPointF)
+    key = (sizeType.id(), pointType.id())
+    seen = []
+
+    def converter(source: int, target: int) -> bool:
+      """Reads the two numbers of a QSizeF and writes a QPointF."""
+      seen.append((source, target))
+      pair = (ctypes.c_double * 2).from_address(source)
+      written = (ctypes.c_double * 2).from_address(target)
+      written[0], written[1] = pair[0] * 10, pair[1] * 10
+      return True
+
+    self.assertFalse(
+        QMetaType.hasRegisteredConverterFunction(sizeType, pointType))
+    done = QMetaType.registerConverterImpl(
+        QSizeF, QPointF, converter, sizeType, pointType)
+    try:
+      self.assertTrue(done)
+      self.assertTrue(
+          QMetaType.hasRegisteredConverterFunction(sizeType, pointType))
+      self.assertIn(key, QMetaType.__converters__)
+      found = QVariant.fromValue(QSizeF(3, 4)).value(QPointF)
+      self.assertEqual((found.x(), found.y()), (30.0, 40.0))
+      self.assertEqual(len(seen), 1)
+      self.assertTrue(all(isinstance(each, int) for each in seen[0]))
+      again = QMetaType.registerConverterImpl(
+          QSizeF, QPointF, lambda source, target: False, sizeType,
+          pointType)
+      self.assertFalse(again)
+      gc.collect()
+      found = QVariant.fromValue(QSizeF(5, 6)).value(QPointF)
+      self.assertEqual((found.x(), found.y()), (50.0, 60.0))
+    finally:
+      QMetaType.unregisterConverterFunction(sizeType, pointType)
+    self.assertFalse(
+        QMetaType.hasRegisteredConverterFunction(sizeType, pointType))
+    self.assertNotIn(key, QMetaType.__converters__)
+
+
+#  From tests/test_function_templates_rest_meta.py, class TestFunctionTemplatesRestMeta:
+  def test_converter_impl_answers(self) -> None:
+    """False says the converter could not; what it raises is raised
+    where Python was, and so is an answer that is neither."""
+    from cutienator.QtCore import QMetaType, QPointF, QSizeF, QVariant
+    sizeType = QMetaType.fromType(QSizeF)
+    pointType = QMetaType.fromType(QPointF)
+
+    def failing(source: int, target: int) -> bool:
+      """Raises."""
+      raise ZeroDivisionError('inside the converter')
+
+    answers = (
+        (lambda source, target: False, TypeError),
+        (failing, ZeroDivisionError),
+        (lambda source, target: None, TypeError),
+        (lambda source, target: 1, TypeError),
+    )
+    for converter, error in answers:
+      self.assertTrue(QMetaType.registerConverterImpl(
+          QSizeF, QPointF, converter, sizeType, pointType))
+      try:
+        with self.assertRaises(error):
+          QVariant.fromValue(QSizeF(1, 2)).value(QPointF)
+      finally:
+        QMetaType.unregisterConverterFunction(sizeType, pointType)
+    with self.assertRaises(TypeException):
+      QMetaType.registerConverterImpl(
+          QSizeF, QPointF, 5, sizeType, pointType)
+    #  A converter not taking the two addresses is refused before Qt.
+    with self.assertRaises(TypeError):
+      QMetaType.registerConverterImpl(
+          QSizeF, QPointF, lambda source: True, sizeType, pointType)
+    with self.assertRaises(TypeError):
+      QMetaType.registerMutableViewImpl(
+          QSizeF, QPointF, lambda: True, sizeType, pointType)
+    with self.assertRaises(DispatchException):
+      QMetaType.registerConverterImpl(failing, sizeType, pointType)
+    with self.assertRaises(DispatchException):
+      QMetaType.registerConverterImpl(
+          QSizeF, QPointF, failing, QSizeF, QPointF)
+    self.assertFalse(
+        QMetaType.hasRegisteredConverterFunction(sizeType, pointType))
+
+
+#  From tests/test_function_templates_rest_meta.py, class TestFunctionTemplatesRestMeta:
+  def test_mutable_view_impl(self) -> None:
+    """Qt views by a function of Python taking the two addresses, which
+    changes the value viewed where it is."""
+    from cutienator.QtCore import QLineF, QMetaType, QRectF, QVariant
+    lineType = QMetaType.fromType(QLineF)
+    rectType = QMetaType.fromType(QRectF)
+    key = (lineType.id(), rectType.id())
+
+    def view(source: int, target: int) -> bool:
+      """Moves the line Qt hands over and writes its numbers."""
+      four = (ctypes.c_double * 4).from_address(source)
+      four[0] += 100
+      written = (ctypes.c_double * 4).from_address(target)
+      for place in range(4):
+        written[place] = four[place]
+      return True
+
+    done = QMetaType.registerMutableViewImpl(
+        QLineF, QRectF, view, lineType, rectType)
+    try:
+      self.assertTrue(done)
+      self.assertTrue(
+          QMetaType.hasRegisteredMutableViewFunction(lineType, rectType))
+      self.assertTrue(QMetaType.canView(lineType, rectType))
+      self.assertIn(key, QMetaType.__mutable_views__)
+      line = QVariant.fromValue(QLineF(1, 2, 3, 4))
+      rect = QVariant.fromValue(QRectF())
+      self.assertTrue(
+          QMetaType.view(lineType, line.data(), rectType, rect.data()))
+      self.assertEqual(line.value().x1(), 101.0)
+      seen = rect.value()
+      self.assertEqual(
+          (seen.x(), seen.y(), seen.width(), seen.height()),
+          (101.0, 2.0, 3.0, 4.0))
+      self.assertTrue(line.view(rectType.id(), rect.data()))
+      self.assertEqual(line.value().x1(), 201.0)
+      again = QMetaType.registerMutableViewImpl(
+          QLineF, QRectF, lambda source, target: False, lineType, rectType)
+      self.assertFalse(again)
+    finally:
+      QMetaType.unregisterMutableViewFunction(lineType, rectType)
+    self.assertFalse(
+        QMetaType.hasRegisteredMutableViewFunction(lineType, rectType))
+    self.assertNotIn(key, QMetaType.__mutable_views__)
+    with self.assertRaises(TypeException):
+      QMetaType.registerMutableViewImpl(
+          QLineF, QRectF, 'view', lineType, rectType)
+
+
+#  From tests/test_function_templates_rest_text_bytes.py, class TestFunctionTemplatesRestTextBytes:
+  def test_length_helper_container(self) -> None:
+    """The size of a container, as each type says it."""
+    from cutienator.QtCore import QByteArray, QByteArrayView, QChar
+    from cutienator.QtCore import QSize, QString, QStringList
+    size = QByteArrayView.lengthHelperContainer
+    self.assertEqual(size(b'abc'), 3)
+    self.assertEqual(size(b''), 0)
+    self.assertEqual(size(bytearray(4)), 4)
+    self.assertEqual(size([1, 2]), 2)
+    self.assertEqual(size(()), 0)
+    self.assertEqual(size({1: 2}), 1)
+    self.assertEqual(size(QByteArray(b'12345')), 5)
+    self.assertEqual(size(QByteArrayView.fromArray(b'ab\x00')), 3)
+    self.assertEqual(size(QStringList()), 0)
+    #  Text is Qt's QString: its size is that of UTF-16.
+    self.assertEqual(size('a\u20ac\U0001d11e'), 4)
+    self.assertEqual(size(QString('a\u20ac\U0001d11e')), 4)
+    self.assertEqual(size(''), 0)
+    for wrong in (5, None, 2.5, QSize(1, 2), QChar.fromUcs2(65), len):
+      with self.assertRaises(TypeError):
+        size(wrong)
+
+
+#  From tests/test_function_templates_rest_text_views.py, class TestFunctionTemplatesRestTextViews:
+  def test_length_to_the_first_zero(self) -> None:
+    """Letters are counted to the first of the number 0, each of the
+    size the type of the text says."""
+    from cutienator.QtCore import QAnyStringView
+    count = QAnyStringView.lengthHelperPointer
+    self.assertEqual(count('abc'), 3)
+    self.assertEqual(count('ab\x00cd'), 2)
+    self.assertEqual(count(''), 0)
+    #  A letter outside the plane is two letters of two bytes.
+    self.assertEqual(count('a\U0001F600'), 3)
+    self.assertEqual(count(b'abcd'), 4)
+    self.assertEqual(count(b'ab\x00cd'), 2)
+    self.assertEqual(count(b''), 0)
+    self.assertEqual(count(bytearray(b'abcde')), 5)
+    #  UTF-8 is counted in bytes.
+    self.assertEqual(count('hæ'.encode()), 3)
+    self.assertEqual(count('x' * 5000), 5000)
+    for refused in (5, None, 1.5, ['a'], object()):
+      with self.assertRaises(TypeError):
+        count(refused)
+
+
+#  From tests/test_function_templates_rest_text_views.py, class TestFunctionTemplatesRestTextViews:
+  def test_ascii_only_at_compile_time(self) -> None:
+    """Qt answers only while C++ compiles: a call made while a program
+    runs gets False, whatever the letters."""
+    from cutienator.QtCore import QAnyStringView
+    ask = QAnyStringView.isAsciiOnlyCharsAtCompileTime
+    self.assertIs(ask(b'abc', 3), False)
+    self.assertIs(ask(bytearray(b'abc'), 3), False)
+    self.assertIs(ask('abc', 3), False)
+    self.assertIs(ask(b'\xe6', 1), False)
+    self.assertIs(ask(b'', 0), False)
+    for refused in (5, None, ['a'], object()):
+      with self.assertRaises(TypeError):
+        ask(refused, 1)
+    with self.assertRaises(OverflowError):
+      ask('abc', 2 ** 63)
+    with self.assertRaises(OverflowError):
+      ask('abc', -2 ** 63 - 1)
+    with self.assertRaises(TypeError):
+      ask('abc')
+    with self.assertRaises(TypeError):
+      ask('abc', 1.5)
+    #  'encodeType' gives no 'Tag.Latin1' for the same reason.
+    tags = QAnyStringView.Tag
+    encoded = QAnyStringView.encodeType(b'abc', 3)
+    self.assertEqual(encoded & tags.Unused.value, tags.Utf8.value)
+
+
+#  From tests/test_function_templates_rest_text_views.py, class TestFunctionTemplatesRestTextViews:
+  def test_matcher_inner_step(self) -> None:
+    """Qt's 'indexIn' is its inner step and nothing more: the same
+    answers, for the two views Qt's template takes and no other text."""
+    from cutienator.QtCore import (QByteArray, QLatin1String,
+                                   QLatin1StringMatcher, QStringView, Qt)
+    pattern = QLatin1String('lo')
+    matcher = QLatin1StringMatcher(pattern)
+    text = 'hello, hello'
+    latin = QLatin1String(text)
+    view = QStringView.fromArray(text)
+    for start, found in ((0, 3), (3, 3), (4, 10), (-3, 10), (11, -1),
+                         (12, -1), (99, -1)):
+      self.assertEqual(matcher.indexIn_helper(latin, start), found)
+      self.assertEqual(matcher.indexIn(latin, start), found)
+      self.assertEqual(matcher.indexIn_helper(text, start), found)
+      self.assertEqual(matcher.indexIn(text, start), found)
+      self.assertEqual(matcher.indexIn_helper(view, start), found)
+    self.assertEqual(matcher.indexIn_helper('abc', 0), -1)
+    upper = QLatin1String('LO')
+    loose = QLatin1StringMatcher(upper, Qt.CaseSensitivity.CaseInsensitive)
+    self.assertEqual(loose.indexIn_helper(text, 0), 3)
+    self.assertEqual(loose.indexIn_helper(latin, 5), 10)
+    self.assertEqual(loose.indexIn_helper(view, 5), 10)
+    for refused in (b'hello', bytearray(b'hello'), QByteArray(b'hello'),
+                    5, None, ['hello'], object()):
+      with self.assertRaises(TypeError):
+        matcher.indexIn_helper(refused, 0)
+    #  Qt's template has no number for 'from' where it is left out.
+    with self.assertRaises(TypeError):
+      matcher.indexIn_helper(text)
+    with self.assertRaises(TypeError):
+      matcher.indexIn_helper(text, 1.5)
+    #  A place below 0 counts from the end, down to the first letter: Qt
+    #  checks nothing, and would search the memory before the text.
+    for haystack in (text, latin, view):
+      self.assertEqual(matcher.indexIn_helper(haystack, -12), 3)
+      for before in (-13, -200, -2 ** 70):
+        with self.assertRaises(ValueError):
+          matcher.indexIn_helper(haystack, before)
+      for wide in (2 ** 63, 2 ** 70):
+        with self.assertRaises(OverflowError):
+          matcher.indexIn_helper(haystack, wide)
+      self.assertEqual(matcher.indexIn_helper(haystack, 2 ** 63 - 1), -1)
+    #  The size is in letters of two bytes.
+    self.assertEqual(matcher.indexIn_helper('\U0001F600lo', -4), 2)
+    with self.assertRaises(ValueError):
+      matcher.indexIn_helper('\U0001F600lo', -5)

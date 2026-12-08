@@ -4,7 +4,11 @@
 //  taken out of the Cute class, with its key. QWaveDecoder declares its
 //  own 'open', which the class already has, and the compiler refused the
 //  second as a redeclared member. The slot 'taken[8]' stays, unused.
-//  Kept as it is when the generator runs again.
+//  Kept as it is when the generator runs again. Edited by hand on
+//  2026-12-08 (Qt's public API alone): readData and writeData, which the
+//  class overrides privately, are called through QIODevice, and the
+//  Cute++ class no longer overrides them; slots 'taken[7]' and
+//  'taken[8]' stay, unused.
 #include <QtMultimedia/qtmultimediaglobal.h>
 #if QT_DEPRECATED_SINCE(6, 11)
 #include <QtMultimedia/qwavedecoder.h>
@@ -117,18 +121,6 @@ public:
 #if QT_DEPRECATED_SINCE(6, 11)
     if (!std::strcmp(key, "_ZNK9QIODevice14bytesAvailableEv")) {
       taken[6] = call;
-      return true;
-    }
-#endif  // QT_DEPRECATED_SINCE(6, 11)
-#if QT_DEPRECATED_SINCE(6, 11)
-    if (!std::strcmp(key, "_ZN9QIODevice8readDataEPcx")) {
-      taken[7] = call;
-      return true;
-    }
-#endif  // QT_DEPRECATED_SINCE(6, 11)
-#if QT_DEPRECATED_SINCE(6, 11)
-    if (!std::strcmp(key, "_ZN9QIODevice9writeDataEPKcx")) {
-      taken[8] = call;
       return true;
     }
 #endif  // QT_DEPRECATED_SINCE(6, 11)
@@ -297,32 +289,6 @@ public:
       if (cuteHandled) return cuteGiven;
     }
     return QWaveDecoder::bytesAvailable();
-  }
-#endif  // QT_DEPRECATED_SINCE(6, 11)
-
-#if QT_DEPRECATED_SINCE(6, 11)
-  //  qint64 QWaveDecoder::readData(char *data, qint64 maxlen)
-  qint64 readData(char *data, qint64 maxlen) override {
-    if (taken[7]) {
-      int cuteHandled = 0;
-      CuteQWaveDecoderCall7 cuteCall = reinterpret_cast<CuteQWaveDecoderCall7>(taken[7]);
-      qint64 cuteGiven = cuteCall(this, data, maxlen, &cuteHandled);
-      if (cuteHandled) return cuteGiven;
-    }
-    return QWaveDecoder::readData(data, maxlen);
-  }
-#endif  // QT_DEPRECATED_SINCE(6, 11)
-
-#if QT_DEPRECATED_SINCE(6, 11)
-  //  qint64 QWaveDecoder::writeData(const char *data, qint64 len)
-  qint64 writeData(const char *data, qint64 len) override {
-    if (taken[8]) {
-      int cuteHandled = 0;
-      CuteQWaveDecoderCall8 cuteCall = reinterpret_cast<CuteQWaveDecoderCall8>(taken[8]);
-      qint64 cuteGiven = cuteCall(this, data, len, &cuteHandled);
-      if (cuteHandled) return cuteGiven;
-    }
-    return QWaveDecoder::writeData(data, len);
   }
 #endif  // QT_DEPRECATED_SINCE(6, 11)
 
@@ -686,7 +652,9 @@ qint64 ritual_ZN12QWaveDecoder8readDataEPcx(
     QWaveDecoder *self,
     char *data,
     qint64 maxlen) {
-  return self->readData(data, maxlen);
+  //  Through QIODevice, whose virtual function this one overrides
+  //  privately (by hand on 2026-12-08): the same code runs.
+  return static_cast<QIODevice *>(self)->readData(data, maxlen);
 }
 
 //  qint64 QWaveDecoder::writeData(const char *data, qint64 len)
@@ -695,7 +663,8 @@ qint64 ritual_ZN12QWaveDecoder9writeDataEPKcx(
     QWaveDecoder *self,
     const char *data,
     qint64 len) {
-  return self->writeData(data, len);
+  //  Through QIODevice (by hand on 2026-12-08), as above.
+  return static_cast<QIODevice *>(self)->writeData(data, len);
 }
 
 
@@ -764,14 +733,6 @@ qint64 ritual_own_ZNK12QWaveDecoder14bytesAvailableEv(
   return self->QWaveDecoder::bytesAvailable();
 }
 
-//  qint64 QWaveDecoder::readData(char *data, qint64 maxlen)
-extern "C" Q_DECL_EXPORT
-qint64 ritual_own_ZN12QWaveDecoder8readDataEPcx(
-    QWaveDecoder *self,
-    char *data,
-    qint64 maxlen) {
-  return self->QWaveDecoder::readData(data, maxlen);
-}
 
 #endif  // QT_DEPRECATED_SINCE(6, 11)
 
@@ -839,13 +800,5 @@ int ritual_ZN12QWaveDecoder11qt_metacallEN11QMetaObject4CallEiPPv(
 
 #if QT_DEPRECATED_SINCE(6, 11)
 
-//  qint64 QWaveDecoder::writeData(const char *data, qint64 len)
-extern "C" Q_DECL_EXPORT
-qint64 ritual_own_ZN12QWaveDecoder9writeDataEPKcx(
-    QWaveDecoder *self,
-    const char *data,
-    qint64 len) {
-  return self->QWaveDecoder::writeData(data, len);
-}
 
 #endif  // QT_DEPRECATED_SINCE(6, 11)

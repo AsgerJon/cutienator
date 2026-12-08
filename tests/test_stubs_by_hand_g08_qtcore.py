@@ -124,22 +124,6 @@ class TestStubsByHandG08QtCore(BaseTest):
     self.assertEqual((bytes(data), status), (b'', Code.EndOfString))
     self.assertEqual(reader.type(), Type.UnsignedInteger)
 
-  def test_cbor_helpers(self) -> None:
-    """The three '_helper' functions give what the public ones give."""
-    from cutienator.QtCore import QCborStreamReader
-    Code = QCborStreamReader.StringResultCode
-    reader = QCborStreamReader(STRINGS)
-    reader.enterContainer()
-    first = self._orSkip(lambda: reader._readString_helper())
-    self.assertEqual(first, ('abc', Code.Ok))
-    self.assertEqual(reader._readString_helper(), ('', Code.EndOfString))
-    reader.next()
-    data, status = reader._readByteArray_helper()
-    self.assertEqual((bytes(data), status), (b'\x01\x02\x03', Code.Ok))
-    self.assertEqual(reader._readByteArray_helper()[1], Code.EndOfString)
-    data, status = reader._readUtf8String_helper()
-    self.assertEqual((bytes(data), status), ('é😀'.encode(), Code.Ok))
-
   def test_cbor_read_string_chunk(self) -> None:
     """Into memory Python gives, as much as fits; None skips."""
     from cutienator.QtCore import QCborStreamReader

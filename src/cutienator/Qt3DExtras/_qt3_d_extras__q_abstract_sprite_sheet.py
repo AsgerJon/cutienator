@@ -42,9 +42,9 @@ class QAbstractSpriteSheet(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DExtras::QAbstractSpriteSheet that has a ritual
-  and that Python can call so far, 11 names in all: 'metaObject', 'tr',
+  and that Python can call so far, 10 names in all: 'metaObject', 'tr',
   'texture', 'currentIndex', 'setTexture', 'setCurrentIndex',
-  'textureChanged', 'currentIndexChanged', 'd_func', 'textureTransform',
+  'textureChanged', 'currentIndexChanged', 'textureTransform',
   'textureTransformChanged'. It can be made from Python, in 1 way; see
   '__init__'.
 
@@ -57,10 +57,6 @@ class QAbstractSpriteSheet(Qt3DCore.QNode):
     a0, int a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DExtras::QAbstractSpriteSheet::~QAbstractSpriteSheet()': the
     destructor: Python never removes a C++ Qt3DExtras::QAbstractSpriteSheet.
-  - Qt's 'const QAbstractSpriteSheetPrivate
-    *Qt3DExtras::QAbstractSpriteSheet::d_func() const': takes in Python what
-    'QAbstractSpriteSheetPrivate *Qt3DExtras::QAbstractSpriteSheet::d_func()'
-    takes.
 
   What has no ritual
   ------------------

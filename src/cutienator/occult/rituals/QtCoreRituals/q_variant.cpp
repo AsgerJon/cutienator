@@ -1,7 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qvariant.h, Qt 6.12.0. Edited by hand on 2026-11-25: added by
 //  hand, instances of templates of the class: 34. Kept as it is when the
-//  generator runs again.
+//  generator runs again. Edited by hand on 2026-12-08: the 8 instances of
+//  Qt's private template typedData taken out (Qt's public API alone).
 #include <QtCore/qvariant.h>
 #include <QtCore/qmetatype.h>
 #include <QtCore/qchar.h>
@@ -1268,54 +1269,6 @@ void ritual_ZN8QVariant8setValueIbvEEvOT_(QVariant *self, bool value) {
 extern "C" Q_DECL_EXPORT
 void ritual_ZN8QVariant8setValueI7QStringvEEvOT_(QVariant *self, const QString * value) {
   self->setValue<QString>(QString(*value));
-}
-
-//  int *QVariant::typedData<int>()
-extern "C" Q_DECL_EXPORT
-int * ritual_ZN8QVariant9typedDataIiEEPT_v(QVariant *self) {
-  return self->typedData<int>();
-}
-
-//  double *QVariant::typedData<double>()
-extern "C" Q_DECL_EXPORT
-double * ritual_ZN8QVariant9typedDataIdEEPT_v(QVariant *self) {
-  return self->typedData<double>();
-}
-
-//  bool *QVariant::typedData<bool>()
-extern "C" Q_DECL_EXPORT
-bool * ritual_ZN8QVariant9typedDataIbEEPT_v(QVariant *self) {
-  return self->typedData<bool>();
-}
-
-//  QString *QVariant::typedData<QString>()
-extern "C" Q_DECL_EXPORT
-QString * ritual_ZN8QVariant9typedDataI7QStringEEPT_v(QVariant *self) {
-  return self->typedData<QString>();
-}
-
-//  const int *QVariant::typedData<int>() const
-extern "C" Q_DECL_EXPORT
-const int * ritual_ZNK8QVariant9typedDataIiEEPKT_v(const QVariant *self) {
-  return self->typedData<int>();
-}
-
-//  const double *QVariant::typedData<double>() const
-extern "C" Q_DECL_EXPORT
-const double * ritual_ZNK8QVariant9typedDataIdEEPKT_v(const QVariant *self) {
-  return self->typedData<double>();
-}
-
-//  const bool *QVariant::typedData<bool>() const
-extern "C" Q_DECL_EXPORT
-const bool * ritual_ZNK8QVariant9typedDataIbEEPKT_v(const QVariant *self) {
-  return self->typedData<bool>();
-}
-
-//  const QString *QVariant::typedData<QString>() const
-extern "C" Q_DECL_EXPORT
-const QString * ritual_ZNK8QVariant9typedDataI7QStringEEPKT_v(const QVariant *self) {
-  return self->typedData<QString>();
 }
 
 //  int QVariant::value<int>() const &

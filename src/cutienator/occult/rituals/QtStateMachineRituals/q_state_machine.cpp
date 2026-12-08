@@ -597,19 +597,7 @@ void ritual_ZN13QStateMachine10setRunningEb(
   self->setRunning(running);
 }
 
-//  void QStateMachine::started(QPrivateSignal a0)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN13QStateMachine7startedENS_14QPrivateSignalE(
-    QStateMachine *self) {
-  self->started(QStateMachine::QPrivateSignal());
-}
 
-//  void QStateMachine::stopped(QPrivateSignal a0)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN13QStateMachine7stoppedENS_14QPrivateSignalE(
-    QStateMachine *self) {
-  self->stopped(QStateMachine::QPrivateSignal());
-}
 
 //  void QStateMachine::runningChanged(bool running)
 extern "C" Q_DECL_EXPORT

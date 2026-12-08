@@ -28,18 +28,6 @@
       "bool", "address", "chars", "address"
     ],
     "ritual_method_list_Qt3DInput_QInputAspect": ["address"],
-    "ritual_own_ZN9Qt3DInput12QInputAspect12onRegisteredEv": [
-      "nothing", "address"
-    ],
-    "ritual_own_ZN9Qt3DInput12QInputAspect14onUnregisteredEv": [
-      "nothing", "address"
-    ],
-    "ritual_own_ZN9Qt3DInput12QInputAspect15onEngineStartupEv": [
-      "nothing", "address"
-    ],
-    "ritual_own_ZN9Qt3DInput12QInputAspect8jobsDoneEv": [
-      "nothing", "address"
-    ],
     "ritual_drop_Qt3DInput_QInputAspect__std_vector_Qt3DCore_QAspectJobPtr": [
       "nothing", "address"
     ]

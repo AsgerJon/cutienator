@@ -2,6 +2,10 @@
 //  QtGui/qoffscreensurface.h, Qt 6.12.0. Edited by hand on 2026-11-25: added
 //  by hand, instances of templates of the class: 1. Kept as it is when the
 //  generator runs again.
+//  Edited by hand on 2026-12-08 (Qt's public API alone): the Cute++ class
+//  no longer overrides surfaceHandle, which the class overrides privately
+//  and which gives a type of Qt's platform plugins (QPlatformSurface); its
+//  key and typedef went with it, and its slot stays, unused.
 #include <QtGui/qoffscreensurface.h>
 #include <QtCore/qstring.h>
 #include <QtGui/qsurfaceformat.h>
@@ -16,7 +20,6 @@
 typedef int (*CuteQOffscreenSurfaceCall0)(const void *, int *);
 typedef const QSurfaceFormat * (*CuteQOffscreenSurfaceCall1)(const void *, int *);
 typedef const QSize * (*CuteQOffscreenSurfaceCall2)(const void *, int *);
-typedef void * (*CuteQOffscreenSurfaceCall3)(const void *, int *);
 #if !defined(QT_NO_QOBJECT)
 typedef bool (*CuteQOffscreenSurfaceCall4)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
@@ -54,10 +57,6 @@ public:
     }
     if (!std::strcmp(key, "_ZNK8QSurface4sizeEv")) {
       taken[2] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZNK8QSurface13surfaceHandleEv")) {
-      taken[3] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
@@ -136,17 +135,6 @@ public:
       if (handled && given) return *given;
     }
     return QOffscreenSurface::size();
-  }
-
-  //  QPlatformSurface *QOffscreenSurface::surfaceHandle() const
-  QPlatformSurface *surfaceHandle() const override {
-    if (taken[3]) {
-      int handled = 0;
-      CuteQOffscreenSurfaceCall3 call = reinterpret_cast<CuteQOffscreenSurfaceCall3>(taken[3]);
-      void * given = call(this, &handled);
-      if (handled) return static_cast<QPlatformSurface *>(given);
-    }
-    return QOffscreenSurface::surfaceHandle();
   }
 
 #if !defined(QT_NO_QOBJECT)
@@ -473,12 +461,6 @@ QSize *ritual_own_ZNK17QOffscreenSurface4sizeEv(
   return new QSize(self->QOffscreenSurface::size());
 }
 
-//  QPlatformSurface *QOffscreenSurface::surfaceHandle() const
-extern "C" Q_DECL_EXPORT
-QPlatformSurface *ritual_own_ZNK17QOffscreenSurface13surfaceHandleEv(
-    const QOffscreenSurface *self) {
-  return self->QOffscreenSurface::surfaceHandle();
-}
 
 #if defined(Q_OS_ANDROID)
 //  QNativeInterface::QAndroidOffscreenSurface

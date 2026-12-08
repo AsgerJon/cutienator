@@ -305,10 +305,10 @@ class QAbstractTableModel(QAbstractItemModel):
     """
     #  QModelIndex QAbstractTableModel::parent(const QModelIndex &child)
     #      const
-    ritual = 'ritual_ZNK19QAbstractTableModel6parentERK11QModelIndex'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZNK19QAbstractTableModel6parentERK11QModelIndex'
-    address = self.uglySide.call(ritual, self._valueOf(child))
+    address = self.uglySide.call(
+        'ritual_ZNK19QAbstractTableModel6parentERK11QModelIndex',
+        self._valueOf(child),
+    )
     from . import QModelIndex
     return QModelIndex._cuteOwning(address)
 
@@ -329,11 +329,10 @@ class QAbstractTableModel(QAbstractItemModel):
       Python's own.
     """
     #  bool QAbstractTableModel::hasChildren(const QModelIndex &parent) const
-    ritual = 'ritual_ZNK19QAbstractTableModel11hasChildrenERK11QModelIndex'
-    if self.uglySide.isOurs():
-      ritual = (
-          'ritual_own_ZNK19QAbstractTableModel11hasChildrenERK11QModelIndex')
-    return self.uglySide.call(ritual, self._valueOf(parent))
+    return self.uglySide.call(
+        'ritual_ZNK19QAbstractTableModel11hasChildrenERK11QModelIndex',
+        self._valueOf(parent),
+    )
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

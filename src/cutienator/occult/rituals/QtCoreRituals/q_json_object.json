@@ -163,12 +163,6 @@
       "bool", "address", "address"
     ],
     "ritual_Zls6QDebugRK11QJsonObject": ["address", "address", "address"],
-    "ritual_cute_json_object_insert_at": [
-      "address", "address", "long long", "text", "address", "bool"
-    ],
-    "ritual_cute_json_object_insert_at_latin1": [
-      "address", "address", "long long", "address", "address", "bool"
-    ],
     "ritual_map_make_QMap_QString_QJsonObject": ["address"],
     "ritual_map_put_QMap_QString_QJsonObject": [
       "nothing", "address", "text", "address"

@@ -127,31 +127,6 @@ class TestLedgerByHandConvGuiCanvas(_OrSkip):
 
   #  QCanvasCustomBrush.detach
 
-  def test_custom_brush_detach(self) -> None:
-    """A copy shares the data of the brush until 'detach' gives it a
-    copy of its own, equal to the first; a brush alone keeps its own."""
-    from cutienator.QtCanvasPainter import QCanvasCustomBrush
-
-    def dataOf(brush: Any) -> int:
-      """The address of the data the brush holds, its one member."""
-      address = brush.uglySide.getAddress()
-      return ctypes.c_void_p.from_address(address).value
-
-    first = QCanvasCustomBrush()
-    second = QCanvasCustomBrush(first)
-    shared = self._orSkip(lambda: dataOf(second))
-    self.assertEqual(shared, dataOf(first))
-    self._orSkip(lambda: second.detach())
-    self.assertNotEqual(dataOf(second), dataOf(first))
-    self.assertTrue(first == second)
-    own = dataOf(second)
-    second.detach()
-    self.assertEqual(dataOf(second), own)
-    alone = QCanvasCustomBrush()
-    before = dataOf(alone)
-    alone.detach()
-    self.assertEqual(dataOf(alone), before)
-
   #  QPointF made of a QPainterPath::Element
 
   def test_point_of_element(self) -> None:

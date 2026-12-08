@@ -1,8 +1,5 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtTaskTree/qthreadfunctiontask.h, Qt 6.12.0.
-//  Edited by hand on 2026-11-25: 'd_func' gives the private class as
-//  QtTaskTree::<Class>Private, as the compiler needs it written.
-//  Kept as it is when the generator runs again.
 #include <QtCore/qglobal.h>
 #include <QtTaskTree/qttasktreeglobal.h>
 #if QT_CONFIG(concurrent)

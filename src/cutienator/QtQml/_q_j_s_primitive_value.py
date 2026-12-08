@@ -5,11 +5,10 @@ QJSPrimitiveValue binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtQml/qjsprimitivevalue.h, Qt 6.12.0. Changes made here are lost, save
-#  'operate', 'operateOnIntegers', 'to', written by hand on 2026-12-06 and
-#  kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'to', written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
-import builtins
 import ctypes
 from typing import TYPE_CHECKING
 
@@ -50,15 +49,11 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QJSPrimitiveValue that has a ritual and that Python
-  can call so far, 31 names in all: 'type', 'metaType', 'data', 'constData',
+  can call so far, 24 names in all: 'type', 'metaType', 'data', 'constData',
   'toBoolean', 'toInteger', 'toDouble', 'toString', 'toVariant', '__add__',
   '__sub__', '__mul__', '__truediv__', '__mod__', '__pos__', '__neg__',
   'strictlyEquals', 'equals', '__eq__', '__ne__', '__lt__', '__gt__',
-  '__le__', '__ge__', 'asBoolean', 'asInteger', 'asDouble', 'asString',
-  'parsedEquals', 'numberFromString', 'isNanOrUndefined'. It can be made from
-  Python, in 11 ways; see '__init__'. The data members of Qt's
-  QJSPrimitiveValue that Python can read are attributes, 1 in all: 'd'; see
-  the section 'NAMESPACE'.
+  '__le__', '__ge__'. It can be made from Python, in 11 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -93,9 +88,8 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QJSPrimitiveValue back gives a copy the ritual made
     for Python, in a new cute QJSPrimitiveValue.
-  - Qt's templates choosing a type at the call, 'operate',
-    'operateOnIntegers', 'to', are written by hand: the type is an argument,
-    as 'to<QJSPrimitiveValue::Integer>()' is
+  - Qt's template choosing a type at the call, 'to', is written by hand:
+    the type is an argument, as 'to<QJSPrimitiveValue::Integer>()' is
     'to(QJSPrimitiveValue.Type.Integer)'.
   """
 
@@ -1025,96 +1019,6 @@ class QJSPrimitiveValue(CuteMixin, metaclass=MetaCute):
     """
     #  void *QJSPrimitiveValue::data()
     return self.uglySide.call('ritual_ZN17QJSPrimitiveValue4dataEv')
-
-  #  The structs of operators 'operate' and 'operateOnIntegers' take, by
-  #  name, and the whole numbers 'operateOnIntegers' reads (by hand,
-  #  2026-12-06).
-  __operator_names__ = (
-      'AddOperators', 'SubOperators', 'MulOperators', 'DivOperators')
-
-  __integer_names__ = {int: 'int', bool: 'bool'}
-
-  @staticmethod
-  @overload(THIS, THIS, builtins.type)
-  def operate(
-      lhs: QJSPrimitiveValue,
-      rhs: QJSPrimitiveValue,
-      operators: type,
-  ) -> QJSPrimitiveValue:
-    """
-    Applies one of JavaScript's four operators to two primitive values,
-    as Qt's template 'static QJSPrimitiveValue
-    QJSPrimitiveValue::operate<Operators>(const QJSPrimitiveValue &lhs,
-    const QJSPrimitiveValue &rhs)', on which '+', '-', '*' and '/' stand:
-    'operate<AddOperators>(a, b)' is 'operate(a, b,
-    QJSPrimitiveValue.AddOperators)'. Written by hand, a ritual for each
-    of the four.
-
-    Raises
-    ------
-
-    TypeError
-      'operators' is none of QJSPrimitiveValue.AddOperators,
-      SubOperators, MulOperators and DivOperators.
-    """
-    name = QJSPrimitiveValue._findOperatorName(operators)
-    address = Rituals.callFrom(
-        'QtQml', 'ritual_cute_operate_%s' % name,
-        CuteMixin._addressOf(lhs), CuteMixin._addressOf(rhs))
-    return QJSPrimitiveValue._cuteOwning(address)
-
-  @staticmethod
-  @overload(THIS, THIS, builtins.type, builtins.type, builtins.type)
-  def operateOnIntegers(
-      lhs: QJSPrimitiveValue,
-      rhs: QJSPrimitiveValue,
-      operators: type,
-      lhsType: type,
-      rhsType: type,
-  ) -> QJSPrimitiveValue:
-    """
-    Applies one of JavaScript's four operators to two whole numbers, a
-    whole number back where it fits and a double where it does not, as
-    Qt's template 'static QJSPrimitiveValue
-    QJSPrimitiveValue::operateOnIntegers<Operators, Lhs, Rhs>(...)':
-    'operateOnIntegers<AddOperators, int, bool>(a, b)' is
-    'operateOnIntegers(a, b, QJSPrimitiveValue.AddOperators, int, bool)'.
-    Written by hand, a ritual for each struct and each of 'int' and
-    'bool' on each side, as Qt's 'operate' calls it. As in C++, each
-    side is read as the type named.
-
-    Raises
-    ------
-
-    TypeError
-      'operators' is no struct of operators, or a side is named neither
-      int nor bool.
-    """
-    name = QJSPrimitiveValue._findOperatorName(operators)
-    sides = QJSPrimitiveValue.__integer_names__
-    if lhsType not in sides or rhsType not in sides:
-      infoSpec = """Each side is read as int or as bool, not as '%s' and
-      '%s'."""
-      info = infoSpec % (lhsType.__name__, rhsType.__name__)
-      raise TypeError(' '.join(info.split()))
-    ritualName = 'ritual_cute_operate_on_integers_%s_%s_%s' % (
-        name, sides[lhsType], sides[rhsType])
-    address = Rituals.callFrom(
-        'QtQml', ritualName,
-        CuteMixin._addressOf(lhs), CuteMixin._addressOf(rhs))
-    return QJSPrimitiveValue._cuteOwning(address)
-
-  @staticmethod
-  def _findOperatorName(operators: type) -> str:
-    """Gives the name of a struct of operators of QJSPrimitiveValue, for
-    'operate' and 'operateOnIntegers'. Written by hand."""
-    name = getattr(operators, '__name__', None)
-    if name not in QJSPrimitiveValue.__operator_names__ or getattr(
-        QJSPrimitiveValue, name) is not operators:
-      infoSpec = """'%s' is none of QJSPrimitiveValue.AddOperators,
-      SubOperators, MulOperators and DivOperators."""
-      raise TypeError(' '.join((infoSpec % name).split()))
-    return name
 
   def to(self, type: QJSPrimitiveValue.Type) -> QJSPrimitiveValue:
     """

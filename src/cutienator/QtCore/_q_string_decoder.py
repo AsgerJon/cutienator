@@ -45,9 +45,8 @@ class QStringDecoder(QStringConverter):
   -----------
 
   Every function of Qt's QStringDecoder that has a ritual and that Python can
-  call so far, 5 names in all: 'requiredSpace', 'appendToBuffer',
-  'invalidateAndReturnNull', 'decodeAsStringImpl', 'decodeAsString'. It can
-  be made from Python, in 4 ways; see '__init__'.
+  call so far, 2 names in all: 'requiredSpace', 'appendToBuffer'. It can be
+  made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -85,9 +84,8 @@ class QStringDecoder(QStringConverter):
   - Qt's 'decode', which gives a struct template, 'EncodedData', that has
     no cute class, is written by hand: 'decoder.decode(ba)' takes bytes, a
     QByteArray or a QByteArrayView and gives the text, a str, as C++ gets
-    it by taking Qt's result as a QString. It is Qt's own line in Python,
-    on 'decodeAsString', and has no ritual of its own. A str is refused
-    with 'TypeError'.
+    it by taking Qt's result as a QString, by a ritual written by hand on
+    Qt's public 'decode'. A str is refused with 'TypeError'.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -312,8 +310,8 @@ class QStringDecoder(QStringConverter):
     """
     Decodes bytes into text, as Qt's 'EncodedData<QByteArrayView>
     QStringDecoder::decode(QByteArrayView ba)' taken as a QString: 'text =
-    decoder.decode(view)'. Written by hand, in Python as Qt's own line, on
-    'decodeAsString'.
+    decoder.decode(view)'. Written by hand, on a ritual written by hand
+    that takes what Qt's 'decode' gives as a QString.
 
     Qt's own words: https://doc.qt.io/qt-6/qstringdecoder.html#decode
 
@@ -322,10 +320,10 @@ class QStringDecoder(QStringConverter):
 
     Qt gives an 'EncodedData', a struct template that has no cute class:
     it holds the decoder and the bytes, and decodes them only when C++
-    takes it as a QString, by 'decodeAsString'. Python has nothing that
-    waits, so the bytes are decoded at the call, by 'decodeAsString' as
-    well, and the text comes back as a str. As in C++, the decoder keeps
-    what a letter cut short at the end needs, for the next call.
+    takes it as a QString. Python has nothing that waits, so the ritual
+    takes it as a QString at the call, and the text comes back as a str.
+    As in C++, the decoder keeps what a letter cut short at the end needs,
+    for the next call.
 
     Parameters
     ----------
@@ -340,8 +338,10 @@ class QStringDecoder(QStringConverter):
     str
       The text Qt gave back.
     """
-    #  QStringDecoder::EncodedData<QByteArrayView>::operator QString() const
-    return self.decodeAsString(ba)
+    #  QStringDecoder::EncodedData<QByteArrayView>::operator QString() const,
+    #      by a ritual written by hand
+    return self.uglySide.call(
+        'ritual_cute_string_decoder_decode', self._valueOf(ba))
 
   @overload(bytes)
   @overload(WAIT['QByteArray'])
@@ -349,9 +349,8 @@ class QStringDecoder(QStringConverter):
     """
     Decodes bytes into text, as Qt's 'EncodedData<const QByteArray &>
     QStringDecoder::decode(const QByteArray &ba)' taken as a QString: 'text
-    = decoder.decode(b"abc")'. Written by hand, in Python as Qt's own
-    line, on 'decodeAsString'; see 'decode' with a QByteArrayView for what
-    comes back.
+    = decoder.decode(b"abc")'. Written by hand, on the ritual of 'decode'
+    with a QByteArrayView; see there for what comes back.
 
     Qt's own words: https://doc.qt.io/qt-6/qstringdecoder.html#decode
 
@@ -379,8 +378,9 @@ class QStringDecoder(QStringConverter):
           self._valueOf(ba),
       ))
     #  QStringDecoder::EncodedData<const QByteArray &>::operator QString()
-    #      const
-    return self.decodeAsString(view)
+    #      const, by a ritual written by hand
+    return self.uglySide.call(
+        'ritual_cute_string_decoder_decode', self._valueOf(view))
 
   @overload(str)
   def decode(self, ba: str) -> Never:

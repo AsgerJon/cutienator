@@ -164,9 +164,6 @@
     "ritual_ZN18QXmlDefaultHandler13resolveEntityERK7QStringS2_RP15QXmlInputSource": [
       "bool", "address", "text", "text", "address"
     ],
-    "ritual_own_ZN18QXmlDefaultHandler13resolveEntityERK7QStringS2_RP15QXmlInputSource": [
-      "bool", "address", "text", "text", "address"
-    ],
     "ritual_meta_type_QXmlDefaultHandler": ["address"]
   }
 }

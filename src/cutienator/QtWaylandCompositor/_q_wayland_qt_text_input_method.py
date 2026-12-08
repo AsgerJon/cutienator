@@ -6,13 +6,11 @@ QWaylandQtTextInputMethod binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtWaylandCompositor/qwaylandqttextinputmethod.h, Qt 6.12.0. Changes made
 #  here are lost, save '__init__', '_waylandWholeNumber', 'add',
-#  'focusSurfaceDestroyed', 'focusedSurface', 'inputMethodQuery',
-#  'interface', 'interfaceName', 'isSurfaceEnabled',
-#  'sendInputDirectionChanged', 'sendInputMethodEvent', 'sendKeyEvent',
-#  'sendKeyboardRectangleChanged', 'sendLocaleChanged',
-#  'sendVisibleChanged', 'setFocus', written by hand on 2026-12-06, and
-#  'surfaceDisabled', 'surfaceEnabled', 'tr', 'updateInputMethod', written
-#  by hand on 2026-12-07 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  'focusedSurface', 'inputMethodQuery', 'interface', 'interfaceName',
+#  'isSurfaceEnabled', 'sendInputMethodEvent', 'sendKeyEvent', 'setFocus',
+#  written by hand on 2026-12-06, and 'surfaceDisabled', 'surfaceEnabled',
+#  'tr', 'updateInputMethod', written by hand on 2026-12-07 and kept by hand;
+#  see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -34,15 +32,12 @@ class QWaylandQtTextInputMethod(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QWaylandQtTextInputMethod that has a ritual and that
-  Python can call so far, 21 names in all: 'metaObject', 'd_func',
-  '__init__', 'add', 'focusSurfaceDestroyed', 'focusedSurface',
-  'inputMethodQuery', 'interface', 'interfaceName', 'isSurfaceEnabled',
-  'sendInputDirectionChanged', 'sendInputMethodEvent', 'sendKeyEvent',
-  'sendKeyboardRectangleChanged', 'sendLocaleChanged', 'sendVisibleChanged',
-  'setFocus', 'surfaceDisabled', 'surfaceEnabled', 'tr',
-  'updateInputMethod'. One is made from Python by
-  'QWaylandQtTextInputMethod(container, compositor)', or comes out of a
-  function of another class that gives one back.
+  Python can call so far, 15 names in all: 'metaObject', '__init__', 'add',
+  'focusedSurface', 'inputMethodQuery', 'interface', 'interfaceName',
+  'isSurfaceEnabled', 'sendInputMethodEvent', 'sendKeyEvent', 'setFocus',
+  'surfaceDisabled', 'surfaceEnabled', 'tr', 'updateInputMethod'. One is made
+  from Python by 'QWaylandQtTextInputMethod(container, compositor)', or comes
+  out of a function of another class that gives one back.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,10 +46,6 @@ class QWaylandQtTextInputMethod(CuteMixin, metaclass=MetaCute):
     of Qt's own inner workings.
   - Qt's 'int QWaylandQtTextInputMethod::qt_metacall(QMetaObject::Call a0,
     int a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QWaylandQtTextInputMethodPrivate
-    *QWaylandQtTextInputMethod::d_func() const': takes in Python what
-    'QWaylandQtTextInputMethodPrivate *QWaylandQtTextInputMethod::d_func()'
-    takes.
   - Qt's 'QWaylandQtTextInputMethod::~QWaylandQtTextInputMethod()': the
     destructor: Python never removes a C++ QWaylandQtTextInputMethod.
 
@@ -80,21 +71,18 @@ class QWaylandQtTextInputMethod(CuteMixin, metaclass=MetaCute):
     is as in C++. Not taken, written by hand: the event of 'sendKeyEvent'
     and of 'sendInputMethodEvent' and the client of 'add', which Qt reads.
   - Python never removes the C++ QWaylandQtTextInputMethod.
-  - Written by hand on 2026-12-06: '__init__', 'add',
-    'focusSurfaceDestroyed', 'focusedSurface', 'inputMethodQuery',
-    'interface', 'interfaceName', 'isSurfaceEnabled',
-    'sendInputDirectionChanged', 'sendInputMethodEvent', 'sendKeyEvent',
-    'sendKeyboardRectangleChanged', 'sendLocaleChanged',
-    'sendVisibleChanged' and 'setFocus', each called as Qt's function is,
-    on a ritual running Qt's own code of the class, which the ritual file
-    holds, copied from Qt's source with what moc writes for its header.
-    They work on an object Qt made as on one Python made. A C++ object made
-    by 'QWaylandQtTextInputMethod(container, compositor)' has a meta-object
-    of its own beside the one in Qt's library: 'qobject_cast' in Qt's
-    library, as 'QWaylandQtTextInputMethod::findIn' there, does not take
-    it, so Qt's own QWaylandInputMethodControl does not find it, and Qt's
-    QWaylandQtTextInputMethodManager makes one more for the seat when a
-    client asks it for one.
+  - Written by hand on 2026-12-06: '__init__', 'add', 'focusedSurface',
+    'inputMethodQuery', 'interface', 'interfaceName', 'isSurfaceEnabled',
+    'sendInputMethodEvent', 'sendKeyEvent' and 'setFocus', each called as
+    Qt's function is, on a ritual running Qt's own code of the class, which
+    the ritual file holds, copied from Qt's source with what moc writes for
+    its header. They work on an object Qt made as on one Python made. A C++
+    object made by 'QWaylandQtTextInputMethod(container, compositor)' has a
+    meta-object of its own beside the one in Qt's library: 'qobject_cast'
+    in Qt's library, as 'QWaylandQtTextInputMethod::findIn' there, does not
+    take it, so Qt's own QWaylandInputMethodControl does not find it, and
+    Qt's QWaylandQtTextInputMethodManager makes one more for the seat when
+    a client asks it for one.
   - Written by hand on 2026-12-07: 'surfaceDisabled', 'surfaceEnabled',
     'tr' and 'updateInputMethod', on the functions moc writes for them,
     which the ritual file holds. The first three emit their signals,
@@ -157,6 +145,22 @@ class QWaylandQtTextInputMethod(CuteMixin, metaclass=MetaCute):
     from ..QtCore import QMetaObject
     return QMetaObject._cuteAt(address)
 
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
+
   @staticmethod
   def _waylandWholeNumber(name: str, value: int, low: int, high: int) -> int:
     """
@@ -183,22 +187,6 @@ class QWaylandQtTextInputMethod(CuteMixin, metaclass=MetaCute):
       info = infoSpec % (name, low, high, value)
       raise OverflowError(' '.join(info.split()))
     return int(value)
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  SETTERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  Python API   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  #  CONSTRUCTORS   # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
-  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
   def __init__(
       self,
@@ -340,21 +328,6 @@ class QWaylandQtTextInputMethod(CuteMixin, metaclass=MetaCute):
         address,
         self._waylandWholeNumber('id', id, 0, 2 ** 32 - 1),
         self._waylandWholeNumber('version', version, -2 ** 31, 2 ** 31 - 1),
-    )
-
-  def focusSurfaceDestroyed(self) -> None:
-    """
-    Calls Qt's 'void QWaylandQtTextInputMethod::focusSurfaceDestroyed()',
-    the private slot Qt runs when the surface in focus goes: it forgets
-    the surface in focus and its client. Written by hand, on a ritual
-    running Qt's own code of the function, copied into the ritual file.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandqttextinputmethod.html
-    """
-    #  void QWaylandQtTextInputMethod::focusSurfaceDestroyed()
-    self.uglySide.call(
-        'ritual_cute_qt_text_input_method_focus_surface_destroyed',
     )
 
   def focusedSurface(self) -> Optional[QWaylandSurface]:
@@ -526,22 +499,6 @@ class QWaylandQtTextInputMethod(CuteMixin, metaclass=MetaCute):
         CuteMixin._addressOf(surface),
     )
 
-  def sendInputDirectionChanged(self) -> None:
-    """
-    Calls Qt's 'void QWaylandQtTextInputMethod::sendInputDirectionChanged()',
-    the private slot Qt runs when the application's input method changes
-    its direction of text: it tells the client in focus. Written by hand,
-    on a ritual running Qt's own code of the function, copied into the
-    ritual file. With no client in focus it does nothing.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandqttextinputmethod.html
-    """
-    #  void QWaylandQtTextInputMethod::sendInputDirectionChanged()
-    self.uglySide.call(
-        'ritual_cute_qt_text_input_method_send_input_direction_changed',
-    )
-
   def sendInputMethodEvent(self, event: QInputMethodEvent) -> None:
     """
     Calls Qt's 'void QWaylandQtTextInputMethod::sendInputMethodEvent(
@@ -611,55 +568,6 @@ class QWaylandQtTextInputMethod(CuteMixin, metaclass=MetaCute):
     self.uglySide.call(
         'ritual_cute_qt_text_input_method_send_key_event',
         self._valueOf(event),
-    )
-
-  def sendKeyboardRectangleChanged(self) -> None:
-    """
-    Calls Qt's 'void
-    QWaylandQtTextInputMethod::sendKeyboardRectangleChanged()', the private
-    slot Qt runs when the application's input method moves its keyboard:
-    it tells the client in focus where it is. Written by hand, on a ritual
-    running Qt's own code of the function, copied into the ritual file.
-    With no client in focus it does nothing.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandqttextinputmethod.html
-    """
-    #  void QWaylandQtTextInputMethod::sendKeyboardRectangleChanged()
-    self.uglySide.call(
-        'ritual_cute_qt_text_input_method_send_keyboard_rectangle_changed',
-    )
-
-  def sendLocaleChanged(self) -> None:
-    """
-    Calls Qt's 'void QWaylandQtTextInputMethod::sendLocaleChanged()', the
-    private slot Qt runs when the application's input method changes its
-    language: it tells the client in focus. Written by hand, on a ritual
-    running Qt's own code of the function, copied into the ritual file.
-    With no client in focus it does nothing.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandqttextinputmethod.html
-    """
-    #  void QWaylandQtTextInputMethod::sendLocaleChanged()
-    self.uglySide.call(
-        'ritual_cute_qt_text_input_method_send_locale_changed',
-    )
-
-  def sendVisibleChanged(self) -> None:
-    """
-    Calls Qt's 'void QWaylandQtTextInputMethod::sendVisibleChanged()', the
-    private slot Qt runs when the application's input method shows or
-    hides its panel: it tells the client in focus. Written by hand, on a
-    ritual running Qt's own code of the function, copied into the ritual
-    file. With no client in focus it does nothing.
-
-    Qt's own words:
-    https://doc.qt.io/qt-6/qwaylandqttextinputmethod.html
-    """
-    #  void QWaylandQtTextInputMethod::sendVisibleChanged()
-    self.uglySide.call(
-        'ritual_cute_qt_text_input_method_send_visible_changed',
     )
 
   def setFocus(self, surface: Optional[QWaylandSurface]) -> None:

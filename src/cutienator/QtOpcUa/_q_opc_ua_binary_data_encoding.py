@@ -6,9 +6,9 @@ QOpcUaBinaryDataEncoding binding of the Qt C++
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtOpcUa/qopcuabinarydataencoding.h, Qt 6.12.0. Changes made here are lost,
 #  save '_findCoding', '_findCodingList', '_findCodingRitual',
-#  '_fitCodingValue', 'decode', 'decodeArray', 'decodeValueArrayOrScalar',
-#  'encode', 'encodeArray', 'encodeValueArrayOrScalar', 'upperBound', written
-#  by hand on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
+#  '_fitCodingValue', 'decode', 'decodeArray', 'encode', 'encodeArray',
+#  written by hand on 2026-12-06 and kept by hand; see
+#  bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -51,13 +51,9 @@ class QOpcUaBinaryDataEncoding(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpcUaBinaryDataEncoding that has a ritual and that
-  Python can call so far, 11 names in all: 'offset', 'setOffset',
-  'truncateBufferToOffset', 'enoughData', 'decode', 'decodeArray',
-  'decodeValueArrayOrScalar', 'encode', 'encodeArray',
-  'encodeValueArrayOrScalar', 'upperBound'. It can be made from Python, in 3
-  ways; see '__init__'. The data members of Qt's QOpcUaBinaryDataEncoding
-  that Python can read are attributes, 2 in all: 'm_data', 'm_offset'; see
-  the section 'NAMESPACE'.
+  Python can call so far, 7 names in all: 'offset', 'setOffset',
+  'truncateBufferToOffset', 'decode', 'decodeArray', 'encode', 'encodeArray'.
+  It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,10 +65,12 @@ class QOpcUaBinaryDataEncoding(CuteMixin, metaclass=MetaCute):
   What has no ritual
   ------------------
 
-  None of the 15 functions Qt declares. Its 7 templates, 'decode',
-  'decodeArray', 'decodeValueArrayOrScalar', 'encode', 'encodeArray',
-  'encodeValueArrayOrScalar' and 'upperBound', have rituals written by hand,
-  on 2026-11-25 and on 2026-12-06, for the types Qt has an encoding of.
+  None of the 15 functions Qt declares. Its 4 public templates, 'decode',
+  'decodeArray', 'encode' and 'encodeArray', have rituals written by hand,
+  on 2026-11-25 and on 2026-12-06, for the types Qt has an encoding of. Its
+  3 private templates, 'decodeValueArrayOrScalar',
+  'encodeValueArrayOrScalar' and 'upperBound', have none (Qt's public API
+  alone; their rituals and cute functions went on 2026-12-08).
 
   What to expect
   --------------
@@ -86,23 +84,21 @@ class QOpcUaBinaryDataEncoding(CuteMixin, metaclass=MetaCute):
     is as in C++.
   - A function giving a QOpcUaBinaryDataEncoding back gives a copy the ritual
     made for Python, in a new cute QOpcUaBinaryDataEncoding.
-  - Qt's templates choosing a type at the call, 'decode', 'decodeArray',
-    'decodeValueArrayOrScalar', 'encodeValueArrayOrScalar' and 'upperBound',
+  - Qt's templates choosing a type at the call, 'decode' and 'decodeArray',
     are written by hand: the type C++ writes in angle brackets is an
     argument, after the others, as 'decode<quint16>(success)' is
     'decode(quint16)'; Qt's 'OVERLAY' comes after it and may be left out, as
     in C++. The types are those Qt has an encoding of; see '_findCoding'. A
     number is bool, int (C++'s 'int'), float (C++'s 'double'), one of
     cutienator's sized numbers, or the name Qt writes it by, as 'qint8' and
-    'float', which cutienator has no class for. 'upperBound' takes any
-    other type of C++ too, and gives its empty value, as C++ does.
+    'float', which cutienator has no class for.
   - Qt's templates taking their type from an argument, 'encode' and
     'encodeArray', are written by hand: the type is that of the value or
     of the list of Qt given, as 'encode(quint16(5))', or it is said after
     the value, as 'encode<quint16>(5)' is 'encode(5, quint16)'.
-  - Where C++ hands 'decode', 'decodeArray' and 'decodeValueArrayOrScalar'
-    a bool to write into, 'success', Python hands none: each gives the
-    value and then that bool, as 'value, success = coding.decode(quint16)'.
+  - Where C++ hands 'decode' and 'decodeArray' a bool to write into,
+    'success', Python hands none: each gives the value and then that bool, as
+    'value, success = coding.decode(quint16)'.
   - A type Qt's templates refuse as C++ compiles is refused with
     'TypeError', and a whole number too large for the type of C++ with
     'OverflowError'. Neither reaches C++.
@@ -444,89 +440,6 @@ class QOpcUaBinaryDataEncoding(CuteMixin, metaclass=MetaCute):
       raise LookupError(infoSpec % (ritual, key))
     return kind._cuteOwning(address), success.value
 
-  @overload(object, object)
-  @overload(object, object, object)
-  def decodeValueArrayOrScalar(
-      self,
-      isArray: Any,
-      cls: Any,
-      overlay: Any = None,
-  ) -> Tuple[Any, bool]:
-    """
-    Decodes an array of values of one type, or one value of it, into a
-    QVariant, as Qt's template 'QVariant
-    QOpcUaBinaryDataEncoding::decodeValueArrayOrScalar<T, OVERLAY>(bool
-    isArray, bool &success)' does, its own inner step where it decodes a
-    QOpcUaVariant: what 'decodeArray' gives for an array and what 'decode'
-    gives for one value, in a QVariant. The type C++ writes in angle
-    brackets is an argument, after 'isArray':
-    'decodeValueArrayOrScalar<quint16>(true, success)' is
-    'decodeValueArrayOrScalar(True, quint16)'. Written by hand, on a
-    ritual that calls Qt's template for the type: for int, float, bool
-    and str those of 2026-11-25, for every other type one written by
-    hand.
-
-    Qt's own words: https://doc.qt.io/qt-6/qopcuabinarydataencoding.html
-
-    Parameters
-    ----------
-
-    isArray : Any
-      A bool: True for an array, False for one value.
-
-    cls : Any
-      The type of the value, or of each value of the array, as 'decode'
-      takes it.
-
-    overlay : Any
-      Qt's 'OVERLAY', as 'decode' takes it.
-
-    Returns
-    -------
-
-    Tuple[Any, bool]
-      A new cute QVariant around the copy Qt gave back, which Python
-      owns, then what Qt left in 'success'. The QVariant holds a value of
-      the type of C++, or a QList of it; no list of cutienator is needed.
-
-    Raises
-    ------
-
-    TypeException
-      'isArray' is no bool.
-
-    TypeError
-      Qt's template has no such type, or not with that overlay. Nothing
-      reaches C++ then.
-    """
-    #  Brought in here: ClassGenerator keeps a function written by hand,
-    #  and not a line at the top of the file.
-    import ctypes
-
-    from ..QtCore import QVariant
-    if not isinstance(isArray, bool):
-      raise TypeException('isArray', isArray, bool)
-    key, _, _ = self._findCoding('decodeValueArrayOrScalar', cls, overlay)
-    success = ctypes.c_bool()
-    where = ctypes.addressof(success)
-    #  The rituals of 2026-11-25, by the letter C++ has for the type.
-    letters = {'qint32': 'i', 'double': 'd', 'bool': 'b',
-               'QString': '7QString'}
-    #  QVariant QOpcUaBinaryDataEncoding::decodeValueArrayOrScalar<T,
-    #      OVERLAY>(bool isArray, bool &success)
-    if key in letters:
-      address = self.uglySide.call(
-          'ritual_ZN24QOpcUaBinaryDataEncoding24decodeValueArrayOrScalarI'
-          '%sLN6QOpcUa5TypesE4294967295EEE8QVariantbRb' % letters[key],
-          isArray, where)
-    else:
-      ritual = 'ritual_cute_opc_ua_decode_value_array_or_scalar'
-      address = self.uglySide.call(ritual, key.encode(), isArray, where)
-      if address is None:
-        infoSpec = """The ritual '%s' knows no type '%s'."""
-        raise LookupError(infoSpec % (ritual, key))
-    return QVariant._cuteOwning(address), success.value
-
   @overload(object)
   @overload(object, object)
   @overload(object, object, object)
@@ -721,144 +634,6 @@ class QOpcUaBinaryDataEncoding(CuteMixin, metaclass=MetaCute):
       infoSpec = """The ritual '%s' knows no type '%s'."""
       raise LookupError(infoSpec % (ritual, key))
     return True if done else False
-
-  @overload(object, object)
-  @overload(object, object, object)
-  def encodeValueArrayOrScalar(
-      self,
-      var: Any,
-      cls: Any,
-      overlay: Any = None,
-  ) -> bool:
-    """
-    Encodes what a QOpcUaVariant holds, an array of values of one type or
-    one value of it, and adds it to the end of the data buffer, as Qt's
-    template 'bool QOpcUaBinaryDataEncoding::encodeValueArrayOrScalar<T,
-    OVERLAY>(const QOpcUaVariant &var)' does, its own inner step where it
-    encodes a QOpcUaVariant: Qt reads the QVariant in 'var' as a QList of
-    the type where 'var' says it is an array, and as one value of the
-    type where not, converting as QVariant does, and encodes that as
-    'encodeArray' or 'encode' does. The type C++ writes in angle brackets
-    is an argument, after 'var': 'encodeValueArrayOrScalar<quint16>(var)'
-    is 'encodeValueArrayOrScalar(var, quint16)'. Written by hand, on a
-    ritual that calls Qt's template for the type: for int, float, bool
-    and str those of 2026-11-25, for every other type one written by
-    hand.
-
-    Qt's own words: https://doc.qt.io/qt-6/qopcuabinarydataencoding.html
-
-    Parameters
-    ----------
-
-    var : Any
-      A QOpcUaVariant. Qt reads it, and it stays Python's own.
-
-    cls : Any
-      The type Qt reads the value as, as 'decode' takes it.
-
-    overlay : Any
-      Qt's 'OVERLAY', as 'decode' takes it.
-
-    Returns
-    -------
-
-    bool
-      What Qt gave back: False where it could not encode.
-
-    Raises
-    ------
-
-    TypeException
-      'var' is no QOpcUaVariant.
-
-    TypeError
-      Qt's template has no such type, or not with that overlay. Nothing
-      reaches C++ then.
-    """
-    from . import QOpcUaVariant
-    if not isinstance(var, QOpcUaVariant):
-      raise TypeException('var', var, QOpcUaVariant)
-    key, _, _ = self._findCoding('encodeValueArrayOrScalar', cls, overlay)
-    #  The rituals of 2026-11-25, by the letter C++ has for the type.
-    letters = {'qint32': 'i', 'double': 'd', 'bool': 'b',
-               'QString': '7QString'}
-    #  bool QOpcUaBinaryDataEncoding::encodeValueArrayOrScalar<T,
-    #      OVERLAY>(const QOpcUaVariant &var)
-    if key in letters:
-      return self.uglySide.call(
-          'ritual_ZN24QOpcUaBinaryDataEncoding24encodeValueArrayOrScalarI'
-          '%sLN6QOpcUa5TypesE4294967295EEEbRK13QOpcUaVariant'
-          % letters[key], self._valueOf(var))
-    ritual = 'ritual_cute_opc_ua_encode_value_array_or_scalar'
-    done = self.uglySide.call(ritual, key.encode(), self._valueOf(var))
-    if done < 0:
-      infoSpec = """The ritual '%s' knows no type '%s'."""
-      raise LookupError(infoSpec % (ritual, key))
-    return True if done else False
-
-  @overload(object)
-  def upperBound(self, cls: Any) -> Any:
-    """
-    Gives what Qt's template 'T QOpcUaBinaryDataEncoding::upperBound<T>()'
-    gives, its own inner step where it checks a size or a number before
-    it encodes: 'std::numeric_limits<T>::max()', the largest number a
-    type of numbers holds. The type C++ writes in angle brackets is an
-    argument, as 'upperBound<qint32>()' is 'upperBound(qint32)'. Written
-    by hand. For a number, on the ritual of Qt's template for the type:
-    for int, 'qint32', 'quint32' and 'qint64' those of 2026-11-25, for
-    every other number one written by hand. C++ compiles it for any
-    other type too, and there 'std::numeric_limits' gives 'T()', the
-    empty value of the type: so does Python, with no ritual.
-
-    Qt's own words: https://doc.qt.io/qt-6/qopcuabinarydataencoding.html
-
-    Parameters
-    ----------
-
-    cls : Any
-      A type of numbers, as 'decode' takes it: bool, int, float, one of
-      cutienator's sized numbers, or the name Qt writes a number by, as
-      'qint8' or 'float'. Or another type of C++: str, Qt's QString;
-      bytes, Qt's QByteArray; an enum of cutienator, as
-      QOpcUa.UaStatusCode; a cute class, as QOpcUaRange.
-
-    Returns
-    -------
-
-    Any
-      For a number, the number, of 'cls': an int or a float for a number
-      named by its name, True for bool. Else the empty value C++ gives:
-      '' for str, b'' for bytes, the member of number 0 of an enum, and a
-      new cute object made with no argument of a cute class, which
-      Python owns.
-
-    Raises
-    ------
-
-    TypeError
-      'cls' is no type C++ has, as object or the name 'bool'. Nothing
-      reaches C++ then.
-    """
-    from ..cute import CuteNum
-    #  std::numeric_limits<T>::max() is T() for a type of no numbers.
-    if cls is str:
-      return ''
-    if cls is bytes:
-      return b''
-    if isinstance(cls, type) and issubclass(cls, CuteNum):
-      return cls(0)
-    if isinstance(cls, type) and issubclass(cls, CuteMixin) and isinstance(
-        getattr(cls, '__qt_class__', None), str):
-      return cls()
-    key, crossing, made = self._findCoding('upperBound', cls, None)
-    #  The rituals of 2026-11-25, by the letter C++ has for the type.
-    letters = {'qint32': 'i', 'quint32': 'j', 'qint64': 'x'}
-    ritual = 'ritual_cute_opc_ua_upper_bound_%s' % key
-    if key in letters:
-      ritual = ('ritual_ZN24QOpcUaBinaryDataEncoding10upperBoundI%sEET_v'
-                % letters[key])
-    #  T QOpcUaBinaryDataEncoding::upperBound<T>()
-    return made(self.uglySide.call(ritual))
 
   @staticmethod
   def _findCoding(

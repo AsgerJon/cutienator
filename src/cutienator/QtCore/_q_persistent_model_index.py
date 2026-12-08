@@ -54,9 +54,7 @@ class QPersistentModelIndex(CuteMixin, metaclass=MetaCute):
   'internalPointer', 'constInternalPointer', 'internalId', 'parent',
   'sibling', 'data', 'multiData', 'flags', 'model', 'isValid', '__eq__',
   '__ne__', '__lt__', '__gt__', '__le__', '__ge__', '__rlshift__'. It can be
-  made from Python, in 3 ways; see '__init__'. The data members of Qt's
-  QPersistentModelIndex that Python can read are attributes, 1 in all: 'd';
-  see the section 'NAMESPACE'.
+  made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

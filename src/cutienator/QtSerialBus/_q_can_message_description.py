@@ -44,12 +44,12 @@ class QCanMessageDescription(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCanMessageDescription that has a ritual and that
-  Python can call so far, 19 names in all: 'swap', 'isValid', 'uniqueId',
+  Python can call so far, 18 names in all: 'swap', 'isValid', 'uniqueId',
   'setUniqueId', 'name', 'setName', 'size', 'setSize', 'transmitter',
   'setTransmitter', 'comment', 'setComment', 'signalDescriptions',
   'signalDescriptionForName', 'clearSignalDescriptions',
-  'addSignalDescription', 'setSignalDescriptions', '__rlshift__',
-  'debugStreaming'. It can be made from Python, in 2 ways; see '__init__'.
+  'addSignalDescription', 'setSignalDescriptions', '__rlshift__'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

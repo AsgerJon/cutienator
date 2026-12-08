@@ -92,7 +92,7 @@ class QWebEnginePage(QObject):
   -----------
 
   Every function of Qt's QWebEnginePage that has a ritual and that Python can
-  call so far, 108 names in all: 'metaObject', 'tr', 'history',
+  call so far, 105 names in all: 'metaObject', 'tr', 'history',
   'hasSelection', 'selectedText', 'profile', 'action', 'triggerAction',
   'replaceMisspelledWord', 'event', 'setFeaturePermission', 'isLoading',
   'load', 'download', 'setHtml', 'setContent', 'title', 'setUrl', 'url',
@@ -121,9 +121,8 @@ class QWebEnginePage(QObject):
   'recommendedStateChanged', 'findTextFinished', '_q_aboutToDelete',
   'webAuthUxRequested', 'createWindow', 'chooseFiles', 'javaScriptAlert',
   'javaScriptConfirm', 'javaScriptPrompt', 'javaScriptConsoleMessage',
-  'acceptNavigationRequest', 'd_func', 'runJavaScriptImpl', 'printToPdfImpl',
-  'findText', 'toHtml', 'toPlainText'. It can be made from Python, in 2
-  ways; see '__init__'.
+  'acceptNavigationRequest', 'findText', 'toHtml', 'toPlainText'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -142,8 +141,6 @@ class QWebEnginePage(QObject):
     worldId, std::nullptr_t a2)': takes in Python what 'void
     QWebEnginePage::runJavaScript(const QString &scriptSource, quint32
     worldId)' takes.
-  - Qt's 'const QWebEnginePagePrivate *QWebEnginePage::d_func() const': takes
-    in Python what 'QWebEnginePagePrivate *QWebEnginePage::d_func()' takes.
 
   What has no ritual
   ------------------

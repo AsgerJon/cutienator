@@ -35,10 +35,8 @@ class weak_ordering(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's Qt::weak_ordering that has a ritual and that Python
-  can call so far, 6 names in all: '__eq__', '__ne__', '__lt__', '__le__',
-  '__gt__', '__ge__'. It can be made from Python, in 3 ways; see '__init__'.
-  The data members of Qt's Qt::weak_ordering that Python can read are
-  attributes, 1 in all: 'm_order'; see the section 'NAMESPACE'.
+  can call so far, 2 names in all: '__eq__', '__ne__'. It can be made from
+  Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

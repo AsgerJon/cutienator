@@ -48,14 +48,14 @@ class QGeoPositionInfoSource(QObject):
   -----------
 
   Every function of Qt's QGeoPositionInfoSource that has a ritual and that
-  Python can call so far, 25 names in all: 'metaObject', 'tr',
+  Python can call so far, 24 names in all: 'metaObject', 'tr',
   'setUpdateInterval', 'updateInterval', 'setPreferredPositioningMethods',
   'preferredPositioningMethods', 'lastKnownPosition',
   'supportedPositioningMethods', 'minimumUpdateInterval', 'sourceName',
   'setBackendProperty', 'backendProperty', 'createDefaultSource',
   'createSource', 'availableSources', 'error', 'startUpdates', 'stopUpdates',
   'requestUpdate', 'positionUpdated', 'errorOccurred',
-  'supportedPositioningMethodsChanged', 'd_func',
+  'supportedPositioningMethodsChanged',
   'bindablePreferredPositioningMethods', 'bindableUpdateInterval'. It can be
   made from Python, in 2 ways; see '__init__'.
 
@@ -68,9 +68,6 @@ class QGeoPositionInfoSource(QObject):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QGeoPositionInfoSource::~QGeoPositionInfoSource()': the destructor:
     Python never removes a C++ QGeoPositionInfoSource.
-  - Qt's 'const QGeoPositionInfoSourcePrivate
-    *QGeoPositionInfoSource::d_func() const': takes in Python what
-    'QGeoPositionInfoSourcePrivate *QGeoPositionInfoSource::d_func()' takes.
 
   What has no ritual
   ------------------

@@ -64,10 +64,6 @@
     ],
     "ritual_ZN10QtTaskTree9QTaskTree11runBlockingERKNS_5GroupERK7QFutureIvE": [
       "int", "address", "address"
-    ],
-    "ritual_cute_setup_storage_handler": [
-      "nothing", "address", "address", "address", "address", "address",
-      "int"
     ]
   }
 }

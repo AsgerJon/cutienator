@@ -50,7 +50,7 @@ class QDnsLookup(QObject):
   -----------
 
   Every function of Qt's QDnsLookup that has a ritual and that Python can
-  call so far, 42 names in all: 'metaObject', 'tr', 'isAuthenticData',
+  call so far, 41 names in all: 'metaObject', 'tr', 'isAuthenticData',
   'error', 'errorString', 'isFinished', 'name', 'setName', 'type', 'setType',
   'nameserver', 'setNameserver', 'nameserverPort', 'setNameserverPort',
   'nameserverProtocol', 'setNameserverProtocol', 'canonicalNameRecords',
@@ -59,10 +59,9 @@ class QDnsLookup(QObject):
   'setSslConfiguration', 'sslConfiguration', 'isProtocolSupported',
   'defaultPortForProtocol', 'abort', 'lookup', 'finished', 'nameChanged',
   'typeChanged', 'nameserverChanged', 'nameserverPortChanged',
-  'nameserverProtocolChanged', 'd_func', 'bindableName',
-  'bindableNameserver', 'bindableNameserverPort',
-  'bindableNameserverProtocol', 'bindableType'. It can be made from Python,
-  in 5 ways; see '__init__'.
+  'nameserverProtocolChanged', 'bindableName', 'bindableNameserver',
+  'bindableNameserverPort', 'bindableNameserverProtocol', 'bindableType'. It
+  can be made from Python, in 5 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -73,8 +72,6 @@ class QDnsLookup(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QDnsLookup::~QDnsLookup()': the destructor: Python never removes a
     C++ QDnsLookup.
-  - Qt's 'const QDnsLookupPrivate *QDnsLookup::d_func() const': takes in
-    Python what 'QDnsLookupPrivate *QDnsLookup::d_func()' takes.
 
   What has no ritual
   ------------------

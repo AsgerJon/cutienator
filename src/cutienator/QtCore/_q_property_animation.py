@@ -46,9 +46,9 @@ class QPropertyAnimation(QVariantAnimation):
   -----------
 
   Every function of Qt's QPropertyAnimation that has a ritual and that Python
-  can call so far, 12 names in all: 'metaObject', 'tr', 'targetObject',
+  can call so far, 11 names in all: 'metaObject', 'tr', 'targetObject',
   'setTargetObject', 'propertyName', 'setPropertyName', 'event',
-  'updateCurrentValue', 'updateState', 'd_func', 'bindablePropertyName',
+  'updateCurrentValue', 'updateState', 'bindablePropertyName',
   'bindableTargetObject'. It can be made from Python, in 2 ways; see
   '__init__'.
 
@@ -61,9 +61,6 @@ class QPropertyAnimation(QVariantAnimation):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QPropertyAnimation::~QPropertyAnimation()': the destructor: Python
     never removes a C++ QPropertyAnimation.
-  - Qt's 'const QPropertyAnimationPrivate *QPropertyAnimation::d_func()
-    const': takes in Python what 'QPropertyAnimationPrivate
-    *QPropertyAnimation::d_func()' takes.
 
   What has no ritual
   ------------------

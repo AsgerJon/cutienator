@@ -87,8 +87,6 @@ class QImage(QPaintDevice):
   'rgbSwapped_helper', 'mirrored_inplace', 'rgbSwapped_inplace',
   'convertToFormat_helper', 'convertToFormat_inplace', 'smoothScaled',
   'detachMetadata'. It can be made from Python, in 8 ways; see '__init__'.
-  The data members of Qt's QImage that Python can read are attributes, 1 in
-  all: 'd'; see the section 'NAMESPACE'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

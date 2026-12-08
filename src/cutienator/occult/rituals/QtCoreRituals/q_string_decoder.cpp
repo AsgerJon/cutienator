@@ -3,6 +3,9 @@
 //  by hand, instances of templates of the class: 4. Kept as it is when the
 //  generator runs again. Also added by hand on 2026-11-25, rituals for
 //  functions the generator leaves out: 1.
+//  Edited by hand on 2026-12-08 (Qt's public API alone):
+//  ritual_cute_string_decoder_decode, for QStringDecoder.decode, on Qt's
+//  public decode.
 #include <QtCore/qstringconverter.h>
 #include <QtCore/qanystringview.h>
 #include <QtCore/qstring.h>
@@ -164,6 +167,17 @@ char16_t *ritual_ZN14QStringDecoder14appendToBufferEPDs14QByteArrayView(
     char16_t *out,
     const QByteArrayView *ba) {
   return self->appendToBuffer(out, *ba);
+}
+
+//  Added by hand on 2026-12-08 (Qt's public API alone), for
+//  QStringDecoder.decode: Qt's public 'EncodedData<QByteArrayView>
+//  QStringDecoder::decode(QByteArrayView ba)' taken as a QString, by the
+//  public 'operator QString()' of what it gives, as C++ takes it.
+extern "C" Q_DECL_EXPORT
+QString *ritual_cute_string_decoder_decode(
+    QStringDecoder *self,
+    const QByteArrayView *ba) {
+  return new QString(self->decode(*ba));
 }
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals

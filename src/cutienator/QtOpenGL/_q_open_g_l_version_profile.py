@@ -38,9 +38,7 @@ class QOpenGLVersionProfile(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QOpenGLVersionProfile that has a ritual and that
   Python can call so far, 9 names in all: 'setVersion', 'profile',
   'setProfile', 'hasProfiles', 'isLegacyVersion', 'isValid', '__eq__',
-  '__ne__', 'version'. It can be made from Python, in 3 ways; see
-  '__init__'. The data members of Qt's QOpenGLVersionProfile that Python can
-  read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+  '__ne__', 'version'. It can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,9 +49,6 @@ class QOpenGLVersionProfile(CuteMixin, metaclass=MetaCute):
   - Qt's 'QOpenGLVersionProfile &QOpenGLVersionProfile::operator=(const
     QOpenGLVersionProfile &rhs)': assignment: Python binds a name and has no
     operator for it.
-  - Qt's 'writes the data member QOpenGLVersionProfilePrivate *
-    QOpenGLVersionProfile::d': a data member of a type Python has no way to
-    hand over yet.
 
   What to expect
   --------------

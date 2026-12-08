@@ -71,66 +71,6 @@
     "ritual_ZN17QJSPrimitiveValueC1ERKS_": ["address", "address"],
     "ritual_ZNK17QJSPrimitiveValue8metaTypeEv": ["address", "address"],
     "ritual_ZNK17QJSPrimitiveValue9toVariantEv": ["address", "address"],
-    "ritual_cute_operate_AddOperators": [
-      "address", "address", "address"
-    ],
-    "ritual_cute_operate_on_integers_AddOperators_int_int": [
-      "address", "address", "address"
-    ],
-    "ritual_cute_operate_on_integers_AddOperators_int_bool": [
-      "address", "address", "address"
-    ],
-    "ritual_cute_operate_on_integers_AddOperators_bool_int": [
-      "address", "address", "address"
-    ],
-    "ritual_cute_operate_on_integers_AddOperators_bool_bool": [
-      "address", "address", "address"
-    ],
-    "ritual_cute_operate_SubOperators": [
-      "address", "address", "address"
-    ],
-    "ritual_cute_operate_on_integers_SubOperators_int_int": [
-      "address", "address", "address"
-    ],
-    "ritual_cute_operate_on_integers_SubOperators_int_bool": [
-      "address", "address", "address"
-    ],
-    "ritual_cute_operate_on_integers_SubOperators_bool_int": [
-      "address", "address", "address"
-    ],
-    "ritual_cute_operate_on_integers_SubOperators_bool_bool": [
-      "address", "address", "address"
-    ],
-    "ritual_cute_operate_MulOperators": [
-      "address", "address", "address"
-    ],
-    "ritual_cute_operate_on_integers_MulOperators_int_int": [
-      "address", "address", "address"
-    ],
-    "ritual_cute_operate_on_integers_MulOperators_int_bool": [
-      "address", "address", "address"
-    ],
-    "ritual_cute_operate_on_integers_MulOperators_bool_int": [
-      "address", "address", "address"
-    ],
-    "ritual_cute_operate_on_integers_MulOperators_bool_bool": [
-      "address", "address", "address"
-    ],
-    "ritual_cute_operate_DivOperators": [
-      "address", "address", "address"
-    ],
-    "ritual_cute_operate_on_integers_DivOperators_int_int": [
-      "address", "address", "address"
-    ],
-    "ritual_cute_operate_on_integers_DivOperators_int_bool": [
-      "address", "address", "address"
-    ],
-    "ritual_cute_operate_on_integers_DivOperators_bool_int": [
-      "address", "address", "address"
-    ],
-    "ritual_cute_operate_on_integers_DivOperators_bool_bool": [
-      "address", "address", "address"
-    ],
     "ritual_meta_type_QJSPrimitiveValue": ["address"]
   }
 }

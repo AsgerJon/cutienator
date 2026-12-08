@@ -5,8 +5,8 @@ QPermission binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qpermissions.h, Qt 6.12.0. Changes made here are lost, save
-#  'value', written by hand on 2026-12-06 and kept by hand; see
-#  bin/dev_tooling/by_hand.txt.
+#  'value', written by hand on 2026-12-06 and again on 2026-12-08, and kept
+#  by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -45,10 +45,8 @@ class QPermission(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QPermission that has a ritual and that Python can
-  call so far, 4 names in all: 'status', 'type', '__rlshift__', 'data'. It
-  can be made from Python, in 2 ways; see '__init__'. The data members of
-  Qt's QPermission that Python can read are attributes, 2 in all: 'm_status',
-  'm_data'; see the section 'NAMESPACE'.
+  call so far, 3 names in all: 'status', 'type', '__rlshift__'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -264,10 +262,19 @@ class QPermission(CuteMixin, metaclass=MetaCute):
     Gives the permission held as one of its own class, or None where it
     is of another, as Qt's template 'std::optional<T> QPermission::value()
     const': 'value<QCameraPermission>()' is 'value(QCameraPermission)'.
-    Written by hand, as Qt's: 'data' of the class's QMetaType
-    ('QMetaType.fromType'), and a copy of what is there.
+    Written by hand, on a ritual written by hand for each permission class
+    Qt declares, which runs Qt's public template (since 2026-12-08; it
+    stood on the private 'data' before).
 
     Qt's own words: https://doc.qt.io/qt-6/qpermission.html#value
+
+    Parameters
+    ----------
+
+    cls : type
+      One of Qt's permission classes: QBluetoothPermission,
+      QCalendarPermission, QCameraPermission, QContactsPermission,
+      QLocationPermission or QMicrophonePermission.
 
     Returns
     -------
@@ -275,12 +282,29 @@ class QPermission(CuteMixin, metaclass=MetaCute):
     Any
       A new cute object of 'cls', a copy Python owns; None where the
       permission is of another class.
+
+    Raises
+    ------
+
+    TypeError
+      'cls' is no permission class of Qt, which Qt's template refuses as
+      the program is compiled. Nothing reaches C++ then.
     """
-    from . import QMetaType, QVariant
-    metaType = QMetaType.fromType(cls)
-    found = self.data(metaType)
-    if not found:
+    names = (
+        'QBluetoothPermission', 'QCalendarPermission', 'QCameraPermission',
+        'QContactsPermission', 'QLocationPermission',
+        'QMicrophonePermission')
+    name = None
+    if isinstance(cls, type):
+      name = cls.__dict__.get('__qt_class__', None)
+    if name not in names:
+      infoSpec = """Qt's 'QPermission::value' takes one of Qt's permission
+      classes, %s, not %r."""
+      info = infoSpec % (', '.join(names), cls)
+      raise TypeError(' '.join(info.split()))
+    #  std::optional<T> QPermission::value<T>() const, by a ritual written
+    #      by hand
+    address = self.uglySide.call('ritual_cute_permission_value_%s' % name)
+    if not address:
       return None
-    box = QVariant._cuteOwning(Rituals.callFrom(
-        'QtCore', 'ritual_cute_variant_of', metaType.id(), found))
-    return box.value(cls)
+    return cls._cuteOwning(address)

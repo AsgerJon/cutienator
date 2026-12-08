@@ -53,13 +53,13 @@ class QGroupBox(QWidget):
   -----------
 
   Every function of Qt's QGroupBox that has a ritual and that Python can call
-  so far, 26 names in all: 'metaObject', 'tr', 'title', 'setTitle',
+  so far, 25 names in all: 'metaObject', 'tr', 'title', 'setTitle',
   'alignment', 'setAlignment', 'minimumSizeHint', 'isFlat', 'setFlat',
   'isCheckable', 'setCheckable', 'isChecked', 'setChecked', 'clicked',
   'toggled', 'event', 'childEvent', 'resizeEvent', 'paintEvent',
   'focusInEvent', 'changeEvent', 'mousePressEvent', 'mouseMoveEvent',
-  'mouseReleaseEvent', 'initStyleOption', 'd_func'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'mouseReleaseEvent', 'initStyleOption'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,8 +70,6 @@ class QGroupBox(QWidget):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QGroupBox::~QGroupBox()': the destructor: Python never removes a
     C++ QGroupBox.
-  - Qt's 'const QGroupBoxPrivate *QGroupBox::d_func() const': takes in Python
-    what 'QGroupBoxPrivate *QGroupBox::d_func()' takes.
 
   What has no ritual
   ------------------

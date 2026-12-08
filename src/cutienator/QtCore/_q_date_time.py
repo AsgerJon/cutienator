@@ -53,7 +53,7 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QDateTime that has a ritual and that Python can call
-  so far, 56 names in all: 'swap', 'isNull', 'isValid', 'date', 'time',
+  so far, 55 names in all: 'swap', 'isNull', 'isValid', 'date', 'time',
   'timeSpec', 'offsetFromUtc', 'timeRepresentation', 'timeZone',
   'timeZoneAbbreviation', 'isDaylightTime', 'toMSecsSinceEpoch',
   'toSecsSinceEpoch', 'setDate', 'setTime', 'setTimeSpec',
@@ -64,10 +64,9 @@ class QDateTime(CuteMixin, metaclass=MetaCute):
   'currentDateTime', 'currentDateTimeUtc', 'fromString',
   'fromMSecsSinceEpoch', 'fromSecsSinceEpoch', 'currentMSecsSinceEpoch',
   'currentSecsSinceEpoch', 'fromStdTimePoint', '__sub__', '__add__',
-  '__radd__', '__iadd__', '__isub__', 'equals', '__eq__', '__ne__', '__lt__',
-  '__gt__', '__le__', '__ge__', '__rlshift__'. It can be made from Python, in
-  5 ways; see '__init__'. The data members of Qt's QDateTime that Python can
-  read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+  '__radd__', '__iadd__', '__isub__', '__eq__', '__ne__', '__lt__', '__gt__',
+  '__le__', '__ge__', '__rlshift__'. It can be made from Python, in 5 ways;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

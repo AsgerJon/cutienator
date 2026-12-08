@@ -49,7 +49,7 @@ class QSqlQueryModel(QAbstractTableModel):
   -----------
 
   Every function of Qt's QSqlQueryModel that has a ritual and that Python can
-  call so far, 32 names in all: 'metaObject', 'tr', 'd_func', 'rowCount',
+  call so far, 31 names in all: 'metaObject', 'tr', 'rowCount',
   'columnCount', 'record', 'data', 'headerData', 'setHeaderData',
   'insertColumns', 'removeColumns', 'setQuery', 'refresh', 'query', 'clear',
   'lastError', 'fetchMore', 'canFetchMore', 'roleNames', 'beginInsertRows',
@@ -65,8 +65,6 @@ class QSqlQueryModel(QAbstractTableModel):
     inner workings.
   - Qt's 'int QSqlQueryModel::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QSqlQueryModelPrivate *QSqlQueryModel::d_func() const': takes
-    in Python what 'QSqlQueryModelPrivate *QSqlQueryModel::d_func()' takes.
   - Qt's 'QSqlQueryModel::~QSqlQueryModel()': the destructor: Python never
     removes a C++ QSqlQueryModel.
   - Qt's 'void QSqlQueryModel::setQuery(QSqlQuery &&query)': takes a type

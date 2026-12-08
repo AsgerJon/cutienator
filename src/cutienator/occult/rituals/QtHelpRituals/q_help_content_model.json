@@ -44,10 +44,6 @@
     "ritual_ZN17QHelpContentModel15contentsCreatedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN17QHelpContentModel14insertContentsEv": ["nothing", "address"],
-    "ritual_ZN17QHelpContentModelC1EP15QHelpEngineCore": [
-      "address", "address"
-    ],
     "ritual_take_QHelpContentModel": ["bool", "address", "chars", "address"],
     "ritual_method_list_QHelpContentModel": ["address"],
     "ritual_own_ZNK17QHelpContentModel4dataERK11QModelIndexi": [
@@ -64,8 +60,6 @@
     ],
     "ritual_own_ZNK17QHelpContentModel11columnCountERK11QModelIndex": [
       "int", "address", "address"
-    ],
-    "ritual_get_17QHelpContentModel1d": ["address", "address"],
-    "ritual_set_17QHelpContentModel1d": ["nothing", "address", "address"]
+    ]
   }
 }

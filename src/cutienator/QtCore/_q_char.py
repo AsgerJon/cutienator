@@ -39,7 +39,7 @@ class QChar(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QChar that has a ritual and that Python can call so
-  far, 58 names in all: 'fromUcs2', 'category', 'direction', 'joiningType',
+  far, 52 names in all: 'fromUcs2', 'category', 'direction', 'joiningType',
   'combiningClass', 'mirroredChar', 'hasMirrored', 'decomposition',
   'decompositionTag', 'digitValue', 'toLower', 'toUpper', 'toTitleCase',
   'toCaseFolded', 'script', 'unicodeVersion', 'toLatin1', 'unicode',
@@ -49,11 +49,8 @@ class QChar(CuteMixin, metaclass=MetaCute):
   'isLowSurrogate', 'isSurrogate', 'cell', 'row', 'setCell', 'setRow',
   'requiresSurrogates', 'surrogateToUcs4', 'highSurrogate', 'lowSurrogate',
   'currentUnicodeVersion', '__eq__', '__ne__', '__lt__', '__gt__', '__le__',
-  '__ge__', 'isSpace_helper', 'isLetter_helper', 'isNumber_helper',
-  'isLetterOrNumber_helper', 'equal_helper', 'compare_helper', 'fromUcs4'.
-  It can be made from Python, in 3 ways; see '__init__'. The data members of
-  Qt's QChar that Python can read are attributes, 1 in all: 'ucs'; see the
-  section 'NAMESPACE'.
+  '__ge__', 'fromUcs4'. It can be made from Python, in 3 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

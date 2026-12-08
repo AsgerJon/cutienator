@@ -54,11 +54,11 @@ class QDBusConnectionInterface(QDBusAbstractInterface):
   -----------
 
   Every function of Qt's QDBusConnectionInterface that has a ritual and that
-  Python can call so far, 12 names in all: 'metaObject', 'tr',
-  'staticInterfaceName', 'serviceRegistered', 'serviceUnregistered',
-  'serviceOwnerChanged', 'callWithCallbackFailed', 'NameAcquired',
-  'NameLost', 'NameOwnerChanged', 'connectNotify', 'disconnectNotify'. It can
-  be made from Python, in 1 way; see '__init__'.
+  Python can call so far, 11 names in all: 'metaObject', 'tr',
+  'serviceRegistered', 'serviceUnregistered', 'serviceOwnerChanged',
+  'callWithCallbackFailed', 'NameAcquired', 'NameLost', 'NameOwnerChanged',
+  'connectNotify', 'disconnectNotify'. It can be made from Python, in 1 way;
+  see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

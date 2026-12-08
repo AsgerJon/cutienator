@@ -64,8 +64,7 @@ class QHelpEngineCore(QObject):
   'readersAboutToBeInvalidated', 'requestContent',
   'requestContentForCurrentFilter', 'requestIndex',
   'requestIndexForCurrentFilter'. It can be made from Python, in 2 ways; see
-  '__init__'. The data members of Qt's QHelpEngineCore that Python can read
-  are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -76,9 +75,6 @@ class QHelpEngineCore(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QHelpEngineCore::~QHelpEngineCore()': the destructor: Python never
     removes a C++ QHelpEngineCore.
-  - Qt's 'writes the data member QHelpEngineCorePrivate *
-    QHelpEngineCore::d': a data member of a type Python has no way to hand
-    over yet.
 
   What has no ritual
   ------------------

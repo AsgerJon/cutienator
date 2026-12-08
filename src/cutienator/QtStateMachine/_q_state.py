@@ -50,14 +50,13 @@ class QState(QAbstractState):
   -----------
 
   Every function of Qt's QState that has a ritual and that Python can call so
-  far, 24 names in all: 'metaObject', 'tr', 'errorState', 'setErrorState',
+  far, 23 names in all: 'metaObject', 'tr', 'errorState', 'setErrorState',
   'addTransition', 'removeTransition', 'transitions', 'initialState',
   'setInitialState', 'childMode', 'setChildMode', 'assignProperty',
   'finished', 'propertiesAssigned', 'childModeChanged',
   'initialStateChanged', 'errorStateChanged', 'onEntry', 'onExit', 'event',
-  'd_func', 'bindableChildMode', 'bindableErrorState',
-  'bindableInitialState'. It can be made from Python, in 2 ways; see
-  '__init__'.
+  'bindableChildMode', 'bindableErrorState', 'bindableInitialState'. It can
+  be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -70,8 +69,6 @@ class QState(QAbstractState):
     QState.
   - Qt's 'QState::QState(QStatePrivate &dd, QState *parent)': names
     'QStatePrivate', which has no cute class yet.
-  - Qt's 'const QStatePrivate *QState::d_func() const': takes in Python what
-    'QStatePrivate *QState::d_func()' takes.
 
   What has no ritual
   ------------------

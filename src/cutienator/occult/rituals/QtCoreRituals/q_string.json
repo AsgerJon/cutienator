@@ -618,6 +618,12 @@
     "ritual_ZNK7QString3argIbLb1EEES_T_ii5QChar": [
       "text", "address", "bool", "int", "int", "address"
     ],
+    "ritual_ZNK7QString3argIxLb1EEES_T_ii5QChar": [
+      "text", "address", "long long", "int", "int", "address"
+    ],
+    "ritual_ZNK7QString3argIyLb1EEES_T_ii5QChar": [
+      "text", "address", "unsigned long long", "int", "int", "address"
+    ],
     "ritual_ZNK7QString3argIdLb1EEES_T_ici5QChar": [
       "text", "address", "double", "int", "char", "int", "address"
     ],
@@ -628,7 +634,7 @@
       "long long", "address", "address", "address"
     ],
     "ritual_cute_string_remove_if": ["long long", "address", "address"],
-    "ritual_cute_string_assign_helper_char8": [
+    "ritual_cute_string_assign_char8": [
       "nothing", "address", "chars", "long long"
     ],
     "ritual_cute_string_tokenize": [

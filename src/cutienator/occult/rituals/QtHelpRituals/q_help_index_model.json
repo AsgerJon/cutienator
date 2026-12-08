@@ -24,13 +24,6 @@
     "ritual_ZN15QHelpIndexModel20indexCreationStartedEv": [
       "nothing", "address"
     ],
-    "ritual_ZN15QHelpIndexModel12indexCreatedEv": ["nothing", "address"],
-    "ritual_ZN15QHelpIndexModel13insertIndicesEv": ["nothing", "address"],
-    "ritual_ZN15QHelpIndexModelC1EP15QHelpEngineCore": [
-      "address", "address"
-    ],
-    "ritual_ZN15QHelpIndexModelD1Ev": ["nothing", "address"],
-    "ritual_get_15QHelpIndexModel1d": ["address", "address"],
-    "ritual_set_15QHelpIndexModel1d": ["nothing", "address", "address"]
+    "ritual_ZN15QHelpIndexModel12indexCreatedEv": ["nothing", "address"]
   }
 }

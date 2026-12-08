@@ -41,17 +41,16 @@ class QLocalSocket(QIODevice):
   -----------
 
   Every function of Qt's QLocalSocket that has a ritual and that Python can
-  call so far, 38 names in all: 'metaObject', 'tr', 'd_func',
-  'connectToServer', 'disconnectFromServer', 'setServerName', 'serverName',
-  'fullServerName', 'abort', 'isSequential', 'bytesAvailable',
-  'bytesToWrite', 'canReadLine', 'open', 'close', 'error', 'flush',
-  'isValid', 'readBufferSize', 'setReadBufferSize', 'setSocketDescriptor',
-  'socketDescriptor', 'setSocketOptions', 'socketOptions', 'state',
-  'waitForBytesWritten', 'waitForConnected', 'waitForDisconnected',
-  'waitForReadyRead', 'connected', 'disconnected', 'errorOccurred',
-  'stateChanged', 'readData', 'readLineData', 'skipData', 'writeData',
-  'bindableSocketOptions'. It can be made from Python, in 1 way; see
-  '__init__'.
+  call so far, 37 names in all: 'metaObject', 'tr', 'connectToServer',
+  'disconnectFromServer', 'setServerName', 'serverName', 'fullServerName',
+  'abort', 'isSequential', 'bytesAvailable', 'bytesToWrite', 'canReadLine',
+  'open', 'close', 'error', 'flush', 'isValid', 'readBufferSize',
+  'setReadBufferSize', 'setSocketDescriptor', 'socketDescriptor',
+  'setSocketOptions', 'socketOptions', 'state', 'waitForBytesWritten',
+  'waitForConnected', 'waitForDisconnected', 'waitForReadyRead', 'connected',
+  'disconnected', 'errorOccurred', 'stateChanged', 'readData',
+  'readLineData', 'skipData', 'writeData', 'bindableSocketOptions'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,8 +59,6 @@ class QLocalSocket(QIODevice):
     inner workings.
   - Qt's 'int QLocalSocket::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QLocalSocketPrivate *QLocalSocket::d_func() const': takes in
-    Python what 'QLocalSocketPrivate *QLocalSocket::d_func()' takes.
   - Qt's 'QLocalSocket::~QLocalSocket()': the destructor: Python never
     removes a C++ QLocalSocket.
 

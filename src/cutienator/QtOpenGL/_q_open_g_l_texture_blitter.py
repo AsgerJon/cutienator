@@ -40,9 +40,9 @@ class QOpenGLTextureBlitter(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QOpenGLTextureBlitter that has a ritual and that
-  Python can call so far, 13 names in all: 'create', 'isCreated', 'destroy',
+  Python can call so far, 12 names in all: 'create', 'isCreated', 'destroy',
   'supportsExternalOESTarget', 'supportsRectangleTarget', 'bind', 'release',
-  'setRedBlueSwizzle', 'setOpacity', 'blit', 'targetTransform', 'd_func',
+  'setRedBlueSwizzle', 'setOpacity', 'blit', 'targetTransform',
   'sourceTransform'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
@@ -50,9 +50,6 @@ class QOpenGLTextureBlitter(CuteMixin, metaclass=MetaCute):
 
   - Qt's 'QOpenGLTextureBlitter::~QOpenGLTextureBlitter()': the destructor:
     Python never removes a C++ QOpenGLTextureBlitter.
-  - Qt's 'const QOpenGLTextureBlitterPrivate *QOpenGLTextureBlitter::d_func()
-    const': takes in Python what 'QOpenGLTextureBlitterPrivate
-    *QOpenGLTextureBlitter::d_func()' takes.
 
   What has no ritual
   ------------------

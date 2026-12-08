@@ -53,15 +53,13 @@ class QRegion(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRegion that has a ritual and that Python can call
-  so far, 36 names in all: 'swap', 'isEmpty', 'isNull', 'begin', 'cbegin',
+  so far, 32 names in all: 'swap', 'isEmpty', 'isNull', 'begin', 'cbegin',
   'end', 'cend', 'contains', 'translate', 'translated', 'united',
   'intersected', 'subtracted', 'xored', 'intersects', 'boundingRect',
   'setRects', 'rectCount', '__or__', '__add__', '__and__', '__sub__',
   '__xor__', '__ior__', '__iadd__', '__iand__', '__isub__', '__ixor__',
-  '__eq__', '__ne__', '__rlshift__', 'copy', 'detach', 'exec', 'cleanUp',
-  'rects'. It can be made from Python, in 6 ways; see '__init__'. The data
-  members of Qt's QRegion that Python can read are attributes, 1 in all:
-  'd'; see the section 'NAMESPACE'.
+  '__eq__', '__ne__', '__rlshift__', 'rects'. It can be made from Python, in
+  6 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,8 +98,6 @@ class QRegion(CuteMixin, metaclass=MetaCute):
     has no name for.
   - Qt's 'QDataStream &operator>>(QDataStream &a0, QRegion &a1)': an operator
     between other classes, written inside this one.
-  - Qt's 'writes the data member struct QRegionData * QRegion::d': a data
-    member of a type Python has no way to hand over yet.
 
   What to expect
   --------------

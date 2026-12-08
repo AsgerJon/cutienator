@@ -49,14 +49,13 @@ class QBarDataProxy(QAbstractDataProxy):
   -----------
 
   Every function of Qt's QBarDataProxy that has a ritual and that Python can
-  call so far, 32 names in all: 'metaObject', 'tr', 'series', 'rowCount',
+  call so far, 30 names in all: 'metaObject', 'tr', 'series', 'rowCount',
   'rowLabels', 'setRowLabels', 'columnLabels', 'setColumnLabels', 'array',
-  'rowAt', 'itemAt', 'resetArray', 'setRow', 'setRows', 'setItem',
-  'addRow', 'addRows', 'insertRow', 'insertRows', 'removeRows',
-  'arrayReset', 'rowsAdded', 'rowsChanged', 'rowsRemoved', 'rowsInserted',
-  'itemChanged', 'rowCountChanged', 'rowLabelsChanged',
-  'columnLabelsChanged', 'seriesChanged', 'dptr', 'dptrc'. It can be made
-  from Python, in 2 ways; see '__init__'.
+  'rowAt', 'itemAt', 'resetArray', 'setRow', 'setRows', 'setItem', 'addRow',
+  'addRows', 'insertRow', 'insertRows', 'removeRows', 'arrayReset',
+  'rowsAdded', 'rowsChanged', 'rowsRemoved', 'rowsInserted', 'itemChanged',
+  'rowCountChanged', 'rowLabelsChanged', 'columnLabelsChanged',
+  'seriesChanged'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

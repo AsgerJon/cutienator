@@ -4,6 +4,9 @@
 //  <QtTools/qttools-config.h> before the #if, as it defines
 //  QT_CONFIG(fullqthelp).
 //  Kept as it is when the generator runs again.
+//  Edited by hand on 2026-12-08 (Qt's public API alone): taken out, the
+//  rituals of showLink, searchContentItem, the private constructor and the
+//  private data member m_syncIndex, which Qt declares private.
 #include <QtHelp/qhelp_global.h>
 #include <QtTools/qttools-config.h>
 #if QT_CONFIG(fullqthelp)
@@ -53,31 +56,6 @@ void ritual_ZN18QHelpContentWidget13linkActivatedERK4QUrl(
   self->linkActivated(*link);
 }
 
-//  void QHelpContentWidget::showLink(const QModelIndex &index)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN18QHelpContentWidget8showLinkERK11QModelIndex(
-    QHelpContentWidget *self,
-    const QModelIndex *index) {
-  self->showLink(*index);
-}
-
-//  bool QHelpContentWidget::searchContentItem(QHelpContentModel *model,
-//      const QModelIndex &parent, const QString &path)
-extern "C" Q_DECL_EXPORT
-bool ritual_ZN18QHelpContentWidget17searchContentItemEP17QHelpContentModelRK11QModelIndexRK7QString(
-    QHelpContentWidget *self,
-    QHelpContentModel *model,
-    const QModelIndex *parent,
-    const QString *path) {
-  return self->searchContentItem(model, *parent, *path);
-}
-
-//  QHelpContentWidget::QHelpContentWidget()
-extern "C" Q_DECL_EXPORT
-QHelpContentWidget *ritual_ZN18QHelpContentWidgetC1Ev() {
-  return new QHelpContentWidget();
-}
-
 #endif  // QT_CONFIG(fullqthelp)
 
 //  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
@@ -85,20 +63,5 @@ QHelpContentWidget *ritual_ZN18QHelpContentWidgetC1Ev() {
 //  in the place of an address and a count.
 
 #if QT_CONFIG(fullqthelp)
-
-//  reads the data member QModelIndex QHelpContentWidget::m_syncIndex
-extern "C" Q_DECL_EXPORT
-QModelIndex *ritual_get_18QHelpContentWidget11m_syncIndex(
-    QHelpContentWidget *self) {
-  return &self->m_syncIndex;
-}
-
-//  writes the data member QModelIndex QHelpContentWidget::m_syncIndex
-extern "C" Q_DECL_EXPORT
-void ritual_set_18QHelpContentWidget11m_syncIndex(
-    QHelpContentWidget *self,
-    const QModelIndex *value) {
-  self->m_syncIndex = *value;
-}
 
 #endif  // QT_CONFIG(fullqthelp)

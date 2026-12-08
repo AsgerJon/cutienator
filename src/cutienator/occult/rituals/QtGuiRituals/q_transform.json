@@ -125,7 +125,6 @@
     ],
     "ritual_ZN10QTransform9fromScaleEdd": ["address", "double", "double"],
     "ritual_ZN10QTransformD1Ev": ["nothing", "address"],
-    "ritual_drop_QTransform__QTransform_Affine": ["nothing", "address"],
     "ritual_list_make_QTransform": ["address"],
     "ritual_list_add_QTransform": ["nothing", "address", "address"],
     "ritual_list_size_QTransform": ["long long", "address"],

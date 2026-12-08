@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  Qt3DRender/qpaintedtextureimage.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-08 (Qt's public API alone): dataGenerator,
+//  which the class overrides privately, is called through
+//  Qt3DRender::QAbstractTextureImage (which declares it protected).
 #include <Qt3DRender/qpaintedtextureimage.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qsize.h>
@@ -382,7 +385,11 @@ extern "C" Q_DECL_EXPORT
 Qt3DRender::QTextureImageDataGeneratorPtr *ritual_ZNK10Qt3DRender20QPaintedTextureImage13dataGeneratorEv(
     const Qt3DRender::QPaintedTextureImage *self) {
   return new Qt3DRender::QTextureImageDataGeneratorPtr(
-      self->dataGenerator());
+      //  Through Qt3DRender::QAbstractTextureImage, whose virtual function
+      //  this one overrides privately (by hand on 2026-12-08): the same
+      //  code runs.
+      static_cast<const Qt3DRender::QAbstractTextureImage *>(self)
+          ->dataGenerator());
 }
 
 //  a Python function taken by a CuteQt3DRender_QPaintedTextureImage, for the

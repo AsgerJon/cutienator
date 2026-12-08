@@ -4,6 +4,9 @@
 //  <QtTools/qttools-config.h> before the #if, as it defines
 //  QT_CONFIG(fullqthelp).
 //  Kept as it is when the generator runs again.
+//  Edited by hand on 2026-12-08 (Qt's public API alone): taken out, the
+//  rituals of showLink and of the private constructor, which Qt declares
+//  private.
 #include <QtHelp/qhelp_global.h>
 #include <QtTools/qttools-config.h>
 #if QT_CONFIG(fullqthelp)
@@ -86,20 +89,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN16QHelpIndexWidget19activateCurrentItemEv(
     QHelpIndexWidget *self) {
   self->activateCurrentItem();
-}
-
-//  void QHelpIndexWidget::showLink(const QModelIndex &index)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN16QHelpIndexWidget8showLinkERK11QModelIndex(
-    QHelpIndexWidget *self,
-    const QModelIndex *index) {
-  self->showLink(*index);
-}
-
-//  QHelpIndexWidget::QHelpIndexWidget()
-extern "C" Q_DECL_EXPORT
-QHelpIndexWidget *ritual_ZN16QHelpIndexWidgetC1Ev() {
-  return new QHelpIndexWidget();
 }
 
 #endif  // QT_CONFIG(fullqthelp)

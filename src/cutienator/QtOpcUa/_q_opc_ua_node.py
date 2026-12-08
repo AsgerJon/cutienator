@@ -55,7 +55,7 @@ class QOpcUaNode(QObject):
   -----------
 
   Every function of Qt's QOpcUaNode that has a ritual and that Python can
-  call so far, 44 names in all: 'metaObject', 'tr', 'd_func',
+  call so far, 43 names in all: 'metaObject', 'tr',
   'mandatoryBaseAttributes', 'allBaseAttributes', 'readAttributes',
   'readAttributeRange', 'readValueAttribute', 'attribute', 'valueAttribute',
   'attributeError', 'valueAttributeError', 'sourceTimestamp',
@@ -78,8 +78,6 @@ class QOpcUaNode(QObject):
     inner workings.
   - Qt's 'int QOpcUaNode::qt_metacall(QMetaObject::Call a0, int a1, void
     **a2)': one of Qt's own inner workings.
-  - Qt's 'const QOpcUaNodePrivate *QOpcUaNode::d_func() const': takes in
-    Python what 'QOpcUaNodePrivate *QOpcUaNode::d_func()' takes.
   - Qt's 'QOpcUaNode::~QOpcUaNode()': the destructor: Python never removes a
     C++ QOpcUaNode.
 

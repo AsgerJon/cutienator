@@ -37,12 +37,10 @@ class QRandomGenerator(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRandomGenerator that has a ritual and that Python
-  can call so far, 16 names in all: '__eq__', '__ne__', 'generate',
+  can call so far, 15 names in all: '__eq__', '__ne__', 'generate',
   'generate64', 'generateDouble', 'bounded', '__call__', 'seed', 'discard',
-  'min', 'max', 'system', 'global_', 'securelySeeded', '_fillRange',
-  'fillRange'. It can be made from Python, in 4 ways; see '__init__'. The
-  data members of Qt's QRandomGenerator that Python can read are attributes,
-  2 in all: 'type', 'storage'; see the section 'NAMESPACE'.
+  'min', 'max', 'system', 'global_', 'securelySeeded', 'fillRange'. It can be
+  made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

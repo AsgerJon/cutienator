@@ -51,14 +51,13 @@ class QDBusAbstractInterface(QDBusAbstractInterfaceBase):
   -----------
 
   Every function of Qt's QDBusAbstractInterface that has a ritual and that
-  Python can call so far, 25 names in all: 'metaObject', 'tr', 'isValid',
+  Python can call so far, 22 names in all: 'metaObject', 'tr', 'isValid',
   'connection', 'service', 'path', 'interface', 'lastError', 'setTimeout',
   'timeout', 'setInteractiveAuthorizationAllowed',
   'isInteractiveAuthorizationAllowed', 'call', 'callWithArgumentList',
   'callWithCallback', 'asyncCall', 'asyncCallWithArgumentList',
   'connectNotify', 'disconnectNotify', 'internalPropGet', 'internalPropSet',
-  'internalConstCall', 'doCall', 'doAsyncCall', 'd_func'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'internalConstCall'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,9 +68,6 @@ class QDBusAbstractInterface(QDBusAbstractInterfaceBase):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'QDBusAbstractInterface::~QDBusAbstractInterface()': the destructor:
     Python never removes a C++ QDBusAbstractInterface.
-  - Qt's 'const QDBusAbstractInterfacePrivate
-    *QDBusAbstractInterface::d_func() const': takes in Python what
-    'QDBusAbstractInterfacePrivate *QDBusAbstractInterface::d_func()' takes.
 
   What has no ritual
   ------------------

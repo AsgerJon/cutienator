@@ -1,10 +1,11 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtWebEngineCore/qwebenginepage.h, Qt 6.12.0. Changes made here are lost.
 //  Edited by hand on 2026-12-05: the two runJavaScript rituals taking
-//  std::nullptr_t and the rituals of printToPdf(std::nullptr_t, ...) and
-//  printToPdfImpl, at the end of the file. The release of Qt 6.12.0 the
-//  four horsemen install has no nullptr_t overloads and no printToPdfImpl
-//  (the source RitualGenerator read is newer); see the comment there.
+//  std::nullptr_t and the ritual of printToPdf(std::nullptr_t, ...), at
+//  the end of the file. The release of Qt 6.12.0 the four horsemen
+//  install has no nullptr_t overloads (the source RitualGenerator read is
+//  newer); see the comment there. Edited by hand on 2026-12-08: they run
+//  Qt's public functions alone.
 //  Edited by hand on 2026-12-06: ritual_cute_page_find_text,
 //  ritual_cute_page_to_html and ritual_cute_page_to_plain_text, for
 //  QWebEnginePage.findText, toHtml and toPlainText.
@@ -1593,54 +1594,13 @@ QList<QString> *ritual_own_ZN14QWebEnginePage11chooseFilesENS_17FileSelectionMod
 
 //  Edited by hand on 2026-12-05. The release of Qt 6.12.0 the four
 //  horsemen install declares neither runJavaScript(..., std::nullptr_t)
-//  nor printToPdf(std::nullptr_t, ...) nor printToPdfImpl; newer Qt
-//  (the source RitualGenerator read) does. The rituals below therefore
-//  run what those functions run in Qt's own header, using only what both
-//  have: runJavaScript(script, worldId, nullptr) is, in Qt's header,
-//  runJavaScriptImpl(script, worldId, nullptr), which both have.
-//  printToPdfImpl is called where the class has it; where it has not, the
-//  slot object is run from the std::function overload of printToPdf
-//  that Qt 6.12.0 has, with the std::shared_ptr<QByteArray> argument
-//  Qt's own printToPdf template gives it, and is let go of once that
-//  std::function is gone. A null callback becomes an empty
-//  std::function, which Qt 6.12.0 takes as no callback.
-
-//  Calls printToPdfImpl where Page has it (the more specialized one).
-template <typename Page>
-auto cutePrintToPdfImpl(
-    Page *self,
-    QtPrivate::QSlotObjectBase *callback,
-    const QPageLayout &layout,
-    const QPageRanges &ranges,
-    int) -> decltype(self->printToPdfImpl(callback, layout, ranges)) {
-  return self->printToPdfImpl(callback, layout, ranges);
-}
-
-//  Runs the slot object from printToPdf(std::function) where Page has no
-//  printToPdfImpl (Qt 6.12.0 as released).
-template <typename Page>
-void cutePrintToPdfImpl(
-    Page *self,
-    QtPrivate::QSlotObjectBase *callback,
-    const QPageLayout &layout,
-    const QPageRanges &ranges,
-    long) {
-  if (callback == nullptr) {
-    self->printToPdf(
-        std::function<void (const QByteArray &)>(), layout, ranges);
-    return;
-  }
-  std::shared_ptr<QtPrivate::QSlotObjectBase> owner(
-      callback, QtPrivate::QSlotObjectBase::Deleter());
-  std::function<void (const QByteArray &)> wrapped(
-      [owner](const QByteArray &result) {
-        std::shared_ptr<QByteArray> shared =
-            std::make_shared<QByteArray>(result);
-        void *args[] = {nullptr, &shared};
-        owner->call(nullptr, args);
-      });
-  self->printToPdf(wrapped, layout, ranges);
-}
+//  nor printToPdf(std::nullptr_t, ...); newer Qt (the source
+//  RitualGenerator read) does. Edited by hand on 2026-12-08 (Qt's public
+//  API alone): the rituals below run Qt's public functions that do the
+//  same, which both have, in place of the private runJavaScriptImpl and
+//  printToPdfImpl Qt's own header runs: runJavaScript(script, worldId)
+//  with no callback, and printToPdf with an empty std::function, which
+//  Qt takes as no callback.
 
 #if QT_DEPRECATED_SINCE(6, 15)
 //  void QWebEnginePage::runJavaScript(const QString &script, std::nullptr_t
@@ -1649,7 +1609,9 @@ extern "C" Q_DECL_EXPORT
 void ritual_ZN14QWebEnginePage13runJavaScriptERK7QStringDn(
     QWebEnginePage *self,
     const QString *script) {
-  self->runJavaScriptImpl(*script, 0, nullptr);
+  //  Qt's public runJavaScript without a callback, which runs the same
+  //  (by hand on 2026-12-08: runJavaScriptImpl is private).
+  self->runJavaScript(*script, quint32(0));
 }
 #endif  // QT_DEPRECATED_SINCE(6, 15)
 
@@ -1661,7 +1623,9 @@ void ritual_ZN14QWebEnginePage13runJavaScriptERK7QStringjDn(
     QWebEnginePage *self,
     const QString *script,
     quint32 worldId) {
-  self->runJavaScriptImpl(*script, worldId, nullptr);
+  //  Qt's public runJavaScript without a callback, which runs the same
+  //  (by hand on 2026-12-08: runJavaScriptImpl is private).
+  self->runJavaScript(*script, worldId);
 }
 #endif  // QT_DEPRECATED_SINCE(6, 15)
 
@@ -1673,7 +1637,8 @@ void ritual_ZN14QWebEnginePage10printToPdfEDnRK11QPageLayoutRK11QPageRanges(
     QWebEnginePage *self,
     const QPageLayout *layout,
     const QPageRanges *ranges) {
-  cutePrintToPdfImpl(self, nullptr, *layout, *ranges, 0);
+  self->printToPdf(
+      std::function<void (const QByteArray &)>(), *layout, *ranges);
 }
 #endif  // QT_DEPRECATED_SINCE(6, 12)
 

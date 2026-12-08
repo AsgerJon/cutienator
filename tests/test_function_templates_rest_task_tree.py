@@ -223,13 +223,13 @@ class TestFunctionTemplatesRestTaskTree(BaseTest):
     def handler() -> bool:
       return True
 
-    self.assertIs(QSyncTask.wrapHandler(handler), handler)
-    self.assertIs(QSyncTask.wrapHandler(print), print)
+    self.assertIs(QSyncTask._wrapHandler(handler), handler)
+    self.assertIs(QSyncTask._wrapHandler(print), print)
     with self.assertRaises(TypeError):
-      QSyncTask.wrapHandler(lambda result: True)
+      QSyncTask._wrapHandler(lambda result: True)
     for wrong in ((5,), (None,), ()):
       with self.assertRaises(DispatchException):
-        QSyncTask.wrapHandler(*wrong)
+        QSyncTask._wrapHandler(*wrong)
     for wrong in ((5,), (None,), (lambda result: True,)):
       with self.assertRaises((DispatchException, TypeError)):
         QSyncTask(*wrong)

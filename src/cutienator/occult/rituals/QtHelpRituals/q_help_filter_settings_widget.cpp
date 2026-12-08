@@ -4,6 +4,8 @@
 //  <QtTools/qttools-config.h> before the #if, as it defines
 //  QT_CONFIG(fullqthelp).
 //  Kept as it is when the generator runs again.
+//  Edited by hand on 2026-12-08 (Qt's public API alone): taken out, the two
+//  rituals of d_func, which Qt declares private.
 #include <QtGui/qtguiglobal.h>
 #include <QtHelp/qhelp_global.h>
 #include <QtTools/qttools-config.h>
@@ -978,21 +980,6 @@ bool ritual_ZNK25QHelpFilterSettingsWidget13applySettingsEP17QHelpFilterEngine(
     const QHelpFilterSettingsWidget *self,
     QHelpFilterEngine *filterEngine) {
   return self->applySettings(filterEngine);
-}
-
-//  QHelpFilterSettingsWidgetPrivate *QHelpFilterSettingsWidget::d_func()
-extern "C" Q_DECL_EXPORT
-QHelpFilterSettingsWidgetPrivate *ritual_ZN25QHelpFilterSettingsWidget6d_funcEv(
-    QHelpFilterSettingsWidget *self) {
-  return self->d_func();
-}
-
-//  const QHelpFilterSettingsWidgetPrivate
-//      *QHelpFilterSettingsWidget::d_func() const
-extern "C" Q_DECL_EXPORT
-const QHelpFilterSettingsWidgetPrivate *ritual_ZNK25QHelpFilterSettingsWidget6d_funcEv(
-    const QHelpFilterSettingsWidget *self) {
-  return self->d_func();
 }
 
 //  a Python function taken by a CuteQHelpFilterSettingsWidget, for the

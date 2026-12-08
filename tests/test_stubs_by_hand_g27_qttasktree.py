@@ -1,12 +1,12 @@
 """
 TestStubsByHandG27QtTaskTree tests the stubs of QtTaskTree written by hand
 on 2026-12-06: 'GroupItem.groupHandler', 'ElseIfItem.conditions' and
-'ElseIfItem.nextCondition', and the inner steps of the three task tree
-runners, 'startImpl' and 'enqueueImpl', which take Qt's std::function
-types as they are. What is written in Python alone runs everywhere. What
-stands on a ritual runs against the real target files, and is skipped,
-saying so, where the target files here do not have the ritual yet: the
-four horsemen build them.
+'ElseIfItem.nextCondition', and 'start' and 'enqueue' of the three task
+tree runners (on Qt's public templates since 2026-12-08, when the inner
+steps 'startImpl' and 'enqueueImpl', which Qt declares private, went). What
+is written in Python alone runs everywhere. What stands on a ritual runs
+against the real target files, and is skipped, saying so, where the target
+files here do not have the ritual yet: the four horsemen build them.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -116,69 +116,29 @@ class TestStubsByHandG27QtTaskTree(BaseTest):
     return self._orSkip(lambda: task.withAccept(lambda: go.fired))
 
   def _runners(self) -> List[Tuple[Any, Callable]]:
-    """Gives a new runner of each of the three classes, with its inner
-    step."""
+    """Gives a new runner of each of the three classes, with its 'start'
+    or 'enqueue'."""
     from cutienator.QtTaskTree import QtTaskTree
     single = QtTaskTree.QSingleTaskTreeRunner()
     parallel = QtTaskTree.QParallelTaskTreeRunner()
     sequential = QtTaskTree.QSequentialTaskTreeRunner()
-    return [(single, single.startImpl), (parallel, parallel.startImpl),
-            (sequential, sequential.enqueueImpl)]
+    return [(single, single.start), (parallel, parallel.start),
+            (sequential, sequential.enqueue)]
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  In Python alone   # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
-  def test_impl_handlers_in_python(self) -> None:
-    """The handlers of the inner steps take the whole form of Qt's
-    std::function types: the task tree, the task tree and the DoneWith;
-    what they give is let go; None is the empty handler; anything else
-    is refused before Qt."""
-    from worktoy.waitaminute import TypeException
-    from cutienator.QtTaskTree import QtTaskTree
-    implHandlers = QtTaskTree.QSingleTaskTreeRunner._implHandlers
-    self.assertEqual(implHandlers(None, None), (None, None))
-    seen = []
-    setup, done = implHandlers(
-        lambda tree: seen.append(tree) or 'given',
-        lambda tree, result: seen.append((tree, result)) or 5)
-    self.assertIsNone(setup('tree'))
-    self.assertIsNone(done('tree', QtTaskTree.DoneWith.Error))
-    self.assertEqual(
-        seen, ['tree', ('tree', QtTaskTree.DoneWith.Error)])
-    self.assertIsNone(implHandlers(None, print)[0])
-    self.assertIsNone(implHandlers(print, None)[1])
-    opaque = _Opaque()
-    setup, done = implHandlers(opaque, opaque)
-    setup('tree')
-    done('tree', 'result')
-    self.assertEqual(opaque.calls, [('tree',), ('tree', 'result')])
-    setup, done = implHandlers(
-        lambda *args: seen.append(args), lambda tree, result=None: None)
-    setup('again')
-    self.assertEqual(seen[-1], ('again',))
-    for wrong in ((lambda: None, None), (None, lambda: None),
-                  (None, lambda tree: None),
-                  (lambda tree, more: None, None),
-                  (None, lambda tree, result, more: None)):
-      with self.assertRaises(TypeError):
-        implHandlers(*wrong)
-    for wrong in ((5, None), (None, 'done')):
-      with self.assertRaises(TypeException):
-        implHandlers(*wrong)
-
-  def test_impl_refusals_before_qt(self) -> None:
-    """A wrong argument to an inner step never reaches C++: all four are
-    given, the recipe is a Group, the handlers fit, callDone is a
-    CallDone."""
+  def test_start_refusals_before_qt(self) -> None:
+    """A wrong argument to 'start' or 'enqueue' never reaches C++: the
+    recipe is a Group, the handlers fit, callDone is a CallDone."""
     from worktoy.waitaminute import TypeException
     from worktoy.waitaminute.dispatch import DispatchException
     from cutienator.QtTaskTree import QtTaskTree
     Group, Flag = QtTaskTree.Group, QtTaskTree.CallDoneFlag
     recipe = Group.__new__(Group)
     for runner, run in self._runners():
-      for wrong in ((), (recipe,), (recipe, None), (recipe, None, None),
-                    (5, None, None, Flag.Always),
+      for wrong in ((), (5, None, None, Flag.Always),
                     (QtTaskTree.ExecutableItem(), None, None, Flag.Always),
                     (recipe, None, None, Flag.Always, 5)):
         with self.assertRaises(DispatchException):
@@ -188,9 +148,9 @@ class TestStubsByHandG27QtTaskTree(BaseTest):
                     (recipe, None, 'done', Flag.Always)):
         with self.assertRaises(TypeException):
           run(*wrong)
-      for wrong in ((recipe, lambda: None, None, Flag.Always),
-                    (recipe, None, lambda tree: None, Flag.Always),
-                    (recipe, None, lambda: None, Flag.Always)):
+      for wrong in ((recipe, lambda tree, more: None, None, Flag.Always),
+                    (recipe, None, lambda tree, result, more: None,
+                     Flag.Always)):
         with self.assertRaises(TypeError):
           run(*wrong)
       self.assertFalse(self._orSkip(runner.isRunning))
@@ -286,11 +246,11 @@ class TestStubsByHandG27QtTaskTree(BaseTest):
     gc.collect()
     self.assertEqual(_dOf(item.nextCondition()), _dOf(second))
 
-  def test_impl_runs(self) -> None:
-    """Each inner step calls the setup handler with the task tree about
-    to start and the done handler with the task tree and the DoneWith;
-    what they give is let go; None is no handler; the done handler is
-    called for what callDone names."""
+  def test_start_runs(self) -> None:
+    """Each 'start' and 'enqueue' calls the setup handler with the task
+    tree about to start and the done handler with the task tree and the
+    DoneWith; None is no handler; the done handler is called for what
+    callDone names."""
     from cutienator.QtTaskTree import QtTaskTree
     Flag, DoneWith = QtTaskTree.CallDoneFlag, QtTaskTree.DoneWith
     QTaskTree = QtTaskTree.QTaskTree
@@ -298,8 +258,8 @@ class TestStubsByHandG27QtTaskTree(BaseTest):
     for runner, run in self._runners():
       seen = []
       self._orSkip(lambda: run(
-          good, lambda tree: seen.append(('setup', tree)) or 1,
-          lambda tree, result: seen.append(('done', tree, result)) or 2,
+          good, lambda tree: seen.append(('setup', tree)),
+          lambda tree, result: seen.append(('done', tree, result)),
           Flag.Always))
       self.assertEqual([each[0] for each in seen], ['setup', 'done'])
       self.assertIsInstance(seen[0][1], QTaskTree)
@@ -314,7 +274,13 @@ class TestStubsByHandG27QtTaskTree(BaseTest):
           Flag.OnSuccess)
       run(good, None, lambda tree, result: seen.append(result), Flag.Never)
       self.assertEqual(seen, [])
-      opaque = _Opaque()
+      class Quiet(_Opaque):
+        """As _Opaque, giving nothing, as a handler of 'start' must."""
+
+        def __call__(self, *args: Any) -> None:
+          self.calls.append(args)
+
+      opaque = Quiet()
       run(good, opaque, opaque, Flag.OnSuccess)
       self.assertEqual([len(args) for args in opaque.calls], [1, 2])
       self.assertIs(opaque.calls[1][1], DoneWith.Success)
@@ -328,11 +294,10 @@ class TestStubsByHandG27QtTaskTree(BaseTest):
       self.assertFalse(runner.isRunning())
       self._settle()
 
-  def test_impl_handler_raises(self) -> None:
-    """What a handler of an inner step raises is raised where Python
-    was."""
+  def test_start_handler_raises(self) -> None:
+    """What a handler raises is raised where Python was."""
     def fail(*args: Any) -> None:
-      raise ValueError('raised by a handler of an inner step')
+      raise ValueError('raised by a handler')
 
     from cutienator.QtTaskTree import QtTaskTree
     Flag = QtTaskTree.CallDoneFlag

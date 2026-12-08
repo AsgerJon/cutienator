@@ -49,12 +49,11 @@ class QCanvasGridPattern(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCanvasGridPattern that has a ritual and that Python
-  can call so far, 19 names in all: 'startPosition', 'setStartPosition',
+  can call so far, 18 names in all: 'startPosition', 'setStartPosition',
   'cellSize', 'setCellSize', 'lineWidth', 'setLineWidth', 'feather',
   'setFeather', 'rotation', 'setRotation', 'lineColor', 'setLineColor',
   'backgroundColor', 'setBackgroundColor', 'swap', '__eq__', '__ne__',
-  'detach', '__rlshift__'. It can be made from Python, in 5 ways; see
-  '__init__'.
+  '__rlshift__'. It can be made from Python, in 5 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

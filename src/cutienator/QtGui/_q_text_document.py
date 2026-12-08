@@ -63,7 +63,7 @@ class QTextDocument(QObject):
   -----------
 
   Every function of Qt's QTextDocument that has a ritual and that Python can
-  call so far, 102 names in all: 'metaObject', 'tr', 'clone', 'isEmpty',
+  call so far, 101 names in all: 'metaObject', 'tr', 'clone', 'isEmpty',
   'clear', 'setUndoRedoEnabled', 'isUndoRedoEnabled', 'isUndoAvailable',
   'isRedoAvailable', 'availableUndoSteps', 'availableRedoSteps', 'revision',
   'setDocumentLayout', 'documentLayout', 'setMetaInformation',
@@ -87,9 +87,9 @@ class QTextDocument(QObject):
   'undoAvailable', 'redoAvailable', 'undoCommandAdded',
   'modificationChanged', 'cursorPositionChanged', 'blockCountChanged',
   'baseUrlChanged', 'documentLayoutChanged', 'appendUndoItem', 'setModified',
-  'createObject', 'loadResource', 'd_func', 'defaultResourceProvider',
-  'resourceProvider', 'setDefaultResourceProvider', 'setResourceProvider'.
-  It can be made from Python, in 3 ways; see '__init__'.
+  'createObject', 'loadResource', 'defaultResourceProvider',
+  'resourceProvider', 'setDefaultResourceProvider', 'setResourceProvider'. It
+  can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -100,8 +100,6 @@ class QTextDocument(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QTextDocument::~QTextDocument()': the destructor: Python never
     removes a C++ QTextDocument.
-  - Qt's 'const QTextDocumentPrivate *QTextDocument::d_func() const': takes
-    in Python what 'QTextDocumentPrivate *QTextDocument::d_func()' takes.
 
   What has no ritual
   ------------------

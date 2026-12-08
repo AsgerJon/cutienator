@@ -325,7 +325,19 @@ class RitualGenerator:
   #  The compiler's names of the functions the class declares private
   #  that take the place of a virtual function a class it is built on
   #  declares public or protected; see '_overridesOpenVirtual'.
-  __open_overrides__ = None  # type: Optional[FrozenSet[str]]
+  __open_overrides__ = None  # type: Optional[Dict[str, str]]
+
+  #  Functions Qt declares private in the place of a public one on
+  #  purpose, to forbid them, so they are not called through the class
+  #  they come from either (his decision of 2026-12-08): QSaveFile's
+  #  'close', which ends the program ('use commit() instead'), and the
+  #  'setModel' of the three item widgets, whose model is their own.
+  __forbidden_overrides__ = frozenset((
+      ('QSaveFile', 'close'),
+      ('QListWidget', 'setModel'),
+      ('QTableWidget', 'setModel'),
+      ('QTreeWidget', 'setModel'),
+  ))
   __type_tables__ = None  # type: Optional[Record]
   #  The experts of the generator, one of each kind, made at the first
   #  call of 'getExpert'; and the type expert of each kind of passing.
@@ -1561,6 +1573,13 @@ class RitualGenerator:
         takes.insert(0, ('self', '%s%s *' % (const, className)))
         sigil.insert(0, 'address')
         called = 'self->%s' % ownName
+        root = self._findOpenRoot(member)
+        if root is not None and not own:
+          #  Qt declares it private here, in the place of one a class it
+          #  is built on declares public or protected: called through
+          #  that class, as C++ lets anyone call it, it runs the same
+          #  function (his decision of 2026-12-08).
+          called = 'static_cast<%s%s *>(self)->%s' % (const, root, ownName)
         if own and hidden:
           #  Just this function of this class, which only a class built
           #  on it may call: reached through the class that is.
@@ -1828,8 +1847,20 @@ class RitualGenerator:
 
     Decided for you, at the first call, for the class.
     """
+    return self._findOpenRoot(member) is not None
+
+  def _findOpenRoot(self, member: Record) -> Optional[str]:
+    """
+    Gives the class that first declares public or protected the virtual
+    function a function of this class, declared private, puts one of
+    its own in the place of, as 'QAbstractItemModel' for
+    'QAbstractListModel::columnCount'; None for any other function. A
+    ritual calls it through that class; see '_overridesOpenVirtual'.
+
+    Decided for you, at the first call, for the class.
+    """
     if self.__open_overrides__ is None:
-      found = set()  # type: Set[str]
+      found = dict()  # type: Dict[str, str]
       className = self.getClassName()
       expert = self.getExpert(CuteClassExpert)
       for virtual in expert._findVirtuals():
@@ -1838,12 +1869,16 @@ class RitualGenerator:
           continue
         if root['owner'] == className or root['access'] == 'private':
           continue
+        if (className, virtual['name']) in self.__forbidden_overrides__:
+          continue
         mangled = nearest['member'].get('mangledName')
         if mangled:
-          found.add(mangled)
-      self.__open_overrides__ = frozenset(found)
+          found[mangled] = root['owner']
+      self.__open_overrides__ = found
     mangled = member.get('mangledName')
-    return mangled is not None and mangled in self.__open_overrides__
+    if mangled is None:
+      return None
+    return self.__open_overrides__.get(mangled)
 
   def _noteClosed(self, plan: Record) -> None:
     """Notes the ritual of a function out of Qt's public API; see
@@ -1943,6 +1978,14 @@ class RitualGenerator:
       self._noteClosed(plan)
       infoSpec = """not a gap: Qt declares it private, and cutienator
       covers Qt's public API alone"""
+      return ' '.join(infoSpec.split())
+    #  A signal taking Qt's private mark 'QPrivateSignal' is one only its
+    #  own class may send (his decision of 2026-12-08); connecting to it
+    #  is public and stays.
+    if 'QPrivateSignal' in plan['function']:
+      self._noteClosed(plan)
+      infoSpec = """not a gap: a signal only its own class sends (it
+      takes Qt's private mark 'QPrivateSignal'); connecting to it stays"""
       return ' '.join(infoSpec.split())
     #  The function as C++ writes it names every type it takes and gives,
     #  an address of such a class too, which would otherwise cross as a

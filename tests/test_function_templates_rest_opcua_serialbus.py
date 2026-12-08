@@ -54,6 +54,77 @@ class TestFunctionTemplatesRestOpcuaSerialbus(BaseTest):
   #  QModbusPdu  # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
 
+  def test_modbus_encode_and_decode_data(self) -> None:
+    """Any number of numbers and lists of numbers, written as the data
+    and read back, each of its own class."""
+    from cutienator.cute import quint8, quint16
+    from cutienator.QtCore import QList
+    from cutienator.QtSerialBus import QModbusPdu
+    pdu = QModbusPdu()
+    self._orSkip(lambda: pdu.encodeData(quint16(100), quint8(2)))
+    self.assertEqual(bytes(pdu.data()), b'\x00\x64\x02')
+    self.assertEqual(pdu.dataSize(), 3)
+    address, count = pdu.decodeData(quint16, quint8)
+    self.assertEqual((address, count), (100, 2))
+    self.assertIs(type(address), quint16)
+    self.assertIs(type(count), quint8)
+    self.assertEqual(pdu.decodeData(quint8, quint8, quint8, quint8),
+                     (0, 100, 2, 0))
+    self.assertEqual(pdu.decodeData(), ())
+    pdu.encodeData(QList['quint16']([1, 65535]), quint8(255),
+                   QList['quint8']([0, 7]), QList['quint8']())
+    self.assertEqual(bytes(pdu.data()), bytes.fromhex('0001ffffff0007'))
+    self.assertEqual(
+        pdu.decodeData(quint16, quint16, quint8, quint8, quint8),
+        (1, 65535, 255, 0, 7))
+    pdu.encodeData()
+    self.assertEqual(bytes(pdu.data()), b'')
+    self.assertEqual(pdu.decodeData(quint16, quint8), (0, 0))
+
+    class Wide(quint16):
+      """A class of the user's own, a quint16 all the same."""
+
+    pdu.encodeData(Wide(300))
+    self.assertEqual(bytes(pdu.data()), b'\x01\x2c')
+    self.assertIs(type(pdu.decodeData(Wide)[0]), Wide)
+
+  def test_modbus_request_and_response(self) -> None:
+    """A request and a response, as a program of Modbus makes them."""
+    from cutienator.cute import quint8, quint16
+    from cutienator.QtCore import QByteArray
+    from cutienator.QtSerialBus import (QModbusPdu, QModbusRequest,
+                                        QModbusResponse)
+    code = QModbusPdu.FunctionCode.ReadHoldingRegisters
+    request = QModbusRequest(code, QByteArray())
+    self._orSkip(lambda: request.encodeData(quint16(0x6b), quint16(3)))
+    self.assertEqual(bytes(request.data()), bytes.fromhex('006b0003'))
+    self.assertTrue(request.isValid())
+    self.assertEqual(request.decodeData(quint16, quint16), (0x6b, 3))
+    response = QModbusResponse(code, QByteArray(bytes([4, 0, 10, 1, 2])))
+    self.assertEqual(response.decodeData(quint8, quint16, quint16),
+                     (4, 10, 258))
+
+  def test_modbus_refusals(self) -> None:
+    """What Qt's 'static_assert' refuses is refused before C++, and the
+    data stays as it was."""
+    from cutienator.cute import qint16, quint8, quint16, quint32
+    from cutienator.QtCore import QByteArray, QList
+    from cutienator.QtSerialBus import QModbusPdu
+    pdu = QModbusPdu()
+    for wrong in ((5,), (quint16(1), 5), (True,), (2.5,), ([quint8(1)],),
+                  (qint16(1),), (quint32(1),), (QList[int]([1]),),
+                  (None,), ('a',), (quint16,), (QByteArray(b'a'), 1)):
+      with self.assertRaises(TypeError):
+        pdu.encodeData(*wrong)
+    for wrong in ((quint16(1),), (int,), (bool,), (5,), (qint16,),
+                  (quint16, None), ('quint8',)):
+      with self.assertRaises(TypeError):
+        pdu.decodeData(*wrong)
+    self._orSkip(lambda: pdu.encodeData(quint8(7)))
+    with self.assertRaises(TypeError):
+      pdu.encodeData(quint8(1), 2)
+    self.assertEqual(bytes(pdu.data()), b'\x07')
+
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  QOpcUaBinaryDataEncoding  # # # # # # # # # # # # # # # # # # # # # #
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -78,19 +149,22 @@ class TestFunctionTemplatesRestOpcuaSerialbus(BaseTest):
         self.assertIn(ritual, sigils)
         #  The encoding, what is told, and the bool or the value.
         self.assertEqual(len(sigils[ritual]) - 1, 2 + len(told))
-    for name in ('bool', 'qint8', 'quint8', 'qint16', 'quint16',
-                 'quint64', 'float', 'double'):
-      self.assertIn('ritual_cute_opc_ua_upper_bound_%s' % name, sigils)
-    for name, count in (('decode_array', 3), ('encode_array', 3),
-                        ('decode_value_array_or_scalar', 4),
-                        ('encode_value_array_or_scalar', 3)):
+    for name, count in (('decode_array', 3), ('encode_array', 3)):
       self.assertEqual(len(sigils['ritual_cute_opc_ua_' + name]) - 1,
                        count)
+    #  The rituals of Qt's private templates 'upperBound',
+    #  'decodeValueArrayOrScalar' and 'encodeValueArrayOrScalar' went on
+    #  2026-12-08 (Qt's public API alone).
+    for name in ('bool', 'qint8', 'quint8', 'qint16', 'quint16',
+                 'quint64', 'float', 'double'):
+      self.assertNotIn('ritual_cute_opc_ua_upper_bound_%s' % name, sigils)
+    for name in ('decode_value_array_or_scalar',
+                 'encode_value_array_or_scalar'):
+      self.assertNotIn('ritual_cute_opc_ua_' + name, sigils)
 
   def test_opc_ua_refusals(self) -> None:
     """What C++ refuses as it compiles, a number too large and a list
     cutienator has no list of Qt of are refused before C++."""
-    from worktoy.waitaminute import TypeException
     from cutienator.cute import quint8, quint64
     from cutienator.QtCore import QByteArray, QList, QUuid
     from cutienator.QtOpcUa import (QOpcUa, QOpcUaBinaryDataEncoding,
@@ -104,8 +178,6 @@ class TestFunctionTemplatesRestOpcuaSerialbus(BaseTest):
         coding.decode(*wrong)
       with self.assertRaises(TypeError):
         coding.decodeArray(*wrong)
-      with self.assertRaises(TypeError):
-        coding.decodeValueArrayOrScalar(True, *wrong)
     for wrong in ((5.0, quint8), ('5', quint8), (1, bool), (True, quint8),
                   (False, float), (True, 'qint8'), (b'a', str),
                   ('a', bytes), (None,), (object(),), (1j,),
@@ -130,20 +202,6 @@ class TestFunctionTemplatesRestOpcuaSerialbus(BaseTest):
         coding.decodeArray(cls)
       with self.assertRaises(NotImplementedError):
         coding.encodeArray([], cls)
-    for wrong in (object, complex, 'bool', 'QString', 5, None):
-      with self.assertRaises(TypeError):
-        coding.upperBound(wrong)
-    #  C++ gives T() for a type of no numbers, and so does Python.
-    self.assertEqual(coding.upperBound(str), '')
-    self.assertEqual(coding.upperBound(bytes), b'')
-    self.assertIs(coding.upperBound(QOpcUa.UaStatusCode),
-                  QOpcUa.UaStatusCode.Good)
-    self.assertTrue(coding.upperBound(QUuid) == QUuid())
-    self.assertIs(type(coding.upperBound(QOpcUaRange)), QOpcUaRange)
-    with self.assertRaises(TypeException):
-      coding.decodeValueArrayOrScalar(1, int)
-    with self.assertRaises(TypeException):
-      coding.encodeValueArrayOrScalar(5, int)
 
   def test_opc_ua_numbers(self) -> None:
     """Numbers of each type Qt has, written and read back as Qt writes
@@ -179,11 +237,6 @@ class TestFunctionTemplatesRestOpcuaSerialbus(BaseTest):
         self.assertIs(type(found), cls)
     found, success = coding.decode(quint16)
     self.assertFalse(success)
-    self.assertEqual(coding.upperBound(quint8), 255)
-    self.assertEqual(coding.upperBound('qint8'), 127)
-    self.assertEqual(coding.upperBound(int), 2 ** 31 - 1)
-    self.assertEqual(coding.upperBound(quint64), 2 ** 64 - 1)
-    self.assertIs(coding.upperBound(bool), True)
 
   def test_opc_ua_text_bytes_and_objects(self) -> None:
     """Text, a node id, bytes, a status code and objects of Qt."""
@@ -221,7 +274,7 @@ class TestFunctionTemplatesRestOpcuaSerialbus(BaseTest):
     self.assertEqual(found.name(), 'hej')
 
   def test_opc_ua_arrays_and_variants(self) -> None:
-    """Arrays as lists of Qt, and the two helpers on a QOpcUaVariant."""
+    """Arrays as lists of Qt."""
     from cutienator.cute import quint16
     from cutienator.QtCore import QByteArray, QList, QStringList
     from cutienator.QtOpcUa import QOpcUaBinaryDataEncoding
@@ -239,9 +292,9 @@ class TestFunctionTemplatesRestOpcuaSerialbus(BaseTest):
     self.assertEqual(list(found), [1, 2, 65535])
     found, success = coding.decodeArray(str)
     self.assertEqual((list(found), success), (['a', 'b'], True))
-    box, success = coding.decodeValueArrayOrScalar(True, int)
+    found, success = coding.decodeArray(int)
     self.assertTrue(success)
-    self.assertEqual(box.metaType().name(), 'QList<int>')
+    self.assertEqual(list(found), [7, -7])
     found, success = coding.decodeArray(int)
     self.assertFalse(success)
     self.assertEqual(list(found), [])

@@ -21,10 +21,6 @@
     ],
     "ritual_ZN17QGrpcServerStream5eventEP6QEvent": [
       "bool", "address", "address"
-    ],
-    "ritual_cute_server_stream_make": [
-      "address", "address", "address", "address", "address",
-      "address"
     ]
   }
 }

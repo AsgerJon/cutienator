@@ -36,9 +36,7 @@ class QProtobufRepeatedIterator(CuteMixin, metaclass=MetaCute):
   Every function of Qt's QProtobufRepeatedIterator that has a ritual and that
   Python can call so far, 7 names in all: 'swap', 'isValid', 'hasNext',
   'next', 'addNext', 'push', 'fromHash'. It can be made from Python, in 1
-  way; see '__init__'. The data members of Qt's QProtobufRepeatedIterator
-  that Python can read are attributes, 1 in all: 'm_impl'; see the section
-  'NAMESPACE'.
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -51,8 +49,6 @@ class QProtobufRepeatedIterator(CuteMixin, metaclass=MetaCute):
   - Qt's 'QProtobufRepeatedIterator
     &QProtobufRepeatedIterator::operator=(QProtobufRepeatedIterator
     &&other)': assignment: Python binds a name and has no operator for it.
-  - Qt's 'writes the data member ImplFn QProtobufRepeatedIterator::m_impl': a
-    data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------
@@ -73,8 +69,8 @@ class QProtobufRepeatedIterator(CuteMixin, metaclass=MetaCute):
   - Python never removes the C++ QProtobufRepeatedIterator, save the one
     'fromHash' gave, which Python owns.
   - Each name of Qt's QProtobufRepeatedIterator that has no cute function
-    yet, 'MakeImpl', 'fromList', holds a function that raises
-    'NotImplementedError', and its docstring says why.
+    yet, 'fromList', holds a function that raises 'NotImplementedError',
+    and its docstring says why.
   - Qt's template taking its types from an argument, 'fromHash', is written
     by hand: the types are those of the cute QHash given, as
     'fromHash(QHash[int, str]({1: "one"}))'. A QHash of types Qt's template
@@ -267,17 +263,6 @@ class QProtobufRepeatedIterator(CuteMixin, metaclass=MetaCute):
     """
     #  void QProtobufRepeatedIterator::push()
     self.uglySide.call('ritual_ZN25QProtobufRepeatedIterator4pushEv')
-
-  @staticmethod
-  def MakeImpl(*__, **_) -> Never:
-    """
-    Qt's 'QProtobufRepeatedIterator::MakeImpl': a template: a pattern and no
-    single function.
-    """
-    raise NotImplementedError(
-        "'QProtobufRepeatedIterator.MakeImpl' has no cute function yet. "
-        "Qt's 'QProtobufRepeatedIterator::MakeImpl': a template: a pattern "
-        "and no single function.")
 
   @staticmethod
   def fromHash(hash: object) -> QProtobufRepeatedIterator:

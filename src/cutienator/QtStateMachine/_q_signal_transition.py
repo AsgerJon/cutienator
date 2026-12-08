@@ -48,11 +48,10 @@ class QSignalTransition(QAbstractTransition):
   -----------
 
   Every function of Qt's QSignalTransition that has a ritual and that Python
-  can call so far, 14 names in all: 'metaObject', 'tr', 'senderObject',
+  can call so far, 13 names in all: 'metaObject', 'tr', 'senderObject',
   'setSenderObject', 'signal', 'setSignal', 'eventTest', 'onTransition',
-  'event', 'senderObjectChanged', 'signalChanged', 'd_func',
-  'bindableSenderObject', 'bindableSignal'. It can be made from Python, in 2
-  ways; see '__init__'.
+  'event', 'senderObjectChanged', 'signalChanged', 'bindableSenderObject',
+  'bindableSignal'. It can be made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,9 +62,6 @@ class QSignalTransition(QAbstractTransition):
     void **a2)': one of Qt's own inner workings.
   - Qt's 'QSignalTransition::~QSignalTransition()': the destructor: Python
     never removes a C++ QSignalTransition.
-  - Qt's 'const QSignalTransitionPrivate *QSignalTransition::d_func() const':
-    takes in Python what 'QSignalTransitionPrivate
-    *QSignalTransition::d_func()' takes.
 
   What has no ritual
   ------------------

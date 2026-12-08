@@ -1,5 +1,8 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtGui/qtransform.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-08 (Qt's public API alone):
+//  ritual_drop_QTransform__QTransform_Affine, the ritual removing a
+//  QTransform::Affine, a type Qt declares private, taken out.
 #include <QtGui/qtransform.h>
 #include <QtGui/qpolygon.h>
 #include <QtCore/qvariant.h>
@@ -530,12 +533,6 @@ QTransform *ritual_ZN10QTransform9fromScaleEdd(qreal dx, qreal dy) {
 //  QTransform::~QTransform()
 extern "C" Q_DECL_EXPORT
 void ritual_ZN10QTransformD1Ev(QTransform *self) {
-  delete self;
-}
-
-//  a QTransform::Affine a ritual of QTransform gave
-extern "C" Q_DECL_EXPORT
-void ritual_drop_QTransform__QTransform_Affine(QTransform::Affine *self) {
   delete self;
 }
 

@@ -1,5 +1,9 @@
 //  Written by dev_tooling.RitualGenerator from the records of
 //  QtCore/qabstracteventdispatcher.h, Qt 6.12.0. Changes made here are lost.
+//  Edited by hand on 2026-12-08 (Qt's public API alone): registerTimer,
+//  unregisterTimer, registeredTimers and remainingTime of the old
+//  integer-based API, which QAbstractEventDispatcherV2 overrides
+//  privately, are called through Qt's public QAbstractEventDispatcher.
 #include <QtCore/qglobal.h>
 #if QT_VERSION < QT_VERSION_CHECK(7, 0, 0)
 #include <QtCore/qabstracteventdispatcher.h>
@@ -541,7 +545,10 @@ void ritual_ZN26QAbstractEventDispatcherV213registerTimerEixN2Qt9TimerTypeEP7QOb
     qint64 interval,
     Qt::TimerType timerType,
     QObject *object) {
-  self->registerTimer(timerId, interval, timerType, object);
+  //  Through Qt's public base, whose virtual function this one overrides
+  //  privately (by hand on 2026-12-08): the same code runs.
+  static_cast<QAbstractEventDispatcher *>(self)->registerTimer(
+      timerId, interval, timerType, object);
 }
 
 //  bool QAbstractEventDispatcherV2::unregisterTimer(int timerId)
@@ -549,7 +556,9 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZN26QAbstractEventDispatcherV215unregisterTimerEi(
     QAbstractEventDispatcherV2 *self,
     int timerId) {
-  return self->unregisterTimer(timerId);
+  //  Through Qt's public base (by hand on 2026-12-08), as above.
+  return static_cast<QAbstractEventDispatcher *>(self)->unregisterTimer(
+      timerId);
 }
 
 //  QList<TimerInfo> QAbstractEventDispatcherV2::registeredTimers(QObject
@@ -559,7 +568,8 @@ QList<QAbstractEventDispatcher::TimerInfo> *ritual_ZNK26QAbstractEventDispatcher
     const QAbstractEventDispatcherV2 *self,
     QObject *object) {
   return new QList<QAbstractEventDispatcher::TimerInfo>(
-      self->registeredTimers(
+      //  Through Qt's public base (by hand on 2026-12-08), as above.
+      static_cast<const QAbstractEventDispatcher *>(self)->registeredTimers(
           object));
 }
 
@@ -568,7 +578,9 @@ extern "C" Q_DECL_EXPORT
 int ritual_ZN26QAbstractEventDispatcherV213remainingTimeEi(
     QAbstractEventDispatcherV2 *self,
     int timerId) {
-  return self->remainingTime(timerId);
+  //  Through Qt's public base (by hand on 2026-12-08), as above.
+  return static_cast<QAbstractEventDispatcher *>(self)->remainingTime(
+      timerId);
 }
 
 //  a Python function taken by a CuteQAbstractEventDispatcherV2, for the

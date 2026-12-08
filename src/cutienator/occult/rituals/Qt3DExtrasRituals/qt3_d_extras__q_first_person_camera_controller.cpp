@@ -3,112 +3,92 @@
 //  are lost.
 #include <Qt3DExtras/qfirstpersoncameracontroller.h>
 #include <QtCore/qstring.h>
-#include <Qt3DExtras/qabstractcameracontroller.h>
 #include <QtCore/qmetaobject.h>
 #include <cstring>
 
 //  A Qt3DExtras::QFirstPersonCameraController that Python can take functions over in. Every Qt3DExtras::QFirstPersonCameraController
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
-typedef void (*CuteQt3DExtras_QFirstPersonCameraControllerCall0)(const void *, const Qt3DExtras::QAbstractCameraController::InputState *, float, int *);
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQt3DExtras_QFirstPersonCameraControllerCall1)(const void *, QEvent *, int *);
+typedef bool (*CuteQt3DExtras_QFirstPersonCameraControllerCall0)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef bool (*CuteQt3DExtras_QFirstPersonCameraControllerCall2)(const void *, QObject *, QEvent *, int *);
+typedef bool (*CuteQt3DExtras_QFirstPersonCameraControllerCall1)(const void *, QObject *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQt3DExtras_QFirstPersonCameraControllerCall3)(const void *, QTimerEvent *, int *);
+typedef void (*CuteQt3DExtras_QFirstPersonCameraControllerCall2)(const void *, QTimerEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQt3DExtras_QFirstPersonCameraControllerCall4)(const void *, QChildEvent *, int *);
+typedef void (*CuteQt3DExtras_QFirstPersonCameraControllerCall3)(const void *, QChildEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQt3DExtras_QFirstPersonCameraControllerCall5)(const void *, QEvent *, int *);
+typedef void (*CuteQt3DExtras_QFirstPersonCameraControllerCall4)(const void *, QEvent *, int *);
+#endif  // !defined(QT_NO_QOBJECT)
+#if !defined(QT_NO_QOBJECT)
+typedef void (*CuteQt3DExtras_QFirstPersonCameraControllerCall5)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
 typedef void (*CuteQt3DExtras_QFirstPersonCameraControllerCall6)(const void *, const QMetaMethod *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
-#if !defined(QT_NO_QOBJECT)
-typedef void (*CuteQt3DExtras_QFirstPersonCameraControllerCall7)(const void *, const QMetaMethod *, int *);
-#endif  // !defined(QT_NO_QOBJECT)
 class CuteQt3DExtras_QFirstPersonCameraController : public Qt3DExtras::QFirstPersonCameraController {
 public:
   using Qt3DExtras::QFirstPersonCameraController::QFirstPersonCameraController;
-  void *taken[8] = {};
+  void *taken[7] = {};
 
   bool take(const char *key, void *call) {
-    if (!std::strcmp(key, "_ZN10Qt3DExtras25QAbstractCameraController10moveCameraERKNS0_10InputStateEf")) {
-      taken[0] = call;
-      return true;
-    }
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject5eventEP6QEvent")) {
-      taken[1] = call;
+      taken[0] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11eventFilterEPS_P6QEvent")) {
-      taken[2] = call;
+      taken[1] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject10timerEventEP11QTimerEvent")) {
-      taken[3] = call;
+      taken[2] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject10childEventEP11QChildEvent")) {
-      taken[4] = call;
+      taken[3] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject11customEventEP6QEvent")) {
-      taken[5] = call;
+      taken[4] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject13connectNotifyERK11QMetaMethod")) {
-      taken[6] = call;
+      taken[5] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
 #if !defined(QT_NO_QOBJECT)
     if (!std::strcmp(key, "_ZN7QObject16disconnectNotifyERK11QMetaMethod")) {
-      taken[7] = call;
+      taken[6] = call;
       return true;
     }
 #endif  // !defined(QT_NO_QOBJECT)
     return false;
   }
 
-  //  void Qt3DExtras::QFirstPersonCameraController::moveCamera(const
-  //      QAbstractCameraController::InputState &state, float dt)
-  void moveCamera(
-      const Qt3DExtras::QAbstractCameraController::InputState &state,
-      float dt) override {
-    if (taken[0]) {
-      int handled = 0;
-      CuteQt3DExtras_QFirstPersonCameraControllerCall0 call = reinterpret_cast<CuteQt3DExtras_QFirstPersonCameraControllerCall0>(taken[0]);
-      call(this, &state, dt, &handled);
-      if (handled) return;
-    }
-    Qt3DExtras::QFirstPersonCameraController::moveCamera(state, dt);
-  }
-
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::event(QEvent *event)
   bool event(QEvent *event) override {
-    if (taken[1]) {
-      int handled = 0;
-      CuteQt3DExtras_QFirstPersonCameraControllerCall1 call = reinterpret_cast<CuteQt3DExtras_QFirstPersonCameraControllerCall1>(taken[1]);
-      bool given = call(this, event, &handled);
-      if (handled) return given;
+    if (taken[0]) {
+      int cuteHandled = 0;
+      CuteQt3DExtras_QFirstPersonCameraControllerCall0 cuteCall = reinterpret_cast<CuteQt3DExtras_QFirstPersonCameraControllerCall0>(taken[0]);
+      bool cuteGiven = cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::event(event);
   }
@@ -117,11 +97,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  bool QObject::eventFilter(QObject *watched, QEvent *event)
   bool eventFilter(QObject *watched, QEvent *event) override {
-    if (taken[2]) {
-      int handled = 0;
-      CuteQt3DExtras_QFirstPersonCameraControllerCall2 call = reinterpret_cast<CuteQt3DExtras_QFirstPersonCameraControllerCall2>(taken[2]);
-      bool given = call(this, watched, event, &handled);
-      if (handled) return given;
+    if (taken[1]) {
+      int cuteHandled = 0;
+      CuteQt3DExtras_QFirstPersonCameraControllerCall1 cuteCall = reinterpret_cast<CuteQt3DExtras_QFirstPersonCameraControllerCall1>(taken[1]);
+      bool cuteGiven = cuteCall(this, watched, event, &cuteHandled);
+      if (cuteHandled) return cuteGiven;
     }
     return QObject::eventFilter(watched, event);
   }
@@ -130,11 +110,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::timerEvent(QTimerEvent *event)
   void timerEvent(QTimerEvent *event) override {
-    if (taken[3]) {
-      int handled = 0;
-      CuteQt3DExtras_QFirstPersonCameraControllerCall3 call = reinterpret_cast<CuteQt3DExtras_QFirstPersonCameraControllerCall3>(taken[3]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[2]) {
+      int cuteHandled = 0;
+      CuteQt3DExtras_QFirstPersonCameraControllerCall2 cuteCall = reinterpret_cast<CuteQt3DExtras_QFirstPersonCameraControllerCall2>(taken[2]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::timerEvent(event);
   }
@@ -143,11 +123,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::childEvent(QChildEvent *event)
   void childEvent(QChildEvent *event) override {
-    if (taken[4]) {
-      int handled = 0;
-      CuteQt3DExtras_QFirstPersonCameraControllerCall4 call = reinterpret_cast<CuteQt3DExtras_QFirstPersonCameraControllerCall4>(taken[4]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[3]) {
+      int cuteHandled = 0;
+      CuteQt3DExtras_QFirstPersonCameraControllerCall3 cuteCall = reinterpret_cast<CuteQt3DExtras_QFirstPersonCameraControllerCall3>(taken[3]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::childEvent(event);
   }
@@ -156,11 +136,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::customEvent(QEvent *event)
   void customEvent(QEvent *event) override {
-    if (taken[5]) {
-      int handled = 0;
-      CuteQt3DExtras_QFirstPersonCameraControllerCall5 call = reinterpret_cast<CuteQt3DExtras_QFirstPersonCameraControllerCall5>(taken[5]);
-      call(this, event, &handled);
-      if (handled) return;
+    if (taken[4]) {
+      int cuteHandled = 0;
+      CuteQt3DExtras_QFirstPersonCameraControllerCall4 cuteCall = reinterpret_cast<CuteQt3DExtras_QFirstPersonCameraControllerCall4>(taken[4]);
+      cuteCall(this, event, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::customEvent(event);
   }
@@ -169,11 +149,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::connectNotify(const QMetaMethod &signal)
   void connectNotify(const QMetaMethod &signal) override {
-    if (taken[6]) {
-      int handled = 0;
-      CuteQt3DExtras_QFirstPersonCameraControllerCall6 call = reinterpret_cast<CuteQt3DExtras_QFirstPersonCameraControllerCall6>(taken[6]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[5]) {
+      int cuteHandled = 0;
+      CuteQt3DExtras_QFirstPersonCameraControllerCall5 cuteCall = reinterpret_cast<CuteQt3DExtras_QFirstPersonCameraControllerCall5>(taken[5]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::connectNotify(signal);
   }
@@ -182,11 +162,11 @@ public:
 #if !defined(QT_NO_QOBJECT)
   //  void QObject::disconnectNotify(const QMetaMethod &signal)
   void disconnectNotify(const QMetaMethod &signal) override {
-    if (taken[7]) {
-      int handled = 0;
-      CuteQt3DExtras_QFirstPersonCameraControllerCall7 call = reinterpret_cast<CuteQt3DExtras_QFirstPersonCameraControllerCall7>(taken[7]);
-      call(this, &signal, &handled);
-      if (handled) return;
+    if (taken[6]) {
+      int cuteHandled = 0;
+      CuteQt3DExtras_QFirstPersonCameraControllerCall6 cuteCall = reinterpret_cast<CuteQt3DExtras_QFirstPersonCameraControllerCall6>(taken[6]);
+      cuteCall(this, &signal, &cuteHandled);
+      if (cuteHandled) return;
     }
     QObject::disconnectNotify(signal);
   }
@@ -295,7 +275,6 @@ void ritual_ZN10Qt3DExtras28QFirstPersonCameraControllerD1Ev(
   delete self;
 }
 
-
 //  a Python function taken by a CuteQt3DExtras_QFirstPersonCameraController,
 //      for the function named by the key
 extern "C" Q_DECL_EXPORT
@@ -311,14 +290,4 @@ bool ritual_take_Qt3DExtras_QFirstPersonCameraController(
 extern "C" Q_DECL_EXPORT
 const QMetaObject *ritual_method_list_Qt3DExtras_QFirstPersonCameraController() {
   return &Qt3DExtras::QFirstPersonCameraController::staticMetaObject;
-}
-
-//  void Qt3DExtras::QFirstPersonCameraController::moveCamera(const
-//      QAbstractCameraController::InputState &state, float dt)
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZN10Qt3DExtras28QFirstPersonCameraController10moveCameraERKNS_25QAbstractCameraController10InputStateEf(
-    Qt3DExtras::QFirstPersonCameraController *self,
-    const Qt3DExtras::QAbstractCameraController::InputState *state,
-    float dt) {
-  self->Qt3DExtras::QFirstPersonCameraController::moveCamera(*state, dt);
 }

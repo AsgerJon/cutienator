@@ -6,6 +6,7 @@
 #include <QtWaylandCompositor/qwaylandresource.h>
 #include <QtCore/qbytearray.h>
 #include <QtCore/qsize.h>
+#include <QtCore/qmetatype.h>
 #include <QtQml/QQmlListProperty>
 #include <QtCore/QObject>
 
@@ -43,8 +44,6 @@ QString *ritual_ZN18QWaylandIviSurface2trEPKcS1_i(
     int n) {
   return new QString(QWaylandIviSurface::tr(s, c, n));
 }
-
-
 
 #if QT_CONFIG(wayland_compositor_quick)
 //  QQmlListProperty<QObject> QWaylandIviSurface::data()
@@ -200,6 +199,17 @@ void ritual_ZN18QWaylandIviSurface12iviIdChangedEv(
   self->iviIdChanged();
 }
 
+//  the QMetaType of QWaylandIviSurface, as QMetaType::fromType gives it
+extern "C" Q_DECL_EXPORT
+QMetaType *ritual_meta_type_QWaylandIviSurface() {
+  return new QMetaType(QMetaType::fromType<QWaylandIviSurface>());
+}
+
+//  the meta-object moc wrote for QWaylandIviSurface, which Qt marks Q_GADGET
+extern "C" Q_DECL_EXPORT
+const QMetaObject *ritual_method_list_QWaylandIviSurface() {
+  return &QWaylandIviSurface::staticMetaObject;
+}
 
 #if QT_CONFIG(wayland_compositor_quick)
 //  QWaylandQuickShellIntegration
@@ -213,47 +223,9 @@ QWaylandQuickShellIntegration *ritual_own_ZN18QWaylandIviSurface17createIntegrat
 }
 #endif  // QT_CONFIG(wayland_compositor_quick)
 
-//  void QWaylandIviSurface::initialize()
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZN18QWaylandIviSurface10initializeEv(
-    QWaylandIviSurface *self) {
-  self->QWaylandIviSurface::initialize();
-}
-
 //  a QQmlListProperty<QObject> a ritual of QWaylandIviSurface gave
 extern "C" Q_DECL_EXPORT
 void ritual_drop_QWaylandIviSurface__QQmlListProperty_QObject(
     QQmlListProperty<QObject> *self) {
   delete self;
-}
-
-//  Added by dev_tooling.RitualGenerator on 2026-11-29 (phase 2):
-//  what the compiler writes itself, data members, lists, and lists
-//  in the place of an address and a count.
-
-#include <QtCore/qobject.h>
-#include <QtCore/qlist.h>
-
-#if QT_CONFIG(wayland_compositor_quick)
-#endif  // QT_CONFIG(wayland_compositor_quick)
-
-#if QT_CONFIG(wayland_compositor_quick)
-#endif  // QT_CONFIG(wayland_compositor_quick)
-
-//  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals
-//  running only Qt's own function of what Python takes over, and the
-//  constructors of a class whose abstract methods Python now writes.
-
-#include <QtCore/qmetatype.h>
-
-//  the QMetaType of QWaylandIviSurface, as QMetaType::fromType gives it
-extern "C" Q_DECL_EXPORT
-QMetaType *ritual_meta_type_QWaylandIviSurface() {
-  return new QMetaType(QMetaType::fromType<QWaylandIviSurface>());
-}
-
-//  the meta-object moc wrote for QWaylandIviSurface, which Qt marks Q_GADGET
-extern "C" Q_DECL_EXPORT
-const QMetaObject *ritual_method_list_QWaylandIviSurface() {
-  return &QWaylandIviSurface::staticMetaObject;
 }

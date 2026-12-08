@@ -5,8 +5,7 @@ QMetaEnum binding of the Qt C++
 #  Copyright (c) 2026 Asger Jon Vistisen
 #  Written by dev_tooling.ClassGenerator from the records of
 #  QtCore/qmetaobject.h, Qt 6.12.0. Changes made here are lost, save
-#  'fromType', 'value_helper', written by hand on 2026-12-06 and kept by
-#  hand; see bin/dev_tooling/by_hand.txt.
+#  'fromType', written by hand on 2026-12-06 and kept by hand; see bin/dev_tooling/by_hand.txt.
 from __future__ import annotations
 
 import ctypes
@@ -52,9 +51,7 @@ class QMetaEnum(CuteMixin, metaclass=MetaCute):
   'isScoped', 'is64Bit', 'keyCount', 'key', 'value', 'value64', 'scope',
   'keyToValue', 'keysToValue', 'keyToValue64', 'keysToValue64', 'valueToKey',
   'valueToKeys', 'enclosingMetaObject', 'isValid'. It can be made from
-  Python, in 3 ways; see '__init__'. The data members of Qt's QMetaEnum that
-  Python can read are attributes, 2 in all: 'mobj', 'data'; see the section
-  'NAMESPACE'.
+  Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,13 +78,6 @@ class QMetaEnum(CuteMixin, metaclass=MetaCute):
   - Qt's templates choosing a type at the call, 'fromType', are written by
     hand: the type is an argument, as 'fromType<Qt::AlignmentFlag>()' is
     'fromType(Qt.AlignmentFlag)'.
-  - Qt's template 'value_helper', its own inner step of 'value64', is
-    written by hand, in Python and on no ritual: 'value_helper(index)'
-    reads the value in the mode Qt chooses for the enum, and
-    'value_helper(index, mode)' in the mode given, a whole number: below 0
-    with a sign, 0 without one, above 0 all 64 bits. A place the enum has
-    no key at is refused with 'IndexError', and all 64 bits of an enum
-    that has 32 with 'ValueError'; neither reaches C++.
   """
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
@@ -615,117 +605,3 @@ class QMetaEnum(CuteMixin, metaclass=MetaCute):
       info = infoSpec % (metaObject.className(), cls.__name__)
       raise TypeError(' '.join(info.split()))
     return metaObject.enumerator(index)
-
-  @overload(int)
-  def value_helper(self, index: int) -> int:
-    """
-    Gives the value of the key at an index as one number of 64 bits, as
-    Qt's template 'quint64 QMetaEnum::value_helper<Mode...>(uint index,
-    Mode... modes) const' does with no mode: the mode is then the one Qt
-    chooses for the enum, and the number is the one 'value64' gives.
-    Written by hand: the mode is an argument Qt fills in itself, so this
-    is one more signature of the function taking it.
-
-    How Qt chooses, as its source writes it: an enum of 64 bits is read
-    whole (64); flags, and an enum whose numbers have no sign, without a
-    sign (0); any other enum with a sign (-1).
-
-    Qt's own words: https://doc.qt.io/qt-6/qmetaenum.html#value_helper
-
-    Parameters
-    ----------
-
-    index : int
-      The place of the key, from 0 to 'keyCount()' less 1.
-
-    Returns
-    -------
-
-    int
-      The number, from 0 to 2 ** 64 less 1.
-
-    Raises
-    ------
-
-    IndexError
-      The enum has no key at 'index'.
-    """
-    from . import QMetaType
-    unsigned = QMetaType.TypeFlag.IsUnsignedEnumeration.value
-    if self.is64Bit():
-      mode = 64
-    elif self.isFlag() or self.metaType().flags().value & unsigned:
-      mode = 0
-    else:
-      mode = -1
-    return self.value_helper(index, mode)
-
-  @overload(int, int)
-  def value_helper(self, index: int, mode: int) -> int:
-    """
-    Gives the value of the key at an index as one number of 64 bits, read
-    in a mode, as Qt's template 'quint64
-    QMetaEnum::value_helper<Mode...>(uint index, Mode... modes) const'
-    does with one mode: Qt's own inner step of 'value64', 'keyToValue64'
-    and 'valueToKey'. Written by hand, in Python, on 'value' and
-    'value64': Qt writes the template in its own source alone, where no
-    ritual reaches it. The type of the mode is that of the number given,
-    as C++ takes it from the argument, and Qt reads only whether it is
-    below 0, 0 or above 0.
-
-    The modes, by the names Qt's source has for them:
-
-    - below 0, 'SignExtend' (-1): the 32 bits of the value read with a
-      sign, so that -1 comes back as 2 ** 64 less 1;
-    - 0, 'ZeroExtend': the 32 bits of the value read without a sign, so
-      that -1 comes back as 2 ** 32 less 1;
-    - above 0, 'Use64Bit' (64): all 64 bits of the value, of an enum of
-      64 bits.
-
-    Qt's own words: https://doc.qt.io/qt-6/qmetaenum.html#value_helper
-
-    Parameters
-    ----------
-
-    index : int
-      The place of the key, from 0 to 'keyCount()' less 1.
-
-    mode : int
-      How the value is read; see above.
-
-    Returns
-    -------
-
-    int
-      The number, from 0 to 2 ** 64 less 1.
-
-    Raises
-    ------
-
-    IndexError
-      The enum has no key at 'index'. Qt checks nothing here and would
-      read past the end of its table.
-
-    ValueError
-      'mode' is above 0 and the enum is not of 64 bits ('is64Bit'): Qt
-      would take the upper half of the number from what follows the enum
-      in its table.
-    """
-    if not 0 <= index < self.keyCount():
-      infoSpec = """Qt's 'QMetaEnum::value_helper' takes the place of a
-      key of the enum, which has %d keys and none at %d."""
-      info = infoSpec % (self.keyCount(), index)
-      raise IndexError(' '.join(info.split()))
-    if mode > 0:
-      if not self.is64Bit():
-        infoSpec = """Qt's 'QMetaEnum::value_helper' reads all 64 bits
-        (a mode above 0, here %d) only of an enum of 64 bits, which
-        '%s' is not."""
-        info = infoSpec % (mode, self.name())
-        raise ValueError(' '.join(info.split()))
-      return self.value64(index)
-    #  'value' gives the lower 32 bits of the number, whatever the enum.
-    lower = self.value(index) & 0xFFFFFFFF
-    if mode < 0 and lower & 0x80000000:
-      return lower | 0xFFFFFFFF00000000
-    return lower

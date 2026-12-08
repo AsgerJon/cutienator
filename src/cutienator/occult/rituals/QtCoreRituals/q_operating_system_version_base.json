@@ -55,7 +55,6 @@
     "ritual_cute_os_version_is_any_of_type": [
       "bool", "address", "long long", "int"
     ],
-    "ritual_cute_os_version_current_impl": ["address"],
     "ritual_meta_type_QOperatingSystemVersionBase": ["address"]
   }
 }

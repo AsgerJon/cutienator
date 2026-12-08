@@ -16,19 +16,11 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZN16QGyroscopeFilter6filterEP14QSensorReading(
     QGyroscopeFilter *self,
     QSensorReading *reading) {
-  return self->filter(reading);
+  return static_cast<QSensorFilter *>(self)->filter(reading);
 }
 
 //  the QMetaType of QGyroscopeFilter, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QGyroscopeFilter() {
   return new QMetaType(QMetaType::fromType<QGyroscopeFilter>());
-}
-
-//  bool QGyroscopeFilter::filter(QSensorReading *reading)
-extern "C" Q_DECL_EXPORT
-bool ritual_own_ZN16QGyroscopeFilter6filterEP14QSensorReading(
-    QGyroscopeFilter *self,
-    QSensorReading *reading) {
-  return self->QGyroscopeFilter::filter(reading);
 }

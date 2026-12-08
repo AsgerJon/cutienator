@@ -51,14 +51,12 @@ class QPdfSearchModel(QAbstractListModel):
   -----------
 
   Every function of Qt's QPdfSearchModel that has a ritual and that Python
-  can call so far, 20 names in all: 'metaObject', 'tr', 'resultsOnPage',
+  can call so far, 19 names in all: 'metaObject', 'tr', 'resultsOnPage',
   'resultAtIndex', 'document', 'searchString', 'roleNames', 'rowCount',
   'data', 'count', 'status', 'setSearchString', 'setDocument',
   'documentChanged', 'searchStringChanged', 'countChanged', 'statusChanged',
-  'updatePage', 'timerEvent', 'd_func'. It can be made from Python, in 2
-  ways; see '__init__'. The data members of Qt's QPdfSearchModel that Python
-  can read are attributes, 1 in all: 'm_roleNames'; see the section
-  'NAMESPACE'.
+  'updatePage', 'timerEvent'. It can be made from Python, in 2 ways; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,9 +67,6 @@ class QPdfSearchModel(QAbstractListModel):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QPdfSearchModel::~QPdfSearchModel()': the destructor: Python never
     removes a C++ QPdfSearchModel.
-  - Qt's 'const QPdfSearchModelPrivate *QPdfSearchModel::d_func() const':
-    takes in Python what 'QPdfSearchModelPrivate *QPdfSearchModel::d_func()'
-    takes.
 
   What has no ritual
   ------------------

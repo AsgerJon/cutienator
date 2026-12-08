@@ -45,7 +45,7 @@ class QSurfaceFormat(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QSurfaceFormat that has a ritual and that Python can
-  call so far, 44 names in all: 'setDepthBufferSize', 'depthBufferSize',
+  call so far, 42 names in all: 'setDepthBufferSize', 'depthBufferSize',
   'setStencilBufferSize', 'stencilBufferSize', 'setRedBufferSize',
   'redBufferSize', 'setGreenBufferSize', 'greenBufferSize',
   'setBlueBufferSize', 'blueBufferSize', 'setAlphaBufferSize',
@@ -55,10 +55,8 @@ class QSurfaceFormat(CuteMixin, metaclass=MetaCute):
   'minorVersion', 'setVersion', 'stereo', 'setStereo', 'setOptions',
   'setOption', 'testOption', 'options', 'swapInterval', 'setSwapInterval',
   'colorSpace', 'setColorSpace', 'setDefaultFormat', 'defaultFormat',
-  'detach', 'equals', '__eq__', '__ne__', '__rlshift__', 'version'. It can
-  be made from Python, in 3 ways; see '__init__'. The data members of Qt's
-  QSurfaceFormat that Python can read are attributes, 1 in all: 'd'; see
-  the section 'NAMESPACE'.
+  '__eq__', '__ne__', '__rlshift__', 'version'. It can be made from Python,
+  in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -67,8 +65,6 @@ class QSurfaceFormat(CuteMixin, metaclass=MetaCute):
     &other)': assignment: Python binds a name and has no operator for it.
   - Qt's 'QSurfaceFormat::~QSurfaceFormat()': the destructor: Python removes
     its C++ QSurfaceFormat by it, and has no other use for it.
-  - Qt's 'writes the data member QSurfaceFormatPrivate * QSurfaceFormat::d':
-    a data member of a type Python has no way to hand over yet.
 
   What has no ritual
   ------------------

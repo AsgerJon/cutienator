@@ -19,15 +19,14 @@ from . import QAbstractItemView, QListView, QWidget
 if TYPE_CHECKING:  # pragma: no cover, no mutate
   from typing import Optional
 
-  from ..QtCore import QAbstractItemModel, QEvent, QMetaObject, QMimeData
-  from ..QtCore import QModelIndex, QPoint, QRect
+  from ..QtCore import QEvent, QMetaObject, QMimeData, QModelIndex, QPoint
+  from ..QtCore import QRect
   from ..QtGui import QDropEvent
   from . import QListWidgetItem
 else:
   #  The cute classes this file names and is not built on. Each is brought in
   #  by the program that uses it, and a signature naming it waits until then;
   #  see 'WAIT'.
-  QAbstractItemModel = WAIT['QAbstractItemModel']
   QDropEvent = WAIT['QDropEvent']
   QEvent = WAIT['QEvent']
   QListWidgetItem = WAIT['QListWidgetItem']
@@ -52,7 +51,7 @@ class QListWidget(QListView):
   -----------
 
   Every function of Qt's QListWidget that has a ritual and that Python can
-  call so far, 53 names in all: 'metaObject', 'tr', 'setSelectionModel',
+  call so far, 52 names in all: 'metaObject', 'tr', 'setSelectionModel',
   'item', 'row', 'insertItem', 'insertItems', 'addItem', 'addItems',
   'takeItem', 'count', 'currentItem', 'setCurrentItem', 'currentRow',
   'setCurrentRow', 'itemAt', 'visualItemRect', 'sortItems',
@@ -64,8 +63,8 @@ class QListWidget(QListView):
   'scrollToItem', 'clear', 'itemPressed', 'itemClicked', 'itemDoubleClicked',
   'itemActivated', 'itemEntered', 'itemChanged', 'currentItemChanged',
   'currentTextChanged', 'currentRowChanged', 'itemSelectionChanged', 'event',
-  'mimeTypes', 'mimeData', 'dropMimeData', 'supportedDropActions',
-  'setModel'. It can be made from Python, in 1 way; see '__init__'.
+  'mimeTypes', 'mimeData', 'dropMimeData', 'supportedDropActions'. It can be
+  made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -80,7 +79,7 @@ class QListWidget(QListView):
   What has no ritual
   ------------------
 
-  7 of the 69 functions Qt declares: 5 not a gap; 2 forbidden.
+  8 of the 69 functions Qt declares: 6 not a gap; 2 forbidden.
 
   What to expect
   --------------
@@ -894,27 +893,6 @@ class QListWidget(QListView):
         'ActionEE',
         actions.value,
     )
-
-  @overload(QAbstractItemModel)
-  @overload(NoneType)
-  def setModel(self, model: Optional[QAbstractItemModel]) -> None:
-    """
-    Calls Qt's 'void QListWidget::setModel(QAbstractItemModel *model)'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qlistwidget.html#setModel
-
-    Parameters
-    ----------
-
-    model : Optional[QAbstractItemModel]
-      Passed on as the address of its C++ object. None is passed on as no
-      object.
-    """
-    #  void QListWidget::setModel(QAbstractItemModel *model)
-    ritual = 'ritual_ZN11QListWidget8setModelEP18QAbstractItemModel'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN11QListWidget8setModelEP18QAbstractItemModel'
-    self.uglySide.call(ritual, self._addressOf(model))
 
   # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #
   #  NOTIFIERS  # # # # # # # # # # # # # # # # # # # # # # # # # # # # # # #

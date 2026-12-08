@@ -1,9 +1,8 @@
 """
 TestLedgerByHandQtWaylandCompositor1 tests the functions of
 QWaylandInputMethodControl written by hand on 2026-12-07 in place of their
-stubs: the constructor, 'defaultSeatChanged', 'inputMethodEvent',
-'inputMethodQuery', 'setEnabled', 'setSurface', 'surfaceDisabled',
-'surfaceEnabled' and 'updateTextInput'. Qt's library keeps the class to
+stubs: the constructor, 'inputMethodEvent', 'inputMethodQuery',
+'setEnabled', 'setSurface' and 'updateTextInput'. Qt's library keeps the class to
 itself, and the text inputs whose functions it calls; their rituals stand
 on Qt's own code, copied into the ritual file. The tests run them on the
 control Qt makes for a surface and on one Python makes, with a Wayland
@@ -224,10 +223,6 @@ class TestLedgerByHandQtWaylandCompositor1(BaseTest):
     with self.assertRaises(TypeException):
       unmade.setSurface(3)
     with self.assertRaises(TypeException):
-      unmade.surfaceEnabled('surface')
-    with self.assertRaises(TypeException):
-      unmade.surfaceDisabled(3)
-    with self.assertRaises(TypeException):
       unmade.inputMethodEvent(None)
     with self.assertRaises(TypeException):
       unmade.inputMethodQuery(1, QVariant())
@@ -294,9 +289,6 @@ class TestLedgerByHandQtWaylandCompositor1(BaseTest):
     self.assertEqual([e[:2] for e in events],
                      [(5, V3_COMMIT_STRING), (5, V3_DONE)])
     self.assertEqual(events[0][2][4:5], b'x')
-    #  The same seat again: the text input still has the surface on.
-    control.defaultSeatChanged()
-    self.assertTrue(control.enabled())
     #  Python's own control of the surface, on the copied meta-object,
     #  is told by Qt's text input when the client turns it off.
     mine = QWaylandInputMethodControl(surface)
@@ -365,8 +357,8 @@ class TestLedgerByHandQtWaylandCompositor1(BaseTest):
 
   def test_without_text_input(self) -> None:
     """A control with no text input: Qt marks the event ignored, answers
-    no query, and 'surfaceEnabled', 'surfaceDisabled' and 'setEnabled'
-    act on the surface of the control alone."""
+    no query, and 'setEnabled' acts on the surface of the control
+    alone."""
     from cutienator.QtCore import QCoreApplication, QVariant, Qt
     from cutienator.QtGui import QInputMethodEvent
     from cutienator.QtWaylandCompositor import (QWaylandClient,
@@ -389,15 +381,6 @@ class TestLedgerByHandQtWaylandCompositor1(BaseTest):
     control.setEnabled(True)
     self.assertEqual(changes, [(True,)])
     self.assertEqual(len(queries), 1)
-    control.surfaceDisabled(other)
-    control.surfaceDisabled(None)
-    self.assertTrue(control.enabled())
-    control.surfaceDisabled(surface)
-    self.assertFalse(control.enabled())
-    control.surfaceEnabled(None)
-    self.assertFalse(control.enabled())
-    control.surfaceEnabled(surface)
-    self.assertTrue(control.enabled())
     event = QInputMethodEvent()
     event.setCommitString('x')
     event.accept()
@@ -410,9 +393,6 @@ class TestLedgerByHandQtWaylandCompositor1(BaseTest):
     control.setSurface(other)
     self.assertFalse(control.enabled())
     control.setSurface(surface)
-    control.setEnabled(True)
-    control.defaultSeatChanged()
-    self.assertFalse(control.enabled())
 
   def test_output_stubs_say_why(self) -> None:
     """The two functions Qt declares and defines nowhere keep their

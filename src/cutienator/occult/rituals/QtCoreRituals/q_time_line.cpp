@@ -516,37 +516,6 @@ void ritual_ZN9QTimeLine15toggleDirectionEv(QTimeLine *self) {
   self->toggleDirection();
 }
 
-//  void QTimeLine::valueChanged(qreal x, QPrivateSignal a1)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN9QTimeLine12valueChangedEdNS_14QPrivateSignalE(
-    QTimeLine *self,
-    qreal x) {
-  self->valueChanged(x, QTimeLine::QPrivateSignal());
-}
-
-//  void QTimeLine::frameChanged(int a0, QPrivateSignal a1)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN9QTimeLine12frameChangedEiNS_14QPrivateSignalE(
-    QTimeLine *self,
-    int a0) {
-  self->frameChanged(a0, QTimeLine::QPrivateSignal());
-}
-
-//  void QTimeLine::stateChanged(QTimeLine::State newState, QPrivateSignal
-//      a1)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN9QTimeLine12stateChangedENS_5StateENS_14QPrivateSignalE(
-    QTimeLine *self,
-    QTimeLine::State newState) {
-  self->stateChanged(newState, QTimeLine::QPrivateSignal());
-}
-
-//  void QTimeLine::finished(QPrivateSignal a0)
-extern "C" Q_DECL_EXPORT
-void ritual_ZN9QTimeLine8finishedENS_14QPrivateSignalE(QTimeLine *self) {
-  self->finished(QTimeLine::QPrivateSignal());
-}
-
 //  void QTimeLine::timerEvent(QTimerEvent *event)
 extern "C" Q_DECL_EXPORT
 void ritual_ZN9QTimeLine10timerEventEP11QTimerEvent(

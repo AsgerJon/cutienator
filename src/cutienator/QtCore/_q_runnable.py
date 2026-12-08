@@ -39,10 +39,8 @@ class QRunnable(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QRunnable that has a ritual and that Python can call
-  so far, 5 names in all: 'run', 'create', 'autoDelete', 'setAutoDelete',
-  'warnNullCallable'. It can be made from Python, in 1 way; see '__init__'.
-  The data members of Qt's QRunnable that Python can read are attributes, 1
-  in all: 'm_autoDelete'; see the section 'NAMESPACE'.
+  so far, 4 names in all: 'run', 'create', 'autoDelete', 'setAutoDelete'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

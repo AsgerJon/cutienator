@@ -11,9 +11,6 @@
     "ritual_ZN18QIRProximityFilter6filterEP14QSensorReading": [
       "bool", "address", "address"
     ],
-    "ritual_meta_type_QIRProximityFilter": ["address"],
-    "ritual_own_ZN18QIRProximityFilter6filterEP14QSensorReading": [
-      "bool", "address", "address"
-    ]
+    "ritual_meta_type_QIRProximityFilter": ["address"]
   }
 }

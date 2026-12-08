@@ -277,17 +277,3 @@ class TestLedgerByHandFuture(BaseTest):
     self.assertIsNone(function.storeFuture(index))
     with self.assertRaises(TypeError):
       function.storeFuture(3)
-
-  def test_d_func(self) -> None:
-    """Qt's 'd' pointer, of a private class with no cute class, is its
-    address as a number, the same at each call."""
-    from cutienator.QtTaskTree import QtTaskTree
-    function = QtTaskTree.QThreadFunctionBase()
-    address = self._orSkip(function.d_func)
-    self.assertIsInstance(address, int)
-    self.assertNotEqual(address, 0)
-    self.assertEqual(function.d_func(), address)
-    other = QtTaskTree.QThreadFunctionBase()
-    self.assertNotEqual(other.d_func(), address)
-    with self.assertRaises(TypeError):
-      function.d_func(1)

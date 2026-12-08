@@ -37,10 +37,10 @@ class QSaveFile(QFileDevice):
   -----------
 
   Every function of Qt's QSaveFile that has a ritual and that Python can call
-  so far, 12 names in all: 'metaObject', 'tr', 'fileName', 'setFileName',
+  so far, 11 names in all: 'metaObject', 'tr', 'fileName', 'setFileName',
   'open', 'commit', 'cancelWriting', 'setDirectWriteFallback',
-  'directWriteFallback', 'filesystemFileName', 'writeData', 'close'. It can
-  be made from Python, in 2 ways; see '__init__'.
+  'directWriteFallback', 'filesystemFileName', 'writeData'. It can be made
+  from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -55,7 +55,7 @@ class QSaveFile(QFileDevice):
   What has no ritual
   ------------------
 
-  8 of the 25 functions Qt declares: 4 not a gap; 2 a template; 2 forbidden.
+  9 of the 25 functions Qt declares: 5 not a gap; 2 a template; 2 forbidden.
 
   What to expect
   --------------
@@ -383,15 +383,3 @@ class QSaveFile(QFileDevice):
     if self.uglySide.isOurs():
       ritual = 'ritual_own_ZN9QSaveFile9writeDataEPKcx'
     return self.uglySide.call(ritual, data, len(data))
-
-  def close(self) -> None:
-    """
-    Calls Qt's 'void QSaveFile::close()'.
-
-    Qt's own words: https://doc.qt.io/qt-6/qsavefile.html#close
-    """
-    #  void QSaveFile::close()
-    ritual = 'ritual_ZN9QSaveFile5closeEv'
-    if self.uglySide.isOurs():
-      ritual = 'ritual_own_ZN9QSaveFile5closeEv'
-    self.uglySide.call(ritual)

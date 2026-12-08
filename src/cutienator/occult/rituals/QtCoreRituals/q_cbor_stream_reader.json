@@ -112,17 +112,9 @@
     "ritual_cute_cbor_read_string": ["int", "address", "address"],
     "ritual_cute_cbor_read_utf8_string": ["int", "address", "address"],
     "ritual_cute_cbor_read_byte_array": ["int", "address", "address"],
-    "ritual_cute_cbor_read_string_helper": ["int", "address", "address"],
-    "ritual_cute_cbor_read_utf8_string_helper": [
-      "int", "address", "address"
-    ],
-    "ritual_cute_cbor_read_byte_array_helper": [
-      "int", "address", "address"
-    ],
     "ritual_cute_cbor_read_string_chunk": [
       "long long", "address", "address", "long long", "address"
     ],
-    "ritual_cute_cbor_preparse": ["bool", "address"],
     "ritual_meta_type_QCborStreamReader": ["address"],
     "ritual_method_list_QCborStreamReader": ["address"]
   }

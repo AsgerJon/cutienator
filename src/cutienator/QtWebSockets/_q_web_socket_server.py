@@ -58,21 +58,21 @@ class QWebSocketServer(QObject):
   -----------
 
   Every function of Qt's QWebSocketServer that has a ritual and that Python
-  can call so far, 47 names in all: 'metaObject', 'tr', 'd_func', 'listen',
-  'close', 'isListening', 'setMaxPendingConnections',
-  'maxPendingConnections', 'setHandshakeTimeout', 'handshakeTimeout',
-  'handshakeTimeoutMS', 'serverPort', 'serverAddress', 'serverUrl',
-  'secureMode', 'setSocketDescriptor', 'socketDescriptor',
-  'setNativeDescriptor', 'nativeDescriptor', 'hasPendingConnections',
-  'nextPendingConnection', 'error', 'errorString', 'pauseAccepting',
-  'resumeAccepting', 'setServerName', 'serverName',
-  'setSupportedSubprotocols', 'supportedSubprotocols', 'supportedVersions',
-  'setProxy', 'proxy', 'setSslConfiguration', 'sslConfiguration',
-  'handleConnection', 'acceptError', 'serverError',
-  'originAuthenticationRequired', 'newConnection', 'peerVerifyError',
-  'sslErrors', 'sslErrorsOccurred', 'preSharedKeyAuthenticationRequired',
-  'alertSent', 'alertReceived', 'handshakeInterruptedOnError', 'closed'. It
-  can be made from Python, in 1 way; see '__init__'.
+  can call so far, 46 names in all: 'metaObject', 'tr', 'listen', 'close',
+  'isListening', 'setMaxPendingConnections', 'maxPendingConnections',
+  'setHandshakeTimeout', 'handshakeTimeout', 'handshakeTimeoutMS',
+  'serverPort', 'serverAddress', 'serverUrl', 'secureMode',
+  'setSocketDescriptor', 'socketDescriptor', 'setNativeDescriptor',
+  'nativeDescriptor', 'hasPendingConnections', 'nextPendingConnection',
+  'error', 'errorString', 'pauseAccepting', 'resumeAccepting',
+  'setServerName', 'serverName', 'setSupportedSubprotocols',
+  'supportedSubprotocols', 'supportedVersions', 'setProxy', 'proxy',
+  'setSslConfiguration', 'sslConfiguration', 'handleConnection',
+  'acceptError', 'serverError', 'originAuthenticationRequired',
+  'newConnection', 'peerVerifyError', 'sslErrors', 'sslErrorsOccurred',
+  'preSharedKeyAuthenticationRequired', 'alertSent', 'alertReceived',
+  'handshakeInterruptedOnError', 'closed'. It can be made from Python, in 1
+  way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -81,9 +81,6 @@ class QWebSocketServer(QObject):
     own inner workings.
   - Qt's 'int QWebSocketServer::qt_metacall(QMetaObject::Call a0, int a1,
     void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QWebSocketServerPrivate *QWebSocketServer::d_func() const':
-    takes in Python what 'QWebSocketServerPrivate
-    *QWebSocketServer::d_func()' takes.
   - Qt's 'QWebSocketServer::~QWebSocketServer()': the destructor: Python
     never removes a C++ QWebSocketServer.
   - Qt's 'void QWebSocketServer::setHandshakeTimeout(int msec)': takes in

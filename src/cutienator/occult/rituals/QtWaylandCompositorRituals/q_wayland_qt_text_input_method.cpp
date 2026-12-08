@@ -1,23 +1,32 @@
 //  Written by dev_tooling.RitualGenerator from the records of
-//  QtWaylandCompositor/qwaylandqttextinputmethod.h, Qt 6.12.0.
-//  Edited by hand on 2026-12-06: Qt's own code of the class, copied from
-//  its source so that it compiles here, with moc's output for its header,
-//  under '__has_include(<wayland-server-core.h>)', and 15 rituals running
-//  it: ritual_cute_qt_text_input_method_new, _add,
-//  _focus_surface_destroyed, _focused_surface, _input_method_query,
-//  _interface, _interface_name, _is_surface_enabled,
-//  _send_input_direction_changed, _send_input_method_event,
-//  _send_key_event, _send_keyboard_rectangle_changed, _send_locale_changed,
-//  _send_visible_changed and _set_focus, each name after the first with
-//  'ritual_cute_qt_text_input_method' before it. A copy of a meta-object is
-//  a second one: 'qobject_cast' between it and Qt's own does not match.
-//  Kept as it is when the generator runs again.
-//  Edited by hand on 2026-12-07: 4 rituals more over the same code,
-//  ritual_cute_qt_text_input_method_surface_disabled, _surface_enabled
-//  and _update_input_method, emitting the signals, and _tr, each name
-//  after the first with 'ritual_cute_qt_text_input_method' before it,
-//  under the same '__has_include'. Kept as it is when the generator runs
-//  again.
+//  QtWaylandCompositor/qwaylandqttextinputmethod.h, Qt 6.12.0. Edited by
+//  hand on 2026-12-06: Qt's own code of the class, copied from its source so
+//  that it compiles here, with moc's output for its header, under
+//  '__has_include(<wayland-server-core.h>)', and 10 rituals running it:
+//  ritual_cute_qt_text_input_method_new, _add, _focused_surface,
+//  _input_method_query, _interface, _interface_name, _is_surface_enabled,
+//  _send_input_method_event, _send_key_event and _set_focus, each name after
+//  the first with 'ritual_cute_qt_text_input_method' before it. A copy of a
+//  meta-object is a second one: 'qobject_cast' between it and Qt's own does
+//  not match. Kept as it is when the generator runs again. Edited by hand on
+//  2026-12-07: 4 rituals more over the same code,
+//  ritual_cute_qt_text_input_method_surface_disabled, _surface_enabled and
+//  _update_input_method, emitting the signals, and _tr, each name after the
+//  first with 'ritual_cute_qt_text_input_method' before it, under the same
+//  '__has_include'. Kept as it is when the generator runs again. Taken out
+//  by hand on 2026-12-08 (his decision of the day, Qt's public API alone):
+//  ritual_cute_qt_text_input_method_focus_surface_destroyed,
+//  _send_input_direction_changed, _send_keyboard_rectangle_changed,
+//  _send_locale_changed and _send_visible_changed, each name after the first
+//  with 'ritual_cute_qt_text_input_method' before it, for functions Qt
+//  declares private; Qt's code of them stays, as the code copied here
+//  connects to them.
+//  Put back by hand on 2026-12-08 late evening, on his word ('please
+//  implement those four mentioned wayland things'), after a few hours on
+//  Qt's public API alone, which left the class without its own functions:
+//  Qt's library exports nothing of it, so the copied code stands on Qt's
+//  private headers, by his allowance of Qt's private parts where something
+//  important needs them. Kept as it is when the generator runs again.
 #include <QtWaylandCompositor/qwaylandqttextinputmethod.h>
 
 //  const QMetaObject *QWaylandQtTextInputMethod::metaObject() const
@@ -601,14 +610,6 @@ void ritual_cute_qt_text_input_method_add(
   self->add(client, uint32_t(id), version);
 }
 
-//  void QWaylandQtTextInputMethod::focusSurfaceDestroyed(): written by hand
-//  on 2026-12-06; Qt's private slot.
-extern "C" Q_DECL_EXPORT
-void ritual_cute_qt_text_input_method_focus_surface_destroyed(
-    QWaylandQtTextInputMethod *self) {
-  self->focusSurfaceDestroyed();
-}
-
 //  QWaylandSurface *QWaylandQtTextInputMethod::focusedSurface() const:
 //  written by hand on 2026-12-06.
 extern "C" Q_DECL_EXPORT
@@ -654,14 +655,6 @@ bool ritual_cute_qt_text_input_method_is_surface_enabled(
   return self->isSurfaceEnabled(surface);
 }
 
-//  void QWaylandQtTextInputMethod::sendInputDirectionChanged(): written by
-//  hand on 2026-12-06; Qt's private slot.
-extern "C" Q_DECL_EXPORT
-void ritual_cute_qt_text_input_method_send_input_direction_changed(
-    QWaylandQtTextInputMethod *self) {
-  self->sendInputDirectionChanged();
-}
-
 //  void QWaylandQtTextInputMethod::sendInputMethodEvent(QInputMethodEvent
 //      *event): written by hand on 2026-12-06. Qt reads the event during
 //  the call only.
@@ -679,30 +672,6 @@ void ritual_cute_qt_text_input_method_send_key_event(
     QWaylandQtTextInputMethod *self,
     QKeyEvent *event) {
   self->sendKeyEvent(event);
-}
-
-//  void QWaylandQtTextInputMethod::sendKeyboardRectangleChanged(): written
-//  by hand on 2026-12-06; Qt's private slot.
-extern "C" Q_DECL_EXPORT
-void ritual_cute_qt_text_input_method_send_keyboard_rectangle_changed(
-    QWaylandQtTextInputMethod *self) {
-  self->sendKeyboardRectangleChanged();
-}
-
-//  void QWaylandQtTextInputMethod::sendLocaleChanged(): written by hand on
-//  2026-12-06; Qt's private slot.
-extern "C" Q_DECL_EXPORT
-void ritual_cute_qt_text_input_method_send_locale_changed(
-    QWaylandQtTextInputMethod *self) {
-  self->sendLocaleChanged();
-}
-
-//  void QWaylandQtTextInputMethod::sendVisibleChanged(): written by hand on
-//  2026-12-06; Qt's private slot.
-extern "C" Q_DECL_EXPORT
-void ritual_cute_qt_text_input_method_send_visible_changed(
-    QWaylandQtTextInputMethod *self) {
-  self->sendVisibleChanged();
 }
 
 //  void QWaylandQtTextInputMethod::setFocus(QWaylandSurface *surface):

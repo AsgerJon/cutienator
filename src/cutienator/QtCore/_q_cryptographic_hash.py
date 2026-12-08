@@ -44,11 +44,9 @@ class QCryptographicHash(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCryptographicHash that has a ritual and that Python
-  can call so far, 10 names in all: 'swap', 'reset', 'algorithm',
-  'addData', 'result', 'resultView', 'hash', 'hashInto', 'hashLength',
-  'supportsAlgorithm'. It can be made from Python, in 1 way; see
-  '__init__'. The data members of Qt's QCryptographicHash that Python can
-  read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+  can call so far, 10 names in all: 'swap', 'reset', 'algorithm', 'addData',
+  'result', 'resultView', 'hash', 'hashInto', 'hashLength',
+  'supportsAlgorithm'. It can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -60,9 +58,6 @@ class QCryptographicHash(CuteMixin, metaclass=MetaCute):
   - Qt's 'QCryptographicHash
     &QCryptographicHash::operator=(QCryptographicHash &&other)': assignment:
     Python binds a name and has no operator for it.
-  - Qt's 'writes the data member QCryptographicHashPrivate *
-    QCryptographicHash::d': a data member of a type Python has no way to hand
-    over yet.
 
   What has no ritual
   ------------------

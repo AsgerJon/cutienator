@@ -43,7 +43,7 @@ class QMetaAssociation(QMetaContainer):
   -----------
 
   Every function of Qt's QMetaAssociation that has a ritual and that Python
-  can call so far, 30 names in all: 'keyMetaType', 'mappedMetaType',
+  can call so far, 28 names in all: 'keyMetaType', 'mappedMetaType',
   'canInsertKey', 'insertKey', 'canRemoveKey', 'removeKey', 'canContainsKey',
   'containsKey', 'canGetMappedAtKey', 'mappedAtKey', 'canSetMappedAtKey',
   'setMappedAtKey', 'canGetKeyAtIterator', 'keyAtIterator',
@@ -51,8 +51,8 @@ class QMetaAssociation(QMetaContainer):
   'mappedAtIterator', 'canGetMappedAtConstIterator', 'mappedAtConstIterator',
   'canSetMappedAtIterator', 'setMappedAtIterator', 'canCreateIteratorAtKey',
   'createIteratorAtKey', 'canCreateConstIteratorAtKey',
-  'createConstIteratorAtKey', 'iface', '__eq__', '__ne__', 'd'. It can be
-  made from Python, in 3 ways; see '__init__'.
+  'createConstIteratorAtKey', '__eq__', '__ne__'. It can be made from Python,
+  in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

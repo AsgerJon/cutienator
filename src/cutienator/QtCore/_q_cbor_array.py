@@ -52,7 +52,7 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QCborArray that has a ritual and that Python can
-  call so far, 50 names in all: 'swap', 'toCborValue', 'size', 'isEmpty',
+  call so far, 49 names in all: 'swap', 'toCborValue', 'size', 'isEmpty',
   'clear', 'at', 'first', 'last', '__getitem__', 'insert', 'prepend',
   'append', 'extract', 'removeAt', 'takeAt', 'removeFirst', 'removeLast',
   'takeFirst', 'takeLast', 'contains', 'compare', 'begin', 'constBegin',
@@ -60,8 +60,8 @@ class QCborArray(CuteMixin, metaclass=MetaCute):
   'pop_front', 'pop_back', 'empty', '__add__', '__iadd__', '__lshift__',
   'fromStringList', 'fromVariantList', 'fromJsonArray', 'toVariantList',
   'toJsonArray', '__eq__', '__ne__', '__lt__', '__gt__', '__le__', '__ge__',
-  'comparesEqual_helper', 'compareThreeWay_helper', 'detach'. It can be made
-  from Python, in 3 ways; see '__init__'.
+  'comparesEqual_helper', 'compareThreeWay_helper'. It can be made from
+  Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

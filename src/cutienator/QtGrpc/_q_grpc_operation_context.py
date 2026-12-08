@@ -56,15 +56,14 @@ class QGrpcOperationContext(QObject):
   -----------
 
   Every function of Qt's QGrpcOperationContext that has a ritual and that
-  Python can call so far, 25 names in all: 'metaObject', 'tr', 'method',
+  Python can call so far, 23 names in all: 'metaObject', 'tr', 'method',
   'service', 'descriptor', 'callOptions', 'serverMetadata',
   'setServerMetadata', 'serverInitialMetadata', 'serverTrailingMetadata',
   'responseMetaType', 'setResponseMetaType', 'operationId', 'finished',
   'messageReceived', 'cancelRequested', 'writeMessageRequested',
-  'writesDoneRequested', 'serverInitialMetadataReceived', 'd_func',
-  'operation', 'event', 'serializer', 'setServerInitialMetadata',
-  'setServerTrailingMetadata'. It can be made from Python, in 1 way; see
-  '__init__'.
+  'writesDoneRequested', 'serverInitialMetadataReceived', 'event',
+  'serializer', 'setServerInitialMetadata', 'setServerTrailingMetadata'. It
+  can be made from Python, in 1 way; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -78,12 +77,6 @@ class QGrpcOperationContext(QObject):
   - Qt's 'void QGrpcOperationContext::setServerMetadata(QHash<QByteArray,
     QByteArray> &&metadata)': takes a type Python has no way to hand over
     yet.
-  - Qt's 'const QGrpcOperationContextPrivate *QGrpcOperationContext::d_func()
-    const': takes in Python what 'QGrpcOperationContextPrivate
-    *QGrpcOperationContext::d_func()' takes.
-  - Qt's 'QGrpcOperation &QGrpcOperationContext::operation()': takes in
-    Python what 'const QGrpcOperation &QGrpcOperationContext::operation()
-    const' takes.
 
   What has no ritual
   ------------------

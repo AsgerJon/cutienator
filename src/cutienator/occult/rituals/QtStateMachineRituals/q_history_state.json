@@ -36,15 +36,6 @@
     "ritual_ZN13QHistoryState19bindableHistoryTypeEv": [
       "address", "address"
     ],
-    "ritual_ZN13QHistoryState24defaultTransitionChangedENS_14QPrivateSignalE": [
-      "nothing", "address"
-    ],
-    "ritual_ZN13QHistoryState19defaultStateChangedENS_14QPrivateSignalE": [
-      "nothing", "address"
-    ],
-    "ritual_ZN13QHistoryState18historyTypeChangedENS_14QPrivateSignalE": [
-      "nothing", "address"
-    ],
     "ritual_ZN13QHistoryState7onEntryEP6QEvent": [
       "nothing", "address", "address"
     ],

@@ -2,7 +2,8 @@
 //  QtCore/qobjectdefs.h, Qt 6.12.0. Changes made here are lost, save
 //  ritual_cute_invoke_function, written by hand on 2026-12-08 and kept by
 //  hand, for QMetaObject.invokeMethod with a function of Python; see
-//  bin/dev_tooling/by_hand.txt.
+//  bin/dev_tooling/by_hand.txt. Edited by hand on 2026-12-08: the ritual of
+//  Qt's private newInstanceImpl taken out (Qt's public API alone).
 #include <QtCore/qobjectdefs.h>
 #include <QtCore/qstring.h>
 #include <QtCore/qmetatype.h>
@@ -560,22 +561,6 @@ void ritual_ZN11QMetaObjectD1Ev(QMetaObject *self) {
 //  in the place of an address and a count.
 
 #include <QtCore/qlist.h>
-
-//  QObject *QMetaObject::newInstanceImpl(const QList<QMetaObject> &mobj,
-//      const void **parameters, const char **typeNames, const
-//      QtPrivate::QMetaTypeInterface **metaTypes)
-extern "C" Q_DECL_EXPORT
-QObject *ritual_listed_ZN11QMetaObject15newInstanceImplEPKS_xPPKvPPKcPPKN9QtPrivate18QMetaTypeInterfaceE(
-    const QList<QMetaObject> *mobj,
-    const void **parameters,
-    const char **typeNames,
-    const QtPrivate::QMetaTypeInterface **metaTypes) {
-  return QMetaObject::newInstanceImpl(
-      mobj->constData(), qsizetype(mobj->size()),
-      parameters,
-      typeNames,
-      metaTypes);
-}
 
 //  QMetaObject::QMetaObject()
 extern "C" Q_DECL_EXPORT

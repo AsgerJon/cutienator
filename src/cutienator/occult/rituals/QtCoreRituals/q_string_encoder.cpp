@@ -2,6 +2,9 @@
 //  QtCore/qstringconverter.h, Qt 6.12.0. Edited by hand on 2026-11-25: added
 //  by hand, instances of templates of the class: 4. Kept as it is when the
 //  generator runs again.
+//  Edited by hand on 2026-12-08 (Qt's public API alone):
+//  ritual_cute_string_encoder_encode, for QStringEncoder.encode, on Qt's
+//  public encode.
 #include <QtCore/qstringconverter.h>
 #include <QtCore/qanystringview.h>
 #include <QtCore/qstring.h>
@@ -119,6 +122,17 @@ QByteArray *ritual_ZN14QStringEncoderclE11QStringView(
     QStringEncoder *self,
     const QStringView *in) {
   return new QByteArray((*self)(*in));
+}
+
+//  Added by hand on 2026-12-08 (Qt's public API alone), for
+//  QStringEncoder.encode: Qt's public 'DecodedData<QStringView>
+//  QStringEncoder::encode(QStringView in)' taken as a QByteArray, by the
+//  public 'operator QByteArray()' of what it gives, as C++ takes it.
+extern "C" Q_DECL_EXPORT
+QByteArray *ritual_cute_string_encoder_encode(
+    QStringEncoder *self,
+    const QString *in) {
+  return new QByteArray(self->encode(QStringView(*in)));
 }
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals

@@ -19,22 +19,12 @@
     "ritual_ZN23QHelpSearchResultWidget15requestShowLinkERK4QUrl": [
       "nothing", "address", "address"
     ],
-    "ritual_ZN23QHelpSearchResultWidgetC1EP17QHelpSearchEngine": [
-      "address", "address"
-    ],
     "ritual_ZN23QHelpSearchResultWidget11changeEventEP6QEvent": [
       "nothing", "address", "address"
     ],
     "ritual_take_QHelpSearchResultWidget": [
       "bool", "address", "chars", "address"
     ],
-    "ritual_method_list_QHelpSearchResultWidget": ["address"],
-    "ritual_own_ZN23QHelpSearchResultWidget11changeEventEP6QEvent": [
-      "nothing", "address", "address"
-    ],
-    "ritual_get_23QHelpSearchResultWidget1d": ["address", "address"],
-    "ritual_set_23QHelpSearchResultWidget1d": [
-      "nothing", "address", "address"
-    ]
+    "ritual_method_list_QHelpSearchResultWidget": ["address"]
   }
 }

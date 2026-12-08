@@ -40,7 +40,7 @@ class QGeometryView(Qt3DCore.QNode):
   -----------
 
   Every function of Qt's Qt3DCore::QGeometryView that has a ritual and that
-  Python can call so far, 36 names in all: 'metaObject', 'tr',
+  Python can call so far, 35 names in all: 'metaObject', 'tr',
   'instanceCount', 'vertexCount', 'indexOffset', 'firstInstance',
   'firstVertex', 'indexBufferByteOffset', 'restartIndexValue',
   'verticesPerPatch', 'primitiveRestartEnabled', 'geometry', 'primitiveType',
@@ -51,8 +51,8 @@ class QGeometryView(Qt3DCore.QNode):
   'indexOffsetChanged', 'firstInstanceChanged', 'firstVertexChanged',
   'indexBufferByteOffsetChanged', 'restartIndexValueChanged',
   'verticesPerPatchChanged', 'primitiveRestartEnabledChanged',
-  'geometryChanged', 'primitiveTypeChanged', 'd_func'. It can be made from
-  Python, in 2 ways; see '__init__'.
+  'geometryChanged', 'primitiveTypeChanged'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -63,9 +63,6 @@ class QGeometryView(Qt3DCore.QNode):
     a1, void **a2)': one of Qt's own inner workings.
   - Qt's 'Qt3DCore::QGeometryView::~QGeometryView()': the destructor: Python
     never removes a C++ Qt3DCore::QGeometryView.
-  - Qt's 'const QGeometryViewPrivate *Qt3DCore::QGeometryView::d_func()
-    const': takes in Python what 'QGeometryViewPrivate
-    *Qt3DCore::QGeometryView::d_func()' takes.
 
   What has no ritual
   ------------------

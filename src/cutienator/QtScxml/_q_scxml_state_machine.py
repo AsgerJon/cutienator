@@ -56,7 +56,7 @@ class QScxmlStateMachine(QObject):
   -----------
 
   Every function of Qt's QScxmlStateMachine that has a ritual and that Python
-  can call so far, 50 names in all: 'd_func', 'metaObject', 'tr', 'fromFile',
+  can call so far, 47 names in all: 'metaObject', 'tr', 'fromFile',
   'fromData', 'parseErrors', 'sessionId', 'isInvoked', 'isInitialized',
   'setDataModel', 'dataModel', 'setLoader', 'loader', 'isRunning',
   'setRunning', 'initialValues', 'setInitialValues', 'name', 'stateNames',
@@ -66,17 +66,13 @@ class QScxmlStateMachine(QObject):
   'invokedServicesChanged', 'log', 'reachedStableState', 'finished',
   'dataModelChanged', 'initialValuesChanged', 'initializedChanged',
   'loaderChanged', 'tableDataChanged', 'start', 'stop', 'init',
-  'connectToStateImpl', 'connectToEventImpl', 'bindableDataModel',
-  'bindableInitialValues', 'bindableInitialized', 'bindableInvokedServices',
-  'bindableLoader', 'bindableTableData'. It can be made from Python, in 2
-  ways; see '__init__'.
+  'bindableDataModel', 'bindableInitialValues', 'bindableInitialized',
+  'bindableInvokedServices', 'bindableLoader', 'bindableTableData'. It can be
+  made from Python, in 2 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
 
-  - Qt's 'const QScxmlStateMachinePrivate *QScxmlStateMachine::d_func()
-    const': takes in Python what 'QScxmlStateMachinePrivate
-    *QScxmlStateMachine::d_func()' takes.
   - Qt's 'void *QScxmlStateMachine::qt_metacast(const char *a0)': one of Qt's
     own inner workings.
   - Qt's 'int QScxmlStateMachine::qt_metacall(QMetaObject::Call a0, int a1,

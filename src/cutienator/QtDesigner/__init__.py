@@ -47,7 +47,6 @@ __all__ = (
     'QDesignerObjectInspectorInterface',
     'QDesignerFormEditorInterface',
     'QDesignerIntegrationInterface',
-    'QDesignerComponents',
     'QDesignerFormEditorPluginInterface',
     'QDesignerIntegration',
     'QDesignerLanguageExtension',
@@ -90,7 +89,6 @@ if TYPE_CHECKING:  # pragma: no cover, no mutate
   from ._q_designer_object_inspector_interface import QDesignerObjectInspectorInterface
   from ._q_designer_form_editor_interface import QDesignerFormEditorInterface
   from ._q_designer_integration_interface import QDesignerIntegrationInterface
-  from ._q_designer_components import QDesignerComponents
   from ._q_designer_form_editor_plugin_interface import QDesignerFormEditorPluginInterface
   from ._q_designer_integration import QDesignerIntegration
   from ._q_designer_language_extension import QDesignerLanguageExtension
@@ -132,7 +130,6 @@ else:
       'QDesignerObjectInspectorInterface': '_q_designer_object_inspector_interface',
       'QDesignerFormEditorInterface': '_q_designer_form_editor_interface',
       'QDesignerIntegrationInterface': '_q_designer_integration_interface',
-      'QDesignerComponents': '_q_designer_components',
       'QDesignerFormEditorPluginInterface': '_q_designer_form_editor_plugin_interface',
       'QDesignerIntegration': '_q_designer_integration',
       'QDesignerLanguageExtension': '_q_designer_language_extension',

@@ -68,8 +68,7 @@ class QDBusConnection(CuteMixin, metaclass=MetaCute):
   'registerService', 'unregisterService', 'interface', 'internalPointer',
   'connectToBus', 'connectToPeer', 'disconnectFromBus', 'disconnectFromPeer',
   'localMachineId', 'sessionBus', 'systemBus'. It can be made from Python, in
-  3 ways; see '__init__'. The data members of Qt's QDBusConnection that
-  Python can read are attributes, 1 in all: 'd'; see the section 'NAMESPACE'.
+  3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

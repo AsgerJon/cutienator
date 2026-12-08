@@ -48,17 +48,17 @@ class QTimeLine(QObject):
   -----------
 
   Every function of Qt's QTimeLine that has a ritual and that Python can call
-  so far, 41 names in all: 'metaObject', 'tr', 'state', 'loopCount',
+  so far, 40 names in all: 'metaObject', 'tr', 'state', 'loopCount',
   'setLoopCount', 'direction', 'setDirection', 'duration', 'setDuration',
   'startFrame', 'setStartFrame', 'endFrame', 'setEndFrame', 'setFrameRange',
   'updateInterval', 'setUpdateInterval', 'easingCurve', 'setEasingCurve',
   'currentTime', 'currentFrame', 'currentValue', 'frameForTime',
   'valueForTime', 'start', 'resume', 'stop', 'setPaused', 'setCurrentTime',
   'toggleDirection', 'valueChanged', 'frameChanged', 'stateChanged',
-  'finished', 'timerEvent', 'd_func', 'bindableCurrentTime',
-  'bindableDirection', 'bindableDuration', 'bindableEasingCurve',
-  'bindableLoopCount', 'bindableUpdateInterval'. It can be made from Python,
-  in 1 way; see '__init__'.
+  'finished', 'timerEvent', 'bindableCurrentTime', 'bindableDirection',
+  'bindableDuration', 'bindableEasingCurve', 'bindableLoopCount',
+  'bindableUpdateInterval'. It can be made from Python, in 1 way; see
+  '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -69,8 +69,6 @@ class QTimeLine(QObject):
     **a2)': one of Qt's own inner workings.
   - Qt's 'QTimeLine::~QTimeLine()': the destructor: Python never removes a
     C++ QTimeLine.
-  - Qt's 'const QTimeLinePrivate *QTimeLine::d_func() const': takes in Python
-    what 'QTimeLinePrivate *QTimeLine::d_func()' takes.
 
   What has no ritual
   ------------------

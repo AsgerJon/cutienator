@@ -54,15 +54,12 @@ class QWaylandQuickOutput(QWaylandOutput):
   -----------
 
   Every function of Qt's QWaylandQuickOutput that has a ritual and that
-  Python can call so far, 17 names in all: 'metaObject', 'tr',
+  Python can call so far, 16 names in all: 'metaObject', 'tr',
   'appendFunction', 'countFunction', 'atFunction', 'clearFunction', 'update',
   'automaticFrameCallback', 'setAutomaticFrameCallback', 'pickClickableItem',
   'updateStarted', 'automaticFrameCallbackChanged', 'initialize',
-  'classBegin', 'componentComplete', 'doFrameCallbacks', 'data'. It can be
-  made from Python, in 2 ways; see '__init__'. The data members of Qt's
-  QWaylandQuickOutput that Python can read are attributes, 3 in all:
-  'm_children', 'm_updateScheduled', 'm_automaticFrameCallback'; see the
-  section 'NAMESPACE'.
+  'classBegin', 'componentComplete', 'data'. It can be made from Python, in 2
+  ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

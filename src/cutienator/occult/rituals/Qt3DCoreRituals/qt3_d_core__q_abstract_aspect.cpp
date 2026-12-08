@@ -4,9 +4,15 @@
 //  the generator runs again. Edited by hand on 2026-12-06:
 //  ritual_cute_share_backend_node_mapper and
 //  ritual_cute_drop_backend_node_mapper, for
-//  QAbstractAspect.registerBackendType. Edited by hand on 2026-12-06:
+//  QAbstractAspect.registerBackendType. Taken out by hand on 2026-12-08 (his
+//  decision of the day, Qt's public API alone):
 //  ritual_cute_aspect_job_vector_size and ritual_cute_aspect_job_vector_at,
-//  for QAbstractAspect.jobsToExecute.
+//  for QAbstractAspect.jobsToExecute, which Qt declares private.
+//  Edited by hand on 2026-12-08 (Qt's public API alone): the Cute++ class no
+//  longer overrides Qt's private hooks of QAbstractAspect (executeCommand,
+//  onRegistered, onUnregistered, onEngineStartup, onEngineShutdown, jobsDone,
+//  frameDone); their keys and typedefs went with them, and their slots stay,
+//  unused.
 #include <Qt3DCore/qabstractaspect.h>
 #include <QtCore/qstring.h>
 #include <Qt3DCore/qnodeid.h>
@@ -26,13 +32,6 @@
 //  Python makes is one. Each function below asks the Python
 //  function handed over for it, and runs Qt's own without one.
 typedef const QList<QString> * (*CuteQt3DCore_QAbstractAspectCall0)(const void *, int *);
-typedef const QVariant * (*CuteQt3DCore_QAbstractAspectCall1)(const void *, const QList<QString> *, int *);
-typedef void (*CuteQt3DCore_QAbstractAspectCall2)(const void *, int *);
-typedef void (*CuteQt3DCore_QAbstractAspectCall3)(const void *, int *);
-typedef void (*CuteQt3DCore_QAbstractAspectCall4)(const void *, int *);
-typedef void (*CuteQt3DCore_QAbstractAspectCall5)(const void *, int *);
-typedef void (*CuteQt3DCore_QAbstractAspectCall6)(const void *, int *);
-typedef void (*CuteQt3DCore_QAbstractAspectCall7)(const void *, int *);
 #if !defined(QT_NO_QOBJECT)
 typedef bool (*CuteQt3DCore_QAbstractAspectCall8)(const void *, QEvent *, int *);
 #endif  // !defined(QT_NO_QOBJECT)
@@ -62,34 +61,6 @@ public:
   bool take(const char *key, void *call) {
     if (!std::strcmp(key, "_ZNK8Qt3DCore15QAbstractAspect12dependenciesEv")) {
       taken[0] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZN8Qt3DCore15QAbstractAspect14executeCommandERK5QListI7QStringE")) {
-      taken[1] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZN8Qt3DCore15QAbstractAspect12onRegisteredEv")) {
-      taken[2] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZN8Qt3DCore15QAbstractAspect14onUnregisteredEv")) {
-      taken[3] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZN8Qt3DCore15QAbstractAspect15onEngineStartupEv")) {
-      taken[4] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZN8Qt3DCore15QAbstractAspect16onEngineShutdownEv")) {
-      taken[5] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZN8Qt3DCore15QAbstractAspect8jobsDoneEv")) {
-      taken[6] = call;
-      return true;
-    }
-    if (!std::strcmp(key, "_ZN8Qt3DCore15QAbstractAspect9frameDoneEv")) {
-      taken[7] = call;
       return true;
     }
 #if !defined(QT_NO_QOBJECT)
@@ -146,84 +117,6 @@ public:
       if (cuteHandled && cuteGiven) return *cuteGiven;
     }
     return Qt3DCore::QAbstractAspect::dependencies();
-  }
-
-  //  QVariant Qt3DCore::QAbstractAspect::executeCommand(const QStringList
-  //      &args)
-  QVariant executeCommand(const QStringList &args) override {
-    if (taken[1]) {
-      int cuteHandled = 0;
-      CuteQt3DCore_QAbstractAspectCall1 cuteCall = reinterpret_cast<CuteQt3DCore_QAbstractAspectCall1>(taken[1]);
-      const QVariant * cuteGiven = cuteCall(this, &args, &cuteHandled);
-      if (cuteHandled && cuteGiven) return *cuteGiven;
-    }
-    return Qt3DCore::QAbstractAspect::executeCommand(args);
-  }
-
-  //  void Qt3DCore::QAbstractAspect::onRegistered()
-  void onRegistered() override {
-    if (taken[2]) {
-      int cuteHandled = 0;
-      CuteQt3DCore_QAbstractAspectCall2 cuteCall = reinterpret_cast<CuteQt3DCore_QAbstractAspectCall2>(taken[2]);
-      cuteCall(this, &cuteHandled);
-      if (cuteHandled) return;
-    }
-    Qt3DCore::QAbstractAspect::onRegistered();
-  }
-
-  //  void Qt3DCore::QAbstractAspect::onUnregistered()
-  void onUnregistered() override {
-    if (taken[3]) {
-      int cuteHandled = 0;
-      CuteQt3DCore_QAbstractAspectCall3 cuteCall = reinterpret_cast<CuteQt3DCore_QAbstractAspectCall3>(taken[3]);
-      cuteCall(this, &cuteHandled);
-      if (cuteHandled) return;
-    }
-    Qt3DCore::QAbstractAspect::onUnregistered();
-  }
-
-  //  void Qt3DCore::QAbstractAspect::onEngineStartup()
-  void onEngineStartup() override {
-    if (taken[4]) {
-      int cuteHandled = 0;
-      CuteQt3DCore_QAbstractAspectCall4 cuteCall = reinterpret_cast<CuteQt3DCore_QAbstractAspectCall4>(taken[4]);
-      cuteCall(this, &cuteHandled);
-      if (cuteHandled) return;
-    }
-    Qt3DCore::QAbstractAspect::onEngineStartup();
-  }
-
-  //  void Qt3DCore::QAbstractAspect::onEngineShutdown()
-  void onEngineShutdown() override {
-    if (taken[5]) {
-      int cuteHandled = 0;
-      CuteQt3DCore_QAbstractAspectCall5 cuteCall = reinterpret_cast<CuteQt3DCore_QAbstractAspectCall5>(taken[5]);
-      cuteCall(this, &cuteHandled);
-      if (cuteHandled) return;
-    }
-    Qt3DCore::QAbstractAspect::onEngineShutdown();
-  }
-
-  //  void Qt3DCore::QAbstractAspect::jobsDone()
-  void jobsDone() override {
-    if (taken[6]) {
-      int cuteHandled = 0;
-      CuteQt3DCore_QAbstractAspectCall6 cuteCall = reinterpret_cast<CuteQt3DCore_QAbstractAspectCall6>(taken[6]);
-      cuteCall(this, &cuteHandled);
-      if (cuteHandled) return;
-    }
-    Qt3DCore::QAbstractAspect::jobsDone();
-  }
-
-  //  void Qt3DCore::QAbstractAspect::frameDone()
-  void frameDone() override {
-    if (taken[7]) {
-      int cuteHandled = 0;
-      CuteQt3DCore_QAbstractAspectCall7 cuteCall = reinterpret_cast<CuteQt3DCore_QAbstractAspectCall7>(taken[7]);
-      cuteCall(this, &cuteHandled);
-      if (cuteHandled) return;
-    }
-    Qt3DCore::QAbstractAspect::frameDone();
   }
 
 #if !defined(QT_NO_QOBJECT)
@@ -486,47 +379,11 @@ const QMetaObject *ritual_method_list_Qt3DCore_QAbstractAspect() {
   return &Qt3DCore::QAbstractAspect::staticMetaObject;
 }
 
-//  void Qt3DCore::QAbstractAspect::onRegistered()
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZN8Qt3DCore15QAbstractAspect12onRegisteredEv(
-    Qt3DCore::QAbstractAspect *self) {
-  self->Qt3DCore::QAbstractAspect::onRegistered();
-}
 
-//  void Qt3DCore::QAbstractAspect::onUnregistered()
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZN8Qt3DCore15QAbstractAspect14onUnregisteredEv(
-    Qt3DCore::QAbstractAspect *self) {
-  self->Qt3DCore::QAbstractAspect::onUnregistered();
-}
 
-//  void Qt3DCore::QAbstractAspect::onEngineStartup()
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZN8Qt3DCore15QAbstractAspect15onEngineStartupEv(
-    Qt3DCore::QAbstractAspect *self) {
-  self->Qt3DCore::QAbstractAspect::onEngineStartup();
-}
 
-//  void Qt3DCore::QAbstractAspect::onEngineShutdown()
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZN8Qt3DCore15QAbstractAspect16onEngineShutdownEv(
-    Qt3DCore::QAbstractAspect *self) {
-  self->Qt3DCore::QAbstractAspect::onEngineShutdown();
-}
 
-//  void Qt3DCore::QAbstractAspect::jobsDone()
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZN8Qt3DCore15QAbstractAspect8jobsDoneEv(
-    Qt3DCore::QAbstractAspect *self) {
-  self->Qt3DCore::QAbstractAspect::jobsDone();
-}
 
-//  void Qt3DCore::QAbstractAspect::frameDone()
-extern "C" Q_DECL_EXPORT
-void ritual_own_ZN8Qt3DCore15QAbstractAspect9frameDoneEv(
-    Qt3DCore::QAbstractAspect *self) {
-  self->Qt3DCore::QAbstractAspect::frameDone();
-}
 
 //  a std::vector<Qt3DCore::QAspectJobPtr> a ritual of
 //      Qt3DCore::QAbstractAspect gave
@@ -640,16 +497,6 @@ QList<QString> *ritual_own_ZNK8Qt3DCore15QAbstractAspect12dependenciesEv(
   return new QList<QString>(self->Qt3DCore::QAbstractAspect::dependencies());
 }
 
-//  QVariant Qt3DCore::QAbstractAspect::executeCommand(const QStringList
-//      &args)
-extern "C" Q_DECL_EXPORT
-QVariant *ritual_own_ZN8Qt3DCore15QAbstractAspect14executeCommandERK5QListI7QStringE(
-    Qt3DCore::QAbstractAspect *self,
-    const QList<QString> *args) {
-  return new QVariant(
-      self->Qt3DCore::QAbstractAspect::executeCommand(
-          *args));
-}
 
 //  Written by hand on 2026-12-06, for QAbstractAspect.registerBackendType:
 //  a QBackendNodeMapperPtr, the QSharedPointer<QBackendNodeMapper> Qt's
@@ -681,25 +528,6 @@ extern "C" Q_DECL_EXPORT
 void ritual_cute_drop_backend_node_mapper(
     Qt3DCore::QBackendNodeMapperPtr *held) {
   delete held;
-}
-
-//  Written by hand on 2026-12-06, for QAbstractAspect.jobsToExecute: how
-//  many QAspectJobPtr the std::vector the ritual of 'jobsToExecute' gave
-//  holds.
-extern "C" Q_DECL_EXPORT
-qsizetype ritual_cute_aspect_job_vector_size(
-    const std::vector<Qt3DCore::QAspectJobPtr> *jobs) {
-  return qsizetype(jobs->size());
-}
-
-//  Written by hand on 2026-12-06, for QAbstractAspect.jobsToExecute: a new
-//  copy of one QAspectJobPtr of that std::vector, which Python holds, so
-//  the job lives as long as Python holds it once the vector is removed.
-extern "C" Q_DECL_EXPORT
-Qt3DCore::QAspectJobPtr *ritual_cute_aspect_job_vector_at(
-    const std::vector<Qt3DCore::QAspectJobPtr> *jobs,
-    qsizetype index) {
-  return new Qt3DCore::QAspectJobPtr(jobs->at(std::size_t(index)));
 }
 
 //  Added by dev_tooling.RitualGenerator on 2026-12-02: the rituals

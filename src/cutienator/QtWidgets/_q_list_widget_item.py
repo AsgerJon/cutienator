@@ -57,16 +57,14 @@ class QListWidgetItem(CuteMixin, metaclass=MetaCute):
   -----------
 
   Every function of Qt's QListWidgetItem that has a ritual and that Python
-  can call so far, 37 names in all: 'clone', 'listWidget', 'setSelected',
+  can call so far, 36 names in all: 'clone', 'listWidget', 'setSelected',
   'isSelected', 'setHidden', 'isHidden', 'flags', 'setFlags', 'text',
   'setText', 'icon', 'setIcon', 'statusTip', 'setStatusTip', 'toolTip',
   'setToolTip', 'whatsThis', 'setWhatsThis', 'font', 'setFont',
   'textAlignment', 'setTextAlignment', 'background', 'setBackground',
   'foreground', 'setForeground', 'checkState', 'setCheckState', 'sizeHint',
-  'setSizeHint', 'data', 'setData', '__lt__', 'read', 'write', 'type',
-  'listModel'. It can be made from Python, in 4 ways; see '__init__'. The
-  data members of Qt's QListWidgetItem that Python can read are attributes, 4
-  in all: 'rtti', 'view', 'd', 'itemFlags'; see the section 'NAMESPACE'.
+  'setSizeHint', 'data', 'setData', '__lt__', 'read', 'write', 'type'. It can
+  be made from Python, in 4 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------

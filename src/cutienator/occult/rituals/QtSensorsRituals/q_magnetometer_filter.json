@@ -10,9 +10,6 @@
     "ritual_ZN19QMagnetometerFilter6filterEP14QSensorReading": [
       "bool", "address", "address"
     ],
-    "ritual_meta_type_QMagnetometerFilter": ["address"],
-    "ritual_own_ZN19QMagnetometerFilter6filterEP14QSensorReading": [
-      "bool", "address", "address"
-    ]
+    "ritual_meta_type_QMagnetometerFilter": ["address"]
   }
 }

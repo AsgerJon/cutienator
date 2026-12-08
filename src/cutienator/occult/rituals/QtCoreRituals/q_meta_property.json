@@ -81,7 +81,6 @@
     "ritual_map_has_QHash_int_QMetaProperty": ["bool", "address", "int"],
     "ritual_map_get_QHash_int_QMetaProperty": ["address", "address", "int"],
     "ritual_map_drop_QHash_int_QMetaProperty": ["nothing", "address"],
-    "ritual_drop_QMetaProperty__QMetaProperty_Data": ["nothing", "address"],
     "ritual_ZN13QMetaPropertyC1ERKS_": ["address", "address"],
     "ritual_meta_type_QMetaProperty": ["address"],
     "ritual_map_meta_type_QHash_int_QMetaProperty": ["address"],

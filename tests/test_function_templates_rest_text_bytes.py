@@ -1,18 +1,17 @@
 """
-TestFunctionTemplatesRestTextBytes tests the templates of Qt's classes of
-text and bytes, written by hand on 2026-12-06: a predicate is any callable
-of Python ('QString.removeIf', 'QByteArray.removeIf'), a pair of iterators
-is one iterable ('QString.assign_helper_char8'), any number of flags are
+TestFunctionTemplatesRestTextBytes tests the templates of Qt's classes
+of text and bytes, written by hand on 2026-12-06: a predicate is any
+callable of Python ('QString.removeIf', 'QByteArray.removeIf'), a pair
+of iterators is one iterable ('QString.assign'), any number of flags are
 arguments in either order ('QString.tokenize', whose tokenizer is an
-iterator of Python), an array of a size C++ knows as it compiles is memory
-of Python and its length ('QByteArrayView.fromArray'), and what Qt gives
-as a struct template with no cute class is the value C++ takes it as
-('QStringDecoder.decode', 'QStringEncoder.encode') or a tuple of its
-members ('QBitArray.bitLocation'). They run against the real target
-files. What is refused is refused before C++ and is checked everywhere.
-Where a check stands on a ritual written by hand on 2026-12-06 that the
-target files here do not have yet, it is skipped, saying so: the four
-horsemen build them.
+iterator of Python), an array of a size C++ knows as it compiles is
+memory of Python and its length ('QByteArrayView.fromArray'), and what
+Qt gives as a struct template with no cute class is the value C++ takes
+it as ('QStringDecoder.decode', 'QStringEncoder.encode'). They run
+against the real target files. What is refused is refused before C++ and
+is checked everywhere. Where a check stands on a ritual written by hand
+on 2026-12-06 that the target files here do not have yet, it is skipped,
+saying so: the four horsemen build them.
 """
 #  Apache-2.0 license
 #  Copyright (c) 2026 Asger Jon Vistisen
@@ -43,6 +42,65 @@ class TestFunctionTemplatesRestTextBytes(BaseTest):
       self.skipTest('needs the target files of the next four horsemen '
                     'run: %s' % str(missing)[:120])
 
+  def test_decode(self) -> None:
+    """Bytes of each form into text, as C++ takes Qt's result."""
+    from cutienator.QtCore import QByteArray, QByteArrayView
+    from cutienator.QtCore import QStringConverter, QStringDecoder
+    decoder = QStringDecoder(QStringConverter.Encoding.Utf8)
+    whole = 'h\u00e9\u20ac\U0001d11e'
+    self.assertEqual(
+        self._orSkip(lambda: decoder.decode(whole.encode())), whole)
+    self.assertEqual(decoder.decode(QByteArray(whole.encode())), whole)
+    view = QByteArrayView.fromArray(whole.encode())
+    self.assertEqual(decoder.decode(view), whole)
+    self.assertEqual(decoder.decode(b''), '')
+    self.assertEqual(decoder.decode(QByteArray()), '')
+    self.assertEqual(decoder.decode(b'a\x00b'), 'a\x00b')
+    #  The decoder keeps a letter cut short for the next call, as in C++.
+    self.assertEqual(decoder.decode(b'a\xe2\x82'), 'a')
+    self.assertEqual(decoder.decode(b'\xacb'), '\u20acb')
+    utf16 = QStringDecoder(QStringConverter.Encoding.Utf16LE)
+    self.assertEqual(utf16.decode('h\u00e9'.encode('utf-16-le')), 'h\u00e9')
+    latin1 = QStringDecoder(QStringConverter.Encoding.Latin1)
+    self.assertEqual(latin1.decode(b'\xe9t\xe9'), '\u00e9t\u00e9')
+    #  A decoder of no encoding gives no text, as Qt has it.
+    unknown = QStringDecoder('no-such-encoding')
+    self.assertFalse(unknown.isValid())
+    self.assertEqual(unknown.decode(b'abc'), '')
+    with self.assertRaises(TypeError):
+      decoder.decode('abc')
+    for wrong in (5, None, 2.5, [97]):
+      with self.assertRaises(DispatchException):
+        decoder.decode(wrong)
+    with self.assertRaises(DispatchException):
+      decoder.decode()
+
+  def test_encode(self) -> None:
+    """Text into bytes, as C++ takes Qt's result."""
+    from cutienator.QtCore import QByteArray, QStringConverter
+    from cutienator.QtCore import QStringDecoder, QStringEncoder
+    encoder = QStringEncoder(QStringConverter.Encoding.Utf8)
+    whole = 'h\u00e9\u20ac\U0001d11e'
+    made = self._orSkip(lambda: encoder.encode(whole))
+    self.assertIsInstance(made, QByteArray)
+    self.assertEqual(bytes(made), whole.encode())
+    self.assertEqual(bytes(encoder.encode('')), b'')
+    self.assertEqual(bytes(encoder.encode('a\x00b')), b'a\x00b')
+    latin1 = QStringEncoder(QStringConverter.Encoding.Latin1)
+    self.assertEqual(bytes(latin1.encode('\u00e9t\u00e9')), b'\xe9t\xe9')
+    utf16 = QStringEncoder(QStringConverter.Encoding.Utf16LE)
+    self.assertEqual(bytes(utf16.encode('a')), b'a\x00')
+    decoder = QStringDecoder(QStringConverter.Encoding.Utf8)
+    self.assertEqual(decoder.decode(encoder.encode(whole)), whole)
+    for wrong in (b'abc', bytearray(b'abc')):
+      with self.assertRaises(TypeError):
+        encoder.encode(wrong)
+    for wrong in (5, None, 2.5):
+      with self.assertRaises(DispatchException):
+        encoder.encode(wrong)
+    with self.assertRaises(DispatchException):
+      encoder.encode()
+
   def test_remove_if_refuses_what_is_no_callable(self) -> None:
     """What cannot be called is refused before C++, and nothing goes."""
     from cutienator.QtCore import QByteArray, QString
@@ -52,11 +110,7 @@ class TestFunctionTemplatesRestTextBytes(BaseTest):
       with self.assertRaises(TypeException):
         text.removeIf(wrong)
       with self.assertRaises(TypeException):
-        text.removeIf_helper(wrong)
-      with self.assertRaises(TypeException):
         data.removeIf(wrong)
-      with self.assertRaises(TypeException):
-        data.removeIf_helper(wrong)
     with self.assertRaises(TypeError):
       text.removeIf()
     self.assertEqual(text.size(), 4)
@@ -71,12 +125,12 @@ class TestFunctionTemplatesRestTextBytes(BaseTest):
     self.assertEqual(left, 'abc')
     self.assertEqual(text.size(), 3)
     text = QString('a1b22c333')
-    self.assertEqual(text.removeIf_helper(lambda c: c.isDigit()), 6)
-    self.assertEqual(text.removeIf_helper(lambda c: False), 0)
+    self.assertEqual(text.removeIf(lambda c: c.isDigit()), 'abc')
+    self.assertEqual(text.removeIf(lambda c: False), 'abc')
     self.assertEqual(text.left(9), 'abc')
-    self.assertEqual(text.removeIf_helper(lambda c: True), 3)
+    self.assertEqual(text.removeIf(lambda c: True), '')
     self.assertTrue(text.isEmpty())
-    self.assertEqual(QString().removeIf_helper(lambda c: True), 0)
+    self.assertEqual(QString().removeIf(lambda c: True), '')
     #  Every element once, from the first to the last, as a QChar of its
     #  own; a letter beyond U+FFFF is two elements, as in C++.
     seen = []
@@ -105,14 +159,14 @@ class TestFunctionTemplatesRestTextBytes(BaseTest):
       return True
 
     text = QString('aabcc')
-    self._orSkip(lambda: QString('x').removeIf_helper(lambda c: False))
+    self._orSkip(lambda: QString('x').removeIf(lambda c: False))
     with self.assertRaises(ValueError) as caught:
       text.removeIf(refuseB)
     self.assertEqual(str(caught.exception), 'no b')
     self.assertEqual(asked, [ord('a'), ord('a'), ord('b')])
     self.assertEqual(text.left(9), 'aabcc')
     with self.assertRaises(KeyboardInterrupt):
-      text.removeIf_helper(lambda c: (_ for _ in ()).throw(
+      text.removeIf(lambda c: (_ for _ in ()).throw(
           KeyboardInterrupt()))
     self.assertEqual(text.left(9), 'aabcc')
     #  A callable that changes the very text it is asked about ends
@@ -135,12 +189,13 @@ class TestFunctionTemplatesRestTextBytes(BaseTest):
     self.assertIs(back, data)
     self.assertEqual(bytes(data), b'a b\x00\xff')
     seen = []
-    self.assertEqual(data.removeIf_helper(seen.append), 0)
+    self.assertIs(data.removeIf(seen.append), data)
     self.assertEqual(seen, ['a', ' ', 'b', '\x00', '\xff'])
-    self.assertEqual(data.removeIf_helper(lambda c: c in ' \x00\xff'), 3)
+    self.assertEqual(bytes(data), b'a b\x00\xff')
+    data.removeIf(lambda c: c in ' \x00\xff')
     self.assertEqual(bytes(data), b'ab')
-    self.assertEqual(QByteArray().removeIf_helper(lambda c: True), 0)
-    self.assertEqual(data.removeIf_helper(lambda c: True), 2)
+    self.assertTrue(QByteArray().removeIf(lambda c: True).isEmpty())
+    data.removeIf(lambda c: True)
     self.assertTrue(data.isEmpty())
     #  What it raises is raised by the call, and the array stays whole.
     data = QByteArray(b'aabcc')
@@ -247,27 +302,27 @@ class TestFunctionTemplatesRestTextBytes(BaseTest):
     gc.collect()
     self.assertEqual([*walk], ['p', 'q', 'r'])
 
-  def test_assign_helper_char8_refuses_what_is_no_byte(self) -> None:
+  def test_assign_of_bytes_refuses_what_is_no_byte(self) -> None:
     """What is no iterable of single bytes is refused before C++, and
-    the text stays as it was."""
+    the text stays as it was; a str goes to the form taking text."""
     from cutienator.cute import quint16
     from cutienator.QtCore import QString, Qt
     text = QString('keep')
     with self.assertRaises(TypeException):
-      text.assign_helper_char8(5)
+      text.assign(5)
     with self.assertRaises(TypeException):
-      text.assign_helper_char8(None)
-    wrongs = ('abc', [True], [1.0], [b'a'], [None], [quint16(5)],
+      text.assign(None)
+    wrongs = ([True], [1.0], [b'a'], [None], [quint16(5)],
               [Qt.CaseSensitivity.CaseInsensitive], [[97]])
     for wrong in wrongs:
       with self.assertRaises(TypeError):
-        text.assign_helper_char8(wrong)
+        text.assign(wrong)
     for wrong in ([97, 256], [-1], iter([2 ** 40])):
       with self.assertRaises(OverflowError):
-        text.assign_helper_char8(wrong)
+        text.assign(wrong)
     for wrong in (['ab'], [''], ['\u20ac'], ['a', '\u0100']):
       with self.assertRaises(ValueError):
-        text.assign_helper_char8(wrong)
+        text.assign(wrong)
 
     def broken() -> Iterator[int]:
       """Gives one byte and raises."""
@@ -275,47 +330,48 @@ class TestFunctionTemplatesRestTextBytes(BaseTest):
       raise RuntimeError('broken')
 
     with self.assertRaises(RuntimeError):
-      text.assign_helper_char8(broken())
+      text.assign(broken())
     self.assertEqual(text.left(9), 'keep')
+    self.assertEqual(text.assign('abc'), 'abc')
 
-  def test_assign_helper_char8(self) -> None:
+  def test_assign_of_bytes(self) -> None:
     """Single bytes of every form Python has, read by Qt as UTF-8."""
     from cutienator.cute import quint8
     from cutienator.QtCore import QByteArray, QString
     text = QString('before')
-    self._orSkip(lambda: text.assign_helper_char8(b'abc'))
+    self._orSkip(lambda: text.assign([97, 98, 99]))
     self.assertEqual(text.left(9), 'abc')
     whole = 'h\u00e9\u20ac\U0001d11e'
-    self.assertIsNone(text.assign_helper_char8(whole.encode()))
+    self.assertEqual(text.assign(whole.encode()), whole)
     self.assertEqual(text.left(9), whole)
     self.assertEqual(text.size(), 5)
-    text.assign_helper_char8([104, 105])
+    text.assign([104, 105])
     self.assertEqual(text.left(9), 'hi')
-    text.assign_helper_char8(b for b in bytearray(b'gen'))
+    text.assign(b for b in bytearray(b'gen'))
     self.assertEqual(text.left(9), 'gen')
-    text.assign_helper_char8([quint8(0xc3), quint8(0xa9)])
+    text.assign([quint8(0xc3), quint8(0xa9)])
     self.assertEqual(text.left(9), '\u00e9')
-    text.assign_helper_char8(['\xc3', '\xa9', 'x'])
+    text.assign(['\xc3', '\xa9', 'x'])
     self.assertEqual(text.left(9), '\u00e9x')
-    text.assign_helper_char8(QByteArray('\u00e9t\u00e9'.encode()))
+    text.assign(QByteArray('\u00e9t\u00e9'.encode()))
     self.assertEqual(text.left(9), '\u00e9t\u00e9')
     #  Edge values: nothing, a zero byte, bytes that are no UTF-8, a
     #  letter cut short, and more than the text had room for.
-    text.assign_helper_char8(b'')
+    text.assign(b'')
     self.assertTrue(text.isEmpty())
-    text.assign_helper_char8(b'a\x00b')
+    text.assign(b'a\x00b')
     self.assertEqual(text.size(), 3)
     self.assertEqual(text.left(9), 'a\x00b')
-    text.assign_helper_char8(b'a\xffb')
+    text.assign(b'a\xffb')
     self.assertEqual(text.left(9), 'a\ufffdb')
-    text.assign_helper_char8(b'a\xe2\x82')
+    text.assign(b'a\xe2\x82')
     self.assertEqual(text.left(9), 'a')
     long = '\u20ac' * 5000 + 'x' * 5000
-    text.assign_helper_char8(long.encode())
+    text.assign(long.encode())
     self.assertEqual(text.size(), 10000)
     self.assertEqual(text.left(10000), long)
     #  The text ends in a zero, as Qt's 'assign' leaves it, and grows on.
-    text.assign_helper_char8(b'ab')
+    text.assign(b'ab')
     self.assertEqual(text.append('c'), 'abc')
 
   def test_from_array(self) -> None:
@@ -364,25 +420,3 @@ class TestFunctionTemplatesRestTextBytes(BaseTest):
         fromArray(wrong)
     with self.assertRaises(ValueError):
       fromArray(memoryview(b'abcdef')[::2])
-
-  def test_length_helper_container(self) -> None:
-    """The size of a container, as each type says it."""
-    from cutienator.QtCore import QByteArray, QByteArrayView, QChar
-    from cutienator.QtCore import QSize, QString, QStringList
-    size = QByteArrayView.lengthHelperContainer
-    self.assertEqual(size(b'abc'), 3)
-    self.assertEqual(size(b''), 0)
-    self.assertEqual(size(bytearray(4)), 4)
-    self.assertEqual(size([1, 2]), 2)
-    self.assertEqual(size(()), 0)
-    self.assertEqual(size({1: 2}), 1)
-    self.assertEqual(size(QByteArray(b'12345')), 5)
-    self.assertEqual(size(QByteArrayView.fromArray(b'ab\x00')), 3)
-    self.assertEqual(size(QStringList()), 0)
-    #  Text is Qt's QString: its size is that of UTF-16.
-    self.assertEqual(size('a\u20ac\U0001d11e'), 4)
-    self.assertEqual(size(QString('a\u20ac\U0001d11e')), 4)
-    self.assertEqual(size(''), 0)
-    for wrong in (5, None, 2.5, QSize(1, 2), QChar.fromUcs2(65), len):
-      with self.assertRaises(TypeError):
-        size(wrong)

@@ -48,9 +48,9 @@ class QMultiObjectRegistryRef(QAbstractObjectRegistryRef):
   -----------
 
   Every function of Qt's QMultiObjectRegistryRef that has a ritual and that
-  Python can call so far, 9 names in all: 'metaObject', 'tr', 'd_func',
-  'objectsList', 'event', 'objectsChanged', 'objectAdded', 'objectRemoved',
-  'objects'. It can be made from Python, in 3 ways; see '__init__'.
+  Python can call so far, 8 names in all: 'metaObject', 'tr', 'objectsList',
+  'event', 'objectsChanged', 'objectAdded', 'objectRemoved', 'objects'. It
+  can be made from Python, in 3 ways; see '__init__'.
 
   What has a ritual and is left out, and why
   ------------------------------------------
@@ -59,10 +59,6 @@ class QMultiObjectRegistryRef(QAbstractObjectRegistryRef):
     Qt's own inner workings.
   - Qt's 'int QMultiObjectRegistryRef::qt_metacall(QMetaObject::Call a0, int
     a1, void **a2)': one of Qt's own inner workings.
-  - Qt's 'const QMultiObjectRegistryRefPrivate
-    *QMultiObjectRegistryRef::d_func() const': takes in Python what
-    'QMultiObjectRegistryRefPrivate *QMultiObjectRegistryRef::d_func()'
-    takes.
   - Qt's 'QMultiObjectRegistryRef::~QMultiObjectRegistryRef()': the
     destructor: Python never removes a C++ QMultiObjectRegistryRef.
 

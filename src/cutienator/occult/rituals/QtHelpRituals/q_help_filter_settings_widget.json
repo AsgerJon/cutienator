@@ -28,8 +28,6 @@
     "ritual_ZNK25QHelpFilterSettingsWidget13applySettingsEP17QHelpFilterEngine": [
       "bool", "address", "address"
     ],
-    "ritual_ZN25QHelpFilterSettingsWidget6d_funcEv": ["address", "address"],
-    "ritual_ZNK25QHelpFilterSettingsWidget6d_funcEv": ["address", "address"],
     "ritual_take_QHelpFilterSettingsWidget": [
       "bool", "address", "chars", "address"
     ],

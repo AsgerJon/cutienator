@@ -16,19 +16,11 @@ extern "C" Q_DECL_EXPORT
 bool ritual_ZN18QIRProximityFilter6filterEP14QSensorReading(
     QIRProximityFilter *self,
     QSensorReading *reading) {
-  return self->filter(reading);
+  return static_cast<QSensorFilter *>(self)->filter(reading);
 }
 
 //  the QMetaType of QIRProximityFilter, as QMetaType::fromType gives it
 extern "C" Q_DECL_EXPORT
 QMetaType *ritual_meta_type_QIRProximityFilter() {
   return new QMetaType(QMetaType::fromType<QIRProximityFilter>());
-}
-
-//  bool QIRProximityFilter::filter(QSensorReading *reading)
-extern "C" Q_DECL_EXPORT
-bool ritual_own_ZN18QIRProximityFilter6filterEP14QSensorReading(
-    QIRProximityFilter *self,
-    QSensorReading *reading) {
-  return self->QIRProximityFilter::filter(reading);
 }
